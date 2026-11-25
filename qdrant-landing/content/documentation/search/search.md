@@ -91,6 +91,8 @@ REST API - API Schema definition is available [here](https://api.qdrant.tech/api
 In this example, we are looking for vectors similar to vector `[0.2, 0.1, 0.9, 0.7]`.
 Parameter `limit` (or its alias - `top`) specifies the amount of most similar results we would like to retrieve.
 
+### Search Parameters {products="!serverless"}
+
 Values under the key `params` specify custom parameters for the search.
 Currently, it could be:
 
@@ -101,6 +103,8 @@ Currently, it could be:
 * `acorn` - parameters related to the [ACORN search algorithm](#acorn-search-algorithm).
 * `max_sparse_dims` - as of 1.21.0, keeps only the given number of the largest-weight non-zero dimensions of a sparse query, which makes the search approximate. Unset by default, so sparse search stays exact unless you set it. Refer to [Approximate Sparse Search](/documentation/search/text-search/sparse-vector-search/#approximate-sparse-search).
 * `idf` - which population the statistics for BM25 text queries and sparse vector IDF are computed over. See [Per-Tenant Scoring Statistics](/documentation/manage-data/multitenancy/#per-tenant-scoring-statistics).
+
+### Search Results and Vector Types
 
 Since the `filter` parameter is specified, the search is performed only among those points that satisfy the filter condition.
 See details of possible filters and their work in the [filtering](/documentation/search/filtering/) section.
@@ -188,7 +192,7 @@ Accessing array elements by index is currently not supported.
 
 For [hybrid and multi-stage queries](/documentation/search/hybrid-queries/), `with_prefetch_scores` also returns the score of each point in every prefetch. Refer to [Return Prefetch Scores](/documentation/search/hybrid-queries/#return-prefetch-scores).
 
-### ACORN Search Algorithm {version="1.16.0"}
+### ACORN Search Algorithm {products="clusters[1.16.0],!serverless"}
 
 For filtered vector search, you are recommended to create a [payload index](/documentation/manage-data/indexing/#payload-index) for the fields you want to filter by.
 During the search, Qdrant will use a combined [filterable index](/documentation/manage-data/indexing/#filterable-hnsw-index).
@@ -339,7 +343,7 @@ Retrieve a large batch in a single request and paginate through it on the client
 
 The trade-off is increased latency, and returning more data than the user actually needs.
 
-#### Exact Search
+#### Exact Search {products="!serverless"}
 
 Use exact searches to bypass HNSW and scan all vectors, returning results in a stable, deterministic order. This ensures that offset-based pagination works correctly.
 
