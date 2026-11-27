@@ -1,0 +1,10 @@
+{{- /* The script modules the page's components asked for with require-js.html, one <script type="module">
+       each, deferred by default. Called at the end of <body>, after everything that can ask. Then the
+       scripts of the shortcodes on this page. */ -}}
+{{- range .Store.Get "marketing-26-js" | default slice }}
+  {{- $opts := dict "format" "esm" "target" "es2022" "minify" (not hugo.IsServer) "sourceMap" (cond hugo.IsServer "linked" "none") }}
+  {{- with resources.Get (printf "marketing-26/js/%s.js" .) | js.Build $opts | fingerprint "sha512" }}
+<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{- end }}
+{{- end }}
+{{ partial "common/shortcode-assets/js.html" . }}

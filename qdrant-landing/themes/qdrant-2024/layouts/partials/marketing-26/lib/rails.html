@@ -1,0 +1,26 @@
+{{- /*
+  rails: the website's lines for a section, the first child of every section that has them (the kit's
+  Section, web/lib/section.tsx). A hairline down each side, 24px outside the container, and, with a seam,
+  a junction where the seam meets each rail. web.css draws them (.web-rails, .web-node, .web-star).
+
+  Params:
+    seam  bool  optional, true by default: the section has a seam (class web-seam) at its top
+
+  Example (the section also gets class "web-seam" when it has a seam):
+    <section class="section web-seam" data-spacing="default">
+      {{ partial "marketing-26/lib/rails.html" (dict) }}
+      <div class="section__inner">...</div>
+    </section>
+*/ -}}
+{{- $seam := cond (isset . "seam") .seam true -}}
+<div class="section__rails web-rails" aria-hidden="true">
+  {{- if $seam }}
+    {{- range slice "start" "end" }}
+  <svg class="section__junction web-node web-star" data-side="{{ . }}" viewBox="0 0 11 11">
+    <g class="web-star-up"><path d="M5 0Q4.4 4.4 0 5H5Z" /><path d="M6 0Q6.6 4.4 11 5H6Z" /></g>
+    <g class="web-star-down"><path d="M5 11Q4.4 6.6 0 6H5Z" /><path d="M6 11Q6.6 6.6 11 6H6Z" /></g>
+  </svg>
+    {{- end }}
+  {{- end }}
+</div>
+{{- /* */ -}}

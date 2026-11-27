@@ -1,0 +1,26 @@
+{{- /*
+  hubspot-form: a HubSpot form, rendered by HubSpot into <qd-hubspot-form> (js/hubspot-form.js) and styled
+  as the design system's fields and button (css/components/hubspot-form.css). HubSpot's forms script is
+  loaded in <head> by common/analytics/head.html.
+
+  Params:
+    page      Page    required
+    id        string  required, unique on the page
+    region    string  required, for example "eu1"
+    portalId  string  required
+    formId    string  required
+    submit    string  optional, the submit button's text
+
+  Example:
+    {{ partial "marketing-26/components/hubspot-form.html" (dict "page" .page "id" "footer-newsletter"
+         "region" "eu1" "portalId" "139603372" "formId" "049d96c6-...") }}
+*/ -}}
+{{- range slice "page" "id" "region" "portalId" "formId" }}
+  {{- if not (index $ .) }}{{ errorf "marketing-26/hubspot-form: %s is required" . }}{{ end }}
+{{- end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "hubspot-form") -}}
+<qd-hubspot-form class="hubspot-form" id="{{ .id }}" data-region="{{ .region }}" data-portal-id="{{ .portalId }}"
+  data-form-id="{{ .formId }}" data-page-url="{{ .page.Permalink }}"{{ with .submit }} data-submit="{{ . }}"{{ end }}>
+  <noscript><p class="hubspot-form__fallback">This form needs JavaScript.</p></noscript>
+</qd-hubspot-form>
+{{- /* */ -}}

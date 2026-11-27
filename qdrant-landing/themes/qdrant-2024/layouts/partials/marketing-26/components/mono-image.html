@@ -1,0 +1,21 @@
+{{- /*
+  mono-image: a one-color SVG from the kit's web/assets (a social mark, a certification badge), drawn in the
+  current text color so it follows the theme. Kit: web/lib/mono-image.tsx.
+
+  Params:
+    src     string  required, a path under assets/ ("brand-kit/web/assets/social/github.svg")
+    label   string  required, the accessible name
+    width   string  optional, a CSS length (20px by default), in the file's own proportions
+    height  string  optional, a CSS length (20px by default)
+
+  Example:
+    {{ partial "marketing-26/components/mono-image.html" (dict "src" "brand-kit/web/assets/badges/gdpr.svg" "label" "GDPR" "width" "48px" "height" "48px") }}
+*/ -}}
+{{- if not .label }}{{ errorf "marketing-26/mono-image: label is required (%s)" .src }}{{ end -}}
+{{- with resources.Get .src }}
+  {{- $file := . | fingerprint "sha512" -}}
+  {{- $style := printf "--mono-image: url(%s); --mono-image-width: %s; --mono-image-height: %s" $file.RelPermalink ($.width | default "20px") ($.height | default "20px") -}}
+<span class="mono-image" role="img" aria-label="{{ $.label }}" style="{{ $style | safeCSS }}"></span>
+{{- else }}
+  {{- errorf "marketing-26/mono-image: no asset %q" .src }}
+{{- end -}}

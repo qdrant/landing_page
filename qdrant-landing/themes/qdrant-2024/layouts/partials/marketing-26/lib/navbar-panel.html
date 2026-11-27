@@ -1,0 +1,75 @@
+{{- /*
+  navbar-panel: one menu's panel in the navbar (the kit's MegaPanel in web/sections/navbar.tsx). Called by
+  navbar.html with the menu from data/marketing-26/site.yaml.
+
+  Each group is a mono label over its columns, with a hairline between groups. A column holds up to five
+  links, as wide as its longest label; a group of six or more splits into columns of even length, filled top
+  to bottom, so a panel grows across rather than down. The highlighted item leaves its group's list and
+  becomes a tile at the top of that group's column.
+*/ -}}
+{{- $menu := . -}}
+{{- $highlight := $menu.highlight -}}
+<div class="navbar__panel-inner">
+  <div class="navbar__groups">
+    {{- range $menu.groups }}
+      {{- $group := . }}
+      {{- $items := .items }}
+      {{- $isHome := false }}
+      {{- if $highlight }}
+        {{- $isHome = gt (len (where $items "href" $highlight.href)) 0 }}
+        {{- $items = where $items "href" "!=" $highlight.href }}
+      {{- end }}
+    <div class="navbar__group">
+      {{- with $group.title }}<p class="navbar__group-label">{{ . }}</p>{{ end }}
+
+      {{- if $isHome }}
+      <div class="navbar__highlight web-plate web-plate-simple">
+        <a class="navbar__highlight-link" href="{{ $highlight.href }}">
+          {{- $highlight.label -}}
+          {{- partial "marketing-26/icon.html" (dict "name" "arrow-up-right" "size" 14 "class" "web-icon-text navbar__highlight-icon" "stroke" 2.75) -}}
+        </a>
+      </div>
+      {{- end }}
+
+      {{- if $group.feature }}
+      <ul class="navbar__features" style="--rows: {{ math.Ceil (div (float (len $items)) 2) }}">
+        {{- range $i, $item := $items }}
+        <li>
+          <a class="navbar__feature" href="{{ $item.href }}">
+            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon "index" $i "size" "lg") -}}
+            <span class="navbar__feature-text">
+              <span class="navbar__feature-label">
+                {{- $item.label -}}
+                {{- with $item.tag }}{{ partial "marketing-26/components/badge.html" (dict "label" . "mono" true) }}{{ end -}}
+              </span>
+              {{- with $item.description }}<span class="navbar__feature-description">{{ . }}</span>{{ end -}}
+            </span>
+          </a>
+        </li>
+        {{- end }}
+      </ul>
+      {{- else }}
+        {{- $n := len $items }}
+        {{- $count := math.Ceil (div (float $n) 5) | int }}
+        {{- $size := math.Ceil (div (float $n) (math.Max $count 1)) | int }}
+      <div class="navbar__columns">
+        {{- range $c := seq 0 (sub $count 1) }}
+        <ul class="navbar__column">
+          {{- range first $size (after (mul $c $size) $items) }}
+          <li>
+            <a class="navbar__link" href="{{ .href }}">
+              {{- partial "marketing-26/icon.html" (dict "name" .icon "size" 16 "class" "navbar__link-icon") -}}
+              <span class="navbar__link-label">{{ .label }}</span>
+              {{- with .tag }}{{ partial "marketing-26/components/badge.html" (dict "label" . "mono" true) }}{{ end -}}
+            </a>
+          </li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</div>
+{{- /* */ -}}

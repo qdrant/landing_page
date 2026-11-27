@@ -1,0 +1,105 @@
+{{- /* The marketing-26 catalog page (content/marketing-26/_content.gotmpl): every component in every variant, in
+       sections that use the real section structure, so the lines and surfaces show too. Placeholder copy is
+       allowed here and nowhere else. Add a block when you add a component or section. */ -}}
+{{ define "main" }}
+  {{ partial "marketing-26/require-js.html" (dict "page" . "name" "catalog") }}
+
+  <section class="section web-seam catalog" data-spacing="compact" aria-labelledby="catalog-title">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h1 id="catalog-title" class="catalog__title">marketing-26 catalog</h1>
+      <p class="catalog__note">
+        Built only under hugo serve and on deploy previews. The kit's version of each piece is at
+        <a class="web-link" href="https://qdrant-brand-studio.netlify.app/web/docs/guidelines">qdrant-brand-studio.netlify.app</a>.
+      </p>
+      <div class="catalog__row" role="group" aria-label="Theme">
+        <button class="button" data-variant="outline" data-size="sm" type="button" data-catalog-theme="dark">Dark</button>
+        <button class="button" data-variant="outline" data-size="sm" type="button" data-catalog-theme="light">Light</button>
+        <button class="button" data-variant="outline" data-size="sm" type="button" data-catalog-theme="auto">Follow the system</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section web-seam catalog" data-spacing="compact" aria-labelledby="catalog-buttons">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-buttons" class="catalog__heading">Button</h2>
+      {{- range slice "default" "sm" "lg" }}
+        {{- $size := . }}
+      <div class="catalog__row">
+        {{- range slice "primary" "secondary" "ghost" "outline" }}
+          {{ partial "marketing-26/components/button.html" (dict "label" (printf "%s %s" (title .) $size) "href" "#" "variant" . "size" $size) }}
+        {{- end }}
+        {{ partial "marketing-26/components/button.html" (dict "label" "With icon" "href" "#" "size" $size "icon" "arrow-right" "iconEnd" true) }}
+      </div>
+      {{- end }}
+      <div class="catalog__row">
+        {{ partial "marketing-26/components/button.html" (dict "label" "Menu" "variant" "ghost" "size" "icon-sm" "icon" "menu") }}
+        {{ partial "marketing-26/components/button.html" (dict "label" "Copy" "variant" "outline" "size" "icon" "icon" "copy") }}
+        {{ partial "marketing-26/components/button.html" (dict "label" "Disabled" "attrs" (dict "disabled" "")) }}
+      </div>
+    </div>
+  </section>
+
+  <section class="section web-seam catalog" data-spacing="compact" data-surface="raised" aria-labelledby="catalog-badges">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-badges" class="catalog__heading">Badge, icon, icon tile (raised surface)</h2>
+      <div class="catalog__row">
+        {{ partial "marketing-26/components/badge.html" (dict "label" "Beta" "mono" true) }}
+        {{ partial "marketing-26/components/badge.html" (dict "label" "Waitlist" "mono" true) }}
+        {{ partial "marketing-26/components/badge.html" (dict "label" "1.20") }}
+      </div>
+      <div class="catalog__row">
+        {{- range slice 12 14 16 18 20 24 32 40 48 }}
+          {{ partial "marketing-26/icon.html" (dict "name" "shield-check" "size" . "label" (printf "Shield check, %dpx" .)) }}
+        {{- end }}
+      </div>
+      {{- range slice "sm" "md" "lg" }}
+        {{- $size := . }}
+      <div class="catalog__row">
+        {{- range $i, $icon := slice "database" "cloud" "layers" "shield-check" "cpu" "zap" "rocket" }}
+          {{ partial "marketing-26/components/icon-tile.html" (dict "icon" $icon "index" $i "size" $size) }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="section web-seam catalog" data-spacing="compact" aria-labelledby="catalog-material">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-material" class="catalog__heading">Logo, marks, plate, type</h2>
+      <div class="catalog__row">
+        {{ partial "marketing-26/components/logo.html" (dict) }}
+        {{ partial "marketing-26/components/logo.html" (dict "height" "32px") }}
+      </div>
+      <div class="catalog__row">
+        {{- range slice "github" "linkedin" "x" "discord" "youtube" }}
+          {{ partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/social/%s.svg" .) "label" .) }}
+        {{- end }}
+        {{- range slice "soc-2" "gdpr" "hipaa" }}
+          {{ partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/badges/%s.svg" .) "label" . "width" "48px" "height" "48px") }}
+        {{- end }}
+      </div>
+      <div class="catalog__plates">
+        <div class="catalog__plate web-plate">A plate: the card material.</div>
+        <div class="catalog__plate web-plate web-plate-simple">A simple plate, without the inner top light.</div>
+        <div class="catalog__plate web-tray"><div class="catalog__plate web-plate">A plate in a tray.</div></div>
+      </div>
+      <div class="catalog__type">
+        <p class="catalog__type-h1">Heading 1, Mona Sans Display</p>
+        <p class="catalog__type-h2">Heading 2</p>
+        <p class="catalog__type-h3">Heading 3</p>
+        <p>Body text in Mona Sans with ss05 and ss06: a g y. <a class="web-link" href="#">A text link</a>.</p>
+        <p class="catalog__type-mono">MONO LABEL 0123456789</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="catalog__variants">
+    <h2 class="visually-hidden">Minimal navbar and footer</h2>
+    {{ partial "marketing-26/sections/navbar.html" (dict "page" . "variant" "minimal") }}
+    {{ partial "marketing-26/sections/footer.html" (dict "page" . "variant" "minimal") }}
+  </div>
+{{ end }}

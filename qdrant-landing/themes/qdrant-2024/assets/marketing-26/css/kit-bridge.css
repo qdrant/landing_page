@@ -1,0 +1,109 @@
+/* Values the brand kit's CSS reads that, in the kit, come from Tailwind or from
+   design-system/styles/globals.css. That file is a Tailwind entry point (@import "tailwindcss", @theme,
+   @apply), so it cannot be bundled here; its plain-CSS role blocks are mirrored instead.
+
+   Keep this file in step with the kit when it is bumped. Everything else from the kit is imported unmodified
+   (main.css). A future update check can diff globals.css and this file. */
+
+/* Tailwind's theme values that the kit's component CSS (ui.css, button-web.css, badge.css, menu.css...)
+   reads, with the kit's own overrides from globals.css: the radius names snapped to Qdrant radii and the
+   expo ease-out for every transition. */
+:root {
+  --spacing: 0.25rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: calc(1.5 / 1);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-sans: var(--qd-font-family-sans);
+  --font-mono: var(--qd-font-family-mono);
+  --font-heading: var(--qd-font-family-sans);
+  --font-display: var(--qd-font-family-display);
+  --default-transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+  --radius-xs: var(--qd-radius-xs);
+  --radius-sm: var(--qd-radius-xs);
+  --radius-md: var(--qd-radius-sm);
+  --radius-lg: var(--qd-radius-sm);
+  --radius-xl: var(--qd-radius-sm);
+  --radius-2xl: var(--qd-radius-md);
+  --radius-3xl: var(--qd-radius-md);
+  --radius-4xl: var(--qd-radius-lg);
+}
+
+/* globals.css: the accent by context. Indigo for product (the default), amaranth for marketing. A page's
+   root has data-context="marketing"; a product screen on the page switches back with data-context="product". */
+:root,
+[data-context="product"] {
+  --qd-ui-accent: var(--qd-color-secondary);
+  --qd-ui-accent-hover: var(--qd-color-indigo-700);
+  --qd-ui-accent-muted: var(--qd-color-indigo-400);
+}
+[data-context="marketing"] {
+  --qd-ui-accent: var(--qd-color-primary);
+  --qd-ui-accent-hover: var(--qd-color-primary-hover);
+  --qd-ui-accent-muted: var(--qd-color-amaranth-400);
+}
+
+/* globals.css: shadcn's role names mapped onto the Qdrant roles. web.css reads --background, --foreground,
+   --card, --popover, and --muted-foreground; the component values read the rest. */
+:root,
+[data-theme],
+[data-context] {
+  --background: var(--qd-ui-page);
+  --foreground: var(--qd-color-text-primary);
+  --card: var(--qd-ui-card);
+  --card-foreground: var(--qd-color-text-primary);
+  --popover: var(--qd-ui-popover);
+  --popover-foreground: var(--qd-color-text-primary);
+  --primary: var(--qd-ui-accent);
+  --primary-foreground: var(--qd-color-text-on-accent);
+  --secondary: var(--qd-ui-highlight);
+  --secondary-foreground: var(--qd-color-text-primary);
+  --muted: var(--qd-ui-highlight);
+  --muted-foreground: var(--qd-color-text-secondary);
+  --accent: var(--qd-ui-hover);
+  --accent-foreground: var(--qd-color-text-primary);
+  --ring: var(--qd-color-secondary);
+  --radius: var(--qd-radius-sm);
+}
+
+/* globals.css: surfaces and edges by theme. Inside the website ([data-web]), web.css replaces the page,
+   card, popover, and highlight surfaces with its own. */
+:root,
+[data-theme="dark"] {
+  --qd-ui-page: var(--qd-color-neutral-975);
+  --qd-ui-card: var(--qd-color-neutral-950);
+  --qd-ui-popover: var(--qd-color-neutral-925);
+  --qd-ui-highlight: var(--qd-color-neutral-900);
+  --qd-ui-hover: color-mix(in oklab, var(--foreground) 4%, transparent);
+  --border: color-mix(in oklab, var(--foreground) 9%, transparent);
+  --input: var(--qd-color-neutral-800);
+  --destructive: var(--qd-color-red-400);
+}
+[data-theme="light"] {
+  --qd-ui-page: var(--qd-color-neutral-0);
+  --qd-ui-card: var(--qd-color-neutral-0);
+  --qd-ui-popover: var(--qd-color-neutral-0);
+  --qd-ui-highlight: var(--qd-color-background-highlight);
+  --qd-ui-hover: var(--qd-color-background-highlight);
+  --border: color-mix(in oklab, var(--foreground) 10%, transparent);
+  --input: var(--qd-color-neutral-300);
+  --destructive: var(--qd-color-red-700);
+}
+
+/* Not from the kit: values our components need that differ by theme, so components never select on a theme.
+   - color-scheme, so form controls and scrollbars follow the theme.
+   - The outline badge's fill: the kit's Badge is bg-input/20 on light and bg-input/30 on dark. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --badge-outline-fill: color-mix(in oklab, var(--input) 30%, transparent);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --badge-outline-fill: color-mix(in oklab, var(--input) 20%, transparent);
+}
