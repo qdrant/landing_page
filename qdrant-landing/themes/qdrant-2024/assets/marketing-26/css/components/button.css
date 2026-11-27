@@ -71,17 +71,32 @@
     --button-icon-size: 14px;
     font-size: var(--button-font-size, var(--text-xs));
   }
+  &[data-size="xs"] {
+    --button-height: calc(var(--qd-ui-button-height) - var(--spacing) * 2);
+    --button-gap: calc(var(--qd-ui-button-gap) - var(--spacing));
+    --button-padding-x: calc(var(--qd-ui-button-padding-x) - var(--spacing) * 2);
+    --button-icon-size: 12px;
+    border-radius: var(--radius-sm);
+    font-size: var(--button-font-size, var(--text-xs));
+  }
   &[data-size="lg"] {
     --button-height: calc(var(--qd-ui-button-height) + var(--spacing));
     --button-padding-x: calc(var(--qd-ui-button-padding-x) + var(--spacing) * 0.5);
   }
   &[data-size="icon"],
-  &[data-size="icon-sm"] {
+  &[data-size="icon-sm"],
+  &[data-size="icon-xs"] {
     padding-inline: 0;
     inline-size: var(--button-height);
   }
   &[data-size="icon-sm"] {
     --button-height: calc(var(--qd-ui-button-height) - var(--spacing));
+    --button-icon-size: 12px;
+  }
+  &[data-size="icon-xs"] {
+    --button-height: calc(var(--qd-ui-button-height) - var(--spacing) * 2);
+    --button-icon-size: 10px;
+    border-radius: var(--radius-sm);
   }
 
   /* Variants. */

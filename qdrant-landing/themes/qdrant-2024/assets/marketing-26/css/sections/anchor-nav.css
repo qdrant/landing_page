@@ -1,0 +1,86 @@
+/* The anchor nav (partials/marketing-26/sections/anchor-nav.html). Values from the kit's
+   web/sections/anchor-nav.tsx. Its background covers what scrolls under it, and it draws its own bottom line. */
+.anchor-nav {
+  z-index: 20;
+  border-block-end: 1px solid var(--web-line);
+
+  &[data-sticky] {
+    position: sticky;
+    inset-block-start: var(--web-sticky-top, 0px);
+  }
+}
+.anchor-nav__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-32);
+}
+.anchor-nav__label {
+  display: none;
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  text-transform: uppercase;
+
+  @media (width >= 1024px) {
+    display: block;
+  }
+}
+/* One line of tabs that scrolls sideways on phones, inside the section's padding. */
+.anchor-nav__list {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+  margin-inline: calc(-1 * var(--qd-spacing-24));
+  padding-inline: var(--qd-spacing-24);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  @media (width >= 768px) {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+}
+.anchor-nav__item {
+  flex-shrink: 0;
+
+  &:first-child {
+    @media (width >= 1024px) {
+      margin-inline-start: auto;
+    }
+  }
+}
+.anchor-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  block-size: 56px;
+  padding-inline: var(--qd-spacing-16);
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  white-space: nowrap;
+  transition: color 150ms;
+
+  /* The active tab's indigo line. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: var(--qd-spacing-16);
+    inset-block-end: 0;
+    block-size: 2px;
+    background: transparent;
+    transition: background-color 150ms;
+  }
+  &:hover,
+  &[aria-current="location"] {
+    color: var(--foreground);
+  }
+  &[aria-current="location"]::after {
+    background: var(--web-indigo);
+  }
+  &:focus-visible {
+    outline: none;
+    text-decoration: underline;
+  }
+}

@@ -1,13 +1,15 @@
 {{- /* The marketing-26 catalog: every component and section in every variant, for building and visual checks
-       (layouts/marketing-26/catalog/single.html). It exists only outside production: under hugo serve, and on
-       Netlify deploy previews, where HUGO_ENV=staging (netlify.toml) sets Hugo's environment. A production
-       build gets no page from this adapter. Not listed anywhere, not in the sitemap, no Markdown output,
-       noindex. */ -}}
-{{- if not hugo.IsProduction }}
+       (layouts/marketing-26/catalog/single.html). Built only when asked for, with the `catalog` site param:
+
+         HUGO_PARAMS_CATALOG=true hugo serve
+
+       (Hugo reads HUGO_PARAMS_* environment variables as site params.) Never in production, even with the param
+       set. Not listed anywhere, not in the sitemap, no Markdown output, noindex. */ -}}
+{{- if and .Site.Params.catalog (not hugo.IsProduction) }}
   {{- .AddPage (dict
       "path" "catalog"
       "kind" "page"
-      "title" "marketing-26 catalog"
+      "title" "Hugo port of qdrant-brand-kit"
       "type" "marketing-26/catalog"
       "outputs" (slice "html")
       "sitemap" (dict "disable" true)

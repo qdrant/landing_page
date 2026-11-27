@@ -19,7 +19,7 @@
 
 {{- $legal := partial "marketing-26/lib/footer-legal.html" (dict "page" .page "data" $data) -}}
 
-<footer class="section web-seam footer" data-variant="{{ $variant }}" data-spacing="{{ cond $full "compact" "none" }}">
+<footer class="footer section web-seam" data-variant="{{ $variant }}" data-spacing="{{ cond $full "compact" "none" }}">
   {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner footer__inner">
     {{- if $full }}

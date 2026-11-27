@@ -1,0 +1,51 @@
+{{- /*
+  faq: questions and answers on the website's hairlines: no box around the list, a line between questions, the
+  answer in body text. Each question is a native <details>. Kit: web/sections/faq.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/faq.
+
+  Params:
+    page    Page    required
+    header  map     required { kicker?, title, description?, action? { label, href } }
+    items   slice   required, maps of { question, answer? }; a question without an answer is shown but
+                    cannot open (the kit's disabled item)
+    layout  string  optional: "narrow" (default, a centered 800px column) or "split" (the heading on the left,
+                    the questions on the right, from lg)
+
+  Left out from the kit for now: the "categories" layout (tabs per category).
+*/ -}}
+{{- if not .header }}{{ errorf "marketing-26/faq: header is required (page %s)" .page.File.Path }}{{ end -}}
+{{- if not .items }}{{ errorf "marketing-26/faq: items is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "narrow" -}}
+{{- if not (in (slice "narrow" "split") $layout) }}{{ errorf "marketing-26/faq: layout %q is not narrow or split" $layout }}{{ end -}}
+{{- $titleId := printf "%s-title" (urlize .header.title) -}}
+
+<section class="faq section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner faq__inner"{{ if eq $layout "narrow" }} data-width="narrow"{{ end }}>
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
+          "align" (cond (eq $layout "narrow") "center" "left")
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    <div class="faq__list">
+      {{- range .items }}
+        {{- if .answer }}
+      <details class="faq__item" name="{{ $titleId }}">
+        <summary class="faq__question">
+          <span>{{ .question }}</span>
+          {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 16 "class" "faq__chevron") -}}
+        </summary>
+        <div class="faq__answer text-body">{{ .answer | markdownify }}</div>
+      </details>
+        {{- else }}
+      <div class="faq__item" aria-disabled="true">
+        <p class="faq__question">
+          <span>{{ .question }}</span>
+          {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 16 "class" "faq__chevron") -}}
+        </p>
+      </div>
+        {{- end }}
+      {{- end }}
+    </div>
+  </div>
+</section>

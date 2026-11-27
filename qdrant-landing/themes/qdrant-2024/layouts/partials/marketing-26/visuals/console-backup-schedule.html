@@ -1,0 +1,79 @@
+{{- /*
+  console-backup-schedule: the Qdrant Cloud Console's "Set up Backup Schedule" dialog, a dialog-looking card in a
+  faint frame at 75% (55% on phones), with the Honest Note over its bottom edge. The dialog is product UI, so its
+  accent is indigo (data-context="product"); one image for assistive tech, inert inside. The note is real text.
+  A visual for a section's `visual` slot: 516 by 500, narrower on a phone.
+  Kit: web/visuals/console.tsx (ConsoleBackupSchedule, BackupScheduleMockup), copy from the Resilience page's
+  Figma. CSS: assets/marketing-26/css/visuals/console.css.
+
+  Params:
+    page  Page  required (unused for now; every visual receives it)
+
+  Example:
+    {{ partial "marketing-26/visuals/console-backup-schedule.html" (dict "page" .page) }}
+*/ -}}
+<div class="console-frame" data-size="tall">
+  <div class="console-backup">
+    <div role="img" aria-label="Qdrant Cloud console: Set up Backup Schedule dialog" data-context="product">
+      <div class="console-backup__screen" inert>
+        <div class="console-card console-backup__card">
+          <div class="console-card__header">
+            <div class="console-card__title">Set up Backup Schedule</div>
+            <div class="console-card__description">Setting a backup schedule will enable backups for your cluster. Scheduled backups are retained for 1 year.</div>
+            <div class="console-card__action">
+              {{- partial "marketing-26/components/button.html" (dict "label" "Close" "variant" "ghost" "size" "icon-sm" "icon" "x") -}}
+            </div>
+          </div>
+          <div class="console-card__content console-backup__content">
+            <div class="console-alert">
+              {{- partial "marketing-26/icon.html" (dict "name" "info" "size" 14) }}
+              <div class="console-alert__description">Scheduling backups will cause additional charges to your account that depend on the cloud provider and region. <span class="console-alert__link">Learn more</span></div>
+            </div>
+            <div class="console-backup__fields">
+              <div class="console-field">
+                <span class="console-label">Backup Name</span>
+                <span class="console-input" data-placeholder>Name</span>
+              </div>
+              <div class="console-field">
+                <span class="console-label">Cluster</span>
+                <span class="console-select" data-placeholder>
+                  <span class="console-select__value">Select cluster</span>
+                  {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 14) }}
+                </span>
+              </div>
+              <div class="console-field">
+                <span class="console-label">Frequency</span>
+                <span class="console-select">
+                  <span class="console-select__value">Daily</span>
+                  {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 14) }}
+                </span>
+              </div>
+              <div class="console-field">
+                <span class="console-label">Start Time</span>
+                <span class="console-input-group">
+                  <span class="console-input-group__value">1:00 AM (UTC+05:21)</span>
+                  <span class="console-input-group__addon">{{ partial "marketing-26/icon.html" (dict "name" "calendar" "size" 14) }}</span>
+                </span>
+              </div>
+              <div class="console-field console-backup__wide">
+                <span class="console-label">Days of Retention</span>
+                <span class="console-input">30</span>
+                <p class="console-field__description">Retention period must be between 1 and 365 days.</p>
+              </div>
+            </div>
+          </div>
+          <div class="console-card__footer console-backup__actions">
+            {{ partial "marketing-26/components/button.html" (dict "label" "Cancel" "variant" "outline") }}
+            {{ partial "marketing-26/components/button.html" (dict "label" "Set Backup Schedule") }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {{- /* The Figma's Note-Card. */}}
+  <div class="console-backup__note">
+    <p class="console-backup__note-text"><strong class="console-backup__note-title">Honest Note</strong> Backups protect against data loss; they are not a fast-failover substitute. For low recovery time, run replicated and Multi-AZ. For planned data-center switchovers or full region loss, talk to us about an active-active pattern.</p>
+  </div>
+</div>
+{{- /* */ -}}

@@ -1,0 +1,78 @@
+{{- /*
+  hero: the opening section of a page: its H1 and main actions, and optionally a visual, pills, a note, and proof
+  points. Kit: web/sections/hero.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/hero.
+  Once per page, first. It has no rails ("The hero has no rails").
+
+  Params:
+    page          Page    required
+    title         string  required, the page's H1
+    layout        string  optional: "centered" (default) or "split" (the visual on the right from lg)
+    kicker        string  optional
+    description   string  optional
+    primary       map     optional { label, href }: the primary button
+    secondary     map     optional { label, href }: the secondary button
+    pills         slice   optional, short claims as outline badges
+    note          map     optional { text, link: { label, href }, after? }: one small line under the buttons
+    trust         slice   optional, proof points: maps of { label, icon? (Lucide name) }
+    visual        map     optional { name, ... }: a visual from layouts/partials/marketing-26/visuals/
+    visualFrame   string  optional: "plate" (default, a plate in a tray that hugs it) or "none" (bare)
+
+  Left out from the kit for now: the snippet to copy (needs the agents' marks), the code and placeholder media,
+  and the "wide" layout (a proposal).
+
+  Example (front matter):
+    - section: hero
+      layout: split
+      title: Production-Ready Resilience, Managed on Qdrant Cloud
+      primary: { label: Start Free, href: "https://cloud.qdrant.io/signup" }
+      visual: { name: console-cluster-setup }
+*/ -}}
+{{- if not .title }}{{ errorf "marketing-26/hero: title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- with .snippet }}{{ errorf "marketing-26/hero: snippet is not ported yet (page %s)" $.page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "centered" -}}
+{{- if not (in (slice "centered" "split") $layout) }}{{ errorf "marketing-26/hero: layout %q is not centered or split" $layout }}{{ end -}}
+{{- $frame := .visualFrame | default "plate" -}}
+
+{{- $actions := slice -}}
+{{- with .primary }}{{ $actions = $actions | append (dict "label" .label "href" .href "variant" "primary" "size" "lg") }}{{ end -}}
+{{- with .secondary }}{{ $actions = $actions | append (dict "label" .label "href" .href "variant" "secondary" "size" "lg") }}{{ end -}}
+
+{{- $visual := partial "marketing-26/lib/visual.html" (dict "page" .page "visual" .visual) -}}
+
+<section class="hero section" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="hero-title">
+  <div class="section__inner hero__inner">
+    <div class="hero__body">
+      <div class="hero__text">
+        {{- partial "marketing-26/components/section-header.html" (dict
+            "level" "h1" "id" "hero-title" "align" (cond (eq $layout "centered") "center" "left")
+            "kicker" .kicker "title" .title "description" .description "actions" $actions) }}
+        {{- with .pills }}
+        <ul class="hero__pills">
+          {{- range . }}<li>{{ partial "marketing-26/components/badge.html" (dict "label" . "size" "pill") }}</li>{{ end }}
+        </ul>
+        {{- end }}
+        {{- with .note }}
+        <p class="hero__note">{{ .text }} <a class="web-link hero__note-link" href="{{ .link.href }}">{{ .link.label }}</a>{{ with .after }} {{ . }}{{ end }}</p>
+        {{- end }}
+      </div>
+
+      {{- if $visual }}
+        {{- if eq $frame "none" }}
+      <div class="hero__visual">{{ $visual }}</div>
+        {{- else }}
+      <div class="hero__visual media-frame web-tray">
+        <div class="media-frame__plate web-plate">{{ $visual }}</div>
+      </div>
+        {{- end }}
+      {{- end }}
+    </div>
+
+    {{- with .trust }}
+    <ul class="hero__trust">
+      {{- range . }}
+      <li>{{ with .icon }}{{ partial "marketing-26/icon.html" (dict "name" . "size" 16 "class" "hero__trust-icon") }}{{ end }}{{ .label }}</li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+</section>

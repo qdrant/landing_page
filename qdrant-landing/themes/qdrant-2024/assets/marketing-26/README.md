@@ -49,5 +49,13 @@ Kit files are used unmodified. Updating the kit means changing the commit in
 ## The catalog
 
 `/marketing-26/catalog/` shows every component and section in every variant, in
-both themes. It is built only outside production: under `hugo serve` and on
-Netlify deploy previews (`content/marketing-26/_content.gotmpl`).
+both themes. It is built only when asked for, and never in production:
+
+```bash
+cd qdrant-landing && HUGO_PARAMS_CATALOG=true hugo serve
+```
+
+then open http://localhost:1313/marketing-26/catalog/. Components are in
+`layouts/marketing-26/catalog/single.html`, section variants in
+`data/marketing-26/catalog.yaml` (`content/marketing-26/_content.gotmpl` adds
+the page).

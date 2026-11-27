@@ -4,12 +4,22 @@
 {{ define "main" }}
   {{ partial "marketing-26/require-js.html" (dict "page" . "name" "catalog") }}
 
-  <section class="section web-seam catalog" data-spacing="compact" aria-labelledby="catalog-title">
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-title">
     {{ partial "marketing-26/lib/rails.html" (dict) }}
     <div class="section__inner catalog__stack">
-      <h1 id="catalog-title" class="catalog__title">marketing-26 catalog</h1>
+      <h1 id="catalog-title" class="catalog__title">Hugo port of qdrant-brand-kit</h1>
       <p class="catalog__note">
-        Built only under hugo serve and on deploy previews. The kit's version of each piece is at
+        The brand kit's website components, rebuilt for qdrant.tech. Pages opt in with
+        <code>type: marketing-26/&lt;section&gt;</code> (the first is <a class="web-link" href="/resilience/">/resilience/</a>);
+        the partials are in <code>layouts/partials/marketing-26/</code>, the styles and scripts in <code>assets/marketing-26/</code>.
+      </p>
+      <p class="catalog__note">
+        This port is Hugo templates, plain CSS, and a few
+        small scripts, with the kit's tokens and <code>web.css</code> used as they are. qdrant.tech is a Hugo site, so this
+        keeps pages static, with no React runtime or Tailwind build, and gives every page its Markdown output for agents.
+      </p>
+      <p class="catalog__note">
+        This page is built only with <code>HUGO_PARAMS_CATALOG=true</code>. Compare each piece with the original at
         <a class="web-link" href="https://qdrant-brand-studio.netlify.app/web/docs/guidelines">qdrant-brand-studio.netlify.app</a>.
       </p>
       <div class="catalog__row" role="group" aria-label="Theme">
@@ -20,7 +30,7 @@
     </div>
   </section>
 
-  <section class="section web-seam catalog" data-spacing="compact" aria-labelledby="catalog-buttons">
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-buttons">
     {{ partial "marketing-26/lib/rails.html" (dict) }}
     <div class="section__inner catalog__stack">
       <h2 id="catalog-buttons" class="catalog__heading">Button</h2>
@@ -41,7 +51,7 @@
     </div>
   </section>
 
-  <section class="section web-seam catalog" data-spacing="compact" data-surface="raised" aria-labelledby="catalog-badges">
+  <section class="catalog section web-seam" data-spacing="compact" data-surface="raised" aria-labelledby="catalog-badges">
     {{ partial "marketing-26/lib/rails.html" (dict) }}
     <div class="section__inner catalog__stack">
       <h2 id="catalog-badges" class="catalog__heading">Badge, icon, icon tile (raised surface)</h2>
@@ -66,7 +76,7 @@
     </div>
   </section>
 
-  <section class="section web-seam catalog" data-spacing="compact" aria-labelledby="catalog-material">
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-material">
     {{ partial "marketing-26/lib/rails.html" (dict) }}
     <div class="section__inner catalog__stack">
       <h2 id="catalog-material" class="catalog__heading">Logo, marks, plate, type</h2>
@@ -96,6 +106,11 @@
       </div>
     </div>
   </section>
+
+  {{- /* Section variants no real page shows yet, from data/marketing-26/catalog.yaml. */}}
+  {{- range (index hugo.Data "marketing-26").catalog.sections }}
+    {{ partial (printf "marketing-26/sections/%s.html" .section) (merge . (dict "page" $)) }}
+  {{- end }}
 
   <div class="catalog__variants">
     <h2 class="visually-hidden">Minimal navbar and footer</h2>

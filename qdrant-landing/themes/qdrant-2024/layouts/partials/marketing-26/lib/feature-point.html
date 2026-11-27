@@ -1,0 +1,14 @@
+{{- /*
+  feature-point: one point on its own, its icon on a small tile above it, for points set around a visual (a wide
+  card's center layout). The kit's FeaturePoint (web/lib/feature-parts.tsx).
+
+  Params:
+    point   map     required { label?, text, icon? }
+    tone    string  optional, the icon tile's family
+    toward  bool    optional: aligned toward the visual on its start side (end-aligned from lg)
+*/ -}}
+<div class="feature-point"{{ if .toward }} data-toward="end"{{ end }}>
+  {{- with .point.icon }}{{ partial "marketing-26/components/icon-tile.html" (dict "icon" . "tone" ($.tone | default "indigo")) }}{{ end }}
+  <p class="text-body">{{ with .point.label }}<strong class="feature-points__label">{{ . }}</strong> {{ end }}{{ .point.text }}</p>
+</div>
+{{- /* */ -}}

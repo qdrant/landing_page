@@ -7,7 +7,7 @@
     label     string  required (for an icon-only button, the accessible name)
     href      string  optional; without it, a <button type="button">
     variant   string  optional: "primary" (default), "secondary", "ghost", or "outline"
-    size      string  optional: "default", "sm", "lg", "icon", or "icon-sm"
+    size      string  optional: "default", "xs", "sm", "lg", "icon", "icon-xs", or "icon-sm"
     icon      string  optional, a Lucide name; the only content of an icon-only size
     iconEnd   bool    optional, puts the icon after the label
     class     string  optional, extra classes
@@ -22,13 +22,13 @@
   {{- errorf "marketing-26/button: variant %q is not primary, secondary, ghost, or outline" $variant }}
 {{- end -}}
 {{- $size := .size | default "default" -}}
-{{- if not (in (slice "default" "sm" "lg" "icon" "icon-sm") $size) }}
-  {{- errorf "marketing-26/button: size %q is not default, sm, lg, icon, or icon-sm" $size }}
+{{- if not (in (slice "default" "xs" "sm" "lg" "icon" "icon-xs" "icon-sm") $size) }}
+  {{- errorf "marketing-26/button: size %q is not default, xs, sm, lg, icon, icon-xs, or icon-sm" $size }}
 {{- end -}}
 {{- $iconOnly := hasPrefix $size "icon" -}}
 {{- if and $iconOnly (not .icon) }}{{ errorf "marketing-26/button: size %q needs an icon (%s)" $size .label }}{{ end -}}
-{{- $iconSize := cond (eq $size "sm") 14 16 -}}
-{{- $iconSize = cond (eq $size "icon-sm") 12 $iconSize -}}
+{{- /* Icon sizes per button size, as the kit's button.tsx: 16, 14 for sm, 12 for xs and icon-sm, 10 for icon-xs. */ -}}
+{{- $iconSize := index (dict "default" 16 "lg" 16 "icon" 16 "sm" 14 "xs" 12 "icon-sm" 12 "icon-xs" 10) $size -}}
 {{- $tag := cond (isset . "href") "a" "button" -}}
 {{- /* html/template cannot take a tag name from a variable, so the content is built once and the two tags
        are written out. */ -}}

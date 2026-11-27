@@ -1,0 +1,80 @@
+/* The shared parts of a feature (the kit's web/lib/feature-parts.tsx and arrow-link.tsx), used by the
+   sections that show features. */
+
+/* Lines after a feature's text, each on a row with a hairline between them, with an optional bold label. */
+.feature-points {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+
+  & > p {
+    padding-block: var(--qd-spacing-16);
+  }
+  & > p:first-child {
+    padding-block-start: 0;
+  }
+  & > p:last-child {
+    padding-block-end: 0;
+  }
+  & > p + p {
+    border-block-start: 1px solid var(--web-line);
+  }
+}
+.feature-points__label {
+  color: var(--foreground);
+  font-weight: var(--qd-font-weight-semibold);
+}
+
+/* One point on its own, its icon on a small tile above it, for points set around a visual. */
+.feature-point {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-16);
+
+  &[data-toward="end"] {
+    @media (width >= 1024px) {
+      align-items: flex-end;
+      text-align: end;
+    }
+  }
+}
+
+/* A text link with a chevron that turns into an arrow on hover (web.css animates .web-arrow-link). */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+  font-size: var(--arrow-link-size, var(--qd-font-size-16));
+  line-height: var(--qd-line-height-150);
+  font-weight: var(--qd-font-weight-medium);
+  text-underline-offset: 4px;
+
+  &[data-size="sm"] {
+    --arrow-link-size: var(--qd-font-size-14);
+  }
+}
+.arrow-link__icon {
+  inline-size: 1em;
+  block-size: 1em;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+/* A media frame: a plate in a tray that hugs its visual (web.css .web-tray, .web-plate). */
+.media-frame {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  border-radius: calc(var(--radius-xl) + 6px);
+}
+.media-frame__plate {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+/* A card's surface pattern sits behind its content. */
+.media-frame__plate > :not(.pattern-layer),
+.card > :not(.pattern-layer) {
+  position: relative;
+}

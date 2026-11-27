@@ -1,0 +1,24 @@
+{{- /*
+  arrow-link: a text link with a chevron after it, in the link color ("Read the Docs >"). On hover and keyboard
+  focus the chevron slides and a shaft grows: an arrow (web.css, .web-arrow-link). The kit's web/lib/arrow-link.tsx.
+  A link, not a call to action: calls to action are buttons.
+
+  Params:
+    label  string  required
+    href   string  required
+    size   string  optional: "default" (16px) or "sm" (14px)
+    class  string  optional, extra classes
+
+  Example:
+    {{ partial "marketing-26/components/arrow-link.html" (dict "label" "Read Documentation" "href" "/documentation/" "size" "sm") }}
+*/ -}}
+{{- if not .label }}{{ errorf "marketing-26/arrow-link: label is required" }}{{ end -}}
+{{- if not .href }}{{ errorf "marketing-26/arrow-link: href is required (%s)" .label }}{{ end -}}
+<a class="arrow-link web-link web-arrow-link{{ with .class }} {{ . }}{{ end }}" href="{{ .href }}" data-size="{{ .size | default "default" }}">
+  {{- .label -}}
+  <svg class="arrow-link__icon web-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="web-arrow-shaft" d="M6 12h11.5" />
+    <path class="web-arrow-head" d="m9 18 6-6-6-6" />
+  </svg>
+</a>
+{{- /* */ -}}

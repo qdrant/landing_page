@@ -4,7 +4,8 @@
 
   Params:
     name    string  required, a Lucide name in kebab case ("shield-check"; lucide.dev/icons)
-    size    int     optional, 16 by default: 12, 14, 16, 18, 20, 24, 32, 40, or 48
+    size    int     optional, 16 by default: 10, 12, 14, 16, 18, 20, 24, 32, 40, or 48 (10 only inside the
+                    design system's extra-small icon button, in product screens)
     label   string  optional; without it the icon is decorative (aria-hidden), with it role="img"
     class   string  optional, extra classes
     stroke  number  optional, for an icon set in a line of text (class "web-icon-text"): its stroke-width
@@ -20,8 +21,8 @@
 {{- $name := .name -}}
 {{- if not $name }}{{ errorf "marketing-26/icon: name is required" }}{{ end -}}
 {{- $size := .size | default 16 | int -}}
-{{- if not (in (slice 12 14 16 18 20 24 32 40 48) $size) }}
-  {{- errorf "marketing-26/icon: size %d for %q is not one of 12, 14, 16, 18, 20, 24, 32, 40, 48" $size $name }}
+{{- if not (in (slice 10 12 14 16 18 20 24 32 40 48) $size) }}
+  {{- errorf "marketing-26/icon: size %d for %q is not one of 10, 12, 14, 16, 18, 20, 24, 32, 40, 48" $size $name }}
 {{- end -}}
 {{- with resources.Get (printf "lucide/%s.svg" $name) }}
   {{- $svg := .Content -}}

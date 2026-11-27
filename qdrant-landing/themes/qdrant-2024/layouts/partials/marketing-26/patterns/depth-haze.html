@@ -1,0 +1,28 @@
+{{- /*
+  depth-haze: the Depth haze surface pattern (the kit's depthHaze, web/patterns/depth-haze.tsx): slow violet
+  haze lit from above, with sparse stars, at a low strength. A WebGL2 shader drawn by <qd-depth-haze>
+  (js/depth-haze.js on js/lib/scene.js). Without WebGL2 or the script it draws nothing and the card keeps its
+  own fill, so the card's content must read without it.
+
+  Placed as the kit's Plate places a pattern: a layer filling the card behind its content (absolute, inset 0,
+  z-index -10, no pointer events, aria-hidden), the kit's .web-pattern wrapper, and the pattern's layer with
+  the kit's .web-depth-haze class, whose opacity web.css sets by theme (50% dark, 40% light).
+
+  The caller must render it as the first child of a card that provides
+  position: relative; isolation: isolate; overflow: hidden;
+  (the kit's Plate: web-plate relative isolate overflow-hidden). Never inside a partialCached partial: it
+  calls require-js.
+
+  Params:
+    page  Page  required
+
+  Example:
+    <article class="feature-card">
+      {{ partial "marketing-26/patterns/depth-haze.html" (dict "page" .page) }}
+      <h3>...</h3>
+    </article>
+*/ -}}
+{{- if not .page }}{{ errorf "marketing-26/patterns/depth-haze: page is required" }}{{ end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "depth-haze") -}}
+<span class="pattern-layer" aria-hidden="true"><span class="web-pattern"><qd-depth-haze class="web-depth-haze"></qd-depth-haze></span></span>
+{{- /* */ -}}

@@ -1,0 +1,20 @@
+{{- /*
+  zone-globe: the Multi-AZ globe, three availability zones replicating to each other, one going down and the
+  request rerouting (the kit's ZoneGlobe, web/visuals/zone-globe.tsx). A 2D canvas scene drawn by
+  <qd-zone-globe> (js/zone-globe.js on js/lib/scene.js), bare: no frame or background of its own, for the
+  center of a wide card.
+
+  Size: 460px square, shrinking to its container's width (css/visuals/scene.css), reserved before the script
+  runs. Decorative and aria-hidden: the card's text must say what it shows. Without the script, or before it
+  runs, the space stays empty. Never inside a partialCached partial: it calls require-js.
+
+  Params:
+    page  Page  required
+
+  Example:
+    {{ partial "marketing-26/visuals/zone-globe.html" (dict "page" .page) }}
+*/ -}}
+{{- if not .page }}{{ errorf "marketing-26/visuals/zone-globe: page is required" }}{{ end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "zone-globe") -}}
+<qd-zone-globe aria-hidden="true"></qd-zone-globe>
+{{- /* */ -}}

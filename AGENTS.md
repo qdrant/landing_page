@@ -122,7 +122,8 @@ git dependency pinned in `themes/qdrant-2024/package.hugo.json`; `config.toml`
 mounts its CSS and SVGs under `assets/brand-kit/` and Lucide icons under
 `assets/lucide/`. Defining those mounts replaced Hugo's default mounts, so the
 project's own folders are listed there too. The catalog at
-`/marketing-26/catalog/` exists only under `hugo serve` and on deploy previews.
+`/marketing-26/catalog/` is built only on request, with
+`HUGO_PARAMS_CATALOG=true hugo serve`, and never in production.
 Read the `marketing-26-*` skills before changing anything in it.
 
 ## Every page has two outputs

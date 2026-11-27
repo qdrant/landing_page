@@ -1,0 +1,17 @@
+{{- /*
+  feature-points: lines after a feature's text, each on its own row with a hairline between them and an optional
+  bold label ("Mechanics", "Guarantees"). The kit's FeaturePoints (web/lib/feature-parts.tsx).
+
+  Params:
+    points  slice  required, maps of { label?, text }
+
+  Example:
+    {{ partial "marketing-26/components/feature-points.html" (dict "points" .points) }}
+*/ -}}
+{{- with .points }}
+<div class="feature-points">
+  {{- range . }}
+  <p class="text-body">{{ with .label }}<strong class="feature-points__label">{{ . }}</strong> {{ end }}{{ .text }}</p>
+  {{- end }}
+</div>
+{{- end -}}

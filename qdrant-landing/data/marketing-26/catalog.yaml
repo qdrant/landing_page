@@ -1,0 +1,134 @@
+# Section variants for the marketing-26 catalog (layouts/marketing-26/catalog/single.html), in the same shape as
+# a page's front matter `sections:` list, so each entry is also an example to copy. Placeholder copy is allowed
+# here and nowhere else. Cover the variants that no real page shows yet; a variant a page uses is checked there.
+
+sections:
+  - section: hero
+    layout: centered
+    kicker: Catalog
+    title: Hero, centered, with pills and proof points
+    description: One or two lines in the lead size, under the page's H1. Placeholder copy for the catalog.
+    primary: { label: Primary action, href: "#" }
+    secondary: { label: Secondary action, href: "#" }
+    pills: [First claim, Second claim, Third claim]
+    trust:
+      - { label: Proof point with an icon, icon: star }
+      - { label: Another proof point, icon: users }
+      - { label: A third proof point, icon: shield-check }
+
+  - section: feature-grid
+    header:
+      kicker: Feature grid
+      title: Cards with number markers, 4 columns
+      description: Numbers instead of icons, on simple plates.
+    columns: 4
+    marker: number
+    items:
+      - { title: First feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
+      - { title: Second feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
+      - { title: Third feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
+      - { title: Fourth feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
+
+  - section: feature-grid
+    header:
+      title: Cards with mixed tones, and a wide card with its visual beside the text
+      action: { label: Header action, href: "#" }
+    columns: 3
+    tones: mixed
+    items:
+      - { icon: database, tag: Tag, title: Mixed tone 1, text: Each item takes the next color family. }
+      - { icon: cloud, title: Mixed tone 2, text: Each item takes the next color family. }
+      - { icon: layers, title: Mixed tone 3, text: Each item takes the next color family. }
+      - icon: shield-check
+        title: A wide card, visual on the side
+        wide: true
+        points:
+          - { label: First point, text: A labeled point under the title. }
+          - { label: Second point, text: Another labeled point. }
+        link: { label: Read more, href: "#" }
+        # A visual with its own size (a product screen). The cluster diagram fills its container's width, so it
+        # belongs in a normal card, as on the Resilience page.
+        visual: { name: console-create-cluster }
+
+  - section: feature-rows
+    start: media-left
+    header:
+      kicker: Feature rows
+      title: Media first, on the left
+      description: Rows alternate sides, starting with the media on the left. No card pattern.
+    rows:
+      - title: A row without an icon shows its number
+        points:
+          - { label: Mechanics, text: Placeholder text for the first point. }
+          - { label: Guarantees, text: Placeholder text for the second point. }
+        link: { label: Read more, href: "#" }
+        visual: { name: console-backup-schedule }
+      - icon: copy
+        tone: teal
+        title: A row with an icon
+        text: A line of body text instead of points.
+        visual: { name: console-cluster-overview }
+
+  - section: comparison-table
+    layout: plans
+    header:
+      kicker: Comparison table
+      title: Plans, with a highlighted column and buttons
+      description: The header row sticks from lg. Groups have mono titles.
+    rowHeader: Feature
+    columns:
+      - { label: Free }
+      - { label: Standard, highlight: true }
+      - { label: Premium }
+    groups:
+      - title: First group
+        rows:
+          - { label: A check and dashes, values: [true, true, false] }
+          - { label: Text values, values: [Basic, Business hours, 24/7] }
+      - title: Second group
+        rows:
+          - label: A value with a link
+            values: [null, { text: Up to 99.9%, link: { label: SLA, href: "#" } }, true]
+    actions:
+      - { label: Start, href: "#" }
+      - { label: Choose Standard, href: "#" }
+      - { label: Talk to us, href: "#" }
+
+  - section: comparison-table
+    layout: versus
+    header: { title: Versus, text in every cell }
+    columns: [{ label: Qdrant }, { label: Another option }]
+    groups:
+      - rows:
+          - { label: First row, values: [A longer explanation in the first column., A longer explanation in the second.] }
+          - { label: Second row, values: [Short, Short] }
+
+  - section: case-studies
+    layout: cards
+    header: { kicker: Case studies, title: Result cards }
+    items:
+      - { company: Company One, metric: 10x, metricLabel: A figure the site states, text: The line the figure comes from., link: { label: Read the case study, href: "#" }, category: Category, detail: Detail }
+      - { company: Company Two, metric: 40%, metricLabel: A figure the site states, text: The line the figure comes from., link: { label: Read the case study, href: "#" } }
+      - { company: Company Three, metric: 3M, metricLabel: A figure the site states, text: The line the figure comes from., link: { label: Read the case study, href: "#" } }
+
+  - section: faq
+    layout: narrow
+    header: { kicker: FAQ, title: Narrow and centered, description: A centered 800px column. }
+    items:
+      - { question: A question with an answer?, answer: "The answer, in body text, with **Markdown** and [a link](#)." }
+      - { question: A question without an answer cannot open }
+      - { question: Another question with an answer?, answer: Another answer. }
+
+  - section: cta
+    layout: band
+    title: CTA, band
+    description: One slim line between sections.
+    primary: { label: Primary action, href: "#" }
+    secondary: { label: Secondary action, href: "#" }
+
+  - section: cta
+    layout: centered
+    title: CTA, centered, to close a page
+    description: A closing statement with room around it.
+    primary: { label: Primary action, href: "#" }
+    secondary: { label: Secondary action, href: "#" }

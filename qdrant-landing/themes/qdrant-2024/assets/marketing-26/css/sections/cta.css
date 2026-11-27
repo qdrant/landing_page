@@ -1,0 +1,65 @@
+/* Call to action (partials/marketing-26/sections/cta.html). Values from the kit's web/sections/cta.tsx. */
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-12);
+}
+.cta__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  max-inline-size: 42rem;
+}
+
+/* panel: a framed card, the heading on the left and the actions on the right, from lg. */
+.cta__panel {
+  display: grid;
+  gap: var(--qd-spacing-32);
+  padding: var(--qd-spacing-32);
+  border-radius: var(--radius-2xl);
+
+  @media (width >= 768px) {
+    padding: var(--qd-spacing-48);
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+/* band: one slim line between sections. */
+.cta__band {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+  padding-block: var(--qd-spacing-32);
+
+  @media (width >= 768px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  & .cta__text {
+    gap: var(--qd-spacing-4);
+  }
+}
+
+/* centered: a closing statement with room around it. */
+.cta[data-layout="centered"] .cta__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-spacing-32);
+  text-align: center;
+
+  & .cta__actions {
+    justify-content: center;
+  }
+}
+.cta__statement {
+  max-inline-size: 56rem;
+}
+.cta__description {
+  max-inline-size: 42rem;
+}
