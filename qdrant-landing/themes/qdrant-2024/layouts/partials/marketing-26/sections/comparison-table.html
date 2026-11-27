@@ -1,0 +1,91 @@
+{{- /*
+  comparison-table: a comparison in a real table: hairline rows, the first column the label, values as checks,
+  dashes, or the site's own words. On phones the table scrolls sideways inside its own box; the page never does.
+  Kit: web/sections/comparison-table.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/comparison-table.
+
+  Params:
+    page       Page    required
+    header     map     required { kicker?, title, description?, action? { label, href } }
+    columns    slice   required, maps of { label, icon? (Lucide name, matrix), highlight? bool }
+    groups     slice   required, maps of { title?, rows: [{ label, values: [cell, ...] }] }; a cell is true
+                       (a check), false or null (a dash), a string, or { text, link: { label, href } }
+    layout     string  optional: "plans" (default, the header row sticks from lg), "versus", or "matrix"
+                       (each column with an icon on a tile)
+    rowHeader  string  optional, the label over the first column
+    actions    slice   optional (plans), a button under each column: { label, href } or null
+*/ -}}
+{{- range slice "header" "columns" "groups" }}
+  {{- if not (index $ .) }}{{ errorf "marketing-26/comparison-table: %s is required (page %s)" . $.page.File.Path }}{{ end }}
+{{- end -}}
+{{- $layout := .layout | default "plans" -}}
+{{- if not (in (slice "plans" "versus" "matrix") $layout) }}{{ errorf "marketing-26/comparison-table: layout %q is not plans, versus, or matrix" $layout }}{{ end -}}
+{{- $columns := .columns -}}
+{{- $span := add (len $columns) 1 -}}
+{{- $titleId := printf "%s-title" (urlize .header.title) -}}
+
+<section class="comparison section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner comparison__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict
+          "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    <div class="comparison__scroll web-bleed">
+      <table class="comparison__table">
+        <thead class="comparison__head">
+          <tr>
+            <th scope="col" class="comparison__row-header text-xsmall">{{ .rowHeader }}</th>
+            {{- range $i, $col := $columns }}
+            <th scope="col" class="comparison__column"{{ if $col.highlight }} data-highlight{{ end }}>
+              <span class="comparison__column-label">
+                {{- if and (eq $layout "matrix") $col.icon }}{{ partial "marketing-26/components/icon-tile.html" (dict "icon" $col.icon "index" $i "size" "sm") }}{{ end -}}
+                {{ $col.label }}
+              </span>
+            </th>
+            {{- end }}
+          </tr>
+        </thead>
+        {{- range .groups }}
+        <tbody>
+          {{- with .title }}
+          <tr><th scope="colgroup" colspan="{{ $span }}" class="comparison__group text-xsmall">{{ . }}</th></tr>
+          {{- end }}
+          {{- range .rows }}
+            {{- $values := .values }}
+          <tr class="comparison__row">
+            <th scope="row" class="comparison__label text-small">{{ .label }}</th>
+            {{- range $ci, $col := $columns }}
+              {{- $v := index $values $ci }}
+            <td class="comparison__cell text-small"{{ if $col.highlight }} data-highlight{{ end }}>
+              {{- if eq $v true -}}
+                {{ partial "marketing-26/icon.html" (dict "name" "check" "size" 16 "class" "comparison__check") }}<span class="visually-hidden">Included</span>
+              {{- else if or (eq $v false) (eq $v nil) -}}
+                {{ partial "marketing-26/icon.html" (dict "name" "minus" "size" 16 "class" "comparison__dash") }}<span class="visually-hidden">Not included</span>
+              {{- else if reflect.IsMap $v -}}
+                {{ $v.text }} <a class="web-link comparison__link" href="{{ $v.link.href }}">{{ $v.link.label }}</a>
+              {{- else -}}
+                {{ $v }}
+              {{- end -}}
+            </td>
+            {{- end }}
+          </tr>
+          {{- end }}
+        </tbody>
+        {{- end }}
+        {{- with .actions }}
+        <tfoot>
+          <tr class="comparison__actions">
+            <td></td>
+            {{- range $i, $col := $columns }}
+            <td{{ if $col.highlight }} data-highlight{{ end }}>
+              {{- with index $.actions $i }}{{ partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" (cond (eq $col.highlight true) "primary" "secondary") "size" "sm") }}{{ end -}}
+            </td>
+            {{- end }}
+          </tr>
+        </tfoot>
+        {{- end }}
+      </table>
+    </div>
+  </div>
+</section>

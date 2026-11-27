@@ -27,4 +27,13 @@
   &[data-font="mono"] {
     font-family: var(--qd-font-family-mono);
   }
+  &[data-case="upper"] {
+    text-transform: uppercase;
+  }
+  /* A hero's pills: h-7, px-3, 12px text. */
+  &[data-size="pill"] {
+    block-size: 28px;
+    padding-inline: var(--qd-spacing-12);
+    font-size: var(--qd-font-size-12);
+  }
 }

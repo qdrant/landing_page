@@ -7,7 +7,9 @@
 
        Front matter it reads:
          navbar: { variant: full | minimal, sticky: bool }   both optional
-         footer: { variant: full | minimal }                 optional */ -}}
+         footer: { variant: full | minimal }                 optional
+         journeyTracking: bool   optional, Segment click, scroll, and section-view tracking (js/cjp-tracking.js) */ -}}
+{{- if .Params.journeyTracking }}{{ partial "marketing-26/require-js.html" (dict "page" . "name" "cjp-tracking") }}{{ end -}}
 {{- $navbar := .Params.navbar | default dict -}}
 {{- $footer := .Params.footer | default dict -}}
 <!doctype html>
