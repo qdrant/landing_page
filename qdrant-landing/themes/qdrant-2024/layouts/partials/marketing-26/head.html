@@ -1,0 +1,33 @@
+{{- /* The <head> of a marketing-26 page. Written for this design: it calls nothing from partials/marketing/.
+       Part-neutral partials it shares with the rest of the site: common/seo_schema (description, Open Graph,
+       structured data), common/analytics/head (HubSpot forms, which the footer's newsletter uses), and the
+       shortcode assets in css.html. */ -}}
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {{ partial "marketing-26/theme-init.html" . }}
+
+  {{- /* Same rule as the rest of the site: no " - Qdrant" suffix when the title already says Qdrant. */}}
+  <title>{{ if findRE `(?i)qdrant` .Title }}{{ .Title }}{{ else }}{{ .Title }} - Qdrant{{ end }}</title>
+
+  <link rel="icon" href="/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+  <link rel="manifest" href="/favicon/site.webmanifest" />
+  <meta name="apple-mobile-web-app-title" content="Qdrant" />
+
+  {{ partial "marketing-26/css.html" . }}
+  {{- /* After the stylesheet, so these @font-face rules come last and win over the kit's (css.html). */}}
+  {{ partial "marketing-26/fonts.html" . }}
+
+  {{ with .OutputFormats.Get "Markdown" }}
+    <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Page.Title }}" />
+  {{ end }}
+  {{ if .Params.noindex }}
+    <meta name="robots" content="noindex" />
+  {{ end }}
+
+  {{ partial "common/seo_schema.html" . }}
+  {{ partial "common/analytics/head.html" . }}
+</head>

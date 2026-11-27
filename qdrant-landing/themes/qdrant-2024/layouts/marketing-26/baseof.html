@@ -1,0 +1,26 @@
+{{- /* The page shell of the marketing-26 design. A section opts in with type: marketing-26/<section> in its
+       _index.md, and the same under cascade (see the marketing-26-page skill).
+
+       data-web: the website's surfaces, lines, and type from the kit's web.css. data-context="marketing":
+       the design system's accent becomes amaranth. data-theme is set by theme-init.html before the first
+       paint; the page is all one theme.
+
+       Front matter it reads:
+         navbar: { variant: full | minimal, sticky: bool }   both optional
+         footer: { variant: full | minimal }                 optional */ -}}
+{{- $navbar := .Params.navbar | default dict -}}
+{{- $footer := .Params.footer | default dict -}}
+<!doctype html>
+<html lang="en" data-web data-context="marketing">
+  {{ partial "marketing-26/head.html" . }}
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {{ partial "marketing-26/sections/navbar.html" (dict "page" . "variant" ($navbar.variant | default "full") "sticky" ($navbar.sticky | default false)) }}
+    <main id="main" class="page-main" tabindex="-1">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "marketing-26/sections/footer.html" (dict "page" . "variant" ($footer.variant | default "full")) }}
+    {{ partial "common/analytics/body.html" . }}
+    {{ partial "marketing-26/scripts.html" . }}
+  </body>
+</html>

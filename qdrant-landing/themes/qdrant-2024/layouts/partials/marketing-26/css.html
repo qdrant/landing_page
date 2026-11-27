@@ -1,0 +1,16 @@
+{{- /* The marketing-26 stylesheet: one file, built from assets/marketing-26/css/main.css with css.Build
+       (esbuild), which resolves the @imports, including the brand kit's files mounted under
+       assets/brand-kit/ (config.toml). Then the stylesheets of the shortcodes on this page, if any.
+
+       The kit's typography.css imports its fonts.css, whose @font-face rules point at 1.4 MB TTF files. The
+       "empty" loader for .ttf leaves those rules with an empty url(), which browsers drop, and copies no TTF.
+       fonts.html declares the woff2 subsets instead, after this stylesheet. */ -}}
+{{- $opts := dict
+      "minify" (not hugo.IsServer)
+      "sourceMap" (cond hugo.IsServer "linked" "none")
+      "loaders" (dict ".ttf" "empty")
+-}}
+{{- with resources.Get "marketing-26/css/main.css" | css.Build $opts | fingerprint "sha512" }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" />
+{{- end }}
+{{ partial "common/shortcode-assets/css.html" . }}
