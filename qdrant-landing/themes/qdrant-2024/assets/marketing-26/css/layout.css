@@ -1,0 +1,92 @@
+/* Sections and the page's lines. Mirrors the kit's web/lib/section.tsx: the theme and surface, the
+   vertical padding, the side padding (24px on phones, 40px from md), the centered container, and the
+   website's lines from web.css (.web-seam, .web-rails, .web-node, .web-star). */
+.section {
+  position: relative;
+  overflow-x: clip;
+  background: var(--background);
+  color: var(--foreground);
+  padding-inline: var(--qd-spacing-24);
+
+  @media (width >= 768px) {
+    padding-inline: var(--qd-spacing-40);
+  }
+
+  /* 80px on phones, 120px from lg. */
+  &[data-spacing="default"] {
+    padding-block: var(--qd-layout-section-padding-min);
+
+    @media (width >= 1024px) {
+      padding-block: var(--qd-layout-section-padding-max);
+    }
+  }
+  /* 80px at every size: CTAs inside a page, logo strips, stats, the footer. */
+  &[data-spacing="compact"] {
+    padding-block: var(--qd-layout-section-padding-min);
+  }
+}
+
+.section__inner {
+  position: relative;
+  margin-inline: auto;
+  inline-size: 100%;
+  max-inline-size: var(--qd-layout-content-width);
+
+  &[data-width="narrow"] {
+    max-inline-size: var(--qd-layout-narrow-content);
+  }
+  &[data-width="full"] {
+    max-inline-size: none;
+  }
+}
+
+/* The rails: a hairline down each side, 24px outside the 1200px container (web.css draws the line). */
+.section__rails {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  max-inline-size: calc(var(--qd-layout-content-width) + 2 * var(--qd-spacing-24));
+  pointer-events: none;
+
+  @media (width >= 768px) {
+    inset-inline: var(--qd-spacing-16);
+  }
+}
+/* The junctions where the seam meets the rails (the kit's Junction: 11 by 11px, centered on the crossing). */
+.section__junction {
+  display: block;
+  inline-size: 11px;
+  block-size: 11px;
+  overflow: visible;
+
+  &[data-side="start"] {
+    inset-inline-start: -6px;
+  }
+  &[data-side="end"] {
+    inset-inline-end: -6px;
+  }
+}
+
+/* Our page puts the navbar in <header> and the sections in <main>, so the kit's sibling rules for the section
+   right under the navbar (.web-navbar + .web-seam in web.css) never match. These repeat them for the first
+   section of <main>: no seam of its own (the navbar's bottom line is it), rails that start 1px higher to meet
+   that line, and junctions with only their lower corners. */
+.page-main > .web-seam:first-child {
+  border-block-start-color: transparent;
+
+  & > .web-rails {
+    inset-block-start: -1px;
+  }
+  & > .web-rails > .web-node {
+    display: block;
+  }
+  & > .web-rails > .web-star .web-star-up {
+    display: none;
+  }
+}
+/* The footer follows <main>, not a section, so web.css hides its junctions' upper corners. Show them when
+   the last section of <main> has rails coming down to meet them. */
+.page-main:has(> .web-seam:last-child > .web-rails) + .web-seam > .web-rails > .web-star .web-star-up {
+  display: revert;
+}

@@ -1,0 +1,17 @@
+{{- /* The marketing-26 catalog: every component and section in every variant, for building and visual checks
+       (layouts/marketing-26/catalog/single.html). It exists only outside production: under hugo serve, and on
+       Netlify deploy previews, where HUGO_ENV=staging (netlify.toml) sets Hugo's environment. A production
+       build gets no page from this adapter. Not listed anywhere, not in the sitemap, no Markdown output,
+       noindex. */ -}}
+{{- if not hugo.IsProduction }}
+  {{- .AddPage (dict
+      "path" "catalog"
+      "kind" "page"
+      "title" "marketing-26 catalog"
+      "type" "marketing-26/catalog"
+      "outputs" (slice "html")
+      "sitemap" (dict "disable" true)
+      "build" (dict "list" "never" "render" "always")
+      "params" (dict "noindex" true "sitemapExclude" true)
+  ) }}
+{{- end }}

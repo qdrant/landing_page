@@ -1,0 +1,48 @@
+{{- /*
+  button: the design system's Button. A link when it has href (every call to action is a link styled as a
+  button), otherwise a <button>.
+  Kit: design-system/components/ui/button.tsx and web/lib/link-button.tsx.
+
+  Params:
+    label     string  required (for an icon-only button, the accessible name)
+    href      string  optional; without it, a <button type="button">
+    variant   string  optional: "primary" (default), "secondary", "ghost", or "outline"
+    size      string  optional: "default", "sm", "lg", "icon", or "icon-sm"
+    icon      string  optional, a Lucide name; the only content of an icon-only size
+    iconEnd   bool    optional, puts the icon after the label
+    class     string  optional, extra classes
+    attrs     map     optional, extra attributes, for example (dict "popovertarget" "navbar-sheet")
+
+  Example:
+    {{ partial "marketing-26/components/button.html" (dict "label" "Start Free" "href" "https://cloud.qdrant.io/signup" "size" "sm") }}
+*/ -}}
+{{- if not .label }}{{ errorf "marketing-26/button: label is required" }}{{ end -}}
+{{- $variant := .variant | default "primary" -}}
+{{- if not (in (slice "primary" "secondary" "ghost" "outline") $variant) }}
+  {{- errorf "marketing-26/button: variant %q is not primary, secondary, ghost, or outline" $variant }}
+{{- end -}}
+{{- $size := .size | default "default" -}}
+{{- if not (in (slice "default" "sm" "lg" "icon" "icon-sm") $size) }}
+  {{- errorf "marketing-26/button: size %q is not default, sm, lg, icon, or icon-sm" $size }}
+{{- end -}}
+{{- $iconOnly := hasPrefix $size "icon" -}}
+{{- if and $iconOnly (not .icon) }}{{ errorf "marketing-26/button: size %q needs an icon (%s)" $size .label }}{{ end -}}
+{{- $iconSize := cond (eq $size "sm") 14 16 -}}
+{{- $iconSize = cond (eq $size "icon-sm") 12 $iconSize -}}
+{{- $tag := cond (isset . "href") "a" "button" -}}
+{{- /* html/template cannot take a tag name from a variable, so the content is built once and the two tags
+       are written out. */ -}}
+{{- $icon := "" -}}
+{{- with .icon }}{{ $icon = partial "marketing-26/icon.html" (dict "name" . "size" $iconSize) }}{{ end -}}
+{{- $label := cond $iconOnly "" (printf "<span>%s</span>" (htmlEscape .label)) -}}
+{{- $content := cond (.iconEnd | default false) (printf "%s%s" $label $icon) (printf "%s%s" $icon $label) -}}
+{{- $class := printf "button%s" (cond (isset . "class") (printf " %s" .class) "") -}}
+{{- if eq $tag "a" -}}
+<a class="{{ $class }}" data-variant="{{ $variant }}" data-size="{{ $size }}" href="{{ .href }}"
+  {{- if $iconOnly }} aria-label="{{ .label }}"{{ end }}
+  {{- range $k, $v := .attrs }} {{ printf "%s=%q" $k (string $v) | safeHTMLAttr }}{{ end }}>{{ $content | safeHTML }}</a>
+{{- else -}}
+<button class="{{ $class }}" data-variant="{{ $variant }}" data-size="{{ $size }}" type="button"
+  {{- if $iconOnly }} aria-label="{{ .label }}"{{ end }}
+  {{- range $k, $v := .attrs }} {{ printf "%s=%q" $k (string $v) | safeHTMLAttr }}{{ end }}>{{ $content | safeHTML }}</button>
+{{- end -}}

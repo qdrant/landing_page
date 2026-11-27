@@ -1,0 +1,25 @@
+/* Lucide icons from partials/marketing-26/icon.html. Their line width (1, 1.5, or 2px by size) comes from
+   web.css ([data-web] svg.lucide), which makes each icon a size container. Color is currentColor. */
+.icon {
+  flex-shrink: 0;
+}
+
+/* An icon on a tinted tile (the kit's IconTile, web/lib/tone.tsx). web.css gives .web-icon-tile its tint, edge,
+   and icon color from the .web-tone-* family on the same element. */
+.icon-tile {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--icon-tile-size, 40px);
+  block-size: var(--icon-tile-size, 40px);
+  border-radius: var(--qd-radius-sm);
+
+  &[data-size="sm"] {
+    --icon-tile-size: 32px;
+    border-radius: var(--radius-md);
+  }
+  &[data-size="lg"] {
+    --icon-tile-size: 48px;
+    border-radius: var(--radius-xl);
+  }
+}

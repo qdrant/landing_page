@@ -1,0 +1,135 @@
+{{- /*
+  navbar: the site's top menu. Kit: web/sections/navbar.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/navbar. Rendered by the baseof, not listed in `sections:`.
+  Copy and links: data/marketing-26/site.yaml (navbar).
+
+  From lg, each menu opens a panel of columns, centered under the whole bar: a mono group label over items
+  with a bare, neutral Lucide icon and an optional tag. A group with `feature` shows its items on icon tiles
+  with descriptions. A menu's `highlight` is a tile at the top of its group's column. Below lg, the menus
+  fold into a sheet (a popover) with one accordion per menu.
+
+  Behavior: <qd-mega-menu> (js/navbar.js) opens panels on click and hover, closes them on Escape, outside
+  click, or focus leaving, and keeps aria-expanded in step. Without JS the panels open on hover and focus
+  (CSS), and the sheet works without JS (popover).
+
+  Left out from the kit for now: the featured card (no variant uses it yet), the products' hexagon marks
+  (exploring; Lucide icons on tiles instead), and the highlight tile's Pixel drift pattern (exploring).
+
+  Params:
+    page     Page    required
+    variant  string  optional: "full" (default) or "minimal" (the logo, Log in, and Start Free, for landing pages)
+    sticky   bool    optional: stays at the top while the page scrolls
+*/ -}}
+{{- if not .page }}{{ errorf "marketing-26/navbar: page is required" }}{{ end -}}
+{{- $data := (index hugo.Data "marketing-26").site.navbar -}}
+{{- $variant := .variant | default "full" -}}
+{{- if not (in (slice "full" "minimal") $variant) }}{{ errorf "marketing-26/navbar: variant %q is not full or minimal" $variant }}{{ end -}}
+{{- $full := eq $variant "full" -}}
+{{- $menus := where $data.menus "hidden" "!=" true -}}
+{{- if $full }}{{ partial "marketing-26/require-js.html" (dict "page" .page "name" "navbar") }}{{ end -}}
+
+<header class="section web-navbar navbar" data-variant="{{ $variant }}"{{ if .sticky }} data-sticky{{ end }}>
+  <div class="section__inner navbar__bar">
+    <a class="navbar__home" href="/" aria-label="Qdrant home">
+      {{- partial "marketing-26/components/logo.html" (dict "height" "28px") -}}
+    </a>
+
+    {{- if $full }}
+    <qd-mega-menu class="navbar__menus">
+      <nav class="navbar__nav" aria-label="Main">
+        <ul class="navbar__list">
+          {{- range $i, $menu := $menus }}
+            {{- if $menu.groups }}
+              {{- $panelId := printf "navbar-panel-%s" (urlize $menu.label) }}
+          <li class="navbar__item">
+            <button class="navbar__trigger" type="button" aria-expanded="false" aria-controls="{{ $panelId }}">
+              {{- $menu.label -}}
+              {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 12 "class" "navbar__chevron") -}}
+            </button>
+            <div class="navbar__panel" id="{{ $panelId }}">
+              {{- partial "marketing-26/lib/navbar-panel.html" $menu }}
+            </div>
+          </li>
+            {{- else }}
+          <li class="navbar__item">
+            <a class="navbar__trigger" href="{{ $menu.href }}"{{ if eq $menu.href $.page.RelPermalink }} aria-current="page"{{ end }}>{{ $menu.label }}</a>
+          </li>
+            {{- end }}
+          {{- end }}
+        </ul>
+      </nav>
+    </qd-mega-menu>
+    {{- end }}
+
+    <div class="navbar__actions">
+      {{- with $data.login }}
+        {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "ghost" "size" "sm" "class" "navbar__action" "attrs" (dict "data-show-from" "sm")) }}
+      {{- end }}
+      {{- if $full }}
+        {{- with $data.contact }}
+          {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary" "size" "sm" "class" "navbar__action" "attrs" (dict "data-show-from" "md")) }}
+        {{- end }}
+      {{- end }}
+      {{- with $data.start }}
+        {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "size" "sm" "class" "navbar__action") }}
+      {{- end }}
+      {{- if $full }}
+        {{- partial "marketing-26/components/button.html" (dict "label" "Open the menu" "variant" "ghost" "size" "icon-sm" "icon" "menu" "class" "navbar__sheet-trigger" "attrs" (dict "popovertarget" "navbar-sheet")) }}
+      {{- end }}
+    </div>
+  </div>
+
+  {{- if $full }}
+  {{- /* The phone menu: a sheet from the inline end, as a popover, so it opens, closes on Escape or a click
+         outside, and returns focus without JS. */}}
+  <div class="navbar__sheet" id="navbar-sheet" popover aria-label="Menu">
+    <div class="navbar__sheet-header">
+      {{- partial "marketing-26/components/button.html" (dict "label" "Close the menu" "variant" "ghost" "size" "icon-sm" "icon" "x" "attrs" (dict "popovertarget" "navbar-sheet" "popovertargetaction" "hide")) }}
+    </div>
+    <nav aria-label="Main">
+      <ul class="navbar__sheet-list">
+        {{- range $menus }}
+        <li>
+          {{- if .groups }}
+          <details class="navbar__sheet-menu" name="navbar-sheet-menu">
+            <summary class="navbar__sheet-summary">
+              {{- .label -}}
+              {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 16 "class" "navbar__sheet-chevron") -}}
+            </summary>
+            <div class="navbar__sheet-groups">
+              {{- range .groups }}
+              <div class="navbar__sheet-group">
+                {{- with .title }}<p class="navbar__group-label">{{ . }}</p>{{ end }}
+                <ul class="navbar__sheet-links">
+                  {{- range .items }}
+                  <li>
+                    <a class="navbar__sheet-link" href="{{ .href }}">
+                      {{- partial "marketing-26/icon.html" (dict "name" .icon "size" 16 "class" "navbar__link-icon") -}}
+                      <span class="navbar__link-label">{{ .label }}</span>
+                      {{- with .tag }}{{ partial "marketing-26/components/badge.html" (dict "label" . "mono" true) }}{{ end -}}
+                    </a>
+                  </li>
+                  {{- end }}
+                </ul>
+              </div>
+              {{- end }}
+            </div>
+          </details>
+          {{- else }}
+          <a class="navbar__sheet-summary" href="{{ .href }}">{{ .label }}</a>
+          {{- end }}
+        </li>
+        {{- end }}
+      </ul>
+    </nav>
+    <div class="navbar__sheet-actions">
+      {{- with $data.contact }}
+        {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary") }}
+      {{- end }}
+      {{- with $data.login }}
+        {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "ghost") }}
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+</header>

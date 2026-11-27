@@ -1,0 +1,156 @@
+# The navbar and footer of marketing-26 pages.
+#
+# Copy comes from the brand kit's web/content/site.ts (qdrant-brand-kit, pinned in
+# themes/qdrant-2024/package.hugo.json), word for word, so a kit update can be diffed against it. Icons
+# are Lucide names in kebab case (the kit writes them in PascalCase for lucide-react: ShieldCheck is
+# shield-check). Additions that are not in the kit are marked.
+
+navbar:
+  menus:
+    - label: Products
+      groups:
+        - title: Deploy
+          # The menu's special section: items on icon tiles, with descriptions.
+          feature: true
+          items:
+            - label: Qdrant Vector Search Engine
+              href: /qdrant-vector-database/
+              icon: database
+              description: Efficient, Scalable, Fast.
+            - label: Qdrant Managed Cloud
+              href: /cloud/
+              icon: cloud
+              description: Fully managed with high availability and auto-sharding on AWS, GCP, or Azure.
+            - label: Qdrant Hybrid Cloud
+              href: /hybrid-cloud/
+              icon: layers
+              description: Bring your own Kubernetes with decoupled control and data planes.
+            - label: Qdrant Private Cloud
+              href: /private-cloud/
+              icon: shield-check
+              description: Maximum control with air-gapped, compliant deployments.
+            - label: Qdrant Edge
+              href: /edge/
+              tag: Beta
+              icon: cpu
+              description: Lightweight, low-latency vector search close to where data is generated.
+            - label: Qdrant Serverless
+              href: /serverless/
+              tag: Waitlist
+              icon: zap
+              description: Serverless vector search removes the cluster from the equation.
+    - label: Solutions
+      # Hidden for now (design lead, 2026-11-23). Kept so the copy stays in one place.
+      hidden: true
+      groups:
+        - title: Use Cases
+          items:
+            - { label: RAG, href: /rag/, icon: book-open }
+            - { label: Recommendation Systems, href: /recommendations/, icon: thumbs-up }
+            - { label: Advanced Search, href: /advanced-search/, icon: search }
+            - { label: Data Analysis & Anomaly Detection, href: /data-analysis-anomaly-detection/, icon: chart-scatter }
+            - { label: AI Agents, href: /ai-agents/, icon: bot }
+        - title: Industries
+          items:
+            - { label: E-commerce, href: /e-commerce/, icon: shopping-cart }
+            - { label: Legal Tech, href: /legal-tech/, icon: scale }
+            - { label: Hospitality & Travel, href: /hospitality-and-travel/, icon: plane }
+            - { label: HR Tech, href: /hr-tech/, icon: users }
+            - { label: Healthcare Tech, href: /healthcare/, icon: heart-pulse }
+    - label: Developers
+      # Shown as a tile at the top of its group's column (design lead, 2026-11-25).
+      highlight: { label: Documentation, href: /documentation/ }
+      groups:
+        - title: Build
+          items:
+            - { label: Documentation, href: /documentation/, icon: file-text }
+            - { label: API Reference, href: "https://api.qdrant.tech/api-reference", icon: braces }
+            - { label: GitHub, href: "https://github.com/qdrant/qdrant", icon: git-branch }
+            - { label: Blog, href: /blog/, icon: newspaper }
+        - title: Learn
+          items:
+            - { label: Guides, href: /documentation/guides/, icon: compass }
+            - { label: Articles, href: /articles/, icon: book-open-text }
+            - { label: Courses, href: /course/, icon: graduation-cap }
+            - { label: Tutorials, href: /learn/examples/, icon: square-terminal }
+        - title: Join
+          items:
+            - { label: Community, href: /community/, icon: messages-square }
+            - { label: Events, href: /events/, icon: calendar-days }
+            - { label: Qdrant Stars, href: /stars/, icon: star }
+            - { label: Startup Program, href: /qdrant-for-startups/, icon: rocket }
+    - label: Resources
+      groups:
+        - title: Implement
+          items:
+            - { label: Partners, href: /partners/, icon: handshake }
+            - { label: Services, href: /services/, icon: wrench }
+            - { label: Integrations, href: /integrations/, icon: puzzle }
+            - { label: Migration, href: /documentation/migration-guidance/, icon: arrow-right-left }
+        - title: Trust
+          items:
+            - { label: Security, href: /security/, icon: lock }
+            - { label: Trust Center, href: "https://qdrant.to/trust-center", icon: badge-check }
+            - { label: Bug Bounty, href: /security/bug-bounty-program/, icon: bug }
+    - label: Pricing
+      href: /pricing/
+  login: { label: Log in, href: "https://cloud.qdrant.io/login" }
+  contact: { label: Contact Us, href: /contact-us/ }
+  start: { label: Start Free, href: "https://cloud.qdrant.io/signup" }
+
+footer:
+  tagline: High-Performance Vector Search
+  columns:
+    - title: Product
+      links:
+        - { label: Qdrant Vector Search Engine, href: /qdrant-vector-database/ }
+        - { label: Qdrant Managed Cloud, href: /cloud/ }
+        - { label: Qdrant Hybrid Cloud, href: /hybrid-cloud/ }
+        - { label: Qdrant Edge (Beta), href: /edge/ }
+        - { label: Qdrant Serverless (Waitlist), href: /serverless/ }
+    - title: Developers
+      links:
+        - { label: Documentation, href: /documentation/ }
+        - { label: API Reference, href: "https://api.qdrant.tech/api-reference" }
+        - { label: GitHub, href: "https://github.com/qdrant/qdrant" }
+        - { label: Learn, href: /learn/ }
+        - { label: Status Page, href: "https://status.qdrant.io/" }
+    - title: Community
+      links:
+        - { label: Community, href: /community/ }
+        - { label: Blog, href: /blog/ }
+        - { label: Events, href: /events/ }
+        - { label: Qdrant Stars, href: /stars/ }
+        - { label: Startup Program, href: /qdrant-for-startups/ }
+    - title: Company
+      links:
+        - { label: About Us, href: /about-us/ }
+        - { label: Customers, href: /customers/ }
+        - { label: Partners, href: /partners/ }
+        - { label: Services, href: /services/ }
+        - { label: Careers, href: "https://qdrant.to/jobs" }
+  # The social marks in the kit's web/assets/social. The kit only confirms GitHub's link; the others come
+  # from this site's config.toml params (not in the kit).
+  social:
+    - { name: GitHub, file: github, href: "https://github.com/qdrant/qdrant", width: 20px, height: 19.5px }
+    - { name: LinkedIn, file: linkedin, href: "https://qdrant.to/linkedin", width: 18.75px, height: 18.75px }
+    - { name: X, file: x, href: "https://qdrant.to/twitter", width: 19.3px, height: 17.5px }
+    - { name: Discord, file: discord, href: "https://qdrant.to/discord", width: 20px, height: 20px }
+    - { name: YouTube, file: youtube, href: "https://www.youtube.com/channel/UC6ftm8PwH1RU_LM1jwG0LQA", width: 20px, height: 14.2px }
+  badges:
+    - { name: SOC 2, file: soc-2 }
+    - { name: GDPR, file: gdpr }
+    - { name: HIPAA, file: hipaa }
+  newsletter:
+    title: Sign up for Qdrant updates
+    description: We'll occasionally send you best practices for using vector data and similarity search, as well as product news.
+    # Not in the kit: the HubSpot form behind it, the one the current footer uses.
+    hubspot: { region: eu1, portalId: "139603372", formId: 049d96c6-ef65-4e41-ba69-a3335b9334cf }
+  # The kit lists the labels; the targets are this site's legal pages. Cookie Consent opens the consent banner.
+  legal:
+    - { label: Terms, href: /legal/terms_and_conditions/ }
+    - { label: Privacy Policy, href: /legal/privacy-policy/ }
+    - { label: Impressum, href: /legal/impressum/ }
+    - { label: Recruitment Privacy Policy, href: /legal/recruitment-privacy-policy/ }
+    - { label: Cookie Consent, action: cookie-consent }
+  copyright: Qdrant.

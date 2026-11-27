@@ -1,0 +1,473 @@
+/* The navbar (partials/marketing-26/sections/navbar.html). Values from the kit's web/sections/navbar.tsx and
+   design-system/components/ui/navigation-menu.tsx. Every link and button in the bar is 14px. */
+.navbar {
+  --button-font-size: var(--text-sm);
+  /* The kit's Section clips sideways; the navbar lets its panels overflow below it. */
+  overflow: visible;
+  z-index: 40;
+  border-block-end: 1px solid var(--web-line);
+
+  &[data-sticky] {
+    position: sticky;
+    inset-block-start: 0;
+    background: color-mix(in oklab, var(--background) 85%, transparent);
+    backdrop-filter: blur(12px);
+  }
+}
+/* For scroll-padding (base.css): anchors stop under a sticky navbar. */
+:root:has(.navbar[data-sticky]) {
+  --navbar-height: 64px;
+
+  @media (width >= 1024px) {
+    --navbar-height: 72px;
+  }
+}
+
+/* From lg the full bar is three columns, the logo's and the actions' always the same width, so the menus sit at
+   the center of the page (design lead, 2026-11-23). */
+.navbar__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-24);
+  block-size: 64px;
+
+  @media (width >= 1024px) {
+    block-size: 72px;
+
+    .navbar[data-variant="full"] & {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+  }
+}
+.navbar__home {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-self: start;
+}
+.navbar__menus {
+  display: contents;
+}
+.navbar__nav {
+  display: none;
+
+  @media (width >= 1024px) {
+    display: flex;
+  }
+}
+.navbar__list {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+}
+
+/* A menu trigger, or Pricing as a plain link in the same look. */
+.navbar__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 36px;
+  padding: var(--qd-spacing-8) var(--qd-spacing-12);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.625;
+  white-space: nowrap;
+  transition: background-color 150ms var(--default-transition-timing-function);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--muted);
+  }
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+  &[aria-expanded="true"] {
+    background: color-mix(in oklab, var(--muted) 50%, transparent);
+
+    &:hover {
+      background: var(--muted);
+    }
+  }
+}
+.navbar__chevron {
+  position: relative;
+  inset-block-start: 1px;
+  margin-inline-start: var(--qd-spacing-4);
+  transition: rotate 300ms;
+
+  [aria-expanded="true"] > & {
+    rotate: 180deg;
+  }
+}
+
+/* A panel opens centered under the whole bar, whichever menu opened it (design lead, 2026-11-23), 8px below it,
+   with the tray's double border: the outer frame and its 6px band, and the panel inside with its own line. */
+.navbar__panel {
+  display: none;
+  position: absolute;
+  inset-block-start: calc(100% + var(--qd-spacing-8));
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  z-index: 50;
+  max-inline-size: calc(100vw - 2 * var(--qd-spacing-16));
+  padding: 6px;
+  border-radius: calc(var(--radius-xl) + 6px);
+  background: linear-gradient(var(--web-tray), var(--web-tray)), var(--popover);
+  box-shadow:
+    0 0 0 1px var(--web-line),
+    0 1px 3px 0 rgb(0 0 0 / 0.1),
+    0 1px 2px -1px rgb(0 0 0 / 0.1);
+  color: var(--popover-foreground);
+
+  /* Bridges the gap to the bar, so the pointer can travel from a trigger to its panel. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: -10px;
+    block-size: 10px;
+  }
+}
+/* Without JS: open on hover and on focus inside. With JS (qd-mega-menu sets data-enhanced), only when open. */
+qd-mega-menu:not([data-enhanced]) .navbar__item:is(:hover, :focus-within) > .navbar__panel,
+.navbar__item[data-open] > .navbar__panel {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) {
+    .navbar__panel {
+      opacity: 0;
+      scale: 0.97;
+      transition:
+        opacity 150ms var(--default-transition-timing-function),
+        scale 150ms var(--default-transition-timing-function),
+        display 150ms allow-discrete;
+    }
+    qd-mega-menu:not([data-enhanced]) .navbar__item:is(:hover, :focus-within) > .navbar__panel,
+    .navbar__item[data-open] > .navbar__panel {
+      opacity: 1;
+      scale: 1;
+
+      @starting-style {
+        opacity: 0;
+        scale: 0.97;
+      }
+    }
+  }
+}
+
+.navbar__panel-inner {
+  display: flex;
+  gap: var(--qd-spacing-8);
+  padding: var(--qd-spacing-8);
+  border: 1px solid var(--web-line);
+  border-radius: var(--radius-xl);
+  background: var(--popover);
+}
+.navbar__groups {
+  display: flex;
+}
+/* The same 12px between a row's hover and the line beside it, inside and at the panel's edges. */
+.navbar__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+  padding: var(--qd-spacing-12);
+
+  & + & {
+    border-inline-start: 1px solid var(--web-line);
+  }
+  &:first-child {
+    padding-inline-start: var(--qd-spacing-4);
+  }
+  &:last-child {
+    padding-inline-end: var(--qd-spacing-4);
+  }
+}
+.navbar__group-label {
+  padding-inline: var(--qd-spacing-12);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.navbar__columns {
+  display: flex;
+  gap: var(--qd-spacing-8);
+}
+.navbar__column {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 14rem;
+}
+
+/* An item: its icon, bare and neutral, turning to the text color on hover; its label; an optional tag. */
+.navbar__link,
+.navbar__feature,
+.navbar__highlight-link {
+  display: flex;
+  border-radius: var(--radius-md);
+  color: var(--foreground);
+  transition: background-color 150ms var(--default-transition-timing-function), color 150ms;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+}
+.navbar__link,
+.navbar__feature {
+  &:hover,
+  &:focus-visible {
+    background: var(--muted);
+  }
+}
+.navbar__link {
+  align-items: center;
+  gap: var(--qd-spacing-12);
+  padding: var(--qd-spacing-12);
+  font-size: var(--text-sm);
+  line-height: 1.625;
+}
+.navbar__link-icon {
+  color: var(--muted-foreground);
+  transition: color 150ms;
+
+  :is(.navbar__link, .navbar__sheet-link):is(:hover, :focus-visible) > & {
+    color: var(--foreground);
+  }
+}
+.navbar__link-label {
+  flex: 1;
+  white-space: nowrap;
+}
+
+/* The menu's special section (design lead, 2026-11-24): two columns of 22rem, filled column by column, so the rows
+   line up across columns however long a description is. */
+.navbar__features {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(2, 22rem);
+  grid-template-rows: repeat(var(--rows, 3), auto);
+  column-gap: var(--qd-spacing-8);
+  row-gap: 2px;
+
+  & > li {
+    display: flex;
+  }
+}
+.navbar__feature {
+  inline-size: 100%;
+  align-items: flex-start;
+  gap: var(--qd-spacing-16);
+  padding: var(--qd-spacing-12);
+}
+.navbar__feature-text {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+  padding-block-start: 2px;
+}
+.navbar__feature-label {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  font-size: var(--qd-font-size-15);
+  line-height: 1.375;
+  font-weight: var(--font-weight-medium);
+}
+.navbar__feature-description {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-13);
+  line-height: 1.375;
+}
+
+/* A menu's highlight (design lead, 2026-11-24): the item as a compact tile at the top of its group's column, a
+   simple plate with a much quieter edge than a card's, whose label and arrow turn indigo on hover. */
+.navbar__highlight {
+  display: flex;
+  flex-shrink: 0;
+  block-size: 44px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border-color: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+.navbar__highlight-link {
+  inline-size: 100%;
+  align-items: center;
+  gap: 6px;
+  padding: var(--qd-spacing-12);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+
+  &:is(:hover, :focus-visible) {
+    background: var(--muted);
+    color: var(--web-link);
+  }
+}
+.navbar__highlight-icon {
+  inline-size: 1em;
+  block-size: 1em;
+  color: var(--muted-foreground);
+  transition: color 150ms;
+
+  .navbar__highlight-link:is(:hover, :focus-visible) > & {
+    color: var(--web-link);
+  }
+}
+
+/* The actions: Log in from sm, Contact Us from md, Start Free always; the sheet's trigger below lg. */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  margin-inline-start: auto;
+  justify-self: end;
+}
+.navbar__action[data-show-from] {
+  display: none;
+}
+@media (width >= 640px) {
+  .navbar__action[data-show-from="sm"] {
+    display: inline-flex;
+  }
+}
+@media (width >= 768px) {
+  .navbar__action[data-show-from="md"] {
+    display: inline-flex;
+  }
+}
+.navbar__sheet-trigger {
+  @media (width >= 1024px) {
+    display: none;
+  }
+}
+
+/* The phone menu: a sheet from the inline end, full width up to 24rem, over the page's glass. */
+.navbar__sheet {
+  margin: 0;
+  inset: 0 0 0 auto;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: 100dvh;
+  max-block-size: none;
+  overflow-y: auto;
+  padding: var(--qd-spacing-24);
+  border: 0;
+  border-inline-start: 1px solid var(--border);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: var(--text-sm);
+
+  @media (width >= 640px) {
+    max-inline-size: 24rem;
+  }
+  &:popover-open {
+    display: flex;
+    flex-direction: column;
+  }
+  &::backdrop {
+    background: var(--qd-ui-overlay);
+    backdrop-filter: blur(var(--qd-ui-overlay-blur));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) {
+    .navbar__sheet {
+      opacity: 0;
+      translate: 2.5rem 0;
+      transition:
+        opacity 200ms ease-in-out,
+        translate 200ms ease-in-out,
+        overlay 200ms allow-discrete,
+        display 200ms allow-discrete;
+
+      &:popover-open {
+        opacity: 1;
+        translate: 0 0;
+
+        @starting-style {
+          opacity: 0;
+          translate: 2.5rem 0;
+        }
+      }
+    }
+  }
+}
+.navbar__sheet-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: var(--qd-spacing-16);
+}
+.navbar__sheet-list > li + li {
+  border-block-start: 1px solid var(--qd-ui-divider-color);
+}
+.navbar__sheet-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-24);
+  padding: var(--qd-spacing-8);
+  border-radius: var(--radius-md);
+  font-size: var(--qd-font-size-16);
+  font-weight: var(--font-weight-medium);
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+  &:hover {
+    text-decoration: underline;
+  }
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+}
+.navbar__sheet-chevron {
+  color: var(--muted-foreground);
+  transition: rotate 200ms;
+
+  [open] > .navbar__sheet-summary > & {
+    rotate: 180deg;
+  }
+}
+.navbar__sheet-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  padding: 0 var(--qd-spacing-8) var(--qd-spacing-16);
+
+  & .navbar__group-label {
+    padding-inline: 0;
+  }
+}
+.navbar__sheet-group,
+.navbar__sheet-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+}
+.navbar__sheet-link {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+  padding-block: 6px;
+  border-radius: var(--radius-md);
+
+  &:hover {
+    color: var(--foreground);
+  }
+}
+.navbar__sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+  margin-block-start: var(--qd-spacing-32);
+}

@@ -1,0 +1,19 @@
+{{- /* Sets data-theme on <html> before the first paint, so the page never flashes the wrong theme. The one
+       inline script marketing-26 allows. It must run before the stylesheet and any other script.
+
+       Order: the reader's saved choice ("light" or "dark" in localStorage under "theme", the key the
+       documentation's theme switch writes, so a choice carries across the site), then the OS setting, then
+       dark. A saved "auto" follows the OS. Without JS, or if storage is blocked, the page is dark: :root is
+       dark in the kit's colors.css. */ -}}
+<script>
+  (function () {
+    var theme;
+    try {
+      theme = localStorage.getItem('theme');
+    } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') {
+      theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>

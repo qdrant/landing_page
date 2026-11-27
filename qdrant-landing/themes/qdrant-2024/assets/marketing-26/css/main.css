@@ -1,0 +1,51 @@
+/* The one stylesheet of a marketing-26 page, bundled by Hugo's css.Build (partials/marketing-26/css.html).
+   The layer order is declared once, here. Every rule lives in a layer: unlayered CSS would beat them all.
+
+   - reset: a small modern reset.
+   - kit: the brand kit's own CSS, unmodified (qdrant-brand-kit, pinned in themes/qdrant-2024/package.hugo.json,
+     mounted under assets/brand-kit/ in config.toml), and kit-bridge.css, which supplies the values the kit's
+     CSS reads from its Tailwind setup.
+   - base: element defaults.
+   - layout: sections, the container, the page's lines.
+   - components: buttons, badges, icons, and the other pieces sections are made of.
+   - shortcodes: shortcode CSS, when a shortcode renders inside a marketing-26 page.
+   - sections: one file per section.
+   - utilities: a few single-purpose classes. The only layer that may use !important. */
+@layer reset, kit, base, layout, components, shortcodes, sections, utilities;
+
+@import "./reset.css" layer(reset);
+
+/* The kit's tokens: palette and roles by theme, type, spacing, radius, borders, breakpoints. */
+@import "../../brand-kit/primitives/colors/colors.css" layer(kit);
+@import "../../brand-kit/primitives/typography/typography.css" layer(kit);
+@import "../../brand-kit/primitives/spacing/spacing.css" layer(kit);
+@import "../../brand-kit/primitives/radius/radius.css" layer(kit);
+@import "../../brand-kit/primitives/border-width/border-width.css" layer(kit);
+@import "../../brand-kit/primitives/breakpoints/breakpoints.css" layer(kit);
+@import "./kit-bridge.css" layer(kit);
+/* The design system's component values (plain CSS variables, no rules that style elements). */
+@import "../../brand-kit/design-system/styles/components/button.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/ui.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/button-web.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/badge.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/input.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/menu.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/overlay.css" layer(kit);
+/* The website's surfaces, lines, material, tones, links, and code colors. */
+@import "../../brand-kit/web/styles/web.css" layer(kit);
+
+@import "./base.css" layer(base);
+@import "./layout.css" layer(layout);
+
+@import "./components/button.css" layer(components);
+@import "./components/badge.css" layer(components);
+@import "./components/icon.css" layer(components);
+@import "./components/logo.css" layer(components);
+@import "./components/mono-image.css" layer(components);
+@import "./components/hubspot-form.css" layer(components);
+
+@import "./sections/navbar.css" layer(sections);
+@import "./sections/footer.css" layer(sections);
+@import "./sections/catalog.css" layer(sections);
+
+@import "./utilities.css" layer(utilities);
