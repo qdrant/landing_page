@@ -1,0 +1,232 @@
+{{- /*
+  console-cluster-overview: a cluster's overview in the Qdrant Cloud Console (its nodes, their health and
+  usage) at 50%, set in from the frame's top-left corner and cropped by its right and bottom edges. Product UI,
+  so its accent is indigo (data-context="product"); one image for assistive tech, inert inside. A visual for a
+  section's `visual` slot: 516 by 460, narrower on a phone. The sidebar's Qdrant logo is left out, as in the kit
+  (at this scale it would fall under the logo's minimum size).
+  Kit: web/visuals/console.tsx (ConsoleClusterOverview, ClusterOverviewMockup), copy from the Resilience page's
+  Figma. CSS: assets/marketing-26/css/visuals/console.css.
+
+  Params:
+    page  Page  required (unused for now; every visual receives it)
+
+  Example:
+    {{ partial "marketing-26/visuals/console-cluster-overview.html" (dict "page" .page) }}
+*/ -}}
+{{- $aws := resources.Get "brand-kit/web/assets/logos/aws.svg" | fingerprint "sha512" -}}
+{{- $awsOnLight := resources.Get "brand-kit/web/assets/logos/aws-on-light.svg" | fingerprint "sha512" -}}
+{{- /* The Figma's own Hybrid Cloud icon isn't Lucide, so cloud-sync stands in (as in the kit). */ -}}
+{{- $nav := slice
+  (dict "label" "Get Started" "icon" "rocket")
+  (dict "label" "Clusters" "icon" "server" "active" true)
+  (dict "label" "Hybrid Cloud" "icon" "cloud-sync")
+  (dict "label" "Backups" "icon" "database-backup")
+  (dict "label" "API Keys" "icon" "key-round")
+-}}
+{{- $accountNav := slice
+  (dict "label" "Access Management" "icon" "users")
+  (dict "label" "Billing" "icon" "credit-card")
+  (dict "label" "Settings" "icon" "settings")
+-}}
+{{- $tabs := slice "Overview" "API Keys" "Metrics" "Logs" "Backups" "Configuration" "Inference" -}}
+{{- $sources := slice "Other Qdrant instances" "Pinecone" "Elastic" "MongoDB" "And more" -}}
+{{- $stats := slice
+  (dict "label" "Nodes" "icon" "box" "value" "1")
+  (dict "label" "Disk" "icon" "hard-drive" "value" "8GiB")
+  (dict "label" "RAM" "icon" "memory-stick" "value" "2GiB")
+  (dict "label" "vCPU" "icon" "cpu" "value" "0.5")
+-}}
+{{- $meters := slice
+  (dict "label" "2.00 MiB of 4.00 GiB" "value" 6)
+  (dict "label" "2.00 GiB of 4.00 GiB" "value" 6)
+  (dict "label" "2.00 vCPUs of 4.00 vCPUs" "value" 5)
+-}}
+<div class="console-frame">
+  <div class="console-window" role="img" aria-label="Qdrant Cloud console: a cluster's overview" data-context="product">
+    <div class="console-overview__screen" inert>
+      <div class="console-overview__layout">
+        <div class="console-sidebar">
+          <div class="console-sidebar__header"></div>
+          <div class="console-sidebar__content">
+            <div class="console-sidebar__group">
+              <ul class="console-sidebar__menu">
+                {{- range $nav }}
+                <li class="console-sidebar__item"{{ if .active }} data-active{{ end }}>
+                  {{- partial "marketing-26/icon.html" (dict "name" .icon "size" 16) -}}
+                  <span>{{ .label }}</span>
+                </li>
+                {{- end }}
+              </ul>
+            </div>
+            <div class="console-sidebar__separator"></div>
+            <div class="console-sidebar__group">
+              <div class="console-sidebar__group-label">account</div>
+              <ul class="console-sidebar__menu">
+                {{- range $accountNav }}
+                <li class="console-sidebar__item">
+                  {{- partial "marketing-26/icon.html" (dict "name" .icon "size" 16) -}}
+                  <span>{{ .label }}</span>
+                </li>
+                {{- end }}
+              </ul>
+            </div>
+          </div>
+          <div class="console-sidebar__footer">
+            <ul class="console-sidebar__menu">
+              <li class="console-sidebar__item">
+                {{- partial "marketing-26/icon.html" (dict "name" "circle-help" "size" 16) -}}
+                <span>Get Support</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="console-overview__main">
+          <div class="console-overview__header">
+            {{- /* An outline sm Button with an icon on each side, which the button partial does not take. */}}
+            <span class="button" data-variant="outline" data-size="sm">
+              {{- partial "marketing-26/icon.html" (dict "name" "users" "size" 14) -}}
+              <span>John Doe’s Account</span>
+              {{- partial "marketing-26/icon.html" (dict "name" "chevrons-up-down" "size" 14) -}}
+            </span>
+          </div>
+
+          <div class="console-overview__body">
+            <div class="console-overview__heading">
+              <p class="console-overview__name">ultimate-cluster-name</p>
+              <span class="badge console-badge" data-tone="success"><span class="console-badge__dot"></span>Healthy</span>
+            </div>
+
+            <div class="console-tabs">
+              {{- range $tabs }}
+              {{- $active := eq . "Overview" }}
+              <span class="console-tab"{{ if $active }} data-active{{ end }}>{{ . }}{{ if $active }}<span class="console-tab__indicator"></span>{{ end }}</span>
+              {{- end }}
+            </div>
+
+            <div class="console-overview__cards">
+              <div class="console-card">
+                <div class="console-card__content console-overview__summary">
+                  <dl class="console-overview__facts">
+                    <div class="console-stat">
+                      <dt class="console-stat__label">Cluster ID</dt>
+                      <dd class="console-stat__value">
+                        <span class="console-overview__cluster-id">417e7581-4aad-4627-8bf5-66c4fda3b364</span>
+                        {{- partial "marketing-26/components/button.html" (dict "label" "Copy cluster ID" "variant" "ghost" "size" "icon-xs" "icon" "copy" "class" "console-overview__copy") -}}
+                      </dd>
+                    </div>
+                    <div class="console-stat">
+                      <dt class="console-stat__label">Version</dt>
+                      <dd class="console-stat__value">v1.13.6</dd>
+                    </div>
+                    <div class="console-stat">
+                      <dt class="console-stat__label">Cloud Provider</dt>
+                      <dd class="console-stat__value">
+                        <img class="console-logo" data-size="sm" data-on="dark" src="{{ $aws.RelPermalink }}" alt="AWS" width="16" height="16" />
+                        <img class="console-logo" data-size="sm" data-on="light" src="{{ $awsOnLight.RelPermalink }}" alt="AWS" width="16" height="16" />
+                        some-region
+                      </dd>
+                    </div>
+                  </dl>
+                  <dl class="console-overview__stats">
+                    {{- range $stats }}
+                    <div class="console-stat">
+                      <dt class="console-stat__label">{{ .label }}</dt>
+                      <dd class="console-stat__value">{{ partial "marketing-26/icon.html" (dict "name" .icon "size" 16 "class" "console-stat__icon") }}{{ .value }}</dd>
+                    </div>
+                    {{- end }}
+                  </dl>
+                </div>
+              </div>
+
+              <div class="console-card">
+                <div class="console-card__header">
+                  <div class="console-card__title">Update Cluster</div>
+                  <div class="console-card__description">
+                    A new Qdrant version is available!<br />
+                    Check out the release notes <span class="console-overview__link">here</span> to discover what's new.
+                  </div>
+                  <div class="console-card__action console-overview__update">
+                    <div class="console-overview__version">
+                      <span class="console-label console-muted" data-kind="plain">Version</span>
+                      <span class="console-select console-overview__version-select">
+                        <span class="console-select__value">v1.15.5</span>
+                        {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 14) }}
+                      </span>
+                    </div>
+                    {{- /* No icon in a call-to-action button (design-system/AGENTS.md), so the Figma's icon is left out. */}}
+                    {{ partial "marketing-26/components/button.html" (dict "label" "Update" "variant" "outline") }}
+                  </div>
+                </div>
+              </div>
+
+              <div class="console-card">
+                <div class="console-card__header">
+                  <div class="console-card__title">Get Started with Your Data</div>
+                  <div class="console-card__action console-overview__data-actions">
+                    {{ partial "marketing-26/components/button.html" (dict "label" "Create Collection" "size" "sm") }}
+                    {{ partial "marketing-26/components/button.html" (dict "label" "Migrate Your Data" "variant" "outline" "size" "sm") }}
+                  </div>
+                </div>
+                <div class="console-card__content console-overview__data">
+                  <p class="console-muted">Create a new collection to start storing vectors and metadata. Or migrate existing data using our Migration Tool from sources like:</p>
+                  <div class="console-overview__sources">
+                    {{- range $sources }}
+                    <span class="badge console-badge" data-tone="secondary">{{ . }}</span>
+                    {{- end }}
+                  </div>
+                </div>
+              </div>
+
+              <div class="console-card" data-flush>
+                <table class="console-table">
+                  <thead>
+                    <tr class="console-table__header-row">
+                      <th class="console-table__head">node</th>
+                      <th class="console-table__head">ram</th>
+                      <th class="console-table__head">cpu</th>
+                      <th class="console-table__head">disk</th>
+                      <th class="console-table__head"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="console-table__cell">
+                        <div class="console-overview__node">
+                          {{- partial "marketing-26/icon.html" (dict "name" "box" "size" 16 "class" "console-overview__node-icon") }}
+                          <div class="console-overview__node-details">
+                            <div class="console-overview__node-status">
+                              <span class="console-overview__node-name">#0</span>
+                              <span class="badge console-badge" data-tone="success"><span class="console-badge__dot"></span>Healthy</span>
+                            </div>
+                            <span class="console-muted">v1.13.6</span>
+                          </div>
+                        </div>
+                      </td>
+                      {{- range $meters }}
+                      <td class="console-table__cell">
+                        <div class="console-overview__meter">
+                          <span class="console-muted">{{ .label }}</span>
+                          <div class="console-progress">
+                            <div class="console-progress__track">
+                              <div class="console-progress__indicator" style="inline-size: {{ .value }}%"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      {{- end }}
+                      <td class="console-table__cell">
+                        {{- partial "marketing-26/components/button.html" (dict "label" "More actions" "variant" "ghost" "size" "icon-xs" "icon" "ellipsis") -}}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{- /* */ -}}

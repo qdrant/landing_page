@@ -31,6 +31,9 @@
 @import "../../brand-kit/design-system/styles/components/input.css" layer(kit);
 @import "../../brand-kit/design-system/styles/components/menu.css" layer(kit);
 @import "../../brand-kit/design-system/styles/components/overlay.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/card.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/selection.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/tabs.css" layer(kit);
 /* The website's surfaces, lines, material, tones, links, and code colors. */
 @import "../../brand-kit/web/styles/web.css" layer(kit);
 
@@ -43,8 +46,24 @@
 @import "./components/logo.css" layer(components);
 @import "./components/mono-image.css" layer(components);
 @import "./components/hubspot-form.css" layer(components);
+@import "./components/type.css" layer(components);
+@import "./components/section-header.css" layer(components);
+@import "./components/feature.css" layer(components);
+
+/* Visuals for sections' visual slots (product screens, diagrams, canvas scenes) and card patterns. */
+@import "./visuals/console.css" layer(sections);
+@import "./visuals/cluster-diagram.css" layer(sections);
+@import "./visuals/scene.css" layer(sections);
 
 @import "./sections/navbar.css" layer(sections);
+@import "./sections/hero.css" layer(sections);
+@import "./sections/feature-grid.css" layer(sections);
+@import "./sections/anchor-nav.css" layer(sections);
+@import "./sections/feature-rows.css" layer(sections);
+@import "./sections/comparison.css" layer(sections);
+@import "./sections/case-studies.css" layer(sections);
+@import "./sections/faq.css" layer(sections);
+@import "./sections/cta.css" layer(sections);
 @import "./sections/footer.css" layer(sections);
 @import "./sections/catalog.css" layer(sections);
 

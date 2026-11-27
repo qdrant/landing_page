@@ -28,7 +28,7 @@
 {{- $menus := where $data.menus "hidden" "!=" true -}}
 {{- if $full }}{{ partial "marketing-26/require-js.html" (dict "page" .page "name" "navbar") }}{{ end -}}
 
-<header class="section web-navbar navbar" data-variant="{{ $variant }}"{{ if .sticky }} data-sticky{{ end }}>
+<header class="navbar section web-navbar" data-variant="{{ $variant }}"{{ if .sticky }} data-sticky{{ end }}>
   <div class="section__inner navbar__bar">
     <a class="navbar__home" href="/" aria-label="Qdrant home">
       {{- partial "marketing-26/components/logo.html" (dict "height" "28px") -}}

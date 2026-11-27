@@ -61,3 +61,11 @@
 .catalog__variants {
   border-block-start: 1px solid var(--web-line);
 }
+.catalog__note {
+  max-inline-size: 48rem;
+
+  & code {
+    color: var(--foreground);
+    font-size: 0.875em;
+  }
+}

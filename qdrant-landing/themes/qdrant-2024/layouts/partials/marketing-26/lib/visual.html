@@ -1,0 +1,22 @@
+{{- /*
+  visual: renders a section's `visual` slot. A visual is a partial in layouts/partials/marketing-26/visuals/
+  (product screens, diagrams, canvas scenes), named in front matter with its own parameters:
+
+    visual: { name: console-cluster-setup }
+    visual: { name: cluster-diagram, diagram: { kind: replicas, nodes: [...] } }
+
+  Params:
+    page    Page  required
+    visual  map   required, { name, ...the visual's own parameters }
+
+  Returns nothing when visual is empty.
+*/ -}}
+{{- with .visual }}
+  {{- $name := .name }}
+  {{- if not $name }}{{ errorf "marketing-26/visual: a visual needs a name (page %s)" $.page.RelPermalink }}{{ end }}
+  {{- $path := printf "marketing-26/visuals/%s.html" $name }}
+  {{- if not (templates.Exists (printf "partials/%s" $path)) }}
+    {{- errorf "marketing-26/visual: no visual %q in layouts/partials/marketing-26/visuals/ (page %s)" $name $.page.RelPermalink }}
+  {{- end }}
+  {{- partial $path (merge . (dict "page" $.page)) }}
+{{- end -}}

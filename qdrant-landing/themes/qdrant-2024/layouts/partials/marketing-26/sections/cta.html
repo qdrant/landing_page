@@ -1,0 +1,50 @@
+{{- /*
+  cta: a call to action. One centered CTA closes a page; a panel or a band sits inside it.
+  Kit: web/sections/cta.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/cta.
+
+  Params:
+    page         Page    required
+    title        string  required
+    primary      map     required { label, href }
+    description  string  optional
+    secondary    map     optional { label, href }
+    layout       string  optional: "centered" (default), "panel" (a framed card, heading left and actions right),
+                         or "band" (one slim line between sections)
+
+  Left out from the kit for now: the "command" layout (a proposal).
+*/ -}}
+{{- if not .title }}{{ errorf "marketing-26/cta: title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- if not .primary }}{{ errorf "marketing-26/cta: primary is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "centered" -}}
+{{- if not (in (slice "centered" "panel" "band") $layout) }}{{ errorf "marketing-26/cta: layout %q is not centered, panel, or band" $layout }}{{ end -}}
+{{- $size := cond (eq $layout "band") "default" "lg" -}}
+{{- $actions := partial "marketing-26/components/button.html" (dict "label" .primary.label "href" .primary.href "size" $size) -}}
+{{- with .secondary }}{{ $actions = printf "%s%s" $actions (partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary" "size" $size)) }}{{ end -}}
+{{- $titleId := printf "%s-title" (urlize .title) -}}
+
+<section class="cta section web-seam" data-spacing="{{ cond (eq $layout "centered") "default" "compact" }}" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner cta__inner">
+    {{- if eq $layout "panel" }}
+    <div class="cta__panel web-plate">
+      <div class="cta__text">
+        <h2 class="heading-section" id="{{ $titleId }}">{{ .title }}</h2>
+        {{- with .description }}<p class="text-lead">{{ . }}</p>{{ end }}
+      </div>
+      <div class="cta__actions">{{ $actions | safeHTML }}</div>
+    </div>
+    {{- else if eq $layout "band" }}
+    <div class="cta__band web-cells web-bleed">
+      <div class="cta__text">
+        <h2 class="heading-card" id="{{ $titleId }}">{{ .title }}</h2>
+        {{- with .description }}<p class="text-body">{{ . }}</p>{{ end }}
+      </div>
+      <div class="cta__actions">{{ $actions | safeHTML }}</div>
+    </div>
+    {{- else }}
+    <h2 class="heading-statement cta__statement" id="{{ $titleId }}">{{ .title }}</h2>
+    {{- with .description }}<p class="text-lead cta__description">{{ . }}</p>{{ end }}
+    <div class="cta__actions">{{ $actions | safeHTML }}</div>
+    {{- end }}
+  </div>
+</section>

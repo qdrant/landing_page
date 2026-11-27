@@ -1,0 +1,95 @@
+/* The hero (partials/marketing-26/sections/hero.html). Values from the kit's web/sections/hero.tsx. */
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-48);
+}
+
+/* split: text on the left, the visual on the right, from lg. */
+.hero__body {
+  display: grid;
+  /* One column that never grows past the screen. In the kit the column is auto-sized, so on phones the 440px
+     visual widens it past the viewport and the section's clip cuts off the heading (reported upstream). */
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--qd-spacing-48);
+
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--qd-layout-column-gap);
+  }
+}
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-24);
+}
+.hero__visual {
+  justify-self: center;
+  max-inline-size: 100%;
+
+  @media (width >= 1024px) {
+    justify-self: end;
+  }
+}
+
+/* centered: everything on one axis, the visual under it. */
+.hero[data-layout="centered"] {
+  & .hero__inner {
+    align-items: center;
+    gap: var(--qd-spacing-40);
+  }
+  & .hero__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--qd-spacing-40);
+  }
+  & .hero__text {
+    align-items: center;
+    text-align: center;
+  }
+  & .hero__visual {
+    justify-self: auto;
+    max-inline-size: 56rem;
+  }
+  & .hero__pills,
+  & .hero__trust {
+    justify-content: center;
+  }
+}
+
+.hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-8);
+}
+.hero__note {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: var(--qd-line-height-150);
+}
+.hero__note-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Proof points: a plain row of an icon and a label each. */
+.hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-12) var(--qd-spacing-48);
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+
+  & > li {
+    display: flex;
+    align-items: center;
+    gap: var(--qd-spacing-8);
+  }
+}
+.hero__trust-icon {
+  color: var(--web-indigo);
+}

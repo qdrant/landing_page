@@ -90,3 +90,13 @@
 .page-main:has(> .web-seam:last-child > .web-rails) + .web-seam > .web-rails > .web-star .web-star-up {
   display: revert;
 }
+
+/* web.css sets a row of cells that ends a section on the section's bottom line, with no padding under it (and the
+   same at the top). Those rules sit in the kit layer, under our section padding, so they are repeated here. */
+.section.web-seam:has(> div:last-child > :last-child:is(.web-cells, .web-grid)),
+.section.web-seam:has(> div:last-child > :last-child > :only-child:is(.web-cells, .web-grid)) {
+  padding-block-end: 0;
+}
+.section.web-seam:has(> div:last-child > :first-child:is(.web-cells, .web-grid)) {
+  padding-block-start: 0;
+}

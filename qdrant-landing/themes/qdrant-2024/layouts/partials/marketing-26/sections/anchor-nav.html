@@ -1,0 +1,35 @@
+{{- /*
+  anchor-nav: a sticky in-page nav for long pages: anchor tabs on one line, the active one marked in indigo.
+  Kit: web/sections/anchor-nav.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/anchor-nav.
+
+  Behavior (js/anchor-nav.js): the part nearest the top of the screen is the active tab (scroll-spy), a click
+  marks its tab at once and scrolls there with an ease (ease-in-out quart, 600 to 1100ms by distance), stopping
+  just under the nav; reduced motion jumps. Without JS the links jump to their parts (scroll-margin keeps them
+  clear of the nav). It draws the page's rails itself, with its junctions on its own bottom line.
+
+  Params:
+    page    Page    required
+    items   slice   required, maps of { label, href ("#id" of a part on the page) }
+    label   string  optional, a quiet label before the tabs, from lg; also the nav's accessible name
+    sticky  bool    optional, true by default
+*/ -}}
+{{- if not .items }}{{ errorf "marketing-26/anchor-nav: items is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $sticky := cond (isset . "sticky") .sticky true -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "anchor-nav") -}}
+<section class="anchor-nav section web-seam-bottom" data-spacing="none"{{ if $sticky }} data-sticky{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict "seam" "bottom") }}
+  <div class="section__inner">
+    <qd-anchor-nav>
+      <nav class="anchor-nav__nav" aria-label="{{ .label | default "On this page" }}">
+        {{- with .label }}<span class="anchor-nav__label" aria-hidden="true">{{ . }}</span>{{ end }}
+        <ul class="anchor-nav__list">
+          {{- range $i, $item := .items }}
+          <li class="anchor-nav__item">
+            <a class="anchor-nav__link" href="{{ $item.href }}"{{ if eq $i 0 }} aria-current="location"{{ end }}>{{ $item.label }}</a>
+          </li>
+          {{- end }}
+        </ul>
+      </nav>
+    </qd-anchor-nav>
+  </div>
+</section>
