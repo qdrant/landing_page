@@ -2,7 +2,7 @@
 title: AssetFeed
 weight: 100
 short_description: "Embed documents and queries with AssetFeed assetfeed-embed-v1 through the OpenAI SDK, search them in Qdrant, and optionally rerank the hits."
-description: "Use AssetFeed assetfeed-embed-v1 with Qdrant: dimensions, document and query input types, OpenAI-compatible API, and optional reranking with assetfeed-rerank-v1."
+description: "Use AssetFeed embeddings (assetfeed-embed-v1) with Qdrant: dimensions, document and query input types, OpenAI-compatible API, and optional reranking."
 directory:
   summary: "Text embeddings with 1024, 512, or 256 dimensions and separate document and query input types, plus a reranker."
   input: [Text]
@@ -25,7 +25,7 @@ Set the `input_type` field to `document` for the texts you store and to `query` 
 
 ## Setup
 
-Install the OpenAI SDK, the Qdrant client, and `requests`, which the reranking example uses:
+Install the Qdrant client. The Python examples also use the OpenAI SDK and `requests`:
 
 - Python: `pip install openai qdrant-client requests`
 - TypeScript: `npm install @qdrant/js-client-rest`
