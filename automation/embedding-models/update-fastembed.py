@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["fastembed"]
+# dependencies = ["fastembed>=0.10.0"]
 # ///
 """Refresh the docs catalog: uv run --upgrade automation/embedding-models/update-fastembed.py.
 """
