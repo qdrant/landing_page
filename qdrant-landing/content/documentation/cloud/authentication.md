@@ -128,13 +128,13 @@ Before or when you [remove a user from an account](/documentation/cloud-account-
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-The tables that `qcloud` prints do not show who created a key. The JSON output includes the creator's email address as `createdByEmail`, so filter on it.
+The tables that `qcloud` prints do not show who created a key. The JSON output includes the creator's email address as `createdByEmail`, so filter on it (needs `jq`).
 
 1. Revoke every Database API key that the user created. For each cluster, find the keys that the user created, and delete them.
 
    ```sh
    qcloud cluster key list <CLUSTER_ID> --json \
-     | jq -r '.items[] | select(.createdByEmail == "<USER_EMAIL>") | .id'
+     | jq -r '.items[]? | select(.createdByEmail == "<USER_EMAIL>") | .id'
    qcloud cluster key delete <CLUSTER_ID> <KEY_ID>
    ```
 
@@ -142,7 +142,7 @@ The tables that `qcloud` prints do not show who created a key. The JSON output i
 
    ```sh
    qcloud iam key list --json \
-     | jq -r '.items[] | select(.createdByEmail == "<USER_EMAIL>") | .id'
+     | jq -r '.items[]? | select(.createdByEmail == "<USER_EMAIL>") | .id'
    qcloud iam key delete <KEY_ID>
    ```
 
