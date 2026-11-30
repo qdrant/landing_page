@@ -519,9 +519,10 @@ html[data-theme='dark'] .im {
         border-radius: inherit;
         background: transparent;
         // A fixed height, so switching languages does not move the page; the longer
-        // snippets scroll, and the expand button shows them whole. On a wide screen it
-        // fits the shortest snippet (HTTP) whole.
-        height: 440px;
+        // snippets scroll, and the expand button shows them whole. The layout's script
+        // sets --im-code-h to fit the default (first) language whole; 440px and 320px
+        // hold until it runs.
+        height: var(--im-code-h, 440px);
         overflow-y: auto;
         scrollbar-width: thin;
         scrollbar-color: #3d4866 transparent;
@@ -529,7 +530,7 @@ html[data-theme='dark'] .im {
         transition: height 0.2s ease;
 
         @media (max-width: 860px) {
-          height: 320px; // about 13 lines, so the whole card fits on a phone screen
+          height: var(--im-code-h, 320px);
         }
       }
     }

@@ -57,6 +57,27 @@
         // A card's code shows in a fixed-height window; the expand button grows it to
         // the whole snippet and back, animating the height as on /legal-tech/.
         (function () {
+          // The window fits the first language, the one shown by default, whole, so it
+          // shows no scroll bar; the longer snippets scroll. Measured at the card's
+          // current width, since lines wrap on a narrow screen, and in the code's font.
+          var fit = function () {
+            document.querySelectorAll('.im-card').forEach(function (card) {
+              var pre = card.querySelector('.highlight > pre');
+              if (!pre) return;
+              var box = pre.parentElement;
+              var display = box.style.display; // the language tabs hide the others inline
+              var height = pre.style.height;
+              box.style.display = 'block';
+              pre.style.height = 'auto';
+              card.style.setProperty('--im-code-h', Math.ceil(pre.getBoundingClientRect().height) + 'px');
+              box.style.display = display;
+              pre.style.height = height;
+            });
+          };
+          fit();
+          if (document.fonts) document.fonts.ready.then(fit);
+          window.addEventListener('resize', fit);
+
           var still = window.matchMedia('(prefers-reduced-motion: reduce)');
           var animate = function (pre, from, to, done) {
             if (still.matches || from === to) return done();

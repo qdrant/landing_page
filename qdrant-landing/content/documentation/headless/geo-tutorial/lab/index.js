@@ -188,8 +188,7 @@ export function mount(node, host = {}) {
           <canvas data-vec style="display:block;width:100%;max-width:100%;aspect-ratio:1.24" role="img" aria-label="The same venues placed by meaning, with the query and the results marked."></canvas>
         </div>
       </div>
-      <details class="gl-pane gl-pane--legend" open data-key>
-        <summary class="gl-key">Legend</summary>
+      <div class="gl-pane gl-pane--legend">
         <div class="gl-legend">
           <span><i class="gl-dot" style="background: var(--im-fg)"></i>Venue in the area</span>
           <span><i class="gl-dot" style="background: var(--im-faint)"></i>Outside the area</span>
@@ -198,7 +197,7 @@ export function mount(node, host = {}) {
           <span data-legend-links><i class="gl-line" style="background: var(--im-muted)"></i>Index links left after filtering</span>
           <span data-legend-geo><i class="gl-line" style="background: var(--im-violet)"></i>Qdrant's extra geo links</span>
         </div>
-      </details>
+      </div>
       <div class="gl-summary" role="status" aria-live="polite" data-summary></div>
       <div class="gl-results" role="group" aria-label="Search approach" data-results></div>
       <p class="gl-why" aria-hidden="true" data-why></p>
@@ -474,16 +473,12 @@ export function mount(node, host = {}) {
     render();
   });
 
-  // On a phone the legend starts collapsed, so the two views and the scores fit on
-  // one screen; on a wide screen it is always open and the toggle is hidden.
-  // The map's description and drawing follow the mode too.
-  const key = $('[data-key]');
+  // The map's description and drawing follow the mode.
   const mapLabels = {
     wide: `Map of ${fmt(S.N)} venues with a circular search area. Drag it, or use the arrow keys, to move it.`,
     narrow: `Map of ${fmt(S.N)} venues under a circular search area in the middle. Drag or pinch the map, or use the arrow keys and the plus and minus keys, to change the area.`,
   };
   const fitMode = () => {
-    key.open = !narrow.matches;
     cv.map.setAttribute('aria-label', mapLabels[narrow.matches ? 'narrow' : 'wide']);
     touches.clear();
     gesture = null;

@@ -367,24 +367,25 @@
   }
 }
 
-/* Parts only a phone shows: the venue count next to the radius, the explanation
-   of the selected approach under the scores, and the legend's toggle. */
+/* Parts only a phone shows: the venue count next to the radius and the explanation
+   of the selected approach under the scores. */
 .gl .gl-count,
-.gl .gl-why,
-.gl .gl-key {
+.gl .gl-why {
   display: none;
 }
 
 /* A phone: the controls, both views, and the scores fit on one screen, so moving
    the circle shows its effect on all of them at once. Both views stay visible,
-   in a wider, shorter shape; the three scores sit side by side as a scoreboard;
-   only the selected approach is explained; and the legend is collapsed. */
+   as large as the screen allows; the three scores sit side by side as a scoreboard;
+   only the selected approach is explained; and the legend and the venue count are
+   left out, so the views get their space. */
 @media (max-width: 575px) {
   /* The views share what the screen has left: its height, less the sticky header
      and section nav (117px) and the rest of the lab (--gl-chrome). They stay
-     readable on a short screen and no taller than their usual shape on a tall one. */
+     readable on a short screen and no taller than their usual shape on a tall one:
+     the view is the screen's width less 58px of page and lab padding, at 1.24:1. */
   .gl canvas {
-    height: clamp(130px, calc((100svh - 117px - var(--gl-chrome, 376px)) / 2), 57vw);
+    height: clamp(130px, calc((100svh - 117px - var(--gl-chrome, 334px)) / 2), calc((100vw - 58px) / 1.24));
   }
 
   .gl .gl-bar {
@@ -488,26 +489,11 @@
   }
 
   .gl .gl-pane--legend {
-    padding: 6px 12px 8px;
+    display: none;
   }
 
-  .gl .gl-key {
-    display: list-item;
-    width: max-content;
-    color: var(--im-dim);
-    font: 400 11px/1.6 var(--im-mono);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-
-  .gl .gl-legend {
-    gap: 4px 14px;
-    margin-top: 6px;
-    font-size: 12px;
-  }
-
-  /* Read in full by screen readers; on screen the count sits next to the radius. */
+  /* Read in full by screen readers; on screen the count sits next to the radius
+     when the controls bar is shown, and is left out without it. */
   .gl .gl-summary {
     position: absolute;
     width: 1px;
@@ -517,21 +503,8 @@
     white-space: nowrap;
   }
 
-  /* Without the controls bar, the summary is where the reader sees the count. */
   .gl.gl--no-controls {
-    --gl-chrome: 360px;
-  }
-
-  .gl.gl--no-controls .gl-summary {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
-    padding: 10px 12px;
-    font-size: 13px;
-    line-height: 1.45;
+    --gl-chrome: 244px;
   }
 
   .gl .gl-results {
