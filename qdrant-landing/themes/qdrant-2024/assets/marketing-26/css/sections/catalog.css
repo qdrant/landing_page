@@ -113,3 +113,40 @@
 .catalog__prose {
   max-inline-size: 48rem;
 }
+
+/* The canvas's structure: a category's label, a kit section's name with its link to the kit, a variant's name. */
+.catalog__category-title {
+  font-size: var(--qd-font-size-14);
+  letter-spacing: 0.1em;
+}
+.catalog__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--qd-spacing-8) var(--qd-spacing-24);
+}
+.catalog__unported {
+  color: var(--muted-foreground);
+}
+.catalog__variant-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  color: var(--foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+}
+
+/* The catalog's own bands between examples (a category, a kit section, a variant's name, a note): tighter than a
+   section, so the examples stay the focus. */
+.catalog__band {
+  padding-block: var(--qd-spacing-24);
+}
+.catalog__category {
+  padding-block-start: var(--qd-spacing-64, 64px);
+}
+.catalog__category-title + .catalog__unported {
+  margin-block-start: var(--qd-spacing-8);
+}

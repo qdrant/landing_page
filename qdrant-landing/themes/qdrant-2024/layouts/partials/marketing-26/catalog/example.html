@@ -1,0 +1,37 @@
+{{- /*
+  example: one catalog example (data/marketing-26/catalog.yaml): a section from a preview page (`from`, with
+  optional `with` overrides), a section entry (`entry`), one of the catalog's blocks (`block`), or a line of text
+  (`note`).
+
+  Params:
+    page     Page  required, the catalog page
+    example  map   required
+*/ -}}
+{{- $page := .page -}}
+{{- with .example -}}
+  {{- $entry := dict -}}
+  {{- with .from }}
+    {{- $data := index hugo.Data "marketing-26" .page -}}
+    {{- if not $data }}{{ errorf "marketing-26 catalog: no data/marketing-26/%s.yaml" .page }}{{ end -}}
+    {{- $entry = index $data.sections (int .index) -}}
+    {{- if ne $entry.section .section }}
+      {{- errorf "marketing-26 catalog: %s.yaml sections[%d] is %q, not %q; update data/marketing-26/catalog.yaml" .page .index $entry.section .section -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with .entry }}{{ $entry = . }}{{ end -}}
+  {{- with .with }}{{ $entry = merge $entry . }}{{ end -}}
+  {{- if $entry }}
+    {{- /* In its own box, so a sticky section (the anchor nav) sticks only within its example, not over the rest of
+           the catalog. */}}
+<div class="catalog__example">
+    {{- partial (printf "marketing-26/sections/%s.html" $entry.section) (merge $entry (dict "page" $page)) -}}
+</div>
+  {{- else if .block }}
+    {{- partial (printf "marketing-26/catalog/blocks/%s.html" .block) (dict "page" $page) -}}
+  {{- else if .note }}
+<div class="catalog section web-seam catalog__band" data-spacing="compact">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner"><p class="text-small catalog__unported">{{ .note }}</p></div>
+</div>
+  {{- end -}}
+{{- end -}}
