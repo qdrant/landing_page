@@ -1,0 +1,39 @@
+{{- /*
+  pagination: the pages of a long listing (the kit's Pages in web/sections/blog-grid.tsx, on the design system's
+  Pagination): Previous, the first three pages, the current one with its neighbors, the last, and Next, with an
+  ellipsis where pages are skipped. Page 1 is `base`, page N is `base` + "page/N/", as Hugo paginates.
+
+  Params:
+    current  int     required
+    total    int     required; nothing renders for one page
+    base     string  required, the listing's URL ("/blog/")
+    label    string  optional, the navigation's name ("Pagination" by default)
+*/ -}}
+{{- $current := int .current -}}
+{{- $total := int .total -}}
+{{- if gt $total 1 }}
+  {{- $base := .base -}}
+  {{- $shown := slice -}}
+  {{- range slice 1 2 3 (sub $current 1) $current (add $current 1) $total }}
+    {{- if and (ge . 1) (le . $total) (not (in $shown .)) }}{{ $shown = $shown | append . }}{{ end }}
+  {{- end -}}
+  {{- $shown = sort $shown -}}
+<nav class="pagination" aria-label="{{ .label | default "Pagination" }}">
+  <ul class="pagination__list">
+    {{- if gt $current 1 }}
+    {{- $prev := sub $current 1 }}
+    <li><a class="button pagination__step" data-variant="ghost" data-size="default" href="{{ cond (eq $prev 1) $base (printf "%spage/%d/" $base $prev) }}" rel="prev" aria-label="Previous page">{{ partial "marketing-26/icon.html" (dict "name" "chevron-left" "size" 16) }}<span class="pagination__step-text">Previous</span></a></li>
+    {{- end }}
+    {{- range $i, $n := $shown }}
+      {{- if and (gt $i 0) (gt (sub $n (index $shown (sub $i 1))) 1) }}
+    <li><span class="pagination__ellipsis" aria-hidden="true">{{ partial "marketing-26/icon.html" (dict "name" "ellipsis" "size" 14) }}</span></li>
+      {{- end }}
+    <li><a class="button pagination__page" data-variant="{{ cond (eq $n $current) "outline" "ghost" }}" data-size="icon" href="{{ cond (eq $n 1) $base (printf "%spage/%d/" $base $n) }}"{{ if eq $n $current }} aria-current="page"{{ end }}>{{ $n }}</a></li>
+    {{- end }}
+    {{- if lt $current $total }}
+    {{- $next := add $current 1 }}
+    <li><a class="button pagination__step" data-variant="ghost" data-size="default" href="{{ printf "%spage/%d/" $base $next }}" rel="next" aria-label="Next page"><span class="pagination__step-text">Next</span>{{ partial "marketing-26/icon.html" (dict "name" "chevron-right" "size" 16) }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end -}}

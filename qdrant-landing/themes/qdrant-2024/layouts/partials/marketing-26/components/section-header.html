@@ -8,6 +8,7 @@
     description  string  optional
     action       map     optional { label, href }: a secondary button
     actions      slice   optional, instead of action: maps of { label, href, variant?, size? } for buttons
+    actionsHTML  string  optional, instead of buttons: rendered HTML for the actions' place (a search field)
     layout       string  optional: "stacked" (default), "split", or "action"
     align        string  optional: "left" (default) or "center" (stacked only)
     level        string  optional: "h2" (default) or "h1" (the page's heading, in the page heading size)
@@ -43,6 +44,8 @@
     {{- $html = printf "%s%s" $html (partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" (.variant | default "primary") "size" (.size | default "default"))) }}
   {{- end }}
   {{- $actions = printf `<div class="section-header__actions">%s</div>` $html -}}
+{{- else if .actionsHTML }}
+  {{- $actions = printf `<div class="section-header__actions">%s</div>` .actionsHTML -}}
 {{- end -}}
 
 <div class="section-header" data-layout="{{ $layout }}" data-align="{{ $align }}">

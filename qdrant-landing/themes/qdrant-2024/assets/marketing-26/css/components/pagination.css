@@ -1,0 +1,37 @@
+/* The pages of a listing (partials/marketing-26/components/pagination.html), the design system's Pagination: ghost
+   buttons for the pages, the current one outlined, Previous and Next with their words from sm. */
+.pagination {
+  display: flex;
+  justify-content: center;
+  inline-size: 100%;
+}
+.pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.pagination__step {
+  &[rel="prev"] {
+    padding-inline-start: var(--qd-spacing-8);
+  }
+  &[rel="next"] {
+    padding-inline-end: var(--qd-spacing-8);
+  }
+}
+.pagination__step-text {
+  display: none;
+
+  @media (width >= 640px) {
+    display: inline;
+  }
+}
+.pagination__ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--qd-ui-button-height, 36px);
+  block-size: var(--qd-ui-button-height, 36px);
+  color: var(--muted-foreground);
+}

@@ -1,0 +1,14 @@
+{{- /*
+  github-logins: the blog authors' GitHub accounts, for their avatars: a map of name to login, read at build time
+  from the pinned kit's web/content/authors.ts, so a kit bump brings its changes. The kit checked each login (never
+  guessed from the name); an author not listed there shows their initials. Call with partialCached.
+
+  Returns: map { "Andrey Vasnetsov": "generall", ... }
+*/ -}}
+{{- $logins := dict -}}
+{{- $src := os.ReadFile "node_modules/qdrant-brand-kit/web/content/authors.ts" -}}
+{{- range findRESubmatch `(?m)^\s+"?([^":\n]+?)"?:\s*"([^"\n]+)",?\s*$` $src -}}
+  {{- $logins = merge $logins (dict (index . 1) (index . 2)) -}}
+{{- end -}}
+{{- if not $logins }}{{ errorf "marketing-26/github-logins: no logins read from the kit's web/content/authors.ts" }}{{ end -}}
+{{- return $logins -}}

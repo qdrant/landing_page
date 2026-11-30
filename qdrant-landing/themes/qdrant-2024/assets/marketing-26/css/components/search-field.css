@@ -1,0 +1,244 @@
+/* The search field (partials/marketing-26/components/search-field.html), drawn as the kit's SearchField
+   (web/lib/search-field.tsx: the design system's InputGroup, h-12, on the card color), and the search dialog it
+   opens: the qdrant-page-search widget's markup (#searchModal, .qdr-search*), restyled from scratch as the design
+   system's Command dialog (design-system/components/ui/command.tsx and dialog.tsx). The widget's own stylesheet is
+   not loaded. */
+
+.search-field {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 36rem;
+}
+.search-field__box {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  inline-size: 100%;
+  block-size: 48px;
+  padding-inline: var(--qd-spacing-8);
+  border: 1px solid var(--qd-ui-input-border);
+  border-radius: var(--qd-ui-input-radius);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: var(--qd-ui-input-font-size, var(--qd-font-size-14));
+  text-align: start;
+  cursor: text;
+  transition: border-color 150ms;
+
+  &:hover {
+    border-color: var(--web-line-strong);
+  }
+  &:focus-visible {
+    border-color: var(--ring);
+    outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+    outline-offset: 0;
+  }
+}
+.search-field__icon {
+  flex-shrink: 0;
+}
+.search-field__placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The dialog. The widget shows it with style="display: block" and .active, and hides it 300ms after removing
+   .active, so the fade runs on .active. */
+.qdr-search {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  padding: 16vh var(--qd-spacing-16) var(--qd-spacing-16);
+  overflow-y: auto;
+  background: var(--qd-ui-overlay);
+  opacity: 0;
+  transition: opacity var(--qd-ui-popup-duration, 150ms) var(--qd-ui-popup-ease, ease-out);
+
+  @supports (backdrop-filter: blur(1px)) {
+    backdrop-filter: blur(var(--qd-ui-overlay-blur));
+  }
+  &.active {
+    opacity: 1;
+  }
+}
+.qdr-search__dialog {
+  inline-size: 100%;
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--popover);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
+    inset 0 1px 0 var(--qd-ui-top-light),
+    0 24px 48px -12px rgb(0 0 0 / 0.4);
+  color: var(--popover-foreground);
+  transform: scale(0.95);
+  transition: transform var(--qd-ui-popup-duration, 150ms) var(--qd-ui-popup-ease, ease-out);
+
+  .active > & {
+    transform: none;
+  }
+}
+.qdr-search__content {
+  display: flex;
+  flex-direction: column;
+  padding: var(--qd-spacing-4);
+}
+.qdr-search__header {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+}
+.qdr-search__title {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  min-inline-size: 0;
+  block-size: 44px;
+  padding-inline: var(--qd-spacing-12);
+  border: 1px solid var(--qd-ui-input-border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--qd-ui-input-bg, var(--card)) 60%, transparent);
+
+  &:focus-within {
+    border-color: var(--ring);
+  }
+}
+.qdr-search__input {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  font-size: var(--qd-font-size-16);
+  outline: none;
+
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+}
+/* Icons the widget leaves empty, drawn as Lucide shapes (search, text, hash) in the current color. */
+.qdr-search__icon {
+  display: flex;
+  color: var(--muted-foreground);
+}
+.qdr-search .search-icon,
+.qdr-search-result__icon,
+.qdr-search-result__paragraph-icon {
+  display: block;
+  flex-shrink: 0;
+  inline-size: 16px;
+  block-size: 16px;
+  background: currentColor;
+  mask: var(--search-glyph) center / contain no-repeat;
+}
+.qdr-search .search-icon {
+  --search-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3C/svg%3E");
+}
+/* The widget marks a paragraph result with __icon and a heading result with __paragraph-icon. */
+.qdr-search-result__icon {
+  --search-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 18H3'/%3E%3Cpath d='M17 6H3'/%3E%3Cpath d='M21 12H3'/%3E%3C/svg%3E");
+}
+.qdr-search-result__paragraph-icon {
+  --search-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='4' x2='20' y1='9' y2='9'/%3E%3Cline x1='4' x2='20' y1='15' y2='15'/%3E%3Cline x1='10' x2='8' y1='3' y2='21'/%3E%3Cline x1='16' x2='14' y1='3' y2='21'/%3E%3C/svg%3E");
+}
+.qdr-search__close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: none;
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-24);
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--muted);
+    color: var(--foreground);
+  }
+}
+.qdr-search__results {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-block-size: min(60vh, 28rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &:not(:empty) {
+    padding-block: var(--qd-spacing-4);
+  }
+}
+.qdr-search-result {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--qd-spacing-12);
+  padding: var(--qd-spacing-8) var(--qd-spacing-12);
+  border-radius: var(--radius-md);
+  color: var(--muted-foreground);
+  text-decoration: none;
+
+  & > span {
+    margin-block-start: 3px;
+  }
+  &.active,
+  &:focus-visible {
+    background: var(--muted);
+    color: var(--foreground);
+    outline: none;
+  }
+}
+.qdr-search-result__body {
+  min-inline-size: 0;
+
+  & h5 {
+    margin: 0;
+    color: var(--foreground);
+    font-size: var(--qd-font-size-14);
+    font-weight: var(--qd-font-weight-medium);
+    line-height: 1.25rem;
+  }
+  & :is(b, strong, mark, em) {
+    background: none;
+    color: var(--web-link);
+    font-style: normal;
+    font-weight: inherit;
+  }
+  & p {
+    margin: 2px 0 0;
+    overflow: hidden;
+    font-size: var(--qd-font-size-12);
+    line-height: 1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.qdr-search__footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--qd-spacing-8) var(--qd-spacing-12) var(--qd-spacing-4);
+  border-block-start: 1px solid var(--web-line);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+
+  & a {
+    color: var(--muted-foreground);
+    text-decoration: none;
+  }
+  & a:hover {
+    color: var(--foreground);
+  }
+}
+/* The widget's logo is an image its own stylesheet sets; the name stands in. */
+.qdr-search__logo::after {
+  content: "Qdrant";
+  font-weight: var(--qd-font-weight-medium);
+}

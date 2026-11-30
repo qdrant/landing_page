@@ -1,0 +1,26 @@
+# The blog's index on the marketing-26 design, previewed at /marketing-26/blog/ with the catalog
+# (content/marketing-26/_content.gotmpl) until all marketing-26 pages move to their real URLs together. It follows the
+# brand kit's web/pages/blog.tsx: the page opens on its posts under the kit's heading, with the search beside it, and
+# no header band or newsletter (the footer has the sign-up). The posts are the site's own, read from /blog and listed
+# as the live blog lists them (sections/blog-grid.html), with their old preview images.
+
+title: Qdrant Blog
+description: A place to learn how to become an expert traveler through vector space. Subscribe and we will update you on features and news.
+
+sections:
+  - section: blog-grid
+    layout: featured
+    source: /blog
+    level: h1
+    header: { title: Qdrant Features and News }
+    search: { placeholder: What are you Looking for?, section: blog }
+
+  - section: blog-grid
+    layout: grid
+    source: /blog
+    paginate: 9
+
+  - section: cta
+    layout: centered
+    title: Get Started with Qdrant Free
+    primary: { label: Get Started, href: "https://cloud.qdrant.io/signup" }

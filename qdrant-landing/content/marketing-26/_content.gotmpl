@@ -20,14 +20,15 @@
   {{- /* The pages on the new design, previewed here until they move to their real URLs together, all at once; the
          old design stays on those URLs until then. Each page's front matter is data/marketing-26/<name>.yaml (title,
          description, sections, and any other params); it renders like any marketing-26 page, with its Markdown
-         output, at /marketing-26/<name>/. */}}
-  {{- range slice "home" "resilience" }}
+         output, at /marketing-26/<name>/. A listing that paginates is a section, since Hugo paginates only those. */}}
+  {{- $sections := slice "blog" }}
+  {{- range slice "home" "resilience" "blog" }}
     {{- $data := index hugo.Data "marketing-26" . }}
     {{- if not $data }}{{ errorf "marketing-26/_content.gotmpl: no data/marketing-26/%s.yaml" . }}{{ end }}
     {{- $params := merge (dict "noindex" true "sitemapExclude" true) $data }}
     {{- $.AddPage (dict
         "path" .
-        "kind" "page"
+        "kind" (cond (in $sections .) "section" "page")
         "title" $data.title
         "type" (printf "marketing-26/%s" .)
         "outputs" (slice "html" "markdown")

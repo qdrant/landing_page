@@ -11,8 +11,9 @@
       <p class="catalog__note">
         The brand kit's website components, rebuilt for qdrant.tech. Pages opt in with
         <code>type: marketing-26/&lt;section&gt;</code>; the pages built so far are previewed at
-        <a class="web-link" href="/marketing-26/home/">/marketing-26/home/</a> and
-        <a class="web-link" href="/marketing-26/resilience/">/marketing-26/resilience/</a>;
+        <a class="web-link" href="/marketing-26/home/">/marketing-26/home/</a>,
+        <a class="web-link" href="/marketing-26/resilience/">/marketing-26/resilience/</a>, and
+        <a class="web-link" href="/marketing-26/blog/">/marketing-26/blog/</a>;
         the partials are in <code>layouts/partials/marketing-26/</code>, the styles and scripts in <code>assets/marketing-26/</code>.
       </p>
       <p class="catalog__note">
@@ -153,6 +154,42 @@
           {{ partial "marketing-26/patterns/pixel-drift.html" (dict "page" .) }}
           <p>Pixel drift, filling its parent (an exploration in the kit).</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-posts">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-posts" class="catalog__heading">Search field, post cards, authors, pagination</h2>
+      {{ partial "marketing-26/components/search-field.html" (dict "page" . "placeholder" "What are you Looking for?") }}
+      {{- $posts := where (site.GetPage "/blog").Pages.ByPublishDate.Reverse "Params.featured" true }}
+      <div class="catalog__posts">
+        {{ partial "marketing-26/components/post-card.html" (dict "post" (index $posts 0) "size" "lg") }}
+        {{ partial "marketing-26/components/post-card.html" (dict "post" (index $posts 4)) }}
+        {{ partial "marketing-26/components/post-card.html" (dict "post" (index $posts 5) "image" false) }}
+      </div>
+      <div class="catalog__posts catalog__posts--rows">
+        {{ partial "marketing-26/components/post-card.html" (dict "post" (index $posts 1) "size" "row") }}
+        {{ partial "marketing-26/components/post-card.html" (dict "post" (index $posts 2) "size" "row") }}
+      </div>
+      <div class="catalog__row text-xsmall">
+        {{ partial "marketing-26/components/authors.html" (dict "authors" "Andrey Vasnetsov") }}
+        {{ partial "marketing-26/components/authors.html" (dict "authors" "Dylan Couzon, Anush") }}
+        {{ partial "marketing-26/components/authors.html" (dict "authors" "David Myriel") }}
+        {{ partial "marketing-26/components/authors.html" (dict "authors" "Sasha Denisov & Chadha Sridi" "size" "default") }}
+      </div>
+      <div class="catalog__row">
+        {{- range slice "sm" "default" "lg" }}
+          {{ partial "marketing-26/components/avatar.html" (dict "name" "Andrey Vasnetsov" "src" "https://avatars.githubusercontent.com/generall?s=120" "size" .) }}
+          {{ partial "marketing-26/components/avatar.html" (dict "name" "David Myriel" "size" .) }}
+        {{- end }}
+      </div>
+      <div class="catalog__stack">
+        {{ partial "marketing-26/components/pagination.html" (dict "current" 1 "total" 22 "base" "/blog/" "label" "Example pages, first") }}
+        {{ partial "marketing-26/components/pagination.html" (dict "current" 7 "total" 22 "base" "/blog/" "label" "Example pages, middle") }}
+        {{ partial "marketing-26/components/pagination.html" (dict "current" 22 "total" 22 "base" "/blog/" "label" "Example pages, last") }}
+        {{ partial "marketing-26/components/pagination.html" (dict "current" 2 "total" 3 "base" "/blog/" "label" "Example pages, few") }}
       </div>
     </div>
   </section>
