@@ -104,3 +104,17 @@
 .text-xsmall {
   font-size: var(--qd-font-size-12);
 }
+
+/* `code` and **bold** inside a line of text (partials/marketing-26/lib/inline.html, the kit's Inline). */
+.inline-code {
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: 0.9em;
+}
+.inline-strong {
+  color: var(--foreground);
+  font-weight: var(--qd-font-weight-semibold);
+}

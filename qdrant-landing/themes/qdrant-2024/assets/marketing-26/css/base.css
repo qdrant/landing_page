@@ -17,11 +17,11 @@
 }
 
 /* Headings: Mona Sans Display, in the website's heading weight (web.css trial: Medium), never Bold. The
-   size of a section's heading comes from its component, not from the element. */
+   size of a section's heading comes from its component, not from the element, and so does balancing its lines:
+   the kit balances page, section, and statement headings only (components/type.css). */
 :where(h1, h2, h3, h4, h5, h6) {
   font-family: var(--qd-font-family-display);
   font-weight: var(--web-heading-weight, var(--qd-font-weight-semibold));
-  text-wrap: balance;
 }
 
 :where(code, kbd, samp, pre) {

@@ -91,3 +91,20 @@
 .catalog__plates--wide {
   grid-template-columns: repeat(auto-fit, minmax(min(32rem, 100%), 1fr));
 }
+
+/* Post cards side by side, as in a blog grid; rows in a narrower column, as beside the featured post. */
+.catalog__posts {
+  display: grid;
+  gap: var(--web-card-gap);
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 3fr) repeat(2, minmax(0, 2fr));
+  }
+}
+.catalog__posts--rows {
+  max-inline-size: 32rem;
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

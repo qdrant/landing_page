@@ -1,0 +1,23 @@
+{{- /*
+  avatar: a person's picture in a circle, over their initials (the design system's Avatar,
+  design-system/components/ui/avatar.tsx). The initials show while the picture loads and if it fails.
+  Decorative: the name is always written beside it.
+
+  Params:
+    name   string  required, for the initials
+    src    string  optional, the picture's URL
+    size   string  optional: "sm" (24px), "default" (32px), or "lg" (40px)
+*/ -}}
+{{- if not .name }}{{ errorf "marketing-26/avatar: name is required" }}{{ end -}}
+{{- $size := .size | default "default" -}}
+{{- $px := index (dict "sm" 24 "default" 32 "lg" 40) $size -}}
+{{- if not $px }}{{ errorf "marketing-26/avatar: size %q is not sm, default, or lg" $size }}{{ end -}}
+{{- $initials := "" -}}
+{{- range first 2 (split .name " ") }}{{ $initials = printf "%s%s" $initials (substr . 0 1) }}{{ end -}}
+<span class="avatar" data-size="{{ $size }}" aria-hidden="true">
+  <span class="avatar__fallback">{{ $initials }}</span>
+  {{- with .src }}
+  <img class="avatar__image" src="{{ . }}" alt="" width="{{ $px }}" height="{{ $px }}" loading="lazy" decoding="async" onerror="this.remove()">
+  {{- end }}
+</span>
+{{- /* */ -}}

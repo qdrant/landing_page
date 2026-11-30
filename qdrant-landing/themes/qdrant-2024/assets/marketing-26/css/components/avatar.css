@@ -1,0 +1,78 @@
+/* A person's picture over their initials (partials/marketing-26/components/avatar.html), the design system's
+   Avatar: a circle with a hairline edge, the initials in the muted color on the muted fill. And a post's authors
+   (components/authors.html, the kit's web/lib/authors.tsx): the pictures overlapping, then the names. */
+.avatar {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--qd-radius-full);
+  user-select: none;
+
+  &[data-size="sm"] {
+    inline-size: 24px;
+    block-size: 24px;
+  }
+  &[data-size="lg"] {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+  /* The hairline edge over the picture (the design system's after:border, blended so it darkens or lightens). */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--border);
+    border-radius: inherit;
+    mix-blend-mode: lighten;
+  }
+  [data-theme="light"] &::after {
+    mix-blend-mode: darken;
+  }
+}
+.avatar__fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+
+  [data-size="sm"] > & {
+    font-size: var(--qd-font-size-12);
+    line-height: 1rem;
+  }
+}
+.avatar__image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.authors {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+}
+/* Overlapping by 6px (the kit's -space-x-1.5), each ringed in the background color (the AvatarGroup's ring-2). */
+.authors__group {
+  display: flex;
+
+  & > .avatar {
+    box-shadow: 0 0 0 2px var(--background);
+  }
+  & > .avatar + .avatar {
+    margin-inline-start: -6px;
+  }
+}
+.authors__names {
+  color: var(--foreground);
+}
