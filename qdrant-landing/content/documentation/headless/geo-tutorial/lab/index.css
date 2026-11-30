@@ -137,6 +137,43 @@
   background: var(--im-bg);
 }
 
+.gl .gl-map {
+  position: relative;
+  min-width: 0;
+}
+
+/* The zoom buttons and the phone hint belong to the phone's map (see index.js). */
+.gl .gl-zoom,
+.gl .gl-hint--narrow {
+  display: none;
+}
+
+.gl .gl-zoom {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--im-line-2);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--im-bg) 85%, transparent);
+}
+
+.gl .gl-zoom button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--im-fg);
+  font: 400 20px/1 var(--im-font);
+  cursor: pointer;
+}
+
+.gl .gl-zoom button + button {
+  border-top: 1px solid var(--im-line-2);
+}
+
 .gl canvas[data-map] {
   cursor: grab;
   touch-action: none; /* dragging the circle must not scroll the page */
@@ -260,7 +297,10 @@
   line-height: 1.5;
 }
 
-@media (max-width: 860px) {
+/* One breakpoint, the sm one (576px), switches everything at once: from it up,
+   two columns and a circle the reader drags; below it, the phone layout further
+   down, one column with the map moving under a fixed circle (see index.js). */
+@media (max-width: 575px) {
   .gl .gl-panes {
     grid-template-columns: 1fr;
   }
@@ -271,10 +311,16 @@
   }
 }
 
-/* A portrait tablet: the views stack, so they share the window's height. */
-@media (min-width: 761px) and (max-width: 860px) {
-  .gl .gl-panes canvas { /* outranks the desktop rule further down */
-    max-height: max(220px, calc((100svh - 117px - 460px) / 2));
+/* Side by side, the two panes share their rows, so when one heading wraps to a
+   second line (the query hint does at some widths) both views still start level. */
+@media (min-width: 576px) {
+  .gl .gl-panes {
+    grid-template-rows: auto auto;
+  }
+
+  .gl .gl-panes > .gl-pane {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
   }
 }
 
@@ -283,7 +329,7 @@
    up height, never width, when the window is short: they keep their usual shape
    when there is room, and are no shorter than 260px. 133px is the sticky header
    with the section nav; --gl-chrome-wide is the rest of the lab. */
-@media (min-width: 761px) {
+@media (min-width: 576px) {
   .gl {
     --gl-chrome-wide: 324px;
   }
@@ -333,7 +379,7 @@
    the circle shows its effect on all of them at once. Both views stay visible,
    in a wider, shorter shape; the three scores sit side by side as a scoreboard;
    only the selected approach is explained; and the legend is collapsed. */
-@media (max-width: 760px) {
+@media (max-width: 575px) {
   /* The views share what the screen has left: its height, less the sticky header
      and section nav (117px) and the rest of the lab (--gl-chrome). They stay
      readable on a short screen and no taller than their usual shape on a tall one. */
@@ -387,6 +433,22 @@
     min-width: 0;
     font-size: 14px;
     white-space: nowrap;
+  }
+
+  .gl .gl-zoom {
+    display: flex;
+  }
+
+  .gl .gl-hint--narrow {
+    display: inline;
+  }
+
+  .gl .gl-hint--wide {
+    display: none;
+  }
+
+  .gl canvas[data-map] {
+    cursor: move;
   }
 
   .gl .gl-count {
