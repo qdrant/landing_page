@@ -1,0 +1,53 @@
+{{- /*
+  copy-snippet: one line of text to copy, like an install command or a prompt for an agent (the kit's
+  CopySnippet, web/lib/copy-snippet.tsx). A copy button confirms for two seconds (js/copy-snippet.js); without
+  JS the text stays selectable. For agents (`agents`), it shows the agents' marks and its label only; the button
+  still copies the text, which shows as its tooltip.
+
+  Params:
+    page      Page    required
+    text      string  required, what the button copies
+    label     string  optional, a quiet label
+    language  string  optional, colors the text in the website's syntax colors by the kit's tokenizer
+                      (js/code.js): python, typescript, json, shell, http. Not for agents.
+    agents    slice   optional, the coding agents a prompt is for: "claude", "codex", "cursor" (marks from the kit's
+                    web/assets/logos/agents)
+
+  Example:
+    {{ partial "marketing-26/components/copy-snippet.html" (dict "page" .page "label" "Give this to your agent"
+         "text" "set up qdrant with https://qdrant.tech/llms.txt" "agents" (slice "claude" "codex" "cursor")) }}
+*/ -}}
+{{- if not .text }}{{ errorf "marketing-26/copy-snippet: text is required" }}{{ end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "copy-snippet") -}}
+{{- $names := dict "claude" "Claude" "codex" "Codex" "cursor" "Cursor" -}}
+{{- $forAgents := gt (len (.agents | default slice)) 0 -}}
+{{- $buttonLabel := cond $forAgents (printf "Copy: %s" .text) "Copy" -}}
+<qd-copy-snippet class="copy-snippet" data-variant="{{ cond $forAgents "agents" "line" }}" data-text="{{ .text }}">
+  {{- if $forAgents }}
+  <span class="copy-snippet__agents">
+    {{- range .agents }}
+      {{- if not (index $names .) }}{{ errorf "marketing-26/copy-snippet: unknown agent %q" . }}{{ end }}
+      {{- partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/logos/agents/%s.svg" .) "label" (index $names .) "width" "16px" "height" "16px") }}
+    {{- end }}
+  </span>
+  {{- with .label }}<span class="copy-snippet__label">{{ . }}</span>{{ end }}
+  <span class="copy-snippet__divider" aria-hidden="true"></span>
+  {{- else }}
+  <span class="copy-snippet__line">
+    {{- with .label }}<span class="copy-snippet__label">{{ . }}</span>{{ end }}
+    {{- with .language }}
+      {{- if not (in (slice "python" "typescript" "json" "shell" "http") .) }}{{ errorf "marketing-26/copy-snippet: language %q is not python, typescript, json, shell, or http (page %s)" . $.page.RelPermalink }}{{ end }}
+      {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "code") }}
+    <qd-code class="copy-snippet__code" language="{{ . }}"><code class="copy-snippet__text">{{ $.text }}</code></qd-code>
+    {{- else }}
+    <code class="copy-snippet__text">{{ .text }}</code>
+    {{- end }}
+  </span>
+  {{- end }}
+  <button class="button copy-snippet__button" data-variant="ghost" data-size="icon-sm" type="button" aria-label="{{ $buttonLabel }}"{{ if $forAgents }} title="{{ .text }}"{{ end }}>
+    {{- partial "marketing-26/icon.html" (dict "name" "copy" "size" 12 "class" "copy-snippet__icon-copy") -}}
+    {{- partial "marketing-26/icon.html" (dict "name" "check" "size" 12 "class" "copy-snippet__icon-done") -}}
+  </button>
+  <span class="visually-hidden" role="status" aria-live="polite"></span>
+</qd-copy-snippet>
+{{- /* */ -}}

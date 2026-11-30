@@ -59,6 +59,7 @@
   padding-inline: var(--qd-spacing-16);
   color: var(--muted-foreground);
   font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
   white-space: nowrap;
   transition: color 150ms;
 

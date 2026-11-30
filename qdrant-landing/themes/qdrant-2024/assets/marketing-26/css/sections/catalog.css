@@ -69,3 +69,25 @@
     font-size: 0.875em;
   }
 }
+
+/* A card with a surface pattern behind its content (patterns/depth-haze.html, patterns/pixel-drift.html). */
+.catalog__pattern {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-block-size: 12rem;
+
+  & > p {
+    position: relative;
+  }
+}
+
+/* Copy snippets at their own width, as on a page, not stretched across the stack. */
+.catalog__snippets {
+  align-items: flex-start;
+}
+
+/* Wider cells, for code panels. */
+.catalog__plates--wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(32rem, 100%), 1fr));
+}

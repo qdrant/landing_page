@@ -1,0 +1,10 @@
+{{- /*
+  stats-card: the inside of one stats card (sections/stats.html): the company's logo or name, the figure, its line.
+*/ -}}
+  {{- if .logo -}}
+    {{ partial "marketing-26/components/customer-logo.html" (dict "id" .logo "name" .company "class" "stats__logo") }}
+  {{- else if .company -}}
+    <p class="text-small stats__company">{{ .company }}</p>
+  {{- end -}}
+  <p class="stats__card-value">{{ .value }}</p>
+  {{- with .text }}<p class="text-small">{{ . }}</p>{{ end -}}

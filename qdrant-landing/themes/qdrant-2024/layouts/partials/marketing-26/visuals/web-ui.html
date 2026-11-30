@@ -1,0 +1,129 @@
+{{- /*
+  web-ui: the Qdrant Web UI, the "products" collection's points filtered by category as a search's results with
+  their scores, the first open in a side panel with its payload and its vector. Product UI, so its accent is
+  indigo (data-context="product"); one image for assistive tech, inert inside. A visual for a section's
+  `visual` slot (the Home page's "Engineered for Builders" feature tabs): 660 by 460 at 100%, no zoom, cropped
+  at the bottom like a window onto the app. In a container narrower than 576px (a phone) the side menu, the side
+  panel, the filter's icon, and the Run button drop out and the filter wraps onto three lines, so the text keeps
+  its size instead of shrinking. The points are made-up examples.
+  Kit: web/visuals/web-ui.tsx (WebUi, WebUiScreen). CSS: assets/marketing-26/css/visuals/web-ui.css, over the
+  shared product-UI pieces in visuals/console.css.
+
+  Params:
+    page  Page  required (unused for now; every visual receives it)
+
+  Example:
+    {{ partial "marketing-26/visuals/web-ui.html" (dict "page" .page) }}
+*/ -}}
+{{- $nav := slice
+  (dict "label" "Console" "icon" "square-terminal")
+  (dict "label" "Collections" "icon" "rectangle-ellipsis" "active" true)
+  (dict "label" "Tutorial" "icon" "book-open")
+-}}
+{{- $tabs := slice "Points" "Info" "Snapshots" -}}
+{{- $points := slice
+  (dict "id" 1042 "score" "0.912" "name" "Earbuds Pro" "category" "electronics" "price" 199 "active" true)
+  (dict "id" 2210 "score" "0.887" "name" "Smart Watch" "category" "electronics" "price" 249)
+  (dict "id" 377 "score" "0.861" "name" "Bluetooth Speaker" "category" "electronics" "price" 89)
+  (dict "id" 918 "score" "0.843" "name" "USB-C Charger" "category" "electronics" "price" 29)
+-}}
+{{- $selected := index $points 0 -}}
+<div class="web-ui" role="img" aria-label="Qdrant Web UI: the products collection's points, filtered by category, with one point's payload and vector open" data-context="product">
+  <div class="web-ui__screen" inert>
+    <div class="console-sidebar web-ui__sidebar">
+      <div class="web-ui__sidebar-header">
+        {{- partial "marketing-26/components/logo.html" (dict "height" "calc(var(--spacing) * 6)") -}}
+      </div>
+      <div class="console-sidebar__content">
+        <div class="console-sidebar__group">
+          <ul class="console-sidebar__menu">
+            {{- range $nav }}
+            <li class="console-sidebar__item web-ui__nav-item"{{ if .active }} data-active{{ end }}>
+              {{- partial "marketing-26/icon.html" (dict "name" .icon "size" 16) -}}
+              <span>{{ .label }}</span>
+            </li>
+            {{- end }}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="web-ui__main">
+      {{- /* The top bar: where you are, and the collection's status. */}}
+      <div class="web-ui__bar">
+        <span class="console-muted">Collections</span>
+        {{- partial "marketing-26/icon.html" (dict "name" "chevron-right" "size" 14 "class" "console-muted") }}
+        <span class="web-ui__strong">products</span>
+        <span class="badge console-badge web-ui__status" data-tone="success"><span class="console-badge__dot"></span>GREEN</span>
+      </div>
+
+      <div class="web-ui__body">
+        <div class="web-ui-tabs">
+          {{- range $tabs }}
+          <span class="web-ui-tab"{{ if eq . "Points" }} data-active{{ end }}>{{ . }}</span>
+          {{- end }}
+        </div>
+
+        {{- /* The filter, as JSON, and the run button. Colored as the kit's Code does JSON (web/lib/code.tsx). */}}
+        <div class="web-ui__filter">
+          {{- partial "marketing-26/icon.html" (dict "name" "list-filter" "size" 16 "class" "web-ui__filter-icon") }}
+          <pre class="web-ui__code" data-width="wide"><code>{<span class="web-tok-property">"must"</span>: [{<span class="web-tok-property">"key"</span>: <span class="web-tok-string">"category"</span>,
+  <span class="web-tok-property">"match"</span>: {<span class="web-tok-property">"value"</span>: <span class="web-tok-string">"electronics"</span>}}]}</code></pre>
+          <pre class="web-ui__code" data-width="narrow"><code>{<span class="web-tok-property">"must"</span>: [{<span class="web-tok-property">"key"</span>: <span class="web-tok-string">"category"</span>,
+  <span class="web-tok-property">"match"</span>: {
+    <span class="web-tok-property">"value"</span>: <span class="web-tok-string">"electronics"</span>}}]}</code></pre>
+          {{- partial "marketing-26/components/button.html" (dict "label" "Run" "size" "sm" "icon" "play" "class" "web-ui__run") }}
+        </div>
+
+        <div class="web-ui__results">
+          {{- /* The results: id, score and a short payload. */}}
+          <div class="web-ui__list">
+            <p class="web-ui__summary">{{ len $points }} points <span class="web-ui__dot">·</span> category = electronics</p>
+            {{- range $points }}
+            <div class="console-card web-ui-card"{{ if .active }} data-selected{{ end }}>
+              <div class="web-ui-card__heading">
+                <span class="web-ui__strong">Point {{ .id }}</span>
+                <span class="web-ui__score">Score <span class="web-ui__value">{{ .score }}</span></span>
+              </div>
+              <dl class="web-ui-fields">
+                <dt>name</dt>
+                <dd class="web-ui__truncate">{{ .name }}</dd>
+                <dt>category</dt>
+                <dd class="web-ui__truncate">{{ .category }}</dd>
+                <dt>price</dt>
+                <dd class="web-ui__truncate">{{ .price }}</dd>
+              </dl>
+            </div>
+            {{- end }}
+          </div>
+
+          {{- /* The open point: its payload and its vector. */}}
+          <div class="console-card web-ui-card web-ui__panel">
+            <div class="web-ui-card__heading">
+              <span class="web-ui__strong web-ui__panel-title">Point {{ $selected.id }}</span>
+              <span class="web-ui__score">Score <span class="web-ui__value">{{ $selected.score }}</span></span>
+            </div>
+            <div class="web-ui__section">
+              <span class="web-ui__section-label">Payload</span>
+              <pre class="web-ui__well web-ui__payload"><code>{
+  <span class="web-tok-property">"name"</span>: <span class="web-tok-string">"{{ $selected.name }}"</span>,
+  <span class="web-tok-property">"category"</span>: <span class="web-tok-string">"{{ $selected.category }}"</span>,
+  <span class="web-tok-property">"price"</span>: <span class="web-tok-number">{{ $selected.price }}</span>
+}</code></pre>
+            </div>
+            <div class="web-ui__section">
+              <span class="web-ui__section-label">Vectors</span>
+              <dl class="web-ui-fields web-ui__well">
+                <dt>name</dt>
+                <dd>text</dd>
+                <dt>length</dt>
+                <dd>384</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{- /* */ -}}

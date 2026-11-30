@@ -1,0 +1,13 @@
+{{- /*
+  compliance-badges: the certification badges for the Home page's enterprise tile (the kit's ComplianceBadges,
+  web/visuals/home.tsx): SOC 2 and GDPR from the kit's web/assets/badges, 80px, in the text color.
+
+  Params:
+    page  Page  required
+*/ -}}
+<div class="compliance-badges">
+  {{- range slice (dict "file" "soc-2" "name" "SOC 2") (dict "file" "gdpr" "name" "GDPR") }}
+    {{- partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/badges/%s.svg" .file) "label" .name "width" "80px" "height" "80px") }}
+  {{- end }}
+</div>
+{{- /* */ -}}

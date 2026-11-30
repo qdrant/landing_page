@@ -19,6 +19,12 @@
   color: var(--foreground);
   font-family: var(--qd-font-family-display);
   font-weight: var(--web-heading-weight, var(--qd-font-weight-semibold));
+}
+/* Balanced lines for the big headings only, as the kit's callers add text-balance; card titles wrap as they
+   come. */
+.heading-page,
+.heading-section,
+.heading-statement {
   text-wrap: balance;
 }
 

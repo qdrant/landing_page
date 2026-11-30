@@ -42,12 +42,16 @@
   }
   & .hero__body {
     display: flex;
+    /* The column's width, not its content's: a centered flex item sizes to its content, and a wide visual (the
+       Home page's 1200px planet) would widen the text past a phone's screen. */
+    inline-size: 100%;
     flex-direction: column;
     align-items: center;
     gap: var(--qd-spacing-40);
   }
   & .hero__text {
     align-items: center;
+    gap: var(--qd-spacing-40);
     text-align: center;
   }
   & .hero__visual {
@@ -68,7 +72,7 @@
 .hero__note {
   color: var(--muted-foreground);
   font-size: var(--qd-font-size-14);
-  line-height: var(--qd-line-height-150);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
 }
 .hero__note-link {
   text-decoration: underline;
@@ -83,6 +87,7 @@
   gap: var(--qd-spacing-12) var(--qd-spacing-48);
   color: var(--muted-foreground);
   font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
 
   & > li {
     display: flex;
@@ -92,4 +97,24 @@
 }
 .hero__trust-icon {
   color: var(--web-indigo);
+}
+
+/* The prompt for agents sits above the title and reads like an eyebrow: 16px from the title when centered. */
+.hero__snippet {
+  display: flex;
+}
+.hero[data-layout="centered"] .hero__snippet {
+  justify-content: center;
+  margin-block-end: calc(-1 * var(--qd-spacing-24));
+}
+/* A bare visual that is the page's backdrop (the Home planet): more room around it, and never in the pointer's way. */
+.hero[data-layout="centered"] .hero__visual[data-frame="none"] {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin-block: var(--qd-spacing-24);
+  pointer-events: none;
+
+  & > * {
+    margin-inline: auto;
+  }
 }

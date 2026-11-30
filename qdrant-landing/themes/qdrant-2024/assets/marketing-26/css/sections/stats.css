@@ -1,0 +1,110 @@
+/* Stats (partials/marketing-26/sections/stats.html). Values from the kit's web/sections/stats.tsx. */
+.stats__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+}
+.stats__value,
+.stats__card-value {
+  color: var(--foreground);
+}
+
+/* cells: figures in mono in a hairline grid. */
+.stats__cells {
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  &[data-count="4"],
+  &[data-count="5"],
+  &[data-count="6"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @media (width >= 768px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+.stats__cell,
+.stats__cell-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}
+.stats__cell {
+  padding: var(--qd-spacing-32) var(--qd-spacing-24);
+}
+.stats__cell-link:hover {
+  opacity: 0.8;
+}
+.stats__value {
+  font-family: var(--qd-font-family-mono);
+  font-size: 2.25rem;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+
+  @media (width >= 768px) {
+    font-size: 3rem;
+  }
+}
+
+/* cards: a customer's result on a plate. Five sit three over two on six columns. */
+.stats__cards {
+  display: grid;
+  gap: var(--web-card-gap);
+
+  @media (width >= 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    &[data-count="5"] {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+
+      & > li:nth-child(-n + 3) {
+        grid-column: span 2;
+      }
+      & > li:nth-child(n + 4) {
+        grid-column: span 3;
+      }
+    }
+  }
+}
+.stats__card {
+  border-radius: var(--radius-xl);
+}
+.stats__card-body {
+  display: flex;
+  block-size: 100%;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+  padding: var(--qd-spacing-24);
+  border-radius: inherit;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+}
+.stats__logo {
+  --customer-logo-max-width: 9rem;
+  align-self: flex-start;
+  color: var(--muted-foreground);
+  transition: color 150ms;
+
+  .stats__card:hover & {
+    color: var(--foreground);
+  }
+}
+.stats__company {
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.stats__card-value {
+  font-size: var(--qd-font-size-20);
+  line-height: 1.375;
+  font-weight: var(--qd-font-weight-medium);
+  letter-spacing: -0.025em;
+}
