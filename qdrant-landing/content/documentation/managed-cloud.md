@@ -29,7 +29,7 @@ Dedicated clusters fit larger single-tenant workloads, especially where low late
 | Client | `QdrantClient` | `QdrantServerless` |
 | Update visibility | Immediate once the write is applied | Delayed until search workers reload |
 | Update operations | Full, including update and delete by filter | Upserts and deletes by point ID |
-| Backups | Snapshots and managed backups | Managed backups, per space or per collection |
+| Backups | Snapshots and managed backups | Not supported |
 | Network access | IP allowlists. Private links on Premium. | IP and CORS allowlists. No private links. |
 | Cost controls | Cost follows the resources you choose | Storage and monthly spend limits per space |
 | Audit logs | Supported on paid clusters | Not supported |
@@ -55,6 +55,5 @@ For everything else a cluster includes, such as scaling, monitoring, and upgrade
 - [Connect to a Space](/documentation/serverless/connect/): install the `QdrantServerless` client and connect with an API key.
 - [Manage Collections](/documentation/serverless/collections/): create collections with precision tiers and payload indexes.
 - [Secure a Space](/documentation/serverless/security/): create scoped API keys, and restrict access by IP range and origin.
-- [Back Up and Restore](/documentation/serverless/backups/): schedule backups and restore them in place or into a new space.
 
 For concepts, monitoring, and limits, see [About Qdrant Serverless](/documentation/serverless/).

@@ -119,4 +119,4 @@ When you delete a collection with the API, the response reports whether the coll
 
 {{< code-snippet path="/documentation/headless/snippets/serverless/delete-collection/" >}}
 
-Deletion is permanent. If you might need the data again, take a backup of the collection first. See [Back Up and Restore](/documentation/serverless/backups/).
+Deletion is permanent.
