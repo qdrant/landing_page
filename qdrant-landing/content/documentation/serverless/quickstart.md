@@ -13,15 +13,56 @@ Set up a serverless space and run your first hybrid search in a few minutes. You
 
 ## 1. Create a Space
 
-1. In the Qdrant Cloud console, select **Serverless Spaces** in the sidebar.
-2. Select **Create Space**.
-3. Enter a name, or keep the generated one.
-4. Choose a region.
-5. Select **Create Space**.
-6. Copy the **API Key** that was created for you.
-7. Close the popup. On the **Overview** tab, copy the **endpoint URL**.
+You can create a space in the Qdrant Cloud Console, or in a terminal with the [Qdrant Cloud command-line interface (CLI)](/documentation/cloud-automation/cloud-cli/), `qcloud`.
 
-Store both somewhere safe. You need them in step 3, and the key is a credential like any other. For the full set of options when creating a space, see [Manage Spaces](/documentation/serverless/spaces/).
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+1. Sign up for a [Cloud account](https://cloud.qdrant.io/signup). You can register with your email, Google, or GitHub credentials.
+1. In the [Cloud Console](https://cloud.qdrant.io/), select **Serverless Spaces** in the sidebar, then select **Create Space**.
+1. Enter a name, or keep the generated one, and choose a region. Select **Create Space**.
+1. Copy the **API Key** that was created for you. It won't be displayed again.
+1. Close the popup. On the **Overview** tab, copy the **endpoint URL**.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Before you start, [install `qcloud`](/documentation/cloud-automation/cloud-cli/#installation).
+
+1. Log in. A browser window opens, where you can sign in or sign up for a Cloud account. On the consent page, choose the account to use and allow manage access.
+
+   ```sh
+   qcloud auth login
+   ```
+
+1. List the available regions, and pick the one closest to you.
+
+   ```sh
+   qcloud serverless cloud-region list
+   ```
+
+1. Create a space in that region, using the region's ID. The `--wait` flag returns when the space is ready.
+
+   ```sh
+   qcloud serverless space create --cloud-region <REGION_ID> --name my-space --wait
+   ```
+
+1. Create an API key for the new space, using its space ID. The key is shown only once. The `--wait` flag returns when the key is active.
+
+   ```sh
+   qcloud serverless space key create <SPACE_ID> --name my-key --wait
+   ```
+
+1. Retrieve the endpoint URL by running the following command and copying the `Endpoint`.
+
+   ```sh
+   qcloud serverless space describe <SPACE_ID>
+   ```
+
+{{< /tab >}}
+{{< /tabs >}}
+
+Store the API key and the endpoint URL somewhere safe. You need them in step 3, and the key is a credential like any other. For the full set of options when creating a space, see [Manage Spaces](/documentation/serverless/spaces/).
 
 ## 2. Install the Client
 
