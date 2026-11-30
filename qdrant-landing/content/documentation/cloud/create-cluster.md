@@ -76,7 +76,15 @@ qcloud cluster create \
   --name my-cluster --wait
 ```
 
-For a free cluster, pass `--package free2` instead of the resources. To list what you can choose from, run `qcloud cloud-provider list`, `qcloud cloud-region list --cloud-provider aws`, and `qcloud package list --cloud-provider aws --cloud-region us-east-1`.
+A free cluster has one node, so use the free package and leave out the resources and the node settings:
+
+```sh
+qcloud cluster create \
+  --cloud-provider aws --cloud-region eu-central-1 \
+  --package free2 --name my-cluster --wait
+```
+
+To list what you can choose from, run `qcloud cloud-provider list`, `qcloud cloud-region list --cloud-provider aws`, and `qcloud package list --cloud-provider aws --cloud-region us-east-1`.
 
 Each option in [Cluster Options](#cluster-options) has a flag:
 
@@ -139,7 +147,6 @@ Migrations need more room than normal operation. When you restore a snapshot or 
 
 These numbers are estimates. For the full formulas for sparse vectors, payloads, and indexes, see [Capacity Planning](/documentation/capacity-planning/). For ingestion-heavy workloads, it also covers [CPU](/documentation/capacity-planning/#cpu) and [disk speed](/documentation/capacity-planning/#storage-focused-configuration). For an interactive estimate, use the [Sizing Calculator](https://sizing.qdrant.tech/), and for cost, use the [Pricing Calculator](https://cloud.qdrant.io/calculator).
 
-
 ## Creating a Production-Ready Cluster
 
 A production-ready cluster has at least 3 nodes, collections with a replication factor of at least 2, enough shards to grow, a backup schedule, and alerts that reach you.
@@ -152,14 +159,7 @@ To get the **High Availability** setup, check the **High Availability** checkbox
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Create the cluster with at least 3 nodes, and set the default replication factor for new collections to 2 or more:
-
-```sh
-qcloud cluster create \
-  --cloud-provider aws --cloud-region us-east-1 \
-  --cpu 2 --ram 8Gi --nodes 3 --replication-factor 2 \
-  --name my-cluster --wait
-```
+Create the cluster as described in [Create a Cluster](#create-a-cluster), with at least 3 nodes and a default replication factor of 2 or more for new collections: `--nodes 3 --replication-factor 2`.
 
 {{< /tab >}}
 {{< /tabs >}}

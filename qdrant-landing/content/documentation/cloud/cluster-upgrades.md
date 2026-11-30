@@ -32,11 +32,14 @@ Update the cluster first, then update the client SDKs.
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Take a backup first, so that you can roll back. List the available Qdrant versions, then update the cluster to one of them, or to `latest`. A version update triggers a rolling restart. The `qcloud cluster wait` command returns when the cluster is healthy again.
+Take a backup first, so that you can roll back. The `qcloud backup create` command returns while the backup is still running, so check the backup until its status is `SUCCEEDED` before you update. Then list the available Qdrant versions, and update the cluster to one of them, or to `latest`. A version update triggers a rolling restart. The `qcloud cluster wait` command returns when the cluster is healthy again.
 
 ```sh
 # Take a backup and keep it for 7 days
 qcloud backup create --cluster-id <CLUSTER_ID> --retention-days 7
+
+# Repeat until the STATUS of the backup is SUCCEEDED
+qcloud backup list --cluster-id <CLUSTER_ID>
 
 # List the available Qdrant versions
 qcloud cluster version list

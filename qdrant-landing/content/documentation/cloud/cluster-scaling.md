@@ -70,7 +70,24 @@ Each tier requires a minimum disk size.
 
 The more your workload reads from and writes to disk, the more it gains from a faster tier. This applies to write-heavy workloads, bulk loads, and configurations with a low RAM cache ratio, such as vectors in the `cold` [memory tier](/documentation/ops-configuration/memory-tiers/). If disk I/O isn't the bottleneck, Cost-Optimized is enough.
 
-Pick the tier under **Disk Speed** in the Qdrant Cloud console, or pass `--disk-performance` with `balanced`, `cost-optimised`, or `performance` to `qcloud cluster scale` or `qcloud cluster update`. Changing the tier doesn't restart the nodes. See [Restarts and Downtime](/documentation/cloud/configure-cluster/#restarts-and-downtime).
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
+
+Pick the tier under **Disk Speed** in the Qdrant Cloud console.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Pass `--disk-performance` with `balanced`, `cost-optimised`, or `performance`. The `qcloud cluster update` command accepts the same flag.
+
+```sh
+qcloud cluster scale <CLUSTER_ID> --disk-performance balanced
+```
+
+{{< /tab >}}
+{{< /tabs >}}
+
+Changing the tier doesn't restart the nodes. Refer to [Restarts and Downtime](/documentation/cloud/configure-cluster/#restarts-and-downtime).
 
 To decide whether your workload needs faster disks, see [Storage-Focused Configuration](/documentation/capacity-planning/#storage-focused-configuration).
 

@@ -128,25 +128,28 @@ Before or when you [remove a user from an account](/documentation/cloud-account-
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-1. Revoke every Database API key that the user created. For each cluster, list the keys and delete the ones that the user created.
+The tables that `qcloud` prints do not show who created a key. The JSON output includes the creator's email address as `createdByEmail`, so filter on it.
+
+1. Revoke every Database API key that the user created. For each cluster, find the keys that the user created, and delete them.
 
    ```sh
-   qcloud cluster key list <CLUSTER_ID>
+   qcloud cluster key list <CLUSTER_ID> --json \
+     | jq -r '.items[] | select(.createdByEmail == "<USER_EMAIL>") | .id'
    qcloud cluster key delete <CLUSTER_ID> <KEY_ID>
    ```
 
 2. Revoke every Cloud Management Key that the user created.
 
    ```sh
-   qcloud iam key list
+   qcloud iam key list --json \
+     | jq -r '.items[] | select(.createdByEmail == "<USER_EMAIL>") | .id'
    qcloud iam key delete <KEY_ID>
    ```
 
 {{< /tab >}}
 {{< /tabs >}}
 
-3. Replace the revoked keys in the applications that used them.
-4. Remove the user.
+Then replace the revoked keys in the applications that used them, and remove the user.
 
 ## Admin Database API Keys
 
