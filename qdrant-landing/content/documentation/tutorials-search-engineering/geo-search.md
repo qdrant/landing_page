@@ -173,7 +173,7 @@ For a venue with several locations, use a list of these objects. The point match
 {{< im kind="section"
     eyebrow="Filter shapes"
     title="Choose a Shape"
-    intro="Qdrant lets you filter by different shapes: a radius, a bounding box, or a polygon. Each one is a regular filter condition, so you can combine it with keyword, range, full-text, and other payload conditions in the same request."
+    intro="Qdrant lets you filter by different shapes: a radius, a bounding box, or a polygon. Each one is a regular filter condition, so you can combine it with keyword, range, full-text, and other payload conditions in the same request. The cards show each condition as JSON."
     compact=true
     sub=true
 >}}
@@ -195,7 +195,7 @@ Use it for “within a 15-minute walk of me”. The radius is in meters.
 
 {{< im kind="end-frame" >}}
 
-{{< code-snippet path="/documentation/headless/snippets/filter-condition/geo-radius/" >}}
+{{< code-snippet path="/documentation/headless/snippets/geo-search/radius/" >}}
 
 {{< im kind="end-cell" >}}
 
@@ -214,7 +214,7 @@ Use it for whatever is visible on the user's map right now.
 
 {{< im kind="end-frame" >}}
 
-{{< code-snippet path="/documentation/headless/snippets/filter-condition/geo-bounding-box/" >}}
+{{< code-snippet path="/documentation/headless/snippets/geo-search/bounding-box/" >}}
 
 {{< im kind="end-cell" >}}
 
@@ -233,7 +233,7 @@ Use it for delivery zones, districts, or a city minus its airport. Holes are sup
 
 {{< im kind="end-frame" >}}
 
-{{< code-snippet path="/documentation/headless/snippets/filter-condition/geo-poligon/" >}}
+{{< code-snippet path="/documentation/headless/snippets/geo-search/polygon/" >}}
 
 {{< im kind="end-cell" >}}
 

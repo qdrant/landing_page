@@ -102,6 +102,48 @@ html[data-theme='dark'] .im {
     color: inherit;
   }
 
+  // Code fits the space it has: long lines wrap, as in the Geo Search marketing page,
+  // so a block never scrolls sideways. A wrapped line continues flush left.
+  .highlight {
+    overflow-x: visible;
+
+    pre,
+    pre code {
+      overflow-x: visible;
+      overflow-wrap: anywhere;
+      tab-size: 4; // C# and Go indent with tabs, which are 8 columns wide by default
+      white-space: pre-wrap;
+    }
+  }
+
+  // The documentation sizes each code line (16px, with a gap between lines). A smaller
+  // size with no gap lets typical snippet lines fit; the shape cards are narrower still.
+  .chroma .line {
+    font-size: 12.5px;
+    line-height: 1.65;
+
+    &:not(:last-of-type) {
+      margin-bottom: 0;
+    }
+  }
+
+  .im-cells--c3 .chroma .line {
+    font-size: 12px;
+  }
+
+  // The language tabs would scroll in a narrow card or cell, so they show only the
+  // icons there, as the documentation does on a small screen.
+  .im-card,
+  .im-cells--c3 {
+    .lang-tabs__text {
+      display: none;
+    }
+
+    .lang-tabs__button {
+      padding-inline: 12px;
+    }
+  }
+
   // Links in running text.
   .im-wrap > p a,
   .im-wrap > ul a,
@@ -335,7 +377,7 @@ html[data-theme='dark'] .im {
   // ---- hero ----
   .im-hero__grid {
     display: grid;
-    grid-template-columns: 1fr 520px;
+    grid-template-columns: 1fr 580px;
     gap: 64px;
     align-items: center;
     padding-block: 96px;
@@ -683,7 +725,7 @@ html[data-theme='dark'] .im {
   }
 
   // ---- narrow screens ----
-  @media (max-width: 960px) {
+  @media (max-width: 1100px) {
     .im-hero__grid {
       grid-template-columns: 1fr;
       gap: 48px;
