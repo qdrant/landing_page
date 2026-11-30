@@ -17,17 +17,23 @@
       "params" (dict "noindex" true "sitemapExclude" true)
   ) }}
 
-  {{- /* The Home page on the new design, for review before it replaces qdrant.tech's home page. Its front matter is
-         data/marketing-26/home.yaml; it renders like any marketing-26 page, with its Markdown output. */}}
-  {{- $home := (index hugo.Data "marketing-26").home }}
-  {{- .AddPage (dict
-      "path" "home"
-      "kind" "page"
-      "title" $home.title
-      "type" "marketing-26/home"
-      "outputs" (slice "html" "markdown")
-      "sitemap" (dict "disable" true)
-      "build" (dict "list" "never" "render" "always")
-      "params" (dict "noindex" true "sitemapExclude" true "description" $home.description "sections" $home.sections)
-  ) }}
+  {{- /* The pages on the new design, previewed here until they move to their real URLs together, all at once; the
+         old design stays on those URLs until then. Each page's front matter is data/marketing-26/<name>.yaml (title,
+         description, sections, and any other params); it renders like any marketing-26 page, with its Markdown
+         output, at /marketing-26/<name>/. */}}
+  {{- range slice "home" "resilience" }}
+    {{- $data := index hugo.Data "marketing-26" . }}
+    {{- if not $data }}{{ errorf "marketing-26/_content.gotmpl: no data/marketing-26/%s.yaml" . }}{{ end }}
+    {{- $params := merge (dict "noindex" true "sitemapExclude" true) $data }}
+    {{- $.AddPage (dict
+        "path" .
+        "kind" "page"
+        "title" $data.title
+        "type" (printf "marketing-26/%s" .)
+        "outputs" (slice "html" "markdown")
+        "sitemap" (dict "disable" true)
+        "build" (dict "list" "never" "render" "always")
+        "params" $params
+    ) }}
+  {{- end }}
 {{- end }}
