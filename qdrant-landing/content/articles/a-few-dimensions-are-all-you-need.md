@@ -181,6 +181,8 @@ If you’re using BM25 vectors, this is not for you: BM25 follows different assu
 
 ## How To Try It
 
+<!--TODO: Update these instructions to _actual_ Qdrant v1.21 once it is released-->
+
 This feature will be stabilized with the upcoming v1.21.0 release, but, in the meantime, it is available in `dev` preview (`qdrant/qdrant:dev`) and supported by the `dev` version of the python client:
 
 ```bash
@@ -188,6 +190,8 @@ uv add git+https://github.com/qdrant/qdrant-client --branch dev
 ```
 
 If you want to integrate approximate sparse search in your pipeline, you can do so using the `max_sparse_dims` search parameter in your `query_points` calls:
+
+<!--TODO: Update the code snippets to show all the clients (not only python and HTTP) once Qdrant v1.21 is released-->
 
 ```python
 client.query_points(
