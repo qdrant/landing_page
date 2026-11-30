@@ -271,17 +271,254 @@
   }
 }
 
-@media (max-width: 760px) {
-  .gl .gl-results {
-    grid-template-columns: 1fr;
+/* A portrait tablet: the views stack, so they share the window's height. */
+@media (min-width: 761px) and (max-width: 860px) {
+  .gl .gl-panes canvas { /* outranks the desktop rule further down */
+    max-height: max(220px, calc((100svh - 117px - 460px) / 2));
+  }
+}
+
+/* A desktop: the views, the legend, and the scores fit in one window, a 13-inch
+   MacBook's included. Everything around the views is compact, and the views give
+   up height, never width, when the window is short: they keep their usual shape
+   when there is room, and are no shorter than 260px. 133px is the sticky header
+   with the section nav; --gl-chrome-wide is the rest of the lab. */
+@media (min-width: 761px) {
+  .gl {
+    --gl-chrome-wide: 324px;
+  }
+
+  .gl .gl-pane {
+    gap: 12px;
+    padding: 16px 24px;
+  }
+
+  .gl .gl-pane--legend {
+    padding-top: 0;
+    padding-bottom: 14px;
+  }
+
+  .gl canvas {
+    max-height: max(260px, calc(100svh - 133px - var(--gl-chrome-wide)));
+  }
+
+  .gl .gl-summary {
+    padding: 12px 24px;
+    font-size: 15px;
   }
 
   .gl .gl-res {
-    border-right: 0;
-    border-bottom: 1px solid var(--im-line);
+    gap: 4px;
+    padding: 16px 24px 18px;
   }
 
-  .gl .gl-res:last-child {
-    border-bottom: 0;
+  .gl .gl-res__big {
+    font-size: 32px;
+  }
+
+  .gl .gl-res p {
+    margin-top: 2px;
+  }
+}
+
+/* Parts only a phone shows: the venue count next to the radius, the explanation
+   of the selected approach under the scores, and the legend's toggle. */
+.gl .gl-count,
+.gl .gl-why,
+.gl .gl-key {
+  display: none;
+}
+
+/* A phone: the controls, both views, and the scores fit on one screen, so moving
+   the circle shows its effect on all of them at once. Both views stay visible,
+   in a wider, shorter shape; the three scores sit side by side as a scoreboard;
+   only the selected approach is explained; and the legend is collapsed. */
+@media (max-width: 760px) {
+  /* The views share what the screen has left: its height, less the sticky header
+     and section nav (117px) and the rest of the lab (--gl-chrome). They stay
+     readable on a short screen and no taller than their usual shape on a tall one. */
+  .gl canvas {
+    height: clamp(130px, calc((100svh - 117px - var(--gl-chrome, 376px)) / 2), 57vw);
+  }
+
+  .gl .gl-bar {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .gl .gl-grp {
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .gl .gl-grow {
+    flex-basis: auto;
+  }
+
+  /* The chips and the slider say what they are; the labels stay for screen readers. */
+  .gl .gl-bar .gl-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .gl .gl-chips {
+    flex: 1;
+    flex-wrap: nowrap;
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .gl .gl-chip {
+    flex: 1;
+    padding: 9px 4px;
+    font-size: 13px;
+  }
+
+  .gl input[type='range'] {
+    min-width: 0;
+  }
+
+  .gl .gl-radius-val {
+    min-width: 0;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .gl .gl-count {
+    display: inline;
+    color: var(--im-dim);
+    font: 400 12px/1 var(--im-mono);
+    white-space: nowrap;
+  }
+
+  .gl .gl-pane {
+    gap: 6px;
+    padding: 10px 12px 4px;
+  }
+
+  .gl .gl-panes .gl-pane + .gl-pane {
+    border-top: 0;
+  }
+
+  .gl .gl-pane-head {
+    flex-wrap: nowrap;
+  }
+
+  .gl .gl-title {
+    font: 400 11px/1.4 var(--im-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--im-dim);
+  }
+
+  .gl .gl-hint {
+    font-size: 12px;
+  }
+
+  /* The view marks the query; the query itself is in the card at the top of the page. */
+  .gl .gl-hint--query {
+    display: none;
+  }
+
+  .gl .gl-pane--legend {
+    padding: 6px 12px 8px;
+  }
+
+  .gl .gl-key {
+    display: list-item;
+    width: max-content;
+    color: var(--im-dim);
+    font: 400 11px/1.6 var(--im-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .gl .gl-legend {
+    gap: 4px 14px;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  /* Read in full by screen readers; on screen the count sits next to the radius. */
+  .gl .gl-summary {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Without the controls bar, the summary is where the reader sees the count. */
+  .gl.gl--no-controls {
+    --gl-chrome: 360px;
+  }
+
+  .gl.gl--no-controls .gl-summary {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .gl .gl-results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gl .gl-res {
+    gap: 4px;
+    padding: 12px 10px;
+  }
+
+  .gl .gl-res__name {
+    align-items: flex-start;
+    gap: 6px;
+    min-height: 2.6em; /* two lines, so the scores line up */
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .gl .gl-res__sw {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 4px;
+  }
+
+  .gl .gl-res__big {
+    font-size: 26px;
+    letter-spacing: -0.5px;
+  }
+
+  .gl .gl-res__cnt {
+    font-size: 11px;
+    color: var(--im-dim);
+  }
+
+  .gl .gl-res__cnt-more,
+  .gl .gl-res p {
+    display: none;
+  }
+
+  .gl .gl-why {
+    display: block;
+    min-height: calc(3 * 1.45em); /* the longest explanation, so the lab keeps its height */
+    margin: 0;
+    padding: 10px 12px 12px;
+    border-top: 1px solid var(--im-line);
+    color: var(--im-muted);
+    font-size: 13px;
+    line-height: 1.45;
   }
 }

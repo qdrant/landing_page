@@ -19,6 +19,10 @@
  *
  * Styles read the --im-* tokens of the immersive layout (layouts/documentation/
  * immersive.html), so this island belongs inside that layout.
+ *
+ * Options (named params of the island shortcode):
+ *   controls="false"  hides the bar with the place buttons and the radius slider;
+ *                     the reader still drags the circle on the map. Default: shown.
  */
 
 /* ---- simulation core ------------------------------------------------------- */
@@ -146,17 +150,20 @@ const alpha = (hex, a) => {
   return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
 };
 
-export function mount(node) {
+export function mount(node, host = {}) {
   const S = SIM;
+  const controls = (host.options || {}).controls !== 'false';
   node.classList.add('gl');
+  node.classList.toggle('gl--no-controls', !controls);
   node.innerHTML = `
     <div class="gl-lab">
-      <div class="gl-bar">
+      <div class="gl-bar"${controls ? '' : ' hidden'}>
         <div class="gl-grp"><span class="gl-label">Near</span><div class="gl-chips" role="group" aria-label="Search area center" data-places></div></div>
         <div class="gl-grp gl-grow">
           <label class="gl-label" data-radius-label>Radius</label>
           <input type="range" min="0" max="1000" step="1" data-radius aria-label="Search radius">
           <span class="gl-radius-val" data-radius-value></span>
+          <span class="gl-count" aria-hidden="true" data-count></span>
         </div>
       </div>
       <div class="gl-panes">
@@ -165,11 +172,12 @@ export function mount(node) {
           <canvas data-map style="display:block;width:100%;max-width:100%;aspect-ratio:1.24" tabindex="0" role="img" aria-label="Map of ${fmt(S.N)} venues with a circular search area. Drag it, or use the arrow keys, to move it."></canvas>
         </div>
         <div class="gl-pane">
-          <div class="gl-pane-head"><span class="gl-title">In Embedding Space</span><span class="gl-hint">Query: “quiet café to work from”</span></div>
+          <div class="gl-pane-head"><span class="gl-title">In Embedding Space</span><span class="gl-hint gl-hint--query">Query: “quiet café to work from”</span></div>
           <canvas data-vec style="display:block;width:100%;max-width:100%;aspect-ratio:1.24" role="img" aria-label="The same venues placed by meaning, with the query and the results marked."></canvas>
         </div>
       </div>
-      <div class="gl-pane gl-pane--legend">
+      <details class="gl-pane gl-pane--legend" open data-key>
+        <summary class="gl-key">Legend</summary>
         <div class="gl-legend">
           <span><i class="gl-dot" style="background: var(--im-fg)"></i>Venue in the area</span>
           <span><i class="gl-dot" style="background: var(--im-faint)"></i>Outside the area</span>
@@ -178,9 +186,10 @@ export function mount(node) {
           <span data-legend-links><i class="gl-line" style="background: var(--im-muted)"></i>Index links left after filtering</span>
           <span data-legend-geo><i class="gl-line" style="background: var(--im-violet)"></i>Qdrant's extra geo links</span>
         </div>
-      </div>
+      </details>
       <div class="gl-summary" role="status" aria-live="polite" data-summary></div>
       <div class="gl-results" role="group" aria-label="Search approach" data-results></div>
+      <p class="gl-why" aria-hidden="true" data-why></p>
     </div>`;
 
   const $ = (sel) => node.querySelector(sel);
@@ -191,6 +200,8 @@ export function mount(node) {
   const summaryEl = $('[data-summary]');
   const legendLinks = $('[data-legend-links]');
   const legendGeo = $('[data-legend-geo]');
+  const countEl = $('[data-count]');
+  const whyEl = $('[data-why]');
   const cv = { map: $('[data-map]'), vec: $('[data-vec]') };
   const ctx = {};
   const dim = {};
@@ -330,7 +341,7 @@ export function mount(node) {
     b.className = 'gl-res';
     b.dataset.s = s.id;
     b.style.setProperty('--c', `var(--im-${s.color})`);
-    b.innerHTML = `<span class="gl-res__name"><i class="gl-res__sw"></i>${s.label}</span><span class="gl-res__big"></span><span class="gl-res__cnt"></span><p></p>`;
+    b.innerHTML = `<span class="gl-res__name"><i class="gl-res__sw"></i>${s.label}</span><span class="gl-res__big"></span><span class="gl-res__cnt"><span></span><span class="gl-res__cnt-more"> best matches found</span></span><p></p>`;
     b.addEventListener('click', () => { st.s = s.id; render(); });
     resultsEl.append(b);
   });
@@ -347,9 +358,12 @@ export function mount(node) {
       const hit = o.found.filter((i) => o.truth.includes(i)).length;
       const w = Math.min(S.K, o.count);
       b.querySelector('.gl-res__big').textContent = o.count ? `${Math.round((100 * hit) / w)}%` : '–';
-      b.querySelector('.gl-res__cnt').textContent = o.count ? `${hit} of ${w} best matches found` : '';
+      b.querySelector('.gl-res__cnt').hidden = !o.count;
+      b.querySelector('.gl-res__cnt > span').textContent = `${hit} of ${w}`;
       b.querySelector('p').textContent = why(s, o);
     });
+    countEl.textContent = `${fmt(r.count)} venues`;
+    whyEl.textContent = why(st.s, st.res[st.s]);
     const cur = st.res[st.s];
     legendLinks.hidden = !cur.graph;
     legendGeo.hidden = cur.graph !== 'geo';
@@ -394,6 +408,14 @@ export function mount(node) {
     sync();
     render();
   });
+
+  // On a phone the legend starts collapsed, so the two views and the scores fit on
+  // one screen; on a wide screen it is always open and the toggle is hidden.
+  const narrow = window.matchMedia('(max-width: 760px)');
+  const key = $('[data-key]');
+  const fitKey = () => { key.open = !narrow.matches; };
+  fitKey();
+  narrow.addEventListener('change', fitKey);
 
   readColors();
   setup();
