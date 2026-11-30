@@ -42,7 +42,7 @@ To create a single unnamed vector instead of named ones, pass one vector configu
 
 ### Load a Sample Dataset
 
-To get started with ready-made data instead of an empty collection, open the space's **Datasets** tab and import one of the [sample datasets](/documentation/datasets/). Each dataset loads into a new collection, with pre-computed vectors and payload indexes.
+To get started with ready-made data instead of an empty collection, open the space's **Datasets** tab and import one of the [sample datasets](/documentation/datasets/). Each dataset loads into a new collection, with pre-computed vectors and payload indexes. With the `qcloud` CLI, list the datasets with `qcloud serverless space dataset list <SPACE_ID>`, and load one with `qcloud serverless space dataset load start <SPACE_ID> <DATASET_ID>`.
 
 ## Collection Configuration
 

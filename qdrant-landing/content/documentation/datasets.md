@@ -103,12 +103,27 @@ PUT /collections/{collection_name}/snapshots/recover
 
 ### Import on Serverless {products="serverless"}
 
-1. In the Qdrant Cloud console, open the space and go to the **Datasets** tab.
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+1. In the Qdrant Cloud Console, open the space and go to the **Datasets** tab.
 2. Select **Import** next to **Qdrant Documentation**.
 3. Enter a collection name, or keep the default `qdrant-documentation`.
 4. Select **Import**.
 
 The dataset loads into a new collection in the background, and its progress shows in the **Datasets** table.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Load the dataset with `dataset load start`. The collection gets the name `qdrant-documentation`, unless you choose another one with `--collection`. The `--wait` flag returns when the load finishes.
+
+```sh
+qcloud serverless space dataset load start <SPACE_ID> qdrant-documentation --wait
+```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Amazon ESCI Products
 
@@ -167,12 +182,27 @@ PUT /collections/{collection_name}/snapshots/recover
 
 ### Import on Serverless {products="serverless"}
 
-1. In the Qdrant Cloud console, open the space and go to the **Datasets** tab.
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+1. In the Qdrant Cloud Console, open the space and go to the **Datasets** tab.
 2. Select **Import** next to **Amazon ESCI Products**.
 3. Enter a collection name, or keep the default `amazon-esci-products`.
 4. Select **Import**.
 
 The dataset loads into a new collection in the background, and its progress shows in the **Datasets** table.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Load the dataset with `dataset load start`. The collection gets the name `amazon-esci-products`, unless you choose another one with `--collection`. The `--wait` flag returns when the load finishes.
+
+```sh
+qcloud serverless space dataset load start <SPACE_ID> amazon-esci-products --wait
+```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Amazon Berkeley Objects
 
@@ -236,12 +266,27 @@ PUT /collections/{collection_name}/snapshots/recover
 
 ### Import on Serverless {products="serverless"}
 
-1. In the Qdrant Cloud console, open the space and go to the **Datasets** tab.
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+1. In the Qdrant Cloud Console, open the space and go to the **Datasets** tab.
 2. Select **Import** next to **Amazon Berkeley Objects Products**.
 3. Enter a collection name, or keep the default `amazon-berkeley-objects-products`.
 4. Select **Import**.
 
 The dataset loads into a new collection in the background, and its progress shows in the **Datasets** table.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Load the dataset with `dataset load start`. The collection gets the name `amazon-berkeley-objects-products`, unless you choose another one with `--collection`. The `--wait` flag returns when the load finishes.
+
+```sh
+qcloud serverless space dataset load start <SPACE_ID> amazon-berkeley-objects-products --wait
+```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Arxiv.org {products="clusters"}
 
