@@ -79,6 +79,7 @@
 @import "./sections/testimonials.css" layer(sections);
 @import "./sections/feature-tabs.css" layer(sections);
 @import "./sections/blog-grid.css" layer(sections);
+@import "./sections/article.css" layer(sections);
 @import "./sections/footer.css" layer(sections);
 @import "./sections/catalog.css" layer(sections);
 

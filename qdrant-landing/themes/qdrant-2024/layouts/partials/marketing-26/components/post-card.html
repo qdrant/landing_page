@@ -8,6 +8,8 @@
     size   string  optional: "md" (default, a grid card with its image and line), "lg" (the featured post, larger,
                    its title image), or "row" (a compact row beside the featured post: title and meta only)
     image  bool    optional, show the preview image (true by default; never on rows)
+    href   string  optional, where the card links (the post's URL by default; the marketing-26 previews link to the
+                   post's preview)
 */ -}}
 {{- if not .post }}{{ errorf "marketing-26/post-card: post is required" }}{{ end -}}
 {{- $size := .size | default "md" -}}
@@ -22,7 +24,7 @@
   <div class="post-card__media"><img src="{{ . | absURL }}" alt="" loading="lazy" decoding="async"></div>
   {{- end }}
   <div class="post-card__body">
-    <h3 class="post-card__title"><a class="web-link-quiet post-card__link" href="{{ $post.RelPermalink }}">{{ $post.Title }}</a></h3>
+    <h3 class="post-card__title"><a class="web-link-quiet post-card__link" href="{{ .href | default $post.RelPermalink }}">{{ $post.Title }}</a></h3>
     {{- with and (ne $size "row") $post.Description }}
     <p class="post-card__excerpt">{{ partial "marketing-26/lib/inline.html" . }}</p>
     {{- end }}

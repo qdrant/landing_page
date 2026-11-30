@@ -20,4 +20,6 @@
   {{- if fileExists $file }}{{ $url = printf "/%s" (strings.TrimPrefix "static/" $file) }}{{ end -}}
 {{- end -}}
 {{- with $named }}{{ $url = . }}{{ end -}}
+{{- /* A post with a preview_dir has its title image there (marketing/qdrant-post.html). */ -}}
+{{- if and (eq .use "title") .post.Params.preview_dir }}{{ $url = printf "%s/title.jpg" .post.Params.preview_dir }}{{ end -}}
 {{- return $url -}}

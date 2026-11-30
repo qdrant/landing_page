@@ -52,10 +52,10 @@
     {{- if eq $layout "featured" }}
       {{- with index $featured 0 }}
     <div class="blog-grid__featured">
-      {{ partial "marketing-26/components/post-card.html" (dict "post" . "size" "lg" "image" $images) }}
+      {{ partial "marketing-26/components/post-card.html" (dict "post" . "size" "lg" "image" $images "href" (partial "marketing-26/lib/preview-href.html" (dict "page" $page "to" .))) }}
       <ul class="blog-grid__rows">
         {{- range first 3 (after 1 $featured) }}
-        <li>{{ partial "marketing-26/components/post-card.html" (dict "post" . "size" "row") }}</li>
+        <li>{{ partial "marketing-26/components/post-card.html" (dict "post" . "size" "row" "href" (partial "marketing-26/lib/preview-href.html" (dict "page" $page "to" .))) }}</li>
         {{- end }}
       </ul>
     </div>
@@ -71,7 +71,7 @@
       {{- end }}
     <ul class="blog-grid__cards">
       {{- range $posts }}
-      <li>{{ partial "marketing-26/components/post-card.html" (dict "post" . "image" $images) }}</li>
+      <li>{{ partial "marketing-26/components/post-card.html" (dict "post" . "image" $images "href" (partial "marketing-26/lib/preview-href.html" (dict "page" $page "to" .))) }}</li>
       {{- end }}
     </ul>
       {{- with $pager }}

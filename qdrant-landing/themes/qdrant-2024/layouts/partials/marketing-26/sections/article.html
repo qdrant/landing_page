@@ -1,0 +1,102 @@
+{{- /*
+  article: a blog post (the kit's Article, web/sections/article.tsx): the title and who wrote it when, the hero
+  image, then the post's text with "On this page" beside it from lg, sticky as the reader scrolls, and share links.
+
+  The text is the page's own content, the post's Markdown rendered as it is, styled as the kit's Prose
+  (css/sections/article.css). Its code blocks go through marketing-26's code block render hook
+  (layouts/marketing-26/_markup/render-codeblock.html). "On this page" lists the content's h2 and h3, and marks
+  the one being read (js/contents.js).
+
+  Params:
+    page    Page    required, the post (its title, author, date, content)
+    source  string  optional, the path of the original post when `page` is a copy of it (the marketing-26
+                    previews): its preview image and its URL for sharing come from there
+    toc     string  optional, the contents' title ("On this page:" by default, as the kit)
+*/ -}}
+{{- $page := .page -}}
+{{- $post := $page -}}
+{{- with .source | default $page.Params.source }}{{ with site.GetPage . }}{{ $post = . }}{{ end }}{{ end -}}
+{{- $hero := partial "marketing-26/lib/post-image.html" (dict "post" $post "use" "title") -}}
+{{- $content := string $page.Content -}}
+{{- /* Images with a title become figures with that title as caption, and tables scroll, as on the old pages
+       (common/article-content.html). */ -}}
+{{- $content = replaceRE `<p>\s*<img src="([^"]+)" alt="([^"]*)" title="([^"]+)">\s*</p>` `<figure><img src="$1" alt="$2"><figcaption>$3</figcaption></figure>` $content -}}
+{{- $content = replaceRE `(?s)(<table>.+?</table>)` `<div class="article__table" tabindex="0">$1</div>` $content -}}
+{{- $headings := findRESubmatch `<h([23]) id="([^"]+)"[^>]*>(.*?)</h[23]>` $content -}}
+{{- $url := $post.Permalink -}}
+{{- $share := slice
+    (dict "label" "Share on X" "href" (printf "https://twitter.com/intent/tweet?url=%s&text=%s" (urlquery $url) (urlquery $page.Title)))
+    (dict "label" "Share on LinkedIn" "href" (printf "https://www.linkedin.com/sharing/share-offsite/?url=%s" (urlquery $url))) -}}
+{{- if $headings }}{{ partial "marketing-26/require-js.html" (dict "page" $page "name" "contents") }}{{ end -}}
+
+<section class="article section web-seam" data-spacing="compact" aria-labelledby="article-title">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner article__inner">
+    <header class="article__header">
+      <h1 id="article-title" class="heading-page">{{ $page.Title }}</h1>
+      <div class="text-small article__meta">
+        {{- with $page.Params.author }}
+        {{ partial "marketing-26/components/authors.html" (dict "authors" . "size" "default") }}
+        <span class="article__dot" aria-hidden="true"></span>
+        {{- end }}
+        <time class="article__date" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "January 02, 2006" }}</time>
+      </div>
+    </header>
+
+    {{- with $hero }}
+    <div class="article__hero web-tray">
+      <div class="article__hero-plate web-plate"><img src="{{ . | absURL }}" alt="" decoding="async" fetchpriority="high"></div>
+    </div>
+    {{- end }}
+
+    <div class="article__body">
+      <article class="article__main">
+        {{- if $page.Params.retired }}
+        <aside class="article__note web-plate" role="status" aria-label="Archived content">
+          {{ partial "marketing-26/icon.html" (dict "name" "info" "size" 20 "class" "article__note-icon") }}
+          <div>{{ partial "common/retirement-notice.html" $post | markdownify }}</div>
+        </aside>
+        {{- end }}
+        <div class="prose">
+          {{- $content | safeHTML }}
+          {{- /* The author's bio, for posts that opt in with author_profile (common/blog-author-profile.html, read from
+                 the original post), as the old pages and the Markdown output end. The kit has no author card, so it
+                 is text, as the rest of the post. */}}
+          {{- with partial "common/blog-author-profile.html" $post }}
+          <h2 id="about-the-author">About the Author</h2>
+          <p><strong>{{ .name }}</strong>{{ with .role }} | {{ . }}{{ end }}</p>
+          <p>{{ .bio }}</p>
+          {{- if or .linkedin .x }}
+          <p>{{ with .linkedin }}<a href="{{ . }}" target="_blank" rel="noopener nofollow">LinkedIn</a>{{ end }}{{ if and .linkedin .x }} | {{ end }}{{ with .x }}<a href="{{ . }}" target="_blank" rel="noopener nofollow">X</a>{{ end }}</p>
+          {{- end }}
+          {{- end }}
+        </div>
+        <ul class="article__share web-rule">
+          {{- range $share }}
+          <li>{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "external" true) }}</li>
+          {{- end }}
+        </ul>
+      </article>
+      {{- if $headings }}
+      <aside class="article__aside">
+        <qd-contents class="contents">
+          <nav aria-labelledby="article-contents-title">
+            <p id="article-contents-title" class="kicker">{{ .toc | default "On this page:" }}</p>
+            <ol class="contents__list">
+              {{- range $headings }}
+              <li><a class="contents__link" data-level="{{ index . 1 }}" href="#{{ index . 2 }}">{{ partial "marketing-26/lib/inline.html" (index . 3 | replaceRE `</?code>` "`" | plainify | htmlUnescape) }}</a></li>
+              {{- end }}
+            </ol>
+          </nav>
+        </qd-contents>
+        <ul class="article__share article__share--aside web-rule">
+          {{- range $share }}
+          <li>{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "external" true) }}</li>
+          {{- end }}
+        </ul>
+      </aside>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- /* */ -}}

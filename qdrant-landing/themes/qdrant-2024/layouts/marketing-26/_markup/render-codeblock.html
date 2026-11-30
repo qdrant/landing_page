@@ -1,0 +1,32 @@
+{{- /*
+  A fenced code block on a marketing-26 page (a blog post's text, sections/article.html), as the kit's Prose draws
+  code (web/sections/article.tsx): a plate, a title bar (the fence's {title="..."}, else its language), the code
+  in mono.
+
+  The languages the kit's tokenizer knows are colored by it (<qd-code>, js/code.js), as on the kit's pages;
+  others (Rust, Java, C#, Go, YAML, ...) by Hugo's highlighter, its classes mapped onto the same roles
+  (css/sections/article.css). Without a language, plain text.
+*/ -}}
+{{- $lang := lower .Type -}}
+{{- $kit := index (dict
+    "python" "python" "py" "python"
+    "typescript" "typescript" "ts" "typescript" "tsx" "typescript" "javascript" "typescript" "js" "typescript" "jsx" "typescript"
+    "json" "json"
+    "bash" "shell" "sh" "shell" "shell" "shell" "console" "shell" "zsh" "shell"
+    "http" "http") $lang -}}
+{{- $code := strings.TrimRight "\n" .Inner -}}
+<figure class="code-block web-plate">
+  {{- /* The title from the fence, else the language, as the kit labels its code blocks. */}}
+  {{- with .Attributes.title | default (cond (in (slice "" "text" "txt" "plaintext") $lang) "" $lang) }}
+  <figcaption class="code-block__title">{{ . }}</figcaption>
+  {{- end }}
+  {{- if $kit }}
+  {{- partial "marketing-26/require-js.html" (dict "page" .Page "name" "code") }}
+  <qd-code class="code-block__code" language="{{ $kit }}"><pre><code>{{ $code }}</code></pre></qd-code>
+  {{- else if and $lang (ne $lang "text") (ne $lang "txt") (ne $lang "plaintext") }}
+  <div class="code-block__code code-block__code--chroma">{{ transform.Highlight $code $lang "noClasses=false" }}</div>
+  {{- else }}
+  <div class="code-block__code"><pre><code>{{ $code }}</code></pre></div>
+  {{- end }}
+</figure>
+{{- /* */ -}}

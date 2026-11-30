@@ -108,3 +108,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Post text at the width it has in a post. */
+.catalog__prose {
+  max-inline-size: 48rem;
+}

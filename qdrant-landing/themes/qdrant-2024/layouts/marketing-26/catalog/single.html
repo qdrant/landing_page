@@ -194,6 +194,15 @@
     </div>
   </section>
 
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-prose">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-prose" class="catalog__heading">Post text: prose, code blocks, quote, table</h2>
+      {{- /* assets/marketing-26/catalog/prose.md, rendered through this design's code block hook and quote shortcode. */}}
+      <div class="prose catalog__prose">{{ .RenderString (dict "display" "block") (resources.Get "marketing-26/catalog/prose.md").Content }}</div>
+    </div>
+  </section>
+
   {{- /* Section variants no real page shows yet, from data/marketing-26/catalog.yaml. */}}
   {{- range (index hugo.Data "marketing-26").catalog.sections }}
     {{ partial (printf "marketing-26/sections/%s.html" .section) (merge . (dict "page" $)) }}
