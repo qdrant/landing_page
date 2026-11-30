@@ -25,6 +25,9 @@ This page covers Database API keys. Creating one needs the `write:api_keys` perm
     The API key is only shown once after creation. If you lose it, you will need to create a new one. 
 </aside>
 
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
+
 ![API Key](/documentation/cloud/create-api-key.png)
 
 1. Go to the [Cloud Dashboard](https://qdrant.to/cloud).
@@ -35,6 +38,24 @@ This page covers Database API keys. Creating one needs the `write:api_keys` perm
 6. Click **Create** and retrieve your API key.
 
 ![API Key](/documentation/cloud/api-key.png)
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Create a key for a cluster, using its ID. The `--expires` flag takes a date in `YYYY-MM-DD` format, and the key is valid until the end of that day (UTC). Without `--access-type`, the key gets manage access. The `--wait` flag returns when the key is active on the cluster.
+
+```sh
+# Create a key with manage access
+qcloud cluster key create <CLUSTER_ID> --name my-key --expires 2027-06-30 --wait
+
+# Create a read-only key
+qcloud cluster key create <CLUSTER_ID> --name read-key --access-type read-only --expires 2027-06-30 --wait
+```
+
+List the keys of a cluster with `qcloud cluster key list <CLUSTER_ID>`. The CLI does not create keys that are restricted to a subset of collections. To create one, use the Cloud UI.
+
+{{< /tab >}}
+{{< /tabs >}}
 
 Database API keys with granular access control start with `eyJhb` and require cluster version **v1.11.0** or later. See the [Table of Access](/documentation/security/#table-of-access) for the actions each permission level allows.
 
@@ -70,6 +91,26 @@ Set an expiration on every key, and replace keys before they expire:
 
 Use one key per application or environment, so that revoking one key interrupts only the application that uses it. Give each key the narrowest permission it needs: read-only for query-only services, and collection-restricted keys for tenants or teams.
 
+To find and revoke a key:
+
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
+
+Revoke the key in the **API Keys** section of the Cluster Detail Page.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+List the keys of the cluster to find the ID of the key, then delete the key. The `delete` command asks for confirmation, and the `--force` flag skips it.
+
+```sh
+qcloud cluster key list <CLUSTER_ID>
+qcloud cluster key delete <CLUSTER_ID> <KEY_ID>
+```
+
+{{< /tab >}}
+{{< /tabs >}}
+
 ### When a User Leaves
 
 <aside role="alert">
@@ -78,8 +119,32 @@ Use one key per application or environment, so that revoking one key interrupts 
 
 Before or when you [remove a user from an account](/documentation/cloud-account-setup/user-management/#removing-a-user-from-an-account):
 
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
+
 1. Revoke every Database API key that the user created, in the **API Keys** section of each cluster.
 2. Revoke every Cloud Management Key that the user created, in **Access Management** > **Cloud Management Keys**.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. Revoke every Database API key that the user created. For each cluster, list the keys and delete the ones that the user created.
+
+   ```sh
+   qcloud cluster key list <CLUSTER_ID>
+   qcloud cluster key delete <CLUSTER_ID> <KEY_ID>
+   ```
+
+2. Revoke every Cloud Management Key that the user created.
+
+   ```sh
+   qcloud iam key list
+   qcloud iam key delete <KEY_ID>
+   ```
+
+{{< /tab >}}
+{{< /tabs >}}
+
 3. Replace the revoked keys in the applications that used them.
 4. Remove the user.
 

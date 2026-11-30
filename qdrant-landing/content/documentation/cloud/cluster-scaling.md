@@ -21,6 +21,27 @@ Changing the CPU or memory restarts each node, whether you scale up or down. If 
 
 When you scale down, the new memory size must still fit all the data in the cluster. Otherwise, the cluster can run out of memory and become unavailable until you scale it back up. The Qdrant Cloud Console and the `qcloud` CLI warn you when your cluster's recent peak memory usage, plus a buffer, is more than the new configuration provides, or when current usage can't be determined. The warning doesn't block the change. Other tools, such as the [Qdrant Cloud API](/documentation/cloud-automation/cloud-api/), Terraform, or Pulumi, apply the change without a warning. Before you scale down with them, check your cluster's memory usage. See [Monitor Clusters](/documentation/cloud/cluster-monitoring/).
 
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
+
+Change the CPU, memory, or disk size of the nodes on the Cluster detail page.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+The `--cpu` and `--ram` flags select the package that matches those per-node resources. The `--disk` flag sets the total disk size per node. The `--wait` flag returns when the scaling is complete.
+
+```sh
+# Scale up the CPU and RAM of every node
+qcloud cluster scale <CLUSTER_ID> --cpu 4 --ram 16Gi
+
+# Add disk space to every node
+qcloud cluster scale <CLUSTER_ID> --disk 100Gi --wait
+```
+
+{{< /tab >}}
+{{< /tabs >}}
+
 ### Scaling Down Disk Space
 
 You can reduce the disk size of your cluster nodes as well as increase it. Cloud providers don't support shrinking a disk in place, so Qdrant Cloud replaces the nodes instead. For each node, Qdrant Cloud:
@@ -34,6 +55,8 @@ Qdrant Cloud repeats this one node at a time until every node in the cluster has
 - The new disk size must still fit all the data on each node, with room to grow. Check your cluster's current disk usage before you scale down. See [Monitor Clusters](/documentation/cloud/cluster-monitoring/).
 - Replacing nodes can take a while, depending on how much data your cluster holds.
 - Replicating data to the new nodes increases the disk I/O load on your cluster until the process completes.
+
+In the `qcloud` CLI, lowering the disk also needs the `--allow-disk-decrease` flag and a cluster that runs Qdrant v1.19.2 or later. It deletes the local snapshots of the cluster, so copy any that you need first.
 
 ### Changing Disk Speed
 
@@ -62,6 +85,21 @@ Horizontal scaling is the process of increasing the capacity of a cluster by add
 When scaling up horizontally, the cloud platform will automatically rebalance all available shards across nodes to ensure that the data is evenly distributed. See [Configuring Clusters](/documentation/cloud/configure-cluster/#shard-rebalancing) for more details.
 
 When scaling down horizontally, the cloud platform will automatically ensure that any shards that are present on the nodes to be deleted, are moved to the remaining nodes.
+
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
+
+Change the number of nodes on the Cluster detail page.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+```sh
+qcloud cluster scale <CLUSTER_ID> --nodes 3
+```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 Important: One shard can not be split across nodes. So, if you configure 2 shards for a collection, but then scale your cluster from 1 to 3 nodes, your cluster nodes can't be fully utilized. The cloud platform will automatically rebalance your shards, so that two nodes will have one shard each, but the third node will not have any shards at all. You can use the [resharding feature](/documentation/cloud/cluster-scaling/#resharding) to change the number of shards in an existing collection. Once resharding is complete, the cloud platform will rebalance the shards across all nodes, ensuring that all nodes are utilized.
 

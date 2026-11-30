@@ -20,11 +20,34 @@ When a new Qdrant version is available, Qdrant Cloud shows an update notificatio
 
 Update the cluster first, then update the client SDKs.
 
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
+
 ![Cluster Updates](/documentation/cloud/cluster-upgrades.png)
 
 1. Go to the Cluster Details page.
 2. Choose the new version from the version dropdown.
 3. Click **Update**.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Take a backup first, so that you can roll back. List the available Qdrant versions, then update the cluster to one of them, or to `latest`. A version update triggers a rolling restart. The `qcloud cluster wait` command returns when the cluster is healthy again.
+
+```sh
+# Take a backup and keep it for 7 days
+qcloud backup create --cluster-id <CLUSTER_ID> --retention-days 7
+
+# List the available Qdrant versions
+qcloud cluster version list
+
+# Update the cluster, and wait until it is healthy
+qcloud cluster update <CLUSTER_ID> --version <VERSION>
+qcloud cluster wait <CLUSTER_ID>
+```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Update the Client SDKs
 
