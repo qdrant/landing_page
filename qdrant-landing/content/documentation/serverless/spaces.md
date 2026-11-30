@@ -71,9 +71,28 @@ To connect a client and create your first collection, see [Connect to a Space](/
 
 ## Cost Control and Quotas
 
-To avoid unexpected bills, you can limit how much a space stores and spends. Open the space, go to the **Configuration** tab, and find the **Cost Control and Quotas** section. For each limit, choose **Unlimited** or **Set a Limit**, then select **Save**.
+To avoid unexpected bills, you can limit how much a space stores and spends.
 
-When usage reaches a limit's alert threshold, 80% of the limit by default, or the limit itself, an alert appears on the space's **Alerts** tab.
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+Open the space, go to the **Configuration** tab, and find the **Cost Control and Quotas** section. For each limit, choose **Unlimited** or **Set a Limit**, then select **Save**.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Set the limits with `space update`. The `--storage-limit-type` and `--spend-limit-type` flags take `hard`, which blocks requests at the limit, or `soft`, which only alerts. The `--storage-limit-alert-percent` and `--spend-limit-alert-percent` flags set the alert thresholds. To remove a limit, set it to `unlimited`.
+
+```sh
+qcloud serverless space update <SPACE_ID> \
+  --storage-limit 50GiB --storage-limit-type hard \
+  --spend-limit 100 --spend-limit-type soft --spend-limit-alert-percent 90
+```
+
+{{< /tab >}}
+{{< /tabs >}}
+
+When usage reaches a limit's alert threshold, 80% of the limit by default, or the limit itself, an alert appears on the space's **Alerts** tab, and the account owner gets an email. See [Alerts](/documentation/serverless/monitoring/#alerts).
 
 ### Max Storage per Space
 
@@ -97,11 +116,14 @@ This limit caps the storage of each collection in the space. A new space starts 
 
 **Max Indexed Storage per Collection** caps the part of each collection that's kept in indexes. It stays at or below the storage limit per collection. A new space starts with a limit of 1 GiB.
 
-With the `qcloud` CLI, set both limits with `space update`:
+When a collection's storage or indexed storage reaches the **Alert Threshold**, 80% of its limit by default, you get an alert. One threshold applies to both limits.
+
+With the `qcloud` CLI, set both limits and the alert threshold with `space update`:
 
 ```sh
 qcloud serverless space update <SPACE_ID> \
-  --max-collection-size 10GiB --max-collection-indexed-size 5GiB
+  --max-collection-size 10GiB --max-collection-indexed-size 5GiB \
+  --collection-size-warning-percent 90
 ```
 
 For the limits that apply to every space, see [Quotas and Limits](/documentation/serverless/quotas-and-limits/).
@@ -118,7 +140,7 @@ Open the space and use its actions menu to rename it. To change its limits, use 
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Rename a space with `space update`. Use the same command to change the per-collection limits, as described in [Max Storage per Collection](#max-storage-per-collection).
+Rename a space with `space update`. Use the same command to change the limits, as described in [Cost Control and Quotas](#cost-control-and-quotas).
 
 ```sh
 qcloud serverless space update <SPACE_ID> --name my-renamed-space
