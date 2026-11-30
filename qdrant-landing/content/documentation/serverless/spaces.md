@@ -1,7 +1,7 @@
 ---
 title: Manage Spaces
 short_description: "Create a Qdrant Serverless space, set storage and spend limits, and rename or delete it later."
-description: "Create a Qdrant Serverless space in the Qdrant Cloud console, choose a name and region, set storage and monthly spend limits, and change or delete the space afterward."
+description: "Create a Qdrant Serverless space, choose a name and region, set storage and monthly spend limits, and change or delete the space afterward."
 weight: 10
 ---
 
@@ -11,7 +11,10 @@ A space is a container for collections. You can create several spaces to keep ap
 
 ## Create a Space
 
-You create spaces in the Qdrant Cloud console. A space needs only a name and a region. You can set storage and spend limits after you create it.
+You create spaces in the Qdrant Cloud Console or with the [`qcloud` CLI](/documentation/cloud-automation/cloud-cli/). A space needs only a name and a region. You can set storage and spend limits after you create it.
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
 
 1. Select **Serverless Spaces** in the sidebar, then select **Create Space**.
 2. Enter a **Name**, or keep the auto-generated one.
@@ -20,7 +23,33 @@ You create spaces in the Qdrant Cloud console. A space needs only a name and a r
 5. Copy the **API Key** that was created for you.
 6. Close the popup. On the **Overview** tab, copy the **endpoint URL**.
 
-Store both somewhere safe. You need them to connect, and the key is a credential like any other.
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. List the available regions, and pick the one closest to the application that queries the space.
+
+   ```sh
+   qcloud serverless cloud-region list
+   ```
+
+1. Create the space in that region, using the region's ID. Without `--name`, the space gets a generated name. The `--wait` flag returns when the space is ready.
+
+   ```sh
+   qcloud serverless space create --cloud-region <REGION_ID> --name my-space --wait
+   ```
+
+1. Create an API key for the space using the space ID. The key is shown only once.
+
+   ```sh
+   qcloud serverless space key create <SPACE_ID> --name my-key --wait
+   ```
+
+1. Copy the `Endpoint` from the output of `qcloud serverless space describe <SPACE_ID>`.
+
+{{< /tab >}}
+{{< /tabs >}}
+
+Store the API key and the endpoint URL somewhere safe. You need them to connect, and the key is a credential like any other.
 
 After a few moments, the space becomes `READY` once it's provisioned. The space list shows the status of each space and lets you filter by it.
 
@@ -68,14 +97,40 @@ This limit caps the storage of each collection in the space. A new space starts 
 
 **Max Indexed Storage per Collection** caps the part of each collection that's kept in indexes. It stays at or below the storage limit per collection. A new space starts with a limit of 1 GiB.
 
+With the `qcloud` CLI, set both limits with `space update`:
+
+```sh
+qcloud serverless space update <SPACE_ID> \
+  --max-collection-size 10GiB --max-collection-indexed-size 5GiB
+```
+
 For the limits that apply to every space, see [Quotas and Limits](/documentation/serverless/quotas-and-limits/).
 
 ## Change a Space
 
-Open the space and use its actions menu to rename it. To change its limits, use the **Configuration** tab, as described in [Cost Control and Quotas](#cost-control-and-quotas). The region and the endpoint are fixed for the life of the space.
+The region and the endpoint are fixed for the life of the space. You can rename it and change its limits.
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+Open the space and use its actions menu to rename it. To change its limits, use the **Configuration** tab, as described in [Cost Control and Quotas](#cost-control-and-quotas).
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Rename a space with `space update`. Use the same command to change the per-collection limits, as described in [Max Storage per Collection](#max-storage-per-collection).
+
+```sh
+qcloud serverless space update <SPACE_ID> --name my-renamed-space
+```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Delete a Space
 
 Deleting a space removes the space and every collection in it. You choose whether to keep or delete the space's backups: keep them if you might restore the data into a new space later.
+
+With the `qcloud` CLI, run `qcloud serverless space delete <SPACE_ID>`. The CLI keeps the backups unless you add `--delete-backups`.
 
 Deletion runs in the background. The space stays in the list with a `DELETING` status until it's fully removed.

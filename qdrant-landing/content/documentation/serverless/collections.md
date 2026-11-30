@@ -7,7 +7,7 @@ weight: 30
 
 # Manage Collections
 
-You create collections in the Qdrant Cloud console or through the [API](/documentation/serverless/connect/). You declare what you want to store and how you want to filter it. The platform decides how to index it.
+You create collections in the Qdrant Cloud Console or through the [API](/documentation/serverless/connect/). You declare what you want to store and how you want to filter it. The platform decides how to index it.
 
 That means no HNSW parameters, no quantization settings, no segment or storage options. Qdrant Serverless just asks for one precision tier per vector. See [About Qdrant Serverless](/documentation/serverless/#precision-tiers) for the tiers.
 
