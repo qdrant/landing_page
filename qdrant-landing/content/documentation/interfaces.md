@@ -108,7 +108,7 @@ Dedicated clusters, Serverless, and Edge share the same query API, but some feat
 | Update and delete by filter | Yes | No | Yes |
 | Lookups | Yes | No | No |
 | Read consistency and shard selection | Yes | Not applicable | Not applicable |
-| Snapshots | Create and restore | No, use managed backups | Restore only |
+| Snapshots | Create and restore | No | Restore only |
 
 ### Collection Management
 
