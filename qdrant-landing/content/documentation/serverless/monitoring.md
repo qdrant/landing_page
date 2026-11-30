@@ -51,7 +51,31 @@ To scrape them, create a [metrics-only API key](/documentation/serverless/securi
 
 ## Alerts
 
-When a space crosses the alert threshold of a limit, or reaches the limit itself, the alert appears on the space's **Alerts** tab. With the `qcloud` CLI, run `qcloud serverless space alert list <SPACE_ID>`, and add `--state firing` to show only active alerts. To set limits and thresholds, see [Cost Control and Quotas](/documentation/serverless/spaces/#cost-control-and-quotas).
+When something in a space needs your attention, an alert appears on the space's **Alerts** tab, and the account owner gets an email. A space has the following alerts:
+
+| Alert | When it fires |
+|---|---|
+| **Collection storage is almost full** | A collection's storage is above the alert threshold of the [storage limit per collection](/documentation/serverless/spaces/#max-storage-per-collection). |
+| **Collection indexed storage is almost full** | A collection's indexed storage is above the alert threshold of the indexed storage limit per collection. |
+| **Collection limit reached** | The space has reached its maximum number of collections, and new collections are rejected. |
+| **API key is about to expire** | At least one API key of the space expires within 7 days. |
+| **Space storage is approaching its limit** | The space's storage is above the alert threshold of its [storage limit](/documentation/serverless/spaces/#max-storage-per-space). |
+| **Space storage limit reached** | The space's storage has reached its storage limit. |
+| **Monthly spend is approaching its limit** | The space's spend this month is above the alert threshold of its [monthly spend limit](/documentation/serverless/spaces/#max-monthly-spend-for-searches-and-writes). |
+| **Monthly spend limit reached** | The space's spend this month has reached its monthly spend limit. |
+
+When a reached limit stops blocking a space, for example because a new month started or you raised the limit, the account owner gets an email that the space has resumed.
+
+With the `qcloud` CLI, run `qcloud serverless space alert list <SPACE_ID>`, and add `--state firing` to show only active alerts.
+
+### Adjust Alert Thresholds
+
+The collection storage alerts and the space limit alerts fire at an alert threshold, 80% of the limit by default. You can raise or lower each threshold:
+
+- The collection storage alerts share one threshold. See [Max Storage per Collection](/documentation/serverless/spaces/#max-storage-per-collection).
+- The space storage and monthly spend limits each have their own threshold. See [Cost Control and Quotas](/documentation/serverless/spaces/#cost-control-and-quotas).
+
+The collection limit and API key expiry alerts have fixed thresholds.
 
 ## Logs
 
