@@ -53,6 +53,76 @@
           set();
           window.addEventListener('resize', set);
         })();
+
+        // A card's code shows in a fixed-height window; the expand button grows it to
+        // the whole snippet and back, animating the height as on /legal-tech/.
+        (function () {
+          var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+          var animate = function (pre, from, to, done) {
+            if (still.matches || from === to) return done();
+            pre.style.transition = 'none'; // jump back to where it was, unanimated
+            pre.style.height = from + 'px';
+            pre.offsetHeight; // start the transition from the current height
+            pre.style.transition = '';
+            pre.style.height = to + 'px';
+            var end = function (e) {
+              if (e.propertyName !== 'height') return;
+              pre.style.height = '';
+              pre.removeEventListener('transitionend', end);
+              pre.removeEventListener('transitioncancel', end);
+              done();
+            };
+            pre.addEventListener('transitionend', end);
+            pre.addEventListener('transitioncancel', end);
+          };
+          // The hero centers its text against the card. While the card is expanded the
+          // text stays where it was, so only the content after the hero moves down.
+          var pin = function (card) {
+            var grid = card.closest('.im-hero__grid');
+            var text = grid && grid.firstElementChild;
+            var side = grid && grid.lastElementChild;
+            if (!text || text === side) return;
+            var offset = text.getBoundingClientRect().top - side.getBoundingClientRect().top;
+            if (offset <= 0) return; // the columns stack on a narrow screen
+            text.style.alignSelf = 'start';
+            text.style.marginTop = offset + 'px';
+          };
+          var unpin = function (card) {
+            var grid = card.closest('.im-hero__grid');
+            if (!grid) return;
+            grid.firstElementChild.style.alignSelf = '';
+            grid.firstElementChild.style.marginTop = '';
+          };
+          window.addEventListener('resize', function () {
+            document.querySelectorAll('.im-card--expanded').forEach(function (card) {
+              unpin(card); // re-measured against the new width
+              card.classList.remove('im-card--expanded');
+              pin(card);
+              card.classList.add('im-card--expanded');
+            });
+          });
+
+          document.addEventListener('click', function (e) {
+            var button = e.target.closest('.im-card__expand');
+            if (!button) return;
+            var card = button.closest('.im-card');
+            var pre = Array.prototype.find.call(card.querySelectorAll('.highlight > pre'), function (p) {
+              return p.offsetParent !== null; // the snippet of the selected language
+            });
+            var open = button.getAttribute('aria-expanded') !== 'true';
+            var from = pre ? pre.offsetHeight : 0;
+            if (open) pin(card);
+            card.classList.toggle('im-card--expanded', open);
+            button.setAttribute('aria-expanded', String(open));
+            button.setAttribute('aria-label', open ? 'Collapse code' : 'Expand code');
+            var settle = function () {
+              if (!open) unpin(card); // back where centering puts it, so nothing jumps
+            };
+            if (!pre) return settle();
+            if (!open) pre.scrollTop = 0;
+            animate(pre, from, open ? pre.scrollHeight : pre.offsetHeight, settle);
+          });
+        })();
       </script>
     </main>
   </body>
