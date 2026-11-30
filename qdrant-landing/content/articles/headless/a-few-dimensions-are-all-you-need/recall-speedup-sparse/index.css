@@ -1,0 +1,17 @@
+/* Recall against speedup island. Scoped under .rs-fig. */
+.rs-fig {
+  display: block;
+}
+.rs-fig .rs-tick,
+.rs-fig .rs-axis {
+  fill: var(--qi-fg);
+  font-size: 14px;
+}
+.rs-fig .rs-hit {
+  cursor: pointer;
+  outline: none;
+}
+.rs-fig .rs-hit:focus-visible {
+  stroke: var(--qi-fg);
+  stroke-width: 2;
+}
