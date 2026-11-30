@@ -1,180 +1,289 @@
-# Section variants for the marketing-26 catalog (layouts/marketing-26/catalog/single.html), in the same shape as
-# a page's front matter `sections:` list, so each entry is also an example to copy. Placeholder copy is allowed
-# here and nowhere else. Cover the variants that no real page shows yet; a variant a page uses is checked there.
+# The marketing-26 catalog's examples (layouts/marketing-26/catalog/single.html), keyed by the brand kit's section and
+# variant ids, so the catalog follows the kit's canvas (https://qdrant-brand-studio.netlify.app/web/canvas): its
+# categories, sections, and variants, in its order, read from the pinned kit's web/registry at build time
+# (partials/marketing-26/catalog/kit-registry.html). A kit variant without an example here shows as not ported; a
+# new kit section shows up the same way after a kit bump.
+#
+# An example is one of:
+#   from:   a section as a preview page uses it: { page: home | resilience | blog, index: N, section: <name> },
+#           optionally `with:` params merged over it (the section name is checked, so a reordered page fails the build)
+#   entry:  a section entry, in the same shape as a page's front matter `sections:` item (placeholder copy is allowed
+#           here and nowhere else)
+#   block:  one of the catalog's own blocks (partials/marketing-26/catalog/blocks/<name>.html)
+#   note:   a line of text, for a variant shown elsewhere on this page
+# `more:` under a section lists examples of options the kit has no variant for, each with a `label`.
 
 sections:
-  - section: hero
-    layout: centered
-    kicker: Catalog
-    title: Hero, centered, with pills and proof points
-    description: One or two lines in the lead size, under the page's H1. Placeholder copy for the catalog.
-    primary: { label: Primary action, href: "#" }
-    secondary: { label: Secondary action, href: "#" }
-    pills: [First claim, Second claim, Third claim]
-    trust:
-      - { label: Proof point with an icon, icon: star }
-      - { label: Another proof point, icon: users }
-      - { label: A third proof point, icon: shield-check }
+  navbar:
+    full:
+      note: The page's own navbar, at the top of this page.
+    minimal:
+      block: navbar-minimal
 
-  - section: feature-grid
-    header:
-      kicker: Feature grid
-      title: Cards with number markers, 4 columns
-      description: Numbers instead of icons, on simple plates.
-    columns: 4
-    marker: number
-    items:
-      - { title: First feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
-      - { title: Second feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
-      - { title: Third feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
-      - { title: Fourth feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
+  anchor-nav:
+    tabs:
+      from: { page: resilience, index: 3, section: anchor-nav }
 
-  - section: feature-grid
-    header:
-      title: Cards with mixed tones, and a wide card with its visual beside the text
-      action: { label: Header action, href: "#" }
-    columns: 3
-    tones: mixed
-    items:
-      - { icon: database, tag: Tag, title: Mixed tone 1, text: Each item takes the next color family. }
-      - { icon: cloud, title: Mixed tone 2, text: Each item takes the next color family. }
-      - { icon: layers, title: Mixed tone 3, text: Each item takes the next color family. }
-      - icon: shield-check
-        title: A wide card, visual on the side
-        wide: true
-        points:
-          - { label: First point, text: A labeled point under the title. }
-          - { label: Second point, text: Another labeled point. }
-        link: { label: Read more, href: "#" }
-        # A visual with its own size (a product screen). The cluster diagram fills its container's width, so it
-        # belongs in a normal card, as on the Resilience page.
-        visual: { name: console-create-cluster }
+  hero:
+    home:
+      from: { page: home, index: 0, section: hero }
+    product:
+      from: { page: resilience, index: 0, section: hero }
+    more:
+      - label: Centered, with pills and proof points
+        entry:
+          section: hero
+          layout: centered
+          kicker: Catalog
+          title: Hero, centered, with pills and proof points
+          description: One or two lines in the lead size, under the page's H1. Placeholder copy for the catalog.
+          primary: { label: Primary action, href: "#" }
+          secondary: { label: Secondary action, href: "#" }
+          pills: [First claim, Second claim, Third claim]
+          trust:
+            - { label: Proof point with an icon, icon: star }
+            - { label: Another proof point, icon: users }
+            - { label: A third proof point, icon: shield-check }
 
-  - section: feature-rows
-    start: media-left
-    header:
-      kicker: Feature rows
-      title: Media first, on the left
-      description: Rows alternate sides, starting with the media on the left. No card pattern.
-    rows:
-      - title: A row without an icon shows its number
-        points:
-          - { label: Mechanics, text: Placeholder text for the first point. }
-          - { label: Guarantees, text: Placeholder text for the second point. }
-        link: { label: Read more, href: "#" }
-        visual: { name: console-backup-schedule }
-      - icon: copy
-        tone: teal
-        title: A row with an icon
-        text: A line of body text instead of points.
-        visual: { name: console-cluster-overview }
+  logo-cloud:
+    row:
+      entry:
+        section: logo-cloud
+        layout: row
+        label: Trusted by
+        logos:
+          - { name: HubSpot, logo: hubspot }
+          - { name: Bayer, logo: bayer }
+          - { name: Tripadvisor, logo: tripadvisor }
+          - { name: OpenTable, logo: opentable }
+          - { name: Bazaarvoice, logo: bazaarvoice }
+          - { name: Flipkart, logo: flipkart }
+          - { name: Sprinklr, logo: sprinklr }
+          - { name: Deutsche Telekom, logo: telekom }
 
-  - section: feature-grid
-    header: { kicker: Diagrams, title: "The kit's canvas diagrams, imported unmodified" }
-    columns: 2
-    marker: none
-    items:
-      - { title: hybrid, visual: { name: diagram, diagram: hybrid } }
-      - { title: benchmark, visual: { name: diagram, diagram: benchmark, aspect: "1 / 1" } }
+    grid:
+      from: { page: home, index: 1, section: logo-cloud }
 
-  - section: comparison-table
-    layout: plans
-    header:
-      kicker: Comparison table
-      title: Plans, with a highlighted column and buttons
-      description: The header row sticks from lg. Groups have mono titles.
-    rowHeader: Feature
-    columns:
-      - { label: Free }
-      - { label: Standard, highlight: true }
-      - { label: Premium }
-    groups:
-      - title: First group
+  feature-grid:
+    cards:
+      from: { page: home, index: 4, section: feature-grid }
+    cells:
+      from: { page: resilience, index: 1, section: feature-grid }
+    numbered:
+      entry:
+        section: feature-grid
+        header:
+          kicker: Feature grid
+          title: Cards with number markers, 4 columns
+          description: Numbers instead of icons, on simple plates.
+        columns: 4
+        marker: number
+        items:
+          - { title: First feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
+          - { title: Second feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
+          - { title: Third feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
+          - { title: Fourth feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
+    more:
+      - label: Mixed tones, and a wide card with its visual beside the text
+        entry:
+          section: feature-grid
+          header:
+            title: Cards with mixed tones, and a wide card with its visual beside the text
+            action: { label: Header action, href: "#" }
+          columns: 3
+          tones: mixed
+          items:
+            - { icon: database, tag: Tag, title: Mixed tone 1, text: Each item takes the next color family. }
+            - { icon: cloud, title: Mixed tone 2, text: Each item takes the next color family. }
+            - { icon: layers, title: Mixed tone 3, text: Each item takes the next color family. }
+            - icon: shield-check
+              title: A wide card, visual on the side
+              wide: true
+              points:
+                - { label: First point, text: A labeled point under the title. }
+                - { label: Second point, text: Another labeled point. }
+              link: { label: Read more, href: "#" }
+              # A visual with its own size (a product screen). The cluster diagram fills its container's width, so it
+              # belongs in a normal card, as on the Resilience page.
+              visual: { name: console-create-cluster }
+      - label: "The kit's canvas diagrams, imported unmodified"
+        entry:
+          section: feature-grid
+          header: { kicker: Diagrams, title: "The kit's canvas diagrams, imported unmodified" }
+          columns: 2
+          marker: none
+          items:
+            - { title: hybrid, visual: { name: diagram, diagram: hybrid } }
+            - { title: benchmark, visual: { name: diagram, diagram: benchmark, aspect: "1 / 1" } }
+
+  feature-rows:
+    alternating:
+      from: { page: home, index: 2, section: feature-rows }
+    media-left:
+      entry:
+        section: feature-rows
+        start: media-left
+        header:
+          kicker: Feature rows
+          title: Media first, on the left
+          description: Rows alternate sides, starting with the media on the left. No card pattern.
         rows:
-          - { label: A check and dashes, values: [true, true, false] }
-          - { label: Text values, values: [Basic, Business hours, 24/7] }
-      - title: Second group
-        rows:
-          - label: A value with a link
-            values: [null, { text: Up to 99.9%, link: { label: SLA, href: "#" } }, true]
-    actions:
-      - { label: Start, href: "#" }
-      - { label: Choose Standard, href: "#" }
-      - { label: Talk to us, href: "#" }
+          - title: A row without an icon shows its number
+            points:
+              - { label: Mechanics, text: Placeholder text for the first point. }
+              - { label: Guarantees, text: Placeholder text for the second point. }
+            link: { label: Read more, href: "#" }
+            visual: { name: console-backup-schedule }
+          - icon: copy
+            tone: teal
+            title: A row with an icon
+            text: A line of body text instead of points.
+            visual: { name: console-cluster-overview }
 
-  - section: comparison-table
-    layout: versus
-    header: { title: Versus, text in every cell }
-    columns: [{ label: Qdrant }, { label: Another option }]
-    groups:
-      - rows:
-          - { label: First row, values: [A longer explanation in the first column., A longer explanation in the second.] }
-          - { label: Second row, values: [Short, Short] }
+  bento:
+    checklist:
+      from: { page: home, index: 5, section: bento }
 
-  - section: case-studies
-    layout: cards
-    header: { kicker: Case studies, title: Result cards }
-    items:
-      - { company: Company One, metric: 10x, metricLabel: A figure the site states, text: The line the figure comes from., link: { label: Read the case study, href: "#" }, category: Category, detail: Detail }
-      - { company: Company Two, metric: 40%, metricLabel: A figure the site states, text: The line the figure comes from., link: { label: Read the case study, href: "#" } }
-      - { company: Company Three, metric: 3M, metricLabel: A figure the site states, text: The line the figure comes from., link: { label: Read the case study, href: "#" } }
+  feature-tabs:
+    vertical:
+      from: { page: home, index: 7, section: feature-tabs }
+    top:
+      from: { page: home, index: 9, section: feature-tabs }
+    window:
+      from: { page: home, index: 8, section: feature-tabs }
 
-  - section: faq
-    layout: narrow
-    header: { kicker: FAQ, title: Narrow and centered, description: A centered 800px column. }
-    items:
-      - { question: A question with an answer?, answer: "The answer, in body text, with **Markdown** and [a link](#)." }
-      - { question: A question without an answer cannot open }
-      - { question: Another question with an answer?, answer: Another answer. }
+  stats:
+    cells:
+      entry:
+        section: stats
+        layout: cells
+        items:
+          - { value: "250+", label: Million Downloads }
+          - { value: 29K, label: GitHub Stars, href: "https://github.com/qdrant/qdrant" }
+          - { value: 9k, label: Members, href: /community/ }
+          - { value: "100+", label: employees }
 
-  - section: cta
-    layout: band
-    title: CTA, band
-    description: One slim line between sections.
-    primary: { label: Primary action, href: "#" }
-    secondary: { label: Secondary action, href: "#" }
+    results:
+      from: { page: home, index: 3, section: stats }
 
-  - section: cta
-    layout: centered
-    title: CTA, centered, to close a page
-    description: A closing statement with room around it.
-    primary: { label: Primary action, href: "#" }
-    secondary: { label: Secondary action, href: "#" }
+  testimonials:
+    single:
+      from: { page: home, index: 6, section: testimonials }
+    wall:
+      entry:
+        section: testimonials
+        layout: wall
+        header:
+          title: What Our Community Members Are Saying
+          action: { label: Join Discord, href: "https://discord.com/invite/qdrant" }
+        quotes:
+          - { quote: "qdrant has been amazing!", name: Owen Colegrove, handle: "@ocolegro" }
+          - { quote: "qdrant is so fast I'm using Rust for all future projects goodnight everyone", name: Darren, handle: "@darrenangle" }
+          - { quote: "Indexing millions of embeddings into @qdrant_engine has been the smoothest experience I've had so far with a vector db.", name: Greg Schoeninger, handle: "@gregschoeninger" }
+          - { quote: "@qdrant_engine is ultra super powerful!", name: Ifioravanti, handle: "@ivanfioravanti" }
+          - { quote: "Qdrant is awesome", name: sengpt, handle: "@sengpt" }
+          - { quote: "I am so inspired by Qdrant's performance.", name: Charlie Greenman, handle: "@razroo_chief" }
 
-  # Logo cloud: one quiet row with a label (the Home page shows the grid). The kit's registry example.
-  - section: logo-cloud
-    layout: row
-    label: Trusted by
-    logos:
-      - { name: HubSpot, logo: hubspot }
-      - { name: Bayer, logo: bayer }
-      - { name: Tripadvisor, logo: tripadvisor }
-      - { name: OpenTable, logo: opentable }
-      - { name: Bazaarvoice, logo: bazaarvoice }
-      - { name: Flipkart, logo: flipkart }
-      - { name: Sprinklr, logo: sprinklr }
-      - { name: Deutsche Telekom, logo: telekom }
+  case-studies:
+    cards:
+      entry:
+        section: case-studies
+        layout: cards
+        header: { kicker: Case studies, title: Result cards }
+        items:
+          - { company: Company One, metric: 10x, metricLabel: A figure the site states, text: The line the figure comes from., link: { label: Read the case study, href: "#" }, category: Category, detail: Detail }
+          - { company: Company Two, metric: 40%, metricLabel: A figure the site states, text: The line the figure comes from., link: { label: Read the case study, href: "#" } }
+          - { company: Company Three, metric: 3M, metricLabel: A figure the site states, text: The line the figure comes from., link: { label: Read the case study, href: "#" } }
+    featured:
+      from: { page: resilience, index: 7, section: case-studies }
 
-  # Stats: the company's figures in a hairline grid (the Home page shows the cards). The kit's About figures.
-  - section: stats
-    layout: cells
-    items:
-      - { value: "250+", label: Million Downloads }
-      - { value: 29K, label: GitHub Stars, href: "https://github.com/qdrant/qdrant" }
-      - { value: 9k, label: Members, href: /community/ }
-      - { value: "100+", label: employees }
+  comparison-table:
+    plans:
+      entry:
+        section: comparison-table
+        layout: plans
+        header:
+          kicker: Comparison table
+          title: Plans, with a highlighted column and buttons
+          description: The header row sticks from lg. Groups have mono titles.
+        rowHeader: Feature
+        columns:
+          - { label: Free }
+          - { label: Standard, highlight: true }
+          - { label: Premium }
+        groups:
+          - title: First group
+            rows:
+              - { label: A check and dashes, values: [true, true, false] }
+              - { label: Text values, values: [Basic, Business hours, 24/7] }
+          - title: Second group
+            rows:
+              - label: A value with a link
+                values: [null, { text: Up to 99.9%, link: { label: SLA, href: "#" } }, true]
+        actions:
+          - { label: Start, href: "#" }
+          - { label: Choose Standard, href: "#" }
+          - { label: Talk to us, href: "#" }
+    versus:
+      entry:
+        section: comparison-table
+        layout: versus
+        header: { title: Versus, text in every cell }
+        columns: [{ label: Qdrant }, { label: Another option }]
+        groups:
+          - rows:
+              - { label: First row, values: [A longer explanation in the first column., A longer explanation in the second.] }
+              - { label: Second row, values: [Short, Short] }
+    matrix:
+      from: { page: resilience, index: 6, section: comparison-table }
 
-  # Testimonials: community quotes as a wall of cards (the Home page shows a single quote). The kit's Community
-  # quotes.
-  - section: testimonials
-    layout: wall
-    header:
-      title: What Our Community Members Are Saying
-      action: { label: Join Discord, href: "https://discord.com/invite/qdrant" }
-    quotes:
-      - { quote: "qdrant has been amazing!", name: Owen Colegrove, handle: "@ocolegro" }
-      - { quote: "qdrant is so fast I'm using Rust for all future projects goodnight everyone", name: Darren, handle: "@darrenangle" }
-      - { quote: "Indexing millions of embeddings into @qdrant_engine has been the smoothest experience I've had so far with a vector db.", name: Greg Schoeninger, handle: "@gregschoeninger" }
-      - { quote: "@qdrant_engine is ultra super powerful!", name: Ifioravanti, handle: "@ivanfioravanti" }
-      - { quote: "Qdrant is awesome", name: sengpt, handle: "@sengpt" }
-      - { quote: "I am so inspired by Qdrant's performance.", name: Charlie Greenman, handle: "@razroo_chief" }
+  faq:
+    narrow:
+      entry:
+        section: faq
+        layout: narrow
+        header: { kicker: FAQ, title: Narrow and centered, description: A centered 800px column. }
+        items:
+          - { question: A question with an answer?, answer: "The answer, in body text, with **Markdown** and [a link](#)." }
+          - { question: A question without an answer cannot open }
+          - { question: Another question with an answer?, answer: Another answer. }
+    split:
+      from: { page: resilience, index: 8, section: faq }
+
+  cta:
+    centered:
+      entry:
+        section: cta
+        layout: centered
+        title: CTA, centered, to close a page
+        description: A closing statement with room around it.
+        primary: { label: Primary action, href: "#" }
+        secondary: { label: Secondary action, href: "#" }
+
+    panel:
+      from: { page: resilience, index: 9, section: cta }
+    band:
+      entry:
+        section: cta
+        layout: band
+        title: CTA, band
+        description: One slim line between sections.
+        primary: { label: Primary action, href: "#" }
+        secondary: { label: Secondary action, href: "#" }
+
+  blog-grid:
+    featured:
+      from: { page: blog, index: 0, section: blog-grid }
+    grid:
+      from: { page: blog, index: 1, section: blog-grid }
+      with: { paginate: false, limit: 3 }
+
+  article:
+    post:
+      block: article
+
+  footer:
+    full:
+      note: The page's own footer, at the end of this page.
+    minimal:
+      block: footer-minimal
