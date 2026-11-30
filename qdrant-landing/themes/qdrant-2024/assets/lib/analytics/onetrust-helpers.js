@@ -69,7 +69,8 @@ export function addOneTrustPreferencesToLinks() {
 // Short cookie banner labels on phones, to fit the compact one-row layout in
 // onetrust-banner.scss. The full labels come from the OneTrust admin; they are
 // kept in data-full-label and put back above the breakpoint. The banner is
-// English-only, so the short labels are too.
+// English-only, so the short labels are too. Keep in sync with the OneTrust
+// admin: see "The cookie banner is configured in two places" in README.md.
 const PHONE_QUERY = '(max-width: 425px)'; // same breakpoint as onetrust-banner.scss
 const SHORT_BANNER_LABELS = {
   'onetrust-pc-btn-handler': 'Settings',

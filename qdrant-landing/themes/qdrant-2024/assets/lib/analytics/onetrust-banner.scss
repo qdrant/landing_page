@@ -9,6 +9,9 @@
 //
 // 425px is OneTrust's own phone breakpoint; tablet and desktop stay as configured
 // in OneTrust.
+//
+// Keep in sync with the OneTrust admin settings: see "The cookie banner is
+// configured in two places" in README.md.
 
 $banner: '#onetrust-consent-sdk #onetrust-banner-sdk';
 

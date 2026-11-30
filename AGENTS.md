@@ -103,6 +103,13 @@ it, so a part can swap one for something else: `partials/common/analytics/`,
 must call `partials/common/analytics/head.html` and `body.html`, or its pages
 ship without tracking or consent.
 
+The OneTrust cookie banner is configured in two places: the OneTrust admin
+(text, labels, regions, Banner Custom CSS) and this repository, which overrides
+its phone layout and button labels. Before changing either, or when the banner
+looks inconsistent, read "The cookie banner is configured in two places" in
+`assets/lib/analytics/README.md`. It lists every override, what in OneTrust it
+depends on, and how to read the published OneTrust settings without admin access.
+
 Shortcode assets load only on pages that use the shortcode. The shortcode marks
 its root element with `data-shortcode="<name>"`, and
 `partials/common/shortcode-assets/` finds the markers in `.Content`. See
