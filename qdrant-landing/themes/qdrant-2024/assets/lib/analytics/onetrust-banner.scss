@@ -1,0 +1,63 @@
+// Compact OneTrust cookie banner on phones.
+//
+// The banner is not an iframe: OneTrust renders #onetrust-banner-sdk inside
+// #onetrust-consent-sdk in our <body> and appends its own <style id="onetrust-style">
+// (template CSS plus the "Banner Custom CSS" from the OneTrust admin) at the end of
+// <head> at runtime. That stylesheet comes after ours, so every selector here starts
+// with both ids plus the element id: three ids outrank the OneTrust rules (at most
+// two ids). Do not drop the #onetrust-consent-sdk prefix.
+//
+// 425px is OneTrust's own phone breakpoint; tablet and desktop stay as configured
+// in OneTrust.
+
+$banner: '#onetrust-consent-sdk #onetrust-banner-sdk';
+
+@media only screen and (max-width: 425px) {
+  #{$banner} #onetrust-policy {
+    margin: 16px 0 14px;
+  }
+
+  #{$banner} #onetrust-policy-title {
+    display: block;
+    float: none;
+    margin-bottom: 4px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  #{$banner} #onetrust-policy-text {
+    margin-bottom: 0;
+    font-size: 13px;
+    line-height: 17px;
+  }
+
+  #{$banner} #onetrust-button-group-parent {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  // One row instead of three full-width stacked buttons.
+  #{$banner} #onetrust-button-group {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 0 0 16px;
+  }
+
+  // Labels may wrap to two lines if they are too long for one row.
+  #{$banner} #onetrust-pc-btn-handler,
+  #{$banner} #onetrust-reject-all-handler,
+  #{$banner} #onetrust-accept-btn-handler {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 36px;
+    margin: 0;
+    padding: 6px 12px;
+    white-space: normal;
+  }
+}

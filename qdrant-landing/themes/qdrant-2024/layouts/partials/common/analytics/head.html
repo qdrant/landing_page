@@ -1,4 +1,7 @@
 {{/* Analytics in <head> for every page. Called from each part's js-head.html. */}}
+{{/* Site-side overrides for the OneTrust cookie banner; see the stylesheet's header. */}}
+{{- $onetrustBannerCss := resources.Get "lib/analytics/onetrust-banner.scss" | toCSS (dict "transpiler" "dartsass") | minify | resources.Fingerprint "sha512" }}
+<link href="{{ $onetrustBannerCss.RelPermalink }}" rel="stylesheet" integrity="{{ $onetrustBannerCss.Data.Integrity }}" />
 {{/* Paid landing pages (sections lp-*) have no form: Start Free is their only action. The forms
      script is 200 KB compressed and render-blocking, so they skip it (Lighthouse mobile, 2026-11-16). */}}
 {{ if not (hasPrefix .Section "lp-") }}

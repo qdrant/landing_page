@@ -11,10 +11,12 @@ cannot land in one part and silently miss the other.
 | `segment-helpers.js` | Segment page views, interaction events, click, scroll-depth, and section-view tracking. |
 | `onetrust-helpers.js` | Reads OneTrust consent groups and carries them to Cloud links. |
 | `tracking-helpers.js` | Cookie, UTM, GA4, and cross-site anonymous ID helpers. |
+| `onetrust-banner.scss` | Site-side style overrides for the OneTrust cookie banner (compact phone layout). Loaded by `common/analytics/head.html`. |
 
 The inline third-party snippets live in two partials:
 
-- `layouts/partials/common/analytics/head.html`: the HubSpot forms embed.
+- `layouts/partials/common/analytics/head.html`: the OneTrust banner stylesheet and the
+  HubSpot forms embed.
 - `layouts/partials/common/analytics/body.html`: HubSpot tracking, the OneTrust stub,
   the Segment snippet, `google-setup.js`, `analytics.js`, and the HubSpot form
   listener that fills the page and referrer fields.
