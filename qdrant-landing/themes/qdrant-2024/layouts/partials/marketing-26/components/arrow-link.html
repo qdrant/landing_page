@@ -6,7 +6,8 @@
   Params:
     label  string  required
     href   string  required
-    size   string  optional: "default" (16px) or "sm" (14px)
+    size      string  optional: "default" (16px) or "sm" (14px)
+    external  bool    optional: opens in a new tab (target="_blank", rel="noreferrer"), and says so to screen readers
     class  string  optional, extra classes
 
   Example:
@@ -14,8 +15,8 @@
 */ -}}
 {{- if not .label }}{{ errorf "marketing-26/arrow-link: label is required" }}{{ end -}}
 {{- if not .href }}{{ errorf "marketing-26/arrow-link: href is required (%s)" .label }}{{ end -}}
-<a class="arrow-link web-link web-arrow-link{{ with .class }} {{ . }}{{ end }}" href="{{ .href }}" data-size="{{ .size | default "default" }}">
-  {{- .label -}}
+<a class="arrow-link web-link web-arrow-link{{ with .class }} {{ . }}{{ end }}" href="{{ .href }}" data-size="{{ .size | default "default" }}"{{ if .external }} target="_blank" rel="noreferrer"{{ end }}>
+  {{- .label -}}{{ if .external }}<span class="visually-hidden"> (opens in a new tab)</span>{{ end -}}
   <svg class="arrow-link__icon web-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path class="web-arrow-shaft" d="M6 12h11.5" />
     <path class="web-arrow-head" d="m9 18 6-6-6-6" />

@@ -16,3 +16,14 @@
   {{- end }}
 {{- end }}
 {{ partial "common/shortcode-assets/js.html" . }}
+{{- /* The chart and island shortcodes' scripts, when the page uses them (as marketing/js.html). */}}
+{{- if .HasShortcode "chart" }}
+  {{- with resources.Get "shortcodes/chart/chart.js" | js.Build | minify | resources.Fingerprint "sha512" }}
+<script src="{{ .RelPermalink }}" defer></script>
+  {{- end }}
+{{- end }}
+{{- if .HasShortcode "island" }}
+  {{- with resources.Get "shortcodes/island/island.js" | js.Build | minify | resources.Fingerprint "sha512" }}
+<script src="{{ .RelPermalink }}"></script>
+  {{- end }}
+{{- end }}
