@@ -1,8 +1,16 @@
 {{- /* The script modules the page's components asked for with require-js.html, one <script type="module">
        each, deferred by default. Called at the end of <body>, after everything that can ask. Then the
-       scripts of the shortcodes on this page. */ -}}
+       scripts of the shortcodes on this page.
+
+       The shims replace React and the kit's design-system utils with small stand-ins (js/shims/), so modules can
+       import the kit's canvas diagrams unmodified (js/diagrams.js). */ -}}
+{{- $shims := dict
+      "react" "marketing-26/js/shims/react.js"
+      "react/jsx-runtime" "marketing-26/js/shims/jsx-runtime.js"
+      "@qdrant/design-system/lib/utils" "marketing-26/js/shims/design-system-utils.js"
+-}}
 {{- range .Store.Get "marketing-26-js" | default slice }}
-  {{- $opts := dict "format" "esm" "target" "es2022" "minify" (not hugo.IsServer) "sourceMap" (cond hugo.IsServer "linked" "none") }}
+  {{- $opts := dict "format" "esm" "target" "es2022" "minify" (not hugo.IsServer) "sourceMap" (cond hugo.IsServer "linked" "none") "shims" $shims "JSX" "automatic" }}
   {{- with resources.Get (printf "marketing-26/js/%s.js" .) | js.Build $opts | fingerprint "sha512" }}
 <script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
   {{- end }}

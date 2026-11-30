@@ -14,11 +14,12 @@
     pills         slice   optional, short claims as outline badges
     note          map     optional { text, link: { label, href }, after? }: one small line under the buttons
     trust         slice   optional, proof points: maps of { label, icon? (Lucide name) }
+    snippet       map     optional { label?, text, agents? ["claude", "codex", "cursor"] }: one line to copy, like a
+                          prompt for an agent; it sits above the title (components/copy-snippet.html)
     visual        map     optional { name, ... }: a visual from layouts/partials/marketing-26/visuals/
     visualFrame   string  optional: "plate" (default, a plate in a tray that hugs it) or "none" (bare)
 
-  Left out from the kit for now: the snippet to copy (needs the agents' marks), the code and placeholder media,
-  and the "wide" layout (a proposal).
+  Left out from the kit for now: the code and placeholder media, and the "wide" layout (a proposal).
 
   Example (front matter):
     - section: hero
@@ -28,7 +29,6 @@
       visual: { name: console-cluster-setup }
 */ -}}
 {{- if not .title }}{{ errorf "marketing-26/hero: title is required (page %s)" .page.File.Path }}{{ end -}}
-{{- with .snippet }}{{ errorf "marketing-26/hero: snippet is not ported yet (page %s)" $.page.File.Path }}{{ end -}}
 {{- $layout := .layout | default "centered" -}}
 {{- if not (in (slice "centered" "split") $layout) }}{{ errorf "marketing-26/hero: layout %q is not centered or split" $layout }}{{ end -}}
 {{- $frame := .visualFrame | default "plate" -}}
@@ -43,6 +43,9 @@
   <div class="section__inner hero__inner">
     <div class="hero__body">
       <div class="hero__text">
+        {{- with .snippet }}
+        <div class="hero__snippet">{{ partial "marketing-26/components/copy-snippet.html" (dict "page" $.page "text" .text "label" .label "agents" .agents) }}</div>
+        {{- end }}
         {{- partial "marketing-26/components/section-header.html" (dict
             "level" "h1" "id" "hero-title" "align" (cond (eq $layout "centered") "center" "left")
             "kicker" .kicker "title" .title "description" .description "actions" $actions) }}
@@ -58,7 +61,7 @@
 
       {{- if $visual }}
         {{- if eq $frame "none" }}
-      <div class="hero__visual">{{ $visual }}</div>
+      <div class="hero__visual" data-frame="none">{{ $visual }}</div>
         {{- else }}
       <div class="hero__visual media-frame web-tray">
         <div class="media-frame__plate web-plate">{{ $visual }}</div>

@@ -16,4 +16,18 @@
       "build" (dict "list" "never" "render" "always")
       "params" (dict "noindex" true "sitemapExclude" true)
   ) }}
+
+  {{- /* The Home page on the new design, for review before it replaces qdrant.tech's home page. Its front matter is
+         data/marketing-26/home.yaml; it renders like any marketing-26 page, with its Markdown output. */}}
+  {{- $home := (index hugo.Data "marketing-26").home }}
+  {{- .AddPage (dict
+      "path" "home"
+      "kind" "page"
+      "title" $home.title
+      "type" "marketing-26/home"
+      "outputs" (slice "html" "markdown")
+      "sitemap" (dict "disable" true)
+      "build" (dict "list" "never" "render" "always")
+      "params" (dict "noindex" true "sitemapExclude" true "description" $home.description "sections" $home.sections)
+  ) }}
 {{- end }}

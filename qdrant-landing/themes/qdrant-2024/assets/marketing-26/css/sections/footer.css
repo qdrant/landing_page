@@ -61,6 +61,7 @@
   color: var(--muted-foreground);
   font-family: var(--qd-font-family-mono);
   font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -69,6 +70,7 @@
   flex-direction: column;
   gap: 10px;
   font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
 }
 .footer__link {
   color: color-mix(in oklab, var(--foreground) 85%, transparent);
@@ -136,6 +138,7 @@
   padding-block-start: var(--qd-spacing-32);
   color: var(--muted-foreground);
   font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
 
   @media (width >= 768px) {
     flex-direction: row;

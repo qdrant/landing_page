@@ -49,11 +49,16 @@
 @import "./components/type.css" layer(components);
 @import "./components/section-header.css" layer(components);
 @import "./components/feature.css" layer(components);
+@import "./components/customer-logo.css" layer(components);
+@import "./components/copy-snippet.css" layer(components);
+@import "./components/code-panel.css" layer(components);
 
 /* Visuals for sections' visual slots (product screens, diagrams, canvas scenes) and card patterns. */
 @import "./visuals/console.css" layer(sections);
 @import "./visuals/cluster-diagram.css" layer(sections);
 @import "./visuals/scene.css" layer(sections);
+@import "./visuals/web-ui.css" layer(sections);
+@import "./visuals/logo-tiles.css" layer(sections);
 
 @import "./sections/navbar.css" layer(sections);
 @import "./sections/hero.css" layer(sections);
@@ -64,6 +69,11 @@
 @import "./sections/case-studies.css" layer(sections);
 @import "./sections/faq.css" layer(sections);
 @import "./sections/cta.css" layer(sections);
+@import "./sections/logo-cloud.css" layer(sections);
+@import "./sections/stats.css" layer(sections);
+@import "./sections/bento.css" layer(sections);
+@import "./sections/testimonials.css" layer(sections);
+@import "./sections/feature-tabs.css" layer(sections);
 @import "./sections/footer.css" layer(sections);
 @import "./sections/catalog.css" layer(sections);
 
