@@ -43,3 +43,28 @@ qd-depth-haze {
 .pattern-layer > .web-pattern {
   overflow: hidden;
 }
+
+/* A pattern that fills a parent the caller positions (patterns/pixel-drift.html), as the kit's PatternLayers. */
+.pattern-fill,
+qd-pixel-drift {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The kit's canvas diagrams (visuals/diagram.html, js/diagrams.js) in the kit's DiagramFrame: their own width and
+   shape, narrower on phones, with a see-through scene background so the plate behind them shows. */
+.diagram {
+  --web-scene-bg: transparent;
+  position: relative;
+  inline-size: var(--diagram-width, 552px);
+  max-inline-size: 100%;
+  aspect-ratio: var(--diagram-aspect, 4 / 3);
+}
+qd-diagram {
+  position: absolute;
+  inset: 0;
+  display: block;
+}

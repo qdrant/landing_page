@@ -46,12 +46,14 @@
   align-items: center;
   gap: var(--qd-spacing-4);
   font-size: var(--arrow-link-size, var(--qd-font-size-16));
-  line-height: var(--qd-line-height-150);
+  line-height: var(--arrow-link-leading, var(--qd-line-height-150));
   font-weight: var(--qd-font-weight-medium);
   text-underline-offset: 4px;
 
+  /* The kit's className="text-sm": Tailwind's text-sm sets the line height too, to 20px. */
   &[data-size="sm"] {
     --arrow-link-size: var(--qd-font-size-14);
+    --arrow-link-leading: 1.25rem;
   }
 }
 .arrow-link__icon {

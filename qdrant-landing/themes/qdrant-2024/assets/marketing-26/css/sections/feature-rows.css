@@ -49,6 +49,7 @@
   color: var(--muted-foreground);
   font-family: var(--qd-font-family-mono);
   font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
 }
 /* The media hugs its visual, on the outer side of its row. */
 .feature-rows__media {

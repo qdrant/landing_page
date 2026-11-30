@@ -1,0 +1,20 @@
+{{- /*
+  quote-author: a quote's person (the kit's Author in web/sections/testimonials.tsx): their initials in a circle,
+  their name, and a role or handle in mono. Nothing when the quote names no person.
+
+  Params:
+    quote  map     required { name?, role?, handle?, company? }
+    size   string  optional: "default" (32px) or "lg" (40px)
+*/ -}}
+{{- with .quote.name }}
+  {{- $initials := "" }}
+  {{- range first 2 (split . " ") }}{{ $initials = printf "%s%s" $initials (upper (substr . 0 1)) }}{{ end }}
+  {{- $detail := $.quote.role | default $.quote.handle | default $.quote.company }}
+<span class="quote-author" data-size="{{ $.size | default "default" }}">
+  <span class="quote-author__avatar" aria-hidden="true">{{ $initials }}</span>
+  <span class="quote-author__text">
+    <span class="quote-author__name">{{ . }}</span>
+    {{- with $detail }}<span class="quote-author__detail">{{ . }}</span>{{ end }}
+  </span>
+</span>
+{{- end -}}

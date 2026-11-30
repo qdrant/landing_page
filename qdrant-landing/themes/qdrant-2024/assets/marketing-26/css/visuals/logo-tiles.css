@@ -1,0 +1,26 @@
+/* The Home page's enterprise tile visuals (visuals/compliance-badges.html, visuals/logo-chips.html), from the kit's
+   web/visuals/home.tsx. */
+.compliance-badges {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-32);
+  color: var(--foreground);
+}
+/* Round chips in an arc: the middle ones sit higher. */
+.logo-chips {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+}
+.logo-chips__chip {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: var(--qd-radius-full);
+  color: var(--foreground);
+
+  &[data-raised] {
+    margin-block-end: var(--qd-spacing-24);
+  }
+}

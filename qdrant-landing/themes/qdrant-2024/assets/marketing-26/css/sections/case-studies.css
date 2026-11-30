@@ -13,6 +13,7 @@
   color: var(--muted-foreground);
   font-family: var(--qd-font-family-display);
   font-size: var(--qd-font-size-18);
+  line-height: 1.75rem; /* the kit's text-lg sets it */
   font-weight: var(--qd-font-weight-medium);
   letter-spacing: -0.025em;
 }
@@ -56,6 +57,7 @@
 
   & .case-studies__company {
     font-size: var(--qd-font-size-24);
+    line-height: 2rem; /* the kit's text-2xl sets it */
   }
 }
 .case-studies__summary {

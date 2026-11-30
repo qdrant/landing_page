@@ -1,0 +1,11 @@
+{{- /*
+  logo-mark: one logo for a logo cloud (the kit's Logo in web/sections/logo-cloud.tsx): the customer's mono logo at
+  a balanced size, or the company name set as text when there is no logo.
+
+  Params: a logo map { name, logo? }
+*/ -}}
+{{- if .logo -}}
+  {{- partial "marketing-26/components/customer-logo.html" (dict "id" .logo "name" .name "balance" true "class" "logo-mark") -}}
+{{- else -}}
+  <span class="logo-mark logo-mark--text">{{ .name }}</span>
+{{- end -}}

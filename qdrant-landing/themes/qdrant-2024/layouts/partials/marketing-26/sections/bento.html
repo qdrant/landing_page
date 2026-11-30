@@ -1,0 +1,49 @@
+{{- /*
+  bento: tiles of different sizes in one grid: a tall tile with a checklist beside smaller tiles, each a caption
+  over its visual. Kit: web/sections/bento.tsx (checklist layout), spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/bento.
+
+  Params:
+    page    Page    required
+    header  map     required { kicker?, title, description?, action? { label, href } }
+    list    map     required { title?, items: [string] }: the tall tile's checklist
+    tiles   slice   required, maps of { title, visual? { name, ... } }: the first takes two columns from lg
+
+  The tall tile's empty bottom holds the Pixel drift pattern, faded up into the list, as in the kit.
+  Left out from the kit for now: the "cards" layout.
+*/ -}}
+{{- range slice "header" "list" "tiles" }}
+  {{- if not (index $ .) }}{{ errorf "marketing-26/bento: %s is required (page %s)" . $.page.File.Path }}{{ end }}
+{{- end -}}
+{{- $page := .page -}}
+{{- $titleId := printf "%s-title" (urlize .header.title) -}}
+
+<section class="bento section web-seam" data-spacing="default" aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner bento__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "layout" "action" "id" $titleId
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    <div class="bento__grid">
+      <div class="bento__list web-plate">
+        <span class="bento__pattern">{{ partial "marketing-26/patterns/pixel-drift.html" (dict "page" $page) }}</span>
+        {{- with .list.title }}<h3 class="heading-card">{{ . }}</h3>{{ end }}
+        <ul class="bento__checks">
+          {{- range .list.items }}
+          <li>
+            <span class="bento__check web-icon-tile web-tone-indigo">{{ partial "marketing-26/icon.html" (dict "name" "check" "size" 12) }}</span>
+            <span class="text-body bento__check-text">{{ . }}</span>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- range .tiles }}
+      <div class="bento__tile web-plate">
+        <div class="bento__visual">{{ partial "marketing-26/lib/visual.html" (dict "page" $page "visual" .visual) }}</div>
+        <p class="text-small bento__caption">{{ .title }}</p>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+{{- /*
+  stats: numbers that prove a claim, in mono so they read as data, each with its label or source. Only real figures,
+  with a source. Kit: web/sections/stats.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/stats.
+
+  Params:
+    page    Page    required
+    items   slice   required, maps of { value, label?, company?, logo? (customer logo id, shown instead of the
+                    company's name), text?, href? }
+    layout  string  optional: "cells" (default, a hairline grid) or "cards" (a customer's result on a plate, with
+                    its line; five cards sit three over two)
+    header  map     optional { kicker?, title, description? }
+
+  Left out from the kit for now: the "lead" layout (a proposal).
+*/ -}}
+{{- if not .items }}{{ errorf "marketing-26/stats: items is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "cells" -}}
+{{- if not (in (slice "cells" "cards") $layout) }}{{ errorf "marketing-26/stats: layout %q is not cells or cards" $layout }}{{ end -}}
+{{- $titleId := "" -}}
+{{- with .header }}{{ $titleId = printf "%s-title" (urlize .title) }}{{ end -}}
+
+<section class="stats section web-seam" data-spacing="compact" data-layout="{{ $layout }}"{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner stats__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "kicker" .kicker "title" .title "description" .description) }}
+    {{- end }}
+
+    {{- if eq $layout "cards" }}
+    <ul class="stats__cards" data-count="{{ len .items }}">
+      {{- range .items }}
+      <li class="stats__card web-plate">
+        {{- $inner := partial "marketing-26/lib/stats-card.html" . }}
+        {{- with .href }}
+        <a class="stats__card-body" href="{{ . }}">{{ $inner }}</a>
+        {{- else }}
+        <div class="stats__card-body">{{ $inner }}</div>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <ul class="stats__cells web-grid" data-count="{{ len .items }}">
+      {{- range .items }}
+      <li class="stats__cell">
+        {{- $inner := printf `<span class="stats__value">%s</span>%s` (htmlEscape .value) (cond (isset . "label") (printf `<span class="text-small">%s</span>` (htmlEscape .label)) "") }}
+        {{- with .href }}<a class="stats__cell-link" href="{{ . }}">{{ $inner | safeHTML }}</a>{{ else }}{{ $inner | safeHTML }}{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+</section>

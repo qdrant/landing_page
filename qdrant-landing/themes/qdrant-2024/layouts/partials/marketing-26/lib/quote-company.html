@@ -1,0 +1,14 @@
+{{- /*
+  quote-company: a quote's company (the kit's CompanyMark in web/sections/testimonials.tsx): its customer logo in
+  the muted text color when the kit has one, otherwise its name set as text.
+
+  Params: a quote map { company?, logo? (a customer logo id; defaults to the company's name in kebab case) }
+*/ -}}
+{{- with .company }}
+  {{- $id := $.logo | default (urlize (lower .)) }}
+  {{- if resources.Get (printf "brand-kit/web/assets/logos/customers/%s-mono.svg" $id) }}
+    {{- partial "marketing-26/components/customer-logo.html" (dict "id" $id "name" . "height" "32px" "class" "quote-company") }}
+  {{- else }}
+<span class="quote-company quote-company--text">{{ . }}</span>
+  {{- end }}
+{{- end -}}

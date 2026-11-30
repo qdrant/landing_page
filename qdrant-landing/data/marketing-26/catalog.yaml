@@ -69,6 +69,14 @@ sections:
         text: A line of body text instead of points.
         visual: { name: console-cluster-overview }
 
+  - section: feature-grid
+    header: { kicker: Diagrams, title: "The kit's canvas diagrams, imported unmodified" }
+    columns: 2
+    marker: none
+    items:
+      - { title: hybrid, visual: { name: diagram, diagram: hybrid } }
+      - { title: benchmark, visual: { name: diagram, diagram: benchmark, aspect: "1 / 1" } }
+
   - section: comparison-table
     layout: plans
     header:
@@ -132,3 +140,41 @@ sections:
     description: A closing statement with room around it.
     primary: { label: Primary action, href: "#" }
     secondary: { label: Secondary action, href: "#" }
+
+  # Logo cloud: one quiet row with a label (the Home page shows the grid). The kit's registry example.
+  - section: logo-cloud
+    layout: row
+    label: Trusted by
+    logos:
+      - { name: HubSpot, logo: hubspot }
+      - { name: Bayer, logo: bayer }
+      - { name: Tripadvisor, logo: tripadvisor }
+      - { name: OpenTable, logo: opentable }
+      - { name: Bazaarvoice, logo: bazaarvoice }
+      - { name: Flipkart, logo: flipkart }
+      - { name: Sprinklr, logo: sprinklr }
+      - { name: Deutsche Telekom, logo: telekom }
+
+  # Stats: the company's figures in a hairline grid (the Home page shows the cards). The kit's About figures.
+  - section: stats
+    layout: cells
+    items:
+      - { value: "250+", label: Million Downloads }
+      - { value: 29K, label: GitHub Stars, href: "https://github.com/qdrant/qdrant" }
+      - { value: 9k, label: Members, href: /community/ }
+      - { value: "100+", label: employees }
+
+  # Testimonials: community quotes as a wall of cards (the Home page shows a single quote). The kit's Community
+  # quotes.
+  - section: testimonials
+    layout: wall
+    header:
+      title: What Our Community Members Are Saying
+      action: { label: Join Discord, href: "https://discord.com/invite/qdrant" }
+    quotes:
+      - { quote: "qdrant has been amazing!", name: Owen Colegrove, handle: "@ocolegro" }
+      - { quote: "qdrant is so fast I'm using Rust for all future projects goodnight everyone", name: Darren, handle: "@darrenangle" }
+      - { quote: "Indexing millions of embeddings into @qdrant_engine has been the smoothest experience I've had so far with a vector db.", name: Greg Schoeninger, handle: "@gregschoeninger" }
+      - { quote: "@qdrant_engine is ultra super powerful!", name: Ifioravanti, handle: "@ivanfioravanti" }
+      - { quote: "Qdrant is awesome", name: sengpt, handle: "@sengpt" }
+      - { quote: "I am so inspired by Qdrant's performance.", name: Charlie Greenman, handle: "@razroo_chief" }

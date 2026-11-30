@@ -107,6 +107,54 @@
     </div>
   </section>
 
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-code">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-code" class="catalog__heading">Copy snippet, code panel</h2>
+      <div class="catalog__stack catalog__snippets">
+        {{ partial "marketing-26/components/copy-snippet.html" (dict "page" . "label" "Give this to your agent"
+            "text" "set up qdrant with https://qdrant.tech/llms.txt" "agents" (slice "claude" "codex" "cursor")) }}
+        {{ partial "marketing-26/components/copy-snippet.html" (dict "page" . "label" "Run locally"
+            "text" "docker run -p 6333:6333 qdrant/qdrant" "language" "shell") }}
+        {{ partial "marketing-26/components/copy-snippet.html" (dict "page" . "text" "pip install qdrant-client") }}
+      </div>
+      <div class="catalog__plates catalog__plates--wide">
+        {{ partial "marketing-26/components/code-panel.html" (dict "page" . "title" "search.py"
+            "code" "from qdrant_client import QdrantClient\n\nclient = QdrantClient(url=\"http://localhost:6333\")\nhits = client.query_points(collection_name=\"docs\", query=[0.2, 0.1, 0.9], limit=3).points") }}
+        {{ partial "marketing-26/components/code-panel.html" (dict "page" . "title" "search.ts"
+            "code" "import { QdrantClient } from \"@qdrant/js-client-rest\";\n\nconst client = new QdrantClient({ url: \"http://localhost:6333\" });\nconst hits = await client.query(\"docs\", { query: [0.2, 0.1, 0.9], limit: 3 });") }}
+        {{ partial "marketing-26/components/code-panel.html" (dict "page" . "title" "POST /collections/docs/points/query" "language" "json"
+            "code" "{\n  \"query\": [0.2, 0.1, 0.9],\n  \"filter\": { \"must\": [{ \"key\": \"lang\", \"match\": { \"value\": \"en\" } }] },\n  \"with_payload\": true,\n  \"limit\": 3\n}") }}
+        {{ partial "marketing-26/components/code-panel.html" (dict "page" . "title" "Terminal" "language" "shell"
+            "code" "# Start Qdrant\ndocker run -p 6333:6333 -v \"$(pwd)/storage:/qdrant/storage\" qdrant/qdrant") }}
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-logos">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-logos" class="catalog__heading">Customer logos, patterns</h2>
+      {{- $customers := slice "hubspot" "bayer" "tripadvisor" "opentable" "telekom" "canva" "discord" "disney" }}
+      <div class="catalog__row">
+        {{- range $customers }}{{ partial "marketing-26/components/customer-logo.html" (dict "id" .) }}{{ end }}
+      </div>
+      <div class="catalog__row">
+        {{- range $customers }}{{ partial "marketing-26/components/customer-logo.html" (dict "id" . "balance" true) }}{{ end }}
+      </div>
+      <div class="catalog__plates">
+        <div class="catalog__plate catalog__pattern web-plate">
+          {{ partial "marketing-26/patterns/depth-haze.html" (dict "page" .) }}
+          <p>Depth haze, behind a card's content.</p>
+        </div>
+        <div class="catalog__plate catalog__pattern web-plate">
+          {{ partial "marketing-26/patterns/pixel-drift.html" (dict "page" .) }}
+          <p>Pixel drift, filling its parent (an exploration in the kit).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   {{- /* Section variants no real page shows yet, from data/marketing-26/catalog.yaml. */}}
   {{- range (index hugo.Data "marketing-26").catalog.sections }}
     {{ partial (printf "marketing-26/sections/%s.html" .section) (merge . (dict "page" $)) }}

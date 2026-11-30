@@ -1,0 +1,298 @@
+/* The Qdrant Web UI for a section's visual slot: an inert picture of the product, rebuilt in HTML from the design
+   system's components (partials/marketing-26/visuals/web-ui.html). Kit: web/visuals/web-ui.tsx (WebUi). It sits
+   in data-context="product", so its accent (--primary) is indigo (kit-bridge.css).
+
+   It reuses the product-UI pieces and their theme tokens in visuals/console.css (console-sidebar, console-card,
+   console-badge, console-muted, and --console-selected, --console-tab-text...). Every value the kit writes with
+   light: here is one of those tokens, so this file has no theme block. Only what the Web UI adds is here: its
+   frame, its layout, the tabs' default (pill) variant, the filter, the point cards, and the side panel. Shown at
+   100%; in a container narrower than 36rem (576px, a phone) the side menu, the side panel, the filter's icon,
+   and the Run button drop out, so the text keeps its size. Frame and column sizes are the kit's own values. */
+
+/* ---- Frame and layout -------------------------------------------------------------------------------------- */
+
+/* The screen at its own size, 660 by 460, cropped at the bottom like a window onto the app. */
+.web-ui {
+  container-type: inline-size;
+  position: relative;
+  inline-size: 660px;
+  max-inline-size: 100%;
+  block-size: 460px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  color: var(--foreground);
+}
+.web-ui__screen {
+  display: flex;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+/* The side menu: the Console's sidebar at 9.5rem, its header holding the logo. */
+.web-ui__sidebar {
+  inline-size: calc(var(--spacing) * 38);
+
+  @container (width < 36rem) {
+    display: none;
+  }
+}
+.web-ui__sidebar-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  block-size: calc(var(--spacing) * 12);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  border-block-end: 1px solid var(--border);
+}
+/* The Web UI's menu items are text-sm, the Console's text-xs. */
+.web-ui__nav-item {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+.web-ui__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+/* The top bar: "Collections > products" and the collection's status. */
+.web-ui__bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  block-size: calc(var(--spacing) * 12);
+  padding-inline: calc(var(--spacing) * 4);
+  border-block-end: 1px solid var(--border);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+
+  @container (width < 36rem) {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+}
+.web-ui__status {
+  margin-inline-start: auto;
+  font-size: var(--qd-font-size-12);
+}
+
+.web-ui__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 3);
+  min-block-size: 0;
+  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4) 0;
+
+  @container (width < 36rem) {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+}
+
+.web-ui__strong {
+  color: var(--foreground);
+  font-weight: var(--qd-font-weight-medium);
+}
+
+/* ---- Tabs, default variant (tabs.tsx): a pill list, the active trigger raised ------------------------------ */
+
+.web-ui-tabs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: fit-content;
+  block-size: var(--qd-ui-tabs-height);
+  padding: var(--qd-ui-tabs-padding);
+  border-radius: var(--qd-ui-tabs-radius);
+  background: var(--qd-ui-tabs-list-bg);
+  color: var(--muted-foreground);
+}
+.web-ui-tab {
+  position: relative;
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  block-size: calc(100% - 1px);
+  padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2);
+  border: 1px solid transparent;
+  border-radius: var(--qd-ui-tabs-trigger-radius);
+  color: var(--console-tab-text);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+  font-weight: var(--qd-font-weight-medium);
+  white-space: nowrap;
+
+  &[data-active] {
+    border-color: var(--qd-ui-tabs-active-border);
+    background: var(--qd-ui-tabs-active-bg);
+    color: var(--foreground);
+  }
+}
+
+/* ---- The filter: its JSON and the Run button -------------------------------------------------------------- */
+
+.web-ui__filter {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+.web-ui__filter-icon {
+  flex-shrink: 0;
+  margin-block-start: calc(var(--spacing) * 0.5);
+  color: var(--muted-foreground);
+
+  @container (width < 36rem) {
+    display: none;
+  }
+}
+/* The filter on two lines, or on three in a narrow frame. */
+.web-ui__code {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: calc(var(--spacing) * 5);
+  white-space: pre;
+
+  &[data-width="narrow"] {
+    display: none;
+  }
+
+  @container (width < 36rem) {
+    &[data-width="wide"] {
+      display: none;
+    }
+    &[data-width="narrow"] {
+      display: block;
+    }
+  }
+}
+.web-ui__run {
+  flex-shrink: 0;
+
+  @container (width < 36rem) {
+    display: none;
+  }
+}
+
+/* ---- Results and the side panel ---------------------------------------------------------------------------- */
+
+.web-ui__results {
+  display: grid;
+  flex: 1;
+  gap: calc(var(--spacing) * 3);
+  min-block-size: 0;
+
+  @container (width >= 36rem) {
+    grid-template-columns: minmax(0, 1fr) calc(var(--spacing) * 62);
+  }
+}
+.web-ui__list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+  min-inline-size: 0;
+}
+.web-ui__summary {
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+}
+.web-ui__dot {
+  margin-inline: var(--spacing);
+}
+
+/* A small card (Card size="sm" with gap-2 px-3 py-3 text-xs): text-xs replaces the card's relaxed leading. The
+   selected point takes the Console's selected border, as the card's ring, over its tint. */
+.web-ui-card {
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 3);
+  line-height: var(--text-xs--line-height);
+
+  &[data-selected] {
+    --qd-ui-card-border-color: var(--console-selected);
+    background: var(--console-selected-tint);
+  }
+}
+.web-ui-card__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--spacing) * 2);
+}
+.web-ui__score {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+}
+.web-ui__value {
+  color: var(--foreground);
+}
+
+/* A point's fields: keys in muted mono, values in the text color. */
+.web-ui-fields {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: calc(var(--spacing) * 0.5) calc(var(--spacing) * 3);
+  font-family: var(--font-mono);
+
+  & dt {
+    color: var(--muted-foreground);
+  }
+  & dd {
+    color: var(--foreground);
+  }
+}
+.web-ui__truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The open point, beside the results. */
+.web-ui__panel {
+  gap: calc(var(--spacing) * 3);
+  align-self: start;
+
+  @container (width < 36rem) {
+    display: none;
+  }
+}
+.web-ui__panel-title {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+.web-ui__section {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1.5);
+}
+.web-ui__section-label {
+  color: var(--muted-foreground);
+  font-weight: var(--qd-font-weight-medium);
+}
+/* The payload's JSON and the vector's facts, each in a bordered well on the page background. */
+.web-ui__well {
+  padding: calc(var(--spacing) * 2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--background);
+}
+.web-ui__payload {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: calc(var(--spacing) * 5);
+}

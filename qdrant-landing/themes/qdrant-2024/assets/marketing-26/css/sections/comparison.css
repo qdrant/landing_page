@@ -63,6 +63,7 @@
   vertical-align: bottom;
   color: var(--foreground);
   font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
   font-weight: var(--qd-font-weight-medium);
   text-align: start;
 

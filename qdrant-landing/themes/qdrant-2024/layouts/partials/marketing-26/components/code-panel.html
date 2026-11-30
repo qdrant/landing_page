@@ -1,0 +1,49 @@
+{{- /*
+  code-panel: a code sample in a window frame: a title bar with the window's dots and the file or request, then the
+  code in mono, in the website's syntax colors (the kit's CodePanel, web/lib/code-panel.tsx).
+
+  The colors come from the kit's own tokenizer (web/lib/code.tsx), run by <qd-code> (js/code.js), since Hugo
+  can't run it at build time. The code is plain text in the HTML, so without the script it reads the same in the
+  text color only.
+
+  Params:
+    page      Page    required
+    code      string  required
+    language  string  optional, one of the kit's languages: python, typescript (also JavaScript), json, shell,
+                      http (a request line, then JSON), text; guessed from the title as the kit's languageOf
+                      does (search.py, app.ts, data.json, run.sh) when left out, else text
+    title     string  optional, the title bar's text; without it, no title bar
+    width     string  optional, a CSS length for the panel's width (it never grows past its container)
+    flush     bool    optional: no border or radius, for a panel set inside a plate (the kit's
+                      "rounded-none border-0")
+
+  Example:
+    {{ partial "marketing-26/components/code-panel.html" (dict "page" .page "title" "search.py" "code" $code "width" "552px" "flush" true) }}
+
+  Never inside a partialCached partial: it calls require-js.
+*/ -}}
+{{- if not .page }}{{ errorf "marketing-26/code-panel: page is required" }}{{ end -}}
+{{- if not .code }}{{ errorf "marketing-26/code-panel: code is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $languages := slice "python" "typescript" "json" "shell" "http" "text" -}}
+{{- $lang := .language -}}
+{{- if not $lang }}
+  {{- $hint := lower (strings.TrimSpace (.title | default "")) -}}
+  {{- $lang = "text" -}}
+  {{- if findRE `\.py$` $hint }}{{ $lang = "python" }}
+  {{- else if findRE `\.(ts|tsx|js|jsx|mjs)$` $hint }}{{ $lang = "typescript" }}
+  {{- else if findRE `\.json$` $hint }}{{ $lang = "json" }}
+  {{- else if findRE `\.(sh|bash)$` $hint }}{{ $lang = "shell" }}
+  {{- end }}
+{{- end -}}
+{{- if not (in $languages $lang) }}{{ errorf "marketing-26/code-panel: language %q is not one of %s (page %s)" $lang (delimit $languages ", ") .page.RelPermalink }}{{ end -}}
+{{- if ne $lang "text" }}{{ partial "marketing-26/require-js.html" (dict "page" .page "name" "code") }}{{ end -}}
+<figure class="code-panel"{{ if .flush }} data-flush{{ end }}{{ with .width }} style="--code-panel-width: {{ . | safeCSS }}"{{ end }}>
+  {{- with .title }}
+  <figcaption class="code-panel__bar">
+    <span class="code-panel__dots" aria-hidden="true"><span class="web-window-dot"></span><span class="web-window-dot"></span><span class="web-window-dot"></span></span>
+    <span class="code-panel__title">{{ . }}</span>
+  </figcaption>
+  {{- end }}
+  <qd-code class="code-panel__code" language="{{ $lang }}"><pre><code>{{ strings.TrimSpace .code }}</code></pre></qd-code>
+</figure>
+{{- /* */ -}}

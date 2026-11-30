@@ -1,0 +1,63 @@
+{{- /*
+  logo-cloud: customer or partner logos, never redrawn, shown in one color (the logo's mono file) in the text's
+  muted color. Kit: web/sections/logo-cloud.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/logo-cloud.
+
+  Params:
+    page    Page    required
+    logos   slice   required, maps of { name, logo? (an id in the kit's web/assets/logos/customers), href? (the
+                    customer's case study: in the grid its cell becomes a link, marked with an arrow) }; without a
+                    logo the name stands in, set as text
+    layout  string  optional: "row" (default, one row with an optional label) or "grid" (a hairline cell grid that
+                    reaches the rails; the action is its last cell)
+    label   string  optional, a quiet label (row)
+    action  map     optional { label, href }
+
+  Logos share an optical size, not a height: each gets about the same area (customer-logo "balance"). Left out from
+  the kit for now: the "wall" and "marquee" layouts (proposals).
+*/ -}}
+{{- if not .logos }}{{ errorf "marketing-26/logo-cloud: logos is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "row" -}}
+{{- if not (in (slice "row" "grid") $layout) }}{{ errorf "marketing-26/logo-cloud: layout %q is not row or grid" $layout }}{{ end -}}
+
+<section class="logo-cloud section web-seam" data-spacing="compact" data-layout="{{ $layout }}" aria-label="{{ .label | default "Customers" }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner logo-cloud__inner">
+    {{- if or .label (and .action (ne $layout "grid")) }}
+    <div class="logo-cloud__head">
+      {{- with .label }}<p class="text-small logo-cloud__label">{{ . }}</p>{{ end }}
+      {{- if ne $layout "grid" }}{{ with .action }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}{{ end }}
+    </div>
+    {{- end }}
+
+    {{- if eq $layout "grid" }}
+    <ul class="logo-cloud__grid web-grid">
+      {{- range $logo := .logos }}
+      <li class="logo-cloud__cell">
+        {{- $mark := partial "marketing-26/lib/logo-mark.html" $logo }}
+        {{- with $logo.href }}
+        <a class="logo-cloud__link" href="{{ . }}" aria-label="{{ $logo.name }} case study">
+          <span class="logo-cloud__glow" aria-hidden="true"></span>
+          {{- partial "marketing-26/icon.html" (dict "name" "arrow-up-right" "size" 14 "class" "logo-cloud__arrow") -}}
+          <span class="logo-cloud__mark">{{ $mark }}</span>
+        </a>
+        {{- else }}
+        {{ $mark }}
+        {{- end }}
+      </li>
+      {{- end }}
+      {{- with .action }}
+        {{- $words := split .label " " }}
+      <li class="logo-cloud__cell">
+        <a class="logo-cloud__action" href="{{ .href }}">
+          <span>{{ delimit (first (sub (len $words) 1) $words) " " }} <span class="logo-cloud__action-end">{{ index $words (sub (len $words) 1) }}{{ partial "marketing-26/icon.html" (dict "name" "arrow-right" "size" 16 "class" "logo-cloud__action-icon") }}</span></span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <ul class="logo-cloud__row">
+      {{- range .logos }}<li>{{ partial "marketing-26/lib/logo-mark.html" . }}</li>{{ end }}
+    </ul>
+    {{- end }}
+  </div>
+</section>

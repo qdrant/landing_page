@@ -15,6 +15,8 @@
   }
   &[data-layout="split"] {
     display: grid;
+    /* Stretch, so the aside fills the row and its flex-end puts the text level with the title's last line. */
+    align-items: stretch;
     gap: var(--qd-spacing-24);
 
     @media (width >= 1024px) {

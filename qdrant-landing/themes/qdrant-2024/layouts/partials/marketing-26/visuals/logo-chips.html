@@ -1,0 +1,22 @@
+{{- /*
+  logo-chips: tool logos as round chips in an arc, for the Home page's enterprise tiles (the kit's LogoChips,
+  MonitoringLogos, and SsoLogos in web/visuals/home.tsx): each a 56px plate with the logo from the kit's
+  web/assets/logos/integrations in one color that follows the theme; the middle chips sit higher.
+
+  Params:
+    page   Page   required
+    logos  slice  required, maps of { file (an SVG in web/assets/logos/integrations, without .svg), name }
+
+  Example (front matter):
+    visual: { name: logo-chips, logos: [{ file: prometheus, name: Prometheus }, { file: grafana, name: Grafana }] }
+*/ -}}
+{{- if not .logos }}{{ errorf "marketing-26/logo-chips: logos is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $last := sub (len .logos) 1 -}}
+<ul class="logo-chips">
+  {{- range $i, $logo := .logos }}
+  <li class="logo-chips__chip web-plate"{{ if and (gt $i 0) (lt $i $last) }} data-raised{{ end }}>
+    {{- partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/logos/integrations/%s.svg" $logo.file) "label" $logo.name "width" "28px" "height" "28px") -}}
+  </li>
+  {{- end }}
+</ul>
+{{- /* */ -}}

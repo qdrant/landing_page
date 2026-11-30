@@ -1,0 +1,15 @@
+{{- /*
+  code-panel (visual): a code panel in a section's visual slot, as the kit's Home page sets its code samples
+  (web/visuals/home.tsx MetadataFilterCode, and the builders' code tab): 552px wide, flush inside the frame's plate.
+
+  Params:
+    page      Page    required
+    code      string  required
+    title     string  optional, the title bar's text
+    language  string  optional (see components/code-panel.html)
+    width     string  optional, 552px by default
+
+  Example (front matter):
+    visual: { name: code-panel, title: search.py, code: "from qdrant_client import QdrantClient" }
+*/ -}}
+{{- partial "marketing-26/components/code-panel.html" (dict "page" .page "code" .code "title" .title "language" .language "width" (.width | default "552px") "flush" true) -}}
