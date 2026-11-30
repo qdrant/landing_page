@@ -81,14 +81,13 @@ Serverless exposes a smaller surface than a dedicated cluster. Some features are
 
 To change a schema, create a new collection with the configuration you want, upload your points again, then delete the old collection. This mainly affects embedding model migration: plan to upload your points again instead of adding a new vector in place.
 
-**Other features.** Collection aliases, private links, data encryption with customer-managed keys, and audit logging aren't supported.
+**Other features.** Snapshots, backups, collection aliases, private links, data encryption with customer-managed keys, and audit logging aren't supported.
 
 ### Differences by Design
 
 - **No cluster management.** There are no nodes, shards, or replicas to operate, and no version to pin or upgrade.
 - **Updates by ID only.** Upserts and deletes take point IDs. Update by filter and delete by filter are rejected, which keeps writes cheap and independent of search.
 - **Read consistency and shard selection are ignored.** The query API accepts both parameters and ignores them, so existing query code ports over unchanged.
-- **No snapshots API.** Use managed [backups](/documentation/serverless/backups/) instead.
 - **Stricter quotas.** Serverless limits spaces per account, vectors per collection, storage per collection, and request sizes. See [Quotas and Limits](/documentation/serverless/quotas-and-limits/).
 
 #### Delayed Update Visibility

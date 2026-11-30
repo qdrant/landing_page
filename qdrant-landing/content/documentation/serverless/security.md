@@ -11,7 +11,7 @@ Two layers control access to a space: API keys for applications and account perm
 
 **Space API keys** control what an application can do with your data: reading points, writing them, and managing collections. Applications pass the key in the `api-key` header of every request.
 
-**Account permissions** control what a person can do in the Qdrant Cloud Console: creating spaces, deleting them, managing keys and backups. They're part of [Cloud role-based access control](/documentation/cloud-account-setup/rbac/).
+**Account permissions** control what a person can do in the Qdrant Cloud Console: creating spaces, deleting them, and managing keys. They're part of [Cloud role-based access control](/documentation/cloud-account-setup/rbac/).
 
 A space accepts connections from any IP address until you [restrict network access](#restrict-network-access).
 
@@ -111,8 +111,6 @@ Serverless has its own permission families in Cloud role-based access control, s
 
 - `serverless_spaces`
 - `serverless_data`
-- `serverless_backups`
-- `serverless_backup_schedules`
 - `serverless_api_keys`
 
 Each can be scoped account-wide or to a single space.

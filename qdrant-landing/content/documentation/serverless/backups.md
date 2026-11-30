@@ -3,6 +3,7 @@ title: Back Up and Restore
 short_description: "Take on-demand or scheduled managed backups of a Qdrant Serverless space or collection, and restore them in place or to a new space."
 description: "Back up a Qdrant Serverless space or collection on demand or on a schedule, set retention, and restore a backup in place or to a new space."
 weight: 70
+draft: true
 ---
 
 # Back Up and Restore
