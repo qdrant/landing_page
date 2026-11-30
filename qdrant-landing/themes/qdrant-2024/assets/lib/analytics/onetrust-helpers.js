@@ -1,4 +1,10 @@
 const CONSENT_PARAM_KEY = 'qdrant_tech_ot_consent';
+// OneTrust "Performance Cookies" group, which covers analytics. Off by default under GDPR.
+const ANALYTICS_GROUP = 'C0002';
+
+// OnetrustActiveGroups looks like ',C0001,C0002,'.
+export const hasAnalyticsConsent = () =>
+  (window.OnetrustActiveGroups ?? '').split(',').includes(ANALYTICS_GROUP);
 
 export function registerAndCall() {
   const consentPreferences = window.OnetrustActiveGroups ?? '';
