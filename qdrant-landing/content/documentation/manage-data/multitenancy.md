@@ -232,6 +232,6 @@ To search a tenant's data, query that tenant's collection:
 
 ### Manage Tenants
 
-Because each tenant has its own collection, you can manage tenants with collection-level features. To limit an application or a tenant to its own data, create an API key scoped to that tenant's collection. See [Secure a Space](/documentation/serverless/security/). The console shows [metrics](/documentation/serverless/monitoring/) per collection, and you can [back up](/documentation/serverless/backups/) and restore a single tenant's collection. To remove a tenant and all of its data, [delete its collection](/documentation/serverless/collections/#delete-a-collection).
+Because each tenant has its own collection, you can manage tenants with collection-level features. To limit an application or a tenant to its own data, create an API key scoped to that tenant's collection. See [Secure a Space](/documentation/serverless/security/). To remove a tenant and all of its data, [delete its collection](/documentation/serverless/collections/#delete-a-collection).
 
 To move tenants from a shared collection on a dedicated cluster, see [Migrate Multitenant Collections](/documentation/serverless/migrate/#migrate-multitenant-collections).
