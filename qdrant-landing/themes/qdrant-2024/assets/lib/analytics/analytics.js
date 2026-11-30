@@ -3,9 +3,13 @@
 // runs in the same order as when this code lived there. See README.md.
 import { addUTMToLinks, persistUTMParams } from './tracking-helpers';
 import { handleSegmentReady } from './segment-helpers';
-import { addOneTrustPreferencesToLinks, registerAndCall } from './onetrust-helpers';
+import { addOneTrustPreferencesToLinks, registerAndCall, shortenBannerLabelsOnPhones } from './onetrust-helpers';
 
 persistUTMParams();
+
+// OptanonWrapper dispatches onetrust_loaded once the banner is rendered, and again
+// after every consent change; relabelling is idempotent, so listen for all of them.
+document.addEventListener('onetrust_loaded', shortenBannerLabelsOnPhones);
 
 // on document ready
 document.addEventListener('DOMContentLoaded', function () {
