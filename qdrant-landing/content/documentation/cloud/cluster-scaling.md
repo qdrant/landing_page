@@ -17,9 +17,9 @@ Vertical scaling is the process of increasing the capacity of a cluster by addin
 
 You can start with a minimal cluster configuration and scale it up over time to accommodate the growing amount of data in your application. If your cluster consists of several nodes each node will need to be scaled to the same size. 
 
-Changing the CPU or memory restarts each node, whether you scale up or down. If the collections in your cluster are not replicated, this causes a short downtime. Increasing only the disk size does not restart the nodes. See [Restarts and Downtime](/documentation/cloud/configure-cluster/#restarts-and-downtime).
+Changing the CPU or memory restarts each node, whether you scale up or down. If the collections in your cluster are not replicated, this causes a short downtime. Increasing only the disk size does not restart the nodes. Refer to [Restarts and Downtime](/documentation/cloud/configure-cluster/#restarts-and-downtime).
 
-When you scale down, the new memory size must still fit all the data in the cluster. Otherwise, the cluster can run out of memory and become unavailable until you scale it back up. The Qdrant Cloud Console and the `qcloud` CLI warn you when your cluster's recent peak memory usage, plus a buffer, is more than the new configuration provides, or when current usage can't be determined. The warning doesn't block the change. Other tools, such as the [Qdrant Cloud API](/documentation/cloud-automation/cloud-api/), Terraform, or Pulumi, apply the change without a warning. Before you scale down with them, check your cluster's memory usage. See [Monitor Clusters](/documentation/cloud/cluster-monitoring/).
+When you scale down, the new memory size must still fit all the data in the cluster. Otherwise, the cluster can run out of memory and become unavailable until you scale it back up. The Qdrant Cloud Console and the `qcloud` CLI warn you when your cluster's recent peak memory usage, plus a buffer, is more than the new configuration provides, or when current usage can't be determined. The warning doesn't block the change. Other tools, such as the [Qdrant Cloud API](/documentation/cloud-automation/cloud-api/), Terraform, or Pulumi, apply the change without a warning. Before you scale down with them, check your cluster's memory usage. Refer to [Monitor Clusters](/documentation/cloud/cluster-monitoring/).
 
 {{< tabs >}}
 {{< tab label="Cloud UI" >}}
@@ -52,7 +52,7 @@ You can reduce the disk size of your cluster nodes as well as increase it. Cloud
 
 Qdrant Cloud repeats this one node at a time until every node in the cluster has the new disk size. The process doesn't cause downtime, but keep the following in mind:
 
-- The new disk size must still fit all the data on each node, with room to grow. Check your cluster's current disk usage before you scale down. See [Monitor Clusters](/documentation/cloud/cluster-monitoring/).
+- The new disk size must still fit all the data on each node, with room to grow. Check your cluster's current disk usage before you scale down. Refer to [Monitor Clusters](/documentation/cloud/cluster-monitoring/).
 - Replacing nodes can take a while, depending on how much data your cluster holds.
 - Replicating data to the new nodes increases the disk I/O load on your cluster until the process completes.
 
@@ -89,7 +89,7 @@ qcloud cluster scale <CLUSTER_ID> --disk-performance balanced
 
 Changing the tier doesn't restart the nodes. Refer to [Restarts and Downtime](/documentation/cloud/configure-cluster/#restarts-and-downtime).
 
-To decide whether your workload needs faster disks, see [Storage-Focused Configuration](/documentation/capacity-planning/#storage-focused-configuration).
+To decide whether your workload needs faster disks, refer to [Storage-Focused Configuration](/documentation/capacity-planning/#storage-focused-configuration).
 
 ## Horizontal Scaling
 
@@ -99,7 +99,7 @@ In such cases, horizontal scaling may be a more effective solution.
 
 Horizontal scaling is the process of increasing the capacity of a cluster by adding more nodes and distributing the load and data among them. The horizontal scaling at Qdrant starts on the collection level. You have to choose the number of shards you want to distribute your collection around while creating the collection.  Please refer to the [sharding documentation](/documentation/scaling/distributed_deployment/#sharding) section for details.
 
-When scaling up horizontally, the cloud platform will automatically rebalance all available shards across nodes to ensure that the data is evenly distributed. See [Configuring Clusters](/documentation/cloud/configure-cluster/#shard-rebalancing) for more details.
+When scaling up horizontally, the cloud platform will automatically rebalance all available shards across nodes to ensure that the data is evenly distributed. Refer to [Configuring Clusters](/documentation/cloud/configure-cluster/#shard-rebalancing) for more details.
 
 When scaling down horizontally, the cloud platform will automatically ensure that any shards that are present on the nodes to be deleted, are moved to the remaining nodes.
 
