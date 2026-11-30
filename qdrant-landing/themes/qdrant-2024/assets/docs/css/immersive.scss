@@ -759,6 +759,11 @@ html[data-theme='dark'] .im {
       display: none;
     }
 
+    // Seven language tabs at the documentation's padding are wider than a phone.
+    .lang-tabs__button {
+      padding-inline: 12px;
+    }
+
     // One row that scrolls sideways, instead of a nav that wraps to two or three.
     .im-nav__links {
       flex-wrap: nowrap;
