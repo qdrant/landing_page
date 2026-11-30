@@ -151,8 +151,8 @@ qcloud serverless space update <SPACE_ID> --name my-renamed-space
 
 ## Delete a Space
 
-Deleting a space removes the space and every collection in it. You choose whether to keep or delete the space's backups: keep them if you might restore the data into a new space later.
+Deleting a space removes the space and every collection in it.
 
-With the `qcloud` CLI, run `qcloud serverless space delete <SPACE_ID>`. The CLI keeps the backups unless you add `--delete-backups`.
+With the `qcloud` CLI, run `qcloud serverless space delete <SPACE_ID>`.
 
 Deletion runs in the background. The space stays in the list with a `DELETING` status until it's fully removed.
