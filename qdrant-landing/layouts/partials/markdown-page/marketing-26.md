@@ -5,10 +5,11 @@
 {{ $content := "" -}}
 {{- /* Each section in the page's front matter renders through partials/marketing-26/markdown/<section>.md.
        Sections without a Markdown partial (navigation, like the anchor nav) are skipped. */ -}}
+{{- $page := . -}}
 {{- range .Params.sections -}}
   {{- $path := printf "marketing-26/markdown/%s.md" .section -}}
   {{- if templates.Exists (printf "partials/%s" $path) -}}
-    {{- $content = printf "%s%s\n\n" $content (strings.TrimSpace (partial $path .)) -}}
+    {{- $content = printf "%s%s\n\n" $content (strings.TrimSpace (partial $path (merge . (dict "page" $page)))) -}}
   {{- end -}}
 {{- end -}}
 {{- if not (strings.Contains $content "\n# ") }}{{ if not (hasPrefix $content "# ") }}{{ $content = printf "# %s\n\n%s" .Title $content }}{{ end }}{{ end -}}

@@ -1,0 +1,11 @@
+{{- /*
+  inline: text with `code` and **bold** marked, as content keeps it, as HTML (the kit's Inline,
+  web/sections/blog-grid.tsx). The text is escaped first, so nothing else in it becomes markup.
+
+  Params: the text (string)
+  Returns: template.HTML
+*/ -}}
+{{- $html := htmlEscape . -}}
+{{- $html = replaceRE "`([^`]+)`" `<code class="inline-code">$1</code>` $html -}}
+{{- $html = replaceRE `\*\*([^*]+)\*\*` `<strong class="inline-strong">$1</strong>` $html -}}
+{{- return ($html | safeHTML) -}}

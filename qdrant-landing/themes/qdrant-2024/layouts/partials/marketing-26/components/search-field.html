@@ -1,0 +1,27 @@
+{{- /*
+  search-field: a search box for an index page (the kit's SearchField, web/lib/search-field.tsx, on the design
+  system's InputGroup). It opens the site's search dialog, the qdrant-page-search widget (search.qdrant.tech) that
+  the blog has always used, restyled for marketing-26 (css/components/search-field.css) and given a dialog's
+  semantics and focus handling by <qd-search-field> (js/search-field.js). Also opens with "/".
+
+  It is a button drawn as the kit's field: what it opens is a dialog, and typing happens there. The widget
+  needs JS; without it the button does nothing.
+
+  Params:
+    page         Page    required
+    placeholder  string  required, the field's text and the button's name ("What are you Looking for?")
+    section      string  optional, the search index's section ("blog" by default)
+    partition    string  optional, a partition of that section ("case-studies")
+
+  Never inside a partialCached partial: it calls require-js.
+*/ -}}
+{{- if not .page }}{{ errorf "marketing-26/search-field: page is required" }}{{ end -}}
+{{- if not .placeholder }}{{ errorf "marketing-26/search-field: placeholder is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "search-field") -}}
+<qd-search-field class="search-field" section="{{ .section | default "blog" }}"{{ with .partition }} partition="{{ . }}"{{ end }}>
+  <button class="search-field__box" type="button" data-target="#searchModal" aria-haspopup="dialog">
+    {{- partial "marketing-26/icon.html" (dict "name" "search" "size" 16 "class" "search-field__icon") -}}
+    <span class="search-field__placeholder">{{ .placeholder }}</span>
+  </button>
+</qd-search-field>
+{{- /* */ -}}
