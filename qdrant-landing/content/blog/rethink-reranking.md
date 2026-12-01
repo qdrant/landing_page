@@ -145,6 +145,12 @@ Keep vectors at full precision (float32) and place each in a [memory tier](/docu
 
 ## Rescore, Rerank, or Fuse: Pick the Trade Your Budget Can Carry
 
+Find yours by experiment. Plan three to five days (a coding agent can run the loop for you). The [search-tuning guides](/documentation/search-tuning/how-to-tune-hybrid-search/) walk through each step.
+
+![Five steps in three to five days: sample, baseline, tune, challenge, validate](/blog/rethink-reranking/experiment-steps.svg)
+
+*Sample your data, set a baseline, tune it, challenge it with a model, and validate the winner.*
+
 Every pattern trades something. Lead with rescoring when storage allows, and use fusion to keep everything inside Qdrant on the leanest budget. Each cost has a unit you can price from your own bill.
 
 | Pattern | What You Get | What It Costs, and How to Price It |
@@ -154,12 +160,6 @@ Every pattern trades something. Lead with rescoring when storage allows, and use
 | Fusion ([RRF or DBSF](/documentation/search-tuning/how-to-tune-hybrid-search/)) | The lightest option, all in Qdrant | Ranks on positions or scores alone, so a model that reads the text can rank higher. Make [tuned fusion the bar a reranker has to clear](/documentation/search-tuning/when-a-reranker-is-worth-it/) on your queries |
 | Any of them, moved into the query | Extra engines and merge code leave the query path | A saving: each engine's monthly license and hosting bill, plus engineer hours per month × loaded hourly rate |
 | Any of them, wherever your security team approves | [Qdrant Cloud](/documentation/cloud/getting-started/) with role-based access control, [Hybrid Cloud](/documentation/hybrid-cloud) in your own Kubernetes cluster, or [Private Cloud](/documentation/cloud-security), fully air-gapped | Covered by Qdrant's [SOC 2 Type II and HIPAA](/blog/soc-2-type-ii-hipaa/) certifications, with reports in the Trust Center |
-
-Find yours by experiment. Plan three to five days (a coding agent can run the loop for you). The [search-tuning guides](/documentation/search-tuning/how-to-tune-hybrid-search/) walk through each step.
-
-![Five steps in three to five days: sample, baseline, tune, challenge, validate](/blog/rethink-reranking/experiment-steps.svg)
-
-*Sample your data, set a baseline, tune it, challenge it with a model, and validate the winner.*
 
 Book a relevance proof of concept with a Qdrant solutions architect. Bring your labeled queries and today's baseline. You'll leave with the pattern that fits your data and the measurements to back it up.
 
