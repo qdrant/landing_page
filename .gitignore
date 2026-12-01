@@ -4,9 +4,19 @@ qdrant-landing/.DS_Store
 .DS_Store
 .tools/
 package-lock.json
-.claude/
+.claude/*
+# The marketing-26 skills are shared (AGENTS.md points to them); every other skill and file here stays local.
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/marketing-26-*
+# .claude and .agents folders anywhere below the root stay ignored, as before.
+/*/**/.claude/
 dart-sass/
 
 .env
 .venv/
-.agents/
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/marketing-26-*/
+/*/**/.agents/
