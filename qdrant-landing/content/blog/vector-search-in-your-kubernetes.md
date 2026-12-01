@@ -25,9 +25,11 @@ The search team has picked Qdrant. Then the platform lead opens the security que
 
 ![The security questionnaire asks which cloud account holds the vectors, what the vendor can see, and who gets paged when a node fails. The answers: your account, telemetry and metrics only, and Qdrant for database failover with your team for nodes](/blog/vector-search-in-your-kubernetes/security-questionnaire.svg)
 
-*Hybrid Cloud answers each question on the security review.*
+*Each question on the security review has a short answer.*
 
-Hybrid Cloud, Qdrant's bring your own cloud (BYOC) option, answers by splitting the work. Your Qdrant clusters run in your Kubernetes, on your storage and compute. Onboarding installs Qdrant's Operator, Cloud Agent, and Prometheus Agent in a namespace you choose, and Qdrant runs the database work through them, applying the changes you make in the Qdrant Cloud Console, CLI, API, or Terraform. The Operator carries out each job, the Cloud Agent receives your instructions from Qdrant Cloud, and the Prometheus Agent sends the metrics. Your team runs the cluster underneath: Kubernetes, nodes, storage, networking, and recovery for the cluster itself. Qdrant receives telemetry, metrics, and status information, listed item by item in the telemetry section, while the data in your Qdrant clusters stays inside your environment, out of Qdrant Cloud's view ([Hybrid Cloud](/documentation/hybrid-cloud/)).
+Hybrid Cloud, Qdrant's bring your own cloud (BYOC) option, answers by splitting the work. Your Qdrant clusters run in your Kubernetes, on your storage and compute. Onboarding installs Qdrant's Operator, Cloud Agent, and Prometheus Agent in a namespace you choose, and Qdrant runs the database work through them, applying the changes you make in the Qdrant Cloud Console, CLI, API, or Terraform. The Operator carries out each job, the Cloud Agent receives your instructions from Qdrant Cloud, and the Prometheus Agent sends the metrics.
+
+Your team runs the cluster underneath: Kubernetes, nodes, storage, networking, and recovery for the cluster itself. Qdrant receives telemetry, metrics, and status information, listed item by item in the telemetry section. The data in your Qdrant clusters stays inside your environment, out of Qdrant Cloud's view ([Hybrid Cloud](/documentation/hybrid-cloud/)).
 
 ![Qdrant's components run in one namespace inside your Kubernetes cluster and connect outbound on port 443 to Qdrant Cloud, while your team runs the nodes, storage, and networking underneath](/blog/vector-search-in-your-kubernetes/who-runs-what.svg)
 
@@ -37,7 +39,7 @@ Hybrid Cloud, Qdrant's bring your own cloud (BYOC) option, answers by splitting 
 
 ## Choose Hybrid Cloud When Your Team Already Runs Kubernetes
 
-The table compares each deployment's data plane, its Kubernetes management, and Qdrant's access to your data. Hybrid Cloud is part of the Enterprise plan.
+The table compares where each deployment runs, who manages Kubernetes, and what Qdrant can access. Hybrid Cloud is part of the Enterprise plan.
 
 | | Managed Cloud | Hybrid Cloud (BYOC) | Private Cloud |
 |---|---|---|---|
@@ -48,7 +50,7 @@ The table compares each deployment's data plane, its Kubernetes management, and 
 
 Source: [Shared Responsibility](/documentation/shared-responsibility/).
 
-Hybrid Cloud fits a team that already runs Kubernetes in production, such as:
+It fits teams such as:
 
 - A software company whose enterprise customers audit its data handling
 - A team that keeps regulated documents in its own environment for RAG or search
@@ -66,7 +68,7 @@ If your team already runs Kubernetes and the data has to stay in your account, H
 
 ## Give Your Security Team the Exact Telemetry List Qdrant Receives
 
-Here is the answer to the questionnaire's second question, what the vendor can see. The first column stays with your team, and the second column is everything Qdrant Cloud receives.
+The questionnaire's second question was what the vendor can see. The first column stays with your team, and the second column is everything Qdrant Cloud receives.
 
 | Stays in Your Cluster | Goes to Qdrant Cloud |
 |---|---|
@@ -90,7 +92,7 @@ Start each job from the Console, the `qcloud` CLI, the Cloud API, or Terraform, 
 
 ![Each thing your team provides on the cluster pairs with a database job Qdrant runs on it: nodes and shard rebalancing, storage classes and backups, the Kubernetes distribution and upgrades, regional recovery and failover, component alerts and database alerts](/blog/vector-search-in-your-kubernetes/handoff.svg)
 
-*Each piece your team provides is what Qdrant's side of the job runs on.*
+*Qdrant runs each database job on a piece of the cluster your team provides.*
 
 ### Qdrant Runs the Database
 
@@ -99,9 +101,9 @@ Start each job from the Console, the `qcloud` CLI, the Cloud API, or Terraform, 
 - **Scaling.** When you add nodes, Qdrant rebalances shards across them, and on a multi-node cluster you reshard a live collection through the API ([Cluster Scaling](/documentation/cloud/cluster-scaling/)).
 - **Backups and restores.** Set a backup schedule. Restore in place, which suspends the cluster and reverts its data and configuration to the backup, or restore into a new cluster to test recovery ([Backup and Restore](/documentation/hybrid-cloud/backup-restore/)).
 - **Failover.** Qdrant handles database failover through the Operator ([Shared Responsibility](/documentation/shared-responsibility/)).
-- **Alerts.** Hybrid Cloud clusters get the same fixed email alerts as Managed Cloud: an unhealthy cluster, a node out of memory, CPU throttling, too many collections, disk space, and a version outside the SLA. They go to the account owner (worth checking who that is before go-live) ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
+- **Alerts.** Get the same fixed email alerts as Managed Cloud: an unhealthy cluster, a node out of memory, CPU throttling, too many collections, disk space, and a version outside the SLA. They go to the account owner (worth checking who that is before go-live) ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
 
-Your team starts each job, and Qdrant carries it out.
+Your team decides when each job happens, and the work itself is Qdrant's.
 
 > **Bayer** moved from self-hosted Qdrant to Hybrid Cloud and has run a four-node cluster with roughly 135 million points for more than two years. "Self-hosting was already quite demanding for us. Our team is not that big, so we decided to use hybrid management." [Read the Bayer case study](/blog/case-study-bayer/)
 
@@ -120,7 +122,7 @@ Each item is Kubernetes work your team already does, with the tools it already u
 
 > **FAZ** runs Qdrant in its own Azure Kubernetes Service environment and indexes more than 14 million vectors with daily ingest. [Read the FAZ case study](/blog/case-study-faz/)
 
-## Size Your First Cluster
+## Bring the Answers Back to Your Security Review
 
 Back to the questionnaire. The vectors sit in your cloud account, on your storage. Qdrant sees the telemetry list and only that. And the 2 a.m. page splits the way the work does: Qdrant handles database failover, and your team handles the nodes ([Shared Responsibility](/documentation/shared-responsibility/)).
 
