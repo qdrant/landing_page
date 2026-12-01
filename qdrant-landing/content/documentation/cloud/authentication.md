@@ -42,8 +42,6 @@ This page covers Database API keys. Creating one needs the `write:api_keys` perm
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Install and log in to the [`qcloud` CLI](/documentation/cloud-automation/cloud-cli/) first. The `--expires` flag takes a date in `YYYY-MM-DD` format, and the key is valid until the end of that day (UTC). The `--wait` flag returns when the key is active on the cluster.
-
 1. Find the ID of the cluster.
 
    ```sh
@@ -61,6 +59,8 @@ Install and log in to the [`qcloud` CLI](/documentation/cloud-automation/cloud-c
    ```sh
    qcloud cluster key create <CLUSTER_ID> --name read-key --access-type read-only --expires 2027-06-30 --wait
    ```
+
+The `--expires` flag takes a date in `YYYY-MM-DD` format, and the key is valid until the end of that day (UTC). The `--wait` flag returns when the key is active on the cluster.
 
 List the keys of a cluster with `qcloud cluster key list <CLUSTER_ID>`. The CLI creates keys with cluster-wide permissions. It does not create keys that are restricted to a subset of collections.
 
@@ -123,7 +123,7 @@ Revoke the key in the **API Keys** section of the Cluster Detail Page.
    qcloud cluster key list <CLUSTER_ID>
    ```
 
-1. Delete the key. The command asks for confirmation, and the `--force` flag skips it.
+1. Delete the key. The command asks for confirmation. Use the `--force` flag to skip it.
 
    ```sh
    qcloud cluster key delete <CLUSTER_ID> <KEY_ID>

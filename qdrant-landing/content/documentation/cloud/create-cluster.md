@@ -67,12 +67,6 @@ You have a broad choice of regions on AWS, Azure, and Google Cloud. For payment 
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-1. Install the [`qcloud` CLI](/documentation/cloud-automation/cloud-cli/) and log in.
-
-   ```sh
-   qcloud auth login
-   ```
-
 1. List the cloud providers.
 
    ```sh
@@ -91,7 +85,7 @@ You have a broad choice of regions on AWS, Azure, and Google Cloud. For payment 
    qcloud package list --cloud-provider aws --cloud-region us-east-1
    ```
 
-1. Create the cluster. The CLI selects the package that matches the CPU and RAM that you give it, and the `--wait` flag returns when the cluster is healthy.
+1. Create the cluster. The CLI selects the package that matches the CPU and RAM that you give it. Use the `--wait` flag to return when the cluster is healthy.
 
    ```sh
    qcloud cluster create \
@@ -202,7 +196,7 @@ You can delete a Qdrant database cluster from the cluster's detail page.
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Delete a cluster with its ID. The command asks for confirmation, and the `--force` flag skips it.
+Delete a cluster with its ID. The command asks for confirmation. Use the `--force` flag to skip it.
 
 ```sh
 qcloud cluster delete <CLUSTER_ID>
