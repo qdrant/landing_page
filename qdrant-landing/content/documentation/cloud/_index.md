@@ -8,7 +8,7 @@ aliases:
 partition: deploy
 ---
 
-# About Qdrant Managed Cloud
+# Dedicated Clusters on Managed Cloud
 
 Qdrant Managed Cloud runs Qdrant clusters for you on AWS, GCP, or Azure. You use the same APIs and client libraries as with open source Qdrant. The only differences are the cluster URL and a [Database API key](/documentation/cloud/authentication/) on every request.
 

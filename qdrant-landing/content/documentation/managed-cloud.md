@@ -1,7 +1,7 @@
 ---
 title: Overview
-short_description: "Qdrant Managed Cloud runs Qdrant for you as Dedicated Clusters or as Serverless spaces. Compare the two and find where to start with each."
-description: "Overview of Qdrant Managed Cloud: Dedicated Clusters on AWS, GCP, or Azure, and Serverless spaces that scale with demand. Compare the two options, with links to getting started, connecting, securing, and backing up each."
+short_description: "Qdrant Managed Cloud runs Qdrant for you as dedicated clusters or as Serverless spaces. Compare the two and find where to start with each."
+description: "Overview of Qdrant Managed Cloud: dedicated clusters on AWS, GCP, or Azure, and Serverless spaces that scale with demand. Compare the two options, with links to getting started, connecting, securing, and backing up each."
 weight: 261
 partition: deploy
 ---
@@ -10,18 +10,20 @@ partition: deploy
 
 With Qdrant Managed Cloud, Qdrant hosts and operates Qdrant for you. You manage it from the Cloud Console, the [Cloud API](/documentation/cloud-automation/cloud-api/), the [`qcloud` CLI](/documentation/cloud-automation/cloud-cli/), or [Terraform](/documentation/cloud-automation/terraform/). Managed Cloud offers two options:
 
-- **[Dedicated Clusters](/documentation/cloud/)** run on AWS, GCP, or Azure. You size, configure, and scale them, and you use the same [APIs and client libraries](/documentation/interfaces/) as with open source Qdrant. You can start with a free cluster and move to a paid one for production.
+- **[Dedicated clusters](/documentation/cloud/)** run on AWS, GCP, or Azure. You size, configure, and scale them, and you use the same [APIs and client libraries](/documentation/interfaces/) as with open source Qdrant. You can start with a free cluster and move to a paid one for production.
 - **[Serverless](/documentation/serverless/)** spaces have no nodes to provision, no capacity to plan, and no index parameters to tune. You choose a region and a precision tier for each vector, and the platform scales with demand. You pay for what you use.
 
 <aside role="status">Qdrant Serverless is in beta.</aside>
 
 ## Dedicated Clusters or Serverless
 
+If you've decided on Managed Cloud, choose whether to run your workload on a dedicated cluster or on Serverless.
+
 Serverless fits workloads whose data size or traffic is hard to predict, such as large multi-tenant applications, low or bursty search traffic, and data volumes that change all the time. See [When to Use Serverless](/documentation/serverless/#when-to-use-serverless).
 
 Dedicated clusters fit larger single-tenant workloads, especially where low latency is critical. They're also the choice when you need a specific cloud provider, fine control over index and quantization settings, or features that Serverless doesn't support. See [Limitations and Differences](/documentation/serverless/#limitations-and-differences).
 
-| Capability | Dedicated Clusters | Serverless |
+| Capability | Dedicated clusters | Serverless |
 |---|---|---|
 | Sizing and scaling | You choose CPU, RAM, and node count | Handled by the platform |
 | Cloud provider | You choose AWS, GCP, or Azure | Handled by the platform. You choose only the region. |
@@ -40,7 +42,7 @@ Dedicated clusters fit larger single-tenant workloads, especially where low late
 | [Cloud Inference](/documentation/cloud/inference/) | Supported | Supported |
 | Distance metrics | Cosine, Dot, Euclid, Manhattan | Cosine, Dot, Euclid, Manhattan |
 
-## Dedicated Clusters
+## Get Started with Dedicated Clusters
 
 - [Getting Started](/documentation/cloud/getting-started/): prepare access, size your cluster, deploy, and prepare a workload for production.
 - [Create a Cluster](/documentation/cloud/create-cluster/): launch a free or standard cluster, with options for high availability and GPUs.
@@ -50,7 +52,7 @@ Dedicated clusters fit larger single-tenant workloads, especially where low late
 
 For everything else a cluster includes, such as scaling, monitoring, and upgrades, see [Dedicated Clusters](/documentation/cloud/).
 
-## Serverless
+## Get Started with Serverless
 
 - [Serverless Quickstart](/documentation/serverless/quickstart/): create a space, index a sample menu, and run a hybrid search.
 - [Manage Spaces](/documentation/serverless/spaces/): create a space, and set storage and spend limits.
@@ -58,4 +60,4 @@ For everything else a cluster includes, such as scaling, monitoring, and upgrade
 - [Manage Collections](/documentation/serverless/collections/): create collections with precision tiers and payload indexes.
 - [Secure a Space](/documentation/serverless/security/): create scoped API keys, and restrict access by IP range and origin.
 
-For concepts, monitoring, and limits, see [About Qdrant Serverless](/documentation/serverless/).
+For concepts, monitoring, and limits, see [Qdrant Serverless](/documentation/serverless/).
