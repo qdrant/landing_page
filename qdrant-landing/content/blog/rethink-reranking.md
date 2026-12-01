@@ -3,8 +3,8 @@ draft: false
 title: "Rethink Reranking: What Does It Take to Put the Right Answer First?"
 short_description: "Fuse, rescore, and apply business rules inside the Qdrant query, then give your reranker only the judgment calls."
 description: "Run every ranking stage your query can carry inside Qdrant: hybrid retrieval, fusion, rescoring, and business rules. Then pay for a reranking model only where it measurably beats a tuned query. Five use cases, the trade-offs, and how to price the saving."
-preview_image: /blog/rethink-reranking/social_preview.png
-social_preview_image: /blog/rethink-reranking/social_preview.png
+preview_image: /blog/rethink-reranking/preview/social_preview.jpg
+social_preview_image: /blog/rethink-reranking/preview/social_preview.jpg
 date: 2026-11-30T00:00:00.000Z
 author: Meina Ghafouri
 featured: false
@@ -63,11 +63,11 @@ Filters decide what qualifies, and vectors decide what comes closest to what the
 
 ## How Search Teams Moved Their Ranking into Qdrant
 
-Each use case comes from a search team Qdrant has worked with, described by size and industry. Pick the one closest to yours.
+Pick the use case closest to yours. In each one, a team's choice, such as a keyword weight or a boost, becomes a query setting you can test.
 
 ### Put the Best Fit First Across Keyword and Vector Matches
 
-An online marketplace runs a keyword engine beside Qdrant. A recruiting platform filters in one database and ranks by vector in another. In both, code merges the results. Picture a recruiter searching "senior Rust engineer, Berlin, remote OK." The keyword index knows "Rust" is a language and "Berlin" is a city, the vectors know a "systems programmer" profile is a fit, and the merge code decides who wins.
+A recruiter searches "senior Rust engineer, Berlin." Keyword search knows Rust is a language, vectors know a systems programmer fits, and merge code decides who wins.
 
 App engineers tune keyword scoring, and data scientists tune the vectors, so the recruiter's ranking reflects both teams' work.
 
@@ -75,9 +75,7 @@ App engineers tune keyword scoring, and data scientists tune the vectors, so the
 
 *Qdrant fuses BM25 and dense retrieval inside the query.*
 
-**How Qdrant runs it.** Run BM25 (the standard keyword-scoring function) and dense vectors as prefetches, the retrieval steps inside [the query](/documentation/search/hybrid-queries/). Fuse them with Reciprocal Rank Fusion (RRF) or [Distribution-Based Score Fusion (DBSF)](/documentation/search-tuning/how-to-tune-hybrid-search/), and filter at each stage. Qdrant keeps "Rust" exact with BM25 and finds the systems programmer with the dense vector.
-
-**What to confirm.** The saving holds once the extra engines leave the query path. Qdrant [fuses the union](/documentation/search-tuning/hybrid-search/) of prefetch results, so if your merge needs exact matches or a fixed sort order, test it on your data first. Fusion works on positions or scores alone, so judging what a document says stays the job of the retrievers, a rescoring vector, or your reranker.
+Run BM25 (the standard keyword-scoring function) and dense vectors as prefetches in [the query](/documentation/search/hybrid-queries/), fuse them with Reciprocal Rank Fusion (RRF) or [Distribution-Based Score Fusion (DBSF)](/documentation/search-tuning/how-to-tune-hybrid-search/), and filter at each stage. A prefetch is a retrieval step inside the query.
 
 > **Himalayas** moved from Algolia and Elasticsearch to hybrid search with payload filters. [Read the Himalayas case study](/blog/case-study-himalayas/)
 
@@ -85,7 +83,7 @@ App engineers tune keyword scoring, and data scientists tune the vectors, so the
 
 ### Ship Each Ranking Test as a Formula Change
 
-An online marketplace lifts each shopper's sizes and brands and demotes items outside their price range. Say a returning shopper wears a size 38 and buys the same two brands every season. Those are signals the ranking should use, and merchandising wants to test how much weight each one gets.
+A returning shopper wears a size 38 and buys the same two brands every season. Merchandising wants to test how much each signal counts.
 
 Merchandising's boosts and the weights that data scientists learn from clicks sit in the same formula, so every promotion still fits the shopper's search.
 
@@ -93,15 +91,13 @@ Merchandising's boosts and the weights that data scientists learn from clicks si
 
 *With a formula, you add size, brand, and price rules to the similarity score.*
 
-**How Qdrant runs it.** Write a [formula query](/documentation/search/search-relevance/) that adds weight for payload matches, reads stored scores such as popularity, and decays the score with age. Enforce the price range with [payload filters](/documentation/search-design/vector-search-filtering/), and add variety with [maximal marginal relevance (MMR)](/course/beginners/module-6/diversity-mmr/). For the returning shopper, that means a boost for size 38 and the two favorite brands, a filter for the price range, and MMR so page one shows more than one brand.
-
-**What to confirm.** Index every field a formula scores, and [scale each weight to the fused score](/course/beginners/module-6/ranking-and-reranking), since a decay score can overwhelm RRF. If a weight keeps needing retuning, give that signal its own named vector, as in the next use case.
+Write a [formula query](/documentation/search/search-relevance/) that boosts payload matches, reads stored scores such as popularity, and decays the score with age. Enforce the price range with [payload filters](/documentation/search-design/vector-search-filtering/), and [scale each weight to the fused score](/course/beginners/module-6/ranking-and-reranking).
 
 > **Sunny Health** ranks healthcare providers for its voice agent with geographic reranking, and reports up to 57% lower retrieval latency on complex provider matching than on its previous Postgres pipeline. [Read the Sunny Health case study](/blog/case-study-sunny-health-ai/)
 
 ### Bring Long-Tail Matches to Page One
 
-A marketplace wants rare sizes on page one. A business-information provider matches company names across languages: an analyst types a company's German name and expects the English record, filed under a trading name they may never have seen.
+A marketplace wants rare sizes on page one. An analyst types a company's German name and expects the English record.
 
 The analyst's research agent gets the English record first, because data scientists bring the embeddings and app engineers bring the trading names.
 
@@ -109,15 +105,13 @@ The analyst's research agent gets the English record first, because data scienti
 
 *Qdrant rescores the candidates against named vectors inside the query.*
 
-**How Qdrant runs it.** Store each representation as a named vector, one of several vectors Qdrant stores on the same item, and prefetch each one, filtered and unfiltered for rare matches. Then [rescore with a stronger vector than the prefetch used, or with a multivector](/documentation/tutorials-basics/reranking-hybrid-search/) inside the query. For the analyst, [BM25 gives each trading name](/documentation/search/text-search/full-text-search/#bm25) in a list its own score, and the record takes its best match.
-
-**What to confirm.** Rescoring vectors take storage. Shrink them to about 1/8, 1/4, or 1/2 of full-precision (float32) size with [TurboQuant datatypes](/documentation/manage-data/vectors/#turbo4). Set each prefetch limit to at least the offset plus the page size of the deepest page you serve, since [a shorter prefetch can return an empty page](/documentation/search/hybrid-queries/).
+Store each representation as a named vector, one of several vectors Qdrant stores on the same item. Prefetch each one filtered and unfiltered, then [rescore with a larger vector than the prefetch used, or with a multivector](/documentation/tutorials-basics/reranking-hybrid-search/). For the analyst, [BM25 gives each trading name](/documentation/search/text-search/full-text-search/#bm25) in a list its own score, and Qdrant ranks the record by its best match.
 
 > **Tripadvisor** runs multimodal search across more than a billion pieces of user-generated content about hotels, restaurants, and traveler behavior, in text and images. [Read the Tripadvisor case study](/blog/case-study-tripadvisor/)
 
 ### Spend Model Inference on a Short List of Strong Candidates
 
-An enterprise retailer ranks its top few hundred results with its own trained model. The model is there to judge the order of strong candidates, and the query's stages find them.
+An enterprise retailer ranks its top few hundred results with its own trained model.
 
 Every shopper, human or agent, gets the model's ordering. Data scientists keep their model, and ML engineers size the list to the app's latency budget.
 
@@ -125,9 +119,11 @@ Every shopper, human or agent, gets the model's ordering. Data scientists keep t
 
 *Qdrant's stages narrow the pool to a short list for your model to score.*
 
-**How Qdrant runs it.** Qdrant hands your model the candidates after fusion, rescoring, and rules. The model, such as a cross-encoder (a model that reads the query and a candidate together) through [FastEmbed](/documentation/embeddings/fastembed/), scores that short list. [Start at 10 candidates](/documentation/search-tuning/when-a-reranker-is-worth-it/) and raise the count once the relevance gain holds up on held-out queries.
+Qdrant hands your model the candidates after fusion, rescoring, and rules. [Start at 10 candidates](/documentation/search-tuning/when-a-reranker-is-worth-it/) and raise the count once the relevance gain holds up on held-out queries, since [every candidate takes a forward pass](/documentation/search-tuning/when-a-reranker-is-worth-it/) (one run of the model).
 
-**What to confirm.** Qdrant returns [one final score per result](/documentation/search/hybrid-queries/#custom-scoring-with-a-formula-query). A ranker that needs each stage's score as a feature takes a second request. Budget for the model as well: [every candidate takes a forward pass](/documentation/search-tuning/when-a-reranker-is-worth-it/) (one run of the model) at query time, on a GPU you run or a [hosted model billed per call](/documentation/search-precision/reranking-semantic-search/). Choose the model by measurement. In [Qdrant's tests on five public datasets](/documentation/search-tuning/when-a-reranker-is-worth-it/), bge-reranker-base and jina-reranker-v2 were nearly the same size, and only jina-reranker-v2 ever beat tuned fusion. Treat that result as a rough guide.
+Run the model where it suits you: a cross-encoder (a model that reads the query and a candidate together) through [FastEmbed](/documentation/embeddings/fastembed/) on a GPU you run, or a [hosted model billed per call](/documentation/search-precision/reranking-semantic-search/).
+
+Qdrant returns [one final score per result](/documentation/search/hybrid-queries/#custom-scoring-with-a-formula-query). A ranker that needs each stage's score as a feature takes a second request.
 
 > **Moonsift** searches more than 15 million products with Qdrant, then deduplicates, scores, and spreads the candidates in its own ranking step. Human evaluators score almost every release. [Read the Moonsift case study](/blog/case-study-moonsift/)
 
@@ -137,7 +133,7 @@ Every shopper, human or agent, gets the model's ordering. Data scientists keep t
 
 ### Serve Exact Answers from Regulated Data
 
-An academic medical center sizes its cluster for full-precision vectors. An automaker asks for high-precision retrieval over legal and risk documents. Back to the clinician: for a pediatric dose, every reviewer asks for exact results.
+Back to the clinician: for a pediatric dose, every reviewer asks for exact results.
 
 Compliance signs off on the clinician's results, and finance signs off on the RAM bill.
 
@@ -145,9 +141,7 @@ Compliance signs off on the clinician's results, and finance signs off on the RA
 
 *Keep every vector at full precision, with hot vectors in RAM and the rest on disk.*
 
-**How Qdrant runs it.** Keep vectors in float32 and place each in a [memory tier](/documentation/ops-configuration/memory-tiers/): cached in RAM for the prefetch, cold on disk for rescoring. Where policy allows it, [add a quantized (compressed) copy](/documentation/search-tuning/when-your-collection-outgrows-ram/) and rescore against the float32 originals.
-
-**What to confirm.** Full precision keeps the full storage footprint, which is the price of exact answers. Qdrant [reads cold vectors from disk on first access](/documentation/ops-configuration/memory-tiers/), so measure that latency against your p99 (99% of queries finish within this time).
+Keep vectors at full precision (float32) and place each in a [memory tier](/documentation/ops-configuration/memory-tiers/): RAM for the prefetch, disk for rescoring. Where policy allows it, [add a quantized (compressed) copy](/documentation/search-tuning/when-your-collection-outgrows-ram/) and rescore against the originals. Measure first reads from disk against your p99 latency (99% of queries finish within this time).
 
 > **Bayer** keeps quantized vectors in RAM and originals on disk across about 135 million points, then rescores with 3x oversampling. [Read the Bayer case study](/blog/case-study-bayer/)
 
@@ -159,7 +153,7 @@ Every pattern trades something. Start with rescoring when you have the storage f
 
 | Pattern | Gain | Cost |
 |---|---|---|
-| Rescoring in the query | A sharper order than retrieval alone, from a stored vector, with inference optional | Storage, at about 1/8 to 1/2 of full-precision (float32) vectors with [TurboQuant datatypes](/documentation/manage-data/vectors/#turbo4) |
+| Rescoring in the query | A sharper order than retrieval alone, from a stored vector, with inference optional | Storage, at about 1/8 to 1/2 of full-precision vectors with [TurboQuant datatypes](/documentation/manage-data/vectors/#turbo4) |
 | External reranker | A model you pick | A [forward pass per candidate](/documentation/search-tuning/when-a-reranker-is-worth-it/), on your GPU or billed per call |
 | Fusion by rank (RRF) or by score ([DBSF](/documentation/search-tuning/how-to-tune-hybrid-search/)) | A merged list computed from the retrievers' own ranks and scores | Ranks on positions or scores alone, so a model that reads the text can order the list more accurately than fusion does |
 
