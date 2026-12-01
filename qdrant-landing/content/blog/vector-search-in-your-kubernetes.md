@@ -88,7 +88,7 @@ Start each database job from the Console, the `qcloud` CLI, the Cloud API, or Te
 
 If your team's half of each pair reads like work it already does, Hybrid Cloud fits. If it reads like a second job, that is worth knowing before the install.
 
-## Give Your Security Team the Exact Telemetry List Qdrant Receives
+## Keep Your Vectors, Keys, and Backups in Your Own Cluster
 
 The only connection runs outbound from your cluster on port 443, and your Kubernetes API, cloud provider APIs, and credentials stay with your team. That leaves the questionnaire's second question: what the vendor can see. The first column stays with your team, and the second column is everything Qdrant Cloud receives.
 
