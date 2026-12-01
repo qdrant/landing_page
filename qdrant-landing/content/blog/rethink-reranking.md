@@ -59,6 +59,8 @@ If the candidates already hold the right items, the model stays. [Measure that g
 
 **Filters decide what qualifies, and vectors decide what comes closest to what the person asked for.**
 
+> **GlassDollar** migrated from Elasticsearch, and its infrastructure costs dropped to roughly 60% of the previous setup's costs. The team also removed its keyword-specific workarounds. [Read the GlassDollar case study](/blog/case-study-glassdollar/)
+
 ## How Search Teams Moved Their Ranking into Qdrant
 
 Each scenario comes from a search team Qdrant has worked with, described by size and industry. Each shows one version of the many-system setup and how that team moved its ranking into Qdrant.
@@ -74,8 +76,6 @@ App engineers tune keyword scoring, and data scientists tune the vectors, so the
 *Qdrant fuses BM25 and dense retrieval inside the query.*
 
 Run BM25 (the standard keyword-scoring function) and dense vectors as prefetches in [the query](/documentation/search/hybrid-queries/), fuse them with Reciprocal Rank Fusion (RRF) or [Distribution-Based Score Fusion (DBSF)](/documentation/search-tuning/how-to-tune-hybrid-search/), and filter at each stage. A prefetch is a retrieval step inside the query.
-
-> **Himalayas** moved from Algolia and Elasticsearch to hybrid search with payload filters. [Read the Himalayas case study](/blog/case-study-himalayas/)
 
 > **GoPerfect** runs hybrid search across more than 200 million profiles, and its LLM orchestration layer assembles the final ranking on top of Qdrant's results. [Read the GoPerfect case study](/blog/case-study-go-perfect/)
 
@@ -155,9 +155,13 @@ Every pattern trades something. Lead with rescoring when storage allows, and use
 | Any of them, moved into the query | Extra engines and merge code leave the query path | A saving: each engine's monthly license and hosting bill, plus engineer hours per month × loaded hourly rate |
 | Any of them, wherever your security team approves | [Qdrant Cloud](/documentation/cloud/getting-started/) with role-based access control, [Hybrid Cloud](/documentation/hybrid-cloud) in your own Kubernetes cluster, or [Private Cloud](/documentation/cloud-security), fully air-gapped | Covered by Qdrant's [SOC 2 Type II and HIPAA](/blog/soc-2-type-ii-hipaa/) certifications, with reports in the Trust Center |
 
-Find yours by experiment. Plan three to five days (a coding agent can run the loop for you): sample 100,000 to 1,000,000 points with labeled queries, write your targets down first, and validate on held-out queries. The [search-tuning guides](/documentation/search-tuning/how-to-tune-hybrid-search/) walk through each step.
+Find yours by experiment. Plan three to five days (a coding agent can run the loop for you). The [search-tuning guides](/documentation/search-tuning/how-to-tune-hybrid-search/) walk through each step.
 
-> **GlassDollar** migrated from Elasticsearch, and its infrastructure costs dropped to roughly 60% of the previous setup's costs. The team also removed its keyword-specific workarounds. [Read the GlassDollar case study](/blog/case-study-glassdollar/)
+![Five steps in three to five days: sample, baseline, tune, challenge, validate](/blog/rethink-reranking/experiment-steps.svg)
+
+*Sample your data, set a baseline, tune it, challenge it with a model, and validate the winner.*
+
+> **Himalayas** moved from Algolia and Elasticsearch to hybrid search with payload filters. [Read the Himalayas case study](/blog/case-study-himalayas/)
 
 Book a relevance proof of concept with a Qdrant solutions architect. Bring your labeled queries and today's baseline. You'll leave with the pattern that fits your data and the measurements to back it up.
 
