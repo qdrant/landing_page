@@ -1035,6 +1035,430 @@
   background: var(--console-tone);
 }
 
+/* A Hybrid Cloud environment (product/console/hybrid.tsx): 48px in at the sides, 24px between its parts. */
+.console-app__environment {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+  padding: var(--qd-spacing-32) var(--qd-spacing-48) var(--qd-spacing-40);
+}
+.console-app__environment-header {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-16);
+}
+.console-app__push {
+  margin-inline-start: auto;
+}
+.console-app__tabs--tight {
+  margin-block-start: calc(-1 * var(--qd-spacing-8));
+}
+.console-app__environment-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 20px;
+}
+.console-app__card-title--base {
+  font-size: var(--qd-font-size-16);
+  line-height: 1.5rem;
+}
+.console-app__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px var(--qd-spacing-16);
+}
+.console-app__details--four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.console-app__span-2 {
+  grid-column: span 2;
+}
+.console-app__span-4 {
+  grid-column: span 4;
+}
+/* A detail: the label in gray over its value, both text-sm; a state's label is text-xs, on one line. */
+.console-app__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-inline-size: 0;
+
+  & > dt {
+    color: var(--muted-foreground);
+    font-size: var(--qd-font-size-14);
+    line-height: 1.25rem;
+  }
+  & > dd {
+    display: flex;
+    align-items: center;
+    gap: var(--qd-spacing-8);
+    min-inline-size: 0;
+    font-size: var(--qd-font-size-14);
+    line-height: 1.25rem;
+  }
+  &[data-small] > dt {
+    font-size: var(--qd-font-size-12);
+    line-height: 1rem;
+    white-space: nowrap;
+  }
+}
+.console-app__truncate {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.console-app__copy.button {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+/* A tag: the label on the indigo tint, with a dot in its color (the kit's Tag, tone indigo). */
+.console-app__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+  block-size: 20px;
+  padding: 2px var(--qd-spacing-8);
+  border: 1px solid transparent;
+  border-radius: var(--qd-radius-full);
+  background: var(--console-tint);
+  color: var(--console-accent-text);
+  font-size: 0.625rem;
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 0.9375rem;
+  white-space: nowrap;
+}
+.console-app__tag-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: var(--qd-radius-full);
+  background: currentColor;
+}
+.console-app__detail > .console-app__capabilities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--qd-spacing-16);
+}
+.console-app__no {
+  color: var(--qd-color-red-400);
+}
+.console-app__settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-start: var(--qd-spacing-8);
+}
+.console-app__settings-title {
+  font-size: var(--qd-font-size-20);
+  font-weight: var(--qd-font-weight-semibold);
+  line-height: 1.75rem;
+}
+/* An unknown status: gray. On dark the outline badge's fill wins over its muted fill, as for success; on light the
+   muted fill shows (the kit, drawn as it shows them). */
+.console-app__status[data-tone="neutral"] {
+  color: var(--muted-foreground);
+
+  & > .console-app__status-dot {
+    background: var(--muted-foreground);
+  }
+}
+/* The Kubernetes mark and a provider's logo beside a cluster: 20px. */
+.console-app__k8s--mark {
+  inline-size: 20px;
+  block-size: 20px;
+}
+.console-app__logo--mark {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+/* A cluster list (product/console/clusters.tsx, ClusterBrowser): search, filters and the view switch over the
+   clusters as a table or as cards. */
+.console-app__browser {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+}
+.console-app__browser-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+}
+.console-app__search {
+  flex: 1;
+  min-inline-size: 12rem;
+
+  & .console-app__input-group-input::placeholder {
+    color: var(--muted-foreground);
+  }
+  & .console-app__input-group-input::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+.console-app__input-group-addon--start {
+  display: flex;
+  order: -1;
+  padding: var(--qd-spacing-8) 0 var(--qd-spacing-8) var(--qd-spacing-8);
+}
+.console-app__filter {
+  display: contents;
+}
+.console-app__select--filter {
+  inline-size: 10rem;
+}
+/* The design system's outline toggle group: two 36px buttons 8px apart, the pressed one in indigo on the tint. */
+.console-app__view {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+}
+.console-app__view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 36px;
+  min-inline-size: 36px;
+  padding-inline: var(--qd-spacing-8);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--foreground);
+  transition: background-color 150ms, color 150ms;
+
+  &:hover {
+    background: var(--muted);
+  }
+  &[aria-pressed="true"] {
+    background: var(--console-tint);
+    color: var(--console-accent-icon);
+  }
+  &:focus-visible {
+    border-color: var(--ring);
+    outline: 3px solid color-mix(in oklab, var(--ring) 50%, transparent);
+    outline-offset: 0;
+  }
+}
+/* The table: a rounded border round it, the header in the caption face, a hairline between rows. */
+.console-app__table-wrap {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.console-app__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+
+  & tr {
+    border-block-end: 1px solid var(--border);
+    transition: background-color 150ms;
+  }
+  & tbody tr:last-child {
+    border-block-end: 0;
+  }
+  & tbody tr:hover {
+    background: color-mix(in oklab, var(--muted) 50%, transparent);
+  }
+  & th {
+    block-size: 48px;
+    padding-inline: var(--qd-spacing-16);
+    color: var(--muted-foreground);
+    font-family: var(--qd-ui-caption-font, inherit);
+    font-weight: var(--qd-font-weight-regular, 400);
+    letter-spacing: var(--qd-ui-caption-tracking, 0.08em);
+    text-align: start;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  & td {
+    padding: var(--qd-spacing-8) var(--qd-spacing-16);
+    vertical-align: middle;
+  }
+  & td.console-app__table-name {
+    padding-block: var(--qd-spacing-16);
+  }
+}
+.console-app__cluster-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.console-app__cluster-cell-name {
+  font-size: var(--qd-font-size-16);
+  line-height: 1.5rem;
+}
+.console-app__cluster-cell-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+}
+.console-app__open-ui {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+  color: var(--console-accent-text);
+  cursor: default;
+}
+.console-app__provider-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+}
+.console-app__resource {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+}
+.console-app__resource-total {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.console-app__resource-per-node {
+  padding-inline-start: 22px;
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+  white-space: nowrap;
+}
+.console-app__stat-icon {
+  flex-shrink: 0;
+  color: var(--qd-color-blue-400);
+}
+/* The cards view: three to a row. */
+.console-app__cluster-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--qd-spacing-16);
+}
+.console-app__cluster-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+}
+.console-app__cluster-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--qd-spacing-12);
+}
+.console-app__cluster-stats,
+.console-app__cluster-resources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--qd-spacing-12);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+}
+.console-app__cluster-resources {
+  padding-block-start: var(--qd-spacing-16);
+  border-block-start: 1px solid var(--border);
+}
+.console-app__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+  min-inline-size: 0;
+
+  & > dt {
+    color: var(--muted-foreground);
+    font-weight: var(--qd-font-weight-medium);
+  }
+  & > dd {
+    display: flex;
+    align-items: center;
+    gap: var(--qd-spacing-8);
+    min-inline-size: 0;
+  }
+}
+.console-app__empty {
+  padding-block: var(--qd-spacing-24);
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+/* A part of the Console on its own (visuals/console-pick-card.html): no screen around it, so no fill or height. */
+.console-app--part {
+  display: block;
+  block-size: auto;
+  background: none;
+}
+/* The cluster list on a card (product/console/clusters.tsx, ClusterPickCard): one row lifted out of the list. */
+.console-app__pick {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  color: var(--foreground);
+}
+.console-app__pick-head,
+.console-app__pick-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: var(--qd-spacing-16);
+  padding: var(--qd-spacing-16) var(--qd-spacing-24);
+}
+.console-app__pick-head {
+  border-block-end: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+}
+.console-app__pick-row {
+  transition: margin 200ms, box-shadow 200ms, background-color 200ms;
+  outline: none;
+
+  & + & {
+    border-block-start: 1px solid var(--border);
+  }
+  &[data-lifted] {
+    position: relative;
+    z-index: 10;
+    margin-inline: calc(-1 * var(--qd-spacing-12));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--popover);
+    box-shadow:
+      0 20px 25px -5px rgb(0 0 0 / 0.1),
+      0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+    @media (width < 640px) {
+      margin-inline: -6px;
+    }
+  }
+  &:focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--ring) 50%, transparent);
+    outline-offset: 0;
+  }
+}
+.console-app__pick-name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+  min-inline-size: 0;
+  font-size: var(--qd-font-size-16);
+  line-height: 1.5rem;
+}
+.console-app__pick-type {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+}
+.console-app__pick-provider {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  min-inline-size: 0;
+}
+
 /* Light: the indigo, teal, cyan and chart steps for a light surface. Written out, as the theme attribute is on <html>. */
 [data-theme="light"] .console-app {
   --console-tint: color-mix(in oklab, var(--qd-color-indigo-600) 10%, transparent);
@@ -1071,8 +1495,21 @@
   --console-area: 12%;
 }
 
+[data-theme="light"] .console-app__status[data-tone="neutral"] {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+[data-theme="light"] .console-app__no {
+  color: var(--qd-color-red-700);
+}
+[data-theme="light"] .console-app__stat-icon {
+  color: var(--qd-color-blue-600);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .console-app__choice,
+  .console-app__pick-row,
+  .console-app__view-button,
   .console-app__provider,
   .console-app__switch,
   .console-app__switch-thumb {

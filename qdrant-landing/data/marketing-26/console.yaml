@@ -1,7 +1,8 @@
 # The Qdrant Cloud Console's example content, for the marketing-26 port of the kit's product library
-# (visuals/console-app.html: the create-cluster screen and a cluster's Metrics tab). Copied from the pinned kit's
-# product/content/console.ts (labels verbatim from the live Console, values illustrative): keep it in step when the
-# kit is bumped, with product/console/{shell,create-cluster,cluster,metrics}.tsx for the screens' rules.
+# (visuals/console-app.html: the create-cluster screen, a cluster's Metrics tab and a Hybrid Cloud environment;
+# visuals/console-pick-card.html: the cluster list on a card). Copied from the pinned kit's product/content/console.ts
+# (labels verbatim from the live Console, values illustrative): keep it in step when the kit is bumped, with
+# product/console/{shell,create-cluster,cluster,metrics,hybrid,clusters}.tsx for the screens' rules.
 
 account:
   name: John Doe’s Account
@@ -191,3 +192,37 @@ createStart:
   disk: 32
   tier: Cost-Optimized
   space: eu-central
+
+# The clusters (product/content/console.ts, `clusters`): the Hybrid Cloud environment lists the ones in it
+# (region == environment.name), the pick card the ones in `pickCardRows`. Disk, RAM, vCPU and GPU are per node.
+# Under a name the list shows the type: Hybrid for provider hybrid, Dedicated otherwise (`clusterType`).
+clusters:
+  - { name: ultimate-cluster-name, version: v1.19.2, status: HEALTHY, provider: aws, region: us-east-1, nodes: 1, disk: 8, ram: 2, vcpu: 0.5, gpu: 0 }
+  - { name: specific-gecko-rose, version: v1.20.0, status: HEALTHY, provider: aws, region: eu-central-1, nodes: 3, disk: 16, ram: 2, vcpu: 0.5, gpu: 0 }
+  - { name: complex-cluster, version: v1.20.0, status: UNKNOWN, provider: hybrid, region: hc-environment, nodes: 2, disk: 16, ram: 4, vcpu: 0.5, gpu: 1 }
+  - { name: test-cluster, version: v1.20.0, status: HEALTHY, provider: google-cloud, region: europe-west3, nodes: 3, disk: 16, ram: 4, vcpu: 0.5, gpu: 1 }
+  - { name: hc-testing, version: v1.20.0, status: HEALTHY, provider: hybrid, region: hc-environment, nodes: 1, disk: 16, ram: 4, vcpu: 1, gpu: 0 }
+  - { name: my-cluster, version: v1.19.2, status: UNKNOWN, provider: azure, region: eastus, nodes: 3, disk: 32, ram: 8, vcpu: 2, gpu: 0 }
+  - { name: environment-wt, version: v1.20.0, status: HEALTHY, provider: hybrid, region: hc-environment, nodes: 1, disk: 16, ram: 2, vcpu: 0.5, gpu: 0 }
+  - { name: hybrid-cloud, version: v1.19.2, status: UNKNOWN, provider: azure, region: germanywestcentral, nodes: 2, disk: 16, ram: 4, vcpu: 1, gpu: 0 }
+
+# A Hybrid Cloud environment (product/content/console.ts, `hybridEnvironment` and `hybridTabs`; product/console/hybrid.tsx).
+environment:
+  name: hc-environment
+  status: READY
+  id: 29ac2f78-54a2-4f14-80da-de4bacaf9971
+  createdBy: testing@mail.com
+  updated: 3 hours ago
+  states: [Operator State, Agent State, Cluster Manager State, Prometheus State]
+  kubernetesVersion: v1.30.6+k3s1
+  availableNodes: 4
+  capabilities: [Volume Snapshot, Volume Expansion]
+environmentTabs:
+  - { value: overview, label: Overview }
+  - { value: configuration, label: Configuration }
+  - { value: metrics, label: Metrics }
+
+# The cluster list on a card (product/console/clusters.tsx, ClusterPickCard): its rows, and the one lifted with no
+# pointer over it.
+pickCardRows: [hc-testing, my-cluster, environment-wt, hybrid-cloud]
+pickCardLifted: my-cluster

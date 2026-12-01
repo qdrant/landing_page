@@ -1,0 +1,35 @@
+/* One part of a product's UI on its own (partials/marketing-26/lib/product-card.html), the kit's ProductCard
+   (web/visuals/product-frame.tsx): 24px around it (12px on phones), up to the part's width plus that, the part
+   scaled with a transform by js/product-card.js, which also gives the box the scaled part's height. */
+.product-card {
+  --product-card-scale: 1;
+
+  display: block;
+  inline-size: 100%;
+  max-inline-size: calc(var(--product-card-width) + 48px);
+  padding: var(--qd-spacing-40) var(--qd-spacing-24);
+
+  @media (width < 640px) {
+    padding-inline: var(--qd-spacing-12);
+  }
+  /* Without the script the part shows at its own size; cut at the column's edge, never scrolling the page. */
+  &:not([data-enhanced]) {
+    overflow-x: clip;
+  }
+}
+.product-card__box {
+  position: relative;
+}
+.product-card__part {
+  inline-size: var(--product-card-width);
+  color: var(--foreground);
+  transform: scale(var(--product-card-scale));
+  transform-origin: top left;
+}
+/* The kit's shadow-lg, under the part's rounded corners. */
+.product-card__surface {
+  border-radius: var(--radius-xl);
+  box-shadow:
+    0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
