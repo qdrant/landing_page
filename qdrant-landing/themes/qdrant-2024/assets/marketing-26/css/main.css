@@ -64,6 +64,7 @@
 @import "./visuals/scene.css" layer(sections);
 @import "./visuals/browser-window.css" layer(sections);
 @import "./visuals/web-ui.css" layer(sections);
+@import "./visuals/deployment-options.css" layer(sections);
 @import "./visuals/logo-tiles.css" layer(sections);
 
 @import "./sections/navbar.css" layer(sections);

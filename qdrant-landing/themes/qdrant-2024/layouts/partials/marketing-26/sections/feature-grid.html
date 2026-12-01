@@ -13,14 +13,16 @@
     header      map     optional { kicker?, title, description?, action? { label, href } }; left out when the
                         grid continues the section before it
     columns     int     optional: 2, 3 (default), or 4
-    appearance  string  optional: "cards" (default, each on a plate) or "cells" (a hairline grid)
+    appearance  string  optional: "cards" (default, each on a plate), "cells" (a hairline grid), or "index" (the
+                        heading held on the left, sticky from lg, the features as rows of a hairline list on the right:
+                        marker and title, then the text and link beside them; columns, wide cards and visuals don't apply)
     marker      string  optional: "icon" (default), "number", or "none"
     tones       string  optional: an icon family for all (indigo by default) or "mixed" (each the next family)
     surface     string  optional: "default" or "raised"
     id          string  optional, the section's id
 
   A wide card takes the whole row. With a visual placed "center", its points sit around the visual, half on each
-  side, each with its icon on a tile. Left out from the kit for now: the "index" appearance (a proposal) and a card's
+  side, each with its icon on a tile. Left out from the kit for now: a card's
   `cover` (a drawing edge to edge on top of a card, for demos).
 */ -}}
 {{- if not .items }}{{ errorf "marketing-26/feature-grid: items is required (page %s)" .page.File.Path }}{{ end -}}
@@ -28,7 +30,7 @@
 {{- $columns := .columns | default 3 | int -}}
 {{- if not (in (slice 2 3 4) $columns) }}{{ errorf "marketing-26/feature-grid: columns %d is not 2, 3, or 4" $columns }}{{ end -}}
 {{- $appearance := .appearance | default "cards" -}}
-{{- if not (in (slice "cards" "cells") $appearance) }}{{ errorf "marketing-26/feature-grid: appearance %q is not cards or cells" $appearance }}{{ end -}}
+{{- if not (in (slice "cards" "cells" "index") $appearance) }}{{ errorf "marketing-26/feature-grid: appearance %q is not cards, cells, or index" $appearance }}{{ end -}}
 {{- $marker := .marker | default "icon" -}}
 {{- $tones := .tones | default "indigo" -}}
 {{- $toneList := slice "indigo" "teal" "blue" "purple" "cyan" "green" "orange" "pink" -}}
@@ -40,7 +42,36 @@
   {{- with .id }} id="{{ . }}"{{ end }}
   {{- with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
   {{ partial "marketing-26/lib/rails.html" (dict) }}
-  <div class="section__inner feature-grid__inner">
+  <div class="section__inner feature-grid__inner"{{ if eq $appearance "index" }} data-appearance="index"{{ end }}>
+    {{- if eq $appearance "index" }}
+    {{- with .header }}
+    <div class="feature-grid__index-head">
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    </div>
+    {{- end }}
+    <ul class="feature-grid__index">
+      {{- range $i, $item := .items }}
+        {{- $tone := $item.tone | default (cond (eq $tones "mixed") (index $toneList (mod $i (len $toneList))) $tones) }}
+        {{- $title := $item.title | htmlEscape }}
+        {{- with $item.href }}{{ $title = printf `<a class="web-link-quiet" href="%s">%s</a>` (htmlEscape .) $title }}{{ end }}
+      <li class="feature-grid__index-row"{{ with $item.id }} id="{{ . }}"{{ end }}>
+        <div class="feature-grid__index-title">
+          {{- if and (eq $marker "icon") $item.icon }}
+            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon "tone" $tone) }}
+          {{- else if ne $marker "none" }}
+          <span class="feature-grid__number">{{ printf "%02d" (add $i 1) }}</span>
+          {{- end }}
+          <h3 class="heading-card">{{ $title | safeHTML }}</h3>
+        </div>
+        <div class="feature-grid__index-body">
+          {{- with $item.text }}<p class="text-small">{{ . }}</p>{{ end }}
+          {{- with $item.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+    {{- else }}
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict
           "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
@@ -48,7 +79,7 @@
     {{- end }}
     <ul class="feature-grid__items{{ if eq $appearance "cells" }} web-grid{{ end }}" data-appearance="{{ $appearance }}" data-columns="{{ $columns }}">
       {{- range $i, $item := .items }}
-        {{- $tone := $item.tone | default (cond (eq $tones "mixed") (index $toneList (mod $i 7)) $tones) }}
+        {{- $tone := $item.tone | default (cond (eq $tones "mixed") (index $toneList (mod $i (len $toneList))) $tones) }}
         {{- $markerHTML := "" }}
         {{- if and (eq $marker "icon") $item.icon }}
           {{- $markerHTML = partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon "tone" $tone) }}
@@ -121,5 +152,6 @@
       </li>
       {{- end }}
     </ul>
+    {{- end }}
   </div>
 </section>

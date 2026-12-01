@@ -1,0 +1,120 @@
+# The Qdrant Vector Search Engine page on the marketing-26 design, previewed at /marketing-26/qdrant-vector-database/
+# with the catalog (content/marketing-26/_content.gotmpl) until all marketing-26 pages move to their real URLs
+# together; /qdrant-vector-database/ keeps the old design until then. It follows the brand kit's web/pages/engine.tsx
+# (the Studio's "Vector Search Engine" page), with its copy word for word from the kit's web/content/engine.ts and its
+# diagrams from web/visuals/engine.tsx (the benchmark row reuses the Home page's).
+
+title: Qdrant High-Performance Vector Search Engine
+description: Experience unmatched performance and efficiency with the most advanced vector search. Learn how Qdrant can enhance your data management workflows today.
+
+sections:
+  - section: hero
+    layout: centered
+    title: Qdrant. Efficient, Scalable, Fast.
+    description: Qdrant is the most advanced vector search with highest RPS, minimal latency, fast indexing, high control with accuracy, and so much more.
+    primary: { label: Get Started, href: "https://cloud.qdrant.io/signup" }
+    secondary: { label: Talk to Sales, href: /contact-us/ }
+    # A query searched through the HNSW index's layers; taller on phones, so the three layers stay readable.
+    visual: { name: diagram, diagram: hnsw-layers, width: 1200, aspect: "4 / 1", phoneAspect: "3 / 2" }
+    visualFrame: none
+
+  # The three rows under the hero; the site gives them no heading, so each row's title is an h2.
+  - section: feature-rows
+    rows:
+      - title: Built for Performance
+        text: With up to 4x RPS, Qdrant excels in delivering high-speed, efficient data processing, setting new benchmarks in vector database performance.
+        link: { label: Benchmarks, href: /benchmarks/ }
+        visual: { name: diagram, diagram: benchmark, aspect: "1 / 1" }
+      - title: Fully Managed
+        text: Experience seamless scalability and minimal operational overhead with Qdrant Cloud, designed for ease-of-use and reliability.
+        link: { label: Qdrant Cloud, href: /cloud/ }
+        visual: { name: diagram, diagram: managed-scaling, aspect: "552 / 400" }
+      - title: Run Anywhere
+        text: Qdrant’s Hybrid Cloud and Private Cloud solutions offer flexible deployment options for top-tier data protection.
+        link: { label: Enterprise Solutions, href: /enterprise-solutions/ }
+        visual: { name: deployment-options }
+
+  - section: feature-grid
+    appearance: index
+    marker: icon
+    tones: mixed
+    header:
+      title: Feature Overview
+      description: Built as a dedicated similarity search engine, Qdrant provides unique features to provide unparalleled performance and efficiency in managing your vector data workloads.
+    items:
+      - icon: gauge
+        title: Advanced Compression
+        text: Scalar, Product, and unique Binary Quantization features significantly reduce memory usage and improve search performance (40x) for high-dimensional vectors.
+        link: { label: Quantization, href: "/documentation/manage-data/quantization/#binary-quantization" }
+      - icon: cloud
+        title: Distributed, Cloud-Native Design
+        text: Managed cloud services on AWS, GCP, and Azure for scalable, maintenance-free vector search. Advanced sharding available.
+        link: { label: Cloud Options, href: /cloud/ }
+      - icon: rocket
+        title: Easy to Use API
+        text: Offers OpenAPI v3 specification for generating client libraries in almost any programming language.
+        link: { label: Learn More, href: "/documentation/interfaces/#api-reference" }
+      - icon: building
+        title: Enterprise-grade Security
+        text: Includes robust access management, backup options, and disaster recovery. Dedicated Enterprise Solutions available.
+        link: { label: Enterprise Solutions, href: /enterprise-solutions/ }
+      - icon: puzzle
+        title: Integrations
+        text: Qdrant supports a wide range of integrations for all leading embeddings and frameworks.
+        link: { label: See Integrations, href: /documentation/frameworks/ }
+      - icon: users
+        title: Multitenancy Support
+        text: Ability to segment a single collection for organized and efficient retrieval, data isolation, and privacy. Vital for applications needing distinct vector dataset management.
+        link: { label: Multitenancy, href: /documentation/manage-data/multitenancy/ }
+      - icon: hard-drive
+        title: Memory Maps and IO Uring
+        text: Effective on-disk storage options and low level hardware optimization.
+        link: { label: Learn More, href: /articles/io_uring/ }
+      - icon: target
+        title: Fast and Precise Matching
+        text: Unparalleled speed and accuracy, powered by a bespoke modification of the HNSW algorithm for Approximate Nearest Neighbor Search.
+        link: { label: Learn More, href: /documentation/search/search/ }
+      - icon: funnel
+        title: Payloads & Advanced Filtering
+        text: Vector payload supports a large variety of data types and query conditions, including string matching, numerical ranges, geo-locations, and more.
+        link: { label: Learn More, href: /documentation/manage-data/payload/ }
+      - icon: chart-scatter
+        title: Sparse Vector Support
+        text: Efficient handling of sparse vectors for enhanced text retrieval and memory-efficient data representation for high-dimensional data sets.
+        link: { label: Learn More, href: /articles/sparse-vectors/ }
+
+  - section: cta
+    layout: band
+    title: Qdrant Cloud is the fastest way to get started with Qdrant.
+    primary: { label: Get Started, href: "https://cloud.qdrant.io/signup" }
+
+  - section: feature-grid
+    columns: 4
+    appearance: cards
+    marker: icon
+    tones: mixed
+    header:
+      title: Additional Resources
+    items:
+      - icon: book-open
+        title: Documentation
+        text: Discover more about Qdrant by checking out our documentation for details on advanced features and functionalities.
+        link: { label: Read More, href: /documentation/ }
+      - icon: building
+        title: Enterprise Solutions
+        text: For maximal control for production-ready applications Qdrant is available as a Hybrid Cloud and Private Cloud (Full On Premise) solution.
+        link: { label: Read More, href: /enterprise-solutions/ }
+      - icon: chart-column
+        title: Benchmarks
+        text: Learn how Qdrant is designed to deliver the fastest and most accurate results and how it compares to alternatives in our benchmarks.
+        link: { label: Compare, href: /benchmarks/ }
+      - icon: tag
+        title: Pricing
+        text: Visit our pricing page for more details on Qdrant’s free tier, managed cloud, and enterprise plans.
+        link: { label: Learn More, href: /pricing/ }
+
+  - section: cta
+    layout: centered
+    title: Get started for free
+    description: Turn embeddings or neural network encoders into full-fledged applications for matching, searching, recommending, and more.
+    primary: { label: Get Started, href: "https://cloud.qdrant.io/signup" }
