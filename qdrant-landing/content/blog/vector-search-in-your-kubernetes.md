@@ -106,9 +106,9 @@ The Cloud Agent receives management instructions from `grpc.cloud.qdrant.io`, an
 
 You set the controls on the data, and you keep them correct. Each backup follows the encryption rules of your StorageClass ([Backup and Restore](/documentation/hybrid-cloud/backup-restore/)). By default, database pods accept traffic only on ports 6333 and 6334 from inside the Kubernetes cluster, and you can widen or narrow that in the environment's network policies ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)). TLS and the API key secrets are cluster settings you control ([Configure, Scale and Update](/documentation/hybrid-cloud/configure-scale-upgrade/)). On AWS, Qdrant can set up a private link for the Agent's traffic to Qdrant Cloud ([Shared Responsibility](/documentation/shared-responsibility/)).
 
-Hybrid Cloud changes the data's location, and your own controls on the cluster set its security posture. Ask Qdrant Sales for subprocessor status and the data processing and business associate terms that apply, in writing.
+Hybrid Cloud changes the data's location, and your own controls on the cluster set its security posture.
 
-Take the table and the host list to your security team, and their review starts from exactly what Qdrant receives, where it goes, and which controls on the data your team now maintains.
+Together, the table and the host list answer what a security review asks first: what Qdrant receives, where it goes, and which controls on the data your team maintains.
 
 ## Clear Your Security Review and Size Your First Cluster
 
