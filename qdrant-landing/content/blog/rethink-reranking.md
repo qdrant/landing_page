@@ -124,6 +124,33 @@ Keep vectors at full precision (float32) and place each in a [memory tier](/docu
 
 > **Bayer** keeps quantized vectors in RAM and originals on disk across about 135 million points, then rescores with 3x oversampling. [Read the Bayer case study](/blog/case-study-bayer/)
 
+## Where Should Your Reranker Budget Go?
+
+Most teams add a reranker after a benchmark shows it helps, and that's a fair reason. Look closer, though, and much of what the model does is sorting: putting the current, in-stock, in-policy results first. Qdrant's query already does that work. Save the model for the judgment calls.
+
+Then someone asks how many candidates the model should score. We hear that question from search teams, and it's a hard one to settle. A shorter candidate list keeps every search fast, and a longer one gives the model more chances to see the right answer.
+
+Every pattern trades something. The table compares each pattern's gain with its cost.
+
+| Pattern | Gain | Cost |
+|---|---|---|
+| Rescoring in the query | A sharper order than retrieval alone, from a stored vector, with inference optional | Storage, at about 1/8 to 1/2 of full-precision vectors with [TurboQuant datatypes](/documentation/manage-data/vectors/#turbo4) |
+| External reranker | A model you pick | A [forward pass per candidate](/documentation/search-tuning/when-a-reranker-is-worth-it/), on your GPU or billed per call |
+| Fusion by rank (RRF) or by score ([DBSF](/documentation/search-tuning/how-to-tune-hybrid-search/)) | A merged list computed from the retrievers' own ranks and scores | Ranks on positions or scores alone, so a model that reads the text can order the list more accurately than fusion does |
+
+Find your pattern by experiment. Plan three to five days, and a coding agent can run the steps for you.
+
+1. Take a sample of 100,000 to 1,000,000 points with labeled queries, and write your targets down first, such as 99% recall at a p99 under 100 ms.
+2. Separate exact matches from similar ones: put prices, versions, locations, and stock in payload filters, and let vectors handle the similarity work.
+3. [Tune fusion first](/documentation/search-tuning/how-to-tune-hybrid-search/), and make the tuned query the bar to beat.
+4. Try a planned model as a formula or a rescoring vector, then as a reranker. Keep the reranker only if its gain holds up on held-out queries.
+
+Then price the move from your own bills. Add up the extra engines' license and hosting, the engineer hours on merge code, and the inference you save (searches × candidates dropped × cost per candidate). Set that total against Qdrant's monthly price from the [Cloud calculator](https://cloud.qdrant.io/calculator?provider=aws&region=us-east-1&vectors=15000000&dimension=1024&replicas=2&quantization=Scalar&storageOptimized=false&sparseVectors=0&sparseElements=0).
+
+> **GlassDollar** migrated from Elasticsearch, and its infrastructure costs dropped to roughly 60% of the previous setup's costs. The team also removed its keyword-specific workarounds. [Read the GlassDollar case study](/blog/case-study-glassdollar/)
+
+Go deeper with the [search-tuning guides](/documentation/search-tuning/how-to-tune-hybrid-search/) and the [search-quality series](/articles/relevance-and-evaluation/).
+
 ## Bring Your Queries and Leave with Your Pattern
 
 With the stages in the query, the clinician gets the dosing table first, and the model you keep has a short list to score.
