@@ -25,7 +25,7 @@ Qdrant's Operator is software, and it can run the database inside your cluster. 
 
 ![The security questionnaire asks which cloud account holds the vectors, what the vendor can see, and who gets paged when a node fails. The answers: your account, telemetry and metrics only, and Qdrant for database failover with your team for nodes](/blog/vector-search-in-your-kubernetes/security-questionnaire.svg)
 
-*Each question on the security review has a short answer, and the third one names your team.*
+*Each question on the security review has an answer, and the third one names your team.*
 
 Self-hosting keeps vector data in your environment, and your team runs every part of the database on top of the cluster. Hybrid Cloud, Qdrant's bring your own cloud (BYOC) option, keeps the data there and splits the work. Your Qdrant clusters run in your Kubernetes, on your storage and compute. Onboarding installs Qdrant's Operator, Cloud Agent, and Prometheus Agent in a namespace you choose, and Qdrant runs the database work through them, applying the changes you make in the Qdrant Cloud Console, CLI, API, or Terraform.
 
@@ -77,10 +77,10 @@ Start each database job from the Console, the `qcloud` CLI, the Cloud API, or Te
 
 *Every database job on Qdrant's side starts from something your team keeps running.*
 
-- **Kubernetes and upgrades.** Your team runs a standard-compliant distribution, in the cloud, on-premises, or at the edge, and patches the nodes and Kubernetes from the install onward ([Deployment Platforms](/documentation/hybrid-cloud/platform-deployment-options/), [Shared Responsibility](/documentation/shared-responsibility/)). When you start a Qdrant version upgrade, Qdrant runs it as a rolling restart while a replicated multi-node cluster keeps serving queries. A single-node cluster pauses briefly. Operator and Agent updates arrive on Qdrant's schedule and stay applied, so clear that with your change board first ([Configure, Scale and Update](/documentation/hybrid-cloud/configure-scale-upgrade/)).
+- **Kubernetes and upgrades.** Your team runs a standard-compliant distribution, in the cloud, on-premises, or at the edge, and patches the nodes and Kubernetes from the install onward ([Deployment Platforms](/documentation/hybrid-cloud/platform-deployment-options/), [Shared Responsibility](/documentation/shared-responsibility/)). When you start a Qdrant version upgrade, Qdrant runs it as a rolling restart while a replicated multi-node cluster keeps serving queries. A single-node cluster pauses while its pod restarts. Operator and Agent updates arrive on Qdrant's schedule and stay applied, so clear that with your change board first ([Configure, Scale and Update](/documentation/hybrid-cloud/configure-scale-upgrade/)).
 - **Nodes and scaling.** Your team adds the nodes. The smallest Qdrant node needs 2 GiB of RAM, 0.5 vCPU, and 8 GiB of disk, and the pool needs room for your replication factor and for a second cluster when you test a restore ([Setup](/documentation/hybrid-cloud/hybrid-cloud-setup/)). Qdrant then rebalances shards across the nodes you add ([Cluster Scaling](/documentation/cloud/cluster-scaling/)).
 - **Storage and backups.** Your team provides Container Storage Interface (CSI) block storage, with a StorageClass, volume expansion, and a VolumeSnapshotClass ([Setup](/documentation/hybrid-cloud/hybrid-cloud-setup/)). Qdrant runs the backup schedule you set, and restores in place, which suspends the cluster, or into a new cluster to test recovery ([Backup and Restore](/documentation/hybrid-cloud/backup-restore/)).
-- **Network.** Your team opens outbound port 443 to the hosts in the telemetry section, through your proxy if you use one, and mirrors Qdrant's images and Helm charts if your nodes pull only from internal registries ([Setup](/documentation/hybrid-cloud/hybrid-cloud-setup/)). Qdrant's components do the rest from inside their namespace.
+- **Network.** Your team opens outbound port 443 to the hosts in the telemetry section, through your proxy if you use one, and mirrors Qdrant's images and Helm charts if your nodes pull only from internal registries ([Setup](/documentation/hybrid-cloud/hybrid-cloud-setup/)). Qdrant's components connect outbound from inside their namespace.
 - **Monitoring and alerts.** Your team monitors Kubernetes, and builds its own alerts on the Operator's metrics (port 9290) and the Cloud Agent's metrics (port 9090). Qdrant sends the same fixed email alerts as Managed Cloud, such as an unhealthy cluster or a node out of memory, to the account owner (worth checking who that is before go-live) ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
 - **Recovery and availability.** Qdrant runs database failover through the Operator. A restore stays in the Kubernetes cluster that holds the snapshot, so disaster recovery for that cluster, its storage, and its region is your team's to design ([Backup and Restore](/documentation/hybrid-cloud/backup-restore/)). Qdrant's uptime service level agreement (SLA) covers Managed Cloud clusters, so on Hybrid Cloud your team sets the availability target and meets it ([Premium](/documentation/cloud-premium/)).
 
@@ -114,7 +114,7 @@ Together, the table and the host list answer what a security review asks first: 
 
 Back to the questionnaire. The vectors sit in your cloud account, on your storage. Qdrant sees the telemetry list and only that. And the 2 a.m. page splits the way the work does: Qdrant runs database failover, and your team answers for the nodes ([Shared Responsibility](/documentation/shared-responsibility/)).
 
-From here, the order of work is short:
+The steps from here:
 
 1. Read that page with your security team, and share the telemetry list and the host list with them.
 2. Go through your team's half of each pair and name an owner for it.
