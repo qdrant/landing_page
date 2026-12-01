@@ -165,3 +165,10 @@
     }
   }
 }
+
+/* Several links under a card's text, in a row (a demo's Live Demo, GitHub and post). */
+.feature-grid__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-8) var(--qd-spacing-24);
+}

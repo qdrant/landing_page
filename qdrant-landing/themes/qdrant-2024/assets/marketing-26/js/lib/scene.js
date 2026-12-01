@@ -36,6 +36,14 @@ const KEYS = [
   'ramp-2',
   'ramp-3',
   'ramp-4',
+  // Categorical series for a diagram with several groups (tenants, clusters, documents), in the charts' order:
+  // teal, blue, orange, purple, green, cyan (the kit's scene.tsx; a proposal there).
+  'series-1',
+  'series-2',
+  'series-3',
+  'series-4',
+  'series-5',
+  'series-6',
 ];
 
 /** The scene palette, from the --web-scene-* variables as the element sees them. */
@@ -117,7 +125,7 @@ export function chip(ctx, p, text, x, y, opacity = 1) {
 
 /**
  * Runs a scene on a canvas: sizes it, watches the theme, the pointer and visibility, and calls loop.frame().
- * loop = { setup(size, palette), frame(t, pointer), animate }. Returns the cleanup.
+ * loop = { setup(size, palette, canvas), frame(t, pointer), animate }. Returns the cleanup.
  */
 export function runLoop(canvas, loop) {
   const host = canvas.parentElement ?? canvas;
@@ -145,7 +153,7 @@ export function runLoop(canvas, loop) {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(rect.width * dpr);
     canvas.height = Math.round(rect.height * dpr);
-    loop.setup({ width: rect.width, height: rect.height, dpr }, readPalette(canvas));
+    loop.setup({ width: rect.width, height: rect.height, dpr }, readPalette(canvas), canvas);
     ready = true;
     request();
   };
@@ -177,6 +185,16 @@ export function runLoop(canvas, loop) {
     attributes: true,
     attributeFilter: ['data-theme', 'class'],
   });
+  // The colors also come from the elements around the canvas: a diagram's family (data-diagram-tone) or a section's
+  // own theme. When one of those changes on an element holding this canvas, read them again (the kit's scene.tsx).
+  const around = new MutationObserver((records) => {
+    if (records.some((r) => r.target instanceof Element && r.target.contains(canvas))) build();
+  });
+  around.observe(document.body, {
+    attributes: true,
+    subtree: true,
+    attributeFilter: ['data-diagram-tone', 'data-theme', 'data-web-pattern-tone'],
+  });
   host.addEventListener('pointermove', move);
   host.addEventListener('pointerleave', leave);
   host.addEventListener('click', click);
@@ -190,6 +208,7 @@ export function runLoop(canvas, loop) {
     resize.disconnect();
     seen.disconnect();
     theme.disconnect();
+    around.disconnect();
     host.removeEventListener('pointermove', move);
     host.removeEventListener('pointerleave', leave);
     host.removeEventListener('click', click);
@@ -213,7 +232,7 @@ export function sceneCanvas(host) {
 }
 
 /**
- * A 2D canvas scene (the kit's SceneCanvas). scene = { setup(size, palette) => state,
+ * A 2D canvas scene (the kit's SceneCanvas). scene = { setup(size, palette, canvas) => state,
  * draw(ctx, state, t, pointer, size), animate? }. Returns the cleanup.
  */
 export function mountCanvasScene(canvas, scene) {
@@ -223,9 +242,10 @@ export function mountCanvasScene(canvas, scene) {
   let size = { width: 0, height: 0, dpr: 1 };
   return runLoop(canvas, {
     animate: scene.animate ?? true,
-    setup(next, palette) {
+    setup(next, palette, el) {
       size = next;
-      state = scene.setup(next, palette);
+      // The canvas too, for a scene that reads the page around it (the Space pattern keeps its stars off the text).
+      state = scene.setup(next, palette, el);
     },
     frame(t, pointer) {
       if (!state) return;

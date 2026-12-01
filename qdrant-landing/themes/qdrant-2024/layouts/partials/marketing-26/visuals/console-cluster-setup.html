@@ -13,7 +13,7 @@
 */ -}}
 {{- $logos := dict -}}
 {{- range slice "aws" "aws-on-light" "google-cloud" "azure" -}}
-  {{- $logos = merge $logos (dict . (resources.Get (printf "brand-kit/web/assets/logos/%s.svg" .) | fingerprint "sha512")) -}}
+  {{- $logos = merge $logos (dict . (resources.Get (printf "brand-kit/product/assets/logos/%s.svg" .) | fingerprint "sha512")) -}}
 {{- end -}}
 {{- $features := slice
   "High Availability with Unlimited Lifetime"

@@ -17,6 +17,24 @@
   max-inline-size: 100%;
   min-inline-size: 0;
   margin-inline: auto;
+
+  /* A visual with its own frame (the Web UI's browser window) takes the width and centers itself. */
+  &[data-frame="none"] {
+    display: flex;
+    inline-size: 100%;
+    justify-content: center;
+  }
+}
+/* vertical: from lg the media sits at the end of its column, on the container's right edge like the header's right
+   column above it (the kit, 2026-11-30). */
+.feature-tabs__vertical .feature-tabs__media {
+  @media (width >= 1024px) {
+    margin-inline-end: 0;
+
+    &[data-frame="none"] {
+      justify-content: flex-end;
+    }
+  }
 }
 .feature-tabs__panels {
   display: flex;
@@ -35,7 +53,9 @@
     display: none;
   }
 }
-.feature-tabs__tab {
+/* The vertical list's tabs show focus with an underline, as the kit's; the top row's pills have their ring
+   (components/tabs.css). */
+[data-layout="vertical"] .feature-tabs__tab {
   text-align: start;
   transition: color 150ms, background-color 150ms;
 
@@ -115,37 +135,15 @@ qd-tabs[data-enhanced] [aria-selected="false"]:is(.feature-tabs__tab):hover {
   stroke: var(--web-indigo);
 }
 
-/* top: the titles as a row of tabs on a tray, the active one on a plate; its text under them, then the media. */
+/* top: the titles as a row of the website's tab pills on a tray (components/tabs.css), centered; the active one's text
+   under them, then the media. */
 [data-layout="top"] .feature-tabs__body {
   display: flex;
   flex-direction: column;
   gap: var(--qd-spacing-32);
 }
 [data-layout="top"] .feature-tabs__list {
-  display: flex;
-  gap: var(--qd-spacing-4);
-  inline-size: fit-content;
-  max-inline-size: 100%;
-  margin-inline: auto;
-  overflow-x: auto;
-  border-radius: var(--radius-xl);
-}
-[data-layout="top"] .feature-tabs__tab {
-  flex-shrink: 0;
-  padding: var(--qd-spacing-8) var(--qd-spacing-16);
-  border: 0;
-  border-radius: var(--radius-lg);
-  font-size: var(--qd-font-size-14);
-  line-height: 1.25rem; /* the kit's text-sm sets it */
-  white-space: nowrap;
-
-  /* Only the selected tab is a plate with its edge, as in the kit, so it is 2px wider than when unselected. */
-  &[aria-selected="true"] {
-    background: linear-gradient(to bottom, var(--web-plate-top), var(--card) 70%);
-    border: 1px solid var(--web-plate-edge);
-    box-shadow: inset 0 1px 0 var(--web-highlight), var(--web-plate-shadow);
-    color: var(--foreground);
-  }
+  align-self: center;
 }
 .feature-tabs__panel-text {
   display: flex;
@@ -156,92 +154,4 @@ qd-tabs[data-enhanced] [aria-selected="false"]:is(.feature-tabs__tab):hover {
   margin-inline: auto;
   margin-block-end: var(--qd-spacing-32);
   text-align: center;
-}
-
-/* window: one app window, the titles as its sidebar and the media as its content. */
-.feature-tabs__window {
-  border-radius: calc(var(--radius-xl) + 6px);
-}
-.feature-tabs__window-plate {
-  overflow: hidden;
-  border-radius: var(--radius-xl);
-}
-.feature-tabs__window-bar {
-  display: flex;
-  align-items: center;
-  gap: var(--qd-spacing-8);
-  padding: var(--qd-spacing-12) var(--qd-spacing-16);
-  border-block-end: 1px solid var(--web-line);
-}
-.feature-tabs__dots {
-  display: flex;
-  gap: var(--qd-spacing-8);
-
-  & > span {
-    inline-size: 10px;
-    block-size: 10px;
-    border-radius: var(--qd-radius-full);
-  }
-}
-.feature-tabs__window-title {
-  margin-inline-start: var(--qd-spacing-12);
-  overflow: hidden;
-  color: var(--muted-foreground);
-  font-family: var(--qd-font-family-mono);
-  font-size: var(--qd-font-size-12);
-  /* The kit's text-xs sets the line height too. */
-  line-height: 1rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.feature-tabs__window-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-
-  @media (width >= 768px) {
-    grid-template-columns: 16rem minmax(0, 1fr);
-  }
-}
-[data-layout="window"] .feature-tabs__list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: var(--qd-spacing-8);
-  border-block-end: 1px solid var(--web-line);
-
-  @media (width >= 768px) {
-    border-block-end: 0;
-    border-inline-end: 1px solid var(--web-line);
-  }
-}
-[data-layout="window"] .feature-tabs__tab {
-  display: flex;
-  inline-size: 100%;
-  flex-direction: column;
-  gap: 6px;
-  padding: 10px var(--qd-spacing-12);
-  border-radius: var(--radius-md);
-  font-size: var(--qd-font-size-14);
-  line-height: 1.25rem; /* the kit's text-sm sets it */
-
-  &[aria-selected="true"] {
-    background: var(--web-selected);
-    color: var(--foreground);
-  }
-  &[aria-selected="false"]:hover {
-    background: var(--web-tray);
-  }
-  & .feature-tabs__tab-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  & .feature-tabs__tab-text {
-    padding-inline-start: 17px;
-  }
-}
-[data-layout="window"] .feature-tabs__panels {
-  align-items: center;
-  justify-content: center;
-  padding: var(--qd-spacing-16);
 }

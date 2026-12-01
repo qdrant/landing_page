@@ -30,7 +30,10 @@
     {{- end }}
 
     {{- if eq $layout "grid" }}
-    <ul class="logo-cloud__grid web-grid">
+    {{- /* Columns follow the number of cells, so the last row is full from lg (the kit, 2026-11-26): rows of 6 when they
+         divide by 6 (3 on tablets), of 5 when by 5, else of 7 (4 on tablets). */}}
+    {{- $cells := add (len .logos) (cond (isset . "action") 1 0) }}
+    <ul class="logo-cloud__grid web-grid" data-columns="{{ cond (eq (mod $cells 6) 0) 6 (cond (eq (mod $cells 5) 0) 5 7) }}">
       {{- range $logo := .logos }}
       <li class="logo-cloud__cell">
         {{- $mark := partial "marketing-26/lib/logo-mark.html" $logo }}

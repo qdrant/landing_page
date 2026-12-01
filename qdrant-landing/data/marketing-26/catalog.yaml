@@ -149,8 +149,6 @@ sections:
       from: { page: home, index: 7, section: feature-tabs }
     top:
       from: { page: home, index: 9, section: feature-tabs }
-    window:
-      from: { page: home, index: 8, section: feature-tabs }
 
   stats:
     cells:
