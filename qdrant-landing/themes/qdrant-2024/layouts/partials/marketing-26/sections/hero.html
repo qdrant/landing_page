@@ -12,12 +12,16 @@
     primary       map     optional { label, href }: the primary button
     secondary     map     optional { label, href }: the secondary button
     pills         slice   optional, short claims as outline badges
-    note          map     optional { text, link: { label, href }, after? }: one small line under the buttons
+    note          map     optional { text, link?: { label, href }, after? }: one small line under the buttons; its
+                          link is optional (the kit's Edge page's beta notice has none)
     trust         slice   optional, proof points: maps of { label, icon? (Lucide name) }
     snippet       map     optional { label?, text, agents? ["claude", "codex", "cursor"] }: one line to copy, like a
                           prompt for an agent; it sits above the title (components/copy-snippet.html)
     visual        map     optional { name, ... }: a visual from layouts/partials/marketing-26/visuals/
     visualFrame   string  optional: "plate" (default, a plate in a tray that hugs it) or "none" (bare)
+    pattern       slice   optional, background patterns behind the hero (lib/section-patterns.html): "space"
+    aboveFold     bool    optional: from lg, 96px above and 48px below instead of the section's padding, so the
+                          proof row sits close to what follows and that shows above the fold (the kit's Home hero)
 
   Left out from the kit for now: the code and placeholder media, and the "wide" layout (a proposal).
 
@@ -39,7 +43,8 @@
 
 {{- $visual := partial "marketing-26/lib/visual.html" (dict "page" .page "visual" .visual) -}}
 
-<section class="hero section" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="hero-title">
+<section class="hero section" data-spacing="default" data-layout="{{ $layout }}"{{ if .aboveFold }} data-above-fold{{ end }} aria-labelledby="hero-title">
+  {{- partial "marketing-26/lib/section-patterns.html" (dict "page" .page "patterns" .pattern) }}
   <div class="section__inner hero__inner">
     <div class="hero__body">
       <div class="hero__text">
@@ -55,7 +60,7 @@
         </ul>
         {{- end }}
         {{- with .note }}
-        <p class="hero__note">{{ .text }} <a class="web-link hero__note-link" href="{{ .link.href }}">{{ .link.label }}</a>{{ with .after }} {{ . }}{{ end }}</p>
+        <p class="hero__note">{{ .text }}{{ with .link }} <a class="web-link hero__note-link" href="{{ .href }}">{{ .label }}</a>{{ end }}{{ with .after }} {{ . }}{{ end }}</p>
         {{- end }}
       </div>
 

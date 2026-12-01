@@ -106,7 +106,7 @@
                     <a class="navbar__sheet-link" href="{{ .href }}">
                       {{- partial "marketing-26/icon.html" (dict "name" .icon "size" 16 "class" "navbar__link-icon") -}}
                       <span class="navbar__link-label">{{ .label }}</span>
-                      {{- with .tag }}{{ partial "marketing-26/components/badge.html" (dict "label" . "mono" true) }}{{ end -}}
+                      {{- with .tag }}{{ partial "marketing-26/components/badge.html" (dict "label" .) }}{{ end -}}
                     </a>
                   </li>
                   {{- end }}

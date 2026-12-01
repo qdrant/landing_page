@@ -13,8 +13,8 @@
   Example:
     {{ partial "marketing-26/visuals/console-cluster-overview.html" (dict "page" .page) }}
 */ -}}
-{{- $aws := resources.Get "brand-kit/web/assets/logos/aws.svg" | fingerprint "sha512" -}}
-{{- $awsOnLight := resources.Get "brand-kit/web/assets/logos/aws-on-light.svg" | fingerprint "sha512" -}}
+{{- $aws := resources.Get "brand-kit/product/assets/logos/aws.svg" | fingerprint "sha512" -}}
+{{- $awsOnLight := resources.Get "brand-kit/product/assets/logos/aws-on-light.svg" | fingerprint "sha512" -}}
 {{- /* The Figma's own Hybrid Cloud icon isn't Lucide, so cloud-sync stands in (as in the kit). */ -}}
 {{- $nav := slice
   (dict "label" "Get Started" "icon" "rocket")

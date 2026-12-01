@@ -1,0 +1,189 @@
+{{- /*
+  web-ui-app: the Qdrant Web UI as the kit's product library draws it (product/web-ui/app.tsx, WebUiApp started on
+  { screen: "collection", collection: "midjourney_images", point: 225 }), for visuals/web-ui.html, which puts it in a
+  browser window. Laid out at 1200px wide. Two screens, both rendered here so the page reads without JS:
+    - the collection, open first: its points as a graph around point 225, and point 225 in the Data Panel;
+    - the collections, a table.
+  <qd-web-ui> (js/web-ui.js) moves between them, draws the graph's hover, and copies. Example data:
+  data/marketing-26/web-ui.yaml. CSS: css/visuals/web-ui.css.
+
+  Left out from the kit: its "cluster" link in the header opens the Cloud Console's cluster screen, which this port
+  doesn't have, so "cluster" is text here.
+
+  Params:
+    page  Page  required
+*/ -}}
+{{- $page := .page -}}
+{{- $d := index hugo.Data "marketing-26" "web-ui" -}}
+{{- $open := $d.openPoint -}}
+{{- $collection := (index $d.collections 0).name -}}
+
+{{- /* The graph's points: the kit's seeded generator (seed 225), 110 points on a ring with a gap at the bottom. */ -}}
+{{- $s := 225 -}}
+{{- $points := slice -}}
+{{- range seq 1000 }}
+  {{- if ge (len $points) 110 }}{{ break }}{{ end }}
+  {{- $s = mod (mul $s 16807) 2147483647 }}
+  {{- $a := mul (div (float (sub $s 1)) 2147483646.0) (mul 2.0 math.Pi) }}
+  {{- if and (gt $a 1.35) (lt $a 1.75) }}{{ continue }}{{ end }}
+  {{- $s = mod (mul $s 16807) 2147483647 }}
+  {{- $r := add 0.62 (mul (div (float (sub $s 1)) 2147483646.0) 0.38) }}
+  {{- $s = mod (mul $s 16807) 2147483647 }}
+  {{- $id := add 1000 (int (math.Floor (mul (div (float (sub $s 1)) 2147483646.0) 4400.0))) }}
+  {{- $points = $points | append (dict "id" $id "x" (printf "%.1f" (mul (mul (math.Cos $a) $r) 190.0)) "y" (printf "%.1f" (mul (mul (math.Sin $a) $r) 165.0))) }}
+{{- end -}}
+
+{{- /* The payload, as JSON.stringify(payload, null, 2) gives it, colored like product/lib/json.tsx. The Copy button
+       copies this text (js/web-ui.js reads it from the <pre>). */ -}}
+{{- $jsonHTML := slice -}}
+{{- range $i, $p := $open.payload }}
+  {{- $comma := cond (lt (add $i 1) (len $open.payload)) "," "" }}
+  {{- $jsonHTML = $jsonHTML | append (printf `  <span class="web-ui__json-key">%s</span>: <span class="web-ui__json-string">%s</span>%s` (htmlEscape (printf "%q" $p.key)) (htmlEscape (printf "%q" $p.value)) $comma) }}
+{{- end -}}
+
+<qd-web-ui class="web-ui" data-screen="collection">
+  <aside class="web-ui__sidebar">
+    <div class="web-ui__brand">{{ partial "marketing-26/components/logo.html" (dict "height" "32px") }}</div>
+    <nav class="web-ui__nav" aria-label="Web UI">
+      <ul class="web-ui__menu">
+        {{- range $d.nav }}
+        <li>
+          <button class="web-ui__menu-button" type="button"{{ if .screen }} data-active data-go="{{ .screen }}"{{ else }} aria-disabled="true"{{ end }}>
+            {{- partial "marketing-26/icon.html" (dict "name" .icon "size" 16) -}}
+            <span>{{ .label }}</span>
+          </button>
+        </li>
+        {{- end }}
+      </ul>
+    </nav>
+    <div class="web-ui__sidebar-foot">
+      <ul class="web-ui__menu">
+        {{- range $d.footerNav }}
+        <li>
+          <button class="web-ui__menu-button" type="button" aria-disabled="true"{{ if .muted }} data-muted{{ end }}>
+            {{- partial "marketing-26/icon.html" (dict "name" .icon "size" 16) -}}
+            <span>{{ .label }}</span>
+          </button>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+  </aside>
+
+  <div class="web-ui__main">
+    <header class="web-ui__header">
+      <span class="web-ui__muted">cluster</span>
+      <span class="web-ui__muted" aria-hidden="true">/</span>
+      <span class="web-ui__cluster">{{ $d.cluster }}</span>
+      <span class="web-ui__status web-ui__status--health" data-tone="success">HEALTHY</span>
+      <div class="web-ui__header-actions">
+        {{ partial "marketing-26/components/button.html" (dict "label" "Upgrade Cluster" "icon" "rocket" "iconEnd" true) }}
+        {{ partial "marketing-26/icon.html" (dict "name" "bell" "size" 20 "class" "web-ui__bell") }}
+        <span class="web-ui__account">
+          <span class="web-ui__avatar" aria-hidden="true">{{ $d.account.initials }}</span>
+          {{ $d.account.user }}
+          {{ partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 16 "class" "web-ui__muted") }}
+        </span>
+      </div>
+    </header>
+
+    <div class="web-ui__screens">
+      <div class="web-ui__screen web-ui__collection" data-screen="collection" role="region" aria-label="Collection {{ $collection }}">
+        <div class="web-ui__graph-side">
+          <div class="web-ui__screen-head">
+            {{ partial "marketing-26/components/button.html" (dict "label" "Back to Collections" "variant" "ghost" "size" "icon-sm" "icon" "arrow-left" "attrs" (dict "data-go" "collections")) }}
+            <span class="web-ui__title" data-collection-title>{{ $collection }}</span>
+          </div>
+          <div class="web-ui__graph">
+            <svg class="web-ui__graph-svg" viewBox="-220 -200 440 400" role="img" aria-label="A graph of the collection's points around point {{ $open.id }}">
+              <line class="web-ui__graph-link" x1="18" y1="30" x2="18" y2="30" hidden />
+              <g class="web-ui__graph-points">
+                {{- range $points }}
+                <circle cx="{{ .x }}" cy="{{ .y }}" r="3.5" data-id="{{ .id }}" />
+                {{- end }}
+              </g>
+              <circle class="web-ui__graph-open" cx="18" cy="30" r="5" data-id="{{ $open.id }}" />
+            </svg>
+            <span class="web-ui__tooltip" hidden></span>
+          </div>
+        </div>
+
+        <div class="web-ui__panel">
+          {{- /* The kit's line tabs, where only the Data Panel is live. Plain buttons, not role="tab": nothing switches,
+                 and a tab set around this visual (the feature tabs) would take tabs inside it for its own. */}}
+          <div class="web-ui__tabs" role="group" aria-label="Point view">
+            {{- range $d.pointTabs }}
+            {{- $on := eq .value "data" }}
+            <button class="web-ui__tab" type="button"{{ if $on }} aria-current="true"{{ else }} aria-disabled="true"{{ end }}>{{ .label }}</button>
+            {{- end }}
+          </div>
+          <div class="web-ui__point-bar">Point {{ $open.id }}</div>
+          <div class="web-ui__point-image">
+            {{- /* The point's image: a two-by-two grid of planets with rings and a few stars, in the palette. */}}
+            <svg viewBox="0 0 300 300" aria-hidden="true">
+              <defs>
+                {{- range $i, $p := slice "indigo" "purple" "amaranth" "blue" }}
+                <radialGradient id="web-ui-sky-{{ $i }}" cx="0.35" cy="0.3" r="0.9">
+                  <stop offset="0" stop-color="var(--qd-color-{{ $p }}-900)" />
+                  <stop offset="1" stop-color="var(--qd-color-{{ $p }}-975)" />
+                </radialGradient>
+                {{- end }}
+              </defs>
+              {{- range $i, $p := slice "indigo" "purple" "amaranth" "blue" }}
+              <g transform="translate({{ mul (mod $i 2) 150 }} {{ mul (div $i 2) 150 }})">
+                <rect width="150" height="150" fill="url(#web-ui-sky-{{ $i }})" />
+                {{- range $j, $st := slice (slice 22 30) (slice 118 22) (slice 130 108) (slice 34 120) (slice 70 14) (slice 102 132) }}
+                <circle cx="{{ index $st 0 }}" cy="{{ index $st 1 }}" r="{{ cond (eq (mod $j 2) 1) 0.8 1.2 }}" fill="var(--qd-color-neutral-0)" opacity="0.7" />
+                {{- end }}
+                <circle cx="75" cy="78" r="{{ sub 30 (mul $i 2) }}" fill="var(--qd-color-{{ $p }}-400)" />
+                <ellipse cx="75" cy="78" rx="{{ sub 52 (mul $i 2) }}" ry="11" fill="none" stroke="var(--qd-color-neutral-0)" stroke-opacity="0.55" stroke-width="2" transform="rotate({{ add -18 (mul $i 9) }} 75 78)" />
+              </g>
+              {{- end }}
+            </svg>
+          </div>
+          <div class="web-ui__payload">
+            <div class="web-ui__payload-head">
+              Payload:
+              {{ partial "marketing-26/components/button.html" (dict "label" "Copy payload" "variant" "ghost" "size" "icon-xs" "icon" "copy" "class" "web-ui__icon-button" "attrs" (dict "data-copy" "payload")) }}
+              {{ partial "marketing-26/components/button.html" (dict "label" "Edit payload" "variant" "ghost" "size" "icon-xs" "icon" "pencil" "class" "web-ui__icon-button") }}
+            </div>
+            <pre class="web-ui__json">{{ printf "{\n%s\n}" (delimit $jsonHTML "\n") | safeHTML }}</pre>
+          </div>
+          <div class="web-ui__separator" role="separator"></div>
+          <div class="web-ui__vectors">
+            <span>Vectors:</span>
+            <div class="web-ui__vector-row">
+              <span class="web-ui__muted">Default vector</span>
+              <span class="web-ui__muted web-ui__length">Length:</span>
+              <span class="web-ui__count">{{ $open.vectorLength }}</span>
+              {{ partial "marketing-26/components/button.html" (dict "label" "Copy" "variant" "ghost" "size" "sm" "icon" "copy" "attrs" (dict "data-copy" "vector")) }}
+              {{ partial "marketing-26/components/button.html" (dict "label" "Find Similar" "variant" "outline" "size" "sm") }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="web-ui__screen web-ui__collections" data-screen="collections" role="region" aria-label="Collections" hidden>
+        <p class="web-ui__heading">Collections</p>
+        <div class="web-ui__table-frame">
+          <table class="web-ui__table">
+            <thead>
+              <tr>{{ range $d.collectionColumns }}<th scope="col">{{ . }}</th>{{ end }}</tr>
+            </thead>
+            <tbody>
+              {{- range $d.collections }}
+              <tr tabindex="0" data-go="collection" data-collection="{{ .name }}">
+                <td class="web-ui__strong">{{ .name }}</td>
+                <td><span class="web-ui__status" data-tone="{{ .tone }}"><span class="web-ui__status-dot" aria-hidden="true"></span>{{ .status }}</span></td>
+                <td class="web-ui__numbers">{{ .points }}</td>
+              </tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="visually-hidden" role="status" aria-live="polite"></span>
+</qd-web-ui>
+{{- /* */ -}}

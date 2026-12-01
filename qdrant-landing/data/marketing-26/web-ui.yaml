@@ -1,0 +1,39 @@
+# The Qdrant Web UI's example content for the Web UI visual (partials/marketing-26/visuals/web-ui.html), copied from the
+# pinned brand kit's product/content/web-ui.ts (and the account and cluster names from product/content/console.ts).
+# Keep it in step when the kit is bumped. Labels are the Web UI's own; the collections' names are the docs', their
+# sizes illustrative; point 225 and its payload are qdrant.tech's screenshot's.
+
+nav:
+  - { label: Get Started, icon: rocket }
+  - { label: Console, icon: square-terminal }
+  - { label: Collections, icon: rectangle-ellipsis, screen: collections }
+  - { label: Datasets, icon: file-archive }
+  - { label: Tutorials, icon: book-open }
+
+footerNav:
+  - { label: Get Support, icon: circle-help }
+  - { label: Update Available, icon: hard-drive-upload, muted: true }
+
+collections:
+  - { name: midjourney_images, status: Green, tone: success, points: "5,417" }
+  - { name: star_charts, status: Green, tone: success, points: "9,999" }
+  - { name: ecommerce_products, status: Yellow, tone: warning, points: "143,456" }
+
+collectionColumns: [Name, Status, Points (approx)]
+
+openPoint:
+  id: 225
+  vectorLength: 512
+  # In the kit's key order (JSON.stringify keeps insertion order).
+  payload:
+    - { key: file_name, value: 662a3bac7847574f6a510569_Chris_Dyer_V6_p.jpeg }
+    - { key: image_url, value: "https://storage.googleapis.com/demo-midjourney/images/662a3bac7847574f6a510569_Chris_Dyer_V6_p.jpeg" }
+    - { key: name, value: Chris Dyer }
+    - { key: url, value: /styles/chris-dyer }
+
+pointTabs:
+  - { value: code, label: Code }
+  - { value: data, label: Data Panel }
+
+cluster: ultimate-cluster-name
+account: { user: John Doe, initials: JD }

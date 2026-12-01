@@ -8,7 +8,10 @@ description: Qdrant is an Open-Source Vector Search Engine written in Rust. It p
 
 sections:
   - section: hero
-    layout: centered
+    layout: split
+    # The kit's Space pattern behind it, and 96px above, 48px below from lg, so the logo grid shows above the fold.
+    pattern: [space]
+    aboveFold: true
     title: High-Performance Vector Search at Scale
     description: Qdrant helps you build the AI retrieval you want. Ship high performance, full-feature vector search at any scale and with any deployment model.
     primary: { label: Start Free in Qdrant Cloud, href: "https://cloud.qdrant.io/signup" }
@@ -22,7 +25,7 @@ sections:
       - { label: 60k+ Community Members, icon: users }
       - { label: Rust Powered, icon: cog }
       - { label: SOC2 & HIPAA compliant, icon: shield-check }
-    visual: { name: diagram, diagram: ringed-planet, width: 1200, aspect: "4 / 1" }
+    visual: { name: vector-planet }
     visualFrame: none
 
   - section: logo-cloud
@@ -80,11 +83,11 @@ sections:
       - title: Native Hybrid Search (Dense + Sparse)
         text: Blend keyword and vector search in one query – use dense or sparse vectors. Supports BM25, SPLADE++, and miniCOIL.
         link: { label: Explore Hybrid Search, href: /documentation/search/hybrid-queries/ }
-        visual: { name: diagram, diagram: hybrid, aspect: "552 / 360" }
+        visual: { name: diagram, diagram: hybrid, aspect: "552 / 320", phoneAspect: "1 / 1" }
       - title: Built-in Multivector
         text: Set new standards for relevance; make the retrieval layer more expressive, flexible, and multimodal with multiple vectors per object.
         link: { label: See Documentation, href: /documentation/tutorials-search-engineering/using-multivector-representations/ }
-        visual: { name: diagram, diagram: late-interaction, aspect: "552 / 400" }
+        visual: { name: diagram, diagram: late-interaction, aspect: "552 / 400", phoneAspect: "1 / 1" }
       - title: Efficient, One-Stage Filtering
         text: Filters are applied during HNSW traversal — no pre- or post-filtering. High recall with low latency, even under complex conditions.
         link: { label: See Documentation, href: /articles/filterable-hnsw/ }
@@ -174,7 +177,7 @@ sections:
         visual: { name: diagram, diagram: quantization, aspect: "1 / 1" }
 
   - section: feature-tabs
-    layout: window
+    layout: top
     header:
       title: Engineered for Builders
       description: Intuitive APIs and built-in tools — crafted for developers who demand more.
@@ -199,7 +202,9 @@ sections:
       - title: Built-In Web UI & Visualizations
         text: Explore collections, test vector and metadata queries, apply filters, and inspect results — all from a clean visual interface.
         link: { label: Try Web UI, href: /documentation/web-ui/ }
+        # The Web UI has its own browser window, so no frame around it.
         visual: { name: web-ui }
+        visualFrame: none
       - title: Native Cloud Inference
         text: Generate text and image embeddings and run vector search in Qdrant Cloud — no separate pipeline or infrastructure needed.
         link: { label: Learn More About Inference, href: /cloud-inference/ }

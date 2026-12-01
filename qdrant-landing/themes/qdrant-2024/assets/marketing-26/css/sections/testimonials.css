@@ -127,6 +127,6 @@
 }
 .quote-author__detail {
   color: var(--muted-foreground);
-  font-family: var(--qd-font-family-mono);
   font-size: var(--qd-font-size-12);
+  line-height: var(--qd-line-height-150);
 }

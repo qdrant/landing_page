@@ -3,6 +3,20 @@
   display: flex;
   flex-direction: column;
   gap: var(--qd-spacing-48);
+
+  /* split: 96px between the text and visual and the proof row, from lg. */
+  .hero[data-layout="split"] > & {
+    @media (width >= 1024px) {
+      gap: 96px;
+    }
+  }
+}
+/* From lg, 96px above and 48px below, so the proof row sits close to the next section and that shows above the fold
+   (the kit's Home hero, className "lg:py-0 lg:pt-24 lg:pb-12"). */
+.hero[data-above-fold] {
+  @media (width >= 1024px) {
+    padding-block: 96px 48px;
+  }
 }
 
 /* split: text on the left, the visual on the right, from lg. */
@@ -32,6 +46,10 @@
   @media (width >= 1024px) {
     justify-self: end;
   }
+}
+/* A bare visual in a split hero takes the column's width (the Home planet, which reaches past it from lg). */
+.hero[data-layout="split"] .hero__visual[data-frame="none"] {
+  inline-size: 100%;
 }
 
 /* centered: everything on one axis, the visual under it. */
@@ -85,7 +103,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--qd-spacing-12) var(--qd-spacing-48);
-  color: var(--muted-foreground);
+  /* The primary text color (the kit, 2026-11-30). */
+  color: var(--foreground);
   font-size: var(--qd-font-size-14);
   line-height: 1.25rem; /* the kit's text-sm sets it */
 

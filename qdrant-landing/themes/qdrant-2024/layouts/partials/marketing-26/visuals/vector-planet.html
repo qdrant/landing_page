@@ -1,0 +1,16 @@
+{{- /*
+  vector-planet: the Home hero's planet of vectors in its ring, a query linked to its five nearest points with a tag
+  showing the nearest one as Qdrant stores it (the kit's VectorPlanet, web/visuals/vector-planet.tsx, imported
+  unmodified and drawn by <qd-diagram name="vector-planet">, js/diagrams.js). The canvas follows the pointer near the
+  planet; it holds still for reduced motion. The element takes the kit's role and label (an image).
+
+  Sized as the kit sizes it: 4:3, 37rem wide or the column's width; from lg it takes the right column, reaching into
+  the page's right margin (up to 112px) and 48px into the hero's padding above and below, so it is larger without
+  coming nearer the text. Meant for a split hero with `visualFrame: none`.
+
+  Params:
+    page  Page  required
+*/ -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "diagrams") -}}
+<div class="vector-planet"><qd-diagram name="vector-planet"></qd-diagram></div>
+{{- /* */ -}}

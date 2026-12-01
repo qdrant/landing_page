@@ -62,9 +62,51 @@ qd-pixel-drift {
   inline-size: var(--diagram-width, 552px);
   max-inline-size: 100%;
   aspect-ratio: var(--diagram-aspect, 4 / 3);
+
+  @media (width < 640px) {
+    aspect-ratio: var(--diagram-aspect-phone, var(--diagram-aspect, 4 / 3));
+  }
 }
 qd-diagram {
   position: absolute;
   inset: 0;
   display: block;
+}
+
+/* A section's background patterns (lib/section-patterns.html), behind its rails and content, as the kit's Section
+   draws them; each pattern fills the layer. */
+.section-patterns {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.section-patterns > *,
+qd-space {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* The Home hero's planet (visuals/vector-planet.html), sized as the kit's VectorPlanet: 4:3, 37rem or the column's
+   width; from lg it takes the right column, reaching into the page's right margin (up to 112px) and 48px into the
+   hero's padding above and below. The scene's background is see-through. */
+.vector-planet {
+  --web-scene-bg: transparent;
+  position: relative;
+  inline-size: 37rem;
+  max-inline-size: 100%;
+  aspect-ratio: 4 / 3;
+
+  @media (width >= 1024px) {
+    inline-size: calc(100% + clamp(0px, (100vw - 1200px) / 2 - 24px, 112px));
+    max-inline-size: none;
+    margin-block: -48px;
+  }
+
+  & > qd-diagram {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
 }

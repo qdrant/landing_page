@@ -1,0 +1,15 @@
+{{- /*
+  space: the kit's Space background pattern (web/patterns/space.tsx), behind the Home hero: a sparse star field over a
+  faint blue light at the bottom, keeping clear of the section's text, buttons and prompt. A canvas drawn by
+  <qd-space> (js/space.js, the kit's own scene). The element carries the kit's .web-space class, whose variables
+  (web.css) set its tints and light by theme. Without the script it draws nothing.
+
+  Rendered by lib/section-patterns.html, as a section's background layer. Never inside a partialCached partial: it
+  calls require-js.
+
+  Params:
+    page  Page  required
+*/ -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "space") -}}
+<qd-space class="web-space"></qd-space>
+{{- /* */ -}}

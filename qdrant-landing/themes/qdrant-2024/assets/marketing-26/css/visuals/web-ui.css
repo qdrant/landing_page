@@ -1,57 +1,101 @@
-/* The Qdrant Web UI for a section's visual slot: an inert picture of the product, rebuilt in HTML from the design
-   system's components (partials/marketing-26/visuals/web-ui.html). Kit: web/visuals/web-ui.tsx (WebUi). It sits
-   in data-context="product", so its accent (--primary) is indigo (kit-bridge.css).
-
-   It reuses the product-UI pieces and their theme tokens in visuals/console.css (console-sidebar, console-card,
-   console-badge, console-muted, and --console-selected, --console-tab-text...). Every value the kit writes with
-   light: here is one of those tokens, so this file has no theme block. Only what the Web UI adds is here: its
-   frame, its layout, the tabs' default (pill) variant, the filter, the point cards, and the side panel. Shown at
-   100%; in a container narrower than 36rem (576px, a phone) the side menu, the side panel, the filter's icon,
-   and the Run button drop out, so the text keeps its size. Frame and column sizes are the kit's own values. */
-
-/* ---- Frame and layout -------------------------------------------------------------------------------------- */
-
-/* The screen at its own size, 660 by 460, cropped at the bottom like a window onto the app. */
+/* The Qdrant Web UI (partials/marketing-26/lib/web-ui-app.html), from the kit's product library
+   (product/web-ui/app.tsx, product/lib/parts.tsx and json.tsx, on the design system's sidebar, table, tabs, badge and
+   avatar). Product UI: it sits in data-context="product" (indigo), inside a browser window (browser-window.css), laid
+   out at 1200px and scaled there. It's a container, so its screens reflow by the app's own width, as the kit's. */
 .web-ui {
   container-type: inline-size;
-  position: relative;
-  inline-size: 660px;
-  max-inline-size: 100%;
-  block-size: 460px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--background);
-  color: var(--foreground);
-}
-.web-ui__screen {
   display: flex;
-  inline-size: 100%;
   block-size: 100%;
   min-block-size: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--qd-font-size-16);
+  line-height: 1.5rem;
+}
+.web-ui__muted {
+  color: var(--muted-foreground);
 }
 
-/* The side menu: the Console's sidebar at 9.5rem, its header holding the logo. */
+/* The side menu: 15rem, on the card color, a hairline on its right. */
 .web-ui__sidebar {
-  inline-size: calc(var(--spacing) * 38);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  inline-size: 15rem;
+  border-inline-end: 1px solid var(--border);
+  background: var(--qd-ui-card);
 
   @container (width < 36rem) {
     display: none;
   }
 }
-.web-ui__sidebar-header {
+.web-ui__brand {
+  display: flex;
+  align-items: center;
+  block-size: 64px;
+  padding: var(--qd-spacing-8) 20px;
+}
+.web-ui__nav {
+  flex: 1;
+  min-block-size: 0;
+  /* On a short screen the window hugs, the menu runs under its footer, clipped (the kit's sidebar content). */
+  overflow: hidden;
+  padding: var(--qd-spacing-16) var(--qd-spacing-12) var(--qd-spacing-4);
+}
+.web-ui__sidebar-foot {
+  padding: var(--qd-spacing-16) var(--qd-spacing-12);
+  border-block-start: 1px solid var(--border);
+}
+.web-ui__menu {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: calc(var(--spacing) * 2);
-  block-size: calc(var(--spacing) * 12);
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
-  border-block-end: 1px solid var(--border);
+  gap: 1px;
 }
-/* The Web UI's menu items are text-sm, the Console's text-xs. */
-.web-ui__nav-item {
-  font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
+.web-ui__menu-button {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  inline-size: 100%;
+  block-size: 40px;
+  padding: var(--qd-spacing-8);
+  border-radius: 6px;
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+  text-align: start;
+  cursor: pointer;
+
+  & > svg {
+    flex-shrink: 0;
+  }
+  & > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &:not([aria-disabled]):hover {
+    background: var(--qd-color-neutral-900);
+    color: var(--foreground);
+  }
+  &[aria-disabled] {
+    cursor: default;
+  }
+  /* The kit marks "Update Available" muted, but the menu's aria-disabled style keeps it at full opacity there, so it
+     shows as the others. */
+  /* The live item: an indigo tint, the text color, its icon in indigo. */
+  &[data-active] {
+    background: color-mix(in oklab, var(--qd-color-indigo-400) 16%, transparent);
+    color: var(--foreground);
+    font-weight: var(--qd-font-weight-medium);
+
+    & > svg {
+      color: var(--qd-color-indigo-400);
+    }
+  }
+  &:focus-visible {
+    outline: var(--qd-ui-focus-width, 2px) solid var(--qd-ui-focus-color, var(--ring));
+    outline-offset: -2px;
+  }
 }
 
 .web-ui__main {
@@ -60,239 +104,432 @@
   flex-direction: column;
   min-inline-size: 0;
 }
-
-/* The top bar: "Collections > products" and the collection's status. */
-.web-ui__bar {
+.web-ui__header {
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: calc(var(--spacing) * 2);
-  block-size: calc(var(--spacing) * 12);
-  padding-inline: calc(var(--spacing) * 4);
+  gap: var(--qd-spacing-12);
+  block-size: 64px;
+  padding-inline: var(--qd-spacing-24);
   border-block-end: 1px solid var(--border);
-  font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
-
-  @container (width < 36rem) {
-    padding-inline: calc(var(--spacing) * 3);
-  }
 }
-.web-ui__status {
-  margin-inline-start: auto;
-  font-size: var(--qd-font-size-12);
-}
-
-.web-ui__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 3);
-  min-block-size: 0;
-  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4) 0;
-
-  @container (width < 36rem) {
-    padding-inline: calc(var(--spacing) * 3);
-  }
-}
-
-.web-ui__strong {
-  color: var(--foreground);
-  font-weight: var(--qd-font-weight-medium);
-}
-
-/* ---- Tabs, default variant (tabs.tsx): a pill list, the active trigger raised ------------------------------ */
-
-.web-ui-tabs {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: fit-content;
-  block-size: var(--qd-ui-tabs-height);
-  padding: var(--qd-ui-tabs-padding);
-  border-radius: var(--qd-ui-tabs-radius);
-  background: var(--qd-ui-tabs-list-bg);
-  color: var(--muted-foreground);
-}
-.web-ui-tab {
-  position: relative;
-  display: inline-flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  gap: calc(var(--spacing) * 2);
-  block-size: calc(100% - 1px);
-  padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 2);
-  border: 1px solid transparent;
-  border-radius: var(--qd-ui-tabs-trigger-radius);
-  color: var(--console-tab-text);
-  font-size: var(--text-xs);
-  line-height: var(--text-xs--line-height);
-  font-weight: var(--qd-font-weight-medium);
-  white-space: nowrap;
-
-  &[data-active] {
-    border-color: var(--qd-ui-tabs-active-border);
-    background: var(--qd-ui-tabs-active-bg);
-    color: var(--foreground);
-  }
-}
-
-/* ---- The filter: its JSON and the Run button -------------------------------------------------------------- */
-
-.web-ui__filter {
-  display: flex;
-  align-items: flex-start;
-  gap: calc(var(--spacing) * 2);
-  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--card);
-}
-.web-ui__filter-icon {
-  flex-shrink: 0;
-  margin-block-start: calc(var(--spacing) * 0.5);
-  color: var(--muted-foreground);
-
-  @container (width < 36rem) {
-    display: none;
-  }
-}
-/* The filter on two lines, or on three in a narrow frame. */
-.web-ui__code {
-  flex: 1;
-  min-inline-size: 0;
-  overflow: hidden;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: calc(var(--spacing) * 5);
-  white-space: pre;
-
-  &[data-width="narrow"] {
-    display: none;
-  }
-
-  @container (width < 36rem) {
-    &[data-width="wide"] {
-      display: none;
-    }
-    &[data-width="narrow"] {
-      display: block;
-    }
-  }
-}
-.web-ui__run {
-  flex-shrink: 0;
-
-  @container (width < 36rem) {
-    display: none;
-  }
-}
-
-/* ---- Results and the side panel ---------------------------------------------------------------------------- */
-
-.web-ui__results {
-  display: grid;
-  flex: 1;
-  gap: calc(var(--spacing) * 3);
-  min-block-size: 0;
-
-  @container (width >= 36rem) {
-    grid-template-columns: minmax(0, 1fr) calc(var(--spacing) * 62);
-  }
-}
-.web-ui__list {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 2);
-  min-inline-size: 0;
-}
-.web-ui__summary {
-  color: var(--muted-foreground);
-  font-size: var(--text-xs);
-  line-height: var(--text-xs--line-height);
-}
-.web-ui__dot {
-  margin-inline: var(--spacing);
-}
-
-/* A small card (Card size="sm" with gap-2 px-3 py-3 text-xs): text-xs replaces the card's relaxed leading. The
-   selected point takes the Console's selected border, as the card's ring, over its tint. */
-.web-ui-card {
-  gap: calc(var(--spacing) * 2);
-  padding: calc(var(--spacing) * 3);
-  line-height: var(--text-xs--line-height);
-
-  &[data-selected] {
-    --qd-ui-card-border-color: var(--console-selected);
-    background: var(--console-selected-tint);
-  }
-}
-.web-ui-card__heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: calc(var(--spacing) * 2);
-}
-.web-ui__score {
-  color: var(--muted-foreground);
-  font-family: var(--font-mono);
-}
-.web-ui__value {
-  color: var(--foreground);
-}
-
-/* A point's fields: keys in muted mono, values in the text color. */
-.web-ui-fields {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: calc(var(--spacing) * 0.5) calc(var(--spacing) * 3);
-  font-family: var(--font-mono);
-
-  & dt {
-    color: var(--muted-foreground);
-  }
-  & dd {
-    color: var(--foreground);
-  }
-}
-.web-ui__truncate {
+.web-ui__cluster {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.web-ui__header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-16);
+  margin-inline-start: auto;
 
-/* The open point, beside the results. */
-.web-ui__panel {
-  gap: calc(var(--spacing) * 3);
-  align-self: start;
-
-  @container (width < 36rem) {
+  @container (width < 48rem) {
     display: none;
   }
 }
-.web-ui__panel-title {
-  font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
+.web-ui__account {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
 }
-.web-ui__section {
+.web-ui__avatar {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--qd-radius-full);
+  background: var(--qd-color-indigo-600);
+  color: var(--qd-color-neutral-0);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+}
+
+/* A status: success in teal on its tint, warning in orange, with a dot; the label says it too. The design system's
+   badge: 20px, 10px medium text, fully rounded. */
+.web-ui__status,
+.web-ui__count {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+  block-size: var(--qd-ui-badge-height, 20px);
+  padding: 2px var(--qd-ui-badge-padding-x, 8px);
+  border: 1px solid transparent;
+  border-radius: var(--qd-radius-full);
+  font-size: var(--qd-ui-badge-font-size, 0.625rem);
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.web-ui__status {
+  &[data-tone="success"] {
+    background: color-mix(in oklab, var(--qd-color-teal-500) 16%, transparent);
+    color: var(--qd-color-teal-400);
+    --web-ui-dot: var(--qd-color-teal-500);
+  }
+  &[data-tone="warning"] {
+    background: color-mix(in oklab, var(--qd-color-orange-500) 16%, transparent);
+    color: var(--qd-color-orange-400);
+    --web-ui-dot: var(--qd-color-orange-500);
+  }
+}
+.web-ui__status--health {
+  margin-inline-start: var(--qd-spacing-8);
+  letter-spacing: 0.025em;
+}
+.web-ui__status-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: var(--qd-radius-full);
+  background: var(--web-ui-dot);
+}
+/* An outline badge (the vector's length). */
+.web-ui__count {
+  border-color: var(--border);
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+  color: var(--foreground);
+  line-height: 1.4286;
+}
+
+.web-ui__screens {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden;
+}
+.web-ui__screen[hidden] {
+  display: none;
+}
+.web-ui__title {
+  font-size: var(--qd-font-size-20);
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 1.75rem;
+}
+
+/* The collection: its graph on the left, the open point on the right; stacked in a narrow app. */
+.web-ui__collection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @container (width < 48rem) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.web-ui__graph-side {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--spacing) * 1.5);
+  min-inline-size: 0;
 }
-.web-ui__section-label {
-  color: var(--muted-foreground);
-  font-weight: var(--qd-font-weight-medium);
+.web-ui__screen-head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+  block-size: 56px;
+  padding-inline: var(--qd-spacing-24);
+  border-block-end: 1px solid var(--border);
 }
-/* The payload's JSON and the vector's facts, each in a bordered well on the page background. */
-.web-ui__well {
-  padding: calc(var(--spacing) * 2);
+.web-ui__graph {
+  position: relative;
+  flex: 1;
+  min-block-size: 320px;
+  margin: 40px;
+}
+.web-ui__graph-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  position: absolute;
+  inset: 0;
+}
+.web-ui__graph-points circle {
+  fill: var(--qd-color-blue-400);
+  cursor: default;
+  transition: r 150ms;
+
+  &[data-hover] {
+    r: 6;
+  }
+}
+.web-ui__graph-open {
+  fill: var(--foreground);
+  transition: r 150ms;
+
+  &[data-hover] {
+    r: 7;
+  }
+}
+.web-ui__graph-link {
+  stroke: color-mix(in oklab, var(--qd-color-blue-400) 25%, transparent);
+  stroke-width: 1;
+}
+.web-ui__tooltip {
+  position: absolute;
+  padding: var(--qd-spacing-4) var(--qd-spacing-8);
   border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--popover);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  color: var(--popover-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+  transform: translate(10px, -130%);
+  pointer-events: none;
+}
+
+/* The point's Data Panel. */
+.web-ui__panel {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  border-inline-start: 1px solid var(--border);
+
+  @container (width < 48rem) {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--border);
+  }
+}
+/* The design system's line tabs: the active one in indigo with a 2px line under it. */
+.web-ui__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+  block-size: 40px;
+  padding: 3px var(--qd-spacing-16);
+  border-block-end: 1px solid var(--border);
+}
+.web-ui__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  block-size: calc(100% - 1px);
+  padding: 2px var(--qd-spacing-8);
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
-  background: var(--background);
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 1rem;
+  white-space: nowrap;
+
+  &[aria-disabled] {
+    cursor: default;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -5px;
+    block-size: 2px;
+    background: var(--qd-color-indigo-400);
+    opacity: 0;
+  }
+  &[aria-current="true"] {
+    color: var(--qd-color-indigo-400);
+
+    &::after {
+      opacity: 1;
+    }
+  }
+  &:focus-visible {
+    outline: var(--qd-ui-focus-width, 2px) solid var(--qd-ui-focus-color, var(--ring));
+  }
+}
+.web-ui__point-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  block-size: 56px;
+  padding-inline: var(--qd-spacing-16);
+  background: var(--muted);
+  font-size: var(--qd-font-size-20);
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 1.75rem;
+}
+.web-ui__point-image {
+  display: flex;
+  justify-content: center;
+  padding-block: 20px;
+  border-block-end: 1px solid var(--border);
+
+  & > svg {
+    inline-size: 208px;
+    block-size: 208px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
 }
 .web-ui__payload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  padding: var(--qd-spacing-16);
+}
+.web-ui__payload-head {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+}
+.web-ui__icon-button svg {
+  color: var(--muted-foreground);
+}
+.web-ui__json {
+  margin: 0;
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1.5rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+/* JSON in the products' colors: keys in cyan, strings in orange, at 300 on dark and 700 on light. */
+.web-ui__json-key {
+  color: var(--qd-color-cyan-300);
+}
+.web-ui__json-string {
+  color: var(--qd-color-orange-300);
+}
+.web-ui__separator {
+  flex-shrink: 0;
+  block-size: 1px;
+  background: var(--border);
+}
+.web-ui__vectors {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  padding: var(--qd-spacing-16);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+}
+.web-ui__vector-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+}
+.web-ui__length {
+  margin-inline-start: auto;
+}
+
+/* The collections: a heading and a table in a rounded frame. */
+.web-ui__collections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+  padding: var(--qd-spacing-32) var(--qd-spacing-32) 40px;
+
+  @container (width < 36rem) {
+    padding-inline: var(--qd-spacing-16);
+  }
+}
+.web-ui__heading {
+  font-size: var(--qd-font-size-24);
+  font-weight: var(--qd-font-weight-semibold);
+  line-height: 2rem;
+}
+.web-ui__table-frame {
   overflow: hidden;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: calc(var(--spacing) * 5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.web-ui__table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+
+  & th {
+    block-size: var(--qd-ui-table-head-height, 40px);
+    padding-inline: var(--qd-spacing-16);
+    border-block-end: 1px solid var(--qd-ui-divider-color, var(--border));
+    color: var(--foreground);
+    font-family: var(--qd-ui-caption-font, var(--qd-font-family-mono));
+    font-weight: var(--qd-font-weight-medium);
+    letter-spacing: var(--qd-ui-caption-tracking, 0.08em);
+    text-align: start;
+    text-transform: var(--qd-ui-caption-case, uppercase);
+    vertical-align: middle;
+  }
+  & td {
+    padding: var(--qd-ui-table-cell-padding, 8px) var(--qd-spacing-16);
+    vertical-align: middle;
+  }
+  & tbody tr {
+    border-block-end: 1px solid var(--qd-ui-divider-color, var(--border));
+    cursor: pointer;
+    transition: background-color 150ms;
+
+    &:last-child {
+      border-block-end: 0;
+    }
+    &:hover {
+      background: color-mix(in oklab, var(--muted) 50%, transparent);
+    }
+    &:focus-visible {
+      outline: var(--qd-ui-focus-width, 2px) solid var(--qd-ui-focus-color, var(--ring));
+      outline-offset: -2px;
+    }
+  }
+}
+.web-ui__strong {
+  font-weight: var(--qd-font-weight-medium);
+}
+.web-ui__numbers {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Light: the indigo, teal, orange, blue and cyan steps for a light surface. */
+[data-theme="light"] .web-ui {
+  & .web-ui__menu-button:not([aria-disabled]):hover {
+    background: var(--qd-color-neutral-25);
+  }
+  & .web-ui__menu-button[data-active] {
+    background: color-mix(in oklab, var(--qd-color-indigo-600) 10%, transparent);
+
+    & > svg {
+      color: var(--qd-color-indigo-600);
+    }
+  }
+  & .web-ui__status[data-tone="success"] {
+    background: var(--qd-color-teal-50);
+    color: var(--qd-color-teal-800);
+    --web-ui-dot: var(--qd-color-teal-600);
+  }
+  & .web-ui__status[data-tone="warning"] {
+    background: var(--qd-color-orange-50);
+    color: var(--qd-color-orange-800);
+    --web-ui-dot: var(--qd-color-orange-600);
+  }
+  & .web-ui__count {
+    background: color-mix(in oklab, var(--input) 20%, transparent);
+  }
+  & .web-ui__graph-points circle {
+    fill: var(--qd-color-blue-600);
+  }
+  & .web-ui__graph-link {
+    stroke: color-mix(in oklab, var(--qd-color-blue-600) 25%, transparent);
+  }
+  & .web-ui__tab::after {
+    background: var(--qd-color-indigo-600);
+  }
+  & .web-ui__tab[aria-current="true"] {
+    color: var(--qd-color-indigo-700);
+  }
+  & .web-ui__json-key {
+    color: var(--qd-color-cyan-700);
+  }
+  & .web-ui__json-string {
+    color: var(--qd-color-orange-700);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .web-ui__graph-points circle,
+  .web-ui__graph-open,
+  .web-ui__table tbody tr {
+    transition: none;
+  }
 }

@@ -12,7 +12,6 @@
  */
 import { mountCanvasScene, sceneCanvas } from './lib/scene.js';
 
-import { RingedPlanet } from 'qdrant-brand-kit/web/visuals/diagrams/ringed-planet.tsx';
 import { Hybrid } from 'qdrant-brand-kit/web/visuals/diagrams/hybrid.tsx';
 import { LateInteraction } from 'qdrant-brand-kit/web/visuals/diagrams/late-interaction.tsx';
 import { FilteredRoute } from 'qdrant-brand-kit/web/visuals/diagrams/filtered-route.tsx';
@@ -27,10 +26,11 @@ import { Rag } from 'qdrant-brand-kit/web/visuals/diagrams/rag.tsx';
 import { AgentMemory } from 'qdrant-brand-kit/web/visuals/diagrams/agent-memory.tsx';
 import { Recommend } from 'qdrant-brand-kit/web/visuals/diagrams/recommend.tsx';
 import { Anomaly } from 'qdrant-brand-kit/web/visuals/diagrams/anomaly.tsx';
+// Not a diagram file, but drawn the same way: the Home hero's planet (web/visuals/vector-planet.tsx).
+import { VectorPlanet } from 'qdrant-brand-kit/web/visuals/vector-planet.tsx';
 
 // The names the partial accepts: the kit file's name (web/visuals/diagrams/<name>.tsx).
 const components = {
-  'ringed-planet': RingedPlanet,
   hybrid: Hybrid,
   'late-interaction': LateInteraction,
   'filtered-route': FilteredRoute,
@@ -45,6 +45,7 @@ const components = {
   'agent-memory': AgentMemory,
   recommend: Recommend,
   anomaly: Anomaly,
+  'vector-planet': VectorPlanet,
 };
 
 // Finds the first element in a component's output that carries a scene.
@@ -81,11 +82,17 @@ class QdDiagram extends HTMLElement {
   connectedCallback() {
     const name = this.getAttribute('name');
     const component = components[name];
-    const output = component && component();
+    const output = component && component({});
     const scene = findScene(output);
     if (!scene) {
       console.warn(`qd-diagram: no kit diagram named "${name}"`);
       return;
+    }
+    // A component that names itself as an image (the vector planet) gives this element its role and label.
+    const label = output?.props?.['aria-label'];
+    if (output?.props?.role === 'img' && label) {
+      this.setAttribute('role', 'img');
+      this.setAttribute('aria-label', label);
     }
     // The canvas is decorative (aria-hidden); a summary the kit gives for screen readers goes beside it.
     const summary = srText(output).trim();
