@@ -224,11 +224,11 @@ On Serverless, give each tenant its own collection. At search time, a query on o
 
 Name each collection after its tenant, for example `tenant-acme`, and create it when the tenant signs up. Give every tenant's collection the same configuration, so your application can work with all tenants in the same way.
 
-{{< code-snippet path="/documentation/headless/snippets/serverless/multitenancy/create-tenant-collection/" >}}
+{{< code-snippet path="/documentation/headless/snippets/serverless/multitenancy/" block="create-tenant-collection" >}}
 
 To search a tenant's data, query that tenant's collection:
 
-{{< code-snippet path="/documentation/headless/snippets/serverless/multitenancy/query-tenant-collection/" >}}
+{{< code-snippet path="/documentation/headless/snippets/serverless/multitenancy/" block="query-tenant-collection" >}}
 
 ### Manage Tenants
 
