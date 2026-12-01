@@ -21,7 +21,7 @@ tags:
 
 The search team has picked Qdrant. Then the platform lead opens the security questionnaire: which cloud account holds the vectors, what the vendor can see, and who gets paged when a node fails at 2 a.m.
 
-Qdrant's Operator is a controller. It runs the database inside your cluster, on the schedule you set. An operator is also a person: the one who keeps everything under that controller running, and whose phone rings at 2 a.m. The questionnaire is asking who that person will be.
+Qdrant's Operator is a controller. It runs the database inside your cluster, on the schedule you set. An operator is also a person: the one who keeps everything under that controller running, and whose phone rings at 2 a.m. The questionnaire wants a name.
 
 Self-hosting keeps vector data in your environment, and your team runs every part of the database on top of the cluster. Hybrid Cloud, Qdrant's bring your own cloud (BYOC) option, keeps the data there and splits the work. Your Qdrant clusters run in your Kubernetes, on your storage and compute. Onboarding installs Qdrant's Operator, Cloud Agent, and Prometheus Agent in a namespace you choose, and Qdrant runs the database work through them, applying the changes you make in the Qdrant Cloud Console, CLI, API, or Terraform.
 
