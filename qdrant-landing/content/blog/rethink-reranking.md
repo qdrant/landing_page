@@ -161,6 +161,8 @@ Every pattern trades something. Lead with rescoring when storage allows, and use
 | Any of them, moved into the query | Extra engines and merge code leave the query path | A saving: each engine's monthly license and hosting bill, plus engineer hours per month × loaded hourly rate |
 | Any of them, wherever your security team approves | [Qdrant Cloud](/documentation/cloud/getting-started/) with role-based access control, [Hybrid Cloud](/documentation/hybrid-cloud) in your own Kubernetes cluster, or [Private Cloud](/documentation/cloud-security), fully air-gapped | Covered by Qdrant's [SOC 2 Type II and HIPAA](/blog/soc-2-type-ii-hipaa/) certifications, with reports in the Trust Center |
 
-Book a relevance proof of concept with a Qdrant solutions architect. Bring your labeled queries and today's baseline. You'll leave with the pattern that fits your data and the measurements to back it up.
+**Rethinking Reranking?**
+
+Bring your queries. A Qdrant solutions architect runs a relevance proof of concept with you, on your labeled queries and against today's baseline. You leave with the pattern that fits your data, and the measurements to show your team.
 
 [Talk to Us](/contact-us/)
