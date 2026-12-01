@@ -64,7 +64,7 @@ Another deployment suits these teams:
 - **Every byte stays on site, telemetry included:** Private Cloud runs the same Operator, air-gapped from the Qdrant Cloud Console ([Private Cloud](/documentation/private-cloud/)).
 - **Comfortable scripting operations yourself:** open source on the Helm chart, with community support ([Installation](/documentation/installation/)).
 
-If your team already runs Kubernetes and the data has to stay in your account, Hybrid Cloud is the fit.
+If your team already runs Kubernetes in production and the data has to stay in your own account, Hybrid Cloud gives you both: your cluster and your storage, with Qdrant doing the database work on top.
 
 ## Give Your Security Team the Exact Telemetry List Qdrant Receives
 
@@ -80,11 +80,11 @@ The questionnaire's second question was what the vendor can see. The first colum
 
 The connection runs outbound from your cluster on port 443. The Cloud Agent receives management instructions from `grpc.cloud.qdrant.io`, and the Prometheus Agent and Kubernetes event exporter post telemetry to `api.cloud.qdrant.io`. The kubelet and Helm controller pull images and charts from `registry.cloud.qdrant.io` unless you point them at your own mirror. Only people's browsers reach the Console at `cloud.qdrant.io` ([Hybrid Cloud](/documentation/hybrid-cloud/), [Shared Responsibility](/documentation/shared-responsibility/)).
 
+> **Bazaarvoice** runs Qdrant Hybrid Cloud inside its own VPC on Kubernetes, with 2.7 billion review vectors. [Read the Bazaarvoice case study](/blog/case-study-bazaarvoice/)
+
 The controls on the data stay yours. Each backup follows the encryption rules of your StorageClass ([Backup and Restore](/documentation/hybrid-cloud/backup-restore/)). By default, database pods accept traffic only on ports 6333 and 6334 from inside the Kubernetes cluster, and you can widen or narrow that in the environment's network policies ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)). TLS and the API key secrets are cluster settings you control ([Configure, Scale and Update](/documentation/hybrid-cloud/configure-scale-upgrade/)). On AWS, Qdrant can set up a private link for the Agent's traffic to the management plane ([Shared Responsibility](/documentation/shared-responsibility/)). Qdrant's [Trust Center](https://qdrant.to/trust-center) holds the security documentation.
 
-Hand your security team the table and the host list, and their review starts from exactly what Qdrant receives.
-
-> **Bazaarvoice** runs Qdrant Hybrid Cloud inside its own VPC on Kubernetes, with 2.7 billion review vectors. [Read the Bazaarvoice case study](/blog/case-study-bazaarvoice/)
+Hand your security team the table and the host list, and their review starts from exactly what Qdrant receives, where it goes, and which controls on the data remain in your hands.
 
 ## Hand the Database Work to Qdrant, and Run the Cluster Your Way
 
@@ -103,9 +103,9 @@ Start each job from the Console, the `qcloud` CLI, the Cloud API, or Terraform, 
 - **Failover.** Qdrant handles database failover through the Operator ([Shared Responsibility](/documentation/shared-responsibility/)).
 - **Alerts.** Get the same fixed email alerts as Managed Cloud: an unhealthy cluster, a node out of memory, CPU throttling, too many collections, disk space, and a version outside the SLA. They go to the account owner (worth checking who that is before go-live) ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
 
-Your team decides when each job happens, and the work itself is Qdrant's.
-
 > **Bayer** moved from self-hosted Qdrant to Hybrid Cloud and has run a four-node cluster with roughly 135 million points for more than two years. "Self-hosting was already quite demanding for us. Our team is not that big, so we decided to use hybrid management." [Read the Bayer case study](/blog/case-study-bayer/)
+
+Your team decides when each upgrade, resize, or restore happens, and Qdrant does the work through the Operator, so running the database becomes a set of requests your team makes from the Console, CLI, API, or Terraform.
 
 ### Your Team Runs the Cluster
 
@@ -118,9 +118,9 @@ The 2 a.m. page for a failed node comes to your team, so have each item ready be
 - **Your own alerts.** Build alerts on the Operator's metrics (port 9290) and the Cloud Agent's metrics (port 9090), so your team hears about a stalled Agent ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
 - **Recovery across regions.** A restore stays in the Kubernetes cluster that holds the snapshot, so plan disaster recovery for that cluster and its region ([Backup and Restore](/documentation/hybrid-cloud/backup-restore/)).
 
-Each item is Kubernetes work your team already does, with the tools it already uses.
-
 > **FAZ** runs Qdrant in its own Azure Kubernetes Service environment and indexes more than 14 million vectors with daily ingest. [Read the FAZ case study](/blog/case-study-faz/)
+
+Each item is Kubernetes work your team already does, with the tools it already uses, so adding Qdrant means preparing the cluster you know and leaving the database work to the Operator.
 
 ## Bring the Answers Back to Your Security Review
 
