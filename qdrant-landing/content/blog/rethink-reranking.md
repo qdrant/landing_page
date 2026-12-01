@@ -55,7 +55,7 @@ Most teams add a reranker after a benchmark shows it helps, and that's a fair re
 | Ranks by price, stock, or shopper preference | [Ship Each A/B Test as a Formula Change](#ship-each-ab-test-as-a-formula-change) | **Each A/B variant is a formula change.** Engineers ship each test as an edit to the request. |
 | Keeps several vectors per item, or loses rare matches | [Bring Long-Tail Matches to Page One](#bring-long-tail-matches-to-page-one) | **Every match reaches the ranking.** Your team defines every representation inside the query. |
 | Keeps its own trained ranker | [Hand Your Model a Short List of the Strongest Candidates](#hand-your-model-a-short-list-of-the-strongest-candidates) | **Your model scores a short list.** Inference spend follows the candidates you send. [Start at 10](/documentation/search-tuning/when-a-reranker-is-worth-it/). |
-| Must keep full precision | [Serve Exact Answers from Regulated Data](#serve-exact-answers-from-regulated-data) | **RAM goes to the vectors read first.** The rest of the data sits on disk. |
+| Must keep full precision | [Serve Regulated Data from Full-Precision Vectors](#serve-regulated-data-from-full-precision-vectors) | **RAM goes to the vectors read first.** The rest of the data sits on disk. |
 
 If the candidates already hold the right items, the model stays. [Measure that gap first](/documentation/search-tuning/when-a-reranker-is-worth-it/): score the candidates as if they were perfectly ordered, then compare with today's nDCG@10 (normalized discounted cumulative gain at 10, a standard measure of how well the top 10 are ordered).
 
@@ -111,7 +111,7 @@ Data scientists bring the embeddings, and app engineers bring the trading names,
 
 Store each representation as a named vector, prefetch each one filtered and unfiltered, then [rescore with a larger vector than the prefetch used, or with a multivector](/documentation/tutorials-basics/reranking-hybrid-search/). For the analyst, [BM25 scores each trading name in a list](/documentation/search/text-search/full-text-search/#bm25), and Qdrant ranks the record by its best match.
 
-The rare size reaches page one because its own prefetch kept it among the candidates.
+The rare size reaches page one because the filtered prefetch searches only the matching items, so it's among the candidates Qdrant rescores.
 
 > **Tripadvisor** runs multimodal search across more than a billion pieces of user-generated content about hotels, restaurants, and traveler behavior, in text and images. [Read the Tripadvisor case study](/blog/case-study-tripadvisor/)
 
@@ -135,9 +135,9 @@ The retailer's model scores a short list, and inference spend follows the candid
 >
 > I-chun Han, Lead Machine Learning Engineer, Moonsift
 
-### Serve Exact Answers from Regulated Data
+### Serve Regulated Data from Full-Precision Vectors
 
-Back to the clinician: for a pediatric dose, every reviewer asks for exact results.
+Back to the clinician: for a pediatric dose, every reviewer asks for results from full-precision vectors.
 
 Compliance signs off on the clinician's results, and finance signs off on the RAM bill.
 
