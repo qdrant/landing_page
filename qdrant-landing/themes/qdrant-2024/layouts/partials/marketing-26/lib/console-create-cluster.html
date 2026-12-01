@@ -1,0 +1,275 @@
+{{- /*
+  console-create-cluster: the Cloud Console's create-cluster flow as the kit's product library draws it
+  (product/console/create-cluster.tsx in the shell's flow without a side menu, product/console/shell.tsx), for
+  visuals/console-app.html. Rendered in the form's starting state (data/marketing-26/console.yaml, createStart), so it
+  reads without JS. <qd-console-app> (js/console-app.js) keeps the form's state with the kit's rules and patches it:
+    - data-cc-if="<flag>" hides what the state leaves out (the plan, the provider, the vCPU options the RAM allows);
+    - data-cc-text="<key>" and data-cc-label="<key>" take a computed text, or an aria-label;
+    - data-cc-radio, data-cc-press, data-cc-switch, data-cc-select, data-cc-slider, data-cc-number and data-cc-input
+      are the controls, each naming the state it sets;
+    - the summary's rows (data-cc-summary) are drawn again from the state.
+  It also scrolls the form to Cluster Settings, as the kit's placement opens it (focus: "settings").
+
+  Still, as the kit's screen goes elsewhere on them and this port has no other screen: Cancel in the bar and in the
+  summary, and Create Cluster (the kit goes back to the clusters list). They're drawn as the kit draws them, with
+  aria-disabled. Create Cluster is also disabled, as the kit's, while the name is empty.
+
+  Params:
+    id  string  required, a prefix for the ids in the screen
+*/ -}}
+{{- $d := index hugo.Data "marketing-26" "console" -}}
+{{- $id := .id -}}
+{{- $st := $d.createStart -}}
+{{- $ram := int $st.ram -}}
+{{- $aws := eq $st.provider "aws" -}}
+{{- $hybrid := eq $st.provider "hybrid" -}}
+{{- $base := cond (le $ram 2) 0.5 (math.Max 1 (div (float $ram) 8)) -}}
+{{- $more := ge $ram (int $d.vcpuOptions.moreFrom) -}}
+{{- $gpu := ge $ram (int $d.vcpuOptions.gpuFrom) -}}
+{{- $f := dict
+    "plan-free" (eq $st.plan "free")
+    "plan-dedicated" (eq $st.plan "dedicated")
+    "plan-serverless" (eq $st.plan "serverless")
+    "space" (eq $st.plan "serverless")
+    "cluster" (ne $st.plan "serverless")
+    "dedicated" (eq $st.plan "dedicated")
+    "notFree" (ne $st.plan "free")
+    "aws" $aws
+    "hybrid" $hybrid
+    "notHybrid" (not $hybrid)
+    "provider-aws" $aws
+    "provider-google-cloud" (eq $st.provider "google-cloud")
+    "provider-azure" (eq $st.provider "azure")
+    "moreLocked" (not $more)
+    "moreOpen" $more
+    "gpuLocked" (not $gpu)
+    "gpuOpen" $gpu
+-}}
+{{- $ramSteps := index $d.ramSteps $st.provider -}}
+{{- $diskSteps := slice -}}
+{{- $n := mul $ram 4 -}}
+{{- range seq 30 }}{{ if ge $n (int $d.diskMaxGib) }}{{ break }}{{ end }}{{ $diskSteps = $diskSteps | append $n }}{{ $n = mul $n 2 }}{{ end -}}
+{{- $diskSteps = $diskSteps | append (int $d.diskMaxGib) -}}
+{{- $plan := index (where $d.plans "value" $st.plan) 0 -}}
+{{- $vcpuLabel := cond $aws "vCPU & GPU per Node" "vCPU per Node" -}}
+{{- $vcpuText := printf "%v vCPU" $base -}}
+{{- if eq $st.vcpu "more" }}{{ $vcpuText = printf "%v vCPU" (mul $base 2) }}{{ end -}}
+{{- if eq $st.vcpu "gpu" }}{{ $vcpuText = printf "%v vCPU + GPU" (mul $base 2) }}{{ end -}}
+
+<header class="console-app__topbar">
+  {{ partial "marketing-26/components/logo.html" (dict "height" "24px") }}
+  {{ partial "marketing-26/components/button.html" (dict "label" "Cancel" "variant" "ghost" "size" "sm" "attrs" (dict "aria-disabled" "true" "data-inert" "")) }}
+</header>
+<div class="console-app__scroll" data-cc-scroll>
+  <div class="console-app__create" data-screen="create-cluster">
+    <div class="console-app__create-inner">
+      <h1 class="console-app__heading" data-cc-text="title">{{ index $d.createTitles $st.plan }}</h1>
+      <div class="console-app__create-columns">
+        <div class="console-app__create-form">
+
+          {{- /* The deployment types. */}}
+          <div class="console-app__choices console-app__choices--plans" role="radiogroup" aria-label="Deployment type">
+            {{- range $d.plans }}
+            <button class="console-app__choice console-app__choice--plan" type="button" role="radio" aria-checked="{{ eq .value $st.plan }}" data-cc-radio="plan" data-value="{{ .value }}">
+              <span class="console-app__tile">{{ partial "marketing-26/icon.html" (dict "name" .icon "size" 14) }}</span>
+              <span class="console-app__choice-title">{{ .title }}</span>
+              <span class="console-app__choice-text">{{ .description }}</span>
+            </button>
+            {{- end }}
+          </div>
+
+          {{- /* Cluster Details, or Space Details for a Serverless Space. */}}
+          <section class="console-app__card" aria-labelledby="{{ $id }}-details">
+            <div class="console-app__card-header">
+              <h2 class="console-app__card-title" id="{{ $id }}-details" data-cc-text="detailsTitle">{{ cond (index $f "space") "Space Details" "Cluster Details" }}</h2>
+            </div>
+            <div class="console-app__card-content console-app__pair">
+              <div class="console-app__field">
+                <label class="console-app__label" for="{{ $id }}-name">Name</label>
+                <input class="console-app__input" id="{{ $id }}-name" type="text" value="{{ $st.name }}" autocomplete="off" spellcheck="false" data-cc-input="name" />
+              </div>
+              <div class="console-app__field" data-cc-if="cluster"{{ if not (index $f "cluster") }} hidden{{ end }}>
+                <span class="console-app__label">Cluster Version</span>
+                {{ partial "marketing-26/lib/console-select.html" (dict "id" (printf "%s-version" $id) "label" "Cluster Version" "options" $d.clusterVersions "value" $st.version "name" "version") }}
+              </div>
+              <div class="console-app__field" data-cc-if="space"{{ if not (index $f "space") }} hidden{{ end }}>
+                <span class="console-app__label">Region</span>
+                {{- $spaces := slice }}{{ range $d.serverlessRegions }}{{ $spaces = $spaces | append (dict "value" .code "label" .label) }}{{ end }}
+                {{ partial "marketing-26/lib/console-select.html" (dict "id" (printf "%s-space" $id) "label" "Region" "options" $spaces "value" $st.space "name" "space") }}
+              </div>
+            </div>
+          </section>
+
+          {{- /* Cluster Provider and its regions; not for a Serverless Space. */}}
+          <section class="console-app__card" aria-labelledby="{{ $id }}-provider" data-cc-if="cluster"{{ if not (index $f "cluster") }} hidden{{ end }}>
+            <div class="console-app__card-header">
+              <h2 class="console-app__card-title" id="{{ $id }}-provider">Cluster Provider</h2>
+            </div>
+            <div class="console-app__card-content console-app__stack">
+              <div class="console-app__providers" role="radiogroup" aria-label="Cluster Provider">
+                {{- range $d.providers }}
+                {{- $name := index $d.providerNames . }}
+                <button class="console-app__toggle console-app__provider" type="button" role="radio" aria-checked="{{ eq . $st.provider }}" aria-label="{{ $name }}" title="{{ $name }}" data-cc-radio="provider" data-value="{{ . }}"
+                  {{- if eq . "hybrid" }} data-cc-if="notFree"{{ if not (index $f "notFree") }} hidden{{ end }}{{ end }}>
+                  {{- if eq . "hybrid" -}}
+                    {{ partial "marketing-26/icon.html" (dict "name" "cloud-sync" "size" 20 "class" "console-app__hybrid-icon") }}
+                  {{- else -}}
+                    {{ partial "marketing-26/lib/console-logo.html" (dict "provider" .) }}
+                  {{- end -}}
+                </button>
+                {{- end }}
+              </div>
+              <div class="console-app__regions">
+                <h3 class="console-app__card-title" data-cc-text="regionTitle">{{ cond $hybrid "Hybrid Cloud Environment" "Region" }}</h3>
+                {{- range $provider, $groups := $d.regions }}
+                <div class="console-app__region-groups" data-cc-if="provider-{{ $provider }}"{{ if not (index $f (printf "provider-%s" $provider)) }} hidden{{ end }}>
+                  {{- range $groups }}
+                  <div class="console-app__region-group">
+                    <span class="console-app__region-name">{{ .name }}</span>
+                    <div class="console-app__region-options">
+                      {{- range .options }}
+                      <button class="button console-app__toggle" data-variant="outline" data-size="sm" type="button" title="{{ .code }}" aria-pressed="{{ and (eq $provider $st.provider) (eq .code $st.region) }}" data-cc-press="region" data-value="{{ .code }}"><span>{{ .label }}</span></button>
+                      {{- end }}
+                    </div>
+                  </div>
+                  {{- end }}
+                </div>
+                {{- end }}
+                <div data-cc-if="hybrid"{{ if not $hybrid }} hidden{{ end }}>
+                  {{- $mark := printf `<span class="console-app__k8s" aria-hidden="true">%s</span>` (partial "marketing-26/icon.html" (dict "name" "ship-wheel" "size" 14)) }}
+                  {{ partial "marketing-26/lib/console-select.html" (dict "id" (printf "%s-environment" $id) "label" "Hybrid Cloud Environment" "options" (slice (dict "value" $d.hybridEnvironment "label" $d.hybridEnvironment)) "value" $d.hybridEnvironment "class" "console-app__select--environment" "mark" $mark) }}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {{- /* Cluster Settings; a Dedicated Cluster's only. The placement opens here. */}}
+          <section class="console-app__card" aria-labelledby="{{ $id }}-settings" data-anchor="settings" data-cc-if="dedicated"{{ if not (index $f "dedicated") }} hidden{{ end }}>
+            <div class="console-app__card-header">
+              <h2 class="console-app__card-title" id="{{ $id }}-settings">Cluster Settings</h2>
+            </div>
+            <div class="console-app__card-content console-app__stack">
+              <div class="console-app__pair console-app__pair--wide">
+                <div class="console-app__field">
+                  <span class="console-app__label">High Availability{{ partial "marketing-26/icon.html" (dict "name" "info" "size" 14) }}</span>
+                  <div class="console-app__switch-row">
+                    <button class="console-app__switch" type="button" role="switch" aria-checked="{{ $st.ha }}" aria-label="High Availability" data-cc-switch="ha"><span class="console-app__switch-thumb"></span></button>
+                    <span class="console-app__switch-state" data-cc-text="ha">{{ cond $st.ha "On" "Off" }}</span>
+                    <span class="console-app__muted">Enable zero-downtime upgrades.</span>
+                  </div>
+                </div>
+                <div class="console-app__field">
+                  <span class="console-app__label">Nodes{{ partial "marketing-26/icon.html" (dict "name" "info" "size" 14) }}</span>
+                  {{- $nodes := slice }}{{ range $d.nodeCounts }}{{ $nodes = $nodes | append (dict "value" . "label" .) }}{{ end }}
+                  {{ partial "marketing-26/lib/console-select.html" (dict "id" (printf "%s-nodes" $id) "label" "Nodes" "options" $nodes "value" $st.nodes "name" "nodes") }}
+                </div>
+              </div>
+
+              {{ partial "inline/marketing-26/console-step-slider.html" (dict "id" (printf "%s-ram" $id) "label" "RAM per Node" "name" "ram" "steps" $ramSteps "marks" $ramSteps "value" $ram) }}
+
+              <div class="console-app__field">
+                <span class="console-app__label"><span data-cc-text="vcpuLabel">{{ $vcpuLabel }}</span>{{ partial "marketing-26/icon.html" (dict "name" "info" "size" 14) }}</span>
+                <div class="console-app__choices" role="radiogroup" aria-label="{{ $vcpuLabel }}" data-cc-label="vcpuLabel">
+                  <button class="console-app__choice" type="button" role="radio" aria-checked="{{ eq $st.vcpu "base" }}" data-cc-radio="vcpu" data-value="base">
+                    <span class="console-app__choice-value" data-cc-text="vcpuBase">{{ $base }} vCPU</span>
+                    <span class="console-app__choice-text">{{ $d.vcpuOptions.base }}</span>
+                  </button>
+                  <button class="console-app__choice" type="button" role="radio" aria-checked="{{ eq $st.vcpu "more" }}" data-cc-radio="vcpu" data-value="more" data-cc-disabled="moreLocked"{{ if not $more }} aria-disabled="true"{{ end }}>
+                    <span class="console-app__choice-value" data-cc-text="vcpuMore">{{ cond $more (printf "%v vCPU" (mul $base 2)) "More vCPU" }}</span>
+                    <span class="console-app__choice-text" data-cc-text="vcpuMoreText">{{ cond $more $d.vcpuOptions.more $d.vcpuOptions.base }}</span>
+                    <span class="console-app__choice-note" data-cc-if="moreLocked"{{ if $more }} hidden{{ end }}>Requires at least {{ $d.vcpuOptions.moreFrom }} GiB RAM per node</span>
+                  </button>
+                  <button class="console-app__choice" type="button" role="radio" aria-checked="{{ eq $st.vcpu "gpu" }}" data-cc-radio="vcpu" data-value="gpu" data-cc-disabled="gpuLocked"{{ if not $gpu }} aria-disabled="true"{{ end }} data-cc-if="aws"{{ if not $aws }} hidden{{ end }}>
+                    <span class="console-app__choice-value" data-cc-text="vcpuGpu">{{ cond $gpu (printf "%v vCPU + GPU" (mul $base 2)) "More vCPU + GPU" }}</span>
+                    <span class="console-app__choice-text">{{ $d.vcpuOptions.gpu }}</span>
+                    <span class="console-app__choice-note" data-cc-if="gpuLocked"{{ if $gpu }} hidden{{ end }}>Requires at least {{ $d.vcpuOptions.gpuFrom }} GiB RAM per node</span>
+                  </button>
+                </div>
+              </div>
+
+              {{ partial "inline/marketing-26/console-step-slider.html" (dict "id" (printf "%s-disk" $id) "label" "Disk Space per Node" "name" "disk" "steps" $diskSteps "marks" (slice (index $diskSteps 0) (int $d.diskMaxGib)) "value" (int $st.disk)) }}
+
+              <div class="console-app__field" data-cc-if="aws"{{ if not $aws }} hidden{{ end }}>
+                <span class="console-app__label">Disk Speed</span>
+                <div class="console-app__choices" role="radiogroup" aria-label="Disk Speed">
+                  {{- range $d.diskTiers }}
+                  <button class="console-app__choice" type="button" role="radio" aria-checked="{{ eq .value $st.tier }}" data-cc-radio="tier" data-value="{{ .value }}">
+                    <span class="console-app__choice-value">{{ .value }}</span>
+                    <span class="console-app__choice-text">{{ .description }}</span>
+                    <span class="console-app__choice-text">{{ .speed }}</span>
+                  </button>
+                  {{- end }}
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        {{- /* The summary, which follows every control. */}}
+        <div class="console-app__create-aside">
+          <section class="console-app__card console-app__summary" aria-labelledby="{{ $id }}-summary">
+            <div class="console-app__card-header console-app__summary-header">
+              <span class="console-app__tile console-app__tile--text">
+                {{- range $d.plans }}
+                <span data-cc-if="plan-{{ .value }}"{{ if ne .value $st.plan }} hidden{{ end }}>{{ partial "marketing-26/icon.html" (dict "name" .icon "size" 14) }}</span>
+                {{- end -}}
+              </span>
+              <h2 class="console-app__card-title console-app__summary-title" id="{{ $id }}-summary" data-cc-text="summaryTitle">{{ cond (and (eq $st.plan "dedicated") $hybrid) "Hybrid Cluster" $plan.title }}</h2>
+            </div>
+            <div class="console-app__card-content console-app__summary-content">
+              {{- /* The starting state's rows: a Dedicated Cluster's. js/console-app.js draws every plan's. */}}
+              <dl class="console-app__summary-rows" data-cc-summary aria-live="polite">
+                {{- if not $hybrid }}
+                <div><dt>Region</dt><dd><span class="console-app__summary-region">{{ partial "marketing-26/lib/console-logo.html" (dict "provider" $st.provider) }}{{ $st.region }}</span></dd></div>
+                {{- end }}
+                <div><dt>Nodes</dt><dd>{{ $st.nodes }}</dd></div>
+                <div><dt>High Availability</dt><dd>{{ cond $st.ha "Yes" "No" }}</dd></div>
+                <div><dt>RAM</dt><dd>{{ partial "inline/marketing-26/console-gib.html" $ram }}</dd></div>
+                <div><dt>vCPUs</dt><dd>{{ $vcpuText }}</dd></div>
+                <div><dt>{{ cond $aws (printf "Disk Space (%s)" $st.tier) "Disk Space" }}</dt><dd>{{ partial "inline/marketing-26/console-gib.html" (int $st.disk) }}</dd></div>
+              </dl>
+              <p class="console-app__muted" data-cc-if="space"{{ if not (index $f "space") }} hidden{{ end }}>{{ $d.serverlessNote }}</p>
+            </div>
+            <div class="console-app__card-footer">
+              {{ partial "marketing-26/components/button.html" (dict "label" "Cancel" "variant" "outline" "size" "sm" "attrs" (dict "aria-disabled" "true" "data-inert" "")) }}
+              <button class="button console-app__create-button" data-variant="primary" data-size="sm" type="button" aria-disabled="true" data-inert data-cc-create><span data-cc-text="createLabel">{{ cond (eq $st.plan "serverless") "Create Space" "Create Cluster" }}</span></button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{- define "_partials/inline/marketing-26/console-gib.html" -}}
+  {{- $n := int . -}}
+  {{- if ge $n 1024 -}}
+    {{- printf "%s TiB" (strings.TrimSuffix ".0" (printf "%.1f" (div (float $n) 1024))) -}}
+  {{- else -}}
+    {{- printf "%d GiB" $n -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* A slider over steps, as the kit's StepSlider: the slider with its marks (the current one in the text color;
+       between the ends only from 36rem), and the value in a box beside it, in GiB. */ -}}
+{{- define "_partials/inline/marketing-26/console-step-slider.html" -}}
+  {{- $index := 0 -}}
+  {{- range $i, $s := .steps }}{{ if eq $s $.value }}{{ $index = $i }}{{ end }}{{ end -}}
+  <div class="console-app__field">
+    <span class="console-app__label">{{ .label }}{{ partial "marketing-26/icon.html" (dict "name" "info" "size" 14) }}</span>
+    <div class="console-app__step-slider">
+      <div class="console-app__slider-column">
+        <input class="console-app__slider" type="range" min="0" max="{{ sub (len .steps) 1 }}" step="1" value="{{ $index }}" aria-label="{{ .label }}" aria-valuetext="{{ partial "inline/marketing-26/console-gib.html" .value }}" data-cc-slider="{{ .name }}" style="--console-slider-fill: {{ div (mul 100.0 $index) (math.Max 1 (sub (len .steps) 1)) }}%" />
+        <div class="console-app__marks" data-cc-marks="{{ .name }}">
+          {{- range .marks }}
+          <span{{ if eq . $.value }} data-current{{ end }}>{{ partial "inline/marketing-26/console-gib.html" . }}</span>
+          {{- end -}}
+        </div>
+      </div>
+      <div class="console-app__input-group">
+        <input class="console-app__input-group-input" id="{{ .id }}" type="text" inputmode="numeric" value="{{ .value }}" aria-label="{{ .label }}, in GiB" autocomplete="off" data-cc-number="{{ .name }}" />
+        <span class="console-app__input-group-addon" aria-hidden="true">GiB</span>
+      </div>
+    </div>
+  </div>
+{{- end -}}

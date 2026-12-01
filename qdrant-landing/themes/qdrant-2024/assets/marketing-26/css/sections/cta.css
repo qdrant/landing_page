@@ -40,8 +40,10 @@
     justify-content: space-between;
   }
 
+  /* The band's text takes the room it needs (the kit sets no width on it). */
   & .cta__text {
     gap: var(--qd-spacing-4);
+    max-inline-size: none;
   }
 }
 

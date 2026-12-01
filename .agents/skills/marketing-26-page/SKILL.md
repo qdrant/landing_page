@@ -44,7 +44,7 @@ Under `qdrant-landing/themes/qdrant-2024/` unless the path says otherwise:
 | Markdown output | `qdrant-landing/layouts/marketing-26/single.markdown.md` and `qdrant-landing/layouts/partials/marketing-26/sections/<name>.md` |
 | Navbar and footer data | `qdrant-landing/data/marketing-26/site.yaml` |
 | Catalog | `layouts/marketing-26/catalog/single.html`, at `/marketing-26/catalog/`, built only with `HUGO_PARAMS_CATALOG=true hugo serve`, never in production (`qdrant-landing/content/marketing-26/_content.gotmpl`) |
-| Preview pages | Every new page is built first at `/marketing-26/<name>/`, with the catalog only: add its name to the list in `_content.gotmpl` and its front matter to `data/marketing-26/<name>.yaml`; it is `noindex` and outside the sitemap. So far `home`, `resilience`, `blog`, `qdrant-vector-database` (the kit's Vector Search Engine page), and every published blog post at `/marketing-26/blog/<slug>/`, built from the post's own file (its front matter as params, its Markdown as the page's content), since a content adapter cannot read other pages. A page that paginates (the blog) is added as a section, since Hugo paginates only list pages. The real URLs keep the old design until all new pages move there together, in one change: each front matter then goes into a content file at the real URL, with `type: marketing-26/<section>` and its `cascade` |
+| Preview pages | Every new page is built first at `/marketing-26/<name>/`, with the catalog only: add its name to the list in `_content.gotmpl` and its front matter to `data/marketing-26/<name>.yaml`; it is `noindex` and outside the sitemap. So far `home`, `resilience`, `blog`, `qdrant-vector-database` (the kit's Vector Search Engine page), `cloud` (Managed Cloud), and every published blog post at `/marketing-26/blog/<slug>/`, built from the post's own file (its front matter as params, its Markdown as the page's content), since a content adapter cannot read other pages. A page that paginates (the blog) is added as a section, since Hugo paginates only list pages. The real URLs keep the old design until all new pages move there together, in one change: each front matter then goes into a content file at the real URL, with `type: marketing-26/<section>` and its `cascade` |
 
 ## Steps
 
@@ -145,3 +145,11 @@ automation/check-marketing-26.sh       # lint, budgets, template rules
 Then screenshot the page at 1440px and 390px, in both themes, next to the
 Studio's version. If a script does not exist yet, say so instead of skipping
 it. Report what you ran and the result.
+
+## Copying a kit page's content word for word
+
+A long page's copy is safest generated, not retyped: copy the kit's `web/content/<page>.ts` (and the shared files it
+draws from, such as `conversion.ts` or `platform.ts`) to a temporary folder, import them with Node (24+ strips the
+types, but not under `node_modules`), write the exports as JSON, and turn that into the page's
+`data/marketing-26/<name>.yaml`, converting the kit's PascalCase icon names to Lucide's kebab case. Say in the
+file's comment which kit files it came from. `data/marketing-26/cloud.yaml` was made this way.

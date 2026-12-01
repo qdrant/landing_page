@@ -163,3 +163,27 @@
       </div>
     </div>
   </section>
+
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-code-tabs">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-code-tabs" class="catalog__heading">Code tabs</h2>
+      <div class="catalog__plate web-tray catalog__fit"><div class="web-plate catalog__fit-plate">
+        {{ partial "marketing-26/components/code-tabs.html" (dict "page" . "width" "552px" "tabs" (slice
+            (dict "label" "Python" "language" "python" "code" "from qdrant_client import QdrantClient\n\nclient = QdrantClient(url=\"http://localhost:6333\")\nclient.get_collections()")
+            (dict "label" "TypeScript" "language" "typescript" "code" "import { QdrantClient } from \"@qdrant/js-client-rest\";\n\nconst client = new QdrantClient({ url: \"http://localhost:6333\" });\nawait client.getCollections();")
+            (dict "label" "curl" "language" "shell" "code" "curl -sS http://localhost:6333/collections"))) }}
+      </div></div>
+    </div>
+  </section>
+
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-product">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-product" class="catalog__heading">Product screens in a browser window</h2>
+      <p class="text-small catalog__unported">The kit's product app (React there), ported by hand: interactive within each screen; links to other screens are inert.</p>
+      {{ partial "marketing-26/visuals/web-ui.html" (dict "page" .) }}
+      {{ partial "marketing-26/visuals/console-app.html" (dict "page" . "screen" "create-cluster") }}
+      {{ partial "marketing-26/visuals/console-app.html" (dict "page" . "screen" "metrics") }}
+    </div>
+  </section>

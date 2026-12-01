@@ -79,6 +79,7 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `lib/section-patterns.html` | A section's background patterns as its first layer (the kit's Section `pattern`); ported: `space` (`patterns/space.html`, `js/space.js`, the kit's file imported unmodified) |
 | `visuals/web-ui.html`, `lib/browser-window.html` | The Qdrant Web UI (`<qd-web-ui>`, `js/web-ui.js`) in the kit's plate browser window (`<qd-browser-window>`: scaled to fit, hugging the screen, faded when cut). A hand port of the kit's `product/web-ui` (React there), data in `data/marketing-26/web-ui.yaml`: update it by hand when the kit's product app changes. The kit's rule is that product screens are the whole app in a browser window |
 | `visuals/deployment-options.html` | Where each deployment runs (the kit's DeploymentOptions, HTML in the scene's colors), ported by hand |
+| `visuals/console-app.html` | Cloud Console screens in the browser window (`<qd-console-app>`, `js/console-app.js`): `create-cluster` (settings and summary, with the kit's form rules) and `metrics` (charts drawn at build time, hover and keyboard readout). A hand port of the kit's `product/console`, data in `data/marketing-26/console.yaml`; links to other screens are inert. The older static `console-*.html` visuals still serve the Resilience preview |
 | `visuals/vector-planet.html` | The Home hero's planet (the kit's `VectorPlanet`, drawn by `js/diagrams.js`), sized to reach past its column from lg |
 | `patterns/pixel-drift.html` | The kit's Pixel drift (an exploration), filling a parent the caller positions; the bento's tall tile |
 | `sections/navbar.html`, `sections/footer.html` | Rendered by the baseof; data in `data/marketing-26/site.yaml` |
@@ -87,8 +88,8 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `sections/feature-rows.html` | Alternating rows with framed visuals and an optional card pattern |
 | `sections/anchor-nav.html` | Sticky in-page tabs with scroll-spy (`js/anchor-nav.js`) |
 | `sections/comparison-table.html` | `plans`, `versus`, `matrix` |
-| `sections/case-studies.html` | `cards`, `featured` |
-| `sections/faq.html` | `narrow`, `split`, on `<details>` |
+| `sections/case-studies.html` | `cards` (a customer logo instead of the name with `logo`), `featured` |
+| `sections/faq.html` | `narrow`, `split`, `categories` (tab pills per category, `js/tabs.js`), on `<details>` (`lib/faq-questions.html`) |
 | `sections/cta.html` | `centered`, `panel`, `band` |
 | `sections/logo-cloud.html` | `row`, `grid` |
 | `sections/stats.html` | `cells`, `cards` |
@@ -99,6 +100,8 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `layouts/marketing-26/_markup/render-codeblock.html` | Code fences on marketing-26 pages: the kit's tokenizer for its languages, Hugo's highlighter mapped to the same roles for the rest |
 | `layouts/marketing-26/_shortcodes/quote.html` | The `quote` shortcode on marketing-26 pages, as the kit's Prose quote |
 | `lib/preview-href.html` | On a preview page, a page's preview URL (so previews link to each other) |
+| `sections/group.html` | Sections kept in one element, so a sticky one (the anchor nav) sticks only while the group is on screen; its Markdown renders its children |
+| `components/code-tabs.html`, `visuals/code-tabs.html` | The same code in several forms, tab pills in the code panel's bar (the kit's `CodeTabs`) |
 | `sections/blog-grid.html` | The site's own posts from a content section, selected as the live blog selects them: `featured`, `grid` (paginated) |
 
 Every section also has a Markdown partial in
