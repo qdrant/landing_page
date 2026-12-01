@@ -27,15 +27,11 @@ Self-hosting keeps vector data in your environment, and your team runs every par
 
 Your team runs the cluster underneath: Kubernetes, nodes, storage, networking, and recovery for the cluster itself. Qdrant receives telemetry, metrics, and status information, listed item by item in the telemetry section. The vectors, payloads, keys, backups, and logs stay in your cluster ([Hybrid Cloud](/documentation/hybrid-cloud/)).
 
-![Qdrant's components run in one namespace inside your Kubernetes cluster and connect outbound on port 443 to Qdrant Cloud, while your team runs the nodes, storage, and networking underneath](/blog/vector-search-in-your-kubernetes/who-runs-what.svg)
-
-*Qdrant's components work inside one namespace, and everything beneath it stays with your team.*
-
 BYOC settles where the data lives, and it makes your team the operator. The rest of this post sets out the work job by job, with your team's part beside Qdrant's.
 
 ## Choose Hybrid Cloud When Your Team Already Runs Kubernetes
 
-The table compares where each deployment runs and who does the work underneath it.
+Qdrant's components work inside one namespace, and everything beneath it stays with your team. How much sits beneath it depends on the deployment you choose. This table compares where each deployment runs and who does the work underneath it:
 
 | | Managed Cloud | Hybrid Cloud (BYOC) | Private Cloud |
 |---|---|---|---|
