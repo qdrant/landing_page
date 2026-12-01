@@ -9,9 +9,9 @@ cannot land in one part and silently miss the other.
 | `analytics.js` | Entry point. Persists UTM parameters, adds them to Cloud links, and wires OneTrust consent changes to Segment. |
 | `google-setup.js` | Stores the GA measurement ID in a cookie. Built with the ID as a Hugo `@params` value. |
 | `segment-helpers.js` | Segment page views, interaction events, click, scroll-depth, and section-view tracking. |
-| `onetrust-helpers.js` | Reads OneTrust consent groups and carries them to Cloud links. Shortens the cookie banner button labels on phones. |
+| `onetrust-helpers.js` | Reads OneTrust consent groups and carries them to Cloud links. Shortens the cookie banner button labels below desktop width. |
 | `tracking-helpers.js` | Cookie, UTM, GA4, and cross-site anonymous ID helpers. |
-| `onetrust-banner.scss` | Site-side style overrides for the OneTrust cookie banner (compact phone layout). Loaded by `common/analytics/head.html`. See [The cookie banner](#the-cookie-banner-is-configured-in-two-places). |
+| `onetrust-banner.scss` | Site-side style overrides for the OneTrust cookie banner (compact layout below desktop width). Loaded by `common/analytics/head.html`. See [The cookie banner](#the-cookie-banner-is-configured-in-two-places). |
 
 The inline third-party snippets live in two partials:
 
@@ -46,13 +46,14 @@ button labels, which buttons appear, colors, and the "Banner Custom CSS" field
 own banner: Europe (GDPR), The USA, Global, Opt-in countries, and Opt-out
 countries. The USA and Global banners have no Reject button.
 
-**Overridden here, on phones only (`max-width: 425px`, OneTrust's own phone
-breakpoint):**
+**Overridden here, below desktop width only (`max-width: 896px`; OneTrust's
+desktop layout starts at 897px). This replaces both OneTrust's phone layout (up to
+425px) and its tablet layout (426px to 896px), which stack or wrap the buttons:**
 
 | Override | Where | Depends on in OneTrust |
 |---|---|---|
-| Compact layout: one row of buttons, smaller title and text, tighter spacing | `onetrust-banner.scss` | The element ids `#onetrust-banner-sdk`, `#onetrust-policy`, `#onetrust-policy-title`, `#onetrust-policy-text`, `#onetrust-button-group-parent`, `#onetrust-button-group`, and the three button ids. Rules in Banner Custom CSS for these elements on phones are outranked by ours |
-| Button labels "Settings", "Reject", "Accept" | `SHORT_BANNER_LABELS` in `onetrust-helpers.js`, called on `onetrust_loaded` from `analytics.js` | The button ids. A label renamed in the admin still shows the short label on phones. English only: the banner has no other language today |
+| Compact layout: one row of buttons, smaller title and text, tighter spacing | `onetrust-banner.scss` | The element ids `#onetrust-banner-sdk`, `#onetrust-policy`, `#onetrust-policy-title`, `#onetrust-policy-text`, `#onetrust-group-container`, `#onetrust-button-group-parent`, `#onetrust-button-group`, the three button ids, and the `.ot-sdk-container` grid class. Rules in Banner Custom CSS for these elements below 897px are outranked by ours. If OneTrust moves its desktop breakpoint, change ours with it |
+| Button labels "Settings", "Reject", "Accept" | `SHORT_BANNER_LABELS` in `onetrust-helpers.js`, called on `onetrust_loaded` from `analytics.js` | The button ids. A label renamed in the admin still shows the short label below 897px. English only: the banner has no other language today |
 
 Things that follow from this split:
 

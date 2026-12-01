@@ -105,7 +105,7 @@ ship without tracking or consent.
 
 The OneTrust cookie banner is configured in two places: the OneTrust admin
 (text, labels, regions, Banner Custom CSS) and this repository, which overrides
-its phone layout and button labels. Before changing either, or when the banner
+its layout and button labels below desktop width. Before changing either, or when the banner
 looks inconsistent, read "The cookie banner is configured in two places" in
 `assets/lib/analytics/README.md`. It lists every override, what in OneTrust it
 depends on, and how to read the published OneTrust settings without admin access.

@@ -1,4 +1,4 @@
-// Compact OneTrust cookie banner on phones.
+// Compact OneTrust cookie banner on phones and tablets.
 //
 // The banner is not an iframe: OneTrust renders #onetrust-banner-sdk inside
 // #onetrust-consent-sdk in our <body> and appends its own <style id="onetrust-style">
@@ -7,15 +7,32 @@
 // with both ids plus the element id: three ids outrank the OneTrust rules (at most
 // two ids). Do not drop the #onetrust-consent-sdk prefix.
 //
-// 425px is OneTrust's own phone breakpoint; tablet and desktop stay as configured
-// in OneTrust.
+// 896px is where OneTrust's desktop layout starts (it switches at 897px). Below it,
+// OneTrust has a phone layout (up to 425px) and a tablet one (426px to 896px) that
+// stacks or wraps the buttons, so the compact layout covers both. Desktop stays as
+// configured in OneTrust.
 //
 // Keep in sync with the OneTrust admin settings: see "The cookie banner is
 // configured in two places" in README.md.
 
 $banner: '#onetrust-consent-sdk #onetrust-banner-sdk';
 
-@media only screen and (max-width: 425px) {
+@media only screen and (max-width: 896px) {
+  // OneTrust's grid narrows the container above 550px and the text column to
+  // 95% in its tablet range; one full-width column with 20px sides instead.
+  #{$banner} .ot-sdk-container {
+    width: 100%;
+    padding: 0 20px;
+  }
+
+  #{$banner} #onetrust-group-container,
+  #{$banner} #onetrust-button-group-parent {
+    float: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
   #{$banner} #onetrust-policy {
     margin: 16px 0 14px;
   }
@@ -34,22 +51,18 @@ $banner: '#onetrust-consent-sdk #onetrust-banner-sdk';
     line-height: 17px;
   }
 
-  #{$banner} #onetrust-button-group-parent {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-  }
-
   // One row instead of three full-width stacked buttons.
   #{$banner} #onetrust-button-group {
     display: flex;
     flex-direction: row;
+    justify-content: flex-start;
     gap: 12px;
     width: 100%;
     margin: 0;
     padding: 0 0 16px;
   }
 
+  // Buttons share the row on phones and stop growing at 200px on wider screens.
   // Labels may wrap to two lines if they are too long for one row.
   #{$banner} #onetrust-pc-btn-handler,
   #{$banner} #onetrust-reject-all-handler,
@@ -57,6 +70,7 @@ $banner: '#onetrust-consent-sdk #onetrust-banner-sdk';
     flex: 1 1 auto;
     width: auto;
     min-width: 0;
+    max-width: 200px;
     height: auto;
     min-height: 36px;
     margin: 0;
