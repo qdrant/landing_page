@@ -153,6 +153,7 @@ Every pattern trades something. Lead with rescoring when storage allows, and use
 | External reranker | A model you pick | Inference on every query: latency and GPU. Price it as searches × candidates × cost per candidate |
 | Fusion ([RRF or DBSF](/documentation/search-tuning/how-to-tune-hybrid-search/)) | The lightest option, all in Qdrant | Ranks on positions or scores alone, so a model that reads the text can rank higher. Make [tuned fusion the bar a reranker has to clear](/documentation/search-tuning/when-a-reranker-is-worth-it/) on your queries |
 | Any of them, moved into the query | Extra engines and merge code leave the query path | A saving: each engine's monthly license and hosting bill, plus engineer hours per month × loaded hourly rate |
+| Any of them, wherever your security team approves | [Qdrant Cloud](/documentation/cloud/getting-started/) with role-based access control, [Hybrid Cloud](/documentation/hybrid-cloud) in your own Kubernetes cluster, or [Private Cloud](/documentation/cloud-security), fully air-gapped | Covered by Qdrant's [SOC 2 Type II and HIPAA](/blog/soc-2-type-ii-hipaa/) certifications, with reports in the Trust Center |
 
 Find yours by experiment. Plan three to five days (a coding agent can run the loop for you): sample 100,000 to 1,000,000 points with labeled queries, write your targets down first, and validate on held-out queries. The [search-tuning guides](/documentation/search-tuning/how-to-tune-hybrid-search/) walk through each step.
 
