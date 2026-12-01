@@ -186,14 +186,7 @@ sections:
 
   case-studies:
     cards:
-      entry:
-        section: case-studies
-        layout: cards
-        header: { kicker: Case studies, title: Result cards }
-        items:
-          - { company: Company One, metric: 10x, metricLabel: A figure the site states, text: The line the figure comes from., link: { label: Read the case study, href: "#" }, category: Category, detail: Detail }
-          - { company: Company Two, metric: 40%, metricLabel: A figure the site states, text: The line the figure comes from., link: { label: Read the case study, href: "#" } }
-          - { company: Company Three, metric: 3M, metricLabel: A figure the site states, text: The line the figure comes from., link: { label: Read the case study, href: "#" } }
+      from: { page: cloud, index: 3, section: case-studies }
     featured:
       from: { page: resilience, index: 7, section: case-studies }
 
@@ -249,6 +242,8 @@ sections:
           - { question: Another question with an answer?, answer: Another answer. }
     split:
       from: { page: resilience, index: 8, section: faq }
+    categories:
+      from: { page: cloud, index: 9, section: faq }
 
   cta:
     centered:

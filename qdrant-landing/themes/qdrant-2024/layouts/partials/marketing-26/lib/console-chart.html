@@ -1,0 +1,75 @@
+{{- /*
+  console-chart: an area chart in the Console port's Metrics tab (lib/console-metrics.html), as the kit's AreaChart
+  (product/console/metrics.tsx): a week of one resource in a 1000 by 190 SVG, its axis named on both sides, its
+  ticks, every other day, and each series as an area under a 2px line, in the palette's chart colors. The paths are
+  computed here. <qd-console-app> (js/console-app.js) reads every series at the pointer (a dashed line, a dot per
+  series, and a tooltip with the moment and the values), and a legend item hides or shows its series. The series'
+  points are in data-points, for the hover.
+
+  Params:
+    chart  map    required, { axis, unit, max, ticks, series: [{ name, tone, points }] }
+    days   slice  required, the day labels (data/marketing-26/console.yaml, metricsDays)
+*/ -}}
+{{- $c := .chart -}}
+{{- $W := 1000.0 }}{{ $H := 190.0 }}{{ $L := 84.0 }}{{ $R := 84.0 }}{{ $T := 10.0 }}{{ $B := 34.0 -}}
+{{- $pw := sub (sub $W $L) $R }}{{ $ph := sub (sub $H $T) $B -}}
+{{- $max := float $c.max -}}
+{{- $days := len .days -}}
+{{- $names := slice }}{{ range $c.series }}{{ $names = $names | append .name }}{{ end -}}
+<section class="console-app__card" aria-label="{{ $c.axis }}">
+  <div class="console-app__card-content console-app__chart" data-cc-chart data-max="{{ $c.max }}" data-unit="{{ $c.unit }}">
+    <div class="console-app__chart-plot">
+      <svg class="console-app__chart-svg" viewBox="0 0 1000 190" role="img" aria-label="{{ $c.axis }} over the week: {{ delimit $names ", " }}">
+        <g class="console-app__chart-text">
+          <text class="console-app__chart-axis" transform="translate(16,{{ add $T (div $ph 2) }}) rotate(-90)" text-anchor="middle">{{ $c.axis }}</text>
+          <text class="console-app__chart-axis" transform="translate({{ sub $W 16 }},{{ add $T (div $ph 2) }}) rotate(90)" text-anchor="middle">{{ $c.axis }}</text>
+          {{- $last := sub (len $c.ticks) 1 }}
+          {{- range $i, $t := $c.ticks }}
+          {{- $ty := add (sub (add $T $ph) (mul (div (float $i) $last) $ph)) 4 }}
+          <text x="{{ sub $L 12 }}" y="{{ $ty }}" text-anchor="end">{{ $t }}</text>
+          <text x="{{ add (sub $W $R) 12 }}" y="{{ $ty }}">{{ $t }}</text>
+          {{- end }}
+          {{- range $i, $day := .days }}{{ if eq (mod $i 2) 0 }}
+          <text x="{{ add (add $L (mul (div (float $i) $days) $pw)) 4 | printf "%.1f" }}" y="{{ sub $H 8 }}" text-anchor="middle">{{ $day }}</text>
+          {{- end }}{{ end }}
+        </g>
+        <g class="console-app__chart-grid">
+          <line x1="{{ $L }}" x2="{{ $L }}" y1="{{ $T }}" y2="{{ add $T $ph }}" />
+          <line x1="{{ sub $W $R }}" x2="{{ sub $W $R }}" y1="{{ $T }}" y2="{{ add $T $ph }}" />
+          <line x1="{{ $L }}" x2="{{ sub $W $R }}" y1="{{ add $T $ph }}" y2="{{ add $T $ph }}" />
+          {{- range $i, $day := .days }}
+          {{- $x := add $L (mul (div (float $i) $days) $pw) | printf "%.1f" }}
+          <line x1="{{ $x }}" x2="{{ $x }}" y1="{{ add $T $ph }}" y2="{{ add (add $T $ph) 5 }}" />
+          {{- end }}
+        </g>
+        {{- range $c.series }}
+        {{- $parts := slice }}
+        {{- range $i, $p := .points }}
+          {{- $px := add $L (mul (float (index $p 0)) $pw) }}
+          {{- $py := sub (add $T $ph) (mul (div (float (index $p 1)) $max) $ph) }}
+          {{- $parts = $parts | append (printf "%s%.1f,%.1f" (cond (eq $i 0) "M" "L") $px $py) }}
+        {{- end }}
+        {{- $line := delimit $parts " " }}
+        <g class="console-app__chart-series" data-tone="{{ .tone }}" data-series="{{ .name }}" data-points="{{ jsonify .points }}">
+          <path class="console-app__chart-area" d="{{ $line }} L{{ add $L $pw }},{{ add $T $ph }} L{{ $L }},{{ add $T $ph }} Z" />
+          <path class="console-app__chart-line" d="{{ $line }}" />
+        </g>
+        {{- end }}
+        <g class="console-app__chart-hover" data-cc-hover hidden>
+          <line class="console-app__chart-cursor" x1="0" x2="0" y1="{{ $T }}" y2="{{ add $T $ph }}" />
+        </g>
+        <rect class="console-app__chart-target" x="{{ $L }}" y="{{ $T }}" width="{{ $pw }}" height="{{ $ph }}" fill="transparent" data-cc-target />
+      </svg>
+      <div class="console-app__chart-tooltip" data-cc-tooltip hidden></div>
+    </div>
+    <ul class="console-app__legend">
+      {{- range (collections.Reverse $c.series) }}
+      <li>
+        <button class="console-app__legend-button" type="button" aria-pressed="true" data-cc-legend="{{ .name }}">
+          <span class="console-app__legend-dot" data-tone="{{ .tone }}" aria-hidden="true"></span>{{ .name }}
+        </button>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

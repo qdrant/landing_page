@@ -118,10 +118,13 @@
   flex-direction: column;
   gap: var(--qd-spacing-4);
 }
+/* The figure in the sans, like a heading: a figure like "7x Faster" carries words (the kit's text-4xl, medium). */
 .case-studies__metric-value {
   color: var(--foreground);
-  font-family: var(--qd-font-family-mono);
+  font-family: var(--qd-font-family-display);
   font-size: 2.25rem;
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 2.5rem; /* the kit's text-4xl sets it */
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
 }
@@ -136,11 +139,19 @@
   border-block-start: 1px solid var(--web-line);
   font-family: var(--qd-font-family-mono);
   font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
   text-transform: uppercase;
 }
 .case-studies__category {
   color: var(--foreground);
 }
 .case-studies__detail {
+  color: var(--muted-foreground);
+}
+
+/* A result card's customer logo, in one color, instead of the name (the kit, 2026-11-26): 28px tall, up to 144px wide. */
+.case-studies__card-logo {
+  align-self: flex-start;
+  max-inline-size: 144px;
   color: var(--muted-foreground);
 }

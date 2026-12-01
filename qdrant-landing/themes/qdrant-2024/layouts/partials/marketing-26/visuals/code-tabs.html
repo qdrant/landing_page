@@ -1,0 +1,13 @@
+{{- /*
+  code-tabs (visual): code in more than one form, one tab each, in a section's visual slot, 552px wide as the kit's
+  Managed Cloud page sets it (components/code-tabs.html).
+
+  Params:
+    page   Page    required
+    tabs   slice   required, maps of { label, code, language? }
+    width  string  optional, 552px by default
+
+  Example (front matter):
+    visual: { name: code-tabs, tabs: [{ label: Python SDK, language: python, code: "..." }] }
+*/ -}}
+{{- partial "marketing-26/components/code-tabs.html" (dict "page" .page "tabs" .tabs "width" (.width | default "552px")) -}}

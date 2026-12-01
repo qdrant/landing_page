@@ -92,3 +92,34 @@
     }
   }
 }
+
+/* categories: a row of the website's tab pills (components/tabs.css), at the start and wrapping from md, over the
+   chosen category's questions in a centered 800px column. Without JS every category shows, under its label. */
+.faq__categories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-32);
+}
+.faq__tabs {
+  align-self: flex-start;
+
+  @media (width >= 768px) {
+    flex-wrap: wrap;
+  }
+}
+.faq__panel {
+  inline-size: 100%;
+  max-inline-size: var(--qd-layout-narrow-content);
+  margin-inline: auto;
+}
+.faq__panel-label {
+  margin-block-end: var(--qd-spacing-12);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  text-transform: uppercase;
+
+  qd-tabs[data-enhanced] & {
+    display: none;
+  }
+}

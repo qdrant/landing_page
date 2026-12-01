@@ -1,0 +1,35 @@
+{{- /*
+  console-select: a select in the Console port (visuals/console-app.html), as the design system's Select draws it
+  (design-system/components/ui/select.tsx on Base UI): a trigger in the input's look with the value and a chevron,
+  and a listbox popup under it, inside the app, the chosen option checked. <qd-console-app> (js/console-app.js)
+  opens it and moves through it with the keyboard (arrows, Home, End, Enter, Space, Escape, Tab), focus on the
+  options as Base UI has it, and sets the form's state from data-cc-select. Without the script the trigger shows
+  the value.
+
+  Params:
+    id       string  required, unique in the page: the listbox's id is <id>-list
+    label    string  required, the trigger's accessible name
+    options  slice   required, maps of { value, label }
+    value    string  required, the chosen option's value
+    name     string  optional, what the value sets in the form's state (data-cc-select)
+    class    string  optional, extra classes for the root (its width)
+    mark     string  optional, HTML before the value in the trigger (the Hybrid Cloud environment's mark)
+*/ -}}
+{{- $current := "" -}}
+{{- range .options }}{{ if eq .value $.value }}{{ $current = .label }}{{ end }}{{ end -}}
+<div class="console-app__select{{ with .class }} {{ . }}{{ end }}"{{ with .name }} data-cc-select="{{ . }}"{{ end }} data-value="{{ .value }}">
+  <button class="console-app__select-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="{{ .id }}-list" aria-label="{{ .label }}">
+    {{- with .mark }}{{ . | safeHTML }}{{ end -}}
+    <span class="console-app__select-value">{{ $current }}</span>
+    {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 14 "class" "console-app__select-chevron") -}}
+  </button>
+  <div class="console-app__select-popup" id="{{ .id }}-list" role="listbox" aria-label="{{ .label }}" hidden>
+    {{- range $i, $o := .options }}
+    <div class="console-app__select-option" id="{{ $.id }}-option-{{ $i }}" role="option" tabindex="-1" data-value="{{ $o.value }}" aria-selected="{{ eq $o.value $.value }}">
+      <span>{{ $o.label }}</span>
+      {{- partial "marketing-26/icon.html" (dict "name" "check" "size" 14 "class" "console-app__select-check") -}}
+    </div>
+    {{- end }}
+  </div>
+</div>
+{{- /* */ -}}

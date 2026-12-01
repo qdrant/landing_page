@@ -150,3 +150,15 @@
 .catalog__category-title + .catalog__unported {
   margin-block-start: var(--qd-spacing-8);
 }
+
+/* A tray and plate that hug their content (a code panel), as a section's visual slot does. */
+.catalog__fit {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: 6px;
+  border-radius: calc(var(--radius-xl) + 6px);
+}
+.catalog__fit-plate {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}

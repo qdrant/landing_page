@@ -1,0 +1,25 @@
+{{- /*
+  group: sections kept together in one element, so a sticky section among them (the anchor nav) sticks only while
+  the group is on screen, as the kit wraps the Managed Cloud page's capability tabs and their five groups in a <div>.
+  It draws nothing of its own.
+
+  Params:
+    page      Page   required
+    sections  slice  required, section entries in the same shape as a page's `sections:` list
+
+  Example (front matter):
+    - section: group
+      sections:
+        - { section: anchor-nav, layout: tabs, items: [...] }
+        - { section: feature-grid, id: part-1, ... }
+*/ -}}
+{{- if not .sections }}{{ errorf "marketing-26/group: sections is required (page %s)" .page.RelPermalink }}{{ end -}}
+<div class="section-group">
+  {{- range $i, $entry := .sections }}
+    {{- if eq $entry.section "group" }}{{ errorf "marketing-26/group: groups don't nest (page %s)" $.page.RelPermalink }}{{ end }}
+    {{- $partial := printf "marketing-26/sections/%s.html" $entry.section }}
+    {{- if not (templates.Exists (printf "partials/%s" $partial)) }}{{ errorf "marketing-26/group: no section partial %q (page %s)" $entry.section $.page.RelPermalink }}{{ end }}
+  {{ partial $partial (merge $entry (dict "page" $.page)) }}
+  {{- end }}
+</div>
+{{- /* */ -}}
