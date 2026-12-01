@@ -17,6 +17,8 @@ tags:
   - cross-encoder
 ---
 
+## Putting the Right Answer First
+
 Run every ranking stage your query can carry inside Qdrant, and pay for an external model only where it measurably beats a tuned query.
 
 Picture a clinician searching a hospital's drug-label library for "paracetamol dose for a 4-year-old." Getting the right answer to the top takes four jobs, and they pull against each other:
