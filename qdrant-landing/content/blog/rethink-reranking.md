@@ -145,15 +145,16 @@ Keep vectors at full precision (float32) and place each in a [memory tier](/docu
 
 ## Rescore, Rerank, or Fuse: Pick the Trade Your Budget Can Carry
 
-Every pattern trades something. Lead with rescoring when storage allows, and use fusion to keep everything inside Qdrant on the leanest budget.
+Every pattern trades something. Lead with rescoring when storage allows, and use fusion to keep everything inside Qdrant on the leanest budget. Each cost has a unit you can price from your own bill.
 
-| Pattern | What You Get | What It Costs |
+| Pattern | What You Get | What It Costs, and How to Price It |
 |---|---|---|
-| Rescoring in the query | A sharper order from a stored vector, with inference optional | Storage, eased by [TurboQuant](/documentation/manage-data/vectors/#turbo4) |
-| External reranker | A model you pick | Inference on every query: latency and GPU |
+| Rescoring in the query | A sharper order from a stored vector, with inference optional | Storage, eased by [TurboQuant](/documentation/manage-data/vectors/#turbo4). Price it as the [Cloud calculator](https://cloud.qdrant.io/calculator?provider=aws&region=us-east-1&vectors=15000000&dimension=1024&replicas=2&quantization=Scalar&storageOptimized=false&sparseVectors=0&sparseElements=0)'s monthly price |
+| External reranker | A model you pick | Inference on every query: latency and GPU. Price it as searches × candidates × cost per candidate |
 | Fusion ([RRF or DBSF](/documentation/search-tuning/how-to-tune-hybrid-search/)) | The lightest option, all in Qdrant | Ranks on positions or scores alone, so a model that reads the text can rank higher. Make [tuned fusion the bar a reranker has to clear](/documentation/search-tuning/when-a-reranker-is-worth-it/) on your queries |
+| Any of them, moved into the query | Extra engines and merge code leave the query path | A saving: each engine's monthly license and hosting bill, plus engineer hours per month × loaded hourly rate |
 
-Find yours by experiment. Plan three to five days (a coding agent can run the loop for you): sample 100,000 to 1,000,000 points with labeled queries, write your targets down first, and validate on held-out queries. The [search-tuning guides](/documentation/search-tuning/how-to-tune-hybrid-search/) walk through each step. Then price the move from your own bill: the extra engines, the merge code, and the inference you save.
+Find yours by experiment. Plan three to five days (a coding agent can run the loop for you): sample 100,000 to 1,000,000 points with labeled queries, write your targets down first, and validate on held-out queries. The [search-tuning guides](/documentation/search-tuning/how-to-tune-hybrid-search/) walk through each step.
 
 > **GlassDollar** migrated from Elasticsearch, and its infrastructure costs dropped to roughly 60% of the previous setup's costs. The team also removed its keyword-specific workarounds. [Read the GlassDollar case study](/blog/case-study-glassdollar/)
 
