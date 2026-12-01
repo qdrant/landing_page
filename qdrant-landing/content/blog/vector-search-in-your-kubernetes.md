@@ -110,7 +110,7 @@ Hybrid Cloud changes the data's location, and your own controls on the cluster s
 
 Take the table and the host list to your security team, and their review starts from exactly what Qdrant receives, where it goes, and which controls on the data your team now maintains.
 
-## Bring the Answers Back to Your Security Review
+## Clear Your Security Review and Size Your First Cluster
 
 Back to the questionnaire. The vectors sit in your cloud account, on your storage. Qdrant sees the telemetry list and only that. And the 2 a.m. page splits the way the work does: Qdrant runs database failover, and your team answers for the nodes ([Shared Responsibility](/documentation/shared-responsibility/)).
 
