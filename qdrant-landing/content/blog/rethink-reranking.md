@@ -153,41 +153,10 @@ Every pattern trades something. Lead with rescoring when storage allows, and use
 | External reranker | A model you pick | Inference on every query: latency and GPU |
 | Fusion ([RRF or DBSF](/documentation/search-tuning/how-to-tune-hybrid-search/)) | The lightest option, all in Qdrant | Ranks on positions or scores alone, so a model that reads the text can rank higher. Make [tuned fusion the bar a reranker has to clear](/documentation/search-tuning/when-a-reranker-is-worth-it/) on your queries |
 
-Find yours by experiment. Plan three to five days (a coding agent can run the loop for you).
-
-1. Take a sample of 100,000 to 1,000,000 points with labeled queries, and write your targets down before you start, such as 99% recall at a p99 under 100 ms. At that size, queries run through the [HNSW index](/documentation/search-tuning/before-tuning-a-qdrant-collection/) the way they will in production.
-2. Start with dense search, then add [BM25](/documentation/inference/inference-bm25/) and fusion, and note what each step changes.
-3. Add filters and tune the weights. Try a formula or a reranker after that.
-4. Validate on held-out queries, so the win holds on fresh questions.
-5. Load-test the winning setup at your peak query rate with [bfb](https://github.com/qdrant/bfb), Qdrant's high-load benchmarking tool.
-
-A ranking is only as good as what goes into it, so check these before you measure:
-
-- A labeled query set and today's baseline. A correct migration often shows [recall@10 of 0.85 to 0.95](/documentation/migration-guidance/search-quality) against the source.
-- A payload index on every field a formula scores, and room in storage for rescoring vectors.
-- Keyword relevance and facet counts that match what your users see today. Facets are exact with the [`exact` parameter](/documentation/manage-data/payload).
-- Recall under several strict filters at once, and a cluster [sized with a solutions architect](/documentation/ops-optimization/read-write-contention/) for your filters, update rate, and peak traffic.
-
-Then price the move. Each line item has a unit you can price from your own bill, so the case comes from your own numbers.
-
-| Line Item | With Qdrant | How to Price It |
-|---|---|---|
-| Extra engines used only for retrieval | Leaves the query path | Its monthly license and hosting bill |
-| Merge and handoff code | A request definition your team edits | Engineer hours per month × loaded hourly rate |
-| Model inference, if you rerank | A short list per query | Searches × candidates dropped × cost per candidate |
-| Extra requests per search | Qdrant's round trip only | p99 latency, measured before and after in the proof of concept |
-| Qdrant | Your new line | The [Cloud calculator](https://cloud.qdrant.io/calculator?provider=aws&region=us-east-1&vectors=15000000&dimension=1024&replicas=2&quantization=Scalar&storageOptimized=false&sparseVectors=0&sparseElements=0)'s monthly price |
+Find yours by experiment. Plan three to five days (a coding agent can run the loop for you): sample 100,000 to 1,000,000 points with labeled queries, write your targets down first, and validate on held-out queries. The [search-tuning guides](/documentation/search-tuning/how-to-tune-hybrid-search/) walk through each step. Then price the move from your own bill: the extra engines, the merge code, and the inference you save.
 
 > **GlassDollar** migrated from Elasticsearch, and its infrastructure costs dropped to roughly 60% of the previous setup's costs. The team also removed its keyword-specific workarounds. [Read the GlassDollar case study](/blog/case-study-glassdollar/)
 
-Run the query wherever your security team approves: [Qdrant Cloud](/documentation/cloud/getting-started/) with role-based access control, [Hybrid Cloud](/documentation/hybrid-cloud) in your own Kubernetes cluster with your data kept in your environment, or [Private Cloud](/documentation/cloud-security), fully air-gapped. Qdrant holds [SOC 2 Type II and HIPAA](/blog/soc-2-type-ii-hipaa/) certifications, with reports in the Trust Center.
-
-Go deeper with the [search-tuning guides](/documentation/search-tuning/how-to-tune-hybrid-search/) and the [search-quality series](/articles/relevance-and-evaluation/).
-
-## Bring Your Queries and Leave with Your Pattern
-
-With the stages in the query, the clinician gets the dosing table first, and the model you keep has a short list to score.
-
-Book a relevance proof of concept with a Qdrant solutions architect. Bring your labeled queries and today's baseline. You'll leave with the pattern that fits your data and the measurements to back it up. Himalayas, Sunny Health, Tripadvisor, GoPerfect, and Bayer run these patterns today.
+Book a relevance proof of concept with a Qdrant solutions architect. Bring your labeled queries and today's baseline. You'll leave with the pattern that fits your data and the measurements to back it up.
 
 [Talk to Us](/contact-us/)
