@@ -1,0 +1,13 @@
+{{- /*
+  console-resource: a cluster's resource in the Console port's cluster list (lib/console-clusters.html), the kit's
+  Resource (product/console/clusters.tsx): its icon and total, and the amount per node under it.
+
+  Params:
+    icon     string  required, a Lucide name
+    total    string  required
+    perNode  string  required
+*/ -}}
+<div class="console-app__resource">
+  <span class="console-app__resource-total">{{ partial "marketing-26/icon.html" (dict "name" .icon "size" 16 "class" "console-app__stat-icon") }}{{ .total }}</span>
+  <span class="console-app__resource-per-node">{{ .perNode }} / node</span>
+</div>

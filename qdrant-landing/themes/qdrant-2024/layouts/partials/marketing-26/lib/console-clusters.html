@@ -1,0 +1,107 @@
+{{- /*
+  console-clusters: a list of clusters in the Console port, as the kit's ClusterBrowser draws it
+  (product/console/clusters.tsx): search by name, the Labels, Provider and Status filters, the grid or list switch,
+  then the clusters as a table (each with its type, version, status, provider and region, nodes and resources; a
+  GPU column when one has GPUs) or as cards, and "No clusters match." when the filters leave none. Both views are
+  rendered; <qd-console-app> (js/console-app.js) filters them, switches between them, and runs the selects.
+
+  Still, as the kit's go to other Console screens: a row or card (the kit opens its cluster) and Open Cluster UI
+  (the kit opens its collections), drawn as the kit draws them, with aria-disabled on Open Cluster UI. Labels has
+  no labels to pick in the kit's example either.
+
+  Params:
+    id        string  required, a prefix for the ids in the list
+    clusters  slice   required, clusters from data/marketing-26/console.yaml
+*/ -}}
+{{- $d := index hugo.Data "marketing-26" "console" -}}
+{{- $id := .id -}}
+{{- $clusters := .clusters -}}
+{{- $gpu := false -}}
+{{- $providers := slice -}}
+{{- range $clusters }}
+  {{- if gt .gpu 0 }}{{ $gpu = true }}{{ end }}
+  {{- if not (in $providers .provider) }}{{ $providers = $providers | append .provider }}{{ end }}
+{{- end -}}
+{{- $columns := slice "Name" "Status" "Provider" "Nodes" "Disk" "RAM" "CPU" -}}
+{{- if $gpu }}{{ $columns = $columns | append "GPU" }}{{ end -}}
+
+{{- $resources := dict -}}
+{{- range $clusters }}
+  {{- $c := . -}}
+  {{- $list := slice
+      (dict "icon" "hard-drive" "total" (printf "%d GiB" (int (mul $c.disk $c.nodes))) "perNode" (partial "marketing-26/lib/console-amount.html" $c.disk))
+      (dict "icon" "memory-stick" "total" (printf "%d GiB" (int (mul $c.ram $c.nodes))) "perNode" (partial "marketing-26/lib/console-amount.html" $c.ram))
+      (dict "icon" "cpu" "total" (printf "%s vCPU" (partial "marketing-26/lib/console-amount.html" (mul $c.vcpu $c.nodes))) "perNode" (partial "marketing-26/lib/console-amount.html" $c.vcpu))
+  -}}
+  {{- $resources = merge $resources (dict $c.name $list) -}}
+{{- end -}}
+
+<div class="console-app__browser" data-cc-browser>
+  <div class="console-app__browser-bar">
+    <div class="console-app__input-group console-app__search">
+      <span class="console-app__input-group-addon console-app__input-group-addon--start" aria-hidden="true">{{ partial "marketing-26/icon.html" (dict "name" "search" "size" 14) }}</span>
+      <input class="console-app__input-group-input" type="search" placeholder="Search by name" aria-label="Search by name" autocomplete="off" spellcheck="false" data-cc-search />
+    </div>
+    {{ partial "marketing-26/lib/console-select.html" (dict "id" (printf "%s-labels" $id) "label" "Labels" "options" (slice (dict "value" "any" "label" "Labels")) "value" "any" "class" "console-app__select--filter") }}
+    {{- $providerOptions := slice (dict "value" "any" "label" "Provider") -}}
+    {{- range $providers }}{{ $providerOptions = $providerOptions | append (dict "value" . "label" (index $d.providerNames .)) }}{{ end }}
+    <div class="console-app__filter" data-cc-filter="provider">{{ partial "marketing-26/lib/console-select.html" (dict "id" (printf "%s-provider" $id) "label" "Provider" "options" $providerOptions "value" "any" "class" "console-app__select--filter") }}</div>
+    <div class="console-app__filter" data-cc-filter="status">{{ partial "marketing-26/lib/console-select.html" (dict "id" (printf "%s-status" $id) "label" "Status" "options" (slice (dict "value" "any" "label" "Status") (dict "value" "HEALTHY" "label" "HEALTHY") (dict "value" "UNKNOWN" "label" "UNKNOWN")) "value" "any" "class" "console-app__select--filter") }}</div>
+    <div class="console-app__view" role="group" aria-label="View">
+      <button class="console-app__view-button" type="button" aria-label="Grid" aria-pressed="false" data-cc-view="grid" tabindex="-1">{{ partial "marketing-26/icon.html" (dict "name" "layout-grid" "size" 16) }}</button>
+      <button class="console-app__view-button" type="button" aria-label="List" aria-pressed="true" data-cc-view="list">{{ partial "marketing-26/icon.html" (dict "name" "list" "size" 16) }}</button>
+    </div>
+  </div>
+
+  <div class="console-app__table-wrap" data-cc-view-panel="list">
+    <table class="console-app__table">
+      <thead>
+        <tr>
+          {{- range $columns }}<th scope="col">{{ . }}</th>{{ end }}
+        </tr>
+      </thead>
+      <tbody>
+        {{- range $clusters }}
+        {{- $c := . }}
+        <tr data-cc-cluster data-name="{{ .name }}" data-provider="{{ .provider }}" data-status="{{ .status }}">
+          <td class="console-app__table-name">{{ partial "marketing-26/lib/console-cluster-name.html" . }}</td>
+          <td>{{ partial "marketing-26/lib/console-status.html" (dict "label" .status "tone" (cond (eq .status "HEALTHY") "success" "neutral")) }}</td>
+          <td><span class="console-app__provider-cell">{{ partial "marketing-26/lib/console-provider-mark.html" (dict "provider" .provider) }}{{ .region }}</span></td>
+          <td><span class="console-app__resource-total">{{ partial "marketing-26/icon.html" (dict "name" "box" "size" 16 "class" "console-app__stat-icon") }}{{ .nodes }}</span></td>
+          {{- range index $resources .name }}
+          <td>{{ partial "marketing-26/lib/console-resource.html" . }}</td>
+          {{- end }}
+          {{- if $gpu }}
+          <td>{{ partial "marketing-26/lib/console-resource.html" (dict "icon" "circuit-board" "total" (printf "%d GPU" (int (mul $c.gpu $c.nodes))) "perNode" (partial "marketing-26/lib/console-amount.html" $c.gpu)) }}</td>
+          {{- end }}
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+
+  <ul class="console-app__cluster-grid" data-cc-view-panel="grid" aria-label="Clusters" hidden>
+    {{- range $clusters }}
+    <li class="console-app__card console-app__cluster-card" data-cc-cluster data-name="{{ .name }}" data-provider="{{ .provider }}" data-status="{{ .status }}">
+      <div class="console-app__card-content console-app__cluster-card-content">
+        <div class="console-app__cluster-card-top">
+          {{ partial "marketing-26/lib/console-cluster-name.html" . }}
+          {{ partial "marketing-26/lib/console-status.html" (dict "label" .status "tone" (cond (eq .status "HEALTHY") "success" "neutral")) }}
+        </div>
+        <dl class="console-app__cluster-stats">
+          <div class="console-app__stat"><dt>Version</dt><dd>{{ .version }}</dd></div>
+          <div class="console-app__stat"><dt>Provider</dt><dd><span class="console-app__provider-cell">{{ partial "marketing-26/lib/console-provider-mark.html" (dict "provider" .provider) }}{{ .region }}</span></dd></div>
+          <div class="console-app__stat"><dt>Nodes</dt><dd>{{ partial "marketing-26/icon.html" (dict "name" "box" "size" 16 "class" "console-app__stat-icon") }}{{ .nodes }}</dd></div>
+        </dl>
+        <div class="console-app__cluster-resources">
+          {{- range index $resources .name }}
+          {{ partial "marketing-26/lib/console-resource.html" . }}
+          {{- end }}
+        </div>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+
+  <p class="console-app__empty" role="status" data-cc-empty hidden>No clusters match.</p>
+</div>
