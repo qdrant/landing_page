@@ -7,6 +7,37 @@ weight: 35
 
 # Changelog
 
+## 1.17.0 (2026-11-23)
+
+| Component               | Version |
+|-------------------------|---------|
+| qdrant-kubernetes-api   | v1.42.0 |
+| operator                | 2.39.0  |
+| qdrant-cluster-manager  | v0.3.26 |
+| qdrant-cluster-exporter | 1.8.3   |
+
+Latest validated Qdrant version: 1.20.0
+
+* Qdrant snapshots can be stored in Amazon S3 or an S3-compatible store instead of on snapshot volumes. See [Storing Snapshots in Object Storage](/documentation/private-cloud/qdrant-cluster-management/#storing-snapshots-in-object-storage)
+* Setting, changing, or removing `spec.config.storage.snapshots` restarts no pod. Each node switches when its pod is next recreated
+* With `operator.settings.features.clusterManagement.snapshotMigration.enable`, the operator copies existing snapshots to the bucket, and copies them back when a cluster stops using object storage. When a node is replaced, the operator uploads its old snapshot volume before it deletes it
+* Fixed the cluster manager keeping extra replicas when several nodes are scaled down at once
+* Updated operator to 2.39.0 and qdrant-cluster-manager to v0.3.26
+
+## 1.16.0 (2026-11-09)
+
+| Component               | Version |
+|-------------------------|---------|
+| qdrant-kubernetes-api   | v1.42.0 |
+| operator                | 2.38.0  |
+| qdrant-cluster-manager  | v0.3.25 |
+| qdrant-cluster-exporter | 1.8.3   |
+
+Latest validated Qdrant version: 1.20.0
+
+* Added `spec.config.storage.snapshots` to `QdrantCluster`, to store Qdrant snapshots in S3. Use 1.17.0 or later to configure it
+* Updated qdrant-kubernetes-api to v1.42.0 and operator to 2.38.0
+
 ## 1.15.0 (2026-11-05)
 
 | Component               | Version |
