@@ -55,7 +55,7 @@ Since there is no communication or connection with Qdrant, you are fully respons
 * Integrated monitoring and alerting
 * Configuration recommendations
 
-You run your own monitoring and alerting instead. See [Logging & Monitoring](/documentation/private-cloud/logging-monitoring/). [Shared Responsibility](/documentation/shared-responsibility/) compares what you and Qdrant each own in all three deployment models. We encourage you to weigh your security requirements against Hybrid Cloud before inquiring about Private Cloud.
+You run your own monitoring and alerting instead. See [Logging & Monitoring](/documentation/private-cloud/logging-monitoring/). [Shared Responsibility](/documentation/deployment-options/#shared-responsibility-in-qdrant-cloud) compares what you and Qdrant each own in all three deployment models. We encourage you to weigh your security requirements against Hybrid Cloud before inquiring about Private Cloud.
 
 ## Getting Access
 

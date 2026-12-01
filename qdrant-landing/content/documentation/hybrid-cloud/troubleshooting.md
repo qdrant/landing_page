@@ -7,7 +7,7 @@ weight: 28
 
 # Troubleshooting Qdrant Hybrid Cloud
 
-Hybrid Cloud runs in your Kubernetes cluster. Some problems come from the Kubernetes layer, which you operate, and some from the database. See [Shared Responsibility](/documentation/shared-responsibility/) for who owns what.
+Hybrid Cloud runs in your Kubernetes cluster. Some problems come from the Kubernetes layer, which you operate, and some from the database. See [Shared Responsibility](/documentation/deployment-options/#shared-responsibility-in-qdrant-cloud) for who owns what.
 
 ## Collect Information First
 
