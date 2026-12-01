@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "Rethink BYOC"
+title: "Run BYOC Like a Managed Service"
 short_description: "Keep your vector data in your own cloud account while Qdrant runs the database work inside your Kubernetes."
 description: "Keep your vector data in your own cloud account while Qdrant runs the database work. See who runs what in Qdrant Hybrid Cloud, the exact telemetry list Qdrant receives, and what your platform team needs ready before sizing the first cluster."
 preview_image: /blog/vector-search-in-your-kubernetes/preview/social_preview.jpg
