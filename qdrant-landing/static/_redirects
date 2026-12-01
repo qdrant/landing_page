@@ -369,3 +369,8 @@ https://qdrant.com/*  https://qdrant.tech/:splat  301!
 /documentation/cloud-user-profile.md  /documentation/cloud-account-setup/user-profile.md  301!
 /documentation/cloud-user-profile/*   /documentation/cloud-account-setup/user-profile/:splat  301!
 /documentation/cloud-user-profile     /documentation/cloud-account-setup/user-profile/  301!
+
+# Shared Responsibility moved into Deployment Options
+/documentation/shared-responsibility.md  /documentation/deployment-options.md  301!
+/documentation/shared-responsibility/*   /documentation/deployment-options/  301!
+/documentation/shared-responsibility     /documentation/deployment-options/  301!
