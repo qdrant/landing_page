@@ -17,9 +17,9 @@ tags:
   - cross-encoder
 ---
 
-## What Does It Take to Put the Right Answer First?
-
 Run every ranking stage your query can carry inside Qdrant, and pay for an external model only where it measurably beats a tuned query.
+
+## What Does It Take to Put the Right Answer First?
 
 Picture a clinician searching a hospital's drug-label library for "paracetamol dose for a 4-year-old." Getting the dosing table to the top takes four jobs, and they come with interactions:
 
