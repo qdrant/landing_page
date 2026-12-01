@@ -9,8 +9,8 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 
 # Change these to use different revisions by default/on CI
-CSHARP_CLIENT_REVISION = "main"
-JAVA_CLIENT_REVISION = "master"
+CSHARP_CLIENT_REVISION = "feat/serverless"
+JAVA_CLIENT_REVISION = "feat/serverlessa"
 TYPESCRIPT_CLIENT_REVISION = "master"
 
 
