@@ -29,7 +29,7 @@ Qdrant is committed to maintaining high standards of security and compliance. We
 
 ## Security Considerations
 
-What you secure and what Qdrant secures depends on the deployment model. For a comparison by area, see [Shared Responsibility](/documentation/shared-responsibility/).
+What you secure and what Qdrant secures depends on the deployment model. For a comparison by area, see [Shared Responsibility](/documentation/deployment-options/#shared-responsibility-in-qdrant-cloud).
 
 ### Managed Cloud
 
