@@ -77,7 +77,7 @@ App engineers tune keyword scoring, and data scientists tune the vectors, so the
 
 Run BM25 (the standard keyword-scoring function) and dense vectors as prefetches in [the query](/documentation/search/hybrid-queries/), fuse them with Reciprocal Rank Fusion (RRF) or [Distribution-Based Score Fusion (DBSF)](/documentation/search-tuning/how-to-tune-hybrid-search/), and filter at each stage. A prefetch is a retrieval step inside the query.
 
-> **GoPerfect** runs hybrid search across more than 200 million profiles, and its LLM orchestration layer assembles the final ranking on top of Qdrant's results. [Read the GoPerfect case study](/blog/case-study-go-perfect/)
+> **Himalayas** moved from Algolia and Elasticsearch to hybrid search with payload filters. [Read the Himalayas case study](/blog/case-study-himalayas/)
 
 ### Ship Each Ranking Test as a Formula Change
 
