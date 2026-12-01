@@ -7,7 +7,8 @@
     page    Page    required
     layout  string  optional: "cards" (default, result cards) or "featured" (one large story with a logo)
     header  map     optional { kicker?, title, description?, action? { label, href } }
-    items   slice   cards: maps of { company, metric, metricLabel?, text, link { label, href }, category?, detail? }
+    items   slice   cards: maps of { company, logo? (a customer logo id: the card shows the logo, not the name),
+                    metric, metricLabel?, text, link { label, href }, category?, detail? }
     story   map     featured: { company, summary?, metrics? [{ value, label }], link { label, href },
                     logo? { src (an SVG under assets/, e.g. brand-kit/web/assets/logos/...), alt, width, height } }
 
@@ -61,7 +62,11 @@
       {{- range .items }}
       <li class="case-studies__card web-plate">
         <div class="case-studies__card-body">
+          {{- if .logo }}
+          {{ partial "marketing-26/components/customer-logo.html" (dict "id" .logo "name" .company "height" "28px" "class" "case-studies__card-logo") }}
+          {{- else }}
           <p class="case-studies__company">{{ .company }}</p>
+          {{- end }}
           <div class="case-studies__figure">
             <span class="case-studies__metric-value">{{ .metric }}</span>
             {{- with .metricLabel }}<h3 class="heading-card">{{ . }}</h3>{{ end }}

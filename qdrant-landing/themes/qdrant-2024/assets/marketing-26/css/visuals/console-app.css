@@ -1,0 +1,1081 @@
+/* The Qdrant Cloud Console (partials/marketing-26/visuals/console-app.html), from the kit's product library
+   (product/console/create-cluster.tsx, cluster.tsx, metrics.tsx, shell.tsx, product/lib/parts.tsx, on the design
+   system's card, field, input, select, slider, switch, badge and tabs). Product UI: it sits in data-context="product"
+   (indigo), inside a browser window (browser-window.css), laid out at 1200px and scaled there. The old, still Console
+   screens are another component (console.css), so every class here is under console-app. */
+.console-app {
+  --console-tint: color-mix(in oklab, var(--qd-color-indigo-400) 16%, transparent);
+  --console-accent-border: var(--qd-color-indigo-400);
+  --console-accent-text: var(--qd-color-indigo-400);
+  --console-accent-icon: var(--qd-color-indigo-400);
+
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--qd-font-size-16);
+  line-height: 1.5rem;
+
+  & [hidden] {
+    display: none;
+  }
+  /* The app's headings are in its text font, not the site's display face. */
+  & :is(h1, h2, h3) {
+    font-family: inherit;
+    letter-spacing: normal;
+  }
+}
+.console-app--menu {
+  flex-direction: row;
+}
+.console-app__muted {
+  color: var(--muted-foreground);
+}
+/* The kit draws these as live controls that go to another Console screen; here they stay still, at full color. */
+.console-app .button[data-inert]:not(:disabled) {
+  pointer-events: auto;
+  opacity: 1;
+  cursor: default;
+
+  &:hover {
+    background-color: revert-layer;
+  }
+  &:active {
+    scale: none;
+  }
+}
+.console-app .button[data-inert][data-variant="primary"]:not(:disabled):hover {
+  background-color: var(--qd-ui-button-web-fill);
+}
+.console-app .button[data-inert][data-variant="outline"]:not(:disabled):hover,
+.console-app .button[data-inert][data-variant="ghost"]:not(:disabled):hover {
+  background-color: transparent;
+}
+.console-app__heading {
+  font-size: var(--qd-font-size-24);
+  font-weight: var(--qd-font-weight-semibold);
+  line-height: 2rem;
+}
+
+/* The bar of a flow without the side menu: the logo, and Cancel. */
+.console-app__topbar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-12);
+  block-size: 56px;
+  padding-inline: 20px;
+  border-block-end: 1px solid var(--border);
+}
+.console-app__scroll {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+/* The side menu: 13.5rem, on the card color, a hairline on its right. */
+.console-app__sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  inline-size: 13.5rem;
+  border-inline-end: 1px solid var(--border);
+  background: var(--qd-ui-card);
+}
+.console-app__sidebar-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  padding: var(--qd-spacing-16) var(--qd-spacing-12) var(--qd-spacing-8);
+}
+.console-app__sidebar-logo {
+  display: flex;
+  padding-inline: var(--qd-spacing-4);
+}
+.console-app__account.button {
+  justify-content: space-between;
+  inline-size: 100%;
+  font-weight: var(--qd-font-weight-regular, 400);
+
+  & > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+.console-app__nav {
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden;
+  padding: var(--qd-spacing-4) var(--qd-spacing-8);
+}
+.console-app__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.console-app__menu-button {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  inline-size: 100%;
+  block-size: 32px;
+  padding: var(--qd-spacing-8);
+  border-radius: 6px;
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+  text-align: start;
+
+  & > svg {
+    flex-shrink: 0;
+  }
+  & > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &[aria-disabled] {
+    cursor: default;
+  }
+  &[data-active] {
+    background: var(--console-tint);
+    color: var(--foreground);
+    font-weight: var(--qd-font-weight-medium);
+
+    & > svg {
+      color: var(--console-accent-icon);
+    }
+  }
+}
+.console-app__sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+  padding: var(--qd-spacing-8) var(--qd-spacing-12) var(--qd-spacing-12);
+}
+.console-app__user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-8);
+  padding: var(--qd-spacing-8) var(--qd-spacing-12);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  & > svg {
+    flex-shrink: 0;
+  }
+}
+.console-app__user-text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+
+  & > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+.console-app__main {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+}
+
+/* Cards, as the design system's Card: 16px in, a hairline ring, the card color. */
+.console-app__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  padding-block: var(--qd-spacing-16);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--border);
+  font-size: var(--qd-font-size-12);
+  line-height: 1.625;
+}
+.console-app__card-header,
+.console-app__card-content {
+  padding-inline: var(--qd-spacing-16);
+}
+.console-app__card-title {
+  font-size: var(--qd-font-size-14);
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 1.25rem;
+}
+.console-app__card-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--qd-spacing-8);
+  padding: var(--qd-spacing-16) var(--qd-spacing-16) 0;
+  border-block-start: 1px solid var(--border);
+}
+.console-app__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+}
+.console-app__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--qd-spacing-16);
+}
+.console-app__pair--wide {
+  gap: var(--qd-spacing-24);
+}
+/* An icon on the indigo tint. */
+.console-app__tile {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: var(--radius-md);
+  background: var(--console-tint);
+  color: var(--console-accent-icon);
+
+  & > span {
+    display: flex;
+  }
+}
+.console-app__tile--text {
+  color: var(--console-accent-text);
+}
+.console-app__tile--large {
+  inline-size: 40px;
+  block-size: 40px;
+}
+
+/* Fields. */
+.console-app__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}
+.console-app__label {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  font-size: var(--qd-font-size-12);
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 1.375;
+
+  & > svg {
+    color: var(--muted-foreground);
+  }
+}
+.console-app__input,
+.console-app__select-trigger,
+.console-app__input-group {
+  inline-size: 100%;
+  block-size: 36px;
+  border: 1px solid var(--qd-ui-input-border);
+  border-radius: var(--radius-md);
+  background: var(--qd-ui-input-bg);
+  color: var(--foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.625;
+}
+.console-app__input {
+  padding: 2px var(--qd-spacing-8);
+}
+.console-app__input:focus-visible,
+.console-app__select-trigger:focus-visible,
+.console-app__input-group:focus-within {
+  border-color: var(--ring);
+  outline: 3px solid color-mix(in oklab, var(--ring) 50%, transparent);
+  outline-offset: 0;
+}
+.console-app__input-group {
+  display: flex;
+  align-items: center;
+}
+.console-app__input-group-input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 100%;
+  padding: 2px var(--qd-spacing-8);
+  border: 0;
+  background: none;
+  color: inherit;
+  outline: none;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.console-app__input-group-addon {
+  padding: var(--qd-spacing-8) var(--qd-spacing-8) var(--qd-spacing-8) 0;
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 1rem;
+}
+
+/* The Select: the input's look, a chevron, and its listbox under it. */
+.console-app__select {
+  position: relative;
+}
+.console-app__select--environment {
+  inline-size: 16rem;
+}
+.console-app__select--node {
+  inline-size: 8rem;
+}
+.console-app__select-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  padding: var(--qd-spacing-8);
+  text-align: start;
+  cursor: default;
+}
+.console-app__select-value {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.console-app__select-chevron {
+  color: var(--muted-foreground);
+}
+.console-app__select-popup {
+  position: absolute;
+  inset: calc(100% + 4px) 0 auto;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 8rem;
+  padding: var(--qd-spacing-4);
+  border-radius: var(--radius-lg);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 10px 15px -3px rgb(0 0 0 / 0.2),
+    0 4px 6px -4px rgb(0 0 0 / 0.2);
+}
+.console-app__select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-8);
+  min-block-size: 32px;
+  padding: 6px var(--qd-spacing-8);
+  border-radius: var(--radius-md);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+  cursor: default;
+  outline: none;
+
+  &:hover,
+  &:focus {
+    background: var(--accent, var(--muted));
+  }
+  &[aria-selected="false"] > svg {
+    visibility: hidden;
+  }
+}
+
+/* A choice card (a plan, a vCPU option, a disk speed): a radio drawn as a bordered box, the chosen one on the tint. */
+.console-app__choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--qd-spacing-12);
+}
+.console-app__choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-4);
+  padding: var(--qd-spacing-12);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+  text-align: start;
+  transition: background-color 150ms, border-color 150ms;
+
+  &:hover {
+    background: color-mix(in oklab, var(--muted) 50%, transparent);
+  }
+  &[aria-disabled="true"] {
+    color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+    cursor: default;
+
+    &:hover {
+      background: none;
+    }
+  }
+  &[aria-checked="true"] {
+    border-color: var(--console-accent-border);
+    background: var(--console-tint);
+    color: var(--foreground);
+  }
+  &:focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--ring) 50%, transparent);
+    outline-offset: 0;
+  }
+}
+.console-app__choice--plan {
+  gap: var(--qd-spacing-8);
+  padding: var(--qd-spacing-16);
+}
+.console-app__choice-title {
+  color: var(--foreground);
+  font-weight: var(--qd-font-weight-medium);
+}
+.console-app__choice-value {
+  font-weight: var(--qd-font-weight-medium);
+}
+.console-app__choice-text {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+}
+.console-app__choice-note {
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+}
+
+/* A pressed toggle (a provider, a region): the indigo border over the tint. */
+.console-app__toggle {
+  color: var(--muted-foreground);
+
+  &[aria-pressed="true"],
+  &[aria-checked="true"] {
+    border-color: var(--console-accent-border);
+    background: var(--console-tint);
+    color: var(--foreground);
+  }
+}
+.console-app__providers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--qd-spacing-8);
+}
+.console-app__provider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 44px;
+  border: 1px solid var(--qd-ui-button-outline-border, var(--border));
+  border-radius: var(--radius-md);
+  transition: background-color 150ms, border-color 150ms;
+
+  &:hover:not([aria-checked="true"]) {
+    background: color-mix(in oklab, var(--input) 50%, transparent);
+  }
+  &:focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+}
+.console-app__hybrid-icon {
+  color: var(--qd-color-cyan-400);
+}
+.console-app__logo {
+  inline-size: 24px;
+  block-size: 24px;
+  flex-shrink: 0;
+
+  &[data-on="light"] {
+    display: none;
+  }
+}
+.console-app__regions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+}
+.console-app__region-groups {
+  display: contents;
+}
+.console-app__region-group {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--qd-spacing-8);
+}
+.console-app__region-name {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+}
+.console-app__region-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-8);
+}
+.console-app__k8s {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--qd-color-orange-400);
+  color: var(--qd-color-neutral-950);
+}
+
+/* The switch: 28 by 16.6, the track in the primary color when on. */
+.console-app__switch-row {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  padding-block-start: var(--qd-spacing-4);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+}
+.console-app__switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  inline-size: var(--qd-ui-switch-width, 28px);
+  block-size: var(--qd-ui-switch-height, 16.6px);
+  padding: 1px;
+  border-radius: var(--qd-radius-full);
+  background: var(--input);
+  transition: background-color 150ms;
+
+  &[aria-checked="true"] {
+    background: var(--qd-ui-switch-color, var(--primary));
+  }
+  &:focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+}
+.console-app__switch-thumb {
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: var(--qd-radius-full);
+  background: var(--qd-color-neutral-0);
+  transition: translate 150ms;
+
+  [aria-checked="true"] > & {
+    translate: calc(var(--qd-ui-switch-width, 28px) - 16px) 0;
+  }
+}
+.console-app__switch-state {
+  inline-size: 24px;
+}
+
+/* A slider over steps: a 4px track, the range in the primary color, a 12px white thumb. */
+.console-app__step-slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem;
+  align-items: start;
+  gap: var(--qd-spacing-16);
+}
+.console-app__slider-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+  padding-block-start: var(--qd-spacing-8);
+}
+.console-app__slider {
+  --console-slider-fill: 0%;
+  inline-size: 100%;
+  /* The track's height: the thumb runs over it, as the design system's slider. */
+  block-size: 4px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+
+  &::-webkit-slider-runnable-track {
+    block-size: 4px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(to right, var(--primary) var(--console-slider-fill), var(--muted) var(--console-slider-fill));
+  }
+  &::-moz-range-track {
+    block-size: 4px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(to right, var(--primary) var(--console-slider-fill), var(--muted) var(--console-slider-fill));
+  }
+  &::-webkit-slider-thumb {
+    inline-size: 12px;
+    block-size: 12px;
+    margin-block-start: -4px;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-md);
+    background: var(--qd-color-neutral-0);
+    appearance: none;
+  }
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    inline-size: 12px;
+    block-size: 12px;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-md);
+    background: var(--qd-color-neutral-0);
+  }
+  &:focus-visible {
+    outline: none;
+
+    &::-webkit-slider-thumb {
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--ring) 50%, transparent);
+    }
+    &::-moz-range-thumb {
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--ring) 50%, transparent);
+    }
+  }
+}
+.console-app__marks {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+
+  & > [data-current] {
+    color: var(--foreground);
+  }
+}
+
+/* The create flow: the form beside its summary, at most 60rem. */
+.console-app__create {
+  padding: var(--qd-spacing-24) var(--qd-spacing-32) var(--qd-spacing-48);
+}
+.console-app__create-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  inline-size: 100%;
+  max-inline-size: 60rem;
+  margin-inline: auto;
+}
+.console-app__create-columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+.console-app__create-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  min-inline-size: 0;
+}
+.console-app__create-aside {
+  position: sticky;
+  inset-block-start: var(--qd-spacing-24);
+  align-self: flex-start;
+}
+.console-app__summary {
+  inline-size: 18rem;
+}
+.console-app__summary-header {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  padding-block-end: var(--qd-spacing-16);
+  border-block-end: 1px solid var(--border);
+}
+.console-app__summary-title {
+  font-size: var(--qd-font-size-16);
+  line-height: 1.5rem;
+}
+.console-app__summary-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+
+  & > p {
+    font-size: var(--qd-font-size-14);
+    line-height: 1.25rem;
+  }
+}
+.console-app__summary-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+
+  & > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--qd-spacing-12);
+  }
+  & dt {
+    color: var(--muted-foreground);
+  }
+}
+.console-app__summary-region {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.console-app__create-button.button {
+  font-weight: var(--qd-font-weight-semibold);
+}
+
+/* A cluster's page. */
+.console-app__cluster {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  padding: var(--qd-spacing-24) var(--qd-spacing-24) var(--qd-spacing-40);
+}
+.console-app__cluster-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+}
+.console-app__cluster-id {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}
+.console-app__cluster-name {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+}
+.console-app__cluster-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  margin-inline-start: auto;
+
+  & .button[data-variant="primary"] {
+    font-weight: var(--qd-font-weight-semibold);
+  }
+}
+/* The health badge: the kit's StatusBadge, the text in teal and a teal dot. On dark the outline badge's fill (the
+   input's 30%) wins over its teal tint, on light its teal-50 wins: drawn as the kit shows them. */
+.console-app__status,
+.console-app__label-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+  block-size: 20px;
+  padding: 2px var(--qd-spacing-8);
+  border: 1px solid transparent;
+  border-radius: var(--qd-radius-full);
+  font-size: 0.625rem;
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 0.9375rem;
+  white-space: nowrap;
+}
+.console-app__status {
+  background: color-mix(in oklab, var(--input) 30%, transparent);
+  color: var(--qd-color-teal-400);
+}
+.console-app__status-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: var(--qd-radius-full);
+  background: var(--qd-color-teal-500);
+}
+.console-app__labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.console-app__label-badge {
+  background: var(--secondary, var(--muted));
+  color: var(--secondary-foreground, var(--foreground));
+}
+/* The design system's line tabs: the active one in indigo with a 2px line under it. */
+.console-app__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+  block-size: 40px;
+  padding: 3px;
+  border-block-end: 1px solid var(--border);
+}
+.console-app__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  block-size: calc(100% - 1px);
+  padding: 2px var(--qd-spacing-8);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 1rem;
+  white-space: nowrap;
+
+  &[aria-disabled] {
+    cursor: default;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -5px;
+    block-size: 2px;
+    background: var(--qd-color-indigo-400);
+    opacity: 0;
+  }
+  &[aria-current="true"] {
+    color: var(--console-accent-text);
+
+    &::after {
+      opacity: 1;
+    }
+  }
+}
+.console-app__tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  padding-block-start: var(--qd-spacing-8);
+}
+.console-app__banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--qd-spacing-16);
+}
+.console-app__banner-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-8);
+  min-inline-size: 0;
+
+  & > .console-app__muted {
+    font-size: var(--qd-font-size-14);
+    line-height: 1.25rem;
+  }
+}
+.console-app__banner-title {
+  font-weight: var(--qd-font-weight-semibold);
+}
+.console-app__resources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-12);
+}
+.console-app__resources-title {
+  font-size: var(--qd-font-size-18);
+  font-weight: var(--qd-font-weight-semibold);
+  line-height: 1.75rem;
+}
+.console-app__resources-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+}
+.console-app__range {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+  block-size: 36px;
+  padding-inline: var(--qd-spacing-12);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+}
+
+/* The area charts, in the palette's chart colors: orange, red and blue, the line at 400 and the area at 16%. */
+.console-app__chart {
+  --console-tone-orange: var(--qd-color-orange-400);
+  --console-tone-red: var(--qd-color-red-400);
+  --console-tone-blue: var(--qd-color-blue-400);
+  --console-area: 16%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+}
+.console-app__chart-plot {
+  position: relative;
+  inline-size: 100%;
+}
+.console-app__chart-svg {
+  display: block;
+  inline-size: 100%;
+  overflow: visible;
+  color: var(--muted-foreground);
+}
+.console-app__chart-text {
+  fill: currentColor;
+  font-size: 11px;
+}
+.console-app__chart-axis {
+  fill: var(--foreground);
+  font-size: 12px;
+}
+.console-app__chart-grid {
+  stroke: currentColor;
+  opacity: 0.4;
+}
+.console-app__chart-series,
+.console-app__chart-dot,
+.console-app__legend-dot {
+  --console-tone: var(--console-tone-blue);
+
+  &[data-tone="orange"] {
+    --console-tone: var(--console-tone-orange);
+  }
+  &[data-tone="red"] {
+    --console-tone: var(--console-tone-red);
+  }
+}
+.console-app__chart-area {
+  fill: color-mix(in oklab, var(--console-tone) var(--console-area), transparent);
+  stroke-width: 0;
+}
+.console-app__chart-line {
+  fill: none;
+  stroke: var(--console-tone);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.console-app__chart-cursor {
+  stroke: color-mix(in oklab, var(--foreground) 40%, transparent);
+  stroke-dasharray: 3 3;
+}
+.console-app__chart-dot {
+  fill: var(--card);
+  stroke: var(--console-tone);
+  stroke-width: 2;
+}
+.console-app__chart-target {
+  outline: none;
+
+  &:focus-visible {
+    stroke: color-mix(in oklab, var(--ring) 50%, transparent);
+    stroke-width: 3;
+  }
+}
+.console-app__chart-tooltip {
+  position: absolute;
+  inset-block-start: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+  min-inline-size: 10rem;
+  padding: var(--qd-spacing-8) var(--qd-spacing-12);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--popover);
+  color: var(--popover-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  pointer-events: none;
+
+  &[hidden] {
+    display: none;
+  }
+}
+.console-app__chart-row {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+
+  & > .console-app__legend-dot {
+    inline-size: 8px;
+    block-size: 8px;
+  }
+}
+.console-app__chart-value {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.console-app__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-16);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+}
+.console-app__legend-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: var(--qd-spacing-4);
+  border-radius: var(--radius-sm);
+
+  &:hover {
+    background: var(--muted);
+  }
+  &[aria-pressed="false"] {
+    color: var(--muted-foreground);
+    text-decoration: line-through;
+
+    & > .console-app__legend-dot {
+      opacity: 0.3;
+    }
+  }
+  &:focus-visible {
+    outline: 3px solid color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+}
+.console-app__legend-dot {
+  flex-shrink: 0;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: var(--qd-radius-full);
+  background: var(--console-tone);
+}
+
+/* Light: the indigo, teal, cyan and chart steps for a light surface. Written out, as the theme attribute is on <html>. */
+[data-theme="light"] .console-app {
+  --console-tint: color-mix(in oklab, var(--qd-color-indigo-600) 10%, transparent);
+  --console-accent-border: var(--qd-color-indigo-600);
+  --console-accent-text: var(--qd-color-indigo-700);
+  --console-accent-icon: var(--qd-color-indigo-600);
+}
+[data-theme="light"] .console-app__logo[data-on="dark"] {
+  display: none;
+}
+[data-theme="light"] .console-app__logo[data-on="light"] {
+  display: block;
+}
+[data-theme="light"] .console-app__hybrid-icon {
+  color: var(--qd-color-cyan-600);
+}
+[data-theme="light"] .console-app__k8s {
+  background: var(--qd-color-orange-500);
+}
+[data-theme="light"] .console-app__status {
+  background: var(--qd-color-teal-50);
+  color: var(--qd-color-teal-800);
+}
+[data-theme="light"] .console-app__status-dot {
+  background: var(--qd-color-teal-600);
+}
+[data-theme="light"] .console-app__tab::after {
+  background: var(--qd-color-indigo-600);
+}
+[data-theme="light"] .console-app__chart {
+  --console-tone-orange: var(--qd-color-orange-600);
+  --console-tone-red: var(--qd-color-red-600);
+  --console-tone-blue: var(--qd-color-blue-600);
+  --console-area: 12%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console-app__choice,
+  .console-app__provider,
+  .console-app__switch,
+  .console-app__switch-thumb {
+    transition: none;
+  }
+}
