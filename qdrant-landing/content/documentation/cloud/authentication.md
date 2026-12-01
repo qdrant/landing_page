@@ -42,17 +42,27 @@ This page covers Database API keys. Creating one needs the `write:api_keys` perm
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Create a key for a cluster, using its ID. The `--expires` flag takes a date in `YYYY-MM-DD` format, and the key is valid until the end of that day (UTC). Without `--access-type`, the key gets manage access. The `--wait` flag returns when the key is active on the cluster.
+Install and log in to the [`qcloud` CLI](/documentation/cloud-automation/cloud-cli/) first. The `--expires` flag takes a date in `YYYY-MM-DD` format, and the key is valid until the end of that day (UTC). The `--wait` flag returns when the key is active on the cluster.
 
-```sh
-# Create a key with manage access
-qcloud cluster key create <CLUSTER_ID> --name my-key --expires 2027-06-30 --wait
+1. Find the ID of the cluster.
 
-# Create a read-only key
-qcloud cluster key create <CLUSTER_ID> --name read-key --access-type read-only --expires 2027-06-30 --wait
-```
+   ```sh
+   qcloud cluster list
+   ```
 
-List the keys of a cluster with `qcloud cluster key list <CLUSTER_ID>`. The CLI does not create keys that are restricted to a subset of collections. To create one, use the Cloud UI.
+1. Create a key with manage access. Without `--access-type`, the key gets manage access.
+
+   ```sh
+   qcloud cluster key create <CLUSTER_ID> --name my-key --expires 2027-06-30 --wait
+   ```
+
+1. Create a read-only key.
+
+   ```sh
+   qcloud cluster key create <CLUSTER_ID> --name read-key --access-type read-only --expires 2027-06-30 --wait
+   ```
+
+List the keys of a cluster with `qcloud cluster key list <CLUSTER_ID>`. The CLI creates keys with cluster-wide permissions. It does not create keys that are restricted to a subset of collections.
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -101,12 +111,23 @@ Revoke the key in the **API Keys** section of the Cluster Detail Page.
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-List the keys of the cluster to find the ID of the key, then delete the key. The `delete` command asks for confirmation, and the `--force` flag skips it.
+1. Find the ID of the cluster.
 
-```sh
-qcloud cluster key list <CLUSTER_ID>
-qcloud cluster key delete <CLUSTER_ID> <KEY_ID>
-```
+   ```sh
+   qcloud cluster list
+   ```
+
+1. List the keys of the cluster to find the ID of the key.
+
+   ```sh
+   qcloud cluster key list <CLUSTER_ID>
+   ```
+
+1. Delete the key. The command asks for confirmation, and the `--force` flag skips it.
+
+   ```sh
+   qcloud cluster key delete <CLUSTER_ID> <KEY_ID>
+   ```
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -124,32 +145,49 @@ Before or when you [remove a user from an account](/documentation/cloud-account-
 
 1. Revoke every Database API key that the user created, in the **API Keys** section of each cluster.
 2. Revoke every Cloud Management Key that the user created, in **Access Management** > **Cloud Management Keys**.
+3. Replace the revoked keys in the applications that used them.
 
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
 The tables that `qcloud` prints do not show who created a key. The JSON output includes the creator's email address as `createdByEmail`, so filter on it (needs `jq`).
 
-1. Revoke every Database API key that the user created. For each cluster, find the keys that the user created, and delete them.
+1. List your clusters, to get their IDs.
+
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Revoke every Database API key that the user created. For each cluster, find the keys that the user created.
 
    ```sh
    qcloud cluster key list <CLUSTER_ID> --json \
      | jq -r '.items[]? | select(.createdByEmail == "<USER_EMAIL>") | .id'
+   ```
+
+1. Delete each of those keys.
+
+   ```sh
    qcloud cluster key delete <CLUSTER_ID> <KEY_ID>
    ```
 
-2. Revoke every Cloud Management Key that the user created.
+1. Find the Cloud Management Keys that the user created.
 
    ```sh
    qcloud iam key list --json \
      | jq -r '.items[]? | select(.createdByEmail == "<USER_EMAIL>") | .id'
+   ```
+
+1. Delete each of those keys.
+
+   ```sh
    qcloud iam key delete <KEY_ID>
    ```
 
+1. Replace the revoked keys in the applications that used them.
+
 {{< /tab >}}
 {{< /tabs >}}
-
-Then replace the revoked keys in the applications that used them, and remove the user.
 
 ## Admin Database API Keys
 

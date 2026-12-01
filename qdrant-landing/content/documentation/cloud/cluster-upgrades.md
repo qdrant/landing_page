@@ -25,29 +25,49 @@ Update the cluster first, then update the client SDKs.
 
 ![Cluster Updates](/documentation/cloud/cluster-upgrades.png)
 
-1. Go to the Cluster Details page.
-2. Choose the new version from the version dropdown.
-3. Click **Update**.
+1. Take a backup, so that you can roll back. Refer to [Backups](/documentation/cloud/backups/).
+2. Go to the Cluster Details page.
+3. Choose the new version from the version dropdown.
+4. Click **Update**.
 
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Take a backup first, so that you can roll back. The `qcloud backup create` command returns while the backup is still running, so check the backup until its status is `SUCCEEDED` before you update. Then list the available Qdrant versions, and update the cluster to one of them, or to `latest`. A version update triggers a rolling restart. The `qcloud cluster wait` command returns when the cluster is healthy again.
+1. Find the ID of the cluster.
 
-```sh
-# Take a backup and keep it for 7 days
-qcloud backup create --cluster-id <CLUSTER_ID> --retention-days 7
+   ```sh
+   qcloud cluster list
+   ```
 
-# Repeat until the STATUS of the backup is SUCCEEDED
-qcloud backup list --cluster-id <CLUSTER_ID>
+1. Take a backup, so that you can roll back. The following command keeps it for 7 days.
 
-# List the available Qdrant versions
-qcloud cluster version list
+   ```sh
+   qcloud backup create --cluster-id <CLUSTER_ID> --retention-days 7
+   ```
 
-# Update the cluster, and wait until it is healthy
-qcloud cluster update <CLUSTER_ID> --version <VERSION>
-qcloud cluster wait <CLUSTER_ID>
-```
+1. Check the backup. The command above returns while the backup is still running, so repeat this until its `STATUS` is `SUCCEEDED`.
+
+   ```sh
+   qcloud backup list --cluster-id <CLUSTER_ID>
+   ```
+
+1. List the available Qdrant versions.
+
+   ```sh
+   qcloud cluster version list
+   ```
+
+1. Update the cluster to one of the versions, or to `latest`. A version update triggers a rolling restart.
+
+   ```sh
+   qcloud cluster update <CLUSTER_ID> --version <VERSION>
+   ```
+
+1. Wait until the cluster is healthy again.
+
+   ```sh
+   qcloud cluster wait <CLUSTER_ID>
+   ```
 
 {{< /tab >}}
 {{< /tabs >}}

@@ -67,24 +67,46 @@ You have a broad choice of regions on AWS, Azure, and Google Cloud. For payment 
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Install and log in to the [`qcloud` CLI](/documentation/cloud-automation/cloud-cli/), then create the cluster. The CLI selects the package that matches the CPU and RAM that you give it, and the `--wait` flag returns when the cluster is healthy.
+1. Install the [`qcloud` CLI](/documentation/cloud-automation/cloud-cli/) and log in.
 
-```sh
-qcloud cluster create \
-  --cloud-provider aws --cloud-region us-east-1 \
-  --cpu 2 --ram 8Gi --nodes 3 --replication-factor 2 \
-  --name my-cluster --wait
-```
+   ```sh
+   qcloud auth login
+   ```
 
-A free cluster has one node, so use the free package and leave out the resources and the node settings:
+1. List the cloud providers.
 
-```sh
-qcloud cluster create \
-  --cloud-provider aws --cloud-region eu-central-1 \
-  --package free2 --name my-cluster --wait
-```
+   ```sh
+   qcloud cloud-provider list
+   ```
 
-To list what you can choose from, run `qcloud cloud-provider list`, `qcloud cloud-region list --cloud-provider aws`, and `qcloud package list --cloud-provider aws --cloud-region us-east-1`.
+1. List the regions of a provider.
+
+   ```sh
+   qcloud cloud-region list --cloud-provider aws
+   ```
+
+1. List the packages available in a region.
+
+   ```sh
+   qcloud package list --cloud-provider aws --cloud-region us-east-1
+   ```
+
+1. Create the cluster. The CLI selects the package that matches the CPU and RAM that you give it, and the `--wait` flag returns when the cluster is healthy.
+
+   ```sh
+   qcloud cluster create \
+     --cloud-provider aws --cloud-region us-east-1 \
+     --cpu 2 --ram 8Gi --nodes 3 --replication-factor 2 \
+     --name my-cluster --wait
+   ```
+
+   A free cluster has one node, so use the free package and leave out the resources and the node settings:
+
+   ```sh
+   qcloud cluster create \
+     --cloud-provider aws --cloud-region eu-central-1 \
+     --package free2 --name my-cluster --wait
+   ```
 
 Each option in [Cluster Options](#cluster-options) has a flag:
 

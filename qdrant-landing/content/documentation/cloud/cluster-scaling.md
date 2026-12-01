@@ -29,15 +29,19 @@ Change the CPU, memory, or disk size of the nodes on the Cluster detail page.
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-The `--cpu` and `--ram` flags select the package that matches those per-node resources. The `--disk` flag sets the total disk size per node. The `--wait` flag returns when the scaling is complete.
+The `--wait` flag returns when the scaling is complete.
 
-```sh
-# Scale up the CPU and RAM of every node
-qcloud cluster scale <CLUSTER_ID> --cpu 4 --ram 16Gi
+1. Scale up the CPU and RAM of every node. The `--cpu` and `--ram` flags select the package that matches those per-node resources.
 
-# Add disk space to every node
-qcloud cluster scale <CLUSTER_ID> --disk 100Gi --wait
-```
+   ```sh
+   qcloud cluster scale <CLUSTER_ID> --cpu 4 --ram 16Gi
+   ```
+
+1. Add disk space to every node. The `--disk` flag sets the total disk size per node.
+
+   ```sh
+   qcloud cluster scale <CLUSTER_ID> --disk 100Gi --wait
+   ```
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -56,7 +60,26 @@ Qdrant Cloud repeats this one node at a time until every node in the cluster has
 - Replacing nodes can take a while, depending on how much data your cluster holds.
 - Replicating data to the new nodes increases the disk I/O load on your cluster until the process completes.
 
-In the `qcloud` CLI, lowering the disk also needs the `--allow-disk-decrease` flag and a cluster that runs Qdrant v1.19.2 or later. It deletes the local snapshots of the cluster, so copy any that you need first.
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
+
+Lower the disk size of the nodes on the Cluster detail page.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Lowering the disk needs a cluster that runs Qdrant v1.19.2 or later.
+
+1. Copy any snapshots of the cluster that you need. Lowering the disk deletes the local snapshots of the cluster.
+
+1. Lower the disk with the `--allow-disk-decrease` flag. The command prints a warning, and asks for confirmation unless you add `--force`.
+
+   ```sh
+   qcloud cluster scale <CLUSTER_ID> --disk 100Gi --allow-disk-decrease --wait
+   ```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 ### Changing Disk Speed
 
