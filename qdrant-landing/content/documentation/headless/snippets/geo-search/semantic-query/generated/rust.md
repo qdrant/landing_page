@@ -1,5 +1,8 @@
 ```rust
-use qdrant_client::qdrant::{Condition, Document, Filter, GeoPoint, GeoRadius, Query, QueryPointsBuilder};
+use qdrant_client::qdrant::{
+    Condition, Document, Filter, GeoPoint,
+    GeoRadius, Query, QueryPointsBuilder,
+};
 use qdrant_client::Qdrant;
 
 let results = client

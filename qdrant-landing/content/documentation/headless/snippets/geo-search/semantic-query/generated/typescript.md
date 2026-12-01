@@ -11,7 +11,10 @@ const results = await client.query("venues", {
             {
                 key: "location",
                 geo_radius: {
-                    center: { lon: 13.403683, lat: 52.520711 },
+                    center: {
+                        lon: 13.403683,
+                        lat: 52.520711,
+                    },
                     radius: 1500.0,
                 },
             },

@@ -1,4 +1,7 @@
-use qdrant_client::qdrant::{Condition, Document, Filter, GeoPoint, GeoRadius, Query, QueryPointsBuilder};
+use qdrant_client::qdrant::{
+    Condition, Document, Filter, GeoPoint,
+    GeoRadius, Query, QueryPointsBuilder,
+};
 use qdrant_client::Qdrant;
 
 pub async fn main() -> anyhow::Result<()> {

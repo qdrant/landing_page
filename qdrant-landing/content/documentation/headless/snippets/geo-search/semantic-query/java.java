@@ -20,21 +20,26 @@ public class Snippet {
                     .build());
         // @hide-end
 
+        var document =
+            Document.newBuilder()
+                .setText("quiet café to work from")
+                .setModel("sentence-transformers/all-minilm-l6-v2")
+                .build();
+
+        var filter =
+            Filter.newBuilder()
+                .addMust(
+                    geoRadius(
+                        "location", 52.520711, 13.403683, 1500.0f))
+                .build();
+
         var results =
             client
                 .queryAsync(
                     QueryPoints.newBuilder()
                         .setCollectionName("venues")
-                        .setQuery(
-                            nearest(
-                                Document.newBuilder()
-                                    .setText("quiet café to work from")
-                                    .setModel("sentence-transformers/all-minilm-l6-v2")
-                                    .build()))
-                        .setFilter(
-                            Filter.newBuilder()
-                                .addMust(geoRadius("location", 52.520711, 13.403683, 1500.0f))
-                                .build())
+                        .setQuery(nearest(document))
+                        .setFilter(filter)
                         .setLimit(5)
                         .build())
                 .get();

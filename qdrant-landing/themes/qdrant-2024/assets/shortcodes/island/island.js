@@ -66,7 +66,7 @@
         if (!mod || typeof mod.mount !== 'function') {
           throw new Error('island module has no mount() export');
         }
-        mod.mount(mount, { theme: currentTheme(), name: wrapper.getAttribute('data-island') });
+        mod.mount(mount, { theme: currentTheme(), name: wrapper.getAttribute('data-island'), options: readOptions(wrapper) });
         mounted.push(mount);
         // If the island rendered synchronously but forgot to dispatch ready,
         // don't strand it on the spinner — the timer will still fall back.
@@ -75,6 +75,15 @@
         settle(wrapper, 'is-failed');
         if (window.console) console.error('[island] failed to load', wrapper.getAttribute('data-island'), err);
       });
+  }
+
+  // The shortcode's extra named params, as strings (see island.html).
+  function readOptions(wrapper) {
+    try {
+      return JSON.parse(wrapper.getAttribute('data-island-options') || '{}');
+    } catch (_) {
+      return {};
+    }
   }
 
   function onIslandEvent(event) {

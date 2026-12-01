@@ -10,6 +10,14 @@ cta: "Try location-aware vector search on a free Cloud cluster."
 
 Many searches involve two meanings of "near". A user searching for a "quiet café to work from" wants results that are both semantically relevant and geographically close. Qdrant handles both in a single request: the vector query ranks results by meaning, while geo conditions filter or re-rank them by location.
 
+{{< island
+    path="content/documentation/headless/geo-search/two-kinds-of-near"
+    width="100%" ratio="844 / 665"
+    title="A simplified simulation on sample data. The first two strategies are generic approaches, not Qdrant settings. Move the circle and change the radius to see how each one finds the venues closest in meaning to the query."
+>}}
+![A map of venues with a circular search area next to the same venues placed by meaning, with three search strategies compared by how many of the 10 best matches each one finds.](/docs/geo-search-two-kinds-of-near.png)
+{{< /island >}}
+
 For example, the following request finds venues that match "quiet café to work from" within 1.5 km of a point in central Berlin:
 
 {{< code-snippet path="/documentation/headless/snippets/geo-search/semantic-query/" >}}
@@ -107,6 +115,14 @@ A geo filter returns only points with locations inside a specified area. Like ot
 Geo filters do not affect ranking. They determine which points qualify, while the vector query determines their order. To rank results by distance, refer to [Rank by Distance](#rank-by-distance).
 
 ### Choose a Shape
+
+{{< island
+    path="content/documentation/headless/geo-search/figure"
+    width="100%" ratio="1200 / 250"
+    title="Select a shape to jump to its section."
+>}}
+![Three filter shapes: a radius, a bounding box, and a polygon, each with the points inside it highlighted.](/docs/geo-search-shapes.svg)
+{{< /island >}}
 
 | Shape | Defined by | Use it for |
 |---|---|---|
