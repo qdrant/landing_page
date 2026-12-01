@@ -1,0 +1,34 @@
+```java
+import static io.qdrant.client.QueryFactory.nearest;
+
+import io.qdrant.client.QdrantServerlessClient;
+import io.qdrant.client.grpc.Points.Document;
+import io.qdrant.client.grpc.Points.QueryPoints;
+import io.qdrant.client.grpc.Points.ScoredPoint;
+import io.qdrant.client.grpc.serverless.ServerlessCollections.DenseVectorConfig;
+import io.qdrant.client.grpc.serverless.ServerlessCollections.Distance;
+import java.util.List;
+
+String tenantId = "acme";
+
+client
+    .createCollectionAsync(
+        "tenant-" + tenantId,
+        DenseVectorConfig.newBuilder().setSize(384).setDistance(Distance.COSINE).build())
+    .get();
+
+List<ScoredPoint> results =
+    client
+        .queryAsync(
+            QueryPoints.newBuilder()
+                .setCollectionName("tenant-" + tenantId)
+                .setQuery(
+                    nearest(
+                        Document.newBuilder()
+                            .setText("quarterly report")
+                            .setModel("sentence-transformers/all-minilm-l6-v2")
+                            .build()))
+                .setLimit(10)
+                .build())
+        .get();
+```
