@@ -23,7 +23,9 @@ partition: case-studies
 
 More than 90 million people use <a href="https://discord.com/company" target="_blank">Discord</a> every day to talk and hang out around the games they play. Discord's machine learning (ML) teams work on recommendations, relevance, safety, and search, and many of them need the same thing: similarity search over vectors, with filters, at low latency.
 
-Discord's Safety ML team deployed open-source Qdrant with its Helm chart more than three years ago. Other teams followed, each with its own configuration and its own monitors, until Qdrant ran in Kubernetes clusters across the company and it was hard to see all of it in one place. The ML Platform team wanted Qdrant to be easier to run while keeping Discord's data inside its own cloud, and chose [Qdrant Hybrid Cloud](https://qdrant.tech/hybrid-cloud/). A new Qdrant cluster is now defined in Terraform and comes up monitored, and teams ship features on it without waiting on ML Platform.
+Discord's Safety ML team deployed open-source Qdrant with its Helm chart more than three years ago. It worked well, and other teams copied it, each with its own configuration and its own monitors. In time, Qdrant ran in Kubernetes clusters across the company, and it was hard to see all of it in one place.
+
+The ML Platform team kept the engine and built one standard path for it on [Qdrant Hybrid Cloud](https://qdrant.tech/hybrid-cloud/). A new Qdrant cluster is now defined in Terraform, runs inside Discord's own cloud, and comes up monitored. Teams still start Qdrant deployments on their own and ship features without waiting on ML Platform. Each new cluster is defined in the same Terraform as the others, where ML Platform can see it and improve every cluster with one change.
 
 {{< quote
   text="The ML engineer types a few things, gets a deployment, uploads some vectors, and then they move on. And it makes Discord better as a whole."
@@ -104,7 +106,7 @@ Those teams use the same engine with different data, filters, and query shapes. 
 
 ## Teams Ship Without Waiting on ML Platform
 
-The clearest change is who does the work. August says new Hybrid Cloud deployments now appear that he hadn't heard about, already working and monitored, and he counts that as a good sign. One applied ML engineer migrated a deployment from one type of embeddings to a new one without help from the platform team.
+The clearest change is who does the work. Teams now stand up Hybrid Cloud deployments without involving ML Platform, and August sometimes learns about a new one only after it is running. By then it works and it's monitored, and he counts that as a good sign. One applied ML engineer migrated a deployment from one type of embeddings to a new one without help from the platform team.
 
 {{< quote
   text="It simplified things. We have more use cases than ever. We're able to do cost savings."
@@ -141,6 +143,6 @@ August expects more teams to try ideas on Qdrant and more experiments to run. On
 
 ## From One Helm Chart to a Platform
 
-Qdrant reached Discord through one team and a Helm chart, and spread as other teams copied it. ML Platform kept the engine those teams had chosen and changed how new clusters get deployed: in Hybrid Cloud environments inside Discord's own Kubernetes cluster, defined in Terraform and covered by shared monitors. Vectors and payloads stay in Discord's cloud, and the next team that needs similarity search can stand up a cluster without waiting on ML Platform.
+Qdrant spread at Discord because any team could deploy the Helm chart on its own. ML Platform kept that independence and the engine those teams had chosen, and changed how new clusters get deployed: in Hybrid Cloud environments inside Discord's own Kubernetes cluster, defined in Terraform and covered by shared monitors. Vectors and payloads stay in Discord's cloud. The next team that needs similarity search can stand up a cluster without waiting on ML Platform, and its cluster will be defined in the same Terraform as the others. As August puts it, "It's all in one nice location."
 
 Running open-source Qdrant across many teams? See how [Qdrant Hybrid Cloud](https://qdrant.tech/hybrid-cloud/) runs managed clusters inside your own Kubernetes environment, or [talk to us](https://qdrant.tech/contact-us/).
