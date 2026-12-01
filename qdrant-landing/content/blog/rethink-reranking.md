@@ -21,7 +21,7 @@ tags:
 
 Run every ranking stage your query can carry inside Qdrant, and pay for an external model only where it measurably beats a tuned query.
 
-Picture a clinician searching a hospital's drug-label library for "paracetamol dose for a 4-year-old." Getting the dosing table to the top takes four things at once: the exact word, the meaning, the label rules, and the most useful answer first.
+Picture a clinician searching a hospital's drug-label library for "paracetamol dose for a 4-year-old." Getting the dosing table to the top takes four jobs, and they come with interactions:
 
 - **Match the words.** Drug names are exact. Celebrex and Celexa are spelled two letters apart and are different drugs (an anti-inflammatory and an antidepressant), so a near-spelling is a wrong answer.
 - **Match the meaning.** The US label for the same drug says "acetaminophen" and may never use the word "paracetamol" at all.
