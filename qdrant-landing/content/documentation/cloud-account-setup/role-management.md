@@ -127,19 +127,21 @@ Each custom role can be renamed, duplicated or deleted via the action buttons lo
    qcloud iam role list
    ```
 
-1. Rename the role, or change its description.
+1. Do one of the following.
 
-   ```sh
-   qcloud iam role update <ROLE_ID> \
-     --name "Backup Operator" \
-     --description "Can run and restore backups"
-   ```
+   - To rename the role, or change its description:
 
-1. Delete the role. Deleting a role is irreversible. The command asks for confirmation. Use the `--force` flag to skip it.
+     ```sh
+     qcloud iam role update <ROLE_ID> \
+       --name "Backup Operator" \
+       --description "Can run and restore backups"
+     ```
 
-   ```sh
-   qcloud iam role delete <ROLE_ID>
-   ```
+   - To delete the role. Deleting a role is irreversible. The command asks for confirmation. Use the `--force` flag to skip it.
+
+     ```sh
+     qcloud iam role delete <ROLE_ID>
+     ```
 
 {{< /tab >}}
 {{< /tabs >}}

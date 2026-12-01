@@ -102,19 +102,13 @@ Use **Edit Account Details** to rename an account or update its company name. Yo
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-1. Rename the current account, or update its company information. Only the flags that you set are changed.
-
-   ```sh
-   qcloud account update --name "Production" --company-name "Acme Corp"
-   ```
-
-1. To change another account, find its ID.
+1. Find the ID of the account.
 
    ```sh
    qcloud account list
    ```
 
-1. Pass the ID of that account to the update command.
+1. Rename the account, or update its company information. Only the flags that you set are changed. Omit the ID to change the current account.
 
    ```sh
    qcloud account update <ACCOUNT_ID> --name "Production" --company-name "Acme Corp"

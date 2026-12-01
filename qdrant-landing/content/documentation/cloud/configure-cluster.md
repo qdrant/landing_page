@@ -120,19 +120,21 @@ Set **Client IP Restrictions** in the cluster configuration on the Cluster Detai
    qcloud cluster list
    ```
 
-1. Add the IP ranges. They are added to the ones that are already set. A cluster allows up to 20 ranges. The change takes effect without a restart.
+1. Do one of the following. A cluster allows up to 20 ranges, and the change takes effect without a restart.
 
-   ```sh
-   qcloud cluster update <CLUSTER_ID> \
-     --allowed-ip 10.0.0.0/8 \
-     --allowed-ip 192.168.0.0/16
-   ```
+   - To add IP ranges, pass `--allowed-ip` once for each range. The ranges are added to the ones that are already set.
 
-1. To remove a range, append `-` to it.
+     ```sh
+     qcloud cluster update <CLUSTER_ID> \
+       --allowed-ip 10.0.0.0/8 \
+       --allowed-ip 192.168.0.0/16
+     ```
 
-   ```sh
-   qcloud cluster update <CLUSTER_ID> --allowed-ip 10.0.0.0/8-
-   ```
+   - To remove a range, append `-` to it.
+
+     ```sh
+     qcloud cluster update <CLUSTER_ID> --allowed-ip 10.0.0.0/8-
+     ```
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -216,6 +218,8 @@ Set the rebalance strategy in the cluster configuration on the Cluster Details p
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
+The CLI does not support deactivating automatic shard rebalancing.
+
 1. Find the ID of the cluster.
 
    ```sh
@@ -227,8 +231,6 @@ Set the rebalance strategy in the cluster configuration on the Cluster Details p
    ```sh
    qcloud cluster update <CLUSTER_ID> --rebalance-strategy by-count-and-size
    ```
-
-The CLI does not support deactivating automatic shard rebalancing.
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -265,27 +267,27 @@ Add the labels on the cluster's detail page.
    qcloud cluster list
    ```
 
-1. Add or overwrite labels. Pass `--label` once for each label. New labels are added to the existing ones.
+1. Do one of the following. Label changes take effect without a restart.
 
-   ```sh
-   qcloud cluster update <CLUSTER_ID> \
-     --label env=production \
-     --label team=search
-   ```
+   - To add or overwrite labels, pass `--label` once for each label. New labels are added to the existing ones.
 
-1. To remove a label, append `-` to its key.
+     ```sh
+     qcloud cluster update <CLUSTER_ID> \
+       --label env=production \
+       --label team=search
+     ```
 
-   ```sh
-   qcloud cluster update <CLUSTER_ID> --label env-
-   ```
+   - To remove a label, append `-` to its key.
 
-1. To use a label for cost attribution, pass its key.
+     ```sh
+     qcloud cluster update <CLUSTER_ID> --label env-
+     ```
 
-   ```sh
-   qcloud cluster update <CLUSTER_ID> --cost-allocation-label team
-   ```
+   - To use a label for cost attribution, pass its key.
 
-Label changes take effect without a restart.
+     ```sh
+     qcloud cluster update <CLUSTER_ID> --cost-allocation-label team
+     ```
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -320,22 +322,22 @@ Set the audit log options in the cluster configuration tab of the Cluster Detail
    qcloud cluster list
    ```
 
-1. Turn on audit logging. The `--audit-log-max-files` flag is the number of log files to keep, from 1 to 1000.
+1. Do one of the following. A change to audit logging restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
 
-   ```sh
-   qcloud cluster update <CLUSTER_ID> \
-     --audit-logging \
-     --audit-log-rotation daily \
-     --audit-log-max-files 30
-   ```
+   - To turn on audit logging, pass `--audit-logging`. The `--audit-log-max-files` flag is the number of log files to keep, from 1 to 1000.
 
-   A change to audit logging restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
+     ```sh
+     qcloud cluster update <CLUSTER_ID> \
+       --audit-logging \
+       --audit-log-rotation daily \
+       --audit-log-max-files 30
+     ```
 
-1. To turn audit logging off, pass `--audit-logging=false`.
+   - To turn audit logging off, pass `--audit-logging=false`.
 
-   ```sh
-   qcloud cluster update <CLUSTER_ID> --audit-logging=false
-   ```
+     ```sh
+     qcloud cluster update <CLUSTER_ID> --audit-logging=false
+     ```
 
 {{< /tab >}}
 {{< /tabs >}}
