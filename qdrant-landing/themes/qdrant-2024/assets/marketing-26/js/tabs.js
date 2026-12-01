@@ -12,13 +12,16 @@
  */
 class QdTabs extends HTMLElement {
   connectedCallback() {
-    this.tabs = [...this.querySelectorAll('[role="tab"]')];
+    // Its own tab list only: a visual inside a panel (the Web UI) may have tabs of its own.
+    const own = (el) => el.closest('qd-tabs') === this;
+    const list = [...this.querySelectorAll('[role="tablist"]')].find(own);
+    this.tabs = list ? [...list.querySelectorAll('[role="tab"]')].filter(own) : [];
     this.panels = this.tabs.map((tab) => this.querySelector(`#${CSS.escape(tab.getAttribute('aria-controls'))}`));
-    this.titleEl = this.querySelector('[data-tabs-title]');
+    this.titleEl = [...this.querySelectorAll('[data-tabs-title]')].find(own) ?? null;
     this.panels.forEach((panel) => {
       if (panel) panel.tabIndex = 0;
     });
-    const vertical = this.querySelector('[role="tablist"]')?.getAttribute('aria-orientation') === 'vertical';
+    const vertical = list?.getAttribute('aria-orientation') === 'vertical';
 
     this.tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => this.select(i));

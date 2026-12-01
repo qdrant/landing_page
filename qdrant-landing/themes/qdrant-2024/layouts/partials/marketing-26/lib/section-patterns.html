@@ -1,0 +1,21 @@
+{{- /*
+  section-patterns: a section's background patterns, drawn in order behind its rails and content, as the kit's Section
+  draws its `pattern` prop (web/lib/section.tsx, PatternLayers): one layer filling the section, aria-hidden, without
+  pointer events. A section calls it as its first child.
+
+  Params:
+    page      Page   required
+    patterns  slice  the kit's background pattern ids; ported so far: "space"
+
+  Example:
+    {{ partial "marketing-26/lib/section-patterns.html" (dict "page" .page "patterns" .pattern) }}
+*/ -}}
+{{- $ported := slice "space" -}}
+{{- with .patterns }}
+<div class="web-pattern section-patterns" aria-hidden="true">
+  {{- range . }}
+    {{- if not (in $ported .) }}{{ errorf "marketing-26/section-patterns: pattern %q is not ported (ported: %s)" . (delimit $ported ", ") }}{{ end }}
+    {{- partial (printf "marketing-26/patterns/%s.html" .) (dict "page" $.page) }}
+  {{- end }}
+</div>
+{{- end -}}

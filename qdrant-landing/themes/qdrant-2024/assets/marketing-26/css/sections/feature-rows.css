@@ -45,6 +45,14 @@
     }
   }
 }
+/* A single row without a header is the whole section: 32px apart, up to 32rem wide from lg (the kit's lg:max-w-lg). */
+.feature-rows__text[data-single] {
+  gap: var(--qd-spacing-32);
+
+  @media (width >= 1024px) {
+    max-inline-size: 32rem;
+  }
+}
 .feature-rows__number {
   color: var(--muted-foreground);
   font-family: var(--qd-font-family-mono);

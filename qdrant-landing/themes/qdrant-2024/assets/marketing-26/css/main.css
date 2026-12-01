@@ -52,6 +52,7 @@
 @import "./components/customer-logo.css" layer(components);
 @import "./components/copy-snippet.css" layer(components);
 @import "./components/code-panel.css" layer(components);
+@import "./components/tabs.css" layer(components);
 @import "./components/avatar.css" layer(components);
 @import "./components/post-card.css" layer(components);
 @import "./components/pagination.css" layer(components);
@@ -61,6 +62,7 @@
 @import "./visuals/console.css" layer(sections);
 @import "./visuals/cluster-diagram.css" layer(sections);
 @import "./visuals/scene.css" layer(sections);
+@import "./visuals/browser-window.css" layer(sections);
 @import "./visuals/web-ui.css" layer(sections);
 @import "./visuals/logo-tiles.css" layer(sections);
 

@@ -40,7 +40,7 @@
             <span class="navbar__feature-text">
               <span class="navbar__feature-label">
                 {{- $item.label -}}
-                {{- with $item.tag }}{{ partial "marketing-26/components/badge.html" (dict "label" . "mono" true) }}{{ end -}}
+                {{- with $item.tag }}{{ partial "marketing-26/components/badge.html" (dict "label" .) }}{{ end -}}
               </span>
               {{- with $item.description }}<span class="navbar__feature-description">{{ . }}</span>{{ end -}}
             </span>
@@ -60,7 +60,7 @@
             <a class="navbar__link" href="{{ .href }}">
               {{- partial "marketing-26/icon.html" (dict "name" .icon "size" 16 "class" "navbar__link-icon") -}}
               <span class="navbar__link-label">{{ .label }}</span>
-              {{- with .tag }}{{ partial "marketing-26/components/badge.html" (dict "label" . "mono" true) }}{{ end -}}
+              {{- with .tag }}{{ partial "marketing-26/components/badge.html" (dict "label" .) }}{{ end -}}
             </a>
           </li>
           {{- end }}

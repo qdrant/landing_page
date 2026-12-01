@@ -4,7 +4,7 @@
 
   Params:
     icon   string  required, a Lucide name
-    tone   string  optional: indigo (default), teal, blue, purple, cyan, green, or orange
+    tone   string  optional: indigo (default), teal, blue, purple, cyan, green, orange, or pink
     index  int     optional, instead of tone: cycles through the families in the kit's order, for a set of
                    features of equal weight
     size   string  optional: "sm" (32px), "md" (40px, default), or "lg" (48px)
@@ -13,7 +13,7 @@
     {{ partial "marketing-26/components/icon-tile.html" (dict "icon" "shield-check" "index" 3 "size" "lg") }}
 */ -}}
 {{- if not .icon }}{{ errorf "marketing-26/icon-tile: icon is required" }}{{ end -}}
-{{- $tones := slice "indigo" "teal" "blue" "purple" "cyan" "green" "orange" -}}
+{{- $tones := slice "indigo" "teal" "blue" "purple" "cyan" "green" "orange" "pink" -}}
 {{- $tone := .tone | default "indigo" -}}
 {{- with .index }}{{ $tone = index $tones (mod . (len $tones)) }}{{ end -}}
 {{- if not (in $tones $tone) }}{{ errorf "marketing-26/icon-tile: tone %q is not one of %s" $tone (delimit $tones ", ") }}{{ end -}}

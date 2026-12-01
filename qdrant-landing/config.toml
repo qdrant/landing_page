@@ -211,6 +211,11 @@ disableKinds = ["taxonomy", "term"]
     source = "node_modules/qdrant-brand-kit/web/assets"
     target = "assets/brand-kit/web/assets"
     files = ["social/**/*.svg", "badges/**/*.svg", "logos/**/*.svg"]
+  # The cloud providers' logos, which the kit keeps with its product screens (the Console's cluster screens).
+  [[module.mounts]]
+    source = "node_modules/qdrant-brand-kit/product/assets/logos"
+    target = "assets/brand-kit/product/assets/logos"
+    files = ["**/*.svg"]
   # Lucide icons, the only icon set of the marketing-26 design (partials/marketing-26/icon.html).
   [[module.mounts]]
     source = "node_modules/lucide-static/icons"
