@@ -21,7 +21,7 @@ tags:
 
 Run every ranking stage your query can carry inside Qdrant, and pay for an external model only where it measurably beats a tuned query.
 
-Picture a clinician searching a hospital's drug-label library for "paracetamol dose for a 4-year-old." Getting the dosing table to the top means exact words, meaning, label rules, and usefulness all have to line up, and each can undo another:
+Picture a clinician searching a hospital's drug-label library for "paracetamol dose for a 4-year-old." Getting the dosing table to the top takes four things at once: the exact word, the meaning, the label rules, and the most useful answer first.
 
 - **Match the words.** Drug names are exact. Celebrex and Celexa are spelled two letters apart and are different drugs (an anti-inflammatory and an antidepressant), so a near-spelling is a wrong answer.
 - **Match the meaning.** The US label for the same drug says "acetaminophen" and may never use the word "paracetamol" at all.
@@ -42,20 +42,20 @@ Qdrant [runs these jobs as stages inside the query](/documentation/search/hybrid
 
 ## Where Should Your Reranker Budget Go?
 
-Most teams add a reranker after a benchmark shows it helps, and that's a fair reason. Look closer, though, and much of what the model does is sorting: putting the current, in-stock, in-policy results first. Qdrant's query already does that work. Save the model for the judgment calls.
+Most teams add a reranker after a benchmark shows it helps, and that's a fair reason. Look closer, though, and much of what the model does is sorting: putting the current, in-stock, in-policy results first.
 
 1. **Sort exact from similar.** Put prices, label versions, locations, and stock in payload filters, and let vectors handle the similarity work. An exact rule deserves an exact filter.
-2. **Find your reranker's job in the following table.** Each row points to the scenario where a team moved that job into the query.
+2. **Find your reranker's job in the following table.** Each row links to the scenario where a team moved that job into the query.
 3. **Make a tuned query the bar to beat.** [Tune fusion first](/documentation/search-tuning/how-to-tune-hybrid-search/), and keep a reranker only if its gain holds up on held-out queries.
 4. **Try a planned model as a formula or a rescoring vector first.** If a model still wins, it plugs in after Qdrant's stages and scores the short list.
 
 | If Your Team | Scenario | Business Impact |
 |---|---|---|
-| Runs a keyword engine, a filter database, or both beside a vector store | [1. Merge several engines](#put-the-best-fit-first-across-keyword-and-vector-matches) | **Every retriever runs inside the query.** Each extra engine's license, hosting, and sync work come off the bill. |
-| Ranks by price, stock, or shopper preference | [2. Business rules](#ship-each-ranking-test-as-a-formula-change) | **Each A/B variant is a formula change.** Engineers ship each test as an edit to the request. |
-| Keeps several vectors per item, or loses rare matches | [3. Several representations](#bring-long-tail-matches-to-page-one) | **Every match reaches the ranking.** Your team defines every representation inside the query. |
-| Keeps its own trained ranker | [4. Learned ranker](#spend-model-inference-on-a-short-list-of-strong-candidates) | **Your model scores a short list.** Inference spend follows the candidates you send. [Start at 10](/documentation/search-tuning/when-a-reranker-is-worth-it/). |
-| Must keep full precision | [5. Regulated data](#serve-exact-answers-from-regulated-data) | **RAM goes to the vectors read first.** The rest of the data sits on disk. |
+| Runs a keyword engine, a filter database, or both beside a vector store | [Put the Best Fit First Across Keyword and Vector Matches](#put-the-best-fit-first-across-keyword-and-vector-matches) | **Every retriever runs inside the query.** Each extra engine's license, hosting, and sync work come off the bill. |
+| Ranks by price, stock, or shopper preference | [Ship Each A/B Test as a Formula Change](#ship-each-ab-test-as-a-formula-change) | **Each A/B variant is a formula change.** Engineers ship each test as an edit to the request. |
+| Keeps several vectors per item, or loses rare matches | [Bring Long-Tail Matches to Page One](#bring-long-tail-matches-to-page-one) | **Every match reaches the ranking.** Your team defines every representation inside the query. |
+| Keeps its own trained ranker | [Hand Your Model a Short List of the Strongest Candidates](#hand-your-model-a-short-list-of-the-strongest-candidates) | **Your model scores a short list.** Inference spend follows the candidates you send. [Start at 10](/documentation/search-tuning/when-a-reranker-is-worth-it/). |
+| Must keep full precision | [Serve Exact Answers from Regulated Data](#serve-exact-answers-from-regulated-data) | **RAM goes to the vectors read first.** The rest of the data sits on disk. |
 
 If the candidates already hold the right items, the model stays. [Measure that gap first](/documentation/search-tuning/when-a-reranker-is-worth-it/): score the candidates as if they were perfectly ordered, then compare with today's nDCG@10 (normalized discounted cumulative gain at 10, a standard measure of how well the top 10 are ordered).
 
@@ -65,7 +65,7 @@ If the candidates already hold the right items, the model stays. [Measure that g
 
 ## How Search Teams Moved Their Ranking into Qdrant
 
-Each scenario comes from a search team Qdrant has worked with, described by size and industry. Each shows one version of the many-system setup and how that team moved its ranking into Qdrant.
+Each scenario shows one version of the many-system setup and how a team moved its ranking into Qdrant.
 
 ### Put the Best Fit First Across Keyword and Vector Matches
 
@@ -77,11 +77,11 @@ App engineers tune keyword scoring, and data scientists tune the vectors, so the
 
 *Qdrant fuses BM25 and dense retrieval inside the query.*
 
-Run BM25 (the standard keyword-scoring function) and dense vectors as prefetches in [the query](/documentation/search/hybrid-queries/), fuse them with Reciprocal Rank Fusion (RRF) or [Distribution-Based Score Fusion (DBSF)](/documentation/search-tuning/how-to-tune-hybrid-search/), and filter at each stage. A prefetch is a retrieval step inside the query.
+Run BM25 (the standard keyword-scoring function) and dense vectors as prefetches in [the query](/documentation/search/hybrid-queries/), fuse them with Reciprocal Rank Fusion (RRF) or [Distribution-Based Score Fusion (DBSF)](/documentation/search-tuning/how-to-tune-hybrid-search/), and filter at each stage.
 
 > **Himalayas** moved from Algolia and Elasticsearch to hybrid search with payload filters. [Read the Himalayas case study](/blog/case-study-himalayas/)
 
-### Ship Each Ranking Test as a Formula Change
+### Ship Each A/B Test as a Formula Change
 
 A returning shopper wears a size 38 and buys the same two brands every season. Merchandising wants to test how much each signal counts.
 
@@ -91,7 +91,7 @@ Merchandising's boosts and the weights that data scientists learn from clicks si
 
 *With a formula, you add size, brand, and price rules to the similarity score.*
 
-Write a [formula query](/documentation/search/search-relevance/) that boosts payload matches (matches on each item's stored metadata), reads stored scores such as popularity, and decays the score with age. Enforce the price range with [payload filters](/documentation/search-design/vector-search-filtering/), and [scale each weight to the fused score](/course/beginners/module-6/ranking-and-reranking).
+Write a [formula query](/documentation/search/search-relevance/) that boosts payload matches (matches on each item's stored metadata), reads stored scores like popularity, and decays by recency. Hold the price range with [payload filters](/documentation/search-design/vector-search-filtering/), and [scale each weight to the fused score](/course/beginners/module-6/ranking-and-reranking).
 
 > **Sunny Health** ranks healthcare providers for its voice agent with geographic reranking, and reports up to 57% lower retrieval latency on complex provider matching than on its previous Postgres pipeline. [Read the Sunny Health case study](/blog/case-study-sunny-health-ai/)
 
@@ -99,31 +99,27 @@ Write a [formula query](/documentation/search/search-relevance/) that boosts pay
 
 A marketplace wants rare sizes on page one. An analyst types a company's German name and expects the English record.
 
-The analyst's research agent gets the English record first, because data scientists bring the embeddings and app engineers bring the trading names.
+Data scientists bring the embeddings, and app engineers bring the trading names, so the analyst's research agent gets the English record first.
 
 ![Today, each vector is queried and merged in code; in Qdrant, named vectors feed a rescoring query](/blog/rethink-reranking/several-representations.svg)
 
 *Qdrant rescores the candidates against named vectors inside the query.*
 
-Store each representation as a named vector, one of several vectors Qdrant stores on the same item. Prefetch each one filtered and unfiltered, then [rescore with a larger vector than the prefetch used, or with a multivector](/documentation/tutorials-basics/reranking-hybrid-search/). For the analyst, [BM25 gives each trading name](/documentation/search/text-search/full-text-search/#bm25) in a list its own score, and Qdrant ranks the record by its best match.
+Store each representation as a named vector, prefetch each one filtered and unfiltered, then [rescore with a larger vector than the prefetch used, or with a multivector](/documentation/tutorials-basics/reranking-hybrid-search/). For the analyst, [BM25 scores each trading name in a list](/documentation/search/text-search/full-text-search/#bm25), and Qdrant ranks the record by its best match.
 
 > **Tripadvisor** runs multimodal search across more than a billion pieces of user-generated content about hotels, restaurants, and traveler behavior, in text and images. [Read the Tripadvisor case study](/blog/case-study-tripadvisor/)
 
-### Spend Model Inference on a Short List of Strong Candidates
+### Hand Your Model a Short List of the Strongest Candidates
 
 An enterprise retailer ranks its top few hundred results with its own trained model.
 
-Every shopper, human or agent, gets the model's ordering. Data scientists keep their model, and ML engineers size the list to the app's latency budget.
+Data scientists keep their model, and ML engineers size the list to the app's latency budget, so every shopper, human or agent, gets the model's ordering.
 
 ![Today, the model scores the whole pool; with Qdrant, the stages hand it a short list](/blog/rethink-reranking/learned-ranker.svg)
 
 *Qdrant's stages narrow the pool to a short list for your model to score.*
 
-Qdrant hands your model the candidates after fusion, rescoring, and rules. [Start at 10 candidates](/documentation/search-tuning/when-a-reranker-is-worth-it/) and raise the count once the relevance gain holds up on held-out queries, since [every candidate takes a forward pass](/documentation/search-tuning/when-a-reranker-is-worth-it/) (one run of the model).
-
-Run the model where it suits you: a cross-encoder (a model that reads the query and a candidate together) through [FastEmbed](/documentation/embeddings/fastembed/) on a GPU you run, or a [hosted model billed per call](/documentation/search-precision/reranking-semantic-search/).
-
-Qdrant returns [one final score per result](/documentation/search/hybrid-queries/#custom-scoring-with-a-formula-query). A ranker that needs each stage's score as a feature takes a second request.
+Qdrant hands your model the candidates after fusion, rescoring, and rules. [Start at 10 candidates](/documentation/search-tuning/when-a-reranker-is-worth-it/) and raise the count once a win holds, since [every candidate takes a forward pass](/documentation/search-tuning/when-a-reranker-is-worth-it/) (one run of the model).
 
 > **Moonsift** searches more than 15 million products with Qdrant, then deduplicates, scores, and spreads the candidates in its own ranking step. Human evaluators score almost every release. [Read the Moonsift case study](/blog/case-study-moonsift/)
 
