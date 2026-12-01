@@ -59,9 +59,9 @@ Most teams add a reranker after a benchmark shows it helps, and that's a fair re
 
 If the candidates already hold the right items, the model stays. [Measure that gap first](/documentation/search-tuning/when-a-reranker-is-worth-it/): score the candidates as if they were perfectly ordered, then compare with today's nDCG@10 (normalized discounted cumulative gain at 10, a standard measure of how well the top 10 are ordered).
 
-**Filters decide what qualifies, and vectors decide what comes closest to what the person asked for.**
-
 > **GlassDollar** migrated from Elasticsearch, and its infrastructure costs dropped to roughly 60% of the previous setup's costs. The team also removed its keyword-specific workarounds. [Read the GlassDollar case study](/blog/case-study-glassdollar/)
+
+**Filters decide what qualifies, and vectors decide what comes closest to what the person asked for.**
 
 ## How Search Teams Moved Their Ranking into Qdrant
 
@@ -79,9 +79,9 @@ App engineers tune keyword scoring, and data scientists tune the vectors, so the
 
 Run BM25 (the standard keyword-scoring function) and dense vectors as prefetches in [the query](/documentation/search/hybrid-queries/), fuse them with Reciprocal Rank Fusion (RRF) or [Distribution-Based Score Fusion (DBSF)](/documentation/search-tuning/how-to-tune-hybrid-search/), and filter at each stage.
 
-The recruiter sees the Berlin Rust engineer first, and fusion settings replace the merge code.
-
 > **Himalayas** moved from Algolia and Elasticsearch to hybrid search with payload filters. [Read the Himalayas case study](/blog/case-study-himalayas/)
+
+The recruiter sees the Berlin Rust engineer first, because Qdrant fuses keyword and vector matches inside the query, and the merge code the two teams maintained becomes fusion settings they tune together.
 
 ### Ship Each A/B Test as a Formula Change
 
@@ -95,9 +95,9 @@ Merchandising's boosts and the weights that data scientists learn from clicks si
 
 Write a [formula query](/documentation/search/search-relevance/) that boosts payload matches (matches on each item's stored metadata), reads stored scores like popularity, and decays by recency. Hold the price range with [payload filters](/documentation/search-design/vector-search-filtering/), and [scale each weight to the fused score](/course/beginners/module-6/ranking-and-reranking).
 
-Merchandising's next test is a change to a weight in the request.
-
 > **Sunny Health** ranks healthcare providers for its voice agent with geographic reranking, and reports up to 57% lower retrieval latency on complex provider matching than on its previous Postgres pipeline. [Read the Sunny Health case study](/blog/case-study-sunny-health-ai/)
+
+Merchandising's next test is a change to a weight in the request, so the team can try how much size, brand, and price each count and keep every promotion relevant to the shopper's search.
 
 ### Bring Long-Tail Matches to Page One
 
@@ -111,9 +111,9 @@ Data scientists bring the embeddings, and app engineers bring the trading names,
 
 Store each representation as a named vector, prefetch each one filtered and unfiltered, then [rescore with a larger vector than the prefetch used, or with a multivector](/documentation/tutorials-basics/reranking-hybrid-search/). For the analyst, [BM25 scores each trading name in a list](/documentation/search/text-search/full-text-search/#bm25), and Qdrant ranks the record by its best match.
 
-The rare size reaches page one because the filtered prefetch searches only the matching items, so it's among the candidates Qdrant rescores.
-
 > **Tripadvisor** runs multimodal search across more than a billion pieces of user-generated content about hotels, restaurants, and traveler behavior, in text and images. [Read the Tripadvisor case study](/blog/case-study-tripadvisor/)
+
+The rare size reaches page one because the filtered prefetch searches only the matching items, so it's among the candidates Qdrant rescores.
 
 ### Hand Your Model a Short List of the Strongest Candidates
 
@@ -127,13 +127,13 @@ Data scientists keep their model, and ML engineers size the list to the app's la
 
 Qdrant hands your model the candidates after fusion, rescoring, and rules. [Start at 10 candidates](/documentation/search-tuning/when-a-reranker-is-worth-it/) and raise the count once a win holds, since [every candidate takes a forward pass](/documentation/search-tuning/when-a-reranker-is-worth-it/) (one run of the model).
 
-The retailer's model scores a short list, and inference spend follows the candidates it's sent.
-
 > **Moonsift** searches more than 15 million products with Qdrant, then deduplicates, scores, and spreads the candidates in its own ranking step. Human evaluators score almost every release. [Read the Moonsift case study](/blog/case-study-moonsift/)
 
 > "Qdrant's flexible retrieval strategies allow us to experiment with different ways of capturing shopping intent. Combined with our human evaluation framework, we can continuously refine retrieval and ranking to deliver more relevant results."
 >
 > I-chun Han, Lead Machine Learning Engineer, Moonsift
+
+The retailer's model still makes the final call, now on a short list that Qdrant's stages have already narrowed, and inference spend follows the candidates it's sent.
 
 ### Serve Regulated Data from Full-Precision Vectors
 
@@ -147,9 +147,9 @@ Compliance signs off on the clinician's results, and finance signs off on the RA
 
 Keep vectors at full precision (float32) and place each in a [memory tier](/documentation/ops-configuration/memory-tiers/): RAM for the prefetch, disk for rescoring. Where policy allows it, [add a quantized (compressed) copy](/documentation/search-tuning/when-your-collection-outgrows-ram/) and rescore against the originals. Measure first reads from disk against your p99 latency (99% of queries finish within this time).
 
-The clinician's results come from full-precision vectors, and RAM holds the vectors your queries read most, with the rest read from disk as needed.
-
 > **Bayer** keeps quantized vectors in RAM and originals on disk across about 135 million points, then rescores with 3x oversampling. [Read the Bayer case study](/blog/case-study-bayer/)
+
+The clinician's results come from full-precision vectors, and RAM holds the vectors your queries read most, with the rest read from disk as needed.
 
 ## Rescore, Rerank, or Fuse: Pick the Trade Your Budget Can Carry
 
