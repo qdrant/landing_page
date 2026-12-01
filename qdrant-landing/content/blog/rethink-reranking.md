@@ -123,9 +123,7 @@ Data scientists keep their model, and ML engineers size the list to the app's la
 
 Qdrant hands your model the candidates after fusion, rescoring, and rules. [Start at 10 candidates](/documentation/search-tuning/when-a-reranker-is-worth-it/) and raise the count once a win holds, since [every candidate takes a forward pass](/documentation/search-tuning/when-a-reranker-is-worth-it/) (one run of the model).
 
-> **Moonsift** searches more than 15 million products with Qdrant, then deduplicates, scores, and spreads the candidates in its own ranking step. Human evaluators score almost every release. [Read the Moonsift case study](/blog/case-study-moonsift/)
-
-> "Qdrant's flexible retrieval strategies allow us to experiment with different ways of capturing shopping intent. Combined with our human evaluation framework, we can continuously refine retrieval and ranking to deliver more relevant results."
+> [Moonsift searches more than 15 million products with Qdrant](/blog/case-study-moonsift/). "Qdrant's flexible retrieval strategies allow us to experiment with different ways of capturing shopping intent. Combined with our human evaluation framework, we can continuously refine retrieval and ranking to deliver more relevant results."
 >
 > I-chun Han, Lead Machine Learning Engineer, Moonsift
 
