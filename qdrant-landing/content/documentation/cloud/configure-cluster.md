@@ -46,7 +46,7 @@ qcloud cluster update <CLUSTER_ID> \
   --vectors-on-disk
 ```
 
-A change to the defaults restarts the nodes. The command asks for confirmation, and the `--force` flag skips it. Refer to [Restarts and Downtime](#restarts-and-downtime).
+A change to the defaults restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -79,7 +79,7 @@ Find the ID of the cluster with `qcloud cluster list`.
 qcloud cluster update <CLUSTER_ID> --optimizer-cpu-budget 4
 ```
 
-A change to the optimizer CPU budget restarts the nodes. The command asks for confirmation, and the `--force` flag skips it. Refer to [Restarts and Downtime](#restarts-and-downtime).
+A change to the optimizer CPU budget restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -155,7 +155,7 @@ Find the ID of the cluster with `qcloud cluster list`. To override the default, 
 qcloud cluster update <CLUSTER_ID> --restart-mode rolling
 ```
 
-To restart the nodes without changing a setting, run `qcloud cluster restart`. The command asks for confirmation, and the `--force` flag skips it. The `--wait` flag returns when the cluster is healthy again.
+To restart the nodes without changing a setting, run `qcloud cluster restart`. The command asks for confirmation. Use the `--force` flag to skip it. Use the `--wait` flag to return when the cluster is healthy again.
 
 ```sh
 qcloud cluster restart <CLUSTER_ID> --wait
@@ -281,7 +281,7 @@ qcloud cluster update <CLUSTER_ID> \
   --audit-log-max-files 30
 ```
 
-A change to audit logging restarts the nodes. The command asks for confirmation, and the `--force` flag skips it. Refer to [Restarts and Downtime](#restarts-and-downtime).
+A change to audit logging restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
 
 {{< /tab >}}
 {{< /tabs >}}

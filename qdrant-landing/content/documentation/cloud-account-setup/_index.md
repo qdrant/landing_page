@@ -45,7 +45,7 @@ If you have access to multiple accounts, you can switch between them with the ac
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-After you log in with `qcloud auth login`, the CLI creates a context for every account that you granted access to. Refer to [Named Contexts](/documentation/cloud-automation/cloud-cli/#named-contexts) for the details.
+The CLI creates a context for every account that you granted access to when you logged in. Refer to [Named Contexts](/documentation/cloud-automation/cloud-cli/#named-contexts) for the details.
 
 1. List the contexts.
 
@@ -102,8 +102,6 @@ Use **Edit Account Details** to rename an account or update its company name.
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Only the flags that you set are changed.
-
 1. To change an account other than the current one, find its ID.
 
    ```sh
@@ -115,6 +113,8 @@ Only the flags that you set are changed.
    ```sh
    qcloud account update --name "Production" --company-name "Acme Corp"
    ```
+
+Only the flags that you set are changed.
 
 {{< /tab >}}
 {{< /tabs >}}

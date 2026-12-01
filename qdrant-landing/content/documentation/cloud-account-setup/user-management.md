@@ -52,8 +52,6 @@ Authorized users can give or take away roles from users in **User Management**.
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Identify the user by email address or ID, and the role by name or ID. Each command prints the roles that the user has afterward.
-
 1. List the users of the account.
 
    ```sh
@@ -77,6 +75,8 @@ Identify the user by email address or ID, and the role by name or ID. Each comma
    ```sh
    qcloud iam user remove-role user@example.com --role "Backup Manager"
    ```
+
+Identify the user by email address or ID, and the role by name or ID. Each command prints the roles that the user has afterward.
 
 {{< /tab >}}
 {{< /tabs >}}
