@@ -47,7 +47,10 @@ Use the cluster endpoint for everything except the operations that must reach a 
 
 ## Cluster UI
 
-Open the [Cluster UI](/documentation/web-ui/) from the Cluster Details page in the Qdrant Cloud Console. Authentication is automatic if your Cloud user has the [`read:cluster_data` or `write:cluster_data` permission](/documentation/cloud-account-setup/permission-reference/). Without the correct permissions, the UI prompts you for an [API key](/documentation/cloud/authentication/).
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
+
+Open the [Cluster UI](/documentation/web-ui/) from the Cluster Details page in the Qdrant Cloud Console.
 
 ![Cluster Cluster UI](/documentation/cloud/cloud-db-dashboard.png)
 
@@ -55,9 +58,40 @@ The Overview tab also contains direct links to explore Qdrant tutorials and samp
 
 ![Cluster Cluster UI Tutorials](/documentation/cloud/cloud-db-deeplinks.png)
 
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Find the ID of the cluster with `qcloud cluster list`. Then open the Cluster UI in your default browser. The Cloud Console uses your existing browser session to sign you in. On a machine without a browser, the `--print-url` flag prints the URL instead.
+
+```sh
+qcloud cluster dashboard <CLUSTER_ID>
+```
+
+{{< /tab >}}
+{{< /tabs >}}
+
+Authentication is automatic if your Cloud user has the [`read:cluster_data` or `write:cluster_data` permission](/documentation/cloud-account-setup/permission-reference/). Without the correct permissions, the UI prompts you for an [API key](/documentation/cloud/authentication/).
+
 ## Restrict Access by IP Range
 
-By default, any client that holds a valid key can connect from any network. To allow only trusted networks, set **Client IP Restrictions** in the cluster configuration on the Cluster Detail page. Only the ranges you list can reach the cluster. See [Client IP Restrictions](/documentation/cloud/configure-cluster/#client-ip-restrictions) for the setting.
+By default, any client that holds a valid key can connect from any network. To allow only trusted networks, set the allowed IP ranges. Only the ranges you list can reach the cluster. Refer to [Client IP Restrictions](/documentation/cloud/configure-cluster/#client-ip-restrictions) for the setting.
+
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
+
+Set **Client IP Restrictions** in the cluster configuration on the Cluster Detail page.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Find the ID of the cluster with `qcloud cluster list`.
+
+```sh
+qcloud cluster update <CLUSTER_ID> --allowed-ip 10.0.0.0/8
+```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 For traffic that never crosses the public internet, Premium clusters support [private network connectivity](/documentation/cloud-premium/#private-network-connectivity).
 

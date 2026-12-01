@@ -23,9 +23,26 @@ The **Metrics** and **Requests** sections of the Cluster Details page show the h
 
 ## Logs
 
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
+
 ![Cluster Logs](/documentation/cloud/cluster-logs.png)
 
-The **Logs** section of the Cluster Details page shows the logs of the database cluster. For a record of API calls, turn on [audit logging](/documentation/cloud/configure-cluster/#audit-logging).
+The **Logs** section of the Cluster Details page shows the logs of the database cluster.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Find the ID of the cluster with `qcloud cluster list`. By default, the logs command returns the last 3 days. The `--since` and `--until` flags take a duration such as `6h` or `7d`, a date in `YYYY-MM-DD` format, or an RFC3339 timestamp.
+
+```sh
+qcloud cluster logs <CLUSTER_ID> --since 6h
+```
+
+{{< /tab >}}
+{{< /tabs >}}
+
+For a record of API calls, turn on [audit logging](/documentation/cloud/configure-cluster/#audit-logging).
 
 ## Alerts
 

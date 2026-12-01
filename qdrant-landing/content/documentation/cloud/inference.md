@@ -27,6 +27,23 @@ Use inference through the Qdrant SDKs and the REST or gRPC APIs when upserting p
 
 Clusters on Qdrant Managed Cloud can access embedding models that are hosted on Qdrant Cloud and models that are hosted externally by other providers.
 
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
+
+The Inference tab of the Cluster Detail page in the Qdrant Cloud Console lists the models that are available to the cluster, with their prices.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+List the models that Qdrant Cloud offers in a region, with the vector type, the output dimensions, the token limit, and the price per million tokens. The listing is the same for every account.
+
+```sh
+qcloud inference models list --cloud-provider aws --cloud-region eu-central-1
+```
+
+{{< /tab >}}
+{{< /tabs >}}
+
 ### Qdrant-Hosted Models
 
 The following models are available:

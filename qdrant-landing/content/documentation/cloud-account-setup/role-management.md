@@ -33,6 +33,9 @@ An authorized user can create their own custom roles with specific sets of perm
 
 ### Creating a Custom Role
 
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
+
 To create a new custom role, click on the **Add** button at the top-right corner of the **Custom Roles** list.
 
 - **Role Name**: Must be unique across roles.
@@ -42,13 +45,70 @@ Once created, the new role will appear under the **Custom Roles** section in the
 
 ![image.png](/documentation/cloud/role-based-access-control/create-custom-role.png)
 
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. List the available permissions.
+
+   ```sh
+   qcloud iam permission list
+   ```
+
+1. Create the role with a name, a description, and the permissions it needs. Pass `--permission` once for each permission. The name is 4 to 64 characters long.
+
+   ```sh
+   qcloud iam role create \
+     --name "Backup Manager" \
+     --description "Can manage backups" \
+     --permission read:clusters \
+     --permission read:backups \
+     --permission write:backups
+   ```
+
+{{< /tab >}}
+{{< /tabs >}}
+
 ### Editing a Custom Role
+
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
 
 To update a specific role's permissions, select it from the list and click on the **Permissions** tab. Here, you'll find logically grouped options that are easy to identify and edit as needed. Once you've made your changes, save them to apply the updated permissions to the role.
 
 ![image.png](/documentation/cloud/role-based-access-control/update-permission.png)
 
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+A role must keep at least one permission, and only custom roles can be changed.
+
+1. Find the ID of the role.
+
+   ```sh
+   qcloud iam role list
+   ```
+
+1. Add permissions to the role. Pass `--permission` once for each permission.
+
+   ```sh
+   qcloud iam role assign-permission <ROLE_ID> \
+     --permission read:clusters \
+     --permission read:backups
+   ```
+
+1. Remove a permission from the role.
+
+   ```sh
+   qcloud iam role remove-permission <ROLE_ID> --permission write:backups
+   ```
+
+{{< /tab >}}
+{{< /tabs >}}
+
 ### Renaming, Deleting and Duplicating a Custom Role
+
+{{< tabs >}}
+{{< tab label="Cloud UI" >}}
 
 Each custom role can be renamed, duplicated or deleted via the action buttons located to the right of the role title bar.
 
@@ -57,3 +117,32 @@ Each custom role can be renamed, duplicated or deleted via the action buttons lo
 - **Duplicate:** Opens a dialog asking for a confirmation and also allowing users to view the list of permissions that will be assigned to the duplicated role
 
 ![image.png](/documentation/cloud/role-based-access-control/role-actions.png)
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+The CLI renames and deletes a role. It cannot duplicate one.
+
+1. Find the ID of the role.
+
+   ```sh
+   qcloud iam role list
+   ```
+
+1. Rename the role, or change its description.
+
+   ```sh
+   qcloud iam role update <ROLE_ID> \
+     --name "Backup Operator" \
+     --description "Can run and restore backups"
+   ```
+
+1. Delete the role. Deleting a role is irreversible. The command asks for confirmation, and the `--force` flag skips it.
+
+   ```sh
+   qcloud iam role delete <ROLE_ID>
+   ```
+
+{{< /tab >}}
+{{< /tabs >}}
+
