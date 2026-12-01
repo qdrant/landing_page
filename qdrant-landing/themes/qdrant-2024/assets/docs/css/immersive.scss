@@ -404,22 +404,22 @@ html[data-theme='dark'] .im {
   .im-card {
     overflow: hidden;
     border: 1px solid var(--im-line-2);
-    border-radius: 8px;
-    background: var(--im-surface-2);
+    border-radius: 16px;
+    background: var(--im-surface);
     box-shadow: 0 40px 80px -40px rgba(96, 71, 255, 0.35);
   }
 
   .im-card__head {
     padding: 12px 16px;
-    border-bottom: 1px solid var(--im-line-2);
     font-size: 14px;
     font-weight: 600;
   }
 
   .im-card__body {
     display: grid;
-    gap: 12px;
-    padding: 16px;
+    grid-template-columns: minmax(0, 1fr) auto; // the second column holds the expand button
+    gap: 3px;
+    padding: 3px 3px 0; // the content runs 3px from the card's edges, as on /legal-tech/
 
     > * {
       min-width: 0;
@@ -427,18 +427,175 @@ html[data-theme='dark'] .im {
     }
   }
 
+  // The card's code snippet, after the /legal-tech/ hero block: the language icons
+  // sit on the card's own surface with a red underline on the active one, and the
+  // code is the one inset panel, running to the card's bottom edge. Code stays dark in both
+  // themes. The tabs and the code are separate grid items of the card body.
+  .im-card__body {
+    // Everything spans the card, except the tabs and the expand button, which share a
+    // row. The button comes last in the markup, so `order` lifts it to the tabs' row.
+    > * {
+      grid-column: 1 / -1;
+      order: 2;
+    }
+
+    > .im-card__row {
+      order: 0;
+    }
+
+    > .lang-tabs {
+      grid-column: 1;
+      order: 1;
+    }
+
+    > .im-card__expand {
+      grid-column: 2;
+      order: 1;
+    }
+
+    .lang-tabs__wrapper {
+      gap: 2px;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .lang-tabs__overlay {
+      display: none;
+    }
+
+    .lang-tabs__button {
+      flex: 1 1 0;
+      min-width: 40px;
+      min-height: 40px;
+      padding: 8px;
+      background: transparent;
+
+      &::after {
+        content: none;
+      }
+
+      .lang-tabs__icon {
+        width: 18px;
+        height: 18px;
+        background-color: var(--im-dim);
+        transition: background-color 0.15s ease;
+      }
+
+      &:not(.active):hover {
+        background: transparent;
+
+        &::after {
+          content: none;
+        }
+
+        .lang-tabs__icon {
+          background-color: var(--im-fg);
+        }
+      }
+
+      &.active {
+        background: transparent;
+
+        &::after {
+          content: '';
+          inset: auto 0 0;
+          height: 2px;
+          background: var(--im-red);
+        }
+
+        .lang-tabs__icon {
+          background-color: var(--im-fg);
+        }
+      }
+    }
+
+    > .highlight {
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(#161e33, #0e1424);
+
+      > pre {
+        padding: clamp(16px, 3vw, 24px);
+        padding-right: 44px; // clear of the copy button, as on /legal-tech/
+        border-radius: inherit;
+        background: transparent;
+        // A fixed height, so switching languages does not move the page; the longer
+        // snippets scroll, and the expand button shows them whole. The layout's script
+        // sets --im-code-h to fit the default (first) language whole; 440px and 320px
+        // hold until it runs.
+        height: var(--im-code-h, 440px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #3d4866 transparent;
+
+        transition: height 0.2s ease;
+
+        @media (max-width: 860px) {
+          height: var(--im-code-h, 320px);
+        }
+      }
+    }
+
+    .im-card__expand {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 12px;
+      border: 0;
+      background: transparent;
+      color: var(--im-dim);
+      cursor: pointer;
+      transition: color 0.15s ease;
+
+      &:hover {
+        color: var(--im-fg);
+      }
+    }
+
+    .im-card__expand-icon--less,
+    .im-card__expand[aria-expanded='true'] .im-card__expand-icon--more {
+      display: none;
+    }
+
+    .im-card__expand[aria-expanded='true'] .im-card__expand-icon--less {
+      display: block;
+    }
+
+    .copy-code {
+      top: 12px;
+      right: 12px;
+      padding: 5px;
+      border: 1px solid #28324d;
+      border-radius: 4px;
+      background: linear-gradient(#161e33, #0e1424);
+
+      i {
+        width: 14px;
+        height: 14px;
+        background-color: #b4bacc;
+      }
+
+      &:hover i {
+        background-color: #f0f3fa;
+      }
+    }
+  }
+
+  .im-card--expanded .im-card__body > .highlight > pre {
+    height: auto;
+  }
+
   .im-card__row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 3px;
   }
 
   .im-mini {
     min-width: 0;
     padding: 10px 12px;
     border: 1px solid var(--im-line-2);
-    border-radius: 6px;
-    background: var(--im-surface);
+    border-radius: 8px;
+    background: var(--im-surface-2);
   }
 
   .im-mini--on {

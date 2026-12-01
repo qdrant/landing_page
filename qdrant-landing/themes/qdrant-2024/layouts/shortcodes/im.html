@@ -62,6 +62,12 @@
     </div>
     {{ end }}
 {{- else if eq $kind "end-card" -}}
+    {{/* Shows the whole snippet instead of its fixed-height window. The layout's
+         script toggles it, and the card body's grid puts it in the tabs row. */}}
+    <button type="button" class="im-card__expand" aria-expanded="false" aria-label="Expand code">
+      <svg class="im-card__expand-icon im-card__expand-icon--more" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.667 10 8 13.333 11.333 10M4.667 6 8 2.667 11.333 6" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="im-card__expand-icon im-card__expand-icon--less" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.667 13.333 8 10l3.333 3.333M4.667 2.667 8 6l3.333-3.333" stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
   </div>
 </div>
 {{- else if eq $kind "section" -}}

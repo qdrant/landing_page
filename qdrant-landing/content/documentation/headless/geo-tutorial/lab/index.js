@@ -19,6 +19,16 @@
  *
  * Styles read the --im-* tokens of the immersive layout (layouts/documentation/
  * immersive.html), so this island belongs inside that layout.
+ *
+ * The map works two ways. On a wide screen the reader drags the circle over a
+ * fixed map. On a narrow screen (below 576px, the sm breakpoint, where the
+ * views stack) the circle stays in the middle of the view and the reader drags
+ * and pinches the map under it: the circle keeps its size on screen, so zooming
+ * in or out changes the search radius.
+ *
+ * Options (named params of the island shortcode):
+ *   controls="false"  hides the bar with the place buttons and the radius slider;
+ *                     the reader still drags the circle on the map. Default: shown.
  */
 
 /* ---- simulation core ------------------------------------------------------- */
@@ -146,26 +156,35 @@ const alpha = (hex, a) => {
   return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
 };
 
-export function mount(node) {
+export function mount(node, host = {}) {
   const S = SIM;
+  const controls = (host.options || {}).controls !== 'false';
   node.classList.add('gl');
+  node.classList.toggle('gl--no-controls', !controls);
   node.innerHTML = `
     <div class="gl-lab">
-      <div class="gl-bar">
+      <div class="gl-bar"${controls ? '' : ' hidden'}>
         <div class="gl-grp"><span class="gl-label">Near</span><div class="gl-chips" role="group" aria-label="Search area center" data-places></div></div>
         <div class="gl-grp gl-grow">
           <label class="gl-label" data-radius-label>Radius</label>
           <input type="range" min="0" max="1000" step="1" data-radius aria-label="Search radius">
           <span class="gl-radius-val" data-radius-value></span>
+          <span class="gl-count" aria-hidden="true" data-count></span>
         </div>
       </div>
       <div class="gl-panes">
         <div class="gl-pane">
-          <div class="gl-pane-head"><span class="gl-title">On the Map</span><span class="gl-hint">Drag the circle</span></div>
+          <div class="gl-pane-head"><span class="gl-title">On the Map</span><span class="gl-hint gl-hint--wide">Drag the circle</span><span class="gl-hint gl-hint--narrow">Drag or pinch the map</span></div>
+          <div class="gl-map">
           <canvas data-map style="display:block;width:100%;max-width:100%;aspect-ratio:1.24" tabindex="0" role="img" aria-label="Map of ${fmt(S.N)} venues with a circular search area. Drag it, or use the arrow keys, to move it."></canvas>
+          <div class="gl-zoom" role="group" aria-label="Zoom the map">
+            <button type="button" data-zoom="in" aria-label="Zoom in, a smaller area">+</button>
+            <button type="button" data-zoom="out" aria-label="Zoom out, a larger area">−</button>
+          </div>
+          </div>
         </div>
         <div class="gl-pane">
-          <div class="gl-pane-head"><span class="gl-title">In Embedding Space</span><span class="gl-hint">Query: “quiet café to work from”</span></div>
+          <div class="gl-pane-head"><span class="gl-title">In Embedding Space</span><span class="gl-hint gl-hint--query">Query: “quiet café to work from”</span></div>
           <canvas data-vec style="display:block;width:100%;max-width:100%;aspect-ratio:1.24" role="img" aria-label="The same venues placed by meaning, with the query and the results marked."></canvas>
         </div>
       </div>
@@ -181,9 +200,17 @@ export function mount(node) {
       </div>
       <div class="gl-summary" role="status" aria-live="polite" data-summary></div>
       <div class="gl-results" role="group" aria-label="Search approach" data-results></div>
+      <p class="gl-why" aria-hidden="true" data-why></p>
     </div>`;
 
   const $ = (sel) => node.querySelector(sel);
+  // A phone: the map moves under a fixed circle (see the comment at the top).
+  const narrow = window.matchMedia('(max-width: 575px)');
+  const panMode = () => narrow.matches;
+  const ringPx = () => 0.4 * Math.min(dim.map.w, dim.map.h); // the circle's radius on screen
+  const clampR = (r) => Math.max(R_MIN, Math.min(R_MAX, r));
+  const clampX = (x) => Math.max(S.BOX.x0, Math.min(S.BOX.x1, x));
+  const clampY = (y) => Math.max(S.BOX.y0, Math.min(S.BOX.y1, y));
   const radiusEl = $('[data-radius]');
   const radiusValueEl = $('[data-radius-value]');
   const placesEl = $('[data-places]');
@@ -191,6 +218,8 @@ export function mount(node) {
   const summaryEl = $('[data-summary]');
   const legendLinks = $('[data-legend-links]');
   const legendGeo = $('[data-legend-geo]');
+  const countEl = $('[data-count]');
+  const whyEl = $('[data-why]');
   const cv = { map: $('[data-map]'), vec: $('[data-vec]') };
   const ctx = {};
   const dim = {};
@@ -218,6 +247,11 @@ export function mount(node) {
   }
   function mapT() {
     const { w, h } = dim.map;
+    if (panMode()) {
+      // The search center sits in the middle, and the circle is ringPx() across.
+      const k = ringPx() / st.r;
+      return { k, X: (x) => w / 2 + (x - st.cx) * k, Y: (y) => h / 2 - (y - st.cy) * k, ix: (px) => st.cx + (px - w / 2) / k, iy: (py) => st.cy - (py - h / 2) / k };
+    }
     const bw = S.BOX.x1 - S.BOX.x0;
     const bh = S.BOX.y1 - S.BOX.y0;
     const pad = 6;
@@ -259,7 +293,9 @@ export function mount(node) {
     c.fillStyle = C.muted;
     c.textAlign = 'center';
     for (const d of S.DISTRICTS) if (LABELED.includes(d.name)) c.fillText(d.name, t.X(d.x), t.Y(d.y) + (d.name === 'Kreuzberg' ? 18 : -16));
-    const sb = 5 * t.k;
+    // A round length about 40 to 90px long; the fixed map always shows 5 km.
+    const km = panMode() ? [0.2, 0.5, 1, 2, 5, 10].filter((l) => l * t.k <= 90).pop() || 0.2 : 5;
+    const sb = km * t.k;
     const sx = w - sb - 14;
     const sy = h - 14;
     c.strokeStyle = C.muted;
@@ -267,7 +303,7 @@ export function mount(node) {
     c.beginPath(); c.moveTo(sx, sy - 4); c.lineTo(sx, sy); c.lineTo(sx + sb, sy); c.lineTo(sx + sb, sy - 4); c.stroke();
     c.fillStyle = C.muted;
     c.font = "10px 'Geist Mono', monospace";
-    c.fillText('5 km', sx + sb / 2, sy - 6);
+    c.fillText(km < 1 ? `${km * 1000} m` : `${km} km`, sx + sb / 2, sy - 6);
     c.textAlign = 'left';
   }
 
@@ -330,7 +366,7 @@ export function mount(node) {
     b.className = 'gl-res';
     b.dataset.s = s.id;
     b.style.setProperty('--c', `var(--im-${s.color})`);
-    b.innerHTML = `<span class="gl-res__name"><i class="gl-res__sw"></i>${s.label}</span><span class="gl-res__big"></span><span class="gl-res__cnt"></span><p></p>`;
+    b.innerHTML = `<span class="gl-res__name"><i class="gl-res__sw"></i>${s.label}</span><span class="gl-res__big"></span><span class="gl-res__cnt"><span></span><span class="gl-res__cnt-more"> best matches found</span></span><p></p>`;
     b.addEventListener('click', () => { st.s = s.id; render(); });
     resultsEl.append(b);
   });
@@ -347,9 +383,12 @@ export function mount(node) {
       const hit = o.found.filter((i) => o.truth.includes(i)).length;
       const w = Math.min(S.K, o.count);
       b.querySelector('.gl-res__big').textContent = o.count ? `${Math.round((100 * hit) / w)}%` : '–';
-      b.querySelector('.gl-res__cnt').textContent = o.count ? `${hit} of ${w} best matches found` : '';
+      b.querySelector('.gl-res__cnt').hidden = !o.count;
+      b.querySelector('.gl-res__cnt > span').textContent = `${hit} of ${w}`;
       b.querySelector('p').textContent = why(s, o);
     });
+    countEl.textContent = `${fmt(r.count)} venues`;
+    whyEl.textContent = why(st.s, st.res[st.s]);
     const cur = st.res[st.s];
     legendLinks.hidden = !cur.graph;
     legendGeo.hidden = cur.graph !== 'geo';
@@ -381,11 +420,50 @@ export function mount(node) {
     sync();
     render();
   };
-  cv.map.addEventListener('pointerdown', (e) => { dragging = true; cv.map.setPointerCapture(e.pointerId); moveTo(e); });
-  cv.map.addEventListener('pointermove', (e) => { if (dragging) moveTo(e); });
-  cv.map.addEventListener('pointerup', () => { dragging = false; });
-  cv.map.addEventListener('pointercancel', () => { dragging = false; });
+  // A phone: one finger pans the map, two fingers pinch to zoom. The point under the
+  // fingers stays under them, and the circle keeps its size on screen.
+  const touches = new Map();
+  let gesture = null;
+  const local = (e) => { const r = cv.map.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const spread = (pts) => (pts.length > 1 ? Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) : 0);
+  const middle = (pts) => ({ x: pts.reduce((a, p) => a + p.x, 0) / pts.length, y: pts.reduce((a, p) => a + p.y, 0) / pts.length });
+  const startGesture = () => {
+    const pts = [...touches.values()];
+    gesture = pts.length ? { cx: st.cx, cy: st.cy, r: st.r, k: mapT().k, mid: middle(pts), spread: spread(pts) } : null;
+  };
+  const panTo = () => {
+    const pts = [...touches.values()];
+    const { w, h } = dim.map;
+    const s = spread(pts);
+    st.r = gesture.spread && s ? clampR((gesture.r * gesture.spread) / s) : gesture.r;
+    const k = ringPx() / st.r;
+    const m = middle(pts);
+    // The map point that was under the fingers when the gesture started.
+    const ax = gesture.cx + (gesture.mid.x - w / 2) / gesture.k;
+    const ay = gesture.cy - (gesture.mid.y - h / 2) / gesture.k;
+    st.cx = clampX(ax - (m.x - w / 2) / k);
+    st.cy = clampY(ay + (m.y - h / 2) / k);
+    sync();
+    render();
+  };
+  const zoomBy = (f) => { st.r = clampR(st.r * f); sync(); render(); };
+  node.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => zoomBy(b.dataset.zoom === 'in' ? 1 / 1.5 : 1.5)));
+
+  cv.map.addEventListener('pointerdown', (e) => {
+    cv.map.setPointerCapture(e.pointerId);
+    if (panMode()) { touches.set(e.pointerId, local(e)); startGesture(); return; }
+    dragging = true;
+    moveTo(e);
+  });
+  cv.map.addEventListener('pointermove', (e) => {
+    if (panMode()) { if (!touches.has(e.pointerId)) return; touches.set(e.pointerId, local(e)); panTo(); return; }
+    if (dragging) moveTo(e);
+  });
+  const lift = (e) => { dragging = false; if (touches.delete(e.pointerId)) startGesture(); };
+  cv.map.addEventListener('pointerup', lift);
+  cv.map.addEventListener('pointercancel', lift);
   cv.map.addEventListener('keydown', (e) => {
+    if (panMode() && (e.key === '+' || e.key === '=' || e.key === '-')) { e.preventDefault(); zoomBy(e.key === '-' ? 1.5 : 1 / 1.5); return; }
     const step = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
     if (!step) return;
     e.preventDefault();
@@ -394,6 +472,19 @@ export function mount(node) {
     sync();
     render();
   });
+
+  // The map's description and drawing follow the mode.
+  const mapLabels = {
+    wide: `Map of ${fmt(S.N)} venues with a circular search area. Drag it, or use the arrow keys, to move it.`,
+    narrow: `Map of ${fmt(S.N)} venues under a circular search area in the middle. Drag or pinch the map, or use the arrow keys and the plus and minus keys, to change the area.`,
+  };
+  const fitMode = () => {
+    cv.map.setAttribute('aria-label', mapLabels[narrow.matches ? 'narrow' : 'wide']);
+    touches.clear();
+    gesture = null;
+  };
+  fitMode();
+  narrow.addEventListener('change', () => { fitMode(); if (dim.map) drawAll(); });
 
   readColors();
   setup();

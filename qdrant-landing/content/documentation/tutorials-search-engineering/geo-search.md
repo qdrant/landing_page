@@ -49,13 +49,14 @@ immersive_nav:
     id="demo"
     eyebrow="Live demo"
     title="Two Kinds of “Near” in One Query"
-    intro="Every venue has a place on the map and a place in embedding space, and the two are unrelated. Move the circle and change the radius to see how many of the true 10 best matches each approach finds. Select an approach to see its results."
+    intro="Every venue has a place on the map and a place in embedding space, and the two are unrelated. Drag the circle on the map to see how many of the true 10 best matches each approach finds. Select an approach to see its results."
     glow=true
 >}}
 
 {{< island
     path="content/documentation/headless/geo-tutorial/lab"
-    width="100%" ratio="1110 / 902"
+    width="100%" ratio="1110 / 729"
+    controls="false"
 >}}
 ![A map of venues with a circular search area next to the same venues placed by meaning, and three search approaches compared by how many of the 10 best matches each one finds.](/docs/geo-search-tutorial-lab.png)
 {{< /island >}}
