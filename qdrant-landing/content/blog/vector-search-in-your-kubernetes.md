@@ -1,7 +1,7 @@
 ---
 draft: false
-title: "Do You Want to Be the Operator or Use Qdrant's?"
-short_description: "BYOC keeps your vector data in your own cloud account. Here is the work your platform team keeps when it does, and when Managed Cloud is the better fit."
+title: "Qdrant's Operator Still Needs an Operator"
+short_description: "BYOC keeps your vector data in your own cloud account and your platform team on call for the cluster. See what that work is, and when Managed Cloud fits better."
 description: "Bring your own cloud (BYOC) keeps vector data in your account, and your platform team keeps the cluster underneath it. See what your team runs and what Qdrant runs in Hybrid Cloud, the exact telemetry Qdrant receives, and how to tell whether Managed Cloud would pass your security review."
 preview_image: /blog/vector-search-in-your-kubernetes/preview/social_preview.jpg
 social_preview_image: /blog/vector-search-in-your-kubernetes/preview/social_preview.jpg
@@ -21,6 +21,8 @@ tags:
 
 The search team has picked Qdrant. Then the platform lead opens the security questionnaire: which cloud account holds the vectors, what the vendor can see, and who gets paged when a node fails at 2 a.m.
 
+Qdrant's Operator is software, and it can run the database inside your cluster. An operator is also a person: the one who keeps everything under that software running and takes the page. The question under the questionnaire is who that person is.
+
 ![The security questionnaire asks which cloud account holds the vectors, what the vendor can see, and who gets paged when a node fails. The answers: your account, telemetry and metrics only, and Qdrant for database failover with your team for nodes](/blog/vector-search-in-your-kubernetes/security-questionnaire.svg)
 
 *Each question on the security review has a short answer, and the third one names your team.*
@@ -33,7 +35,7 @@ Your team runs the cluster underneath: Kubernetes, nodes, storage, networking, a
 
 *Qdrant's components work inside one namespace, and everything beneath it stays with your team.*
 
-**So BYOC settles where the data lives, and it leaves your team a standing list of work. The rest of this post sets out that list, so you can decide whether the data's location is worth it.**
+**BYOC settles where the data lives, and it makes your team the operator. The rest of this post sets out that work, so you can decide whether the data's location is worth it.**
 
 ## Check Whether Managed Cloud Passes Your Security Review First
 
@@ -49,11 +51,13 @@ The table compares where each deployment runs and who does the work underneath i
 
 Source: [Shared Responsibility](/documentation/shared-responsibility/). Hybrid Cloud is part of the Enterprise plan.
 
-If the questionnaire is your reason for BYOC, read Managed Cloud's answers to it before you take on a cluster:
+If the questionnaire is your reason for BYOC, read Managed Cloud's answers to the same three questions before you take on a cluster:
 
-- **Access to your data** is restricted and audited, and the [Trust Center](https://qdrant.to/trust-center) holds the reports, including [SOC 2 Type II and HIPAA](/blog/soc-2-type-ii-hipaa/).
-- **Premium** adds private network connections, single sign-on, and encryption keys you manage in AWS KMS, GCP Cloud KMS, or Azure Key Vault ([Premium](/documentation/cloud-premium/)).
-- **Uptime** carries a Qdrant SLA: 99.5% on Standard, and 99.9% on Premium, or 99.95% for multi-AZ clusters. That SLA covers Managed Cloud clusters. On Hybrid Cloud, availability is your team's to design and meet ([Premium](/documentation/cloud-premium/)).
+- **Which cloud account holds the vectors?** Qdrant's, in the provider and region you pick. That is the trade: Qdrant runs the data plane ([Shared Responsibility](/documentation/shared-responsibility/)).
+- **What can the vendor see?** Qdrant restricts and audits access to your data, and the [Trust Center](https://qdrant.to/trust-center) holds the reports, including [SOC 2 Type II and HIPAA](/blog/soc-2-type-ii-hipaa/). Premium adds private network connections, single sign-on, and encryption keys you manage in AWS KMS, GCP Cloud KMS, or Azure Key Vault ([Premium](/documentation/cloud-premium/)).
+- **Who gets paged at 2 a.m.?** Qdrant, for the infrastructure. Qdrant commits to an uptime SLA of 99.5% on Standard, and 99.9% on Premium or 99.95% for multi-AZ clusters. That SLA covers Managed Cloud clusters. On Hybrid Cloud, your team designs for availability and meets it ([Premium](/documentation/cloud-premium/)).
+
+> **Sapu** runs on Qdrant Cloud Premium to get reliability while its engineers stay on the product, and points to SOC 2 compliance when it tells prospective biotech licensees that the platform holding their data meets enterprise security standards. [Read the Sapu case study](/blog/case-study-sapu/)
 
 Hybrid Cloud is the right call when the data has to stay in your own account and your team already runs Kubernetes in production. It fits teams such as:
 
@@ -62,11 +66,11 @@ Hybrid Cloud is the right call when the data has to stay in your own account and
 - A team that keeps regulated documents in its own environment for RAG or search
 - A team on a European provider, on-premises, or behind a proxy
 
-If your reviewers accept Managed Cloud's answers, Qdrant runs the Kubernetes as well as the database, and your platform team's part ends at choosing a provider and a region.
+If your reviewers accept Managed Cloud's answers, Qdrant runs the Kubernetes as well as the database, and your platform team's part shrinks to picking a provider and region and managing clusters from the Console.
 
-## See Both Halves of the Work Before You Commit
+## See Your Team's Work and Qdrant's Before You Commit
 
-Qdrant runs each database job on a piece of the cluster your team provides, so the two lists that follow depend on each other.
+Qdrant runs each database job on a piece of the cluster your team provides, so the two lists in this section depend on each other.
 
 ![Each thing your team provides on the cluster pairs with a database job Qdrant runs on it: nodes and shard rebalancing, storage classes and backups, the Kubernetes distribution and upgrades, regional recovery and failover, component alerts and database alerts](/blog/vector-search-in-your-kubernetes/handoff.svg)
 
@@ -85,7 +89,7 @@ The 2 a.m. page for a failed node comes to your team. So does each item on this 
 
 > **FAZ** runs Qdrant in its own Azure Kubernetes Service environment and indexes more than 14 million vectors with daily ingest. [Read the FAZ case study](/blog/case-study-faz/)
 
-If this list reads like work your team already does, Hybrid Cloud fits. If it reads like a second job, Managed Cloud runs all of it, Kubernetes included.
+If this list reads like work your team already does, Hybrid Cloud fits. If it reads like a second job, Managed Cloud runs the cluster for you, Kubernetes included.
 
 ### Qdrant Runs the Database
 
@@ -100,7 +104,7 @@ Start each job from the Console, the `qcloud` CLI, the Cloud API, or Terraform, 
 
 > **Bayer** moved from self-hosted Qdrant to Hybrid Cloud and has run a four-node cluster with roughly 135 million points for more than two years. "Self-hosting was already quite demanding for us. Our team is not that big, so we decided to use hybrid management." [Read the Bayer case study](/blog/case-study-bayer/)
 
-Qdrant takes these database jobs in both deployments. What changes is everything underneath them, which Managed Cloud also takes and Hybrid Cloud leaves with your team.
+Qdrant takes these database jobs in both deployments. The work underneath them is the part that changes: Managed Cloud takes it too, and Hybrid Cloud leaves it with your team.
 
 ## Give Your Security Team the Exact Telemetry List Qdrant Receives
 
@@ -118,11 +122,11 @@ The Cloud Agent receives management instructions from `grpc.cloud.qdrant.io`, an
 
 > **Bazaarvoice** runs Qdrant Hybrid Cloud inside its own VPC on Kubernetes, with 2.7 billion review vectors. [Read the Bazaarvoice case study](/blog/case-study-bazaarvoice/)
 
-The controls on the data are yours to set, and yours to keep correct. Each backup follows the encryption rules of your StorageClass ([Backup and Restore](/documentation/hybrid-cloud/backup-restore/)). By default, database pods accept traffic only on ports 6333 and 6334 from inside the Kubernetes cluster, and you can widen or narrow that in the environment's network policies ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)). TLS and the API key secrets are cluster settings you control ([Configure, Scale and Update](/documentation/hybrid-cloud/configure-scale-upgrade/)). On AWS, Qdrant can set up a private link for the Agent's traffic to the management plane ([Shared Responsibility](/documentation/shared-responsibility/)).
+You set the controls on the data, and you keep them correct. Each backup follows the encryption rules of your StorageClass ([Backup and Restore](/documentation/hybrid-cloud/backup-restore/)). By default, database pods accept traffic only on ports 6333 and 6334 from inside the Kubernetes cluster, and you can widen or narrow that in the environment's network policies ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)). TLS and the API key secrets are cluster settings you control ([Configure, Scale and Update](/documentation/hybrid-cloud/configure-scale-upgrade/)). On AWS, Qdrant can set up a private link for the Agent's traffic to the management plane ([Shared Responsibility](/documentation/shared-responsibility/)).
 
 Hybrid Cloud changes the data's location, and your own controls on the cluster set its security posture. Ask Qdrant Sales for subprocessor status and the data processing and business associate terms that apply, in writing.
 
-Take the table and the host list to your security team, and their review starts from exactly what Qdrant receives, where it goes, and which controls on the data are now your team's to maintain.
+Take the table and the host list to your security team, and their review starts from exactly what Qdrant receives, where it goes, and which controls on the data your team now maintains.
 
 ## Choose the Deployment Your Team Can Carry
 
@@ -134,4 +138,4 @@ From here, the order of work is short:
 2. If the data has to stay in your account, go through the list under "Your Team Runs the Cluster" and name an owner for each item.
 3. Then size the first cluster with the [capacity planning](/documentation/capacity-planning/) page, and start with [Managed Cloud](/documentation/cloud/) or the Hybrid Cloud [setup](/documentation/hybrid-cloud/hybrid-cloud-setup/).
 
-BYOC answers where the data lives. If Managed Cloud's answer to that question satisfies your reviewers, your team keeps its time for the platform, and Qdrant's Operator has Qdrant's own team behind it.
+BYOC answers where the data lives. If Managed Cloud's answer to that question satisfies your reviewers, your team keeps its time for the platform, and the operator behind Qdrant's Operator is Qdrant.
