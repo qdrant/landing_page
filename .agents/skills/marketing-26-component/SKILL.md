@@ -78,11 +78,12 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `components/tabs.css` (`.tab`, `.tab-list` with `web-tray`, `.tab-bar`) | The website's one tab pill (the kit's `lib/tabs.ts`): every row of tabs or toggles uses it |
 | `lib/section-patterns.html` | A section's background patterns as its first layer (the kit's Section `pattern`); ported: `space` (`patterns/space.html`, `js/space.js`, the kit's file imported unmodified) |
 | `visuals/web-ui.html`, `lib/browser-window.html` | The Qdrant Web UI (`<qd-web-ui>`, `js/web-ui.js`) in the kit's plate browser window (`<qd-browser-window>`: scaled to fit, hugging the screen, faded when cut). A hand port of the kit's `product/web-ui` (React there), data in `data/marketing-26/web-ui.yaml`: update it by hand when the kit's product app changes. The kit's rule is that product screens are the whole app in a browser window |
+| `visuals/deployment-options.html` | Where each deployment runs (the kit's DeploymentOptions, HTML in the scene's colors), ported by hand |
 | `visuals/vector-planet.html` | The Home hero's planet (the kit's `VectorPlanet`, drawn by `js/diagrams.js`), sized to reach past its column from lg |
 | `patterns/pixel-drift.html` | The kit's Pixel drift (an exploration), filling a parent the caller positions; the bento's tall tile |
 | `sections/navbar.html`, `sections/footer.html` | Rendered by the baseof; data in `data/marketing-26/site.yaml` |
 | `sections/hero.html` | `centered`, `split`; pills, note, trust, visual |
-| `sections/feature-grid.html` | `cards`, `cells`; markers; wide cards with a side or centered visual |
+| `sections/feature-grid.html` | `cards`, `cells`, `index` (heading held on the left, rows on the right); markers; wide cards with a side or centered visual; title links, several links |
 | `sections/feature-rows.html` | Alternating rows with framed visuals and an optional card pattern |
 | `sections/anchor-nav.html` | Sticky in-page tabs with scroll-spy (`js/anchor-nav.js`) |
 | `sections/comparison-table.html` | `plans`, `versus`, `matrix` |

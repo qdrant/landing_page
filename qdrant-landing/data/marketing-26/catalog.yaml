@@ -5,7 +5,7 @@
 # new kit section shows up the same way after a kit bump.
 #
 # An example is one of:
-#   from:   a section as a preview page uses it: { page: home | resilience | blog, index: N, section: <name> },
+#   from:   a section as a preview page uses it: { page: <data/marketing-26 file>, index: N, section: <name> },
 #           optionally `with:` params merged over it (the section name is checked, so a reordered page fails the build)
 #   entry:  a section entry, in the same shape as a page's front matter `sections:` item (placeholder copy is allowed
 #           here and nowhere else)
@@ -69,6 +69,8 @@ sections:
       from: { page: home, index: 4, section: feature-grid }
     cells:
       from: { page: resilience, index: 1, section: feature-grid }
+    index:
+      from: { page: qdrant-vector-database, index: 2, section: feature-grid }
     numbered:
       entry:
         section: feature-grid

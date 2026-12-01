@@ -17,7 +17,8 @@
 {{- if not .primary }}{{ errorf "marketing-26/cta: primary is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $layout := .layout | default "centered" -}}
 {{- if not (in (slice "centered" "panel" "band") $layout) }}{{ errorf "marketing-26/cta: layout %q is not centered, panel, or band" $layout }}{{ end -}}
-{{- $size := cond (eq $layout "band") "default" "lg" -}}
+{{- /* Large buttons in every layout, the band included, as the kit's. */ -}}
+{{- $size := "lg" -}}
 {{- $actions := partial "marketing-26/components/button.html" (dict "label" .primary.label "href" .primary.href "size" $size) -}}
 {{- with .secondary }}{{ $actions = printf "%s%s" $actions (partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary" "size" $size)) }}{{ end -}}
 {{- $titleId := printf "%s-title" (urlize .title) -}}
