@@ -17,7 +17,7 @@ tags:
   - cross-encoder
 ---
 
-*For search engineers weighing a reranker, and the engineering leads who approve its cost.*
+*For search engineers, the platform teams who run the stack, and the leaders who sign off on its budget.*
 
 Run every ranking stage your query can carry inside Qdrant, and pay for an external model only where it measurably beats a tuned query.
 
@@ -32,13 +32,13 @@ Picture a clinician searching a hospital's drug-label library for "paracetamol d
 
 *Each job that puts the dosing table on top becomes a stage of the Qdrant query.*
 
-Keyword search alone misses the label that says "acetaminophen," and vector search alone can rank Celexa right next to Celebrex. So most search teams run both, often with a database for filters, and code that merges the results. Then a reranking model orders the merged list, and it can only reorder the list it's handed. If the right label never made the list, no model will find it.
+Keyword search alone misses the label that says "acetaminophen," and vector search alone can rank Celexa right next to Celebrex. So most search teams run both, often with a database for filters, and code that merges whatever each returns. Then a reranking model orders the merged list, and it can only reorder what it's handed. If the right label never made the list, no model will find it.
 
-Qdrant, a vector search engine, [runs these jobs as stages inside the query](/documentation/search/hybrid-queries/): keyword and vector retrieval side by side, filters at every stage, fusion by rank or by score, then rescoring and formula boosts such as favoring the latest guidance. After these stages, the reranker you keep gets the 10 or so strongest candidates to score.
+Qdrant [runs these jobs as stages inside the query](/documentation/search/hybrid-queries/): keyword and vector retrieval side by side, filters at every stage, fusion by rank or by score, then rescoring and formula boosts such as favoring the latest guidance. A reranker you keep scores the 10 or so strongest candidates that come out the other end.
 
 ![The Qdrant query carries every stage before your ranker](/blog/rethink-reranking/query-pipeline.svg)
 
-Qdrant prepares the candidates, and your model makes the final call on their order.
+**Qdrant prepares the candidates, and your model makes the final call on their order.**
 
 ## How Search Teams Moved Their Ranking into Qdrant
 
