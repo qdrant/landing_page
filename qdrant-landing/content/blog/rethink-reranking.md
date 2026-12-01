@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "Rethink Reranking: What Does It Take to Put the Right Answer First?"
+title: "Rethink Reranking"
 short_description: "Fuse, rescore, and apply business rules inside the Qdrant query, then give your reranker only the judgment calls."
 description: "Run every ranking stage your query can carry inside Qdrant: hybrid retrieval, fusion, rescoring, and business rules. Then pay for a reranking model only where it measurably beats a tuned query. Five use cases show how search teams moved their ranking into the query."
 preview_image: /blog/rethink-reranking/preview/social_preview.jpg
