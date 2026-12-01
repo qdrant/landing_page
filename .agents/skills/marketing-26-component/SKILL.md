@@ -1,0 +1,331 @@
+---
+name: marketing-26-component
+description: How to add or change a section or component partial for the 2026 qdrant.tech marketing design (marketing-26) by recreating it from Qdrant Studio in plain Hugo, CSS, and minimal JS - its contract, CSS, optional behavior, accessibility (reproducing what Base UI gives the Studio's components, with native HTML and custom elements), Markdown variant, catalog entry, and visual check against the Studio. Also use when making a marketing-26 component keyboard or screen reader accessible, or when the user mentions ARIA, keyboard navigation, focus, or WCAG for the new design. Use when a page needs a section or UI element the marketing-26 catalog does not have, when editing a partial under layouts/partials/marketing-26/, when recreating a Studio section or design system component (hero, feature grid, button, card, tabs), when deciding whether something needs JS or React, or when the user mentions a new component, section, block, or brand kit element for the new marketing pages.
+metadata:
+  version: "0.2-draft"
+  related:
+    - marketing-26-page
+    - marketing-26-css
+    - marketing-26-assets
+---
+
+# Adding a section or component to marketing-26
+
+Draft. If a helper named here does not exist yet, say so.
+
+Read `references/studio-kit.md` first. The brand kit is the visual spec. We
+recreate its look in Hugo templates and plain CSS, written from scratch.
+Never copy its React code or Tailwind classes, and never copy anything from
+the old marketing design (`partials/marketing/`, `assets/marketing/`).
+
+## First, make sure you need one
+
+Search `layouts/partials/marketing-26/` and the catalog for something that
+does the job, maybe with one more parameter. Extend before you add. A section
+is a reusable block named after the Studio section (`feature-grid`), never
+after a page (`resilience-hero`).
+
+## Sections and components
+
+- **Section**: a full-width block of a page, listed in front matter
+  `sections:`. One per kit section, same name. It owns its surface, its
+  vertical padding, and its effects.
+- **Component**: a smaller piece used by sections: `button`, `badge`, `card`,
+  `icon-tile`, `tabs`, `kicker`, `node`. Named after the kit's design
+  system component when one exists. Components never carry effects.
+
+## The pieces
+
+Under `qdrant-landing/themes/qdrant-2024/` unless the path says otherwise:
+
+| Piece | Path |
+|---|---|
+| Template | `layouts/partials/marketing-26/sections/<name>.html` or `components/<name>.html` |
+| CSS | `assets/marketing-26/css/sections/<name>.css` or `components/<name>.css`, imported from `main.css` |
+| JS, only if needed | `assets/marketing-26/js/<name>.js` |
+| Markdown variant (sections) | `qdrant-landing/layouts/partials/marketing-26/markdown/<name>.md` |
+| Catalog entry | Shown with `HUGO_PARAMS_CATALOG=true hugo serve`. The catalog follows the kit's canvas: categories, sections, and variants come from the pinned kit's `web/registry` (`partials/marketing-26/catalog/kit-registry.html`), and a variant without an example says it is not ported. Add the example under the kit's section and variant ids in `qdrant-landing/data/marketing-26/catalog.yaml`: `from` a preview page's section (preferred: the real use), an inline `entry`, a `block`, or a `note`; options the kit has no variant for go under `more`. Shared components (not sections): `partials/marketing-26/catalog/components.html` |
+
+## What exists
+
+Check before you build. Under `layouts/partials/marketing-26/`:
+
+| Partial | What it is |
+|---|---|
+| `components/button.html` | The design system's Button: `primary`, `secondary`, `ghost`, `outline`; sizes `default`, `sm`, `lg`, `icon`, `icon-sm`; a link with `href`, else a `<button>` |
+| `components/badge.html` | The outline Badge, optionally mono |
+| `components/icon-tile.html` | A Lucide icon on a tinted tile, by tone or index |
+| `components/logo.html` | The logo for the current theme |
+| `components/mono-image.html` | A one-color SVG in the text color |
+| `components/hubspot-form.html` | A HubSpot form in the design system's look |
+| `components/customer-logo.html` | A customer logo from the kit, mono by default, `balance` to size by area |
+| `components/copy-snippet.html` | One line to copy: a command (`language` colors it) or a prompt for `agents` |
+| `components/code-panel.html` | Code in a window frame, colored by the kit's tokenizer (`<qd-code>`) |
+| `components/search-field.html` | The kit's search field; opens the site's qdrant-page-search dialog, restyled as the design system's Command dialog (`js/search-field.js`) |
+| `components/post-card.html` | A blog post (a Hugo page) as a card: `md`, `lg`, `row`; its old preview image (`lib/post-image.html`) |
+| `components/authors.html`, `components/avatar.html` | A post's authors with GitHub pictures (logins read from the kit's `web/content/authors.ts` by `lib/github-logins.html`); the design system's Avatar |
+| `components/pagination.html` | The design system's Pagination, for Hugo's `page/N/` URLs |
+| `lib/inline.html` | `code` and **bold** in a line of content, as the kit's `Inline` |
+| `icon.html` | A Lucide icon (`marketing-26-assets`) |
+| `lib/rails.html` | A section's rails and junctions |
+| `require-js.html` | Asks for a script module on this page |
+| `components/section-header.html` | The heading block: kicker with its node, title (h1 or h2), lead, actions; `stacked`, `split`, `action` |
+| `components/arrow-link.html` | A text link whose chevron turns into an arrow |
+| `components/feature-points.html`, `lib/feature-point.html` | A feature's labeled points; one point with its icon tile |
+| `lib/visual.html` | Renders a `visual: { name, ... }` slot from `visuals/<name>.html` |
+| `visuals/` | Product screens (`console-*`, `web-ui`), `cluster-diagram`, `zone-globe` (canvas), `diagram` (the kit's 15 canvas diagrams), `code-panel`, `compliance-badges`, `logo-chips` |
+| `patterns/depth-haze.html` | The approved card surface pattern (WebGL), for `cardPattern` |
+| `components/tabs.css` (`.tab`, `.tab-list` with `web-tray`, `.tab-bar`) | The website's one tab pill (the kit's `lib/tabs.ts`): every row of tabs or toggles uses it |
+| `lib/section-patterns.html` | A section's background patterns as its first layer (the kit's Section `pattern`); ported: `space` (`patterns/space.html`, `js/space.js`, the kit's file imported unmodified) |
+| `visuals/web-ui.html`, `lib/browser-window.html` | The Qdrant Web UI (`<qd-web-ui>`, `js/web-ui.js`) in the kit's plate browser window (`<qd-browser-window>`: scaled to fit, hugging the screen, faded when cut). A hand port of the kit's `product/web-ui` (React there), data in `data/marketing-26/web-ui.yaml`: update it by hand when the kit's product app changes. The kit's rule is that product screens are the whole app in a browser window |
+| `visuals/vector-planet.html` | The Home hero's planet (the kit's `VectorPlanet`, drawn by `js/diagrams.js`), sized to reach past its column from lg |
+| `patterns/pixel-drift.html` | The kit's Pixel drift (an exploration), filling a parent the caller positions; the bento's tall tile |
+| `sections/navbar.html`, `sections/footer.html` | Rendered by the baseof; data in `data/marketing-26/site.yaml` |
+| `sections/hero.html` | `centered`, `split`; pills, note, trust, visual |
+| `sections/feature-grid.html` | `cards`, `cells`; markers; wide cards with a side or centered visual |
+| `sections/feature-rows.html` | Alternating rows with framed visuals and an optional card pattern |
+| `sections/anchor-nav.html` | Sticky in-page tabs with scroll-spy (`js/anchor-nav.js`) |
+| `sections/comparison-table.html` | `plans`, `versus`, `matrix` |
+| `sections/case-studies.html` | `cards`, `featured` |
+| `sections/faq.html` | `narrow`, `split`, on `<details>` |
+| `sections/cta.html` | `centered`, `panel`, `band` |
+| `sections/logo-cloud.html` | `row`, `grid` |
+| `sections/stats.html` | `cells`, `cards` |
+| `sections/bento.html` | The checklist tile beside captioned visual tiles |
+| `sections/testimonials.html` | `single`, `wall` |
+| `sections/feature-tabs.html` | `vertical`, `top` (`js/tabs.js`); the kit dropped `window` (2026-11-30) |
+| `sections/article.html` | A blog post (the kit's Article): header, hero, the page's own content as Prose, sticky "On this page" (`js/contents.js`), share links, the author's bio |
+| `layouts/marketing-26/_markup/render-codeblock.html` | Code fences on marketing-26 pages: the kit's tokenizer for its languages, Hugo's highlighter mapped to the same roles for the rest |
+| `layouts/marketing-26/_shortcodes/quote.html` | The `quote` shortcode on marketing-26 pages, as the kit's Prose quote |
+| `lib/preview-href.html` | On a preview page, a page's preview URL (so previews link to each other) |
+| `sections/blog-grid.html` | The site's own posts from a content section, selected as the live blog selects them: `featured`, `grid` (paginated) |
+
+Every section also has a Markdown partial in
+`qdrant-landing/layouts/partials/marketing-26/markdown/<name>.md`, rendered into
+the page's `index.md` (`markdown-page/marketing-26.md`). A section's root
+element puts its own class first (`class="feature-grid section web-seam"`):
+analytics names sections after their first class.
+
+Render hooks and shortcodes under `layouts/marketing-26/` apply by page type, not path, so they keep working
+when the pages move to their real URLs. Content shortcodes keep their own assets (`assets/shortcodes/`);
+`chart` and `island` load through `.HasShortcode` in `css.html` and `scripts.html`.
+
+Material from the kit's `web.css` needs no partial: `web-plate`, `web-tray`,
+`web-rule web-bleed`, `web-grid`, `web-cells`, `web-link`, `web-selected`.
+
+## How to recreate a kit section
+
+In `qdrant-landing/node_modules/qdrant-brand-kit/` (the pinned version):
+
+1. Read `web/registry/<name>.ts`: variants, when to use it, rules, anatomy,
+   props. Then `web/sections/<name>.tsx` and the `web/lib/` helpers it uses.
+2. Check `web/guidelines.ts` for the rules that apply.
+3. Write semantic HTML from the anatomy, then CSS from the class strings, read
+   as a spec: `gap-6` is `gap: var(--qd-spacing-24)`, `text-muted-foreground`
+   is `color: var(--muted-foreground)`, `rounded-xl` is
+   `border-radius: var(--radius-xl)`, `lg:` is `@media (width >= 1024px)`.
+   Keep the kit's `web-*` classes where the kit uses them.
+4. Leave out what the kit marks exploring or proposal, and say so in the
+   contract comment.
+5. Compare your catalog entry with the Studio's version
+   (`https://qdrant-brand-studio.netlify.app/web/docs/<name>`) in both themes at
+   1440px and 390px, and fix the differences.
+
+## The template contract
+
+Every partial starts with a comment an agent can rely on:
+
+```go-html-template
+{{/*
+  feature-grid: a heading block and a grid of features on plates.
+  Kit: web/sections/feature-grid.tsx, https://qdrant-brand-studio.netlify.app/web/docs/feature-grid
+
+  Params:
+    page      Page    required
+    header    map     required: { kicker?, title, description?, action? }
+    items     slice   required, 2-12 maps of { icon (Lucide name), tone?, title, text?, link? }
+    surface   string  optional: "default" (default) or "raised"
+
+  Example:
+    {{ partial "marketing-26/sections/feature-grid.html" (merge . (dict "page" $.Page)) }}
+*/}}
+{{ if not .header.title }}{{ errorf "feature-grid: header.title is required (page %s)" .page.File.Path }}{{ end }}
+```
+
+- Validate required parameters with `errorf` and name the page.
+- Parameter names follow the kit's props. No `theme` parameter.
+- Semantic HTML: `<section>` with an accessible name (`aria-labelledby` on
+  its heading), headings in order with one `h1` per page, lists as `<ul>`,
+  `<a>` to navigate, `<button>` to act.
+- Classes: the block and its parts, `feature-grid`, `feature-grid__item`,
+  named by purpose (`.cursor/rules/css-naming-by-purpose.mdc`). Variants and
+  states as data or ARIA attributes: `data-layout="split"`,
+  `data-surface="raised"`, `aria-selected="true"`.
+- Icons through `marketing-26/icon.html`, images through
+  `marketing-26/image.html`. Never `<svg>` or `<img>` literals.
+- The `visual` slot (product screens, diagrams) takes an image or a named
+  partial from `layouts/partials/marketing-26/visuals/`. Its frame hugs it.
+- Never invent copy. Placeholder copy exists only in the catalog.
+
+## CSS
+
+Follow `marketing-26-css`. In short: its own file, in `@layer components` or
+`@layer sections`, tokens only, no theme selectors, container queries for
+adapting to its slot.
+
+## JS, only when HTML and CSS cannot do it
+
+Try first: `<details>` (FAQ, accordion), `popover` (tooltips, menus),
+`<dialog>`, `:has()`, scroll-snap, CSS animations (the blinking nodes are CSS
+only).
+
+When JS is needed (navbar menus, tabs, code language toggles, anchor-nav
+scrolling, calculators):
+
+- A light-DOM custom element with a `qd-` prefix (`<qd-tabs>`) that enhances
+  markup the server already rendered. No Shadow DOM, so tokens and layers
+  apply. The content must be readable before the script runs.
+- One ES module per behavior, no globals, no dependencies without approval.
+- Request it from the template, so it loads only where the component renders:
+  `{{ partial "marketing-26/require-js.html" (dict "page" .page "name" "tabs") }}`.
+  `scripts.html` emits one `<script type="module">` per requested name.
+- State in ARIA and data attributes, not presentational classes.
+- Keyboard and screen reader support is part of the behavior, not a later
+  pass. See "Accessibility".
+- Respect `prefers-reduced-motion`.
+
+### Kit code imported unmodified
+
+Some kit code is plain logic inside a thin React wrapper. It is imported from
+the pinned kit as it is, so a kit bump brings its changes, instead of being
+ported:
+
+- `js/diagrams.js` imports the canvas diagrams
+  (`web/visuals/diagrams/*.tsx`) and the vector planet, reads each one's scene
+  out of its component (called with empty props), takes its `role="img"` and
+  label when it has one, and runs it on `js/lib/scene.js`.
+- `js/space.js` imports the Space pattern (`web/patterns/space.tsx`). Its scene
+  reads the section around it, so `js/lib/scene.js` passes the canvas to
+  `setup`, as the kit's `scene.tsx` does; keep that engine in step with
+  `scene.tsx` on a kit bump (palette keys, observers, arguments).
+- `js/pixel-drift.js` imports `generativePattern`
+  (`web/patterns/explorations/generative.tsx`). Only the look's settings are
+  copied, from `explorations/index.ts`, because that file pulls in every
+  exploration: keep them in step on a bump.
+- `js/code.js` (`<qd-code>`) imports `tokenize` from `web/lib/code.tsx` and
+  wraps the server-rendered plain text in the kit's `web-tok-*` classes. Hugo's
+  Chroma can't tell class names, keyword arguments, and method calls apart.
+
+This works because `scripts.html` shims `react`, `react/jsx-runtime`, and
+`@qdrant/design-system/lib/utils` (`js/shims/`): hooks do nothing, and an
+element is a plain `{ type, props }`, so calling a component returns data to
+read. It also sets `JSX: automatic`, since `js.Build` ignores the kit's
+tsconfig. Use this for logic only. Never render kit components this way, and
+never import a kit file that brings in CSS or a long list of other modules.
+
+**React** is allowed only for the complicated interactive pieces, such as
+charts, calculators, and filterable lists, and only with the user's approval.
+It renders inside an island: the section partial outputs the static frame and
+a fallback (a table or image), and a module mounts the React part into it when
+it scrolls into view. Cards, grids, and everything around the island stay Hugo
+partials. Pages without such an island ship no React.
+
+Inside an island, build from the kit's own shadcn components (pulled from
+its shadcn registry, if the design team publishes one) rather than recreating
+them, so the island gets the kit's exact look and Base UI's accessibility.
+Tailwind is compiled for the island's sources only, into a stylesheet that
+loads with the island, with Tailwind's reset (preflight) turned off so it does
+not touch the rest of the page. The island uses the same `--qd-*` tokens as
+the Hugo parts around it.
+
+## Accessibility
+
+The Studio's components get their accessibility from Base UI: ARIA roles and
+states, keyboard handling, focus management. We do not use Base UI outside
+islands, so **every component we recreate must reproduce that behavior with
+our stack**: native HTML first, then a light-DOM custom element. Matching the
+look is half of the job; a component that looks right but cannot be used with
+a keyboard or a screen reader is not done.
+
+The target is WCAG 2.2 AA.
+
+### Where the behavior spec comes from
+
+1. The WAI-ARIA Authoring Practices pattern for the component
+   (`https://www.w3.org/WAI/ARIA/apg/patterns/`): roles, states, and the
+   keyboard table.
+2. Base UI's page for the component
+   (`https://base-ui.com/react/components/<name>`): what the Studio's version
+   does, including its keyboard and accessibility notes.
+3. The Studio's rendered DOM: it is server-rendered, so `curl` the section
+   page and read the `role`, `aria-*`, and `tabindex` attributes Base UI
+   produced. That is the markup to aim for.
+
+When native HTML gives the behavior, prefer it over reproducing the ARIA
+pattern by hand.
+
+### Component by component
+
+| Studio component | Our implementation | What we must get right |
+|---|---|---|
+| Accordion, Collapsible | `<details>` and `<summary>` | A visible focus style on `summary`. Keep a heading inside the `summary` when the item is a FAQ question. `name` for exclusive groups is an enhancement only |
+| Tabs, Feature tabs, a code panel's language switch | `<qd-tabs>` | `tablist`, `tab`, `tabpanel`; `aria-selected`, `aria-controls`, `aria-labelledby`; roving `tabindex`; Arrow keys move, Home and End jump; each shown panel is focusable (`tabindex="0"`, as Base UI's panel), so Tab reaches a panel with nothing focusable in it. Without JS, every panel shows with its own heading |
+| Navigation menu (navbar) | Disclosure buttons with `aria-expanded`, panels as `popover` | The disclosure pattern, not `role="menu"`. `Escape` closes and returns focus to the button. Works on hover and on click and keyboard. Mobile menu as a `<dialog>` |
+| Dialog, Sheet, Drawer | `<dialog>` with `showModal()` | An accessible name (`aria-labelledby`). The browser traps focus and closes on `Escape`; focus returns to the opener |
+| Popover, Hover card | `popover` attribute | Opens on focus as well as hover. Nothing essential lives only in hover content |
+| Tooltip | `popover` with `aria-describedby` on the trigger | Shows on hover and focus, `Escape` dismisses it, it stays while the pointer is over it (WCAG 1.4.13). Only on focusable elements, never essential information |
+| Select | Native `<select>` | A visible `<label>`. A custom listbox only with approval |
+| Toggle group (grid or list, a chart's option) | Radio inputs in a `<fieldset>` with a `<legend>`, styled as pills | Arrow keys come free with radios. If the toggle switches panels, it is tabs instead |
+| Toggle, Switch | `<button aria-pressed>`; `<input type="checkbox" role="switch">` | The state is announced, not only colored |
+| Checkbox, Radio group | Native inputs, styled with `accent-color` or around the real input | Never hide the input from assistive tech |
+| Slider | `<input type="range">` | A label, and `aria-valuetext` when the value has a unit ("8 GB") |
+| Input, Textarea, Field | Native fields | `<label for>`, help and errors linked with `aria-describedby`, `aria-invalid`, style errors with `:user-invalid` |
+| Carousel | A scroll-snap list | Previous and next buttons with labels, `aria-roledescription="carousel"` on a labeled region, no autoplay |
+| Search dialog (the site's qdrant-page-search widget) | `<qd-search-field>` around the widget | The widget has no dialog semantics; the script adds `role="dialog"`, a name, `aria-modal`, focus to its input, the page behind `inert`, Tab kept inside, and focus back on the field on close. Escape and "/" work |
+| Copy button (install command, snippet) | `<button>` with a label | Announce "Copied" through a polite live region |
+| Anchor nav | `<nav aria-label>` | `aria-current` on the active link. After the smooth scroll, move focus to the target. Jump when reduced motion is on |
+| Toast | Usually not needed on marketing pages | If used, a polite live region; never the only place a message appears |
+
+A component not in this table: find its Authoring Practices pattern before
+writing the template.
+
+### Rules for every component
+
+- Everything interactive is reachable and usable with the keyboard alone, in
+  a logical order, with a visible `:focus-visible` style.
+- A focused element is never hidden under the sticky navbar
+  (`scroll-padding-block-start` on the root, WCAG 2.4.11).
+- Pointer targets are at least 24 by 24px (WCAG 2.5.8).
+- State is never shown by color alone: the selected tab also has a fill, an
+  error also has text.
+- Accessible names come from visible text where possible; `aria-label` only
+  when there is no visible text (icon-only buttons).
+- Content reflows at 320px wide and at 400% zoom with nothing scrolling
+  sideways (WCAG 1.4.10).
+- Motion respects `prefers-reduced-motion`. The blinking nodes and moving
+  patterns run longer than 5 seconds, which WCAG 2.2.2 covers. Reduced motion
+  stops them. Ask the design team before adding anything that blinks faster or
+  more prominently.
+- JS only enhances: before the script loads, the content is still readable
+  and links still work.
+
+### How to check
+
+1. Walk through the catalog entry with the keyboard only: Tab, Shift+Tab,
+   Enter, Space, Escape, and the arrow keys the pattern defines.
+2. Run axe (`@axe-core/playwright`) on the catalog entry, in both themes.
+3. For interactive components, try VoiceOver (macOS) and confirm that the
+   name, role, and state are announced, and that state changes are announced.
+4. Check it at 320px wide and at 200% zoom.
+
+## Done means
+
+1. The catalog shows every variant, matching the Studio in both themes at
+   1440px and 390px.
+2. The accessibility checks in "How to check" pass: keyboard walkthrough,
+   axe in both themes, a screen reader pass for interactive components, and
+   320px and 200% zoom.
+3. The Markdown variant reads well and has no HTML.
+4. The contract comment matches the parameters the template reads.
+5. `automation/check-marketing-26.sh` passes (or you said it does not exist
+   yet).
