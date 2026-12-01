@@ -45,7 +45,7 @@ If you have access to multiple accounts, you can switch between them with the ac
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-The CLI creates a context for every account that you granted access to when you logged in. Refer to [Named Contexts](/documentation/cloud-automation/cloud-cli/#named-contexts) for the details.
+When you log in with `qcloud auth login`, the CLI creates a context for every account that you grant access to. Refer to [Named Contexts](/documentation/cloud-automation/cloud-cli/#named-contexts) for the details.
 
 1. List the contexts.
 
@@ -97,29 +97,33 @@ Open **Settings** for an account (from the **Accounts** page or the left navigat
 {{< tabs >}}
 {{< tab label="Cloud UI" >}}
 
-Use **Edit Account Details** to rename an account or update its company name.
+Use **Edit Account Details** to rename an account or update its company name. You can also choose which account is the default when you log in.
 
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-1. To change an account other than the current one, find its ID.
-
-   ```sh
-   qcloud account list
-   ```
-
-1. Rename the account, or update its company information. To change another account, pass its ID.
+1. Rename the current account, or update its company information. Only the flags that you set are changed.
 
    ```sh
    qcloud account update --name "Production" --company-name "Acme Corp"
    ```
 
-Only the flags that you set are changed.
+1. To change another account, find its ID.
+
+   ```sh
+   qcloud account list
+   ```
+
+1. Pass the ID of that account to the update command.
+
+   ```sh
+   qcloud account update <ACCOUNT_ID> --name "Production" --company-name "Acme Corp"
+   ```
 
 {{< /tab >}}
 {{< /tabs >}}
 
-If you use multiple accounts for different purposes, descriptive names make them easier to tell apart, and you can choose which account is the default when you log in.
+If you use multiple accounts for different purposes, descriptive names make them easier to tell apart.
 
 ### Transferring Account Ownership
 

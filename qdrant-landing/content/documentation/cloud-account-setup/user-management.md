@@ -64,19 +64,17 @@ Authorized users can give or take away roles from users in **User Management**.
    qcloud iam role list
    ```
 
-1. Assign a role to the user.
+1. Assign a role to the user. Identify the user by email address or ID, and the role by name or ID. The command prints the roles that the user has afterward.
 
    ```sh
    qcloud iam user assign-role user@example.com --role "Backup Manager"
    ```
 
-1. To take a role away, remove it.
+1. To take a role away, remove it. The command prints the roles that the user has afterward.
 
    ```sh
    qcloud iam user remove-role user@example.com --role "Backup Manager"
    ```
-
-Identify the user by email address or ID, and the role by name or ID. Each command prints the roles that the user has afterward.
 
 {{< /tab >}}
 {{< /tabs >}}

@@ -33,11 +33,17 @@ The **Logs** section of the Cluster Details page shows the logs of the database 
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Find the ID of the cluster with `qcloud cluster list`. By default, the logs command returns the last 3 days. The `--since` and `--until` flags take a duration such as `6h` or `7d`, a date in `YYYY-MM-DD` format, or an RFC3339 timestamp.
+1. Find the ID of the cluster.
 
-```sh
-qcloud cluster logs <CLUSTER_ID> --since 6h
-```
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Get the logs. By default, the command returns the last 3 days. The `--since` and `--until` flags take a duration such as `6h` or `7d`, a date in `YYYY-MM-DD` format, or an RFC3339 timestamp.
+
+   ```sh
+   qcloud cluster logs <CLUSTER_ID> --since 6h
+   ```
 
 {{< /tab >}}
 {{< /tabs >}}

@@ -11,7 +11,7 @@ Once you have [created a cluster](/documentation/cloud/create-cluster/) and an [
 
 ## Endpoints and Ports
 
-Each cluster has one cluster endpoint, shown on the Cluster Detail page. It has the form:
+Each cluster has one cluster endpoint, shown on the Cluster Details page. It has the form:
 
 ```text
 <cluster-id>.<region>.<provider>.cloud.qdrant.io
@@ -30,7 +30,7 @@ Traffic to the cluster endpoint is load balanced across all healthy nodes, and e
 
 ## Node-Specific Endpoints
 
-Each node also has its own endpoint, formed by prefixing the cluster endpoint with `node-<N>-`, starting at `node-0-`. You can copy them from the Cluster Detail page.
+Each node also has its own endpoint, formed by prefixing the cluster endpoint with `node-<N>-`, starting at `node-0-`. You can copy them from the Cluster Details page.
 
 ![Cluster node endpoints](/documentation/cloud/cloud-node-endpoints.png)
 
@@ -61,11 +61,17 @@ The Overview tab also contains direct links to explore Qdrant tutorials and samp
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Find the ID of the cluster with `qcloud cluster list`. Then open the Cluster UI in your default browser. The Cloud Console uses your existing browser session to sign you in. On a machine without a browser, the `--print-url` flag prints the URL instead.
+1. Find the ID of the cluster.
 
-```sh
-qcloud cluster dashboard <CLUSTER_ID>
-```
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Open the Cluster UI in your default browser. The Cloud Console uses your existing browser session to sign you in. On a machine without a browser, the `--print-url` flag prints the URL instead.
+
+   ```sh
+   qcloud cluster dashboard <CLUSTER_ID>
+   ```
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -79,16 +85,22 @@ By default, any client that holds a valid key can connect from any network. To a
 {{< tabs >}}
 {{< tab label="Cloud UI" >}}
 
-Set **Client IP Restrictions** in the cluster configuration on the Cluster Detail page.
+Set **Client IP Restrictions** in the cluster configuration on the Cluster Details page.
 
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Find the ID of the cluster with `qcloud cluster list`.
+1. Find the ID of the cluster.
 
-```sh
-qcloud cluster update <CLUSTER_ID> --allowed-ip 10.0.0.0/8
-```
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Add the IP range.
+
+   ```sh
+   qcloud cluster update <CLUSTER_ID> --allowed-ip 10.0.0.0/8
+   ```
 
 {{< /tab >}}
 {{< /tabs >}}

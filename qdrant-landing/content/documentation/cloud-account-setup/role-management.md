@@ -80,6 +80,8 @@ To update a specific role's permissions, select it from the list and click on th
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
+Only custom roles can be changed.
+
 1. Find the ID of the role.
 
    ```sh
@@ -94,13 +96,11 @@ To update a specific role's permissions, select it from the list and click on th
      --permission read:backups
    ```
 
-1. Remove a permission from the role.
+1. Remove a permission from the role. A role must keep at least one permission.
 
    ```sh
    qcloud iam role remove-permission <ROLE_ID> --permission write:backups
    ```
-
-A role must keep at least one permission, and only custom roles can be changed.
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -120,8 +120,6 @@ Each custom role can be renamed, duplicated or deleted via the action buttons lo
 
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
-
-The CLI renames and deletes a role. It cannot duplicate one.
 
 1. Find the ID of the role.
 
@@ -145,4 +143,3 @@ The CLI renames and deletes a role. It cannot duplicate one.
 
 {{< /tab >}}
 {{< /tabs >}}
-

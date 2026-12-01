@@ -37,16 +37,22 @@ Set the defaults in the cluster configuration on the Cluster Details page.
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Find the ID of the cluster with `qcloud cluster list`.
+1. Find the ID of the cluster.
 
-```sh
-qcloud cluster update <CLUSTER_ID> \
-  --replication-factor 2 \
-  --write-consistency-factor 1 \
-  --vectors-on-disk
-```
+   ```sh
+   qcloud cluster list
+   ```
 
-A change to the defaults restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
+1. Set the defaults.
+
+   ```sh
+   qcloud cluster update <CLUSTER_ID> \
+     --replication-factor 2 \
+     --write-consistency-factor 1 \
+     --vectors-on-disk
+   ```
+
+   A change to the defaults restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -73,13 +79,19 @@ Set the optimizer CPU budget in the advanced configuration section of the Cluste
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Find the ID of the cluster with `qcloud cluster list`.
+1. Find the ID of the cluster.
 
-```sh
-qcloud cluster update <CLUSTER_ID> --optimizer-cpu-budget 4
-```
+   ```sh
+   qcloud cluster list
+   ```
 
-A change to the optimizer CPU budget restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
+1. Set the optimizer CPU budget.
+
+   ```sh
+   qcloud cluster update <CLUSTER_ID> --optimizer-cpu-budget 4
+   ```
+
+   A change to the optimizer CPU budget restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -102,15 +114,25 @@ Set **Client IP Restrictions** in the cluster configuration on the Cluster Detai
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Find the ID of the cluster with `qcloud cluster list`.
+1. Find the ID of the cluster.
 
-```sh
-qcloud cluster update <CLUSTER_ID> \
-  --allowed-ip 10.0.0.0/8 \
-  --allowed-ip 192.168.0.0/16
-```
+   ```sh
+   qcloud cluster list
+   ```
 
-The ranges are added to the ones that are already set. To remove a range, append `-` to it, for example `--allowed-ip 10.0.0.0/8-`. A cluster allows up to 20 ranges. The change takes effect without a restart.
+1. Add the IP ranges. They are added to the ones that are already set. A cluster allows up to 20 ranges. The change takes effect without a restart.
+
+   ```sh
+   qcloud cluster update <CLUSTER_ID> \
+     --allowed-ip 10.0.0.0/8 \
+     --allowed-ip 192.168.0.0/16
+   ```
+
+1. To remove a range, append `-` to it.
+
+   ```sh
+   qcloud cluster update <CLUSTER_ID> --allowed-ip 10.0.0.0/8-
+   ```
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -149,17 +171,23 @@ To override the default, use the restart mode setting in the advanced configurat
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Find the ID of the cluster with `qcloud cluster list`. To override the default, set the restart mode to `rolling`, `parallel`, or `automatic`. The change takes effect without a restart.
+1. Find the ID of the cluster.
 
-```sh
-qcloud cluster update <CLUSTER_ID> --restart-mode rolling
-```
+   ```sh
+   qcloud cluster list
+   ```
 
-To restart the nodes without changing a setting, run `qcloud cluster restart`. The command asks for confirmation. Use the `--force` flag to skip it. Use the `--wait` flag to return when the cluster is healthy again.
+1. Override the default by setting the restart mode to `rolling`, `parallel`, or `automatic`. The change takes effect without a restart.
 
-```sh
-qcloud cluster restart <CLUSTER_ID> --wait
-```
+   ```sh
+   qcloud cluster update <CLUSTER_ID> --restart-mode rolling
+   ```
+
+1. Optionally, restart the nodes without changing a setting. The command asks for confirmation. Use the `--force` flag to skip it. Use the `--wait` flag to return when the cluster is healthy again.
+
+   ```sh
+   qcloud cluster restart <CLUSTER_ID> --wait
+   ```
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -176,23 +204,31 @@ Qdrant Cloud offers three strategies for shard rebalancing:
 * `by_count`: This strategy will rebalance the shards based on the number of shards only. It will ensure that all nodes have the same number of shards, but shard sizes may not be balanced evenly across nodes.
 * `by_size`: This strategy will rebalance the shards based on their size only. It will ensure that shards are evenly distributed across nodes by size, but the number of shards may not be even across all nodes.
 
-If you manually move a shard (see [Moving Shards](/documentation/scaling/distributed_deployment/#moving-shards)) while automatic rebalancing is active, and that move leaves a node's shard count or size outside the target, automatic rebalancing can move a shard back to correct it. To manually control shard distribution across nodes, deactivate automatic shard rebalancing by selecting **Disabled** for the **Shard Rebalance Strategy** option.
+If you manually move a shard (see [Moving Shards](/documentation/scaling/distributed_deployment/#moving-shards)) while automatic rebalancing is active, and that move leaves a node's shard count or size outside the target, automatic rebalancing can move a shard back to correct it. To manually control shard distribution across nodes, deactivate automatic shard rebalancing.
 
 {{< tabs >}}
 {{< tab label="Cloud UI" >}}
 
-Set the rebalance strategy in the cluster configuration on the Cluster Details page.
+Set the rebalance strategy in the cluster configuration on the Cluster Details page. To deactivate automatic shard rebalancing, select **Disabled** for the **Shard Rebalance Strategy** option.
 
 ![Cluster node endpoints](/documentation/cloud/cloud-shard-rebalancing.png)
 
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Find the ID of the cluster with `qcloud cluster list`. The CLI spells the strategies with hyphens: `by-count-and-size`, `by-count`, and `by-size`. The change takes effect without a restart.
+1. Find the ID of the cluster.
 
-```sh
-qcloud cluster update <CLUSTER_ID> --rebalance-strategy by-count-and-size
-```
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Set the rebalance strategy to `by-count-and-size`, `by-count`, or `by-size`. The change takes effect without a restart.
+
+   ```sh
+   qcloud cluster update <CLUSTER_ID> --rebalance-strategy by-count-and-size
+   ```
+
+The CLI does not support deactivating automatic shard rebalancing.
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -223,34 +259,40 @@ Add the labels on the cluster's detail page.
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Find the ID of the cluster with `qcloud cluster list`. New labels are added to the existing ones. Label changes take effect without a restart.
+1. Find the ID of the cluster.
 
-To add or overwrite labels, pass `--label` once for each label:
+   ```sh
+   qcloud cluster list
+   ```
 
-```sh
-qcloud cluster update <CLUSTER_ID> \
-  --label env=production \
-  --label team=search
-```
+1. Add or overwrite labels. Pass `--label` once for each label. New labels are added to the existing ones.
 
-To remove a label, append `-` to its key:
+   ```sh
+   qcloud cluster update <CLUSTER_ID> \
+     --label env=production \
+     --label team=search
+   ```
 
-```sh
-qcloud cluster update <CLUSTER_ID> --label env-
-```
+1. To remove a label, append `-` to its key.
 
-To use a label for cost attribution, pass its key:
+   ```sh
+   qcloud cluster update <CLUSTER_ID> --label env-
+   ```
 
-```sh
-qcloud cluster update <CLUSTER_ID> --cost-allocation-label team
-```
+1. To use a label for cost attribution, pass its key.
+
+   ```sh
+   qcloud cluster update <CLUSTER_ID> --cost-allocation-label team
+   ```
+
+Label changes take effect without a restart.
 
 {{< /tab >}}
 {{< /tabs >}}
 
 ## Audit Logging
 
-You can activate audit logs for your cluster in the cluster configuration tab of the cluster details page. Audit logs provide a record of all API calls made to the cluster. This is useful for security and compliance purposes.
+You can activate audit logs for your cluster. Audit logs provide a record of all API calls made to the cluster. This is useful for security and compliance purposes.
 
 Audit logs are available for all paid clusters, starting with Qdrant v1.17.0; the endpoint for downloading logs is available from Qdrant v1.17.1.
 
@@ -272,16 +314,28 @@ Set the audit log options in the cluster configuration tab of the Cluster Detail
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-Find the ID of the cluster with `qcloud cluster list`. The `--audit-log-max-files` flag is the number of log files to keep, from 1 to 1000. To turn audit logging off, pass `--audit-logging=false`.
+1. Find the ID of the cluster.
 
-```sh
-qcloud cluster update <CLUSTER_ID> \
-  --audit-logging \
-  --audit-log-rotation daily \
-  --audit-log-max-files 30
-```
+   ```sh
+   qcloud cluster list
+   ```
 
-A change to audit logging restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
+1. Turn on audit logging. The `--audit-log-max-files` flag is the number of log files to keep, from 1 to 1000.
+
+   ```sh
+   qcloud cluster update <CLUSTER_ID> \
+     --audit-logging \
+     --audit-log-rotation daily \
+     --audit-log-max-files 30
+   ```
+
+   A change to audit logging restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
+
+1. To turn audit logging off, pass `--audit-logging=false`.
+
+   ```sh
+   qcloud cluster update <CLUSTER_ID> --audit-logging=false
+   ```
 
 {{< /tab >}}
 {{< /tabs >}}
