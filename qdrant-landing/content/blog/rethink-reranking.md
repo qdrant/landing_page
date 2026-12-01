@@ -21,7 +21,7 @@ Run every ranking stage your query can carry inside Qdrant, and pay for an exter
 
 ## What Does It Take to Put the Right Answer First?
 
-Picture a clinician searching a hospital's drug-label library for "paracetamol dose for a 4-year-old." Getting the dosing table to the top takes four jobs, and they come with interactions:
+Picture a clinician searching a hospital's drug-label library for "paracetamol dose for a 4-year-old." Getting the dosing table to the top is a combination therapy of exact wording, meaning, label rules, and judgment, and each one interacts with the others:
 
 - **Match the words.** Drug names are exact. Celebrex and Celexa are spelled two letters apart and are different drugs (an anti-inflammatory and an antidepressant), so a near-spelling is a wrong answer.
 - **Match the meaning.** The US label for the same drug says "acetaminophen" and may never use the word "paracetamol" at all.
@@ -61,7 +61,7 @@ If the candidates already hold the right items, the model stays. [Measure that g
 
 ## How Search Teams Moved Their Ranking into Qdrant
 
-Each scenario shows one version of the many-system setup and how a team moved its ranking into Qdrant.
+Each of the following scenarios shows one version of the many-system setup and how a team moved its ranking into Qdrant.
 
 ### Put the Best Fit First Across Keyword and Vector Matches
 
@@ -97,7 +97,7 @@ Merchandising's next test is a change to a weight in the request, so the team ca
 
 ### Bring Long-Tail Matches to Page One
 
-A marketplace wants rare sizes on page one. An analyst types a company's German name and expects the English record.
+A marketplace wants rare and unique items on page one. An analyst types a company's German name and expects the English record.
 
 Data scientists bring the embeddings, and app engineers bring the trading names, so the analyst's research agent gets the English record first.
 
@@ -109,7 +109,7 @@ Store each representation as a named vector, prefetch each one filtered and unfi
 
 > **Tripadvisor** runs multimodal search across more than a billion pieces of user-generated content about hotels, restaurants, and traveler behavior, in text and images. [Read the Tripadvisor case study](/blog/case-study-tripadvisor/)
 
-The rare size reaches page one because the filtered prefetch searches only the matching items, so it's among the candidates Qdrant rescores.
+The rare item reaches page one because the filtered prefetch searches only the matching items, so it's among the candidates Qdrant rescores.
 
 ### Hand Your Model a Short List of the Strongest Candidates
 
