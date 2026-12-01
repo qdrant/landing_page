@@ -161,8 +161,6 @@ Find yours by experiment. Plan three to five days (a coding agent can run the lo
 
 *Sample your data, set a baseline, tune it, challenge it with a model, and validate the winner.*
 
-> **Himalayas** moved from Algolia and Elasticsearch to hybrid search with payload filters. [Read the Himalayas case study](/blog/case-study-himalayas/)
-
 Book a relevance proof of concept with a Qdrant solutions architect. Bring your labeled queries and today's baseline. You'll leave with the pattern that fits your data and the measurements to back it up.
 
 [Talk to Us](/contact-us/)
