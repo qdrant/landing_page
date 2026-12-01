@@ -1,3 +1,0 @@
-```csharp
-await client.ListCollectionsAsync();
-```
