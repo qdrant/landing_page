@@ -84,6 +84,10 @@ The controls on the data stay yours. Each backup follows the encryption rules of
 
 Start each job from the Console, the `qcloud` CLI, the Cloud API, or Terraform, and Qdrant carries it out through the Operator in your cluster ([Configure, Scale and Update](/documentation/hybrid-cloud/configure-scale-upgrade/)).
 
+![Each thing your team provides on the cluster pairs with a database job Qdrant runs on it: nodes and shard rebalancing, storage classes and backups, the Kubernetes distribution and upgrades, regional recovery and failover, component alerts and database alerts](/blog/vector-search-in-your-kubernetes/handoff.svg)
+
+*Each piece your team provides is what Qdrant's side of the job runs on.*
+
 ### Qdrant Runs the Database
 
 - **Upgrades.** You start a Qdrant version upgrade, and Qdrant runs it as a rolling restart while a replicated multi-node cluster keeps serving queries. A single-node cluster, or an unreplicated collection, pauses briefly while its pod restarts ([Configure, Scale and Update](/documentation/hybrid-cloud/configure-scale-upgrade/)).

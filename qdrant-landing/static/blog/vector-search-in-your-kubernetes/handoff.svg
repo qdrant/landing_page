@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 424" class="pipe-svg" style="display: block; width: 100%; height: auto; font-family: 'Mona Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 14px" role="img" aria-label="Each thing your team provides on the cluster pairs with a database job Qdrant runs on it"><rect width="100%" height="100%" fill="#121826"/>
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path fill="#adb2b9" d="M0 0L10 5L0 10z"></path></marker></defs>
+<text fill="#adb2b9" font-size="12" x="24" y="40">Your team runs the cluster</text>
+<text fill="#f67186" font-size="12" x="448" y="40">Qdrant runs the database</text>
+<rect fill="#1f2835" stroke="#4a5563" x="24" y="64" width="328" height="56" rx="8"></rect><text fill="#f3f3f5" x="40" y="97.0">Adds nodes to the pool</text>
+<path stroke="#adb2b9" fill="none" d="M352 92.0H448" marker-end="url(#ah2)"></path>
+<rect fill="rgba(246,113,134,0.08)" stroke="#f67186" x="448" y="64" width="328" height="56" rx="8"></rect><text fill="#f3f3f5" x="464" y="97.0">Rebalances shards across them</text>
+<rect fill="#1f2835" stroke="#4a5563" x="24" y="134" width="328" height="56" rx="8"></rect><text fill="#f3f3f5" x="40" y="167.0">Provides storage and snapshot classes</text>
+<path stroke="#adb2b9" fill="none" d="M352 162.0H448" marker-end="url(#ah2)"></path>
+<rect fill="rgba(246,113,134,0.08)" stroke="#f67186" x="448" y="134" width="328" height="56" rx="8"></rect><text fill="#f3f3f5" x="464" y="167.0">Runs scheduled backups and restores</text>
+<rect fill="#1f2835" stroke="#4a5563" x="24" y="204" width="328" height="56" rx="8"></rect><text fill="#f3f3f5" x="40" y="237.0">Runs a standard Kubernetes distribution</text>
+<path stroke="#adb2b9" fill="none" d="M352 232.0H448" marker-end="url(#ah2)"></path>
+<rect fill="rgba(246,113,134,0.08)" stroke="#f67186" x="448" y="204" width="328" height="56" rx="8"></rect><text fill="#f3f3f5" x="464" y="237.0">Rolls out Qdrant version upgrades</text>
+<rect fill="#1f2835" stroke="#4a5563" x="24" y="274" width="328" height="56" rx="8"></rect><text fill="#f3f3f5" x="40" y="307.0">Plans recovery for the cluster and region</text>
+<path stroke="#adb2b9" fill="none" d="M352 302.0H448" marker-end="url(#ah2)"></path>
+<rect fill="rgba(246,113,134,0.08)" stroke="#f67186" x="448" y="274" width="328" height="56" rx="8"></rect><text fill="#f3f3f5" x="464" y="307.0">Fails over the database</text>
+<rect fill="#1f2835" stroke="#4a5563" x="24" y="344" width="328" height="56" rx="8"></rect><text fill="#f3f3f5" x="40" y="377.0">Alerts on the Operator and Cloud Agent</text>
+<path stroke="#adb2b9" fill="none" d="M352 372.0H448" marker-end="url(#ah2)"></path>
+<rect fill="rgba(246,113,134,0.08)" stroke="#f67186" x="448" y="344" width="328" height="56" rx="8"></rect><text fill="#f3f3f5" x="464" y="377.0">Emails alerts on the database clusters</text>
+</svg>
