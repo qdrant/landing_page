@@ -22,6 +22,10 @@ tags:
 
 PiPNN is a new way to build the HNSW graph in Qdrant, available in v1.20.1 behind a feature flag. On three datasets of about 1M vectors it builds the graph **5 to 8 times faster** than the default builder, reaches **equal or slightly higher recall@10** (by 0.3 to 0.7 percentage points), and serves queries at **the same speed or slightly faster** at matched recall.
 
+{{< island path="content/headless/pipnn-faster-index-builds/overview" width="520" ratio="440 / 584" title="PiPNN in three steps: split the points into overlapping groups, compare all pairs inside each group, and keep only the best edges of each point, which joins the groups through the points they share (in red). Positions are illustrative." >}}
+![PiPNN in three steps: points split into two overlapping groups, all pairs compared inside a group, and the best edges kept to form one graph.](/blog/pipnn-faster-index-builds/overview.png)
+{{< /island >}}
+
 ## Why Index Build Time Matters
 
 Swapping an embedding model, changing a vector datatype, or adding a new vector field all mean building a fresh HNSW index, and on a large collection that rebuild can keep your next experiment waiting for hours. The effect is easy to see at the top end: a full HNSW build of a 1 billion vector dataset takes about 2.5 to 3 hours even on a machine with 288 vCPUs and 2.2 TB of RAM, while most real workloads run on far smaller machines. A faster builder shortens every one of those experiments.
