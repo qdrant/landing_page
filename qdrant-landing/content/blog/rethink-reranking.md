@@ -171,6 +171,6 @@ Every pattern trades something. Lead with rescoring when storage allows, and use
 
 **Rethinking Reranking?**
 
-Bring your queries. A Qdrant solutions architect runs a relevance proof of concept with you, on your labeled queries and against today's baseline. You leave with the pattern that fits your data, and the measurements to show your team.
+Whichever pattern your queries pick, the order of work stays the same: move the sorting into the query, measure the gap, and keep a model where it wins on your data. If you'd like help reading your results, a Qdrant solutions architect can go through them with you.
 
 [Talk to Us](/contact-us/)
