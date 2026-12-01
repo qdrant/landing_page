@@ -17,7 +17,7 @@ tags:
   - cross-encoder
 ---
 
-## Putting the Right Answer First
+## What Does It Take to Put the Right Answer First?
 
 Run every ranking stage your query can carry inside Qdrant, and pay for an external model only where it measurably beats a tuned query.
 
