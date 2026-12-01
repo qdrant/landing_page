@@ -34,11 +34,7 @@ Picture a clinician searching a hospital's drug-label library for "paracetamol d
 
 Keyword search alone misses the label that says "acetaminophen," and vector search alone can rank Celexa right next to Celebrex. So most search teams run both, often with a database for filters, and code that merges whatever each returns. Then a reranking model orders the merged list, and it can only reorder what it's handed. If the right label never made the list, no model will find it.
 
-Qdrant [runs these jobs as stages inside the query](/documentation/search/hybrid-queries/): keyword and vector retrieval side by side, filters at every stage, fusion by rank or by score, then rescoring and formula boosts such as favoring the latest guidance. A reranker you keep scores the 10 or so strongest candidates that come out the other end.
-
-![The Qdrant query carries every stage before your ranker](/blog/rethink-reranking/query-pipeline.svg)
-
-**Qdrant prepares the candidates, and your model makes the final call on their order.**
+Qdrant [runs these jobs as stages inside the query](/documentation/search/hybrid-queries/): keyword and vector retrieval side by side, filters at every stage, fusion by rank or by score, then rescoring and formula boosts such as favoring the latest guidance. A reranker you keep scores the 10 or so strongest candidates that come out the other end. Qdrant prepares the candidates, and your model makes the final call on their order.
 
 ## Where Should Your Reranker Budget Go?
 
