@@ -22,7 +22,7 @@
          description, sections, and any other params); it renders like any marketing-26 page, with its Markdown
          output, at /marketing-26/<name>/. A listing that paginates is a section, since Hugo paginates only those. */}}
   {{- $sections := slice "blog" }}
-  {{- range slice "home" "resilience" "blog" "qdrant-vector-database" "cloud" }}
+  {{- range slice "home" "resilience" "blog" "qdrant-vector-database" "cloud" "hybrid-cloud" }}
     {{- $data := index hugo.Data "marketing-26" . }}
     {{- if not $data }}{{ errorf "marketing-26/_content.gotmpl: no data/marketing-26/%s.yaml" . }}{{ end }}
     {{- $params := merge (dict "noindex" true "sitemapExclude" true) $data }}

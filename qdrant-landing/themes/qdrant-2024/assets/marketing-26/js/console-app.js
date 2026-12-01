@@ -8,6 +8,11 @@
  *   opens scrolled to Cluster Settings.
  * - Metrics: the banner closes; each chart reads every series at the pointer, or at the arrows once focused; a
  *   legend item hides or shows its series.
+ * - Hybrid Cloud environment (product/console/hybrid.tsx, clusters.tsx): Copy ID copies the environment's ID; the
+ *   cluster list filters by name and by the Provider and Status selects, shows "No clusters match." when none is
+ *   left, and switches between the table and the cards (a toggle group: one tab stop, the arrows move focus).
+ * - The cluster list on a card (ClusterPickCard): the row under the pointer lifts, and the default one when the
+ *   pointer leaves; the rows are one tab stop, focus lifts a row, and the arrows, Home and End move the lift.
  * - Reports the height its screen needs (`qd-hug`) to the browser window around it.
  */
 
@@ -45,6 +50,11 @@ class QdConsoleApp extends HTMLElement {
       if (this.openSelect && !this.openSelect.contains(e.target)) this.closeSelect(false);
     };
     document.addEventListener('pointerdown', this.onOutside);
+
+    for (const search of this.querySelectorAll('[data-cc-search]')) {
+      search.addEventListener('input', () => this.filterClusters(search.closest('[data-cc-browser]')));
+    }
+    for (const pick of this.querySelectorAll('[data-cc-pick]')) this.setUpPick(pick);
 
     const rules = this.querySelector('[data-cc-rules]');
     if (rules) this.setUpForm(JSON.parse(rules.textContent));
@@ -113,6 +123,16 @@ class QdConsoleApp extends HTMLElement {
       this.hug();
       return;
     }
+    const copy = t.closest('[data-cc-copy]');
+    if (copy) {
+      navigator.clipboard?.writeText(copy.dataset.ccCopy).catch(() => {});
+      return;
+    }
+    const view = t.closest('[data-cc-view]');
+    if (view) {
+      this.setView(view);
+      return;
+    }
     const legend = t.closest('[data-cc-legend]');
     if (legend) {
       this.toggleSeries(legend);
@@ -150,6 +170,14 @@ class QdConsoleApp extends HTMLElement {
       this.onRadioKey(e, t);
       return;
     }
+    if (t.matches('[data-cc-view]')) {
+      this.onViewKey(e, t);
+      return;
+    }
+    if (t.matches('[data-cc-pick-row]')) {
+      this.onPickKey(e, t);
+      return;
+    }
     if (t.matches('[data-cc-target]')) this.onChartKey(e, t);
   }
 
@@ -183,6 +211,8 @@ class QdConsoleApp extends HTMLElement {
     this.closeSelect(true);
     const name = select.dataset.ccSelect;
     if (name && this.form) this.set({ [name]: option.dataset.value });
+    const browser = select.closest('[data-cc-browser]');
+    if (browser) this.filterClusters(browser);
   }
 
   onOptionKey(e, option) {
@@ -432,6 +462,95 @@ class QdConsoleApp extends HTMLElement {
             ];
     const html = rows.map(([dt, dd]) => `<div><dt>${dt}</dt><dd>${dd}</dd></div>`).join('');
     if (dl.innerHTML !== html) dl.innerHTML = html;
+  }
+
+  // A cluster list: the search and the Provider and Status filters, in both views.
+  filterClusters(browser) {
+    const query = browser.querySelector('[data-cc-search]').value.trim().toLowerCase();
+    const filter = (name) => browser.querySelector(`[data-cc-filter="${name}"] .console-app__select`)?.dataset.value ?? 'any';
+    const provider = filter('provider');
+    const status = filter('status');
+    let shown = 0;
+    for (const el of browser.querySelectorAll('[data-cc-cluster]')) {
+      const on =
+        el.dataset.name.includes(query) &&
+        (provider === 'any' || el.dataset.provider === provider) &&
+        (status === 'any' || el.dataset.status === status);
+      el.hidden = !on;
+      if (on && el.matches('tr')) shown += 1;
+    }
+    browser.querySelector('[data-cc-empty]').hidden = shown > 0;
+    this.hug();
+  }
+
+  // The grid or list switch: pressing the other view shows it; pressing the shown one keeps it (Base UI's group).
+  setView(button) {
+    const group = button.closest('[role="group"]');
+    const browser = button.closest('[data-cc-browser]');
+    for (const b of group.querySelectorAll('[data-cc-view]')) {
+      const on = b === button;
+      b.setAttribute('aria-pressed', String(on));
+      b.tabIndex = on ? 0 : -1;
+    }
+    for (const panel of browser.querySelectorAll('[data-cc-view-panel]')) {
+      panel.hidden = panel.dataset.ccViewPanel !== button.dataset.ccView;
+    }
+    this.hug();
+  }
+
+  onViewKey(e, button) {
+    const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    const buttons = [...button.closest('[role="group"]').querySelectorAll('[data-cc-view]')];
+    const i = buttons.indexOf(button);
+    let next;
+    if (e.key in keys) next = buttons[(i + keys[e.key] + buttons.length) % buttons.length];
+    else if (e.key === 'Home') next = buttons[0];
+    else if (e.key === 'End') next = buttons[buttons.length - 1];
+    if (!next) return;
+    e.preventDefault();
+    for (const b of buttons) b.tabIndex = b === next ? 0 : -1;
+    next.focus({ preventScroll: true });
+  }
+
+  // The cluster list on a card: one lifted row.
+  setUpPick(pick) {
+    const rows = () => [...pick.querySelectorAll('[data-cc-pick-row]')];
+    const fallback = pick.dataset.ccPick;
+    pick.lift = (name) => {
+      for (const row of rows()) {
+        const on = row.dataset.ccPickRow === name;
+        row.toggleAttribute('data-lifted', on);
+        row.tabIndex = on ? 0 : -1;
+      }
+    };
+    pick.addEventListener('mouseover', (e) => {
+      const row = e.target.closest('[data-cc-pick-row]');
+      if (row && !row.hasAttribute('data-lifted')) pick.lift(row.dataset.ccPickRow);
+    });
+    pick.addEventListener('mouseleave', () => {
+      if (!pick.contains(document.activeElement)) pick.lift(fallback);
+    });
+    pick.addEventListener('focusin', (e) => {
+      const row = e.target.closest('[data-cc-pick-row]');
+      if (row) pick.lift(row.dataset.ccPickRow);
+    });
+    pick.addEventListener('focusout', (e) => {
+      if (!pick.contains(e.relatedTarget) && !pick.matches(':hover')) pick.lift(fallback);
+    });
+  }
+
+  onPickKey(e, row) {
+    const rows = [...row.parentElement.querySelectorAll('[data-cc-pick-row]')];
+    const i = rows.indexOf(row);
+    const next = {
+      ArrowDown: rows[Math.min(rows.length - 1, i + 1)],
+      ArrowUp: rows[Math.max(0, i - 1)],
+      Home: rows[0],
+      End: rows[rows.length - 1],
+    }[e.key];
+    if (!next) return;
+    e.preventDefault();
+    next.focus({ preventScroll: true });
   }
 
   // Metrics.

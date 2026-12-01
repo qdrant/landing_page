@@ -152,6 +152,38 @@ sections:
     top:
       from: { page: home, index: 9, section: feature-tabs }
 
+  # The kit's registry examples, with the Hybrid Cloud page's steps.
+  steps:
+    row:
+      entry:
+        section: steps
+        layout: row
+        header: { kicker: Getting Started, title: Set Up Your Hybrid Cluster in a Few Steps From the Console, description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console." }
+        steps:
+          - { text: Open the Qdrant Cloud Console and start the Hybrid Cloud setup. }
+          - { text: Run the generated install command to deploy the Qdrant Operator and Cloud Agent into your cluster. }
+          - { text: Create a Qdrant cluster and select your Hybrid Cloud environment as the target. }
+    list:
+      entry:
+        section: steps
+        layout: list
+        header: { kicker: Getting Started, title: Set Up Your Hybrid Cluster in a Few Steps From the Console, description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console." }
+        steps:
+          - { text: Open the Qdrant Cloud Console and start the Hybrid Cloud setup. }
+          - { text: Run the generated install command to deploy the Qdrant Operator and Cloud Agent into your cluster. }
+          - { text: Create a Qdrant cluster and select your Hybrid Cloud environment as the target. }
+    cells:
+      from: { page: hybrid-cloud, index: 2, section: steps }
+    pipeline:
+      entry:
+        section: steps
+        layout: pipeline
+        header: { kicker: Getting Started, title: Set Up Your Hybrid Cluster in a Few Steps From the Console, description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console." }
+        steps:
+          - { text: Open the Qdrant Cloud Console and start the Hybrid Cloud setup. }
+          - { text: Run the generated install command to deploy the Qdrant Operator and Cloud Agent into your cluster. }
+          - { text: Create a Qdrant cluster and select your Hybrid Cloud environment as the target. }
+
   stats:
     cells:
       entry:

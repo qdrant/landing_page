@@ -1,0 +1,45 @@
+{{- /*
+  console-sidebar: the Console's side menu, as the kit's shell draws it (product/console/shell.tsx): the logo and the
+  account switcher, the menu with the current screen's item on the indigo tint, and the user and Get Support at the
+  foot. For a screen in the shell with its side menu (lib/console-hybrid.html). Every item and the account switcher
+  are still (aria-disabled): the kit's go to other Console screens, which this port doesn't have. Example data:
+  data/marketing-26/console.yaml. (lib/console-metrics.html draws the same menu with Clusters current.)
+
+  Params:
+    active  string  required, the label of the current item ("Hybrid Cloud")
+*/ -}}
+{{- $d := index hugo.Data "marketing-26" "console" -}}
+{{- $active := .active -}}
+<aside class="console-app__sidebar">
+  <div class="console-app__sidebar-header">
+    <span class="console-app__sidebar-logo">{{ partial "marketing-26/components/logo.html" (dict "height" "24px") }}</span>
+    <button class="button console-app__account" data-variant="outline" data-size="sm" type="button" aria-disabled="true" data-inert>
+      <span>{{ $d.account.name }}</span>{{ partial "marketing-26/icon.html" (dict "name" "chevrons-up-down" "size" 14) }}
+    </button>
+  </div>
+  <nav class="console-app__nav" aria-label="Console">
+    <ul class="console-app__menu">
+      {{- range $d.consoleNav }}
+      <li>
+        <button class="console-app__menu-button" type="button" aria-disabled="true"{{ if eq .label $active }} data-active aria-current="page"{{ end }}>
+          {{- partial "marketing-26/icon.html" (dict "name" .icon "size" 16) -}}
+          <span>{{ .label }}</span>
+        </button>
+      </li>
+      {{- end }}
+    </ul>
+  </nav>
+  <div class="console-app__sidebar-footer">
+    <div class="console-app__user">
+      <div class="console-app__user-text">
+        <span>{{ $d.account.user }}</span>
+        <span class="console-app__muted">{{ $d.account.email }}</span>
+      </div>
+      {{ partial "marketing-26/icon.html" (dict "name" "chevrons-up-down" "size" 14 "class" "console-app__muted") }}
+    </div>
+    <button class="console-app__menu-button" type="button" aria-disabled="true">
+      {{- partial "marketing-26/icon.html" (dict "name" "circle-help" "size" 16) -}}
+      <span>Get Support</span>
+    </button>
+  </div>
+</aside>

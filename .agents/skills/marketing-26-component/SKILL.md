@@ -100,6 +100,7 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `layouts/marketing-26/_markup/render-codeblock.html` | Code fences on marketing-26 pages: the kit's tokenizer for its languages, Hugo's highlighter mapped to the same roles for the rest |
 | `layouts/marketing-26/_shortcodes/quote.html` | The `quote` shortcode on marketing-26 pages, as the kit's Prose quote |
 | `lib/preview-href.html` | On a preview page, a page's preview URL (so previews link to each other) |
+| `sections/steps.html` | `row`, `list` (heading sticks from lg), `cells` (hairline grid, large mono numbers), `pipeline` (plates joined through nodes); the last two are kit proposals |
 | `sections/group.html` | Sections kept in one element, so a sticky one (the anchor nav) sticks only while the group is on screen; its Markdown renders its children |
 | `components/code-tabs.html`, `visuals/code-tabs.html` | The same code in several forms, tab pills in the code panel's bar (the kit's `CodeTabs`) |
 | `sections/blog-grid.html` | The site's own posts from a content section, selected as the live blog selects them: `featured`, `grid` (paginated) |

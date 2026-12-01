@@ -65,6 +65,7 @@
 @import "./visuals/scene.css" layer(sections);
 @import "./visuals/browser-window.css" layer(sections);
 @import "./visuals/console-app.css" layer(sections);
+@import "./visuals/product-card.css" layer(sections);
 @import "./visuals/web-ui.css" layer(sections);
 @import "./visuals/deployment-options.css" layer(sections);
 @import "./visuals/logo-tiles.css" layer(sections);
@@ -84,6 +85,7 @@
 @import "./sections/testimonials.css" layer(sections);
 @import "./sections/feature-tabs.css" layer(sections);
 @import "./sections/blog-grid.css" layer(sections);
+@import "./sections/steps.css" layer(sections);
 @import "./sections/article.css" layer(sections);
 @import "./sections/footer.css" layer(sections);
 @import "./sections/catalog.css" layer(sections);
