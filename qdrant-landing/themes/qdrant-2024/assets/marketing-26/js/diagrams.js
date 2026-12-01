@@ -26,6 +26,8 @@ import { Rag } from 'qdrant-brand-kit/web/visuals/diagrams/rag.tsx';
 import { AgentMemory } from 'qdrant-brand-kit/web/visuals/diagrams/agent-memory.tsx';
 import { Recommend } from 'qdrant-brand-kit/web/visuals/diagrams/recommend.tsx';
 import { Anomaly } from 'qdrant-brand-kit/web/visuals/diagrams/anomaly.tsx';
+import { HnswLayers } from 'qdrant-brand-kit/web/visuals/diagrams/hnsw-layers.tsx';
+import { ManagedScaling } from 'qdrant-brand-kit/web/visuals/diagrams/managed-scaling.tsx';
 // Not a diagram file, but drawn the same way: the Home hero's planet (web/visuals/vector-planet.tsx).
 import { VectorPlanet } from 'qdrant-brand-kit/web/visuals/vector-planet.tsx';
 
@@ -45,6 +47,8 @@ const components = {
   'agent-memory': AgentMemory,
   recommend: Recommend,
   anomaly: Anomaly,
+  'hnsw-layers': HnswLayers,
+  'managed-scaling': ManagedScaling,
   'vector-planet': VectorPlanet,
 };
 
