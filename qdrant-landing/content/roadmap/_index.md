@@ -31,6 +31,11 @@ items:
     area: Search
     description: "Match text that is close to the query term, so typos and spelling variants still find the right points."
     link: https://github.com/qdrant/qdrant/issues/8725
+  - title: Built-In Reranking
+    product: qdrant
+    status: in-progress
+    area: Search
+    description: "Rerank results with a reranking model as part of the query, without a separate reranking step in your application. It handles simple text reranking as well as models that also weigh numbers, dates, or other fields."
   - title: Universal IO
     product: qdrant
     status: in-progress
@@ -57,16 +62,16 @@ items:
     status: in-progress
     area: Scalability
     description: "Dedicated clusters can offload indexing to a shared indexing service to reduce CPU usage during writes. This increases write scalability and search performance during write spikes."
-  - title: Switch to new AWS instance types
+  - title: New AWS Instance Types
     product: cloud
     status: in-progress
     area: Performance
-    description: "Qdrant Cloud uses new AWS instances types for dedicated clusters with a newer CPU generation providing up to 16% more requests per seconds and improving p95 latency by up to 33%."
+    description: "Qdrant Cloud uses new AWS instance types for dedicated clusters with a newer CPU generation, providing up to 16% more requests per second and improving p95 latency by up to 33%."
   - title: Improved Cluster Metrics UI
     product: cloud
     status: in-progress
     area: Operations
-    description: "Additional metrics are added for dedicated clusters. The UI is improved to make it easier to understand and explore the metrics"
+    description: "Additional metrics for dedicated clusters. Improved UI to make it easier to understand and explore the metrics."
   - title: Prefetch Scores in Query Results
     product: qdrant
     status: planned
@@ -93,44 +98,44 @@ items:
     status: planned
     area: Operations
     description: "Write collection snapshots straight to S3 or another snapshot storage without a temporary local copy, so snapshots no longer need spare disk space."
-  - title: Cross Region Replication
+  - title: Cross-Region Replication
     product: cloud
     status: planned
     area: Scalability
-    description: "Allows adding additional read replicas to a dedicated cluster that are placed in a different cloud region. This can be used to improve availability in case of a region outages or to improve latency for customers in a different region."
-  - title: New instance types on GCP
+    description: "Support for additional read replicas for dedicated clusters that are placed in a different cloud region. This can be used to improve availability in case of a region outage or to improve latency for customers in a different region."
+  - title: New GCP Instance Types
     product: cloud
     status: planned
     area: Performance
-    description: "Qdrant Cloud uses new GCP instances types for dedicated clusters with a newer CPU generation providing up to 8.5% more requests per seconds and improving p95 latency by up to 9%."
-  - title: Disk Auto Scaling
+    description: "Qdrant Cloud uses new GCP instance types for dedicated clusters with a newer CPU generation, providing up to 8.5% more requests per second and improving p95 latency by up to 9%."
+  - title: Disk Autoscaling
     product: cloud
     status: planned
     area: Storage
-    description: "The disk of dedicated clusters can be automatically scaled up based on usage."
+    description: "Disks of dedicated clusters can be automatically scaled up based on usage."
   - title: Disk Performance Tiers on Azure
     product: cloud
     status: planned
     area: Storage
-    description: "Dedicated Clusters on Azure can be configured with faster disks with more IOPS and throughput."
+    description: "Dedicated clusters on Azure can be configured with faster disks with more IOPS and throughput."
   - title: Disk Performance Tiers on GCP
     product: cloud
     status: planned
     area: Storage
-    description: "Dedicated Clusters on GCP can be configured with faster disks with more IOPS and throughput."
-  - title: Cross Region Backups
+    description: "Dedicated clusters on GCP can be configured with faster disks with more IOPS and throughput."
+  - title: Cross-Region Backups
     product: cloud
     status: planned
     area: Operations
-    description: "Allow to automatically copy cloud backups to an additional region for disaster recovery."
+    description: "Cloud backups can be automatically copied to an additional region for disaster recovery."
   - title: Configurable Alert Destinations
     product: cloud
     status: planned
     area: Operations
-    description: "The alerting destinations in Qdrant Cloud can be configured to send alerts to email addresses or webhooks."
+    description: "Alert destinations in Qdrant Cloud can be configured to send alerts to email addresses or webhooks."
   - title: SCIM for Enterprise SSO
     product: cloud
     status: planned
     area: Security
-    description: "Cross-domain identity management (SCIM) for SSO setups. This allows to manage Qdrant Cloud account memberships and permissions through group memberships in the identity provider."
+    description: "System for Cross-domain Identity Management (SCIM) for SSO setups to enable Qdrant Cloud account membership and permission management through group memberships in the identity provider."
 ---

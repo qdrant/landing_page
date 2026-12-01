@@ -3,15 +3,15 @@ title: Changelog
 type: marketing/changelog
 cascade:
   type: marketing/changelog
-short_description: "Release notes for the Qdrant vector search and Qdrant Cloud, newest first."
-description: "Release history for the Qdrant vector search and Qdrant Cloud: new features, performance improvements, and fixes, newest first."
+short_description: "Release notes for Qdrant Vector Search and Qdrant Cloud, newest first."
+description: "Release history for Qdrant Vector Search and Qdrant Cloud: new features, performance improvements, and fixes, newest first."
 keywords: qdrant changelog, qdrant release notes, qdrant cloud changelog, private cloud changelog, vector search releases
 build:
   render: always
 hero:
   label: Changelog
   title: What's New in Qdrant
-  description: "Every release of the Qdrant Vector Search and Qdrant Cloud in one place. Filter by product to see what matters to your deployment."
+  description: "Every release of Qdrant Vector Search and Qdrant Cloud in one place. Filter by product to see what matters to your deployment."
 # Each entry needs a product (qdrant, cloud, or private-cloud), a version, and a date.
 # edition is an optional label shown next to the product name.
 # Versions ending in .0 are shown as feature releases, the rest as patches.
@@ -224,10 +224,10 @@ entries:
     url: /documentation/private-cloud/changelog/#194-2026-01-15
 
   - product: cloud
-    version: "New AWS Seoul Region"
+    version: "New AWS Region: Seoul"
     kind: release
     date: 2026-11-17
-    description: "A new AWS Seoul region is available using ap-northeast-2."
+    description: "Managed Cloud is now available in AWS Seoul (ap-northeast-2)."
   - product: cloud
     version: "Redesigned Backups Page"
     kind: release
@@ -238,6 +238,11 @@ entries:
     kind: release
     date: 2026-11-10
     description: "You can now protect your Qdrant Cloud login with an authenticator app. Turn on MFA under Security in your user profile, and you enter a one-time code at every sign-in."
+  - product: cloud
+    version: "Qdrant Cloud MCP"
+    kind: release
+    date: 2026-11-09
+    description: "Connect AI agents and coding assistants to Qdrant Cloud through an MCP server to manage clusters in plain language."
   - product: cloud
     version: "Customer-Managed Encryption Keys on Azure"
     kind: release
