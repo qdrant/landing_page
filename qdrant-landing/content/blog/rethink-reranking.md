@@ -21,7 +21,7 @@ tags:
 
 Run every ranking stage your query can carry inside Qdrant, and pay for an external model only where it measurably beats a tuned query.
 
-Picture a clinician searching a hospital's drug-label library for "paracetamol dose for a 4-year-old." Getting the right answer to the top takes four jobs, and they pull against each other:
+Picture a clinician searching a hospital's drug-label library for "paracetamol dose for a 4-year-old." Getting the dosing table to the top means exact words, meaning, label rules, and usefulness all have to line up, and each can undo another:
 
 - **Match the words.** Drug names are exact. Celebrex and Celexa are spelled two letters apart and are different drugs (an anti-inflammatory and an antidepressant), so a near-spelling is a wrong answer.
 - **Match the meaning.** The US label for the same drug says "acetaminophen" and may never use the word "paracetamol" at all.
@@ -30,7 +30,7 @@ Picture a clinician searching a hospital's drug-label library for "paracetamol d
 
 ![The clinician's query is matched by words and by meaning, filtered by the label rules, then ordered so the dosing table comes first](/blog/rethink-reranking/clinician-four-jobs.svg)
 
-*Each job that puts the dosing table on top becomes a stage of the Qdrant query.*
+*Qdrant's query already does that work, so you can save the model for the judgment calls.*
 
 Keyword search alone misses the label that says "acetaminophen," and vector search alone can rank Celexa right next to Celebrex. So most search teams run both, often with a database for filters, and code that merges whatever each returns. Then a reranking model orders the merged list, and it can only reorder what it's handed. If the right label never made the list, no model will find it.
 
