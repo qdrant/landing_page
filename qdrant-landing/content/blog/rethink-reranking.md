@@ -17,8 +17,6 @@ tags:
   - cross-encoder
 ---
 
-*For search engineers, the platform teams who run the stack, and the leaders who sign off on its budget.*
-
 Run every ranking stage your query can carry inside Qdrant, and pay for an external model only where it measurably beats a tuned query.
 
 Picture a clinician searching a hospital's drug-label library for "paracetamol dose for a 4-year-old." Getting the right answer to the top takes four jobs, and they pull against each other:
@@ -40,9 +38,30 @@ Qdrant [runs these jobs as stages inside the query](/documentation/search/hybrid
 
 **Qdrant prepares the candidates, and your model makes the final call on their order.**
 
+## Where Should Your Reranker Budget Go?
+
+Most teams add a reranker after a benchmark shows it helps, and that's a fair reason. Look closer, though, and much of what the model does is sorting: putting the current, in-stock, in-policy results first. Qdrant's query already does that work. Save the model for the judgment calls.
+
+1. **Sort exact from similar.** Put prices, label versions, locations, and stock in payload filters, and let vectors handle the similarity work. An exact rule deserves an exact filter.
+2. **Find your reranker's job in the following table.** Each row points to the scenario where a team moved that job into the query.
+3. **Make a tuned query the bar to beat.** [Tune fusion first](/documentation/search-tuning/how-to-tune-hybrid-search/), and keep a reranker only if its gain holds up on held-out queries.
+4. **Try a planned model as a formula or a rescoring vector first.** If a model still wins, it plugs in after Qdrant's stages and scores the short list.
+
+| If Your Team | Scenario | Business Impact |
+|---|---|---|
+| Runs a keyword engine, a filter database, or both beside a vector store | [1. Merge several engines](#put-the-best-fit-first-across-keyword-and-vector-matches) | **Every retriever runs inside the query.** Each extra engine's license, hosting, and sync work come off the bill. |
+| Ranks by price, stock, or shopper preference | [2. Business rules](#ship-each-ranking-test-as-a-formula-change) | **Each A/B variant is a formula change.** Engineers ship each test as an edit to the request. |
+| Keeps several vectors per item, or loses rare matches | [3. Several representations](#bring-long-tail-matches-to-page-one) | **Every match reaches the ranking.** Your team defines every representation inside the query. |
+| Keeps its own trained ranker | [4. Learned ranker](#spend-model-inference-on-a-short-list-of-strong-candidates) | **Your model scores a short list.** Inference spend follows the candidates you send. [Start at 10](/documentation/search-tuning/when-a-reranker-is-worth-it/). |
+| Must keep full precision | [5. Regulated data](#serve-exact-answers-from-regulated-data) | **RAM goes to the vectors read first.** The rest of the data sits on disk. |
+
+If the candidates already hold the right items, the model stays. [Measure that gap first](/documentation/search-tuning/when-a-reranker-is-worth-it/): score the candidates as if they were perfectly ordered, then compare with today's nDCG@10 (normalized discounted cumulative gain at 10, a standard measure of how well the top 10 are ordered).
+
+**Filters decide what qualifies, and vectors decide what comes closest to what the person asked for.**
+
 ## How Search Teams Moved Their Ranking into Qdrant
 
-Pick the use case closest to yours. In each one, a team's choice, such as a keyword weight or a boost, becomes a query setting you can test.
+Each scenario comes from a search team Qdrant has worked with, described by size and industry. Each shows one version of the many-system setup and how that team moved its ranking into Qdrant.
 
 ### Put the Best Fit First Across Keyword and Vector Matches
 
@@ -124,30 +143,44 @@ Keep vectors at full precision (float32) and place each in a [memory tier](/docu
 
 > **Bayer** keeps quantized vectors in RAM and originals on disk across about 135 million points, then rescores with 3x oversampling. [Read the Bayer case study](/blog/case-study-bayer/)
 
-## Where Should Your Reranker Budget Go?
+## Rescore, Rerank, or Fuse: Pick the Trade Your Budget Can Carry
 
-Most teams add a reranker after a benchmark shows it helps, and that's a fair reason. Look closer, though, and much of what the model does is sorting: putting the current, in-stock, in-policy results first. Qdrant's query already does that work. Save the model for the judgment calls.
+Every pattern trades something. Lead with rescoring when storage allows, and use fusion to keep everything inside Qdrant on the leanest budget.
 
-Then someone asks how many candidates the model should score. We hear that question from search teams, and it's a hard one to settle. A shorter candidate list keeps every search fast, and a longer one gives the model more chances to see the right answer.
-
-Every pattern trades something. The table compares each pattern's gain with its cost.
-
-| Pattern | Gain | Cost |
+| Pattern | What You Get | What It Costs |
 |---|---|---|
-| Rescoring in the query | A sharper order than retrieval alone, from a stored vector, with inference optional | Storage, at about 1/8 to 1/2 of full-precision vectors with [TurboQuant datatypes](/documentation/manage-data/vectors/#turbo4) |
-| External reranker | A model you pick | A [forward pass per candidate](/documentation/search-tuning/when-a-reranker-is-worth-it/), on your GPU or billed per call |
-| Fusion by rank (RRF) or by score ([DBSF](/documentation/search-tuning/how-to-tune-hybrid-search/)) | A merged list computed from the retrievers' own ranks and scores | Ranks on positions or scores alone, so a model that reads the text can order the list more accurately than fusion does |
+| Rescoring in the query | A sharper order from a stored vector, with inference optional | Storage, eased by [TurboQuant](/documentation/manage-data/vectors/#turbo4) |
+| External reranker | A model you pick | Inference on every query: latency and GPU |
+| Fusion ([RRF or DBSF](/documentation/search-tuning/how-to-tune-hybrid-search/)) | The lightest option, all in Qdrant | Ranks on positions or scores alone, so a model that reads the text can rank higher. Make [tuned fusion the bar a reranker has to clear](/documentation/search-tuning/when-a-reranker-is-worth-it/) on your queries |
 
-Find your pattern by experiment. Plan three to five days, and a coding agent can run the steps for you.
+Find yours by experiment. Plan three to five days (a coding agent can run the loop for you).
 
-1. Take a sample of 100,000 to 1,000,000 points with labeled queries, and write your targets down first, such as 99% recall at a p99 under 100 ms.
-2. Separate exact matches from similar ones: put prices, versions, locations, and stock in payload filters, and let vectors handle the similarity work.
-3. [Tune fusion first](/documentation/search-tuning/how-to-tune-hybrid-search/), and make the tuned query the bar to beat.
-4. Try a planned model as a formula or a rescoring vector, then as a reranker. Keep the reranker only if its gain holds up on held-out queries.
+1. Take a sample of 100,000 to 1,000,000 points with labeled queries, and write your targets down before you start, such as 99% recall at a p99 under 100 ms. At that size, queries run through the [HNSW index](/documentation/search-tuning/before-tuning-a-qdrant-collection/) the way they will in production.
+2. Start with dense search, then add [BM25](/documentation/inference/inference-bm25/) and fusion, and note what each step changes.
+3. Add filters and tune the weights. Try a formula or a reranker after that.
+4. Validate on held-out queries, so the win holds on fresh questions.
+5. Load-test the winning setup at your peak query rate with [bfb](https://github.com/qdrant/bfb), Qdrant's high-load benchmarking tool.
 
-Then price the move from your own bills. Add up the extra engines' license and hosting, the engineer hours on merge code, and the inference you save (searches × candidates dropped × cost per candidate). Set that total against Qdrant's monthly price from the [Cloud calculator](https://cloud.qdrant.io/calculator?provider=aws&region=us-east-1&vectors=15000000&dimension=1024&replicas=2&quantization=Scalar&storageOptimized=false&sparseVectors=0&sparseElements=0).
+A ranking is only as good as what goes into it, so check these before you measure:
+
+- A labeled query set and today's baseline. A correct migration often shows [recall@10 of 0.85 to 0.95](/documentation/migration-guidance/search-quality) against the source.
+- A payload index on every field a formula scores, and room in storage for rescoring vectors.
+- Keyword relevance and facet counts that match what your users see today. Facets are exact with the [`exact` parameter](/documentation/manage-data/payload).
+- Recall under several strict filters at once, and a cluster [sized with a solutions architect](/documentation/ops-optimization/read-write-contention/) for your filters, update rate, and peak traffic.
+
+Then price the move. Each line item has a unit you can price from your own bill, so the case comes from your own numbers.
+
+| Line Item | With Qdrant | How to Price It |
+|---|---|---|
+| Extra engines used only for retrieval | Leaves the query path | Its monthly license and hosting bill |
+| Merge and handoff code | A request definition your team edits | Engineer hours per month × loaded hourly rate |
+| Model inference, if you rerank | A short list per query | Searches × candidates dropped × cost per candidate |
+| Extra requests per search | Qdrant's round trip only | p99 latency, measured before and after in the proof of concept |
+| Qdrant | Your new line | The [Cloud calculator](https://cloud.qdrant.io/calculator?provider=aws&region=us-east-1&vectors=15000000&dimension=1024&replicas=2&quantization=Scalar&storageOptimized=false&sparseVectors=0&sparseElements=0)'s monthly price |
 
 > **GlassDollar** migrated from Elasticsearch, and its infrastructure costs dropped to roughly 60% of the previous setup's costs. The team also removed its keyword-specific workarounds. [Read the GlassDollar case study](/blog/case-study-glassdollar/)
+
+Run the query wherever your security team approves: [Qdrant Cloud](/documentation/cloud/getting-started/) with role-based access control, [Hybrid Cloud](/documentation/hybrid-cloud) in your own Kubernetes cluster with your data kept in your environment, or [Private Cloud](/documentation/cloud-security), fully air-gapped. Qdrant holds [SOC 2 Type II and HIPAA](/blog/soc-2-type-ii-hipaa/) certifications, with reports in the Trust Center.
 
 Go deeper with the [search-tuning guides](/documentation/search-tuning/how-to-tune-hybrid-search/) and the [search-quality series](/articles/relevance-and-evaluation/).
 
@@ -155,6 +188,6 @@ Go deeper with the [search-tuning guides](/documentation/search-tuning/how-to-tu
 
 With the stages in the query, the clinician gets the dosing table first, and the model you keep has a short list to score.
 
-Book a relevance proof of concept with a Qdrant solutions architect. Bring your labeled queries and today's baseline. You'll leave with the pattern that fits your data and the measurements to back it up.
+Book a relevance proof of concept with a Qdrant solutions architect. Bring your labeled queries and today's baseline. You'll leave with the pattern that fits your data and the measurements to back it up. Himalayas, Sunny Health, Tripadvisor, GoPerfect, and Bayer run these patterns today.
 
 [Talk to Us](/contact-us/)
