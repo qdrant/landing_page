@@ -17,6 +17,8 @@ tags:
   - platform engineering
 ---
 
+BYOC keeps your vector data in your own cloud account and your platform team on call for the cluster. See what your team runs and what Qdrant runs.
+
 ## Know Who Runs What When Qdrant Lives in Your Kubernetes
 
 The search team has picked Qdrant. Then the platform lead opens the security questionnaire: which cloud account holds the vectors, what the vendor can see, and who gets paged when a node fails at 2 a.m.
@@ -26,8 +28,6 @@ Qdrant's Operator is a controller. It runs the database inside your cluster, on 
 Self-hosting keeps vector data in your environment, and your team runs every part of the database on top of the cluster. Hybrid Cloud, Qdrant's bring your own cloud (BYOC) option, keeps the data there and splits the work. Your Qdrant clusters run in your Kubernetes, on your storage and compute. Onboarding installs Qdrant's Operator, Cloud Agent, and Prometheus Agent in a namespace you choose, and Qdrant runs the database work through them, applying the changes you make in the Qdrant Cloud Console, CLI, API, or Terraform.
 
 Your team runs the cluster underneath: Kubernetes, nodes, storage, networking, and recovery for the cluster itself. Qdrant receives telemetry, metrics, and status information, listed item by item in the telemetry section. The vectors, payloads, keys, backups, and logs stay in your cluster ([Hybrid Cloud](/documentation/hybrid-cloud/)).
-
-BYOC settles where the data lives, and it makes your team the operator. The rest of this post sets out the work job by job, with your team's part beside Qdrant's.
 
 ## Choose Hybrid Cloud When Your Team Already Runs Kubernetes
 
