@@ -322,6 +322,40 @@ qd-mega-menu:not([data-enhanced]) .navbar__item:is(:hover, :focus-within) > .nav
   }
 }
 
+/* The featured card, closing the first menu's panel (the kit's "Full with featured card"): a release on a plate,
+   256px wide, its tag at the top and its title and link at the bottom. The whole card is the link. */
+.navbar__featured {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--qd-spacing-24);
+  inline-size: 16rem;
+  flex-shrink: 0;
+  padding: var(--qd-spacing-16);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-sm);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+
+  /* An outline, not the ring other links use, so the plate keeps its own shadow. */
+  &:focus-visible {
+    outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+    outline-offset: 0;
+  }
+}
+.navbar__featured-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}
+.navbar__featured-title {
+  color: var(--foreground);
+  font-weight: var(--font-weight-medium);
+}
+.navbar__featured-link {
+  color: var(--web-link);
+}
+
 /* The actions: Log in from sm, Contact Us from md, Start Free always; the sheet's trigger below lg. */
 .navbar__actions {
   display: flex;

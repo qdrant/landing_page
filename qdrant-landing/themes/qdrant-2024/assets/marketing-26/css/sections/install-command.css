@@ -1,0 +1,175 @@
+/* Install command (partials/marketing-26/sections/install-command.html). Values from the kit's
+   web/sections/install-command.tsx. */
+
+/* terminal: the heading centered over a terminal window up to 768px wide. */
+.install-command__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+.install-command__tray {
+  inline-size: 100%;
+  max-inline-size: 48rem;
+  border-radius: calc(var(--radius-xl) + 6px);
+}
+.install-command__terminal {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  text-align: start;
+}
+.install-command__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  padding: 10px var(--qd-spacing-16);
+  border-block-end: 1px solid var(--web-line);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+}
+.install-command__dots {
+  display: flex;
+  gap: 6px;
+
+  & > span {
+    inline-size: 10px;
+    block-size: 10px;
+    border-radius: var(--qd-radius-full);
+  }
+}
+.install-command__title {
+  margin-inline-start: var(--qd-spacing-8);
+}
+.install-command__body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px var(--qd-spacing-12) 20px 20px;
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: var(--qd-line-height-150);
+}
+
+/* One command: its comment, then the prompt sign, the command, and the copy button. */
+.install-command__line {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-inline-size: 0;
+}
+.install-command__comment {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+}
+.install-command__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--qd-spacing-12);
+}
+.install-command__prompt {
+  padding-block-start: var(--qd-spacing-4);
+  color: var(--web-indigo-text);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-13);
+  user-select: none;
+}
+.install-command__command {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  padding-block-start: var(--qd-spacing-4);
+  overflow-x: auto;
+  background: none;
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-13);
+  line-height: 1.625; /* the kit's leading-relaxed */
+}
+.install-command__copy {
+  flex-shrink: 0;
+}
+/* The check replaces the copy icon for two seconds after a copy (data-copied, js/copy-snippet.js). */
+.install-command__icon-done,
+.install-command__line[data-copied] .install-command__icon-copy {
+  display: none;
+}
+.install-command__line[data-copied] .install-command__icon-done {
+  display: block;
+}
+
+/* What runs once it's up: labels and values in two columns from sm. */
+.install-command__output {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--web-line);
+}
+.install-command__served {
+  display: grid;
+  gap: 6px var(--qd-spacing-24);
+  margin: 0;
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-13);
+
+  @media (width >= 640px) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  & dt {
+    color: var(--muted-foreground);
+  }
+  & dd {
+    margin: 0;
+    color: var(--foreground);
+  }
+}
+.install-command__served-item {
+  display: contents;
+}
+
+/* inline: the heading and links on the left (five parts), the commands on the right (seven parts). */
+.install-command[data-layout="inline"] .install-command__inner {
+  display: grid;
+  align-items: center;
+  gap: var(--qd-spacing-40);
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--qd-layout-column-gap);
+  }
+}
+.install-command__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+}
+.install-command__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-8) var(--qd-spacing-24);
+}
+.install-command__plates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.install-command__plate {
+  padding: var(--qd-spacing-16) var(--qd-spacing-12) var(--qd-spacing-16) 20px;
+  border-radius: var(--radius-xl);
+}

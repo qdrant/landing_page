@@ -1,0 +1,62 @@
+{{- /*
+  sponsor-tiers: an event's sponsors grouped by tier, each tier a mono label over a hairline cell grid, the cells
+  larger for higher tiers. Kit: web/sections/sponsor-tiers.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/sponsor-tiers.
+
+  Params:
+    page     Page    required
+    tiers    slice   required, highest tier first: maps of { name, sponsors [string or { name }] }
+    header   map     optional { kicker?, title, description?, action? { label, href } }: the action is a secondary
+                     button on the heading's right
+    layout   string  optional: "tiers" (default and only)
+    surface  string  optional: "default" or "raised"
+    id       string  optional, the section's id
+
+  By rank: the first tier two columns from sm with 160px cells (192px from md), the second three from md with
+  128px cells, the rest four from md with 96px cells; one column on phones. Empty cells complete the last row from
+  the breakpoint, so the grid's lines stay whole. Left out from the kit for now: a sponsor's logo file (`src`). The
+  kit has no sponsor logos yet, so names stand in, as in its own example; add a logo param when the files are
+  exported (shown as drawn, never recolored).
+
+  Example:
+    {{ partial "marketing-26/sections/sponsor-tiers.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- if not .tiers }}{{ errorf "marketing-26/sponsor-tiers: tiers is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "tiers" -}}
+{{- if ne $layout "tiers" }}{{ errorf "marketing-26/sponsor-tiers: layout %q is not tiers (page %s)" $layout .page.File.Path }}{{ end -}}
+{{- $titleId := "" -}}
+{{- with .header }}{{ $titleId = printf "%s-title" ($.id | default (urlize .title)) }}{{ end -}}
+{{- $counts := slice 2 3 4 -}}
+
+<section class="sponsor-tiers section web-seam" data-spacing="default"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}
+  {{- with $titleId }} aria-labelledby="{{ . }}"{{ else }} aria-label="Sponsors"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner sponsor-tiers__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
+          "layout" (cond (isset . "action") "action" "stacked")
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    <div class="sponsor-tiers__tiers">
+      {{- range $t, $tier := .tiers }}
+        {{- $rank := math.Min $t 2 | int }}
+        {{- $count := index $counts $rank }}
+        {{- $fillers := mod (sub $count (mod (len $tier.sponsors) $count)) $count }}
+        {{- $tierId := printf "%s-%s" ($titleId | default "sponsors") (urlize $tier.name) }}
+      <section class="sponsor-tiers__tier" aria-labelledby="{{ $tierId }}">
+        <h3 class="sponsor-tiers__label" id="{{ $tierId }}">{{ $tier.name }}</h3>
+        <ul class="sponsor-tiers__grid web-grid" data-rank="{{ add $rank 1 }}">
+          {{- range $tier.sponsors }}
+            {{- $name := . }}
+            {{- if reflect.IsMap . }}{{ $name = .name }}{{ end }}
+          <li class="sponsor-tiers__cell"><span class="sponsor-tiers__name">{{ $name }}</span></li>
+          {{- end }}
+          {{- range $fillers }}<li class="sponsor-tiers__filler" aria-hidden="true"></li>{{ end }}
+        </ul>
+      </section>
+      {{- end }}
+    </div>
+  </div>
+</section>

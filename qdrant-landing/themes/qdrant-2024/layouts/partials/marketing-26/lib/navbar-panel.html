@@ -5,9 +5,15 @@
   Each group is a mono label over its columns, with a hairline between groups. A column holds up to five
   links, as wide as its longest label; a group of six or more splits into columns of even length, filled top
   to bottom, so a panel grows across rather than down. The highlighted item leaves its group's list and
-  becomes a tile at the top of that group's column.
+  becomes a tile at the top of that group's column. A featured card (the first menu's, when the navbar has one) closes
+  the panel: a release or event on a plate, the whole card a link.
+
+  Params:
+    menu      map  required, a menu with groups
+    featured  map  optional { tag?, title, link: { label, href } }
 */ -}}
-{{- $menu := . -}}
+{{- $menu := .menu -}}
+{{- $featured := .featured -}}
 {{- $highlight := $menu.highlight -}}
 <div class="navbar__panel-inner">
   <div class="navbar__groups">
@@ -71,5 +77,14 @@
     </div>
     {{- end }}
   </div>
+  {{- with $featured }}
+  <a class="navbar__featured web-plate" href="{{ .link.href }}">
+    {{- with .tag }}{{ partial "marketing-26/components/badge.html" (dict "label" .) }}{{ end }}
+    <span class="navbar__featured-text">
+      <span class="navbar__featured-title">{{ .title }}</span>
+      <span class="navbar__featured-link">{{ .link.label }}</span>
+    </span>
+  </a>
+  {{- end }}
 </div>
 {{- /* */ -}}

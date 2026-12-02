@@ -1,0 +1,6 @@
+{{- /* The full navbar with the Developers menu open from the start (the kit's "Developers menu"): Documentation as a
+       tile at the top of the Build column. Its box leaves room for the open panel, as the kit's preview frame
+       (frameMinHeight 480), so the panel does not cover the next example. */ -}}
+<div style="min-block-size: 30rem">
+{{ partial "marketing-26/sections/navbar.html" (dict "page" .page "id" "navbar-developers" "openMenu" "Developers") }}
+</div>

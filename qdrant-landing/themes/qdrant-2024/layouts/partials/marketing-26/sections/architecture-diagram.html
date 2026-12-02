@@ -1,0 +1,121 @@
+{{- /*
+  architecture-diagram: a deployment drawn with the website's lines and plates, in HTML: Qdrant's control plane on one
+  plate, the customer's data plane on the other, parts as tiles, connections as hairlines with an indigo arrowhead at
+  the end they go to and a numbered note each, and the legend with the notes under a rule. On phones and tablets the
+  planes stack, with the connections between them. Only parts and relations the product page states.
+  Kit: web/sections/architecture-diagram.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/architecture-diagram.
+
+  Params:
+    page      Page    required
+    header    map     required { kicker?, title, description?, action? { label, href } }; the action is secondary
+    control   map     required { title, label? }: the control plane
+    data      map     required { title, label? }: the data plane
+    rows      slice   required, maps of { control? { name, detail? }, data? [{ name, detail? }],
+                      links? [{ note, to: "control" | "data" }] }: parts side by side, and the links between them
+    legend    slice   required, maps of { note, text }: the numbered notes, in the page's words
+    dataNote  string  optional, a note number on the data plane as a whole
+    footnote  string  optional, a line at the foot of the data plane
+    layout    string  optional: "hybrid" (default, the one layout)
+    surface   string  optional: "default" or "raised"
+    id        string  optional, the section's id
+
+  Example:
+    {{ partial "marketing-26/sections/architecture-diagram.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- range slice "header" "control" "data" "rows" "legend" }}
+  {{- if not (index $ .) }}{{ errorf "marketing-26/architecture-diagram: %s is required (page %s)" . $.page.RelPermalink }}{{ end }}
+{{- end -}}
+{{- $layout := .layout | default "hybrid" -}}
+{{- if ne $layout "hybrid" }}{{ errorf "marketing-26/architecture-diagram: layout %q is not hybrid" $layout }}{{ end -}}
+{{- $rows := .rows -}}
+{{- $links := slice -}}
+{{- range $rows }}{{ range .links }}{{ if not (in (slice "control" "data") .to) }}{{ errorf "marketing-26/architecture-diagram: link %s goes to %q, not control or data" .note .to }}{{ end }}{{ $links = $links | append . }}{{ end }}{{ end -}}
+{{- $titleId := printf "%s-title" (.id | default (urlize .header.title)) -}}
+{{- $controlTitle := partial "marketing-26/lib/architecture-diagram-plane.html" (dict "plane" .control) -}}
+{{- $dataTitle := partial "marketing-26/lib/architecture-diagram-plane.html" (dict "plane" .data "note" .dataNote) -}}
+
+<section class="architecture-diagram section web-seam" data-spacing="default" data-layout="{{ $layout }}"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner architecture-diagram__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict
+          "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    <figure class="architecture-diagram__figure">
+      {{- /* From lg: one grid, the two plates spanning every row behind their parts, the links in the middle column. */}}
+      <div class="architecture-diagram__wide" style="--architecture-rows: {{ len $rows }}">
+        <div class="architecture-diagram__plate web-plate" data-plane="control"></div>
+        <div class="architecture-diagram__plate web-plate" data-plane="data"></div>
+        <div class="architecture-diagram__plane-title" data-plane="control">{{ $controlTitle }}</div>
+        <div class="architecture-diagram__plane-title" data-plane="data">{{ $dataTitle }}</div>
+        {{- range $i, $row := $rows }}
+          {{- $style := printf "grid-row: %d" (add $i 2) | safeCSS }}
+          {{- $linked := gt (len ($row.links | default slice)) 0 }}
+          {{- with $row.control }}
+        <div class="architecture-diagram__cell" data-plane="control" style="{{ $style }}">
+          {{- partial "marketing-26/lib/architecture-diagram-part.html" (dict "part" . "node" (cond $linked "right" "")) -}}
+        </div>
+          {{- end }}
+          {{- if $linked }}
+        <div class="architecture-diagram__links" style="{{ $style }}">
+            {{- range $row.links }}
+          <div class="architecture-diagram__link" data-to="{{ .to }}">
+            {{- if eq .to "control" }}{{ partial "marketing-26/lib/architecture-diagram-arrow.html" "left" }}{{ end -}}
+            <span class="architecture-diagram__line"></span>
+            {{- if eq .to "data" }}{{ partial "marketing-26/lib/architecture-diagram-arrow.html" "right" }}{{ end -}}
+            <span class="architecture-diagram__link-note">{{ partial "marketing-26/lib/architecture-diagram-note.html" .note }}</span>
+          </div>
+            {{- end }}
+        </div>
+          {{- end }}
+          {{- with $row.data }}
+        <div class="architecture-diagram__cell" data-plane="data"{{ if gt (len .) 1 }} data-pair{{ end }} style="{{ $style }}">
+            {{- range $j, $part := . }}
+              {{- partial "marketing-26/lib/architecture-diagram-part.html" (dict "part" $part "node" (cond (and $linked (eq $j 0)) "left" "")) -}}
+            {{- end }}
+        </div>
+          {{- end }}
+        {{- end }}
+        <div class="architecture-diagram__plane-foot" style="{{ printf "grid-row: %d" (add (len $rows) 2) | safeCSS }}">
+          {{- with .footnote }}<p class="text-xsmall">{{ . }}</p>{{ end -}}
+        </div>
+      </div>
+
+      {{- /* Phones and tablets: the planes stack, the links between them. */}}
+      <div class="architecture-diagram__stacked">
+        <div class="architecture-diagram__stack-plate web-plate">
+          {{ $controlTitle }}
+          {{- range $rows }}{{ with .control }}{{ partial "marketing-26/lib/architecture-diagram-part.html" (dict "part" .) }}{{ end }}{{ end }}
+        </div>
+        {{- with $links }}
+        <div class="architecture-diagram__stack-links">
+          {{- range . }}
+          <div class="architecture-diagram__vlink" data-to="{{ .to }}">
+            {{- if eq .to "control" }}{{ partial "marketing-26/lib/architecture-diagram-arrow.html" "up" }}{{ end -}}
+            <span class="architecture-diagram__vline"></span>
+            {{- partial "marketing-26/lib/architecture-diagram-note.html" .note -}}
+            <span class="architecture-diagram__vline"></span>
+            {{- if eq .to "data" }}{{ partial "marketing-26/lib/architecture-diagram-arrow.html" "down" }}{{ end -}}
+          </div>
+          {{- end }}
+        </div>
+        {{- end }}
+        <div class="architecture-diagram__stack-plate web-plate">
+          {{ $dataTitle }}
+          {{- range $rows }}{{ range .data }}{{ partial "marketing-26/lib/architecture-diagram-part.html" (dict "part" .) }}{{ end }}{{ end }}
+          {{- with .footnote }}<p class="text-xsmall">{{ . }}</p>{{ end }}
+        </div>
+      </div>
+
+      <figcaption class="architecture-diagram__legend web-rule web-bleed">
+        {{- range .legend }}
+        <p class="text-small architecture-diagram__legend-item">{{ partial "marketing-26/lib/architecture-diagram-note.html" .note }}<span>{{ .text }}</span></p>
+        {{- end }}
+      </figcaption>
+    </figure>
+  </div>
+</section>
+{{- /* */ -}}

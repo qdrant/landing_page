@@ -1,0 +1,106 @@
+/* The newsletter sign-up (partials/marketing-26/sections/newsletter.html), from the kit's web/sections/newsletter.tsx. */
+.newsletter__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}
+.newsletter__description {
+  max-inline-size: 36rem;
+  text-wrap: pretty;
+}
+
+/* band: two cells of a hairline grid, side by side from lg, each 24px in and 40px tall in padding. */
+.newsletter__band {
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.newsletter__cell {
+  padding: var(--qd-spacing-40) var(--qd-spacing-24);
+
+  &[data-cell="form"] {
+    display: flex;
+    align-items: center;
+
+    @media (width >= 1024px) {
+      justify-content: flex-end;
+    }
+  }
+}
+
+/* card: a plate, centered, 56rem at most, its text and form side by side from lg, on their bottom edge. */
+.newsletter__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-32);
+  max-inline-size: 56rem;
+  margin-inline: auto;
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+
+  @media (width >= 768px) {
+    padding: var(--qd-spacing-40);
+  }
+  @media (width >= 1024px) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+/* The card's title at H6 from md. */
+.newsletter__card .newsletter__title {
+  @media (width >= 768px) {
+    font-size: var(--qd-type-h6-size);
+    line-height: var(--qd-type-h6-line-height);
+  }
+}
+
+/* The form: the field and the button stacked on phones, in a row from sm; 28rem at most, 24rem in the card from lg. */
+.newsletter__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+  inline-size: 100%;
+  max-inline-size: 28rem;
+
+  @media (width >= 640px) {
+    flex-direction: row;
+  }
+  .newsletter__card & {
+    @media (width >= 1024px) {
+      max-inline-size: 24rem;
+    }
+  }
+  & .button {
+    flex-shrink: 0;
+  }
+}
+/* The design system's Input, drawn natively through the kit's input tokens. */
+.newsletter__input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: var(--qd-ui-input-height);
+  padding: 2px var(--qd-ui-input-padding-x);
+  border: 1px solid var(--qd-ui-input-border);
+  border-radius: var(--qd-ui-input-radius);
+  background: var(--qd-ui-input-bg);
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+  outline: none;
+  transition: border-color 150ms, box-shadow 150ms;
+
+  @media (width >= 768px) {
+    font-size: var(--qd-ui-input-font-size);
+  }
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+  &:focus-visible {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 var(--qd-ui-focus-offset) var(--background), 0 0 0 calc(var(--qd-ui-focus-offset) + var(--qd-ui-focus-width)) var(--qd-ui-focus-color);
+  }
+}

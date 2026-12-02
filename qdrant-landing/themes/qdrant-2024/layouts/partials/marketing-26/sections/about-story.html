@@ -1,0 +1,86 @@
+{{- /*
+  about-story: a company's story in passages beside photo slots, a closing line, and its vision and mission.
+  Kit: web/sections/about-story.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/about-story.
+
+  Params:
+    page       Page    required
+    header     map     required { kicker?, title, description? }: the title on the left, the story's first line on
+                       the right
+    chapters   slice   optional (rows), maps of { text: [paragraphs], media? (the photo slot's label, "Photo" by
+                       default) }
+    statement  string  optional, the closing line, set large
+    vision     map     optional { title, text }
+    mission    map     optional { title, text }
+    layout     string  optional: "rows" (default: the chapters, alternating sides from lg, then the statement and the
+                       vision and mission) or "mission" (the statement and the vision and mission only)
+    surface    string  optional: "default" or "raised"
+    id         string  optional, the section's id
+
+  The photo slots are the kit's placeholder (MediaFrame: a dotted ground and its label) until the team's own
+  photos can be shown; the website has no raster images yet (marketing-26-assets).
+*/ -}}
+{{- if not .header.title }}{{ errorf "marketing-26/about-story: header.title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "rows" -}}
+{{- if not (in (slice "rows" "mission") $layout) }}{{ errorf "marketing-26/about-story: layout %q is not rows or mission" $layout }}{{ end -}}
+{{- if and (eq $layout "rows") (not .chapters) }}{{ errorf "marketing-26/about-story: rows needs chapters (page %s)" .page.File.Path }}{{ end -}}
+{{- $titleId := printf "%s-title" (.id | default (printf "about-story-%s-%s" (urlize .header.title) $layout)) -}}
+
+{{- $closing := "" -}}
+{{- if or .statement .vision .mission }}
+  {{- $html := "" }}
+  {{- with .statement }}{{ $html = printf `<p class="text-xl about-story__statement">%s</p>` (htmlEscape .) }}{{ end }}
+  {{- $pair := slice }}
+  {{- with .vision }}{{ $pair = $pair | append . }}{{ end }}
+  {{- with .mission }}{{ $pair = $pair | append . }}{{ end }}
+  {{- with $pair }}
+    {{- $items := "" }}
+    {{- range . }}
+      {{- $items = printf `%s<li class="about-story__plate web-plate"><h3 class="heading-card">%s</h3><p class="text-lead">%s</p></li>` $items (htmlEscape .title) (htmlEscape .text) }}
+    {{- end }}
+    {{- $html = printf `%s<ul class="about-story__pair">%s</ul>` $html $items }}
+  {{- end }}
+  {{- $closing = $html }}
+{{- end -}}
+
+<section class="about-story section web-seam" data-spacing="default" aria-labelledby="{{ $titleId }}"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner about-story__inner">
+    {{- with .header }}
+    {{- partial "marketing-26/components/section-header.html" (dict
+        "layout" "split" "id" $titleId "kicker" .kicker "title" .title "description" .description) }}
+    {{- end }}
+    {{- if eq $layout "rows" }}
+    <div class="about-story__chapters">
+      {{- range $i, $chapter := .chapters }}
+      <div class="about-story__chapter">
+        {{- /* Every second chapter puts its photo first from lg, its text in the end column. */}}
+        <div class="about-story__text"{{ if not (modBool $i 2) }} data-side="end"{{ end }}>
+          <span class="about-story__number">{{ printf "%02d" (add $i 1) }}</span>
+          {{- range $chapter.text }}
+          <p class="text-body">{{ . }}</p>
+          {{- end }}
+        </div>
+        <div class="about-story__media web-tray" aria-hidden="true">
+          <div class="about-story__frame web-plate">
+            <span class="about-story__label">
+              {{- partial "marketing-26/icon.html" (dict "name" "image" "size" 16) -}}
+              {{ $chapter.media | default "Photo" -}}
+            </span>
+          </div>
+        </div>
+      </div>
+      {{- end }}
+    </div>
+    {{- with $closing }}
+    <div class="about-story__closing web-rule web-bleed" data-layout="rows">{{ . | safeHTML }}</div>
+    {{- end }}
+    {{- else }}
+    {{- with $closing }}
+    <div class="about-story__closing">{{ . | safeHTML }}</div>
+    {{- end }}
+    {{- end }}
+  </div>
+</section>
+{{- /* */ -}}

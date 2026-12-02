@@ -1,0 +1,75 @@
+{{- /*
+  values: three to six principles, reasons, or benefits of equal weight, numbered in a hairline cell grid or on
+  cards with icon tiles. Kit: web/sections/values.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/values.
+
+  Params:
+    page     Page    required
+    header   map     required { kicker?, title, description?, action? { label, href } }: the action is a secondary
+                     button on the heading's right
+    items    slice   required, 3-6 maps of { title, text, icon? (Lucide name, for "icons") }
+    layout   string  optional: "numbered" (default, cells with a node and a mono number) or "icons" (plates with
+                     icon tiles)
+    tones    string  optional, for "icons": "mixed" (default, each tile the next family) or one family (indigo,
+                     teal, blue, purple, cyan, green, orange, pink)
+    surface  string  optional: "default" or "raised"
+    id       string  optional, the section's id (also keeps the title's id unique when one page repeats a title)
+
+  Four items sit in four columns from lg (two from md); three or six in three from md; others in two from md.
+
+  Example:
+    {{ partial "marketing-26/sections/values.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- range slice "header" "items" }}
+  {{- if not (index $ .) }}{{ errorf "marketing-26/values: %s is required (page %s)" . $.page.File.Path }}{{ end }}
+{{- end -}}
+{{- if not .header.title }}{{ errorf "marketing-26/values: header.title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "numbered" -}}
+{{- if not (in (slice "numbered" "icons") $layout) }}{{ errorf "marketing-26/values: layout %q is not numbered or icons (page %s)" $layout .page.File.Path }}{{ end -}}
+{{- $tones := .tones | default "mixed" -}}
+{{- $n := len .items -}}
+{{- $columns := cond (eq $n 4) 4 (cond (eq (mod $n 3) 0) 3 2) -}}
+{{- $titleId := printf "%s-title" (.id | default (urlize .header.title)) -}}
+
+<section class="values section web-seam" data-spacing="default"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner values__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
+          "layout" (cond (isset . "action") "action" "stacked")
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    {{- if eq $layout "numbered" }}
+    <ol class="values__cells web-grid" data-columns="{{ $columns }}">
+      {{- range $i, $item := .items }}
+      <li class="values__cell">
+        <span class="values__number"><svg class="node web-hex" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0.5 6.53,2.25 6.53,5.75 3.5,7.5 0.47,5.75 0.47,2.25" /></svg>{{ printf "%02d" (add $i 1) }}</span>
+        <div class="values__text">
+          <h3 class="heading-card">{{ $item.title }}</h3>
+          <p class="text-small">{{ $item.text }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+    {{- else }}
+    <ul class="values__cards" data-columns="{{ $columns }}">
+      {{- range $i, $item := .items }}
+      <li class="values__card web-plate web-plate-simple">
+        {{- if $item.icon }}
+          {{- if eq $tones "mixed" }}
+            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon "index" $i) }}
+          {{- else }}
+            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon "tone" $tones) }}
+          {{- end }}
+        {{- end }}
+        <div class="values__text">
+          <h3 class="heading-card">{{ $item.title }}</h3>
+          <p class="text-small">{{ $item.text }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+</section>

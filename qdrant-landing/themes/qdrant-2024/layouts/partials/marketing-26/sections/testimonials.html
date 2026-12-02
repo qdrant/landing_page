@@ -6,16 +6,19 @@
   Params:
     page    Page    required
     quotes  slice   required, maps of { quote, name?, role?, company?, handle? }
-    layout  string  optional: "single" (default, one large quote, centered) or "wall" (quote cards in columns)
+    layout  string  optional: "single" (default, one large quote, centered), "wall" (quote cards in columns), or
+                    "metric" (the first quote beside the result it led to, in a hairline grid)
     header  map     optional { kicker?, title, description?, action? { label, href } }
+    metric  map     required for "metric" { value, label, text?, link? { label, href } }: the result
 
   The company shows as its customer logo when the kit has one (the logo id is the company's name in kebab case,
-  or set `logo`), otherwise as its name. A person shows with their initials in a circle. Left out from the kit for
-  now: the "metric" and "lead" layouts.
+  or set `logo`), otherwise as its name. A person shows with their initials in a circle. Left out from the kit: the
+  "lead" layout, a proposal.
 */ -}}
 {{- if not .quotes }}{{ errorf "marketing-26/testimonials: quotes is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $layout := .layout | default "single" -}}
-{{- if not (in (slice "single" "wall") $layout) }}{{ errorf "marketing-26/testimonials: layout %q is not single or wall" $layout }}{{ end -}}
+{{- if not (in (slice "single" "wall" "metric") $layout) }}{{ errorf "marketing-26/testimonials: layout %q is not single, wall, or metric" $layout }}{{ end -}}
+{{- if and (eq $layout "metric") (not .metric) }}{{ errorf "marketing-26/testimonials: metric is required for the metric layout (page %s)" .page.File.Path }}{{ end -}}
 {{- $titleId := "" -}}
 {{- with .header }}{{ $titleId = printf "%s-title" (urlize .title) }}{{ end -}}
 
@@ -38,6 +41,30 @@
       </figcaption>
     </figure>
       {{- end }}
+    {{- else if eq $layout "metric" }}
+    <div class="testimonials__result web-grid">
+      {{- with index .quotes 0 }}
+      <figure class="testimonials__result-quote">
+        <blockquote class="testimonials__quote">{{ .quote }}</blockquote>
+        <figcaption class="testimonials__result-source">
+          {{- partial "marketing-26/lib/quote-author.html" (dict "quote" . "size" "lg") }}
+          {{- partial "marketing-26/lib/quote-company.html" . }}
+        </figcaption>
+      </figure>
+      {{- end }}
+      {{- with .metric }}
+      <div class="testimonials__metric">
+        <p class="testimonials__figure">
+          <span class="testimonials__value">{{ .value }}</span>
+          <span class="text-small testimonials__label">{{ .label }}</span>
+        </p>
+        <div class="testimonials__metric-body">
+          {{- with .text }}<p class="text-body">{{ . }}</p>{{ end }}
+          {{- with .link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
+        </div>
+      </div>
+      {{- end }}
+    </div>
     {{- else }}
     <ul class="testimonials__wall">
       {{- range .quotes }}

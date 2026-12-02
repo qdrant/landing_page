@@ -1,0 +1,110 @@
+{{- /*
+  pricing-tiers: the plans side by side in a hairline grid, with a toggle between groups (Managed, On-Premise), or
+  wide cards for the options sold through sales; a line pointing to the calculator under them. Price lines exactly
+  as the site writes them.
+  Kit: web/sections/pricing-tiers.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/pricing-tiers.
+
+  Params:
+    page        Page    required
+    groups      slice   required, maps of { label, tiers }; a tier is
+                          { name, price?, description?, features? [string], featureGroups? [{ label, items }],
+                            note?, cta { label, href }, highlight? bool }
+    layout      string  optional: "grid" (default: one group at a time in a hairline grid; the toggle shows with two
+                        or more groups, js/tabs.js, and without JS every group shows under its label) or "enterprise"
+                        (every group's tiers as wide cards)
+    header      map     optional { kicker?, title, description?, action?, secondaryAction? }: centered, action the
+                        primary button and secondaryAction a secondary one. Without it the section is named after its
+                        groups' labels
+    calculator  map     optional { text, prefix?, link { label, href } }: the line under the tiers
+    surface     string  optional: "default" or "raised"
+    id          string  optional, the section's id
+
+  Left out from the kit: the "rows" layout (a proposal).
+
+  Example:
+    {{ partial "marketing-26/sections/pricing-tiers.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- if not .groups }}{{ errorf "marketing-26/pricing-tiers: groups is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $layout := .layout | default "grid" -}}
+{{- if not (in (slice "grid" "enterprise") $layout) }}{{ errorf "marketing-26/pricing-tiers: layout %q is not grid or enterprise (rows is a kit proposal)" $layout }}{{ end -}}
+{{- $labels := slice -}}
+{{- range .groups }}{{ $labels = $labels | append .label }}{{ end -}}
+{{- $base := .id | default (printf "pricing-%s-%s" $layout (urlize (cond (isset . "header") .header.title (delimit $labels " ")))) -}}
+{{- $titleId := printf "%s-title" $base -}}
+
+<section class="pricing-tiers section web-seam" data-spacing="default" data-layout="{{ $layout }}"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}
+  {{- if .header }} aria-labelledby="{{ $titleId }}"{{ else }} aria-label="{{ delimit $labels ", " }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner pricing-tiers__inner">
+    {{- with .header }}
+      {{- $actions := slice }}
+      {{- with .action }}{{ $actions = $actions | append (dict "label" .label "href" .href) }}{{ end }}
+      {{- with .secondaryAction }}{{ $actions = $actions | append (dict "label" .label "href" .href "variant" "secondary") }}{{ end }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "align" "center"
+          "kicker" .kicker "title" .title "description" .description "actions" $actions) }}
+    {{- end }}
+    {{- if eq $layout "enterprise" }}
+    <ul class="pricing-tiers__cards">
+      {{- range .groups }}
+        {{- range .tiers }}
+      <li class="pricing-tiers__card web-plate">
+        <div class="pricing-tiers__head">
+          <h3 class="heading-card">{{ .name }}</h3>
+          {{- with .price }}<p class="pricing-tiers__price">{{ . }}</p>{{ end }}
+          {{- with .description }}<p class="text-body">{{ . }}</p>{{ end }}
+        </div>
+        <div class="pricing-tiers__lists">
+          {{- partial "marketing-26/lib/pricing-tiers-features.html" . }}
+        </div>
+        {{ partial "marketing-26/components/button.html" (dict "label" .cta.label "href" .cta.href "variant" (cond (eq .highlight true) "primary" "secondary") "class" "pricing-tiers__card-cta") }}
+      </li>
+        {{- end }}
+      {{- end }}
+    </ul>
+    {{- else }}
+      {{- $toggle := gt (len .groups) 1 }}
+      {{- if $toggle }}{{ partial "marketing-26/require-js.html" (dict "page" .page "name" "tabs") }}{{ end }}
+    <qd-tabs class="pricing-tiers__groups">
+      {{- if $toggle }}
+      <div class="tab-list web-tray pricing-tiers__toggle" role="tablist" aria-label="Deployment">
+        {{- range $i, $g := .groups }}
+        <button class="tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>{{ $g.label }}</button>
+        {{- end }}
+      </div>
+      {{- end }}
+      {{- range $i, $g := .groups }}
+        {{- $count := len $g.tiers }}
+      <div class="pricing-tiers__panel"{{ if $toggle }} role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}"{{ end }}>
+        {{- if $toggle }}<p class="pricing-tiers__panel-label">{{ $g.label }}</p>{{ end }}
+        <ul class="pricing-tiers__grid web-grid" data-count="{{ cond (gt $count 4) 4 $count }}">
+          {{- range $g.tiers }}
+          <li class="pricing-tiers__tier"{{ if .highlight }} data-highlight{{ end }}>
+            <div class="pricing-tiers__head">
+              <h3 class="heading-card">{{ .name }}</h3>
+              {{- with .price }}<p class="pricing-tiers__price">{{ . }}</p>{{ end }}
+              {{- with .description }}<p class="text-small">{{ . }}</p>{{ end }}
+            </div>
+            {{ partial "marketing-26/components/button.html" (dict "label" .cta.label "href" .cta.href "variant" (cond (eq .highlight true) "primary" "secondary") "class" "pricing-tiers__tier-cta") }}
+            <div class="pricing-tiers__included">
+              {{- partial "marketing-26/lib/pricing-tiers-features.html" . }}
+              {{- with .note }}<p class="text-xsmall">{{ . }}</p>{{ end }}
+            </div>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </qd-tabs>
+    {{- end }}
+    {{- with .calculator }}
+    <p class="text-body pricing-tiers__calculator">
+      <span class="pricing-tiers__calculator-text">{{ .text }}</span>
+      {{- with .prefix }} <span>{{ . }}</span>{{ end }}
+      {{ partial "marketing-26/components/arrow-link.html" (dict "label" .link.label "href" .link.href) }}
+    </p>
+    {{- end }}
+  </div>
+</section>
+{{- /* */ -}}

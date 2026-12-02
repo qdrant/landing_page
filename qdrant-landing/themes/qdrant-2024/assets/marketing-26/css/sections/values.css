@@ -1,0 +1,72 @@
+/* Values (partials/marketing-26/sections/values.html). Values from the kit's web/sections/values.tsx. */
+.values__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+
+/* Columns by count: four in four from lg (two from md), three or six in three, others in two. */
+.values__cells,
+.values__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (width >= 768px) {
+    &[data-columns="2"],
+    &[data-columns="4"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    &[data-columns="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 1024px) {
+    &[data-columns="4"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+/* numbered: a hairline cell grid (web.css .web-grid draws the lines), the number at the top, the text at the
+   bottom. */
+.values__cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-40);
+  padding: var(--qd-spacing-32) var(--qd-spacing-24);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-spacing-64);
+  }
+}
+.values__number {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+}
+
+/* icons: plates 16px apart, each with its icon tile. */
+.values__cards {
+  gap: var(--web-card-gap);
+}
+.values__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+}
+
+.values__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}

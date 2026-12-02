@@ -1,0 +1,229 @@
+/* Benchmark chart (partials/marketing-26/sections/benchmark-chart.html). Values from the kit's
+   web/sections/benchmark-chart.tsx. Without JS every dataset shows under its name; with it (qd-tabs[data-enhanced])
+   one shows at a time. */
+.benchmark-chart__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+.benchmark-chart__tray {
+  display: block;
+  border-radius: calc(var(--radius-xl) + 6px);
+}
+.benchmark-chart__plate {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+.benchmark-chart__datasets {
+  display: block;
+}
+.benchmark-chart__panel {
+  &:focus-visible {
+    outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+    outline-offset: calc(-1 * var(--qd-ui-focus-width));
+  }
+  & + & {
+    border-block-start: 1px solid var(--web-line);
+  }
+}
+/* Without JS, each dataset's name over its chart. */
+.benchmark-chart__panel-label {
+  padding: 20px 20px 0;
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+
+  qd-tabs[data-enhanced] & {
+    display: none;
+  }
+}
+
+/* The dataset's facts on the left and the switches on the right, from md. */
+.benchmark-chart__controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+  padding: 20px;
+  border-block-end: 1px solid var(--web-line);
+
+  @media (width >= 768px) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: var(--qd-spacing-24);
+  }
+}
+.benchmark-chart__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-8) var(--qd-spacing-24);
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+  font-variant-numeric: tabular-nums;
+}
+.benchmark-chart__fact {
+  color: var(--foreground);
+}
+.benchmark-chart__switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-24);
+
+  &[hidden] {
+    display: none;
+  }
+}
+.benchmark-chart__switch {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.benchmark-chart__legend {
+  margin-block-end: var(--qd-spacing-8);
+  padding: 0;
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: var(--qd-line-height-150);
+  text-transform: uppercase;
+}
+/* An option is the tab pill (components/tabs.css) around a radio button: checked is selected, and the focus ring
+   moves to the pill. */
+.benchmark-chart__option {
+  cursor: pointer;
+
+  &:has(:checked) {
+    --muted-foreground: var(--web-selected-muted);
+    background: var(--web-selected);
+    color: var(--foreground);
+  }
+  &:has(:focus-visible) {
+    outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+    outline-offset: 0;
+  }
+}
+
+/* One row per engine: rank and name, the bar, and the value. On phones the bar takes its own line under the name. */
+.benchmark-chart__bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  margin: 0;
+  padding: 20px;
+  list-style: none;
+
+  @media (width >= 768px) {
+    padding: var(--qd-spacing-24);
+  }
+  &[hidden] {
+    display: none;
+  }
+}
+.benchmark-chart__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px var(--qd-spacing-16);
+  color: var(--muted-foreground);
+
+  @media (width >= 768px) {
+    grid-template-columns: 9rem minmax(0, 1fr) 7rem;
+  }
+  &[data-highlight] {
+    color: var(--foreground);
+  }
+}
+.benchmark-chart__engine {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+}
+.benchmark-chart__rank,
+.benchmark-chart__unit {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+}
+.benchmark-chart__rank {
+  font-family: var(--qd-font-family-mono);
+}
+.benchmark-chart__track {
+  grid-column: span 2;
+  grid-row-start: 2;
+  block-size: var(--qd-spacing-12);
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: var(--web-tray);
+
+  @media (width >= 768px) {
+    grid-column: auto;
+    grid-row-start: auto;
+  }
+}
+/* Qdrant's bar in indigo, every other bar neutral; never the accent, never a color per engine. */
+.benchmark-chart__bar {
+  display: block;
+  inline-size: var(--bar);
+  block-size: 100%;
+  border-radius: var(--radius-xs);
+  background: var(--web-line-strong);
+
+  [data-highlight] & {
+    background: var(--web-indigo);
+  }
+}
+.benchmark-chart__value {
+  grid-column-start: 2;
+  grid-row-start: 1;
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+
+  @media (width >= 768px) {
+    grid-column-start: 3;
+  }
+}
+
+/* How to read it, and the method. */
+.benchmark-chart__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  padding: var(--qd-spacing-16) 20px;
+  border-block-start: 1px solid var(--web-line);
+
+  @media (width >= 768px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: var(--qd-spacing-24);
+  }
+}
+.benchmark-chart__reading {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: var(--qd-line-height-150);
+
+  &[hidden] {
+    display: none;
+  }
+}
+.benchmark-chart__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-8) var(--qd-spacing-24);
+}

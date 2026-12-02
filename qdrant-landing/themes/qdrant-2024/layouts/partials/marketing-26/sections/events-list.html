@@ -1,0 +1,68 @@
+{{- /*
+  events-list: upcoming and past events, each with a date block in mono (month, day, weekday), its type as a mono tag,
+  the title, a line, the place, and a link out. Kit: web/sections/events-list.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/events-list.
+
+    list   one event per row between hairlines that reach the rails; the year beside the type; from md the date, the
+           text, the place (14rem), and an arrow side by side
+    cards  events on plates, three columns from lg, two from md, for up to six
+
+  Each group opens with its title as a kicker with a blinking node and the count. Upcoming events come first, soonest
+  first; past events after, newest first: give them in that order. An event whose href is "#" (the site doesn't link
+  it) has no link. Links that leave the site open in a new tab, as the kit's.
+
+  Params:
+    page           Page    required
+    upcoming       slice   optional, maps of { date (ISO, "2026-11-24"), type, title, text?, location, time?, href }
+    past           slice   optional, the same
+    upcomingTitle  string  optional
+    pastTitle      string  optional
+    layout         string  optional: "list" (default) or "cards"
+    header         map     optional { kicker?, title, description? }
+    id             string  optional, the section's id
+
+  Example:
+    {{ partial "marketing-26/sections/events-list.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- if not (or .upcoming .past) }}{{ errorf "marketing-26/events-list: upcoming or past is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $layout := .layout | default "list" -}}
+{{- if not (in (slice "list" "cards") $layout) }}{{ errorf "marketing-26/events-list: layout %q is not list or cards" $layout }}{{ end -}}
+{{- $n := add (.page.Store.Get "marketing-26-events-list" | default 0) 1 -}}
+{{- .page.Store.Set "marketing-26-events-list" $n -}}
+{{- $base := printf "events-list-%d" $n -}}
+{{- $groups := slice -}}
+{{- with .upcoming }}{{ $groups = $groups | append (dict "key" "upcoming" "title" $.upcomingTitle "events" .) }}{{ end -}}
+{{- with .past }}{{ $groups = $groups | append (dict "key" "past" "title" $.pastTitle "events" .) }}{{ end -}}
+{{- /* The section's name: its heading, else the first group's title. */ -}}
+{{- $labelId := "" -}}
+{{- if .header }}{{ $labelId = printf "%s-title" $base }}{{ else }}{{ with index $groups 0 }}{{ if .title }}{{ $labelId = printf "%s-%s" $base .key }}{{ end }}{{ end }}{{ end -}}
+
+<section class="events-list section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }}{{ with $labelId }} aria-labelledby="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner events-list__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" (printf "%s-title" $base)
+          "kicker" .kicker "title" .title "description" .description) }}
+    {{- end }}
+    <div class="events-list__groups">
+      {{- range $g := $groups }}
+      <div class="events-list__group">
+        {{- with $g.title }}
+          {{- /* Each node blinks at its own offset (0 to 1.75s), steady for the same text, as the section header's. */}}
+          {{- $delay := mul (mod (hash.FNV32a .) 8) 0.25 }}
+        <h2 class="kicker events-list__group-title" id="{{ $base }}-{{ $g.key }}">
+          {{- printf `<span class="events-list__node"><svg class="node web-hex web-hex-blink web-hex-filled" viewBox="0 0 7 8" aria-hidden="true" style="--web-node-delay: %vs"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg></span>` $delay | safeHTML }}
+          {{- . }}
+          <span class="events-list__count">{{ len $g.events }}</span>
+        </h2>
+        {{- end }}
+        <ul class="events-list__list">
+          {{- range $g.events }}
+          {{ partial "marketing-26/lib/events-list-event.html" (dict "event" . "layout" $layout) }}
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>

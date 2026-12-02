@@ -1,0 +1,146 @@
+/* Resource cards (partials/marketing-26/sections/resource-cards.html), from the kit's web/sections/resource-cards.tsx. */
+.resource-cards__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+
+/* grid: two columns from md, three from lg; list: rows 12px apart. */
+.resource-cards__list {
+  display: grid;
+  gap: var(--web-card-gap);
+
+  [data-layout="grid"] & {
+    @media (width >= 768px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (width >= 1024px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  [data-layout="list"] & {
+    gap: var(--qd-spacing-12);
+  }
+}
+.resource-cards__item {
+  display: flex;
+}
+
+/* The card: one link on a plate. */
+.resource-cards__card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  min-inline-size: 0;
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+  /* list: the icon, the text, the facts, and the chevron in a row from md. */
+  [data-layout="list"] & {
+    display: grid;
+    align-items: center;
+    padding: 20px;
+
+    @media (width >= 768px) {
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 16rem) auto;
+      gap: var(--qd-spacing-24);
+      padding: var(--qd-spacing-24);
+    }
+  }
+}
+.resource-cards__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-16);
+}
+.resource-cards__chevron {
+  color: var(--muted-foreground);
+  transition: translate 150ms, color 150ms;
+
+  .resource-cards__card:hover & {
+    color: var(--web-indigo);
+    translate: 2px 0;
+  }
+  [data-layout="list"] & {
+    display: none;
+
+    @media (width >= 768px) {
+      display: block;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .resource-cards__card:hover .resource-cards__chevron {
+    translate: none;
+  }
+}
+.resource-cards__tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--qd-spacing-8);
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.resource-cards__type {
+  color: var(--foreground);
+}
+.resource-cards__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+  min-inline-size: 0;
+
+  [data-layout="list"] & {
+    gap: 6px;
+  }
+}
+/* The line under the title: up to three lines in the grid, two in the list. */
+.resource-cards__line {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+
+  [data-layout="list"] & {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}
+.resource-cards__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+
+  /* grid: at the card's foot, under a hairline. */
+  [data-layout="grid"] & {
+    margin-block-start: auto;
+    padding-block-start: var(--qd-spacing-16);
+    border-block-start: 1px solid var(--web-line);
+  }
+}
+.resource-cards__fact {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 6px;
+}
+.resource-cards__fact-label {
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.resource-cards__fact-value {
+  color: var(--foreground);
+}

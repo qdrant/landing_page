@@ -1,0 +1,99 @@
+{{- /*
+  install-command: a terminal-style call to action: the docs' commands to run Qdrant, each with its own copy button,
+  and links to the quickstart and the docs. Kit: web/sections/install-command.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/install-command.
+
+  Params:
+    page    Page    required
+    header  map     required { kicker?, title, description? }
+    lines   slice   required, maps of { comment?, command }, in order. A command is copied exactly as the docs give
+                    it, line breaks included; the comment is the docs' line before it
+    output  map     optional { title?, items: [{ label, value }] }: what the docs say runs once it's up (terminal only)
+    links   slice   optional, maps of { label, href }: in terminal, the first is a primary button and the rest
+                    secondary buttons under the heading; in inline, all are text links under the heading
+    layout  string  optional: "terminal" (default, the heading centered over a terminal window) or "inline" (the
+                    heading and links on the left, each command on its own plate on the right, from lg)
+
+  Each copy button copies its command and says "Copied" through a polite live region (<qd-copy-snippet>,
+  js/copy-snippet.js); without JS the commands stay selectable.
+
+  Example:
+    {{ partial "marketing-26/sections/install-command.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- if not .header }}{{ errorf "marketing-26/install-command: header is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- if not .header.title }}{{ errorf "marketing-26/install-command: header.title is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- if not .lines }}{{ errorf "marketing-26/install-command: lines is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $layout := .layout | default "terminal" -}}
+{{- if not (in (slice "terminal" "inline") $layout) }}{{ errorf "marketing-26/install-command: layout %q is not terminal or inline (page %s)" $layout .page.RelPermalink }}{{ end -}}
+{{- $page := .page -}}
+{{- $titleId := printf "%s-title" (urlize .header.title) -}}
+{{- $links := .links | default slice -}}
+{{- partial "marketing-26/require-js.html" (dict "page" $page "name" "copy-snippet") -}}
+{{- partial "marketing-26/require-js.html" (dict "page" $page "name" "code") -}}
+
+{{- /* One command: the comment, then a prompt sign, the command in mono (scrolling sideways in its own box when it's
+       long), and a copy button. */ -}}
+{{- $commands := slice -}}
+{{- range .lines }}
+  {{- if not .command }}{{ errorf "marketing-26/install-command: a line has no command (page %s)" $page.RelPermalink }}{{ end }}
+  {{- $html := printf `<qd-copy-snippet class="install-command__line" data-text="%s">` (htmlEscape .command) }}
+  {{- with .comment }}{{ $html = printf `%s<p class="install-command__comment"># %s</p>` $html (htmlEscape .) }}{{ end }}
+  {{- $html = printf `%s<div class="install-command__row"><span class="install-command__prompt" aria-hidden="true">$</span><pre class="install-command__command"><qd-code language="shell"><code>%s</code></qd-code></pre>` $html (htmlEscape .command) }}
+  {{- $html = printf `%s<button class="button install-command__copy" data-variant="ghost" data-size="icon-sm" type="button" aria-label="Copy">%s%s</button></div><span class="visually-hidden" role="status" aria-live="polite"></span></qd-copy-snippet>` $html (partial "marketing-26/icon.html" (dict "name" "copy" "size" 16 "class" "install-command__icon-copy")) (partial "marketing-26/icon.html" (dict "name" "check" "size" 16 "class" "install-command__icon-done")) }}
+  {{- $commands = $commands | append $html }}
+{{- end -}}
+
+<section class="install-command section web-seam" data-spacing="{{ cond (eq $layout "inline") "compact" "default" }}" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner install-command__inner">
+    {{- if eq $layout "inline" }}
+    <div class="install-command__intro">
+      {{- with .header }}
+        {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "kicker" .kicker "title" .title "description" .description) }}
+      {{- end }}
+      {{- with $links }}
+      <div class="install-command__links">
+        {{- range . }}
+          {{- partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    <ul class="install-command__plates" role="list">
+      {{- range $commands }}
+      <li class="install-command__plate web-plate">{{ . | safeHTML }}</li>
+      {{- end }}
+    </ul>
+    {{- else }}
+      {{- $actions := slice }}
+      {{- range $i, $l := $links }}
+        {{- $actions = $actions | append (dict "label" $l.label "href" $l.href "variant" (cond (eq $i 0) "primary" "secondary")) }}
+      {{- end }}
+      {{- with .header }}
+        {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "align" "center"
+            "kicker" .kicker "title" .title "description" .description "actions" $actions) }}
+      {{- end }}
+    <div class="install-command__tray web-tray">
+      <figure class="install-command__terminal web-plate">
+        <figcaption class="install-command__bar">
+          <span class="install-command__dots" aria-hidden="true"><span class="web-window-dot"></span><span class="web-window-dot"></span><span class="web-window-dot"></span></span>
+          <span class="install-command__title">Terminal</span>
+        </figcaption>
+        <div class="install-command__body">
+          {{- range $commands }}{{ . | safeHTML }}{{ end }}
+          {{- with .output }}
+          <div class="install-command__output">
+            {{- with .title }}<p class="install-command__comment"># {{ . }}</p>{{ end }}
+            <dl class="install-command__served">
+              {{- range .items }}
+              <div class="install-command__served-item"><dt>{{ .label }}</dt><dd>{{ .value }}</dd></div>
+              {{- end }}
+            </dl>
+          </div>
+          {{- end }}
+        </div>
+      </figure>
+    </div>
+    {{- end }}
+  </div>
+</section>

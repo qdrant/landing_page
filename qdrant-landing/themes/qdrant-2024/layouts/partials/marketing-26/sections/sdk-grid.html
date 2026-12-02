@@ -1,0 +1,73 @@
+{{- /*
+  sdk-grid: Qdrant's official client libraries, each with its install line to copy and links to its repository.
+  Kit: web/sections/sdk-grid.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/sdk-grid.
+
+  Params:
+    page    Page    required
+    header  map     required { kicker?, title, description?, action? { label, href } }: the action is a secondary
+                    button on the heading's right
+    items   slice   required, maps of { name, install?, repo { label, href }, docs? { label, href },
+                    release { label, href }, registry? { label, href } }, in the docs' order. The install line is
+                    copied exactly as the docs give it (components/copy-snippet.html); a library without one shows
+                    its registry link instead
+    layout  string  optional: "grid" (default, every library in a hairline cell grid reaching the rails) or "tabs"
+                    (one tab per language over its install line, on a plate)
+
+  Tabs are the ARIA tabs pattern (<qd-tabs>, js/tabs.js); without JS every library shows under its own heading.
+  Names stand as text until the languages' logos are exported (the kit's rule).
+
+  Example:
+    {{ partial "marketing-26/sections/sdk-grid.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- if not .header }}{{ errorf "marketing-26/sdk-grid: header is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- if not .header.title }}{{ errorf "marketing-26/sdk-grid: header.title is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- if not .items }}{{ errorf "marketing-26/sdk-grid: items is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $layout := .layout | default "grid" -}}
+{{- if not (in (slice "grid" "tabs") $layout) }}{{ errorf "marketing-26/sdk-grid: layout %q is not grid or tabs (page %s)" $layout .page.RelPermalink }}{{ end -}}
+{{- $page := .page -}}
+{{- $titleId := printf "%s-title" (urlize .header.title) -}}
+{{- range .items }}
+  {{- if not .name }}{{ errorf "marketing-26/sdk-grid: an item has no name (page %s)" $page.RelPermalink }}{{ end }}
+  {{- if not (and .repo .release) }}{{ errorf "marketing-26/sdk-grid: %s needs repo and release (page %s)" .name $page.RelPermalink }}{{ end }}
+{{- end -}}
+
+<section class="sdk-grid section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner sdk-grid__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
+          "layout" (cond (isset . "action") "action" "stacked")
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    {{- if eq $layout "tabs" }}
+      {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "tabs") }}
+      {{- $base := printf "sdk-grid-%s" (substr (md5 (jsonify .items)) 0 8) }}
+    <div class="sdk-grid__tray web-tray">
+      <qd-tabs class="sdk-grid__plate web-plate">
+        <div class="tab-bar" role="tablist" aria-label="Language">
+          {{- range $i, $sdk := .items }}
+          <button class="tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>{{ $sdk.name }}</button>
+          {{- end }}
+        </div>
+        {{- range $i, $sdk := .items }}
+        <div class="sdk-grid__panel" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}">
+          <h3 class="heading-card">{{ $sdk.name }}</h3>
+          {{- partial "marketing-26/lib/sdk-grid-install.html" (dict "page" $page "sdk" $sdk) }}
+          {{- partial "marketing-26/lib/sdk-grid-links.html" $sdk }}
+        </div>
+        {{- end }}
+      </qd-tabs>
+    </div>
+    {{- else }}
+    <ul class="sdk-grid__cells web-grid" role="list">
+      {{- range .items }}
+      <li class="sdk-grid__cell">
+        <h3 class="heading-card sdk-grid__name">{{ .name }}</h3>
+        <div class="sdk-grid__install">{{ partial "marketing-26/lib/sdk-grid-install.html" (dict "page" $page "sdk" .) }}</div>
+        {{- partial "marketing-26/lib/sdk-grid-links.html" . }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+</section>

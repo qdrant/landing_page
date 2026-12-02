@@ -1,0 +1,133 @@
+/* Promo banner (partials/marketing-26/sections/promo-banner.html). Values from the kit's
+   web/sections/promo-banner.tsx and web/lib/media-frame.tsx. */
+
+/* The kicker: an icon tile and what the content is, in mono. */
+.promo-banner__kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+}
+
+/* split: the text beside the media, on one plate. */
+.promo-banner__split {
+  display: grid;
+  align-items: center;
+  gap: var(--qd-spacing-32);
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-2xl);
+
+  @media (width >= 768px) {
+    padding: var(--qd-spacing-40);
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--qd-layout-column-gap);
+  }
+}
+.promo-banner__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px; /* the kit's gap-5 */
+  min-inline-size: 0;
+}
+/* A card title on phones, H6 from md. */
+.promo-banner__title {
+  text-wrap: balance;
+
+  @media (width >= 768px) {
+    font-size: var(--qd-type-h6-size);
+    line-height: var(--qd-type-h6-line-height);
+  }
+}
+.promo-banner__description {
+  text-wrap: pretty;
+}
+.promo-banner__action {
+  margin-block-start: var(--qd-spacing-8);
+}
+/* The media on the left from lg. */
+@media (width >= 1024px) {
+  [data-media="left"] > .promo-banner__text {
+    order: 2;
+  }
+  [data-media="left"] > .promo-banner__media {
+    order: 1;
+  }
+}
+.promo-banner__media {
+  min-inline-size: 0;
+  border-radius: calc(var(--radius-xl) + 6px);
+}
+.promo-banner__frame {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+/* The kit's MediaFrame: a hairline frame with a dotted ground and a quiet label, until the cover exists. */
+.promo-banner__placeholder {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  inline-size: 100%;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: var(--qd-spacing-16) var(--qd-spacing-16);
+    opacity: 0.6;
+  }
+}
+.promo-banner__placeholder-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+  text-transform: uppercase;
+}
+
+/* slim: one line inside a plate from md: the kicker, the title (and its line from lg), and a text link. */
+.promo-banner__slim {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  padding: 20px; /* the kit's p-5 */
+  border-radius: var(--radius-xl);
+
+  @media (width >= 768px) {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--qd-spacing-32);
+    padding-inline: var(--qd-spacing-24);
+  }
+}
+.promo-banner__slim > .promo-banner__kicker {
+  flex-shrink: 0;
+}
+.promo-banner__line {
+  flex: 1;
+  min-inline-size: 0;
+  color: var(--foreground);
+  font-size: var(--qd-font-size-16);
+  line-height: 1.5rem; /* the kit's text-base sets it */
+}
+.promo-banner__line-title {
+  font-family: var(--qd-font-family-display);
+}
+.promo-banner__line-text {
+  display: none;
+  color: var(--muted-foreground);
+
+  @media (width >= 1024px) {
+    display: inline;
+  }
+}
+.promo-banner__link {
+  flex-shrink: 0;
+}

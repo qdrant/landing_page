@@ -1,0 +1,81 @@
+{{- /*
+  security-compliance: security controls and certifications: the controls in a hairline cell grid or as a checklist,
+  then the certification badges and the way to the Trust Center on one plate.
+  Kit: web/sections/security-compliance.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/security-compliance.
+
+  Params:
+    page        Page    required
+    header      map     required { kicker?, title, description?, action? { label, href } }; the action is secondary
+    badges      slice   required, maps of { name, file }: files in the kit's web/assets/badges (soc-2, gdpr, hipaa),
+                        drawn in the text color
+    compliance  map     required { title?, text?, action { label, href } }: the Trust Center, the one main action
+    layout      string  optional: "grid" (default: the controls as cells, then the Trust Center on one line from lg)
+                        or "split" (a checklist on the left, the Trust Center on the right from lg)
+    features    slice   grid: maps of { icon (Lucide name), title, text, tag? (a tier, only where the site says so),
+                        link? { label, href } }
+    checklist   slice   split: strings, each with a teal check
+    tones       string  optional (grid), the icons' family: indigo (default), teal, blue, ..., or "mixed" (each the
+                        next family)
+    surface     string  optional: "default" or "raised"
+    id          string  optional, the section's id
+
+  Example:
+    {{ partial "marketing-26/sections/security-compliance.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- range slice "header" "badges" "compliance" }}
+  {{- if not (index $ .) }}{{ errorf "marketing-26/security-compliance: %s is required (page %s)" . $.page.RelPermalink }}{{ end }}
+{{- end -}}
+{{- if not .compliance.action }}{{ errorf "marketing-26/security-compliance: compliance.action is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $layout := .layout | default "grid" -}}
+{{- if not (in (slice "grid" "split") $layout) }}{{ errorf "marketing-26/security-compliance: layout %q is not grid or split" $layout }}{{ end -}}
+{{- if and (eq $layout "grid") (not .features) }}{{ errorf "marketing-26/security-compliance: grid needs features (page %s)" .page.RelPermalink }}{{ end -}}
+{{- if and (eq $layout "split") (not .checklist) }}{{ errorf "marketing-26/security-compliance: split needs a checklist (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $tones := .tones | default "indigo" -}}
+{{- $titleId := printf "%s-title" (.id | default (urlize .header.title)) -}}
+{{- $trust := partial "marketing-26/lib/security-compliance-trust.html" (dict "badges" .badges "compliance" .compliance "row" (eq $layout "grid")) -}}
+
+<section class="security-compliance section web-seam" data-spacing="default" data-layout="{{ $layout }}"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner security-compliance__inner">
+    {{- if eq $layout "split" }}
+    <div class="security-compliance__lead">
+      {{- with .header }}
+        {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
+            "kicker" .kicker "title" .title "description" .description "action" .action) }}
+      {{- end }}
+      <ul class="security-compliance__checklist">
+        {{- range .checklist }}
+        <li class="security-compliance__check">
+          {{- partial "marketing-26/components/icon-tile.html" (dict "icon" "check" "tone" "teal" "size" "sm") }}
+          {{- . -}}
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{ $trust }}
+    {{- else }}
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict
+          "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    <ul class="security-compliance__grid web-grid">
+      {{- range $i, $f := .features }}
+      <li class="security-compliance__cell">
+        {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $f.icon "tone" (cond (eq $tones "mixed") "indigo" $tones) "index" (cond (eq $tones "mixed") $i 0)) }}
+        <div class="security-compliance__text">
+          {{- with $f.tag }}{{ partial "marketing-26/components/badge.html" (dict "label" .) }}{{ end }}
+          <h3 class="heading-card">{{ $f.title }}</h3>
+          <p class="text-small">{{ $f.text }}</p>
+        </div>
+        {{- with $f.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{ $trust }}
+    {{- end }}
+  </div>
+</section>
+{{- /* */ -}}

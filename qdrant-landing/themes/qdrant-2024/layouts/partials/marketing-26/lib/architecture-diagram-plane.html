@@ -1,0 +1,14 @@
+{{- /*
+  architecture-diagram-plane: a plane's title in architecture-diagram (the kit's PlaneTitle): its mono label over its
+  title, and the number of a note on the plane as a whole.
+
+  Params:
+    plane  map     required { title, label? }
+    note   string  optional
+*/ -}}
+{{- if not .plane.title }}{{ errorf "marketing-26/architecture-diagram: a plane needs a title" }}{{ end -}}
+<div class="architecture-diagram__plane">
+  {{- with .plane.label }}<span class="text-xsmall architecture-diagram__plane-label">{{ . }}</span>{{ end }}
+  <span class="architecture-diagram__plane-name">{{ .plane.title }}{{ with $.note }}{{ partial "marketing-26/lib/architecture-diagram-note.html" . }}{{ end }}</span>
+</div>
+{{- /* */ -}}

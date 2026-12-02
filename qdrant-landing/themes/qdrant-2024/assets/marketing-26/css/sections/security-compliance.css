@@ -1,0 +1,116 @@
+/* Security and compliance (partials/marketing-26/sections/security-compliance.html). Values from the kit's
+   web/sections/security-compliance.tsx. */
+
+/* grid: the heading, the cells, then the Trust Center. */
+.security-compliance__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+/* split: the heading and checklist on the left, the Trust Center on the right from lg. */
+.security-compliance[data-layout="split"] .security-compliance__inner {
+  display: grid;
+  align-items: start;
+  gap: var(--qd-spacing-48);
+
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--qd-layout-column-gap);
+  }
+}
+
+/* The controls in a hairline grid (web.css .web-grid draws the lines): 1, 2 from md, 4 from lg. */
+.security-compliance__grid {
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.security-compliance__cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  padding: var(--qd-spacing-32) var(--qd-spacing-24);
+}
+.security-compliance__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-8);
+}
+
+/* split's checklist: a teal check before each item, two columns from sm. */
+.security-compliance__lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-40);
+}
+.security-compliance__checklist {
+  display: grid;
+  gap: var(--qd-spacing-16) var(--qd-spacing-24);
+
+  @media (width >= 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.security-compliance__check {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+  color: var(--foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+}
+
+/* The Trust Center: the badges, a title and line, and the action, on a plate. */
+.security-compliance__trust {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+
+  @media (width >= 768px) {
+    padding: var(--qd-spacing-32);
+  }
+  /* Under the grid: on one line from lg. */
+  &[data-row] {
+    @media (width >= 1024px) {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--qd-spacing-40);
+    }
+  }
+  /* Beside the checklist: level with the list, under the heading's top. */
+  [data-layout="split"] & {
+    @media (width >= 1024px) {
+      margin-block-start: var(--qd-spacing-48);
+    }
+  }
+}
+.security-compliance__badges {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-24);
+  color: var(--muted-foreground);
+}
+.security-compliance__trust-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}
+.security-compliance__trust-action {
+  flex-shrink: 0;
+}

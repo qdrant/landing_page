@@ -1,0 +1,52 @@
+{{- /*
+  page-header: the opener of an index or inner page: a kicker, the page's H1, a line, and a search field or actions.
+  Smaller than a hero: it names the page and gets out of the way. For a landing page's opener, use hero.
+  Kit: web/sections/page-header.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/page-header.
+
+  Compact (80px of padding) with the page's lines. One H1 per page, and it is this one. One primary action at most;
+  a search field replaces the actions, so don't use both.
+
+  Params:
+    page         Page    required
+    title        string  required, the page's H1
+    layout       string  optional: "simple" (default, left-aligned) or "search" (centered, for an index people search)
+    kicker       string  optional
+    description  string  optional, a line or two
+    search       map     optional { placeholder, section?, partition? }: the search field (components/search-field.html),
+                         which opens the site's search dialog on that index (the kit's field sends ?q= to an action
+                         instead; the site's search is a dialog)
+    primary      map     optional { label, href }: the primary button
+    secondary    map     optional { label, href }: the secondary button
+    surface      string  optional: "default" (default) or "raised"
+
+  Example (front matter):
+    - section: page-header
+      layout: search
+      title: Qdrant Blog
+      search: { placeholder: What are you Looking for? }
+*/ -}}
+{{- if not .title }}{{ errorf "marketing-26/page-header: title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "simple" -}}
+{{- if not (in (slice "simple" "search") $layout) }}{{ errorf "marketing-26/page-header: layout %q is not simple or search" $layout }}{{ end -}}
+{{- if and .search (or .primary .secondary) }}{{ errorf "marketing-26/page-header: use a search field or actions, not both (page %s)" .page.File.Path }}{{ end -}}
+{{- with .search }}{{ if not .placeholder }}{{ errorf "marketing-26/page-header: search.placeholder is required (page %s)" $.page.File.Path }}{{ end }}{{ end -}}
+{{- $surface := .surface | default "default" -}}
+{{- $centered := eq $layout "search" -}}
+
+{{- $actions := slice -}}
+{{- with .primary }}{{ $actions = $actions | append (dict "label" .label "href" .href "variant" "primary") }}{{ end -}}
+{{- with .secondary }}{{ $actions = $actions | append (dict "label" .label "href" .href "variant" "secondary") }}{{ end -}}
+{{- $titleId := printf "%s-title" (urlize .title) -}}
+
+<section class="page-header section web-seam" data-spacing="compact" data-layout="{{ $layout }}"{{ if eq $surface "raised" }} data-surface="raised"{{ end }} aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner page-header__inner">
+    {{- partial "marketing-26/components/section-header.html" (dict
+        "level" "h1" "id" $titleId "align" (cond $centered "center" "left")
+        "kicker" .kicker "title" .title "description" .description "actions" $actions) }}
+    {{- with .search }}
+    {{ partial "marketing-26/components/search-field.html" (dict "page" $.page "placeholder" .placeholder "section" .section "partition" .partition) }}
+    {{- end }}
+  </div>
+</section>
+{{- /* */ -}}

@@ -1,0 +1,121 @@
+{{- /*
+  pricing-calculator: an estimate of a cluster's RAM and disk from the capacity planning guide's formulas, without
+  prices (the action opens Qdrant Cloud's calculator for those). The inputs on a plate, the estimate on another.
+  Kit: web/sections/pricing-calculator.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/pricing-calculator.
+
+  The server renders the estimate for the starting values; <qd-pricing-calculator> (js/pricing-calculator.js) updates
+  it as the inputs change and announces it through a polite live region. The fields, their labels, and the
+  estimate's labels are the kit's, written here as the kit writes them in the component. The formula is in the
+  partial lib/pricing-calculator-estimate.html and in the script: keep both in step with the kit's estimate().
+
+  Params:
+    page      Page    required
+    header    map     required { kicker?, title, description?, action? { label, href } }; the action is the primary
+                      button
+    layout    string  optional: "aside" (default: the heading on the left, the calculator on the right in a tray from
+                      lg) or "stacked" (the heading above, the inputs beside the estimate from lg)
+    source    map     optional { label, href }: the guide the formula comes from, linked under the estimate
+    defaults  map     optional starting values { vectors?, dimensions?, replicas?, datatype? ("float32", "float16",
+                      "uint8"), quantization? ("off", "scalar", "turbo4") }; the kit's are 1000000, 768, 2, float32, off
+    surface   string  optional: "default" or "raised"
+    id        string  optional, the section's id
+
+  Example:
+    {{ partial "marketing-26/sections/pricing-calculator.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- if not .header }}{{ errorf "marketing-26/pricing-calculator: header is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $layout := .layout | default "aside" -}}
+{{- if not (in (slice "aside" "stacked") $layout) }}{{ errorf "marketing-26/pricing-calculator: layout %q is not aside or stacked" $layout }}{{ end -}}
+{{- $input := merge (dict "vectors" 1000000 "dimensions" 768 "replicas" 2 "datatype" "float32" "quantization" "off") (.defaults | default dict) -}}
+{{- $datatypes := slice "float32" "float16" "uint8" -}}
+{{- $quantizations := slice (dict "value" "off" "label" "Off") (dict "value" "scalar" "label" "Scalar (int8)") (dict "value" "turbo4" "label" "4-bit TurboQuant") -}}
+{{- if not (in $datatypes $input.datatype) }}{{ errorf "marketing-26/pricing-calculator: defaults.datatype %q is not float32, float16, or uint8" $input.datatype }}{{ end -}}
+{{- if not (in (slice "off" "scalar" "turbo4") $input.quantization) }}{{ errorf "marketing-26/pricing-calculator: defaults.quantization %q is not off, scalar, or turbo4" $input.quantization }}{{ end -}}
+{{- $result := partial "marketing-26/lib/pricing-calculator-estimate.html" $input -}}
+{{- $base := .id | default (printf "sizing-%s-%s" $layout (urlize .header.title)) -}}
+{{- $titleId := printf "%s-title" $base -}}
+{{- $actions := slice -}}
+{{- with .header.action }}{{ $actions = $actions | append (dict "label" .label "href" .href) }}{{ end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "pricing-calculator") -}}
+
+<section class="pricing-calculator section web-seam" data-spacing="default" data-layout="{{ $layout }}"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner pricing-calculator__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
+          "layout" (cond (and (eq $layout "stacked") (gt (len $actions) 0)) "action" "stacked")
+          "kicker" .kicker "title" .title "description" .description "actions" $actions) }}
+    {{- end }}
+    <qd-pricing-calculator class="pricing-calculator__body{{ if eq $layout "aside" }} web-tray{{ end }}">
+      <form class="pricing-calculator__form web-plate" novalidate>
+        <div class="pricing-calculator__field">
+          <label class="site-form__label" for="{{ $base }}-vectors">Number of vectors</label>
+          <input class="site-form__control pricing-calculator__number" id="{{ $base }}-vectors" name="vectors" type="number" min="0" step="100000" inputmode="numeric" value="{{ $input.vectors }}">
+        </div>
+        <div class="pricing-calculator__pair">
+          <div class="pricing-calculator__field">
+            <label class="site-form__label" for="{{ $base }}-dimensions">Dimensions</label>
+            <input class="site-form__control pricing-calculator__number" id="{{ $base }}-dimensions" name="dimensions" type="number" min="1" inputmode="numeric" value="{{ $input.dimensions }}">
+          </div>
+          <div class="pricing-calculator__field">
+            <label class="site-form__label" for="{{ $base }}-replicas">Replication factor</label>
+            <input class="site-form__control pricing-calculator__number" id="{{ $base }}-replicas" name="replicas" type="number" min="1" max="12" inputmode="numeric" value="{{ $input.replicas }}">
+          </div>
+        </div>
+        <div class="pricing-calculator__pair">
+          <div class="pricing-calculator__field">
+            <label class="site-form__label" for="{{ $base }}-datatype">Datatype</label>
+            <span class="site-form__select">
+              <select class="site-form__control" id="{{ $base }}-datatype" name="datatype">
+                {{- range $datatypes }}
+                <option value="{{ . }}"{{ if eq . $input.datatype }} selected{{ end }}>{{ . }}</option>
+                {{- end }}
+              </select>
+              {{ partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 14 "class" "site-form__chevron") }}
+            </span>
+          </div>
+          <div class="pricing-calculator__field">
+            <label class="site-form__label" for="{{ $base }}-quantization">Quantization</label>
+            <span class="site-form__select">
+              <select class="site-form__control" id="{{ $base }}-quantization" name="quantization">
+                {{- range $quantizations }}
+                <option value="{{ .value }}"{{ if eq .value $input.quantization }} selected{{ end }}>{{ .label }}</option>
+                {{- end }}
+              </select>
+              {{ partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 14 "class" "site-form__chevron") }}
+            </span>
+          </div>
+        </div>
+      </form>
+      <div class="pricing-calculator__output web-plate">
+        <div class="pricing-calculator__total">
+          <p class="text-xsmall pricing-calculator__label">Estimated RAM</p>
+          <p class="pricing-calculator__ram" data-out="ram">{{ $result.ram }}</p>
+          <p class="text-small">With ~20% headroom.</p>
+        </div>
+        <dl class="pricing-calculator__parts">
+          {{- range $i, $p := $result.parts }}
+          <div class="pricing-calculator__part">
+            <dt class="text-small" data-out="part-label-{{ $i }}">{{ $p.label }}</dt>
+            <dd class="pricing-calculator__figure" data-out="part-{{ $i }}">{{ $p.size }}</dd>
+          </div>
+          {{- end }}
+          <div class="pricing-calculator__part pricing-calculator__disk">
+            <dt class="text-small">Estimated disk</dt>
+            <dd class="pricing-calculator__figure" data-out="disk">{{ $result.disk }}</dd>
+          </div>
+        </dl>
+        {{- with .source }}
+        <div class="pricing-calculator__source">
+          {{- partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}
+        </div>
+        {{- end }}
+        {{- /* Filled by the script after a change, so a screen reader hears the new estimate once, not every figure. */}}
+        <p class="visually-hidden" aria-live="polite" data-out="announce"></p>
+      </div>
+    </qd-pricing-calculator>
+  </div>
+</section>
+{{- /* */ -}}

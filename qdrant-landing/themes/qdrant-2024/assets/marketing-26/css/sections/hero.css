@@ -137,3 +137,19 @@
     margin-inline: auto;
   }
 }
+
+/* media "code": the tray fills the media slot and the code panel is its plate (the kit's CodePanel with
+   "web-plate w-full"), so the plate's light shows through the panel. */
+.hero__media[data-media="code"] {
+  justify-self: stretch;
+  inline-size: 100%;
+  border-radius: calc(var(--radius-xl) + 6px);
+}
+.hero__code {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+
+  & > .code-panel {
+    background: none;
+  }
+}

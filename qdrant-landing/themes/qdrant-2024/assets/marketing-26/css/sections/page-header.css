@@ -1,0 +1,17 @@
+/* The page header (partials/marketing-26/sections/page-header.html). Values from the kit's
+   web/sections/page-header.tsx: the heading block and the search field 32px apart, left-aligned (simple) or
+   centered (search). */
+.page-header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-32);
+
+  .page-header[data-layout="search"] > & {
+    align-items: center;
+  }
+}
+/* simple: the heading block is at most 768px wide (the kit's max-w-3xl). */
+.page-header[data-layout="simple"] .section-header {
+  max-inline-size: 48rem;
+}

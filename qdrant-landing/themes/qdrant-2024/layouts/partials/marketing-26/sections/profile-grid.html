@@ -1,0 +1,60 @@
+{{- /*
+  profile-grid: community profiles on cards, each with a round photo slot, a name, a role, a short bio, and a badge
+  where the site gives one. Kit: web/sections/profile-grid.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/profile-grid.
+
+  Params:
+    page      Page    required
+    header    map     required { kicker?, title, description?, action? { label, href } (a text link) }
+    profiles  slice   required, maps of { name, role, bio, distinguished? bool }, in the site's order
+    badge     string  optional, the words on a distinguished profile's badge ("Distinguished" by default, as the kit)
+    columns   int     optional: 3 (default) or 4, from lg; two at md, one on phones
+    surface   string  optional: "default" or "raised"
+    id        string  optional, the section's id
+
+  Photos are the initials until a page supplies them (lib/team-grid-photo.html); a person with a GitHub login in the
+  kit's authors list shows that picture.
+*/ -}}
+{{- if not .header.title }}{{ errorf "marketing-26/profile-grid: header.title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- if not .profiles }}{{ errorf "marketing-26/profile-grid: profiles is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $columns := .columns | default 3 | int -}}
+{{- if not (in (slice 3 4) $columns) }}{{ errorf "marketing-26/profile-grid: columns %d is not 3 or 4" $columns }}{{ end -}}
+{{- $badge := .badge | default "Distinguished" -}}
+{{- $titleId := printf "%s-title" (.id | default (printf "profile-grid-%s" (urlize .header.title))) -}}
+
+<section class="profile-grid section web-seam" data-spacing="default" aria-labelledby="{{ $titleId }}"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner profile-grid__inner">
+    {{- with .header }}
+    {{- $link := "" }}
+    {{- with .action }}{{ $link = partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href) }}{{ end }}
+    {{- partial "marketing-26/components/section-header.html" (dict
+        "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
+        "kicker" .kicker "title" .title "description" .description "actionsHTML" $link) }}
+    {{- end }}
+    <ul class="profile-grid__cards" data-columns="{{ $columns }}">
+      {{- range .profiles }}
+      <li class="profile-grid__card web-plate">
+        <div class="profile-grid__top">
+          {{ partial "marketing-26/lib/team-grid-photo.html" (dict "name" .name "size" "64") }}
+          {{- if .distinguished }}
+          {{- /* The design system's outline Badge with an icon (badge.css), which components/badge.html has no slot for. */}}
+          <span class="badge profile-grid__badge" data-variant="outline">
+            {{- partial "marketing-26/icon.html" (dict "name" "sparkles" "size" 12 "class" "profile-grid__badge-icon") -}}
+            {{ $badge -}}
+          </span>
+          {{- end }}
+        </div>
+        <div class="profile-grid__name">
+          <h3 class="heading-card">{{ .name }}</h3>
+          <p class="text-small">{{ .role }}</p>
+        </div>
+        <p class="text-small">{{ .bio }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- /* */ -}}

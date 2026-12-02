@@ -1,0 +1,50 @@
+{{- /*
+  newsletter: one email field and a Subscribe button, with a title and a line. Kit: web/sections/newsletter.tsx, spec
+  at https://qdrant-brand-studio.netlify.app/web/docs/newsletter.
+
+    band  the title and line in one cell, the field in the other, in a hairline grid that reaches the rails (two
+          columns from lg)
+    card  the same on a plate, centered, 56rem at most (side by side from lg)
+
+  The field's label ("Email", the kit's) is for screen readers; the placeholder shows the hint. Not wired, as the kit's:
+  method "dialog" outside a dialog submits nowhere, and the browser still checks the address. A page connects it.
+
+  Params:
+    page         Page    required
+    title        string  required
+    description  string  optional
+    placeholder  string  optional, the field's hint ("Enter your email" by default, the kit's)
+    submit       string  optional, the button ("Subscribe" by default, the kit's)
+    layout       string  optional: "band" (default) or "card"
+    id           string  optional, the section's id
+
+  Example:
+    {{ partial "marketing-26/sections/newsletter.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- if not .title }}{{ errorf "marketing-26/newsletter: title is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $layout := .layout | default "band" -}}
+{{- if not (in (slice "band" "card") $layout) }}{{ errorf "marketing-26/newsletter: layout %q is not band or card" $layout }}{{ end -}}
+{{- /* A number per newsletter on the page, so two of them never share ids. */ -}}
+{{- $n := add (.page.Store.Get "marketing-26-newsletter" | default 0) 1 -}}
+{{- .page.Store.Set "marketing-26-newsletter" $n -}}
+{{- $base := printf "newsletter-%d" $n -}}
+
+{{- $text := printf `<div class="newsletter__text"><h2 class="heading-card newsletter__title" id="%s-title">%s</h2>%s</div>`
+      $base (htmlEscape .title) (cond (isset . "description") (printf `<p class="text-body newsletter__description">%s</p>` (htmlEscape .description)) "") -}}
+{{- $button := partial "marketing-26/components/button.html" (dict "label" (.submit | default "Subscribe") "type" "submit") -}}
+{{- $form := printf `<form class="newsletter__form" method="dialog"><label class="visually-hidden" for="%s-email">Email</label><input class="newsletter__input" id="%s-email" type="email" name="email" required placeholder="%s" autocomplete="email">%s</form>`
+      $base $base (htmlEscape (.placeholder | default "Enter your email")) $button -}}
+
+<section class="newsletter section web-seam" data-spacing="compact" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $base }}-title">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner">
+    {{- if eq $layout "card" }}
+    <div class="newsletter__card web-plate">{{ $text | safeHTML }}{{ $form | safeHTML }}</div>
+    {{- else }}
+    <div class="newsletter__band web-grid">
+      <div class="newsletter__cell">{{ $text | safeHTML }}</div>
+      <div class="newsletter__cell" data-cell="form">{{ $form | safeHTML }}</div>
+    </div>
+    {{- end }}
+  </div>
+</section>
