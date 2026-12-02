@@ -19,7 +19,7 @@ Using an AI coding assistant? Qdrant's [agentic tools](/documentation/agentic-to
 {{< cards-list >}}
 - icon: /icons/outline/life-buoy-purple.svg
   title: Open a Ticket
-  content: Premium or Standard customers, open a ticket in the support portal.
+  content: Qdrant Cloud customers on Premium or Standard, open a ticket in the support portal.
   link: https://support.qdrant.io/
 - icon: /icons/outline/discord-blue.svg
   title: Community Discord
@@ -80,7 +80,7 @@ Business hours are Monday to Friday, 08:00 to 18:00 CET, excluding public holida
 {{< cards-list >}}
 - icon: /icons/outline/headphones-blue.svg
   title: Support Portal
-  content: Open a ticket at support.qdrant.io or from the Qdrant Cloud Console. Use the portal for every Severity 1 and 2 issue.
+  content: For paying Qdrant Cloud customers only. Open a ticket at support.qdrant.io or from the Qdrant Cloud Console, and use the portal for every Severity 1 and 2 issue.
   link: https://support.qdrant.io/
 - icon: /icons/outline/mail-blue.svg
   title: Email
