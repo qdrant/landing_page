@@ -1,0 +1,55 @@
+# The Qdrant Private Cloud page on the marketing-26 design, previewed at /marketing-26/private-cloud/ with the catalog
+# (content/marketing-26/_content.gotmpl) until all marketing-26 pages move to their real URLs together; /private-cloud/
+# keeps the old design until then. It follows the brand kit's web/pages/private-cloud.tsx, with its copy word for word
+# from the kit's web/content/private-cloud.ts and its diagrams from web/visuals/private-cloud.tsx. The logo grid ends
+# in the Home page's "See more customers" cell, so its rows are full.
+
+# The live page's own title and description are placeholders ("private-cloud"), so these are the hero's.
+title: Qdrant Private Cloud. Run Qdrant On-Premise.
+description: Effortlessly deploy and manage your enterprise-ready vector search fully on-premise, enhancing security for AI-driven applications.
+
+sections:
+  - section: hero
+    layout: centered
+    title: Qdrant Private Cloud. Run Qdrant On-Premise.
+    description: Effortlessly deploy and manage your enterprise-ready vector search fully on-premise, enhancing security for AI-driven applications.
+    primary: { label: Contact us, href: /contact-us/ }
+    # Your applications querying a Qdrant cluster in your own Kubernetes, with no connection to Qdrant Cloud; taller
+    # on phones, so the cluster stays readable.
+    visual: { name: diagram, diagram: on-premise, width: 1200, aspect: "4 / 1", phoneAspect: "3 / 2" }
+    visualFrame: none
+
+  # One statement beside its diagram; the site gives it no heading, so the row's title is an h2.
+  - section: feature-rows
+    rows:
+      - title: Qdrant Private Cloud offers a dedicated, on-premise solution that guarantees supreme data privacy and sovereignty.
+        text: Designed for enterprise-grade demands, it provides a seamless management experience for your vector workloads, ensuring optimal performance and security for vector search and AI applications.
+        visual: { name: diagram, diagram: data-sovereignty, aspect: "552 / 400" }
+
+  # The shared customer list (headless/customer-list), in the site's order.
+  - section: logo-cloud
+    layout: grid
+    logos:
+      - { name: AlphaSense, logo: alphasense }
+      - { name: Deutsche Telekom, logo: telekom }
+      - { name: HubSpot, logo: hubspot }
+      - { name: Disney, logo: disney }
+      - { name: BCG X, logo: bcg-x }
+      - { name: CB Insights, logo: cb-insights }
+      - { name: Vivendi, logo: vivendi }
+      - { name: GitBook, logo: gitbook }
+      - { name: Microsoft, logo: microsoft }
+      - { name: Dust, logo: dust }
+      - { name: GLG, logo: glg }
+      - { name: Mozilla, logo: mozilla }
+      - { name: Johnson & Johnson, logo: johnson-and-johnson }
+      - { name: HRS Group, logo: hrs-group }
+      - { name: Kaufland, logo: kaufland }
+      - { name: Deloitte, logo: deloitte }
+      - { name: Hewlett Packard Enterprise, logo: hewlett-packard-enterprise }
+    action: { label: See more customers, href: /customers/ }
+
+  - section: cta
+    layout: band
+    title: To learn more about Qdrant Private Cloud, please contact our team.
+    primary: { label: Contact us, href: /contact-us/ }
