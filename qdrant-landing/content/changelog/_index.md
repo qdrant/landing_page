@@ -18,6 +18,14 @@ hero:
 # Order does not matter, entries are sorted by date.
 entries:
   - product: qdrant
+    version: v1.20.3
+    date: 2026-12-01
+    highlights:
+      - "Sparse vector search 1.7x to 4.9x faster, and faster BM25 scans"
+      - "Fix collection data being deleted after moving a standalone node into a cluster, and deleted points coming back after a shard snapshot transfer"
+      - "Security fixes, including crashes from deeply nested requests and payloads. Recovering snapshots from HTTPS URLs with a private certificate now requires `tls.ca_cert`"
+    url: https://github.com/qdrant/qdrant/releases/tag/v1.20.3
+  - product: qdrant
     version: v1.20.2
     date: 2026-11-16
     highlights:
@@ -127,6 +135,20 @@ entries:
     blog: /blog/qdrant-1.17.x/
     url: https://github.com/qdrant/qdrant/releases/tag/v1.17.0
 
+  - product: private-cloud
+    version: 1.17.0
+    date: 2026-11-23
+    highlights:
+      - "[Store Qdrant snapshots in Amazon S3](/documentation/private-cloud/qdrant-cluster-management/#storing-snapshots-in-object-storage) or an S3-compatible store instead of on snapshot volumes"
+      - "Optionally copy existing snapshots to the bucket with `operator.settings.features.clusterManagement.snapshotMigration.enable`"
+      - "Fix the cluster manager keeping extra replicas when several nodes are scaled down at once"
+    url: /documentation/private-cloud/changelog/#1170-2026-11-23
+  - product: private-cloud
+    version: 1.16.0
+    date: 2026-11-09
+    highlights:
+      - "New `spec.config.storage.snapshots` field on `QdrantCluster` for storing Qdrant snapshots in S3, configured with Private Cloud 1.17.0 or later"
+    url: /documentation/private-cloud/changelog/#1160-2026-11-09
   - product: private-cloud
     version: 1.15.0
     date: 2026-11-05
