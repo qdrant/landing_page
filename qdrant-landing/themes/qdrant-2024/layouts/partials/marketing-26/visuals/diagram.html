@@ -11,7 +11,7 @@
                      quantization, projector, rerank, benchmark, indexing, storage, inference, rag,
                      agent-memory, recommend, anomaly, hnsw-layers, managed-scaling,
                      cloud-operations, hybrid-responsibility, on-premise, data-sovereignty, edge-facet,
-                     edge-mission-control, edge-smart-glasses, edge-sentinel, edge-visual-search
+                     edge-mission-control, edge-smart-glasses, edge-sentinel, edge-visual-search, serverless-tenants
     width    int     optional, the box's width in px (552 by default, as DiagramFrame), or "full" for the
                      container's width (a card's cover)
     aspect       string  optional, its aspect ratio ("4 / 3" by default)
@@ -22,7 +22,7 @@
   Example (front matter):
     visual: { name: diagram, diagram: hybrid, width: 552, aspect: "4 / 3" }
 */ -}}
-{{- $names := slice "hybrid" "late-interaction" "filtered-route" "quantization" "projector" "rerank" "benchmark" "indexing" "storage" "inference" "rag" "agent-memory" "recommend" "anomaly" "hnsw-layers" "managed-scaling" "cloud-operations" "hybrid-responsibility" "on-premise" "data-sovereignty" "edge-facet" "edge-mission-control" "edge-smart-glasses" "edge-sentinel" "edge-visual-search" -}}
+{{- $names := slice "hybrid" "late-interaction" "filtered-route" "quantization" "projector" "rerank" "benchmark" "indexing" "storage" "inference" "rag" "agent-memory" "recommend" "anomaly" "hnsw-layers" "managed-scaling" "cloud-operations" "hybrid-responsibility" "on-premise" "data-sovereignty" "edge-facet" "edge-mission-control" "edge-smart-glasses" "edge-sentinel" "edge-visual-search" "serverless-tenants" -}}
 {{- if not (in $names .diagram) }}{{ errorf "marketing-26/diagram: %q is not one of %s (page %s)" .diagram (delimit $names ", ") .page.RelPermalink }}{{ end -}}
 {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "diagrams") -}}
 {{- $width := "100%" -}}

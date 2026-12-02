@@ -37,6 +37,7 @@ import { EdgeMissionControl } from 'qdrant-brand-kit/web/visuals/diagrams/edge-m
 import { EdgeSmartGlasses } from 'qdrant-brand-kit/web/visuals/diagrams/edge-smart-glasses.tsx';
 import { EdgeSentinel } from 'qdrant-brand-kit/web/visuals/diagrams/edge-sentinel.tsx';
 import { EdgeVisualSearch } from 'qdrant-brand-kit/web/visuals/diagrams/edge-visual-search.tsx';
+import { ServerlessTenants } from 'qdrant-brand-kit/web/visuals/diagrams/serverless-tenants.tsx';
 // Not a diagram file, but drawn the same way: the Home hero's planet (web/visuals/vector-planet.tsx).
 import { VectorPlanet } from 'qdrant-brand-kit/web/visuals/vector-planet.tsx';
 
@@ -67,6 +68,7 @@ const components = {
   'edge-smart-glasses': EdgeSmartGlasses,
   'edge-sentinel': EdgeSentinel,
   'edge-visual-search': EdgeVisualSearch,
+  'serverless-tenants': ServerlessTenants,
   'vector-planet': VectorPlanet,
 };
 

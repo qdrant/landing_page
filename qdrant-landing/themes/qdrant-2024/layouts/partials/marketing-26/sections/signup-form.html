@@ -1,0 +1,82 @@
+{{- /*
+  signup-form: an application or a waitlist: what joining gets you, and the site's form beside it. Kit:
+  web/sections/signup-form.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/signup-form.
+
+  Params:
+    page                 Page    required
+    header               map     required { kicker?, title, description? }
+    form                 map     required, the form (components/site-form.html)
+    layout               string  optional: "application" (default, the benefits on plates, each with an icon on a
+                                 tile in the next color family) or "waitlist" (numbered reasons on hairlines)
+    benefits             slice   optional, maps of { title, text?, icon? (Lucide name) }
+    benefitsTitle        string  optional
+    benefitsDescription  string  optional
+    aside                string  optional, a closing line under the benefits
+    id                   string  optional, the section's id (the Serverless hero's button links to "form")
+
+  Without benefits or the text around them, the heading takes the left column beside the form, sticky from lg (the
+  Serverless page, where the reasons to join are the section above). The form isn't wired (see site-form.html).
+*/ -}}
+{{- if not .header }}{{ errorf "marketing-26/signup-form: header is required (page %s)" .page.File.Path }}{{ end -}}
+{{- if not .form }}{{ errorf "marketing-26/signup-form: form is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "application" -}}
+{{- if not (in (slice "application" "waitlist") $layout) }}{{ errorf "marketing-26/signup-form: layout %q is not application or waitlist" $layout }}{{ end -}}
+{{- $titleId := printf "%s-title" (urlize .header.title) -}}
+{{- $formId := .id | default (urlize .header.title) -}}
+{{- $benefits := .benefits | default slice -}}
+{{- $headingOnly := not (or $benefits .benefitsTitle .benefitsDescription .aside) -}}
+{{- $toneList := slice "indigo" "teal" "blue" "purple" "cyan" "green" "orange" "pink" -}}
+{{- $header := partial "marketing-26/components/section-header.html" (dict "id" $titleId "align" "left" "layout" "stacked"
+      "kicker" .header.kicker "title" .header.title "description" .header.description) -}}
+{{- $form := partial "marketing-26/components/site-form.html" (dict "id" $formId "form" .form) -}}
+
+<section class="signup-form section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  {{- if $headingOnly }}
+  <div class="section__inner signup-form__columns">
+    <div class="signup-form__sticky">{{ $header }}</div>
+    {{ $form }}
+  </div>
+  {{- else }}
+  <div class="section__inner signup-form__inner">
+    {{ $header }}
+    <div class="signup-form__columns">
+      <div class="signup-form__benefits">
+        {{- if or .benefitsTitle .benefitsDescription }}
+        <div class="signup-form__benefits-head">
+          {{- with .benefitsTitle }}<h3 class="heading-card">{{ . }}</h3>{{ end }}
+          {{- with .benefitsDescription }}<p class="text-body">{{ . }}</p>{{ end }}
+        </div>
+        {{- end }}
+        {{- if eq $layout "application" }}
+        <ul class="signup-form__plates">
+          {{- range $i, $b := $benefits }}
+          <li class="signup-form__plate web-plate web-plate-simple">
+            {{- with $b.icon }}{{ partial "marketing-26/components/icon-tile.html" (dict "icon" . "tone" (index $toneList (mod $i (len $toneList)))) }}{{ end }}
+            <div class="signup-form__benefit-text">
+              <h4 class="heading-card signup-form__benefit-title">{{ $b.title }}</h4>
+              {{- with $b.text }}<p class="text-small">{{ . }}</p>{{ end }}
+            </div>
+          </li>
+          {{- end }}
+        </ul>
+        {{- else }}
+        <ol class="signup-form__reasons">
+          {{- range $i, $b := $benefits }}
+          <li class="signup-form__reason">
+            <span class="signup-form__number" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+            <div class="signup-form__benefit-text">
+              <h4 class="heading-card signup-form__benefit-title">{{ $b.title }}</h4>
+              {{- with $b.text }}<p class="text-small">{{ . }}</p>{{ end }}
+            </div>
+          </li>
+          {{- end }}
+        </ol>
+        {{- end }}
+        {{- with .aside }}<p class="text-small">{{ . }}</p>{{ end }}
+      </div>
+      {{ $form }}
+    </div>
+  </div>
+  {{- end }}
+</section>

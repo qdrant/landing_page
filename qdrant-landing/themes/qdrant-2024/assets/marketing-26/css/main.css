@@ -58,6 +58,7 @@
 @import "./components/post-card.css" layer(components);
 @import "./components/pagination.css" layer(components);
 @import "./components/search-field.css" layer(components);
+@import "./components/site-form.css" layer(components);
 
 /* Visuals for sections' visual slots (product screens, diagrams, canvas scenes) and card patterns. */
 @import "./visuals/console.css" layer(sections);
@@ -87,6 +88,8 @@
 @import "./sections/feature-tabs.css" layer(sections);
 @import "./sections/blog-grid.css" layer(sections);
 @import "./sections/steps.css" layer(sections);
+@import "./sections/with-without.css" layer(sections);
+@import "./sections/signup-form.css" layer(sections);
 @import "./sections/article.css" layer(sections);
 @import "./sections/footer.css" layer(sections);
 @import "./sections/catalog.css" layer(sections);

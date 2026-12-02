@@ -77,6 +77,15 @@
   font-size: var(--qd-type-text-xl-size);
   line-height: var(--qd-type-text-xl-line-height);
 }
+/* A list item's or a row's title, under a card or column title (the kit's heading.item): 16px, its line 1.3, the
+   heading face and weight. */
+.heading-item {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: var(--qd-font-size-16);
+  font-weight: var(--web-heading-weight, var(--qd-font-weight-semibold));
+  line-height: var(--qd-line-height-130);
+}
 
 /* Text sizes: 20px, 18px lead, 16px body, 14px and 12px small print, in the muted text color. */
 .text-xl,

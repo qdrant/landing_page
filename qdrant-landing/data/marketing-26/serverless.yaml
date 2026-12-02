@@ -1,0 +1,118 @@
+# The Qdrant Serverless page on the marketing-26 design, previewed at /marketing-26/serverless/ with the catalog
+# (content/marketing-26/_content.gotmpl) until all marketing-26 pages move to their real URLs together; /serverless/
+# keeps the old design until then. It follows the brand kit's web/pages/serverless.tsx, with its copy word for word
+# from the kit's web/content/serverless.ts, platform.ts (serverlessFit), and conversion.ts (serverless), generated
+# from those files. The waitlist is the site's HubSpot form's fields in the kit's look, not wired (as the kit's):
+# the live page's form (content/serverless/contact-form.md) is connected when the page moves to its real URL.
+
+title: Qdrant Serverless
+description: Run vector search on Qdrant Cloud without clusters or capacity planning. Create a collection, load vectors, and search with usage-based pricing and the same Qdrant API. Join the waitlist.
+sections:
+- section: hero
+  layout: centered
+  kicker: Coming Soon
+  title: Qdrant Serverless
+  description: 'We''re bringing serverless to Qdrant Cloud. No clusters, no capacity planning, no scaling to manage: create a collection, load vectors, and search. Same Qdrant API. Tell us about your workload and we''ll reach out.'
+  primary:
+    label: Join the Waitlist
+    href: "#form"
+  visual:
+    name: diagram
+    diagram: serverless-tenants
+    width: 1200
+    aspect: 4 / 1
+  visualFrame: none
+- section: with-without
+  header:
+    title: What Is Qdrant Serverless?
+    description: Serverless vector search removes the cluster from the equation. You don't choose node sizes, plan capacity, or manage scaling. Instead, just create a collection, send vectors, and search. Pricing is based on usage. It runs on the same engine and the same API as other Qdrant deployment, including filtered search, hybrid search, and multivector support.
+  use:
+    title: When to Use It
+    description: Serverless is built for workloads where provisioned capacity isn't the best fit.
+    items:
+    - title: Multitenant AI Applications
+      text: SaaS products where each customer has their own set of vectors that only they can access. Thousands of small, isolated tenants without running a cluster sized for their sum.
+    - title: Spiky or Idle Workloads
+      text: Applications with bursty, unpredictable, or infrequent traffic. Internal tools, agent memory, and long-tail features that don't justify dedicated compute.
+    - title: Fast Starts, Small Footprints
+      text: Prototypes and early products that need production-grade vector search from day one without capacity planning. Start small, grow without re-architecting.
+  avoid:
+    title: When Not to Use It
+    items:
+    - title: Sustained, Latency-Critical Traffic
+      text: If your workload runs a sustained high query volume with strict latency requirements, a dedicated cluster gives you consistent, predictable performance and is usually more cost-effective at constant utilization.
+    - title: Non-Multitenant Use Case
+      text: If you have a non-multitenant use case or small set of very large tenants, it may not be a good fit.
+    - title: Full Control or Network Isolation
+      text: If you need full infrastructure control or network isolation, look at Qdrant Cloud (dedicated), Hybrid Cloud or Private Cloud.
+  note: The right tool depends on your workload, which is what the waitlist form asks about.
+- section: signup-form
+  id: form
+  layout: waitlist
+  header:
+    title: Join the Waitlist
+  form:
+    fields:
+    - name: email
+      label: Email
+      type: email
+      required: true
+    - name: firstname
+      label: First name
+      type: text
+      required: true
+      half: true
+    - name: lastname
+      label: Last name
+      type: text
+      required: true
+      half: true
+    - name: company
+      label: Company
+      type: text
+    - name: what_are_you_building
+      label: What are you building?
+      type: textarea
+      required: true
+      placeholder: 'For example: a research assistant where each customer uploads their own documents and searches only their own data.'
+    - name: is_your_workload_multitenant
+      label: Is your workload multi-tenant?
+      type: select
+      options:
+      - 'Yes'
+      - 'No'
+    - name: vectors_in_your_largest_collection
+      label: Vectors in your largest collection
+      type: select
+      options:
+      - Under 100,000
+      - 100,000 to 1 million
+      - 1 million to 10 million
+      - More than 10 million
+    - name: where_do_you_run_vector_search_today
+      label: Where do you run vector search today?
+      type: select
+      required: true
+      options:
+      - Qdrant open source (self-hosted)
+      - Qdrant Cloud
+      - Another vector search engine
+      - Nowhere yet, still evaluating
+    - name: communications
+      label: I agree to receive other communications from Qdrant.
+      type: checkbox
+    submit: Join Waitlist
+    note: We care about your privacy. Learn how we handle your data in our Privacy Policy.
+- section: faq
+  layout: narrow
+  header:
+    title: FAQs
+  items:
+  - question: What is serverless vector search?
+    answer: A deployment model where you don't provision or manage clusters. You send vectors and queries; capacity scales with your workload, and you pay based on usage.
+  - question: Will it support the full Qdrant API?
+    answer: Yes. Serverless runs the same Qdrant engine as every other deployment, including filtered search, hybrid search, and multivector support.
+  - question: When will it be available?
+    answer: We're rolling out access in stages, starting with a limited group from the waitlist. Join the waitlist and tell us about your workload to be considered for early access.
+  - question: How will pricing work?
+    answer: We'll publish details soon.
