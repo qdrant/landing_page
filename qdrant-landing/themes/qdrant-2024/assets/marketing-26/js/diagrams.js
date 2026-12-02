@@ -30,6 +30,8 @@ import { HnswLayers } from 'qdrant-brand-kit/web/visuals/diagrams/hnsw-layers.ts
 import { ManagedScaling } from 'qdrant-brand-kit/web/visuals/diagrams/managed-scaling.tsx';
 import { CloudOperations } from 'qdrant-brand-kit/web/visuals/diagrams/cloud-operations.tsx';
 import { HybridResponsibility } from 'qdrant-brand-kit/web/visuals/diagrams/hybrid-responsibility.tsx';
+import { OnPremise } from 'qdrant-brand-kit/web/visuals/diagrams/on-premise.tsx';
+import { DataSovereignty } from 'qdrant-brand-kit/web/visuals/diagrams/data-sovereignty.tsx';
 // Not a diagram file, but drawn the same way: the Home hero's planet (web/visuals/vector-planet.tsx).
 import { VectorPlanet } from 'qdrant-brand-kit/web/visuals/vector-planet.tsx';
 
@@ -53,6 +55,8 @@ const components = {
   'managed-scaling': ManagedScaling,
   'cloud-operations': CloudOperations,
   'hybrid-responsibility': HybridResponsibility,
+  'on-premise': OnPremise,
+  'data-sovereignty': DataSovereignty,
   'vector-planet': VectorPlanet,
 };
 
