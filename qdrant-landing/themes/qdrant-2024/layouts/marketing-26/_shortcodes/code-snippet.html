@@ -1,0 +1,122 @@
+{{- /*
+  code-snippet on marketing-26 pages: the same snippet files and logic as the site's code-snippet shortcode
+  (layouts/shortcodes/code-snippet.html, the documentation's), in the new design.
+
+    {{< code-snippet path="/documentation/headless/snippets/points-id/" order="python http go" >}}
+
+  - path: the snippet folder. Its .md files and generated/<block>/ (or generated/) are the languages, one fenced
+    block each; a file starting with "_" is skipped.
+  - order: optional, the languages to put first; otherwise the nearest section's `snippetsOrder`, then the rest.
+  - block: optional, the generated/ subfolder.
+  - Deployment types (_server, _edge, _serverless subfolders, when any exist): one set of languages each, Qdrant
+    Server first by default, with pills to switch between them when there are two or more.
+
+  Each language renders through the page's code block hook (_markup/render-codeblock.html), so the blocks come out
+  side by side and js/code-group.js joins them into one plate with a tab per language, as consecutive code blocks
+  in a post are. A file that is not a fenced block (a language the feature doesn't support yet) renders as a block
+  holding that note. Without the script, every language shows, one after the other, and every deployment type with
+  its name.
+
+  The Markdown output keeps using layouts/shortcodes/code-snippet.markdown.md.
+*/ -}}
+{{- $path := .Get "path" -}}
+{{- $order := .Get "order" -}}
+{{- $block := .Get "block" | default "" -}}
+{{- $page := .Page -}}
+
+{{- /* The order: the parameter, else the nearest section's snippetsOrder, from the longest path down. */ -}}
+{{- if $order }}
+  {{- $order = split $order " " -}}
+{{- else }}
+  {{- $order = slice -}}
+  {{- $parts := split $path "/" -}}
+  {{- range seq (len $parts) }}
+    {{- $section := site.GetPage "section" (delimit (first (add (sub (len $parts) .) 1) $parts) "/") -}}
+    {{- if and $section $section.Params.snippetsOrder }}
+      {{- $order = $section.Params.snippetsOrder -}}
+      {{- break -}}
+    {{- end }}
+  {{- end }}
+{{- end -}}
+
+{{- $deploymentTypes := slice
+  (dict "dir" "_server" "label" "Qdrant Server")
+  (dict "dir" "_edge" "label" "Qdrant Edge")
+  (dict "dir" "_serverless" "label" "Qdrant Serverless")
+-}}
+{{- $basePath := printf "content/%s" $path -}}
+
+{{- /* The snippet files of one folder (and its generated/ folder), as { language: content }. */ -}}
+{{- $read := dict -}}
+{{- $variants := slice -}}
+{{- range $deploymentTypes }}
+  {{- $files := dict -}}
+  {{- range $dir := slice (printf "%s/%s" $basePath .dir) (printf "%s/%s/generated/%s" $basePath .dir $block) }}
+    {{- if fileExists $dir }}
+      {{- range readDir $dir }}
+        {{- if and (strings.HasSuffix .Name ".md") (not (strings.HasPrefix .Name "_")) }}
+          {{- $files = merge $files (dict (strings.TrimSuffix ".md" .Name) (readFile (printf "%s/%s" $dir .Name))) -}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- if $files }}{{ $variants = $variants | append (merge . (dict "files" $files)) }}{{ end -}}
+{{- end -}}
+{{- if not $variants }}
+  {{- $files := dict -}}
+  {{- range $dir := slice $basePath (printf "%s/generated/%s" $basePath $block) }}
+    {{- if fileExists $dir }}
+      {{- range readDir $dir }}
+        {{- if and (strings.HasSuffix .Name ".md") (not (strings.HasPrefix .Name "_")) }}
+          {{- $files = merge $files (dict (strings.TrimSuffix ".md" .Name) (readFile (printf "%s/%s" $dir .Name))) -}}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- if not $files }}{{ errorf "marketing-26/code-snippet: no snippet files in %s (page %s)" $path $page.File.Path }}{{ end -}}
+  {{- $variants = slice (dict "dir" "" "label" "" "files" $files) -}}
+{{- end -}}
+
+{{- /* Qdrant Server shows by default when it is there, else the first type. */ -}}
+{{- $default := (index $variants 0).dir -}}
+{{- range $variants }}{{ if eq .dir "_server" }}{{ $default = "_server" }}{{ end }}{{ end -}}
+
+{{- partial "marketing-26/require-js.html" (dict "page" $page "name" "code-group") -}}
+<qd-code-snippet class="code-snippet">
+  {{- if ge (len $variants) 2 }}
+  <div class="code-snippet__deployments" role="group" aria-label="Deployment type" hidden>
+    <span class="code-snippet__deployments-label text-small">Deployment type</span>
+    <div class="tab-list web-tray">
+      {{- range $variants }}
+      <button class="tab" type="button" data-deployment="{{ strings.TrimPrefix "_" .dir }}" aria-pressed="{{ eq .dir $default }}">{{ .label }}</button>
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+  {{- range $variants }}
+    {{- $files := .files }}
+    {{- $names := slice }}
+    {{- range $order }}{{ if index $files . }}{{ $names = $names | append . }}{{ end }}{{ end }}
+    {{- range $name, $_ := $files }}{{ if not (in $order $name) }}{{ $names = $names | append $name }}{{ end }}{{ end }}
+  <div class="code-snippet__variant"{{ with .dir }} data-deployment="{{ strings.TrimPrefix "_" . }}"{{ end }}{{ if and .dir (ne .dir $default) }} data-default="false"{{ end }}>
+    {{- with .label }}{{ if ge (len $variants) 2 }}<p class="code-snippet__variant-label text-small">{{ . }}</p>{{ end }}{{ end }}
+    {{- range $names }}
+      {{- $content := index $files . }}
+      {{- if strings.HasPrefix (strings.TrimSpace $content) "```" }}
+        {{- $page.RenderString $content }}
+      {{- else }}
+        {{- $language := partial "marketing-26/lib/code-language.html" . }}
+    <figure class="code-block web-plate" data-lang="{{ . }}">
+      <figcaption class="code-block__title">
+        <span class="code-block__lang" data-label="{{ $language.label }}">
+          <span class="code-block__lang-name">{{ $language.label }}</span>
+        </span>
+      </figcaption>
+      <div class="code-block__note text-small">{{ $page.RenderString $content }}</div>
+    </figure>
+      {{- end }}
+    {{- end }}
+  </div>
+  {{- end }}
+</qd-code-snippet>
+{{- /* */ -}}

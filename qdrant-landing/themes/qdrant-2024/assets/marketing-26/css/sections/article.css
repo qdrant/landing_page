@@ -310,12 +310,79 @@
   border-radius: var(--radius-xl);
 }
 .code-block__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-4) var(--qd-spacing-12);
   padding: 10px var(--qd-spacing-16);
   border-block-end: 1px solid var(--web-line);
   color: var(--muted-foreground);
   font-family: var(--qd-font-family-mono);
   font-size: var(--qd-font-size-12);
   line-height: 1rem;
+}
+/* The language's name (lib/code-language.html), in Mona Sans like the tab it becomes. */
+.code-block__lang {
+  font-family: var(--qd-font-family-sans);
+}
+.code-block__note {
+  padding: 20px;
+  color: var(--muted-foreground);
+
+  & p {
+    margin: 0;
+  }
+}
+
+/* Consecutive code blocks joined into one plate with a tab per language (js/code-group.js), as the old design's
+   language switcher did: the tab pills on the plate's bar (components/tabs.css), one per language, and the blocks
+   inside as its panels, without plates or title bars of their own (a fence's file title stays). */
+.code-group {
+  display: block; /* a custom element is inline by default, which leaves the plate's ground and border unpainted */
+}
+.code-group__panel {
+  margin: 0;
+  border-radius: 0;
+
+  &:focus-visible {
+    outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+    outline-offset: calc(-1 * var(--qd-ui-focus-width));
+  }
+  & .code-block__lang {
+    display: none;
+  }
+  & .code-block__title:not(:has(.code-block__file)) {
+    display: none;
+  }
+}
+
+/* The code-snippet shortcode (_shortcodes/code-snippet.html): the deployment type pills over the code, shown by the
+   script; without it, each type's code under its name. */
+.code-snippet {
+  display: block;
+  margin-block: var(--qd-spacing-8);
+
+  & .code-block {
+    margin-block: var(--qd-spacing-8) 0;
+  }
+}
+.code-snippet__deployments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-8) var(--qd-spacing-12);
+}
+.code-snippet__deployments-label,
+.code-snippet__variant-label {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+.code-snippet__variant-label {
+  margin-block-start: var(--qd-spacing-16);
+}
+.code-snippet[data-enhanced] .code-snippet__variant-label {
+  display: none;
 }
 .code-block__code {
   display: block;
