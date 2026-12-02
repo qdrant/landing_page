@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1050" viewBox="0 0 1200 1050" font-family="'Geist Mono','SF Mono',ui-monospace,Menlo,Consolas,monospace" fill="#e6e8eb" role="img" aria-label="How Chroma Cloud maps to Qdrant Cloud, grouped by effort: what the migration tool copies, what you change in settings, and what you rewrite in app code.">
+<defs><marker id="ap" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" viewBox="0 0 10 10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f67186"/></marker></defs>
+<rect width="1200" height="1050" fill="#141b25"/>
+<text x="40" y="56" font-size="28" font-weight="600" fill="#889099">chroma cloud</text>
+<text x="760" y="56" font-size="28" font-weight="600" fill="#f67186">qdrant cloud</text>
+<line x1="40" y1="112" x2="96" y2="112" stroke="#f67186" stroke-width="2"/>
+<text x="112" y="119" font-size="20" font-weight="600" fill="#889099">the migration tool copies it</text>
+<line x1="469.59999999999997" y1="112" x2="1160" y2="112" stroke="#4a5563" stroke-width="1.5"/>
+<rect x="40" y="140" width="400" height="350" rx="10" fill="#1b2330" stroke="#adb2b9" stroke-width="2"/>
+<rect x="760" y="140" width="400" height="350" rx="10" fill="#2a1d27" stroke="#f67186" stroke-width="2"/>
+<text x="58" y="174" font-size="22">collection</text>
+<text x="778" y="174" font-size="22">collection</text>
+<line x1="440" y1="166" x2="756" y2="166" stroke="#f67186" stroke-width="2" marker-end="url(#ap)"/>
+<rect x="64" y="196" width="352" height="44" rx="8" fill="#141b25" stroke="#adb2b9" stroke-width="2"/>
+<text x="82" y="225.0" font-size="22">id</text>
+<rect x="784" y="196" width="352" height="44" rx="8" fill="#141b25" stroke="#f67186" stroke-width="2"/>
+<text x="802" y="225.0" font-size="22">point id · __id__</text>
+<line x1="416" y1="218" x2="780" y2="218" stroke="#f67186" stroke-width="2" marker-end="url(#ap)"/>
+<rect x="64" y="252" width="352" height="44" rx="8" fill="#141b25" stroke="#adb2b9" stroke-width="2"/>
+<text x="82" y="281.0" font-size="22">embedding</text>
+<rect x="784" y="252" width="352" height="44" rx="8" fill="#141b25" stroke="#f67186" stroke-width="2"/>
+<text x="802" y="281.0" font-size="22">dense vector</text>
+<line x1="416" y1="274" x2="780" y2="274" stroke="#f67186" stroke-width="2" marker-end="url(#ap)"/>
+<rect x="64" y="308" width="352" height="44" rx="8" fill="#141b25" stroke="#adb2b9" stroke-width="2"/>
+<text x="82" y="337.0" font-size="22">sparse vector index</text>
+<rect x="784" y="308" width="352" height="44" rx="8" fill="#141b25" stroke="#f67186" stroke-width="2"/>
+<text x="802" y="337.0" font-size="22">named sparse vector</text>
+<line x1="416" y1="330" x2="780" y2="330" stroke="#f67186" stroke-width="2" marker-end="url(#ap)"/>
+<rect x="64" y="364" width="352" height="44" rx="8" fill="#141b25" stroke="#adb2b9" stroke-width="2"/>
+<text x="82" y="393.0" font-size="22">metadata</text>
+<rect x="784" y="364" width="352" height="44" rx="8" fill="#141b25" stroke="#f67186" stroke-width="2"/>
+<text x="802" y="393.0" font-size="22">payload</text>
+<line x1="416" y1="386" x2="780" y2="386" stroke="#f67186" stroke-width="2" marker-end="url(#ap)"/>
+<rect x="64" y="420" width="352" height="44" rx="8" fill="#141b25" stroke="#adb2b9" stroke-width="2"/>
+<text x="82" y="449.0" font-size="22">document</text>
+<rect x="784" y="420" width="352" height="44" rx="8" fill="#141b25" stroke="#f67186" stroke-width="2"/>
+<text x="802" y="449.0" font-size="22">payload: document</text>
+<line x1="416" y1="442" x2="780" y2="442" stroke="#f67186" stroke-width="2" marker-end="url(#ap)"/>
+<line x1="40" y1="542" x2="96" y2="542" stroke="#f67186" stroke-width="2" stroke-dasharray="10 7"/>
+<text x="112" y="549" font-size="20" font-weight="600" fill="#889099">you change a setting</text>
+<line x1="372.0" y1="542" x2="1160" y2="542" stroke="#4a5563" stroke-width="1.5"/>
+<rect x="40" y="570" width="400" height="48" rx="8" fill="#141b25" stroke="#adb2b9" stroke-width="2"/>
+<text x="58" y="601.0" font-size="22">chromadb client</text>
+<rect x="760" y="570" width="400" height="48" rx="8" fill="#141b25" stroke="#f67186" stroke-width="2"/>
+<text x="778" y="601.0" font-size="22">qdrant-client</text>
+<line x1="440" y1="594.0" x2="756" y2="594.0" stroke="#f67186" stroke-width="2" stroke-dasharray="10 7" marker-end="url(#ap)"/>
+<rect x="40" y="630" width="400" height="48" rx="8" fill="#141b25" stroke="#adb2b9" stroke-width="2"/>
+<text x="58" y="661.0" font-size="22">api.trychroma.com · token</text>
+<rect x="760" y="630" width="400" height="48" rx="8" fill="#141b25" stroke="#f67186" stroke-width="2"/>
+<text x="778" y="661.0" font-size="22">cluster url · api key</text>
+<line x1="440" y1="654.0" x2="756" y2="654.0" stroke="#f67186" stroke-width="2" stroke-dasharray="10 7" marker-end="url(#ap)"/>
+<rect x="40" y="690" width="400" height="48" rx="8" fill="#141b25" stroke="#adb2b9" stroke-width="2"/>
+<text x="58" y="721.0" font-size="22">fields you filter on</text>
+<rect x="760" y="690" width="400" height="48" rx="8" fill="#141b25" stroke="#f67186" stroke-width="2"/>
+<text x="778" y="721.0" font-size="22">payload index</text>
+<line x1="440" y1="714.0" x2="756" y2="714.0" stroke="#f67186" stroke-width="2" stroke-dasharray="10 7" marker-end="url(#ap)"/>
+<line x1="40" y1="790" x2="96" y2="790" stroke="#f67186" stroke-width="2.5" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+<text x="112" y="797" font-size="20" font-weight="600" fill="#889099">you rewrite app code</text>
+<line x1="372.0" y1="790" x2="1160" y2="790" stroke="#4a5563" stroke-width="1.5"/>
+<rect x="40" y="818" width="400" height="72" rx="8" fill="#141b25" stroke="#adb2b9" stroke-width="2"/>
+<text x="58" y="861.0" font-size="22">embedding functions</text>
+<rect x="760" y="818" width="400" height="72" rx="8" fill="#141b25" stroke="#f67186" stroke-width="2"/>
+<text x="778" y="848.0" font-size="22">cloud inference · fastembed</text>
+<text x="778" y="874.0" font-size="22">or your own inference</text>
+<line x1="440" y1="854.0" x2="756" y2="854.0" stroke="#f67186" stroke-width="2.5" stroke-dasharray="0.1 6" stroke-linecap="round" marker-end="url(#ap)"/>
+<rect x="40" y="902" width="400" height="48" rx="8" fill="#141b25" stroke="#adb2b9" stroke-width="2"/>
+<text x="58" y="933.0" font-size="22">where(K(...))</text>
+<rect x="760" y="902" width="400" height="48" rx="8" fill="#141b25" stroke="#f67186" stroke-width="2"/>
+<text x="778" y="933.0" font-size="22">payload filter</text>
+<line x1="440" y1="926.0" x2="756" y2="926.0" stroke="#f67186" stroke-width="2.5" stroke-dasharray="0.1 6" stroke-linecap="round" marker-end="url(#ap)"/>
+<rect x="40" y="962" width="400" height="48" rx="8" fill="#141b25" stroke="#adb2b9" stroke-width="2"/>
+<text x="58" y="993.0" font-size="22">rrf(knn dense, knn sparse)</text>
+<rect x="760" y="962" width="400" height="48" rx="8" fill="#141b25" stroke="#f67186" stroke-width="2"/>
+<text x="778" y="993.0" font-size="22">prefetch + fusion</text>
+<line x1="440" y1="986.0" x2="756" y2="986.0" stroke="#f67186" stroke-width="2.5" stroke-dasharray="0.1 6" stroke-linecap="round" marker-end="url(#ap)"/>
+</svg>
