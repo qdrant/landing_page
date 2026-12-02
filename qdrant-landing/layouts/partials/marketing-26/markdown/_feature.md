@@ -1,4 +1,4 @@
-{{- /* One feature as Markdown: its title, tag, text, points, and link. */ -}}
+{{- /* One feature as Markdown: its title, tag, text, points, and link or links. */ -}}
 ### {{ .title }}
 {{ with .tag }}
 _{{ . }}_
@@ -7,8 +7,13 @@ _{{ . }}_
 {{ . }}
 {{ end }}
 {{- range .points }}
-- {{ with .label }}**{{ . }}:** {{ end }}{{ .text }}
+- {{ with .label }}{{ partial "marketing-26/markdown/_label.md" . }}{{ end }}{{ .text }}
 {{- end }}
 {{ with .link }}
 [{{ .label }}]({{ .href }})
+{{ end }}
+{{- with .links }}
+{{ range . }}
+- [{{ .label }}]({{ .href }})
+{{- end }}
 {{ end }}

@@ -73,7 +73,7 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `components/arrow-link.html` | A text link whose chevron turns into an arrow |
 | `components/feature-points.html`, `lib/feature-point.html` | A feature's labeled points; one point with its icon tile |
 | `lib/visual.html` | Renders a `visual: { name, ... }` slot from `visuals/<name>.html` |
-| `visuals/` | Product screens (`console-*`, `web-ui`), `cluster-diagram`, `zone-globe` (canvas), `diagram` (the kit's 15 canvas diagrams), `code-panel`, `compliance-badges`, `logo-chips` |
+| `visuals/` | Product screens (`console-*`, `web-ui`), `cluster-diagram`, `zone-globe` (canvas), `diagram` (the kit's canvas diagrams; `width: full` and a `label` for a card's cover), `drawing` (the kit's static SVG drawings, `<qd-drawing>`), `code-panel`, `compliance-badges`, `logo-chips` |
 | `patterns/depth-haze.html` | The approved card surface pattern (WebGL), for `cardPattern` |
 | `components/tabs.css` (`.tab`, `.tab-list` with `web-tray`, `.tab-bar`) | The website's one tab pill (the kit's `lib/tabs.ts`): every row of tabs or toggles uses it |
 | `lib/section-patterns.html` | A section's background patterns as its first layer (the kit's Section `pattern`); ported: `space` (`patterns/space.html`, `js/space.js`, the kit's file imported unmodified) |
@@ -84,7 +84,7 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `patterns/pixel-drift.html` | The kit's Pixel drift (an exploration), filling a parent the caller positions; the bento's tall tile |
 | `sections/navbar.html`, `sections/footer.html` | Rendered by the baseof; data in `data/marketing-26/site.yaml` |
 | `sections/hero.html` | `centered`, `split`; pills, note, trust, visual |
-| `sections/feature-grid.html` | `cards`, `cells`, `index` (heading held on the left, rows on the right); markers; wide cards with a side or centered visual; title links, several links |
+| `sections/feature-grid.html` | `cards`, `cells`, `index` (heading held on the left, rows on the right); markers; wide cards with a side or centered visual; title links, several links; a `cover` across a card's top (a demo's diagram or a drawing) |
 | `sections/feature-rows.html` | Alternating rows with framed visuals and an optional card pattern |
 | `sections/anchor-nav.html` | Sticky in-page tabs with scroll-spy (`js/anchor-nav.js`) |
 | `sections/comparison-table.html` | `plans`, `versus`, `matrix` |
@@ -209,6 +209,12 @@ ported:
   (`web/visuals/diagrams/*.tsx`) and the vector planet, reads each one's scene
   out of its component (called with empty props), takes its `role="img"` and
   label when it has one, and runs it on `js/lib/scene.js`.
+- `js/drawings.js` imports the static SVG drawings (the Edge page's
+  `web/visuals/diagrams/edge-*-card.tsx`): it calls the components and turns
+  the `{ type, props }` tree the JSX shim returns into DOM (SVG namespace,
+  React's camelCase attributes in their SVG spelling). The kit's Tailwind
+  classes on the wrapper have no CSS here; `css/visuals/drawing.css` gives
+  those boxes by structure, so check it when a kit bump changes `CardSvg`.
 - `js/space.js` imports the Space pattern (`web/patterns/space.tsx`). Its scene
   reads the section around it, so `js/lib/scene.js` passes the canvas to
   `setup`, as the kit's `scene.tsx` does; keep that engine in step with

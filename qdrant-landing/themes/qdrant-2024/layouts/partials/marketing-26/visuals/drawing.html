@@ -1,0 +1,20 @@
+{{- /*
+  drawing: one of the kit's static SVG drawings (qdrant-brand-kit web/visuals/diagrams/<drawing>.tsx), rendered by
+  <qd-drawing> (js/drawings.js), which imports the kit file unmodified. A 4:3 drawing that fills its container's
+  width, on a quiet dot grid, in the --web-scene-* colors, so it follows the theme. The kit's drawing names itself as
+  an image and carries its own description for screen readers.
+
+  The box is drawn on the server (css/visuals/drawing.css), so the page doesn't move when the script fills it.
+
+  Params:
+    page     Page    required
+    drawing  string  required: edge-index-card, edge-backup-card, edge-analyze-card, edge-sync-card
+
+  Example (front matter):
+    cover: { name: drawing, drawing: edge-index-card }
+*/ -}}
+{{- $names := slice "edge-index-card" "edge-backup-card" "edge-analyze-card" "edge-sync-card" -}}
+{{- if not (in $names .drawing) }}{{ errorf "marketing-26/drawing: %q is not one of %s (page %s)" .drawing (delimit $names ", ") .page.RelPermalink }}{{ end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "drawings") -}}
+<qd-drawing class="drawing" name="{{ .drawing }}"></qd-drawing>
+{{- /* */ -}}

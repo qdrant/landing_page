@@ -32,6 +32,11 @@ import { CloudOperations } from 'qdrant-brand-kit/web/visuals/diagrams/cloud-ope
 import { HybridResponsibility } from 'qdrant-brand-kit/web/visuals/diagrams/hybrid-responsibility.tsx';
 import { OnPremise } from 'qdrant-brand-kit/web/visuals/diagrams/on-premise.tsx';
 import { DataSovereignty } from 'qdrant-brand-kit/web/visuals/diagrams/data-sovereignty.tsx';
+import { EdgeFacet } from 'qdrant-brand-kit/web/visuals/diagrams/edge-facet.tsx';
+import { EdgeMissionControl } from 'qdrant-brand-kit/web/visuals/diagrams/edge-mission-control.tsx';
+import { EdgeSmartGlasses } from 'qdrant-brand-kit/web/visuals/diagrams/edge-smart-glasses.tsx';
+import { EdgeSentinel } from 'qdrant-brand-kit/web/visuals/diagrams/edge-sentinel.tsx';
+import { EdgeVisualSearch } from 'qdrant-brand-kit/web/visuals/diagrams/edge-visual-search.tsx';
 // Not a diagram file, but drawn the same way: the Home hero's planet (web/visuals/vector-planet.tsx).
 import { VectorPlanet } from 'qdrant-brand-kit/web/visuals/vector-planet.tsx';
 
@@ -57,6 +62,11 @@ const components = {
   'hybrid-responsibility': HybridResponsibility,
   'on-premise': OnPremise,
   'data-sovereignty': DataSovereignty,
+  'edge-facet': EdgeFacet,
+  'edge-mission-control': EdgeMissionControl,
+  'edge-smart-glasses': EdgeSmartGlasses,
+  'edge-sentinel': EdgeSentinel,
+  'edge-visual-search': EdgeVisualSearch,
   'vector-planet': VectorPlanet,
 };
 

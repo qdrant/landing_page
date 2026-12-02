@@ -1,0 +1,31 @@
+/* The kit's static SVG drawings (partials/marketing-26/visuals/drawing.html, js/drawings.js). Values from the kit's
+   web/visuals/diagrams/edge-card-parts.tsx (CardSvg): the kit sets them with Tailwind classes on the elements the
+   drawing renders, which have no CSS here, so these rules give the same boxes by structure. */
+.drawing {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+
+  /* CardSvg's wrapper: relative, 4:3, the full width. */
+  & > div {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  /* Its dot grid: 1px dots in the line color, 14px apart, at half opacity. */
+  & > div > span {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, var(--web-scene-line) 1px, transparent 1.5px);
+    background-position: center;
+    background-size: 14px 14px;
+    opacity: 0.5;
+  }
+  & svg {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    font-family: var(--qd-font-family-mono);
+  }
+}

@@ -9,7 +9,7 @@
                           { title, text?, icon? (Lucide name), tone?, tag?, link? { label, href },
                             links? [{ label, href }] (several, in a row), href? (the title itself links), id?,
                             points? [{ label?, text, icon? }], wide? bool, visual? { name, ... },
-                            visualPlacement? "side" | "center" }
+                            visualPlacement? "side" | "center", cover? { name, ... } }
     header      map     optional { kicker?, title, description?, action? { label, href } }; left out when the
                         grid continues the section before it
     columns     int     optional: 2, 3 (default), or 4
@@ -22,8 +22,8 @@
     id          string  optional, the section's id
 
   A wide card takes the whole row. With a visual placed "center", its points sit around the visual, half on each
-  side, each with its icon on a tile. Left out from the kit for now: a card's
-  `cover` (a drawing edge to edge on top of a card, for demos).
+  side, each with its icon on a tile. A cover is a visual across the top of a card, before its marker: a demo's
+  drawing (a diagram with width "full") or a drawing; framed in a hairline, 16px from the card's edges.
 */ -}}
 {{- if not .items }}{{ errorf "marketing-26/feature-grid: items is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $page := .page -}}
@@ -139,6 +139,9 @@
           <div class="feature-grid__wide-visual">{{ $visual }}</div>
         </div>
         {{- else }}
+        {{- with partial "marketing-26/lib/visual.html" (dict "page" $page "visual" $item.cover) }}
+        <div class="feature-grid__cover">{{ . }}</div>
+        {{- end }}
         {{ $markerHTML }}
         <div class="feature-grid__text">
           {{- with $tag }}<span class="feature-grid__tag">{{ . }}</span>{{ end }}
