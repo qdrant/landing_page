@@ -16,6 +16,8 @@ You can deploy Qdrant in three ways:
 - **[Serverless](/documentation/serverless/)** is vector search with no nodes to provision, no capacity to plan, and no index parameters to tune. Qdrant operates it, scales capacity with demand, and you pay for what you use.
 - **[Qdrant Edge](/documentation/edge/)** is an embedded vector search engine that runs inside your application process, on devices such as robots, kiosks, and mobile phones.
 
+<aside role="status">Qdrant Serverless and Edge are in beta.</aside>
+
 ## Compare Deployment Options
 
 | | Dedicated clusters | Serverless | Qdrant Edge |
