@@ -106,6 +106,8 @@ Under `qdrant-landing/themes/qdrant-2024/` unless the path says otherwise:
 
    - Copy is given to you, word for word. Never invent copy, numbers, dates,
      names, or links. A missing link is `#`, and you tell the user.
+   - Existing section files are not regenerated from the kit without asking:
+     see "Copying a kit page's content word for word".
    - Icons are Lucide names. Images always have `alt` (`""` only for
      decorative ones). See `marketing-26-assets`.
    - No `theme` key: the page follows the reader's theme. Sections may set
@@ -172,3 +174,11 @@ draws from, such as `conversion.ts` or `platform.ts`) to a temporary folder, imp
 types, but not under `node_modules`), write the exports as JSON, and turn that into the page's section files in
 `content/marketing-26/<name>/`, converting the kit's PascalCase icon names to Lucide's kebab case. Say in the
 `_index.md` comment which kit files it came from. `content/marketing-26/cloud/` was made this way.
+
+**Ask before changing content that is already in the repository.** The pages' Markdown is the site's content once
+it exists: people edit it, and it can differ from the kit on purpose. So:
+
+- **A new page, or a new section on a page:** convert the kit's content to section files without asking.
+- **An existing section file or `_index.md`:** never overwrite it with the kit's content, not even when the kit's copy
+  has changed or a generator would rewrite it. Show the user what would change (the fields and their old and new
+  text) and ask first. Update only what they agree to.
