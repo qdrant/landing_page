@@ -1,0 +1,30 @@
+{{- /*
+  code-language: how a code block's language is named on marketing-26 pages. Used by the code block render hook
+  (_markup/render-codeblock.html) for its title bar and, once grouped, its tab (js/code-group.js). A language not
+  listed keeps its fence name.
+
+  Params: the fence's language, lowercase ("python", "ts")
+  Returns: map of { label }
+*/ -}}
+{{- $languages := dict
+    "python" (dict "label" "Python")
+    "py" (dict "label" "Python")
+    "typescript" (dict "label" "TypeScript")
+    "ts" (dict "label" "TypeScript")
+    "javascript" (dict "label" "JavaScript")
+    "js" (dict "label" "JavaScript")
+    "rust" (dict "label" "Rust")
+    "go" (dict "label" "Go")
+    "java" (dict "label" "Java")
+    "csharp" (dict "label" "C#")
+    "http" (dict "label" "HTTP")
+    "bash" (dict "label" "Bash")
+    "shell" (dict "label" "Shell")
+    "sh" (dict "label" "Shell")
+    "console" (dict "label" "Console")
+    "json" (dict "label" "JSON")
+    "yaml" (dict "label" "YAML")
+    "toml" (dict "label" "TOML")
+    "sql" (dict "label" "SQL")
+-}}
+{{- return (index $languages . | default (dict "label" .)) -}}

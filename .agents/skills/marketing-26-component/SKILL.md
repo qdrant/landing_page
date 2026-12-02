@@ -100,7 +100,8 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `sections/testimonials.html` | `single`, `wall`, `metric` (quote beside its result in a hairline grid); `lead` is a kit proposal, not ported |
 | `sections/feature-tabs.html` | `vertical`, `top` (`js/tabs.js`); the kit dropped `window` (2026-11-30) |
 | `sections/article.html` | A blog post (the kit's Article): header, hero, the page's own content as Prose, sticky "On this page" (`js/contents.js`), share links, the author's bio |
-| `layouts/marketing-26/_markup/render-codeblock.html` | Code fences on marketing-26 pages: the kit's tokenizer for its languages, Hugo's highlighter mapped to the same roles for the rest |
+| `layouts/marketing-26/_markup/render-codeblock.html`, `lib/code-language.html` | Code fences on marketing-26 pages: a plate with the language's name in its title bar; the kit's tokenizer for its languages, Hugo's highlighter mapped to the same roles for the rest. Consecutive fences become one plate with a tab per language (`<qd-code-group>`, `js/code-group.js`): the old design's language switcher, synced across the page and remembered under `preferred-lang`, the documentation's key |
+| `layouts/marketing-26/_shortcodes/code-snippet.html` | The `code-snippet` shortcode on marketing-26 pages: the documentation's snippet files, order, and deployment types, rendered through the code fence hook so they join into one tabbed plate; deployment type pills (`<qd-code-snippet>`). The Markdown output keeps `layouts/shortcodes/code-snippet.markdown.md` |
 | `layouts/marketing-26/_shortcodes/quote.html` | The `quote` shortcode on marketing-26 pages, as the kit's Prose quote |
 | `lib/preview-href.html` | On a preview page, a page's preview URL (so previews link to each other) |
 | `sections/steps.html` | `row`, `list` (heading sticks from lg), `cells` (hairline grid, large mono numbers), `pipeline` (plates joined through nodes); the last two are kit proposals |
