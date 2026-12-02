@@ -95,10 +95,11 @@ Values under the key `params` specify custom parameters for the search.
 Currently, it could be:
 
 * `hnsw_ef` - value that specifies `ef` parameter of the HNSW algorithm.
-* `exact` - option to not use the approximate search (ANN). If set to true, the search may run for a long as it performs a full scan to retrieve exact results.
+* `exact` - option to not use the approximate search (ANN). If set to true, the search may run for a long as it performs a full scan to retrieve exact results. Cannot be combined with `max_sparse_dims`.
 * `indexed_only` - With this option you can disable the search in those segments where vector index is not built yet. This may be useful if you want to minimize the impact to the search performance whilst the collection is also being updated. Using this option may lead to a partial result if the collection is not fully indexed yet, consider using it only if eventual consistency is acceptable for your use case.
 * `quantization` - parameters related to quantization. See [Searching with Quantization](/documentation/manage-data/quantization/#searching-with-quantization) guide.
 * `acorn` - parameters related to the [ACORN search algorithm](#acorn-search-algorithm).
+* `max_sparse_dims` - for sparse vector queries only, keeps only the given number of non-zero query dimensions, selected by largest absolute weight. This makes sparse search approximate in exchange for lower latency. See [Approximate Sparse Search](/documentation/search/text-search/sparse-vector-search/#approximate-sparse-search). Available as of v1.21.0.
 * `idf` - which population the statistics for BM25 text queries and sparse vector IDF are computed over. See [Per-Tenant Scoring Statistics](/documentation/manage-data/multitenancy/#per-tenant-scoring-statistics).
 
 Since the `filter` parameter is specified, the search is performed only among those points that satisfy the filter condition.

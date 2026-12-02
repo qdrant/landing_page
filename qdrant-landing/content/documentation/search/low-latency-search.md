@@ -86,6 +86,10 @@ Set the <code>wait</code> parameter to <code>false</code> on write requests when
 
 Enabling `prevent_unoptimized` makes cross-replica "blinking" more prominent: points held back until a segment is optimized become visible on each replica at slightly different times, and because reads are spread across replicas, successive requests for the same query can land on different replicas and see a point appear, disappear, then reappear. To keep reads stable for a given client, send the `X-Qdrant-Route-Affinity` HTTP header with a stable value (such as a user or session ID) to pin all of that client's reads to the same replica, without giving up load balancing across other clients. Refer to [Read Affinity](/documentation/scaling/consistency-guarantees/#read-affinity) for details.
 
+## Reduce the Cost of Long Sparse Queries {version="1.21.0"}
+
+Sparse vector search is exact by default, so its latency grows with the number of non-zero dimensions in the query. If your queries are long, for example when you use whole documents as queries, set the `max_sparse_dims` search parameter to score only the most heavily weighted query dimensions. This makes the search approximate but can substantially reduce latency, including at the p95 and p99 percentiles. Refer to [Approximate Sparse Search](/documentation/search/text-search/sparse-vector-search/#approximate-sparse-search) for details.
+
 ## See Also
 
 - [Slow Request Log](/documentation/ops-monitoring/slow-request-log/) — Identify which specific queries are contributing to high latency.
