@@ -9,9 +9,10 @@ weight: 1
 
 # Serverless Quickstart
 
-Set up a serverless space and run your first hybrid search in a few minutes. You'll index a short restaurant menu and search it in two ways: by meaning, with dense vectors from the [`sentence-transformers/all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) model, and by keyword, with BM25 ranking over a full-text index. You'll let Qdrant generate vector embeddings using [Cloud Inference](/documentation/cloud/inference/).
+| Time: 5 - 15 min | Level: Beginner |  | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://githubtocolab.com/qdrant/examples/blob/master/serverless-quickstart/serverless_quickstart.ipynb) |
+| --- | ----------- | ----------- |----------- |
 
-➡️ [Run this quickstart as a Notebook](https://colab.research.google.com/drive/1aBQZjes7NwDnhKbPBVisY-2o291BtOwj?usp=sharing)
+Set up a serverless space and run your first hybrid search in a few minutes. You'll index a short restaurant menu and search it in two ways: by meaning, with dense vectors from the [`sentence-transformers/all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) model, and by keyword, with BM25 ranking over a full-text index. You'll let Qdrant generate vector embeddings using [Cloud Inference](/documentation/cloud/inference/).
 
 ## 1. Create a Space
 
