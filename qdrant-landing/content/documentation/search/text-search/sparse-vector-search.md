@@ -134,7 +134,7 @@ Setting <code>language</code> to <code>"none"</code> to disable text processing 
 
 ## Approximate Sparse Search {version="1.21.0"}
 
-You can set the `max_sparse_dims` search parameter to keep only that many non-zero query dimensions, selected by largest absolute weight. This makes sparse search approximate but faster for long queries.
+You can set the `max_sparse_dims` search parameter to keep only that many non-zero query dimensions, selected by largest absolute weight. This makes sparse search approximate but faster for long queries. The parameter is unset by default, so unless you set it, sparse search remains exact and works as before.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/with-max-sparse-dims/" >}}
 
