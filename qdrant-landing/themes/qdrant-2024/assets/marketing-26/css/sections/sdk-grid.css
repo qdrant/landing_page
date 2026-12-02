@@ -1,0 +1,93 @@
+/* SDK grid (partials/marketing-26/sections/sdk-grid.html). Values from the kit's web/sections/sdk-grid.tsx. */
+.sdk-grid__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+
+/* grid: a hairline cell grid (web.css .web-grid draws the lines and reaches the rails), one, two, then three
+   columns. */
+.sdk-grid__cells {
+  grid-template-columns: minmax(0, 1fr);
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.sdk-grid__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-inline-size: 0;
+  padding: var(--qd-spacing-32) var(--qd-spacing-24);
+}
+/* The language's name on a small text tile, until the languages' logos are exported. The kit's text-base sets the
+   size and the line height over the card heading's. */
+.sdk-grid__name {
+  display: inline-flex;
+  align-items: center;
+  inline-size: fit-content;
+  block-size: var(--qd-spacing-40);
+  padding-inline: var(--qd-spacing-12);
+  border: 1px solid var(--web-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--muted);
+  font-size: var(--qd-font-size-16);
+  line-height: 1.5rem;
+}
+.sdk-grid__install {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--qd-spacing-40);
+
+  /* The install line takes the cell's width (the kit's max-w-none on CopySnippet). */
+  & > .copy-snippet {
+    max-inline-size: none;
+  }
+}
+.sdk-grid__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-8) 20px;
+}
+
+/* tabs: one tab per language over its install line, on a plate in a tray. */
+.sdk-grid__tray {
+  border-radius: calc(var(--radius-xl) + 6px);
+}
+.sdk-grid__plate {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+.sdk-grid__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+
+  @media (width >= 768px) {
+    padding: var(--qd-spacing-24);
+  }
+  &[hidden] {
+    display: none;
+  }
+  &:focus-visible {
+    outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+    outline-offset: calc(-1 * var(--qd-ui-focus-width));
+  }
+  & > .copy-snippet {
+    max-inline-size: none;
+  }
+}

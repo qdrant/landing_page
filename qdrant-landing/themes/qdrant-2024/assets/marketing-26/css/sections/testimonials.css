@@ -7,7 +7,8 @@
   [data-layout="single"] & {
     align-items: center;
   }
-  [data-layout="wall"] & {
+  [data-layout="wall"] &,
+  [data-layout="metric"] & {
     @media (width >= 1024px) {
       gap: var(--qd-layout-heading-to-content-max);
     }
@@ -129,4 +130,78 @@
   color: var(--muted-foreground);
   font-size: var(--qd-font-size-12);
   line-height: var(--qd-line-height-150);
+}
+
+/* metric: the quote beside the result it led to, in a hairline grid (web.css .web-grid), side by side from lg at
+   3 to 2. */
+.testimonials__result {
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+.testimonials__result-quote,
+.testimonials__metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--qd-spacing-40);
+  padding: var(--qd-spacing-40) var(--qd-spacing-24);
+
+  @media (width >= 1024px) {
+    padding-block: var(--qd-spacing-48);
+  }
+}
+.testimonials__result-quote {
+  @media (width >= 1024px) {
+    padding-inline-end: var(--qd-spacing-48);
+  }
+  & .testimonials__quote {
+    margin-block-start: 0;
+    text-wrap: pretty;
+  }
+}
+.testimonials__result-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-24);
+
+  /* The kit's CompanyMark at its default size here: a 28px logo, or the name at 20px. */
+  & .customer-logo {
+    block-size: 28px;
+  }
+  & .quote-company--text {
+    font-size: var(--qd-font-size-20);
+    line-height: 1.75rem; /* the kit's text-xl sets it */
+  }
+}
+.testimonials__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}
+.testimonials__value {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-48);
+  line-height: 1; /* the kit's text-5xl sets it */
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+
+  @media (width >= 768px) {
+    font-size: 3.75rem; /* the kit's text-6xl; no 60px type token */
+  }
+}
+.testimonials__label {
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.testimonials__metric-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-16);
 }

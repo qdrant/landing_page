@@ -1,0 +1,242 @@
+/* Architecture diagram (partials/marketing-26/sections/architecture-diagram.html and its lib/architecture-diagram-*
+   parts). Values from the kit's web/sections/architecture-diagram.tsx. */
+.architecture-diagram__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+.architecture-diagram__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-32);
+}
+
+/* From lg: the control plane, a 10rem gap for the links, the data plane. Row 1 is the planes' titles, then one row
+   per row of parts (at least 56px), then the data plane's foot. */
+.architecture-diagram__wide {
+  position: relative;
+  display: none;
+  grid-template-columns: minmax(0, 1fr) 10rem minmax(0, 1fr);
+  grid-template-rows: auto repeat(var(--architecture-rows), minmax(3.5rem, auto)) auto;
+  row-gap: var(--qd-spacing-12);
+
+  @media (width >= 1024px) {
+    display: grid;
+  }
+}
+.architecture-diagram__plate {
+  grid-row: 1 / -1;
+  border-radius: var(--radius-xl);
+
+  &[data-plane="control"] {
+    grid-column: 1;
+  }
+  &[data-plane="data"] {
+    grid-column: 3;
+  }
+}
+.architecture-diagram__plane-title {
+  position: relative;
+  grid-row: 1;
+  padding: 20px 20px var(--qd-spacing-8); /* the kit's px-5 pt-5 pb-2 */
+
+  &[data-plane="control"] {
+    grid-column: 1;
+  }
+  &[data-plane="data"] {
+    grid-column: 3;
+  }
+}
+.architecture-diagram__cell {
+  position: relative;
+  display: grid;
+  gap: var(--qd-spacing-12);
+  padding-inline: 20px; /* the kit's px-5 */
+
+  &[data-plane="control"] {
+    grid-column: 1;
+  }
+  &[data-plane="data"] {
+    grid-column: 3;
+  }
+  &[data-pair] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.architecture-diagram__plane-foot {
+  position: relative;
+  grid-column: 3;
+  padding: var(--qd-spacing-8) 20px 20px; /* the kit's px-5 pt-2 pb-5 */
+}
+
+/* A plane's title: its mono label over the title, in the display face. */
+.architecture-diagram__plane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+}
+.architecture-diagram__plane-label {
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.architecture-diagram__plane-name {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: var(--qd-font-size-18);
+  line-height: 1.75rem; /* the kit's text-lg sets it */
+}
+
+/* A part: a tile on the plane's plate, a node on the side its link leaves from. */
+.architecture-diagram__part {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--qd-spacing-4);
+  min-block-size: 3.5rem;
+  padding: var(--qd-spacing-12) var(--qd-spacing-16);
+  border-radius: var(--radius-lg);
+}
+.architecture-diagram__node {
+  position: absolute;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+
+  &[data-side="left"] {
+    inset-inline-start: -4px;
+  }
+  &[data-side="right"] {
+    inset-inline-end: -4px;
+  }
+}
+.architecture-diagram__part-name {
+  color: var(--foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+}
+.architecture-diagram__part-detail {
+  overflow-wrap: break-word;
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+}
+
+/* A connection's number: mono in a small hairline box on the page's background. */
+.architecture-diagram__note {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 28px;
+  block-size: 20px;
+  padding-inline: var(--qd-spacing-4);
+  border: 1px solid var(--web-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: 11px; /* the kit's text-[11px]; no token */
+  line-height: 1;
+}
+/* An arrowhead in indigo, pointing right unless turned. */
+.architecture-diagram__arrow {
+  flex-shrink: 0;
+  inline-size: var(--qd-spacing-8);
+  block-size: var(--qd-spacing-8);
+  color: var(--web-indigo);
+
+  &[data-direction="left"] {
+    rotate: 180deg;
+  }
+  &[data-direction="up"] {
+    rotate: -90deg;
+  }
+  &[data-direction="down"] {
+    rotate: 90deg;
+  }
+}
+
+/* The links across the gap: hairlines from tile to tile (reaching 20px into each plate's padding), the number in the
+   middle, an arrowhead at the end each goes to. */
+.architecture-diagram__links {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px; /* the kit's gap-5 */
+  grid-column: 2;
+}
+.architecture-diagram__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-inline: -20px;
+}
+.architecture-diagram__line {
+  flex: 1;
+  block-size: 1px;
+  background: var(--web-line-strong);
+}
+.architecture-diagram__link-note {
+  position: absolute;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+}
+
+/* Under lg: the planes stack, the links between them as vertical hairlines with their numbers. */
+.architecture-diagram__stacked {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  @media (width >= 1024px) {
+    display: none;
+  }
+}
+.architecture-diagram__stack-plate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  padding: 20px; /* the kit's p-5 */
+  border-radius: var(--radius-xl);
+}
+.architecture-diagram__stack-links {
+  display: flex;
+  justify-content: center;
+  gap: var(--qd-spacing-40);
+  padding-block: var(--qd-spacing-4);
+}
+.architecture-diagram__vlink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+}
+.architecture-diagram__vline {
+  inline-size: 1px;
+  block-size: var(--qd-spacing-32);
+  background: var(--web-line-strong);
+}
+
+/* The legend: the numbered notes under a rule that reaches the rails, two columns from md. */
+.architecture-diagram__legend {
+  display: grid;
+  gap: var(--qd-spacing-16) var(--qd-layout-column-gap);
+  padding-block-start: var(--qd-spacing-32);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.architecture-diagram__legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--qd-spacing-12);
+}

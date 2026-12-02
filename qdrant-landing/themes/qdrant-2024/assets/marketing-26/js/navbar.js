@@ -40,6 +40,9 @@ class QdMegaMenu extends HTMLElement {
 
     this.onKeydown = (event) => {
       if (event.key !== 'Escape') return;
+      // A second navbar on the page (the catalog's) leaves an Escape pressed inside another menu to that menu.
+      const owner = event.target.closest?.('qd-mega-menu');
+      if (owner && owner !== this) return;
       const open = this.openItem();
       if (!open) return;
       this.toggle(open, false);

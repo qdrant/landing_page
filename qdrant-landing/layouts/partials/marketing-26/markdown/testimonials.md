@@ -1,4 +1,4 @@
-{{- /* testimonials as Markdown: each quote with its person or company. */ -}}
+{{- /* testimonials as Markdown: each quote with its person or company, then the result for "metric". */ -}}
 {{ with .header }}{{ partial "marketing-26/markdown/_header.md" . }}{{ end }}
 {{ range .quotes }}
 {{- $who := slice -}}
@@ -11,3 +11,12 @@
 > {{ delimit . ", " }}
 {{ end }}
 {{ end }}
+{{- with .metric }}
+**{{ .value }}** {{ .label }}
+{{ with .text }}
+{{ . }}
+{{ end }}
+{{- with .link }}
+[{{ .label }}]({{ .href }})
+{{ end }}
+{{- end }}

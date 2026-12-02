@@ -1,0 +1,9 @@
+{{- /* The full navbar with the latest release as a card in the Products panel (the kit's "Full with featured card").
+       The card's copy is the kit's announcement (web/content/site.ts), word for word. Open Products to see it; the
+       box leaves room for the panel, as the kit's preview frame (frameMinHeight 480). */ -}}
+<div style="min-block-size: 30rem">
+{{ partial "marketing-26/sections/navbar.html" (dict "page" .page "id" "navbar-featured" "featured" (dict
+    "tag" "1.20"
+    "title" "Qdrant 1.20: BM25 hybrid search without sparse vectors, and more"
+    "link" (dict "label" "Read the release notes" "href" "https://qdrant.tech/blog/qdrant-1.20.x/"))) }}
+</div>

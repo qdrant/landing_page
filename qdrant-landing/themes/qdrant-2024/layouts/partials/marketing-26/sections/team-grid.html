@@ -1,0 +1,60 @@
+{{- /*
+  team-grid: a team as cards or compact rows, each person with a photo slot, a name, and a role.
+  Kit: web/sections/team-grid.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/team-grid.
+
+  Params:
+    page    Page    required
+    header  map     required { kicker?, title, description?, action? { label, href } (a secondary button) }
+    people  slice   required, maps of { name, role }, in the site's order; only people the site names
+    layout  string  optional: "grid" (default, cards with a square photo slot, four columns from lg) or "compact"
+                    (a hairline grid, a small round photo beside each name, two columns from md)
+    surface string  optional: "default" or "raised"
+    id      string  optional, the section's id
+
+  Photos are the initials until a page supplies them (lib/team-grid-photo.html); a person with a GitHub login in the
+  kit's authors list shows that picture.
+*/ -}}
+{{- if not .header.title }}{{ errorf "marketing-26/team-grid: header.title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- if not .people }}{{ errorf "marketing-26/team-grid: people is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "grid" -}}
+{{- if not (in (slice "grid" "compact") $layout) }}{{ errorf "marketing-26/team-grid: layout %q is not grid or compact" $layout }}{{ end -}}
+{{- $titleId := printf "%s-title" (.id | default (printf "team-grid-%s-%s" (urlize .header.title) $layout)) -}}
+
+<section class="team-grid section web-seam" data-spacing="default" aria-labelledby="{{ $titleId }}"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner team-grid__inner">
+    {{- with .header }}
+    {{- partial "marketing-26/components/section-header.html" (dict
+        "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
+        "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    {{- if eq $layout "grid" }}
+    <ul class="team-grid__cards">
+      {{- range .people }}
+      <li class="team-grid__card web-plate">
+        {{ partial "marketing-26/lib/team-grid-photo.html" (dict "name" .name "shape" "square") }}
+        <div class="team-grid__card-text">
+          <h3 class="heading-card">{{ .name }}</h3>
+          <p class="text-small">{{ .role }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <ul class="team-grid__rows web-grid">
+      {{- range .people }}
+      <li class="team-grid__row">
+        {{ partial "marketing-26/lib/team-grid-photo.html" (dict "name" .name) }}
+        <div class="team-grid__row-text">
+          <h3 class="heading-card">{{ .name }}</h3>
+          <p class="text-small">{{ .role }}</p>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+</section>
+{{- /* */ -}}

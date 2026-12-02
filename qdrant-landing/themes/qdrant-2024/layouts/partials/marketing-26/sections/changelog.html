@@ -1,0 +1,90 @@
+{{- /*
+  changelog: releases, newest first, each with its version in mono, its date, an optional title, its changes grouped
+  as the notes group them, and links to the notes and the post. Kit: web/sections/changelog.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/changelog.
+
+  Params:
+    page     Page    required
+    items    slice   required, maps of { version, date (ISO, "2026-11-16"), title?, changes: [{ kind, text }],
+                     links: [{ label, href }] }; a change's text may mark `code` and **bold** (lib/inline.html)
+    layout   string  optional: "timeline" (default, down a line, a node each, the newest filled in indigo; the version
+                     and date on the left from md) or "compact" (one row per release: its title or first change, and
+                     its first link)
+    header   map     optional { kicker?, title, description?, action? { label, href } (a secondary button) }
+    surface  string  optional: "default" or "raised"
+    id       string  optional, the section's id
+
+  Only real versions and dates.
+*/ -}}
+{{- if not .items }}{{ errorf "marketing-26/changelog: items is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "timeline" -}}
+{{- if not (in (slice "timeline" "compact") $layout) }}{{ errorf "marketing-26/changelog: layout %q is not timeline or compact" $layout }}{{ end -}}
+{{- $titleId := "" -}}
+{{- with .header }}{{ $titleId = printf "%s-title" ($.id | default (printf "changelog-%s-%s" (urlize .title) $layout)) }}{{ end -}}
+{{- $version := `<span class="changelog__version">%s</span>` -}}
+
+<section class="changelog section web-seam" data-spacing="default"
+  {{- with $titleId }} aria-labelledby="{{ . }}"{{ else }} aria-label="Changelog"{{ end }}
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner changelog__inner">
+    {{- with .header }}
+    {{- partial "marketing-26/components/section-header.html" (dict
+        "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
+        "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    {{- if eq $layout "compact" }}
+    <ul class="changelog__rows web-bleed">
+      {{- range .items }}
+      <li class="changelog__row web-rule">
+        {{ printf $version (htmlEscape .version) | safeHTML }}
+        <time class="changelog__date" datetime="{{ .date }}">{{ (time.AsTime .date).Format "Jan 2, 2006" }}</time>
+        <p class="text-small changelog__summary">
+          {{- with .title }}{{ . }}{{ else }}{{ with index .changes 0 }}{{ partial "marketing-26/lib/inline.html" .text }}{{ end }}{{ end -}}
+        </p>
+        {{- with index .links 0 }}
+        {{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <ol class="changelog__timeline">
+      {{- range $i, $r := .items }}
+      <li class="changelog__release">
+        <svg class="node web-hex web-hex-solid{{ if eq $i 0 }} web-hex-active{{ end }} changelog__node" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0.5 6.53,2.25 6.53,5.75 3.5,7.5 0.47,5.75 0.47,2.25" /></svg>
+        <div class="changelog__when">
+          {{ printf $version (htmlEscape $r.version) | safeHTML }}
+          <time class="changelog__date" data-font="mono" datetime="{{ $r.date }}">{{ (time.AsTime $r.date).Format "Jan 2, 2006" }}</time>
+        </div>
+        <div class="changelog__body">
+          {{- with $r.title }}<h3 class="heading-card">{{ . }}</h3>{{ end }}
+          {{- /* Changes grouped by kind (Features, Improvements, Bug Fixes, Security), in the order they come. */}}
+          {{- $kinds := slice }}
+          {{- range $r.changes }}{{ if not (in $kinds .kind) }}{{ $kinds = $kinds | append .kind }}{{ end }}{{ end }}
+          {{- range $kind := $kinds }}
+          <div class="changelog__group">
+            <p class="text-xsmall changelog__kind">{{ $kind }}</p>
+            <ul class="text-small changelog__changes">
+              {{- range where $r.changes "kind" $kind }}
+              <li>{{ partial "marketing-26/lib/inline.html" .text }}</li>
+              {{- end }}
+            </ul>
+          </div>
+          {{- end }}
+          {{- with $r.links }}
+          <div class="changelog__links">
+            {{- range . }}
+            {{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}
+            {{- end }}
+          </div>
+          {{- end }}
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+    {{- end }}
+  </div>
+</section>
+{{- /* */ -}}

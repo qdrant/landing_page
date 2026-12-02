@@ -1,0 +1,24 @@
+{{- /*
+  team-grid-photo: a person's photo slot in the people sections (team-grid, profile-grid): the design system's
+  Avatar (components/avatar.html) set to the slot's size, so the initials hold the place on the muted fill, as
+  the kit's placeholder does. A person with a GitHub login in the kit's web/content/authors.ts
+  (lib/github-logins.html) shows that picture over the initials; no one else gets a picture, never a stock face.
+  Decorative: the name is always written beside it. Sizes and the square shape are in css/sections/team-grid.css.
+
+  Params:
+    name   string  required
+    shape  string  optional: "round" (default) or "square" (a team card's slot, the card's width)
+    size   string  optional, for round: "48" (default, a compact row) or "64" (a profile card)
+*/ -}}
+{{- if not .name }}{{ errorf "marketing-26/team-grid-photo: name is required" }}{{ end -}}
+{{- $shape := .shape | default "round" -}}
+{{- if not (in (slice "round" "square") $shape) }}{{ errorf "marketing-26/team-grid-photo: shape %q is not round or square" $shape }}{{ end -}}
+{{- $size := .size | default "48" | string -}}
+{{- if not (in (slice "48" "64") $size) }}{{ errorf "marketing-26/team-grid-photo: size %q is not 48 or 64" $size }}{{ end -}}
+{{- $logins := partialCached "marketing-26/lib/github-logins.html" . "github-logins" -}}
+{{- $src := "" -}}
+{{- with index $logins .name }}{{ $src = printf "https://avatars.githubusercontent.com/%s?s=%d" . (cond (eq $shape "square") 600 192) }}{{ end -}}
+<span class="team-grid-photo" data-shape="{{ $shape }}"{{ if eq $shape "round" }} data-size="{{ $size }}"{{ end }}>
+  {{- partial "marketing-26/components/avatar.html" (dict "name" .name "src" $src "size" "lg") -}}
+</span>
+{{- /* */ -}}

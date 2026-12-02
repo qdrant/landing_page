@@ -1,0 +1,231 @@
+/* The integrations directory (partials/marketing-26/sections/integrations-directory.html), from the kit's
+   web/sections/integrations-directory.tsx. The tab pills are components/tabs.css. */
+.integrations-directory__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+.integrations-directory__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-32);
+}
+
+/* The tabs and the search, stacked, then in a row from lg. Hidden, in place, until the script can run them. */
+.integrations-directory__toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+
+  @media (width >= 1024px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  qd-integrations-directory:not([data-enhanced]) & {
+    visibility: hidden;
+  }
+}
+.integrations-directory__tabs {
+  align-self: flex-start;
+
+  @media (width >= 1024px) {
+    align-self: auto;
+  }
+}
+.integrations-directory__tab {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+}
+.integrations-directory__tab-count {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The search: the design system's InputGroup, 40px, on the card color, the icon at its start. */
+.integrations-directory__search {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  inline-size: 100%;
+  block-size: 40px;
+  padding-inline: var(--qd-spacing-12);
+  border: 1px solid var(--qd-ui-input-border);
+  border-radius: var(--qd-ui-input-radius);
+  background: var(--card);
+  color: var(--muted-foreground);
+  transition: border-color 150ms, box-shadow 150ms;
+
+  @media (width >= 1024px) {
+    max-inline-size: 20rem;
+  }
+  &:has(input:focus-visible) {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+}
+.integrations-directory__search-input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+  outline: none;
+
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+}
+
+/* The results: every category in its own group (grouped), or one flat grid, where the groups and their lists step
+   aside (display: contents) so the cards flow into the panel's grid. */
+.integrations-directory__results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-48);
+  outline: none;
+
+  &:focus-visible {
+    outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+    outline-offset: var(--qd-spacing-8);
+    border-radius: var(--radius-xl);
+  }
+  &[data-view="flat"] {
+    display: grid;
+    gap: var(--web-card-gap);
+
+    @media (width >= 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (width >= 1024px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+.integrations-directory__group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  &[hidden] {
+    display: none;
+  }
+  [data-view="flat"] > &:not([hidden]) {
+    display: contents;
+  }
+}
+.integrations-directory__group-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--qd-spacing-12);
+
+  [data-view="flat"] & {
+    display: none;
+  }
+}
+.integrations-directory__group-count {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-14);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+}
+.integrations-directory__cards {
+  display: grid;
+  gap: var(--web-card-gap);
+
+  @media (width >= 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  [data-view="flat"] & {
+    display: contents;
+  }
+}
+.integrations-directory__item {
+  display: flex;
+
+  &[hidden] {
+    display: none;
+  }
+}
+.integrations-directory__empty {
+  grid-column: 1 / -1;
+  padding: var(--qd-spacing-64) var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+  text-align: center;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+/* A card: one link on a plate, the name (standing in for the logo) and the category tag, then up to three lines. */
+.integrations-directory__card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  min-inline-size: 0;
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+}
+.integrations-directory__card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--qd-spacing-12);
+}
+/* The kit's heading.card at 18px, leading-snug. */
+.integrations-directory__name {
+  font-size: var(--qd-font-size-18);
+  line-height: 1.375;
+  transition: color 150ms;
+
+  a:hover & {
+    color: var(--web-link);
+  }
+}
+/* The category tag shows only in the flat view under All, as the kit's. */
+.integrations-directory__category {
+  display: none;
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border: 1px solid var(--web-line);
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: 11px; /* the kit's text-[11px]; the scale has no 11px token */
+  line-height: 1rem;
+  text-transform: uppercase;
+
+  [data-view="flat"][data-all="true"] & {
+    display: inline-block;
+  }
+}
+.integrations-directory__text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}

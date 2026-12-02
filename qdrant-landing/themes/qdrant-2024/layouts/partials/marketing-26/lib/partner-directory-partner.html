@@ -1,0 +1,16 @@
+{{- /*
+  partner-directory-partner: one partner's content in the partner directory (the kit's PartnerBody): an optional
+  category tag, the name set as text in place of its logo, its line, and its link where the site has one.
+
+  Params:
+    partner  map     required { name, text, link? { label, href } }
+    tag      string  optional, the partner's category (the grid layout)
+*/ -}}
+{{- with .partner -}}
+{{- with $.tag }}<p class="text-xsmall partner-directory__tag">{{ . }}</p>{{ end }}
+<p class="partner-directory__wordmark">{{ .name }}</p>
+<p class="text-small partner-directory__text">{{ .text }}</p>
+{{- with .link }}
+{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}
+{{- end }}
+{{- end -}}

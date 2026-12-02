@@ -82,8 +82,8 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `visuals/console-app.html` | Cloud Console screens in the browser window (`<qd-console-app>`, `js/console-app.js`): `create-cluster` (settings and summary, with the kit's form rules) and `metrics` (charts drawn at build time, hover and keyboard readout). A hand port of the kit's `product/console`, data in `data/marketing-26/console.yaml`; links to other screens are inert. The older static `console-*.html` visuals still serve the Resilience preview |
 | `visuals/vector-planet.html` | The Home hero's planet (the kit's `VectorPlanet`, drawn by `js/diagrams.js`), sized to reach past its column from lg |
 | `patterns/pixel-drift.html` | The kit's Pixel drift (an exploration), filling a parent the caller positions; the bento's tall tile |
-| `sections/navbar.html`, `sections/footer.html` | Rendered by the baseof; data in `data/marketing-26/site.yaml` |
-| `sections/hero.html` | `centered`, `split`; pills, note, trust, visual |
+| `sections/navbar.html`, `lib/navbar-panel.html`, `sections/footer.html` | Rendered by the baseof; data in `data/marketing-26/site.yaml`. The navbar takes `featured` (a release card in the first panel), `openMenu` (a menu open from the start, for previews), and `id` (an id prefix for a second navbar on a page); the catalog shows its variants as blocks |
+| `sections/hero.html` | `centered`, `split`; pills, note, trust, visual; `media: code` (a code panel filling the slot, the kit's Split with code) |
 | `sections/feature-grid.html` | `cards`, `cells`, `index` (heading held on the left, rows on the right); markers; wide cards with a side or centered visual; title links, several links; a `cover` across a card's top (a demo's diagram or a drawing) |
 | `sections/feature-rows.html` | Alternating rows with framed visuals and an optional card pattern |
 | `sections/anchor-nav.html` | Sticky in-page tabs with scroll-spy (`js/anchor-nav.js`) |
@@ -96,8 +96,8 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `sections/cta.html` | `centered`, `panel`, `band` |
 | `sections/logo-cloud.html` | `row`, `grid` |
 | `sections/stats.html` | `cells`, `cards` |
-| `sections/bento.html` | The checklist tile beside captioned visual tiles |
-| `sections/testimonials.html` | `single`, `wall` |
+| `sections/bento.html`, `lib/bento-cards.html` | `checklist` (the checklist tile beside captioned visual tiles); `cards`: 4 to 6 cards arranged by count on six columns, media on the large ones |
+| `sections/testimonials.html` | `single`, `wall`, `metric` (quote beside its result in a hairline grid); `lead` is a kit proposal, not ported |
 | `sections/feature-tabs.html` | `vertical`, `top` (`js/tabs.js`); the kit dropped `window` (2026-11-30) |
 | `sections/article.html` | A blog post (the kit's Article): header, hero, the page's own content as Prose, sticky "On this page" (`js/contents.js`), share links, the author's bio |
 | `layouts/marketing-26/_markup/render-codeblock.html` | Code fences on marketing-26 pages: the kit's tokenizer for its languages, Hugo's highlighter mapped to the same roles for the rest |
@@ -107,6 +107,36 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `sections/group.html` | Sections kept in one element, so a sticky one (the anchor nav) sticks only while the group is on screen; its Markdown renders its children |
 | `components/code-tabs.html`, `visuals/code-tabs.html` | The same code in several forms, tab pills in the code panel's bar (the kit's `CodeTabs`) |
 | `sections/blog-grid.html` | The site's own posts from a content section, selected as the live blog selects them: `featured`, `grid` (paginated) |
+| `sections/announcement-bar.html` | One line before the navbar: `release` (mono tag in an outline badge) or `plain`; the whole bar is the link, on the raised surface. Rendered only as a section for now; the baseof has no hook for it yet |
+| `sections/page-header.html` | The opener of an index or inner page: `simple` (up to two actions) or `search` (centered, the site's search field); compact, with rails |
+| `sections/not-found.html` | The 404 page: big mono code, the message as H1, a help line with links, two large buttons |
+| `sections/code-showcase.html`, `lib/code-showcase-language.html` | `split` (the response beside the code from lg), `aside` (heading at the start); language tabs on a plate with the file name in the bar (`js/tabs.js`), code colored by `<qd-code>` |
+| `sections/install-command.html` | `terminal` (centered heading over a terminal window, with what runs once it's up), `inline` (heading and arrow links beside one plate per command); each command copyable, line breaks kept (`js/copy-snippet.js`) |
+| `sections/sdk-grid.html`, `lib/sdk-grid-*.html` | `grid` (a hairline `web-grid`, name tiles, install line to copy or the registry link), `tabs` (one tab per language on a plate) |
+| `sections/benchmark-chart.html`, `lib/benchmark-chart-switch.html` | `bars`: dataset tabs, metric and precision switches (radios, `js/benchmark-chart.js`), every combination drawn at build time as a ranked list, the highlighted engine indigo; a table per dataset in Markdown |
+| `sections/architecture-diagram.html`, `lib/architecture-diagram-*.html` | `hybrid`: control and data planes as plates, parts as tiles with nodes, numbered links, a legend; HTML, stacking below lg |
+| `sections/security-compliance.html`, `lib/security-compliance-trust.html` | `grid` (controls in a hairline grid, then the Trust Center line), `split` (a checklist beside the Trust Center); badges through mono-image |
+| `sections/pricing-tiers.html`, `lib/pricing-tiers-features.html` | `grid` (tiers in a hairline grid, the highlighted one marked, group tab pills, `js/tabs.js`), `enterprise` (wide cards with labeled lists); the calculator line. `rows` is a kit proposal, not ported |
+| `sections/pricing-calculator.html`, `lib/pricing-calculator-estimate.html` | `aside`, `stacked`: the RAM and disk estimate (the kit's formula, ported line for line); the server renders the default estimate, `<qd-pricing-calculator>` (`js/pricing-calculator.js`) updates it and announces it politely |
+| `sections/promo-banner.html` | `split` (text and a button beside a cover in a tray; the kit's placeholder outside production only, a production build fails without a visual), `slim` (one line in a plate) |
+| `sections/newsletter.html` | One email field and a Subscribe button: `band` (a hairline grid reaching the rails) or `card` (a centered plate); not wired |
+| `sections/contact.html` | The contact page: the H1 intro and option plates with icon tiles beside the site form (`components/site-form.html`) |
+| `sections/resource-cards.html`, `lib/resource-cards-*.html` | Articles, courses, guides, videos as whole-card links, each kind with its own icon and tone: `grid`, `list` |
+| `sections/filterable-index.html` | A directory: sticky checkbox facets, search, live count, grid or list toggle (`<qd-filterable-index>`, `js/filterable-index.js`); everything shows without JS |
+| `sections/integrations-directory.html` | Category tab pills with counts, a search, and cards grouped or flat (`<qd-integrations-directory>`, `js/integrations-directory.js`); everything shows without JS |
+| `sections/events-list.html`, `lib/events-list-event.html` | Upcoming and past events with a mono date block: `list` (rows reaching the rails), `cards` |
+| `sections/legal.html` | `policy`: the H1, a hairline, the kit's blocks (or the page's content) as Prose, with a sticky Contents from lg (`js/contents.js`; reuses `.prose` and `.contents` from `article.css`) |
+| `sections/changelog.html` | `timeline` (releases on a line, a node each, the newest in indigo, changes grouped by kind), `compact` (a row per release on hairlines) |
+| `sections/team-grid.html`, `lib/team-grid-photo.html` | `grid` (cards with a square photo slot), `compact` (hairline grid, round photo); initials, or a GitHub picture for logins in the kit's `authors.ts` |
+| `sections/profile-grid.html` | `grid`: community profiles on plates, a badge for distinguished profiles, 3 or 4 columns (photo slot styles from `team-grid.css`) |
+| `sections/partner-directory.html`, `lib/partner-directory-partner.html` | `grouped` (a row per category), `grid` (one hairline grid, a mono category tag per cell); names as text in place of logos |
+| `sections/about-story.html` | `rows` (numbered chapters beside placeholder photo frames, then the statement, vision, and mission), `mission` (the statement and the two plates) |
+| `sections/values.html` | `numbered` (hairline cells, a node and a mono number), `icons` (plates with icon tiles) |
+| `sections/backers.html` | Investors in a hairline grid reaching the rails, funding links after it; names stand in until logos are exported |
+| `sections/community-channels.html` | `cards`, `list` (hairline rows); a Lucide icon or a social mark on the tile |
+| `sections/community-wall.html` | `masonry`: members' posts on plates in uneven columns, initials avatar, handle in mono |
+| `sections/event-agenda.html` | The event's facts in a cell row, then `tracks` (numbered plates) or `schedule` (time, company, talk, speakers, track) |
+| `sections/sponsor-tiers.html` | `tiers`: a mono label over a hairline grid per tier, larger cells for higher tiers; names stand in until logos are exported |
 
 Every section also has a Markdown partial in
 `qdrant-landing/layouts/partials/marketing-26/markdown/<name>.md`, rendered into
