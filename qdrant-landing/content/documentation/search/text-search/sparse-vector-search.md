@@ -134,14 +134,8 @@ Setting <code>language</code> to <code>"none"</code> to disable text processing 
 
 ## Approximate Sparse Search {version="1.21.0"}
 
-By default, sparse vector search in Qdrant is exact. The cost grows with the number of non-zero dimensions in the query, so long queries, such as ones that use a whole document as the query, can be slow.
-
-To trade a small amount of recall for lower latency, set the `max_sparse_dims` search parameter. Qdrant keeps only that many non-zero dimensions of the query, selected by largest absolute weight, and ignores the rest. The search then becomes approximate.
+You can set the `max_sparse_dims` search parameter to keep only that many non-zero query dimensions, selected by largest absolute weight. This makes sparse search approximate but faster for long queries.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/with-max-sparse-dims/" >}}
 
-In the example, the query has eight non-zero dimensions, and Qdrant uses the four with the largest weights.
-
-In Qdrant's benchmark on the NQ dataset (2 million documents), `max_sparse_dims` reduced p95 and p99 latency by 1.4x to 2.6x with about 96% mean recall. Results depend on your model and queries, so measure recall on your own data before choosing a value.
-
-`max_sparse_dims` must be at least 1. It applies only to sparse vector queries, and you can't combine it with `exact: true`. Qdrant rejects such a request with a validation error. Setting `exact` to `false` together with `max_sparse_dims` is allowed.
+`max_sparse_dims` must be at least 1 and can't be combined with `exact: true`.

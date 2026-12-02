@@ -88,7 +88,7 @@ Enabling `prevent_unoptimized` makes cross-replica "blinking" more prominent: po
 
 ## Reduce the Cost of Long Sparse Queries {version="1.21.0"}
 
-Sparse vector search is exact by default, so its latency grows with the number of non-zero dimensions in the query. If your queries are long, for example when you use whole documents as queries, set the `max_sparse_dims` search parameter to score only the most heavily weighted query dimensions. This makes the search approximate but can substantially reduce latency, including at the p95 and p99 percentiles. Refer to [Approximate Sparse Search](/documentation/search/text-search/sparse-vector-search/#approximate-sparse-search) for details.
+You can set `max_sparse_dims` to score only the most heavily weighted dimensions of a long sparse query, which lowers latency at the cost of exactness. Refer to [Approximate Sparse Search](/documentation/search/text-search/sparse-vector-search/#approximate-sparse-search).
 
 ## See Also
 
