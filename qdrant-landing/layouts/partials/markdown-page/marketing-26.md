@@ -3,10 +3,10 @@
 > Use this file for an index of the main pages: https://qdrant.tech/llms.txt
 
 {{ $content := "" -}}
-{{- /* Each section in the page's front matter renders through partials/marketing-26/markdown/<section>.md.
+{{- /* Each of the page's sections (partials/marketing-26/lib/page-sections.html) renders through partials/marketing-26/markdown/<section>.md.
        Sections without a Markdown partial (navigation, like the anchor nav) are skipped. */ -}}
 {{- $page := . -}}
-{{- range .Params.sections -}}
+{{- range partial "marketing-26/lib/page-sections.html" . -}}
   {{- $path := printf "marketing-26/markdown/%s.md" .section -}}
   {{- if templates.Exists (printf "partials/%s" $path) -}}
     {{- $content = printf "%s%s\n\n" $content (strings.TrimSpace (partial $path (merge . (dict "page" $page)))) -}}

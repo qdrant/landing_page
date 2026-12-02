@@ -25,8 +25,8 @@ The look comes from the brand kit (Qdrant Studio). Read
 
 ## The one rule: compose, don't create
 
-A page is front matter that lists sections. You pick existing section partials
-and fill in their parameters. You do not write CSS, HTML, or JS for a page.
+A page is a folder of section files, each one's front matter naming a section
+partial and filling in its parameters. You pick existing section partials. You do not write CSS, HTML, or JS for a page.
 When no section fits, stop and propose a change to a section (a new parameter
 or slot) or a new section, with the `marketing-26-component` skill, as its own
 change. There are no page-only sections.
@@ -41,10 +41,11 @@ Under `qdrant-landing/themes/qdrant-2024/` unless the path says otherwise:
 | Shell partials | `layouts/partials/marketing-26/head.html`, `theme-init.html`, `scripts.html` |
 | Sections | `layouts/partials/marketing-26/sections/<name>.html` |
 | Components | `layouts/partials/marketing-26/components/<name>.html` |
-| Markdown output | `qdrant-landing/layouts/marketing-26/single.markdown.md` and `qdrant-landing/layouts/partials/marketing-26/sections/<name>.md` |
+| Page sections | `layouts/partials/marketing-26/sections.html` renders them, from `lib/page-sections.html` (the page folder's section files, by weight) and `lib/section-data.html` (one file's front matter, keys as written) |
+| Markdown output | `qdrant-landing/layouts/marketing-26/single.markdown.md` and `list.markdown.md`, through `qdrant-landing/layouts/partials/markdown-page/marketing-26.md`, with one partial per section in `qdrant-landing/layouts/partials/marketing-26/markdown/<name>.md` |
 | Navbar and footer data | `qdrant-landing/data/marketing-26/site.yaml` |
 | Catalog | `layouts/marketing-26/catalog/single.html`, at `/marketing-26/catalog/`, built only with `HUGO_PARAMS_CATALOG=true hugo serve`, never in production (`qdrant-landing/content/marketing-26/_content.gotmpl`) |
-| Preview pages | Every new page is built first at `/marketing-26/<name>/`, with the catalog only: add its name to the list in `_content.gotmpl` and its front matter to `data/marketing-26/<name>.yaml`; it is `noindex` and outside the sitemap. So far `home`, `resilience`, `blog`, `qdrant-vector-database` (the kit's Vector Search Engine page), `cloud` (Managed Cloud), `hybrid-cloud`, `private-cloud`, `edge`, `serverless`, and every published blog post at `/marketing-26/blog/<slug>/`, built from the post's own file (its front matter as params, its Markdown as the page's content), since a content adapter cannot read other pages. A page that paginates (the blog) is added as a section, since Hugo paginates only list pages. The real URLs keep the old design until all new pages move there together, in one change: each front matter then goes into a content file at the real URL, with `type: marketing-26/<section>` and its `cascade` |
+| Preview pages | Every new page is built first at `/marketing-26/<name>/`, in every build but production (the `cascade` in `qdrant-landing/config.toml` keeps them out of production and out of listings), as the folder `qdrant-landing/content/marketing-26/<name>/`: see step 3. They are `noindex` and outside the sitemap. So far `home`, `resilience`, `blog`, `qdrant-vector-database` (the kit's Vector Search Engine page), `cloud` (Managed Cloud), `hybrid-cloud`, `private-cloud`, `edge`, and `serverless`. With the catalog (`HUGO_PARAMS_CATALOG=true`), `_content.gotmpl` also adds every published blog post at `/marketing-26/blog/<slug>/`, built from the post's own file (its front matter as params, its Markdown as the page's content), since a content adapter cannot read other pages. The real URLs keep the old design until all new pages move there together, in one change: each folder then replaces the old page's folder at the real URL |
 
 ## Steps
 
@@ -62,28 +63,46 @@ Under `qdrant-landing/themes/qdrant-2024/` unless the path says otherwise:
    ```
 
    Both lines, or the pages inside fall back to `layouts/_default/`.
-3. **Write the page as data.** Parameter names follow the kit's props:
+3. **Write the page as data**, the way the old design keeps its pages: a
+   folder with an `_index.md` and one front-matter-only `.md` per section,
+   named by its role (`hero.md`, `demos.md`, `faq.md`), never by the section
+   type, since a page can use one section several times. Parameter names
+   follow the kit's props. `_index.md` (copy the rest from a preview page's):
 
    ```yaml
    ---
-   title: Production-Ready Resilience, Managed on Qdrant Cloud
+   title: Qdrant Cloud Resilience
    description: One sentence for search engines and llms.txt.
-   sections:
-     - section: hero
-       layout: split
-       kicker: Qdrant Cloud
-       title: Production-Ready Resilience, Managed on Qdrant Cloud
-       description: Go from single-node to fully replicated high availability.
-       primary: { label: Start Free, href: "https://cloud.qdrant.io/signup" }
-       secondary: { label: Read the Docs, href: /documentation/cloud/ }
-       visual: { image: /images/resilience/console.png, alt: "Cluster creation form in the Qdrant Cloud Console" }
-     - section: feature-grid
-       surface: raised
-       header: { kicker: How it works, title: How Resilience Works on Qdrant Cloud }
-       items:
-         - { icon: copy, title: Replication, text: Equal copies of every shard. }
+   type: marketing-26/resilience
+   outputs: [html, markdown]
+   cascade:
+     - target: { kind: page }
+       build: { list: local, render: never, publishResources: false }
    ---
    ```
+
+   `hero.md`:
+
+   ```yaml
+   ---
+   section: hero
+   weight: 10
+   layout: split
+   kicker: Qdrant Cloud
+   title: Production-Ready Resilience, Managed on Qdrant Cloud
+   description: Go from single-node to fully replicated high availability.
+   primary: { label: Start Free, href: "https://cloud.qdrant.io/signup" }
+   secondary: { label: Read the Docs, href: /documentation/cloud/ }
+   ---
+   ```
+
+   - `section` names the partial, `weight` sets the order (steps of 10, so a
+     section can go between two others), and the rest is the section's params.
+     The cascade makes the section files listed only by their page, never
+     pages of their own.
+   - Section params keep their case (`visualFrame`):
+     `partials/marketing-26/lib/section-data.html` reads each file's front
+     matter as written, because Hugo lowercases `.Params` keys.
 
    - Copy is given to you, word for word. Never invent copy, numbers, dates,
      names, or links. A missing link is `#`, and you tell the user.
@@ -106,7 +125,7 @@ You rarely change these, but you must not break them.
   sections, then `marketing-26/scripts.html`. It calls
   `common/analytics/head.html` and `common/analytics/body.html`, or the page
   ships without tracking and consent.
-- The navbar and footer are not in `sections:`. A page sets them with
+- The navbar and footer are not section files. A page sets them in its `_index.md` with
   `navbar: { variant: full | minimal, sticky: true }` and
   `footer: { variant: full | minimal }` (minimal for paid landing pages).
   `noindex: true` adds a robots noindex meta.
@@ -150,6 +169,6 @@ it. Report what you ran and the result.
 
 A long page's copy is safest generated, not retyped: copy the kit's `web/content/<page>.ts` (and the shared files it
 draws from, such as `conversion.ts` or `platform.ts`) to a temporary folder, import them with Node (24+ strips the
-types, but not under `node_modules`), write the exports as JSON, and turn that into the page's
-`data/marketing-26/<name>.yaml`, converting the kit's PascalCase icon names to Lucide's kebab case. Say in the
-file's comment which kit files it came from. `data/marketing-26/cloud.yaml` was made this way.
+types, but not under `node_modules`), write the exports as JSON, and turn that into the page's section files in
+`content/marketing-26/<name>/`, converting the kit's PascalCase icon names to Lucide's kebab case. Say in the
+`_index.md` comment which kit files it came from. `content/marketing-26/cloud/` was made this way.

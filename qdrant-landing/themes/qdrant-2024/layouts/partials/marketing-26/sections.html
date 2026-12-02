@@ -1,10 +1,11 @@
-{{- /* Renders a page's front matter `sections:` list. Each entry is a map with `section` (the partial's
-       name in layouts/partials/marketing-26/sections/) and that section's parameters. The partial gets the
-       entry plus `page`. The navbar and footer are not listed: the baseof renders them. */ -}}
-{{- range $i, $entry := .Params.sections }}
+{{- /* Renders a page's sections (lib/page-sections.html: the section files in its folder, in order). Each entry is
+       a map with `section` (the partial's name in layouts/partials/marketing-26/sections/) and that section's
+       parameters. The partial gets the entry plus `page`. The navbar and footer are not listed: the baseof renders
+       them. */ -}}
+{{- range $i, $entry := partial "marketing-26/lib/page-sections.html" . }}
   {{- $name := $entry.section }}
   {{- if not $name }}
-    {{- errorf "marketing-26: sections[%d] has no `section` name (page %s)" $i $.File.Path }}
+    {{- errorf "marketing-26: section %d has no `section` name (page %s)" $i $.File.Path }}
   {{- end }}
   {{- if in (slice "navbar" "footer") $name }}
     {{- errorf "marketing-26: %q is rendered by the baseof; set it with the `%s:` front matter key instead (page %s)" $name $name $.File.Path }}

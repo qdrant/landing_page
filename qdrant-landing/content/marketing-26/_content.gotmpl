@@ -1,10 +1,14 @@
-{{- /* The marketing-26 catalog: every component and section in every variant, for building and visual checks
-       (layouts/marketing-26/catalog/single.html). Built only when asked for, with the `catalog` site param:
+{{- /* The marketing-26 catalog, every component and section in every variant, for building and visual checks
+       (layouts/marketing-26/catalog/single.html), and the blog's posts on the new design. Built only when asked for,
+       with the `catalog` site param:
 
          HUGO_PARAMS_CATALOG=true hugo serve
 
        (Hugo reads HUGO_PARAMS_* environment variables as site params.) Never in production, even with the param
-       set. Not listed anywhere, not in the sitemap, no Markdown output, noindex. */ -}}
+       set. Not listed anywhere, not in the sitemap, noindex; the catalog has no Markdown output.
+
+       The preview pages themselves are content files, one folder per page (content/marketing-26/<name>/), built in
+       every environment but production (the cascade in config.toml). */ -}}
 {{- if and .Site.Params.catalog (not hugo.IsProduction) }}
   {{- .AddPage (dict
       "path" "catalog"
@@ -16,27 +20,6 @@
       "build" (dict "list" "never" "render" "always")
       "params" (dict "noindex" true "sitemapExclude" true)
   ) }}
-
-  {{- /* The pages on the new design, previewed here until they move to their real URLs together, all at once; the
-         old design stays on those URLs until then. Each page's front matter is data/marketing-26/<name>.yaml (title,
-         description, sections, and any other params); it renders like any marketing-26 page, with its Markdown
-         output, at /marketing-26/<name>/. A listing that paginates is a section, since Hugo paginates only those. */}}
-  {{- $sections := slice "blog" }}
-  {{- range slice "home" "resilience" "blog" "qdrant-vector-database" "cloud" "hybrid-cloud" "private-cloud" "edge" "serverless" }}
-    {{- $data := index hugo.Data "marketing-26" . }}
-    {{- if not $data }}{{ errorf "marketing-26/_content.gotmpl: no data/marketing-26/%s.yaml" . }}{{ end }}
-    {{- $params := merge (dict "noindex" true "sitemapExclude" true) $data }}
-    {{- $.AddPage (dict
-        "path" .
-        "kind" (cond (in $sections .) "section" "page")
-        "title" $data.title
-        "type" (printf "marketing-26/%s" .)
-        "outputs" (slice "html" "markdown")
-        "sitemap" (dict "disable" true)
-        "build" (dict "list" "never" "render" "always")
-        "params" $params
-    ) }}
-  {{- end }}
 
   {{- /* Every published blog post on the new design, at /marketing-26/blog/<slug>/, the post's URL under the
          preview. Each one is built from the post's own file, read here (other pages are not available to a content
