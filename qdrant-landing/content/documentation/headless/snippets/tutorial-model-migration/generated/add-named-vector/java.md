@@ -6,7 +6,7 @@ client
             .setVectorName(NEW_VECTOR)
             .setDenseConfig(
                 DenseVectorCreationConfig.newBuilder()
-                    .setSize(512) // Size of the new embedding vectors
+                    .setSize(1024) // Size of the new embedding vectors
                     .setDistance(Distance.Cosine) // Similarity function for the new model
                     .build())
             .build())

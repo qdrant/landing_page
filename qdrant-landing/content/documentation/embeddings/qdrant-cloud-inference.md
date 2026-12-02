@@ -25,8 +25,6 @@ Dense models:
 
 {{< cloud-inference-models type="dense" >}}
 
-`qdrant/clip-vit-b-32-text` and `qdrant/clip-vit-b-32-vision` share a vector space, so you can embed images with the vision model and search them with text.
-
 Sparse models:
 
 {{< cloud-inference-models type="sparse" >}}
@@ -53,9 +51,11 @@ For models that expect query and document prefixes, Qdrant adds them for you. Se
 
 ## Embed Images
 
-Pass an `Image` with an image URL or base64 data and the vision model. This example stores an image and searches it with text:
+The models hosted by Qdrant Cloud embed text only. To embed images through Cloud Inference, pass an `Image` with an image URL or base64 data and a multimodal model from an [external provider](#external-providers), such as `jinaai/jina-clip-v2` or `cohere/embed-v4.0`. Both place images and text in one vector space, so you can search images with text. This example stores an image with `jinaai/jina-clip-v2`:
 
-{{< code-snippet path="/documentation/headless/snippets/cloud-inference/image/" >}}
+{{< code-snippet path="/documentation/headless/snippets/inference/jinaai-upsert/" >}}
+
+To embed images without an external provider, run an image model such as `Qdrant/clip-ViT-B-32-vision` locally with [FastEmbed](/documentation/fastembed/). If your images have captions or descriptions, you can also embed that text with a hosted text model.
 
 ## Sparse and Multivector Models
 

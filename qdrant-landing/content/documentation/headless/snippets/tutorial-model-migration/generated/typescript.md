@@ -3,7 +3,7 @@ import { QdrantClient } from "@qdrant/js-client-rest";
 
 await client.createCollection(NEW_COLLECTION, {
     vectors: {
-        size: 512, // Size of the new embedding vectors
+        size: 1024, // Size of the new embedding vectors
         distance: "Cosine", // Similarity function for the new model
     },
 });
@@ -112,7 +112,7 @@ const resultsNew = await client.query(NEW_COLLECTION, {
 
 await client.createVectorName(COLLECTION, NEW_VECTOR, {
     dense: {
-        size: 512, // Size of the new embedding vectors
+        size: 1024, // Size of the new embedding vectors
         distance: "Cosine", // Similarity function for the new model
     },
 });

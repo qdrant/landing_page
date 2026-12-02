@@ -181,8 +181,8 @@ filtering, and `name` has a full-text index with BM25 scoring.
 
 The embeddings were generated with the clip-ViT-B-32 model from the image at `image_url`, using the
 following code snippet. Because CLIP maps text and images into the same space, you can search the images
-with text queries encoded by the same model. On Qdrant Cloud, the same models are available through
-[Cloud Inference](/documentation/cloud/inference/) as `qdrant/clip-vit-b-32-vision` and `qdrant/clip-vit-b-32-text`:
+with text queries encoded by the same model. [FastEmbed](/documentation/fastembed/) provides the same models
+as `Qdrant/clip-ViT-B-32-vision` and `Qdrant/clip-ViT-B-32-text`:
 
 ```python
 from PIL import Image

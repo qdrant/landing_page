@@ -35,7 +35,7 @@ The following models are available:
 
 {{< cloud-inference-models type="dense" >}}
 
-The `qdrant/clip-vit-b-32-text` and `qdrant/clip-vit-b-32-vision` models share a vector space, so you can embed images with the vision model and search them with text queries embedded by the text model.
+Qdrant-hosted models embed text. For image embeddings, use a multimodal model from an [external provider](#external-models), such as Jina AI or Cohere, or run an image model locally with [FastEmbed](/documentation/fastembed/).
 
 #### Sparse Models
 
