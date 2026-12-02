@@ -70,6 +70,14 @@
 .feature-grid__visual {
   padding-block: var(--qd-spacing-16);
 }
+/* A cover: edge to edge across the card's top, 16px from its edges, in a hairline frame (kit: -mx-2 -mt-2 mb-2
+   overflow-hidden rounded-lg border border-(--web-line)). */
+.feature-grid__cover {
+  overflow: hidden;
+  margin: calc(-1 * var(--qd-spacing-8)) calc(-1 * var(--qd-spacing-8)) var(--qd-spacing-8);
+  border: 1px solid var(--web-line);
+  border-radius: var(--radius-lg);
+}
 
 /* A wide card with its visual beside the text, from lg. */
 .feature-grid__wide {

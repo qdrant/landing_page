@@ -108,6 +108,10 @@ sections:
               # A visual with its own size (a product screen). The cluster diagram fills its container's width, so it
               # belongs in a normal card, as on the Resilience page.
               visual: { name: console-create-cluster }
+      - label: Demo cards, each with a drawn cover, a tag, and several links
+        from: { page: edge, index: 1, section: feature-grid }
+      - label: Cards with a static SVG drawing as their cover, 4 columns
+        from: { page: edge, index: 3, section: feature-grid }
       - label: "The kit's canvas diagrams, imported unmodified"
         entry:
           section: feature-grid

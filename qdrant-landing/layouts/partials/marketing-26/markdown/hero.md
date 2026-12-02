@@ -10,5 +10,5 @@
 - [{{ .label }}]({{ .href }})
 {{- end }}
 {{ with .note }}
-{{ .text }} [{{ .link.label }}]({{ .link.href }}){{ with .after }} {{ . }}{{ end }}
+{{ .text }}{{ with .link }} [{{ .label }}]({{ .href }}){{ end }}{{ with .after }} {{ . }}{{ end }}
 {{ end }}
