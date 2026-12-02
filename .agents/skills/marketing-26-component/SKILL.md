@@ -88,6 +88,9 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `sections/feature-rows.html` | Alternating rows with framed visuals and an optional card pattern |
 | `sections/anchor-nav.html` | Sticky in-page tabs with scroll-spy (`js/anchor-nav.js`) |
 | `sections/comparison-table.html` | `plans`, `versus`, `matrix` |
+| `sections/with-without.html` | When to use a product and when not to: two plates of checks (teal) and x marks (orange), a note and an action under them. The kit's `diff` layout is a proposal, not ported |
+| `sections/signup-form.html` | `application` (benefits on plates with icon tiles), `waitlist` (numbered reasons on hairlines), or, with no benefits, the heading beside the form, sticky from lg |
+| `components/site-form.html` | The site's forms on a plate (the kit's `SiteForm`): the design system's Input, Textarea, NativeSelect, and Checkbox drawn natively. Not wired, as the kit's (`method="dialog"` submits nowhere, required fields still checked); a page connects it to the site's HubSpot form when it moves to its real URL |
 | `sections/case-studies.html` | `cards` (a customer logo instead of the name with `logo`), `featured` |
 | `sections/faq.html` | `narrow`, `split`, `categories` (tab pills per category, `js/tabs.js`), on `<details>` (`lib/faq-questions.html`) |
 | `sections/cta.html` | `centered`, `panel`, `band` |

@@ -302,6 +302,418 @@ sections:
         primary: { label: Primary action, href: "#" }
         secondary: { label: Secondary action, href: "#" }
 
+  with-without:
+    columns:
+      from:
+        page: serverless
+        index: 1
+        section: with-without
+      with:
+        header:
+          kicker: Qdrant Serverless
+          title: What Is Qdrant Serverless?
+          description: Serverless vector search removes the cluster from the equation.
+        action:
+          label: Join the Waitlist
+          href: https://qdrant.tech/serverless/#form
+  signup-form:
+    application:
+      entry:
+        section: signup-form
+        id: catalog-application
+        layout: application
+        header:
+          title: Qdrant for Startups
+          description: Qdrant for Startups is committed to being the catalyst for the next generation of AI innovators.
+        benefitsTitle: Why join Qdrant for Startups?
+        benefits:
+        - title: Discount for Qdrant Cloud
+          text: Enjoy a 20% discount on Qdrant Cloud for the first year.
+          icon: badge-percent
+        - title: Expert Technical Advice
+          text: Get access to sessions with experts for personalized technical advice.
+          icon: messages-square
+        - title: Partner Perks
+          text: Receive exclusive perks from Hugging Face, LlamaIndex, and Airbyte, ensuring you have access to key tools and resources for AI-driven applications.
+          icon: gift
+        form:
+          title: Join our Startup Program
+          fields:
+          - name: firstname
+            label: First Name
+            type: text
+            required: true
+            half: true
+          - name: lastname
+            label: Last Name
+            type: text
+            required: true
+            half: true
+          - name: email
+            label: Business Email
+            type: email
+            required: true
+          - name: company
+            label: Company Name
+            type: text
+            required: true
+            half: true
+          - name: country
+            label: Country/Region
+            type: select
+            half: true
+            options:
+            - Afghanistan
+            - Åland Islands
+            - Albania
+            - Algeria
+            - American Samoa
+            - Andorra
+            - Angola
+            - Anguilla
+            - Antarctica
+            - Antigua and Barbuda
+            - Argentina
+            - Armenia
+            - Aruba
+            - Australia
+            - Austria
+            - Azerbaijan
+            - Bahamas
+            - Bahrain
+            - Bangladesh
+            - Barbados
+            - Belarus
+            - Belgium
+            - Belize
+            - Benin
+            - Bermuda
+            - Bhutan
+            - Bolivia
+            - Bosnia and Herzegovina
+            - Botswana
+            - Bouvet Island
+            - Brazil
+            - British Indian Ocean Territory
+            - British Virgin Islands
+            - Brunei
+            - Bulgaria
+            - Burkina Faso
+            - Burundi
+            - Cabo Verde
+            - Cambodia
+            - Cameroon
+            - Canada
+            - Canary Islands
+            - Caribbean Netherlands
+            - Cayman Islands
+            - Central African Republic
+            - Chad
+            - Chile
+            - China
+            - Christmas Island
+            - Cocos (Keeling) Islands
+            - Colombia
+            - Comoros
+            - Congo
+            - Cook Islands
+            - Costa Rica
+            - Côte d'ivoire
+            - Croatia
+            - Cuba
+            - Curaçao
+            - Cyprus
+            - Czechia
+            - Democratic Republic of the Congo
+            - Denmark
+            - Djibouti
+            - Dominica
+            - Dominican Republic
+            - Ecuador
+            - Egypt
+            - El Salvador
+            - Equatorial Guinea
+            - Eritrea
+            - Estonia
+            - Eswatini
+            - Ethiopia
+            - Falkland Islands
+            - Faroe Islands
+            - Fiji
+            - Finland
+            - France
+            - French Guiana
+            - French Polynesia
+            - French Southern and Antarctic Lands
+            - Gabon
+            - Gambia
+            - Georgia
+            - Germany
+            - Ghana
+            - Gibraltar
+            - Greece
+            - Greenland
+            - Grenada
+            - Guadeloupe
+            - Guam
+            - Guatemala
+            - Guernsey
+            - Guinea
+            - Guinea-Bissau
+            - Guyana
+            - Haiti
+            - Honduras
+            - Hong Kong
+            - Hungary
+            - Iceland
+            - India
+            - Indonesia
+            - Iran
+            - Iraq
+            - Ireland
+            - Isle of Man
+            - Israel
+            - Italy
+            - Jamaica
+            - Japan
+            - Jersey
+            - Jordan
+            - Kazakhstan
+            - Kenya
+            - Kiribati
+            - Kosovo
+            - Kuwait
+            - Kyrgyzstan
+            - Laos
+            - Latvia
+            - Lebanon
+            - Lesotho
+            - Liberia
+            - Libya
+            - Liechtenstein
+            - Lithuania
+            - Luxembourg
+            - Macao
+            - Madagascar
+            - Malawi
+            - Malaysia
+            - Maldives
+            - Mali
+            - Malta
+            - Marshall Islands
+            - Martinique
+            - Mauritania
+            - Mauritius
+            - Mayotte
+            - Mexico
+            - Micronesia
+            - Moldova
+            - Monaco
+            - Mongolia
+            - Montenegro
+            - Montserrat
+            - Morocco
+            - Mozambique
+            - Myanmar
+            - Namibia
+            - Nauru
+            - Nepal
+            - Netherlands
+            - New Caledonia
+            - New Zealand
+            - Nicaragua
+            - Niger
+            - Nigeria
+            - Niue
+            - Norfolk Island
+            - North Korea
+            - North Macedonia
+            - Northern Mariana Islands
+            - Norway
+            - Oman
+            - Pakistan
+            - Palau
+            - Palestine
+            - Panama
+            - Papua New Guinea
+            - Paraguay
+            - Peru
+            - Philippines
+            - Pitcairn Islands
+            - Poland
+            - Portugal
+            - Puerto Rico
+            - Qatar
+            - Réunion
+            - Romania
+            - Russia
+            - Rwanda
+            - Saint Barthélemy
+            - Saint Helena
+            - Saint Kitts and Nevis
+            - Saint Lucia
+            - Saint Martin
+            - Saint Pierre and Miquelon
+            - Saint Vincent and the Grenadines
+            - Samoa
+            - San Marino
+            - Sao Tome and Principe
+            - Saudi Arabia
+            - Senegal
+            - Serbia
+            - Seychelles
+            - Sierra Leone
+            - Singapore
+            - Sint Maarten
+            - Slovakia
+            - Slovenia
+            - Solomon Islands
+            - Somalia
+            - South Africa
+            - South Georgia and the South Sandwich Islands
+            - South Korea
+            - South Sudan
+            - Spain
+            - Sri Lanka
+            - Sudan
+            - Suriname
+            - Svalbard and Jan Mayen
+            - Sweden
+            - Switzerland
+            - Syria
+            - Taiwan
+            - Tajikistan
+            - Tanzania
+            - Thailand
+            - Timor-Leste
+            - Togo
+            - Tokelau
+            - Tonga
+            - Trinidad and Tobago
+            - Tunisia
+            - Türkiye
+            - Turkmenistan
+            - Turks and Caicos Islands
+            - Tuvalu
+            - U.S. Virgin Islands
+            - Uganda
+            - Ukraine
+            - United Arab Emirates
+            - United Kingdom
+            - United States
+            - United States Minor Outlying Islands
+            - Uruguay
+            - Uzbekistan
+            - Vanuatu
+            - Vatican City
+            - Venezuela
+            - Vietnam
+            - Wallis and Futuna
+            - Western Sahara
+            - Yemen
+            - Zambia
+            - Zimbabwe
+          - name: website
+            label: Website URL
+            type: url
+            required: true
+          - name: description
+            label: Product Description
+            type: textarea
+            required: true
+          - name: funding
+            label: Funding Stage
+            type: select
+            required: true
+            options:
+            - Pre-Seed
+            - Seed
+            - Series A
+          - name: communications
+            label: I agree to receive other communications from Qdrant.
+            type: checkbox
+          submit: Submit
+          note: By submitting, you agree to our Privacy Policy and allow Qdrant to store and process the information submitted above to provide you with the content requested.
+    waitlist:
+      entry:
+        section: signup-form
+        id: catalog-waitlist
+        layout: waitlist
+        header:
+          kicker: Qdrant Serverless
+          title: Join the Waitlist
+          description: 'We''re bringing serverless to Qdrant Cloud. No clusters, no capacity planning, no scaling to manage: create a collection, load vectors, and search. Same Qdrant API. Tell us about your workload and we''ll reach out.'
+        benefitsTitle: When to Use It
+        benefitsDescription: Serverless is built for workloads where provisioned capacity isn't the best fit.
+        benefits:
+        - title: Multitenant AI Applications
+          text: SaaS products where each customer has their own set of vectors that only they can access. Thousands of small, isolated tenants without running a cluster sized for their sum.
+        - title: Spiky or Idle Workloads
+          text: Applications with bursty, unpredictable, or infrequent traffic. Internal tools, agent memory, and long-tail features that don't justify dedicated compute.
+        - title: Fast Starts, Small Footprints
+          text: Prototypes and early products that need production-grade vector search from day one without capacity planning. Start small, grow without re-architecting.
+        aside: The right tool depends on your workload, which is what the waitlist form asks about.
+        form:
+          fields:
+          - name: email
+            label: Email
+            type: email
+            required: true
+          - name: firstname
+            label: First name
+            type: text
+            required: true
+            half: true
+          - name: lastname
+            label: Last name
+            type: text
+            required: true
+            half: true
+          - name: company
+            label: Company
+            type: text
+          - name: what_are_you_building
+            label: What are you building?
+            type: textarea
+            required: true
+            placeholder: 'For example: a research assistant where each customer uploads their own documents and searches only their own data.'
+          - name: is_your_workload_multitenant
+            label: Is your workload multi-tenant?
+            type: select
+            options:
+            - 'Yes'
+            - 'No'
+          - name: vectors_in_your_largest_collection
+            label: Vectors in your largest collection
+            type: select
+            options:
+            - Under 100,000
+            - 100,000 to 1 million
+            - 1 million to 10 million
+            - More than 10 million
+          - name: where_do_you_run_vector_search_today
+            label: Where do you run vector search today?
+            type: select
+            required: true
+            options:
+            - Qdrant open source (self-hosted)
+            - Qdrant Cloud
+            - Another vector search engine
+            - Nowhere yet, still evaluating
+          - name: communications
+            label: I agree to receive other communications from Qdrant.
+            type: checkbox
+          submit: Join Waitlist
+          note: We care about your privacy. Learn how we handle your data in our Privacy Policy.
+    more:
+    - label: The heading beside the form, without benefits (the Serverless page)
+      from:
+        page: serverless
+        index: 2
+        section: signup-form
+      with:
+        id: catalog-form
+
   blog-grid:
     featured:
       from: { page: blog, index: 0, section: blog-grid }

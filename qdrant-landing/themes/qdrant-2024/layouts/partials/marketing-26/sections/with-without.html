@@ -1,0 +1,62 @@
+{{- /*
+  with-without: when to use a product and when not to: two lists side by side on plates, checks in teal tiles and
+  x marks in orange tiles, so a reader can rule themselves in or out. Kit: web/sections/with-without.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/with-without. Both lists come from the product page, word for word.
+
+  Params:
+    page    Page    required
+    header  map     required { kicker?, title, description? }
+    use     map     required { title, description?, items [{ title, text }] }: when to use it
+    avoid   map     required { title, description?, items [{ title, text }] }: when not to
+    note    string  optional, a line under both columns, after an info tile
+    action  map     optional { label, href }, a button beside the note
+    id      string  optional, the section's id
+
+  Left out from the kit for now: its "diff" layout, a proposal (both lists in one code window read as a diff).
+*/ -}}
+{{- if not .header }}{{ errorf "marketing-26/with-without: header is required (page %s)" .page.File.Path }}{{ end -}}
+{{- if not (and .use .avoid) }}{{ errorf "marketing-26/with-without: use and avoid are required (page %s)" .page.File.Path }}{{ end -}}
+{{- $titleId := printf "%s-title" (urlize .header.title) -}}
+
+<section class="with-without section web-seam" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner with-without__inner">
+    {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "align" "left" "layout" "stacked"
+        "kicker" .header.kicker "title" .header.title "description" .header.description) }}
+    <div class="with-without__columns">
+      {{- range $kind := slice "use" "avoid" }}
+        {{- $column := index $ $kind }}
+      <div class="with-without__column web-plate" data-kind="{{ $kind }}">
+        <div class="with-without__head">
+          <h3 class="heading-card">{{ $column.title }}</h3>
+          {{- with $column.description }}<p class="text-small">{{ . }}</p>{{ end }}
+        </div>
+        <ul class="with-without__list" aria-label="{{ $column.title }}">
+          {{- range $column.items }}
+          <li class="with-without__item">
+            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" (cond (eq $kind "use") "check" "x") "tone" (cond (eq $kind "use") "teal" "orange") "size" "sm") }}
+            <div class="with-without__text">
+              <h4 class="heading-item">{{ .title }}</h4>
+              <p class="text-small">{{ .text }}</p>
+            </div>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+    {{- if or .note .action }}
+    <div class="with-without__foot">
+      {{- with .note }}
+      <p class="text-small with-without__note">
+        {{- partial "marketing-26/components/icon-tile.html" (dict "icon" "info" "size" "sm") }}
+        {{- . -}}
+      </p>
+      {{- end }}
+      {{- with .action }}
+      <div class="with-without__action">{{ partial "marketing-26/components/button.html" (dict "label" .label "href" .href) }}</div>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
