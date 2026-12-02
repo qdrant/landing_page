@@ -41,7 +41,7 @@ Before being accepted, an Admin/Owner can cancel a pending invite directly on ei
 ## Updating a User's Roles
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Authorized users can give or take away roles from users in **User Management**.
 

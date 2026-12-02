@@ -34,7 +34,7 @@ An authorized user can create their own custom roles with specific sets of perm
 ### Creating a Custom Role
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 To create a new custom role, click on the **Add** button at the top-right corner of the **Custom Roles** list.
 
@@ -71,7 +71,7 @@ Once created, the new role will appear under the **Custom Roles** section in the
 ### Editing a Custom Role
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 To update a specific role's permissions, select it from the list and click on the **Permissions** tab. Here, you'll find logically grouped options that are easy to identify and edit as needed. Once you've made your changes, save them to apply the updated permissions to the role.
 
@@ -108,7 +108,7 @@ Only custom roles can be changed.
 ### Renaming, Deleting and Duplicating a Custom Role
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Each custom role can be renamed, duplicated or deleted via the action buttons located to the right of the role title bar.
 
@@ -137,11 +137,13 @@ Each custom role can be renamed, duplicated or deleted via the action buttons lo
        --description "Can run and restore backups"
      ```
 
-   - To delete the role. Deleting a role is irreversible. The command asks for confirmation. Use the `--force` flag to skip it.
+   - To delete the role:
 
      ```sh
      qcloud iam role delete <ROLE_ID>
      ```
+
+     Deleting a role is irreversible. The command asks for confirmation. Use the `--force` flag to skip it.
 
    - To copy the role, read its permissions, and then create a new role with the same permissions as in [Creating a Custom Role](#creating-a-custom-role). The CLI has no command that duplicates a role.
 

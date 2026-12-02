@@ -28,7 +28,7 @@ Use inference through the Qdrant SDKs and the REST or gRPC APIs when upserting p
 Clusters on Qdrant Managed Cloud can access embedding models that are hosted on Qdrant Cloud and models that are hosted externally by other providers.
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 The Inference tab of the Cluster Details page in the Qdrant Cloud Console lists the models that are available to the cluster.
 

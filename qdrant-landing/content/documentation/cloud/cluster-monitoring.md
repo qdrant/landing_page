@@ -24,7 +24,7 @@ The **Metrics** and **Requests** sections of the Cluster Details page show the h
 ## Logs
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 ![Cluster Logs](/documentation/cloud/cluster-logs.png)
 

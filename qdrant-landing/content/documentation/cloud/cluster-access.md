@@ -48,7 +48,7 @@ Use the cluster endpoint for everything except the operations that must reach a 
 ## Cluster UI
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Open the [Cluster UI](/documentation/web-ui/) from the Cluster Details page in the Qdrant Cloud Console.
 
@@ -83,7 +83,7 @@ Authentication is automatic if your Cloud user has the [`read:cluster_data` or `
 By default, any client that holds a valid key can connect from any network. To allow only trusted networks, set the allowed IP ranges. Only the ranges you list can reach the cluster. Refer to [Client IP Restrictions](/documentation/cloud/configure-cluster/#client-ip-restrictions) for the setting.
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Set **Client IP Restrictions** in the cluster configuration on the Cluster Details page.
 

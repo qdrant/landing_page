@@ -27,10 +27,10 @@ In addition, the cloud platform automatically configures the following settings 
 
 You can set default values for the configuration of new collections in your cluster. These defaults will be used when creating a new collection, unless you override them in the collection creation request.
 
-You can configure the default *Replication Factor*, the default *Write Consistency Factor*, and if vectors should be stored on disk only, instead of being cached in RAM.
+You can configure the default *Replication Factor*, the default *Write Consistency Factor*, and the default dense vector [memory tier](/documentation/ops-configuration/memory-tiers/).
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Set the defaults in the cluster configuration on the Cluster Details page.
 
@@ -54,7 +54,9 @@ Set the defaults in the cluster configuration on the Cluster Details page.
        --vectors-on-disk
      ```
 
-   - To store vectors in RAM again, turn off `--vectors-on-disk`:
+     This changes the default tier for dense vectors to cold.
+
+   - To change the default tier to cached again, turn off `--vectors-on-disk`:
 
      ```sh
      qcloud cluster update <CLUSTER_ID> --vectors-on-disk=false
@@ -78,7 +80,7 @@ Configures how many CPUs (threads) to allocate for optimization and indexing job
 * If positive - Qdrant uses this exact number of CPUs for optimizations
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Set the optimizer CPU budget in the advanced configuration section of the Cluster Details page.
 
@@ -111,7 +113,7 @@ Enables async scorer which uses io_uring when rescoring. This setting is depreca
 If configured, only the chosen IP ranges will be allowed to access the cluster. This is useful for securing your cluster and ensuring that only clients coming from trusted networks can connect to it.
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Set **Client IP Restrictions** in the cluster configuration on the Cluster Details page.
 
@@ -170,7 +172,7 @@ Downtime during a restart depends on the configuration of your cluster and its c
 The cloud platform chooses the restart mode automatically.
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 To override the default, use the restart mode setting in the advanced configuration section of the Cluster Details page.
 
@@ -215,7 +217,7 @@ Qdrant Cloud offers three strategies for shard rebalancing:
 If you manually move a shard (see [Moving Shards](/documentation/scaling/distributed_deployment/#moving-shards)) while automatic rebalancing is active, and that move leaves a node's shard count or size outside the target, automatic rebalancing can move a shard back to correct it. To manually control shard distribution across nodes, deactivate automatic shard rebalancing.
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Set the rebalance strategy in the cluster configuration on the Cluster Details page. To deactivate automatic shard rebalancing, select **Disabled** for the **Shard Rebalance Strategy** option.
 
@@ -224,7 +226,7 @@ Set the rebalance strategy in the cluster configuration on the Cluster Details p
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-The CLI does not support deactivating automatic shard rebalancing.
+The CLI does not support deactivating automatic shard rebalancing. You can only change the strategy.
 
 1. Find the ID of the cluster.
 
@@ -256,7 +258,7 @@ Renaming a cluster does not affect its functionality or configuration. The clust
 You can add labels to a Qdrant Cluster. Labels are key-value pairs that help you organize and manage your clusters. You can also configure which label will be used for cost attribution and shown in consumption reports.
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Add the labels on the Cluster Details page.
 
@@ -314,7 +316,7 @@ The following information is tracked:
 You can configure the rotation (daily/hourly) and retention of your log files (how many of the log files should be kept). 
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Set the audit log options in the cluster configuration tab of the Cluster Details page.
 

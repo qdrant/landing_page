@@ -36,7 +36,7 @@ The **Get Started** page (**Explore Qdrant Cloud**) is your landing page for con
 ## Switching Between Accounts
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 If you have access to multiple accounts, you can switch between them with the account switcher at the top left of the Console. Each account shows your role in it, for example an **OWNER** badge for accounts you own.
 
@@ -95,7 +95,7 @@ Open **Settings** for an account (from the **Accounts** page or the left navigat
 ### Editing Account Details
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Use **Edit Account Details** to rename an account or update its company name. You can also choose which account is the default when you log in.
 
