@@ -27,8 +27,8 @@ after a page (`resilience-hero`).
 
 ## Sections and components
 
-- **Section**: a full-width block of a page, listed in front matter
-  `sections:`. One per kit section, same name. It owns its surface, its
+- **Section**: a full-width block of a page, one section file in the page's
+  folder (`marketing-26-page`). One per kit section, same name. It owns its surface, its
   vertical padding, and its effects.
 - **Component**: a smaller piece used by sections: `button`, `badge`, `card`,
   `icon-tile`, `tabs`, `kicker`, `node`. Named after the kit's design
@@ -44,7 +44,7 @@ Under `qdrant-landing/themes/qdrant-2024/` unless the path says otherwise:
 | CSS | `assets/marketing-26/css/sections/<name>.css` or `components/<name>.css`, imported from `main.css` |
 | JS, only if needed | `assets/marketing-26/js/<name>.js` |
 | Markdown variant (sections) | `qdrant-landing/layouts/partials/marketing-26/markdown/<name>.md` |
-| Catalog entry | Shown with `HUGO_PARAMS_CATALOG=true hugo serve`. The catalog follows the kit's canvas: categories, sections, and variants come from the pinned kit's `web/registry` (`partials/marketing-26/catalog/kit-registry.html`), and a variant without an example says it is not ported. Add the example under the kit's section and variant ids in `qdrant-landing/data/marketing-26/catalog.yaml`: `from` a preview page's section (preferred: the real use), an inline `entry`, a `block`, or a `note`; options the kit has no variant for go under `more`. Shared components (not sections): `partials/marketing-26/catalog/components.html` |
+| Catalog entry | Shown with `HUGO_PARAMS_CATALOG=true hugo serve`. The catalog follows the kit's canvas: categories, sections, and variants come from the pinned kit's `web/registry` (`partials/marketing-26/catalog/kit-registry.html`), and a variant without an example says it is not ported. Add the example under the kit's section and variant ids in `qdrant-landing/data/marketing-26/catalog.yaml`: `from` a preview page's section file, as `{ page: <page>/<file>, section: <name> }` (preferred: the real use), an inline `entry`, a `block`, or a `note`; options the kit has no variant for go under `more`. Shared components (not sections): `partials/marketing-26/catalog/components.html` |
 
 ## What exists
 

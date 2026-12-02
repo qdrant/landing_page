@@ -59,3 +59,8 @@ then open http://localhost:1313/marketing-26/catalog/. Components are in
 `layouts/marketing-26/catalog/single.html`, section variants in
 `data/marketing-26/catalog.yaml` (`content/marketing-26/_content.gotmpl` adds
 the page).
+
+The pages on the new design are previewed at `/marketing-26/<name>/` in every
+build but production, until they move to their real URLs together. Each is a
+folder, `content/marketing-26/<name>/`: an `_index.md` with the page's front
+matter, and one front-matter-only file per section, ordered by `weight`.

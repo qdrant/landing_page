@@ -1,0 +1,22 @@
+{{- /*
+  page-sections: a marketing-26 page's sections, in order, as section entries (maps with `section`, the partial's
+  name in partials/marketing-26/sections/, and that section's params). A page is a folder,
+  content/marketing-26/<page>/: its _index.md, and one front-matter-only file per section, ordered by `weight`, the
+  way the old design's pages are kept. A page built by the content adapter (a blog post) lists its sections in its
+  front matter `sections:` instead.
+
+  Params: the Page
+  Returns: slice of maps
+*/ -}}
+{{- $sections := slice -}}
+{{- with .Params.sections }}
+  {{- $sections = . -}}
+{{- else }}
+  {{- /* Children without a `section` (the blog's posts, under the blog's page) are not section files. */}}
+  {{- range .RegularPages.ByWeight }}
+    {{- if .Params.section }}
+      {{- $sections = $sections | append (partial "marketing-26/lib/section-data.html" .) -}}
+    {{- end }}
+  {{- end }}
+{{- end -}}
+{{- return $sections -}}

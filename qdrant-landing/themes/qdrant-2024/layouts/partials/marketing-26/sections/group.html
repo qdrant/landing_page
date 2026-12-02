@@ -5,13 +5,14 @@
 
   Params:
     page      Page   required
-    sections  slice  required, section entries in the same shape as a page's `sections:` list
+    sections  slice  required, section entries, each in the same shape as a section file's front matter
 
-  Example (front matter):
-    - section: group
-      sections:
-        - { section: anchor-nav, layout: tabs, items: [...] }
-        - { section: feature-grid, id: part-1, ... }
+  Example (a section file's front matter):
+    section: group
+    weight: 50
+    sections:
+      - { section: anchor-nav, layout: tabs, items: [...] }
+      - { section: feature-grid, id: part-1, ... }
 */ -}}
 {{- if not .sections }}{{ errorf "marketing-26/group: sections is required (page %s)" .page.RelPermalink }}{{ end -}}
 <div class="section-group">
