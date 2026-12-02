@@ -16,9 +16,20 @@ Using an AI coding assistant? Qdrant's [agentic tools](/documentation/agentic-to
 
 ## If You Need Help Right Now
 
-- Premium or Standard customers, please [open a ticket](https://support.qdrant.io/).
-- Open source and free tier users, please go to our [community Discord](https://qdrant.to/discord/).
-- Check the current health of our service on the [status page](https://status.qdrant.io/).
+{{< cards-list >}}
+- icon: /icons/outline/life-buoy-purple.svg
+  title: Open a Ticket
+  content: Premium or Standard customers, open a ticket in the support portal.
+  link: https://support.qdrant.io/
+- icon: /icons/outline/discord-blue.svg
+  title: Community Discord
+  content: Open source and free tier users, ask in our community Discord.
+  link: https://qdrant.to/discord/
+- icon: /icons/outline/square-activity-blue.svg
+  title: Service Status
+  content: Check the current health of our service on the status page.
+  link: https://status.qdrant.io/
+{{< /cards-list >}}
 
 ## Support Levels
 
@@ -42,8 +53,14 @@ Premium also includes SSO, private network connectivity, and customer-managed en
 
 Premium customers get more than faster response times. You also get people at Qdrant who know your deployment.
 
-- **Dedicated Technical Success Manager:** a named contact at Qdrant who learns your use case and architecture, runs regular reviews, coordinates with Support and Engineering on escalations, and helps you plan for growth, upgrades, and new features.
-- **Access to Forward Deployed Engineers:** Qdrant engineers who work hands-on with your team on design, tuning, and migrations, to improve search quality and performance and to reduce infrastructure cost.
+{{< cards-list >}}
+- icon: /icons/outline/user-cog-blue.svg
+  title: Dedicated Technical Success Manager
+  content: A named contact at Qdrant who learns your use case and architecture, runs regular reviews, coordinates with Support and Engineering on escalations, and helps you plan for growth, upgrades, and new features.
+- icon: /icons/outline/code-xml-blue.svg
+  title: Access to Forward Deployed Engineers
+  content: Qdrant engineers who work hands-on with your team on design, tuning, and migrations, to improve search quality and performance and to reduce infrastructure cost.
+{{< /cards-list >}}
 
 ## Response Times
 
@@ -60,18 +77,37 @@ Business hours are Monday to Friday, 08:00 to 18:00 CET, excluding public holida
 
 ## Contact Qdrant Support
 
-- **Support portal:** open a ticket at [support.qdrant.io](https://support.qdrant.io/) or from the Qdrant Cloud Console. Use the portal for every Severity 1 and 2 issue.
-- **Email:** write to [support@qdrant.io](mailto:support@qdrant.io). Email is for lower-priority issues, so use the portal for anything urgent.
-- **Private channel:** Premium and Enterprise customers can have a private Slack or Discord channel for day-to-day questions. For Severity 1 and 2 issues, open a ticket as well.
+{{< cards-list >}}
+- icon: /icons/outline/headphones-blue.svg
+  title: Support Portal
+  content: Open a ticket at support.qdrant.io or from the Qdrant Cloud Console. Use the portal for every Severity 1 and 2 issue.
+  link: https://support.qdrant.io/
+- icon: /icons/outline/mail-blue.svg
+  title: Email
+  content: "Write to [support@qdrant.io](mailto:support@qdrant.io). Email is for lower-priority issues, so use the portal for anything urgent."
+- icon: /icons/outline/message-square-blue.svg
+  title: Private Channel
+  content: Premium and Enterprise customers can have a private Slack or Discord channel for day-to-day questions. For Severity 1 and 2 issues, open a ticket as well.
+{{< /cards-list >}}
 
 ## Open a Ticket
 
 The ticket form asks for a request type, a severity level, and details about the issue. The request types are:
 
-- **Information:** questions, analysis, or troubleshooting
-- **Incidents:** bugs or disruptions in service
-- **Billing:** charges, invoices, or payments
-- **Features:** suggestions or enhancement requests
+{{< cards-list >}}
+- icon: /icons/outline/file-text-blue.svg
+  title: Information
+  content: Questions, analysis, or troubleshooting
+- icon: /icons/outline/bug-blue.svg
+  title: Incidents
+  content: Bugs or disruptions in service
+- icon: /icons/outline/circle-dollar-sign-blue.svg
+  title: Billing
+  content: Charges, invoices, or payments
+- icon: /icons/outline/rocket-blue.svg
+  title: Features
+  content: Suggestions or enhancement requests
+{{< /cards-list >}}
 
 ### What to Include
 
@@ -86,17 +122,19 @@ The ticket form asks for a request type, a severity level, and details about the
 
 The [support bundle script](https://github.com/qdrant/qdrant-cloud-support-tools/tree/main/support-bundle) collects environment metadata, collection names, and configuration. It doesn't contain your data or API keys. See [Troubleshooting Hybrid Cloud](/documentation/hybrid-cloud/troubleshooting/) and [Troubleshooting Private Cloud](/documentation/private-cloud/troubleshooting/) for what to collect first.
 
-## Supported Versions
+## SLA Coverage
 
-The uptime SLA doesn't cover clusters running a version older than the current minor version and the 3 before it. Newer versions also include fixes that often resolve issues before you need a ticket.
-
-## Hybrid Cloud and Private Cloud
-
-Your support plan applies, including 24/7 and migration support on Premium. The uptime SLA doesn't, because these clusters run on your infrastructure. See [Shared Responsibility](/documentation/shared-responsibility/).
-
-## Claim Service Credits
-
-If a Managed Cloud cluster misses its uptime commitment, open a ticket within 3 working days on Standard or 5 on Premium, with the details in section 9 of the SLA.
+{{< cards-list >}}
+- icon: /icons/outline/layers-blue.svg
+  title: Supported Versions
+  content: The uptime SLA doesn't cover clusters running a version older than the current minor version and the 3 before it. Newer versions also include fixes that often resolve issues before you need a ticket.
+- icon: /icons/outline/cloud-hybrid-blue.svg
+  title: Hybrid Cloud and Private Cloud
+  content: "Your support plan applies, including 24/7 and migration support on Premium. The uptime SLA doesn't, because these clusters run on your infrastructure. See [Shared Responsibility](/documentation/shared-responsibility/)."
+- icon: /icons/outline/money-growth-blue.svg
+  title: Claim Service Credits
+  content: If a Managed Cloud cluster misses its uptime commitment, open a ticket within 3 working days on Standard or 5 on Premium, with the details in section 9 of the SLA.
+{{< /cards-list >}}
 
 ## Service Status
 
@@ -110,4 +148,6 @@ Anyone can ask questions in the [Qdrant Discord community](https://qdrant.to/dis
 
 ## Talk to Us About Premium or Enterprise Support
 
-For 24/7 coverage, faster response times, a custom SLA, or hands-on help from Qdrant engineers, [contact sales](/contact-us/).
+For 24/7 coverage, faster response times, a custom SLA, or hands-on help from Qdrant engineers, talk to our sales team.
+
+<a href="/contact-us/" class="button button_contained button_sm">Contact Sales</a>

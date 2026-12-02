@@ -5,6 +5,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: $spacer * 1.5 $spacer * 2;
+  margin-bottom: $spacer * 2;
 
   &__item {
     display: flex;
@@ -47,4 +48,18 @@
       border-radius: pxToRem(12);
     }
   }
+}
+
+// Light theme. Written out longhand: see the [data-theme] trap in AGENTS.md.
+[data-theme='light'] .cards-list__item {
+  border-color: $neutral-90;
+  background: $neutral-98;
+}
+
+[data-theme='light'] .cards-list__item-content {
+  color: $neutral-50;
+}
+
+[data-theme='light'] .cards-list__item-title {
+  color: $neutral-10;
 }
