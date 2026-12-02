@@ -201,6 +201,8 @@ REST API ([Schema](https://api.qdrant.tech/api-reference/points/upsert-points))
 
 {{< code-snippet path="/documentation/headless/snippets/insert-points/with-payload/" >}}
 
+As of 1.21.0, a payload can be nested at most 100 levels deep, counting the payload object itself and each nested object or array. Qdrant rejects deeper payloads with a 400 error.
+
 ## Update payload
 
 Updating payloads in Qdrant offers flexible methods to manage vector metadata. The **set payload** method updates specific fields while keeping others unchanged, while the **overwrite** method replaces the entire payload. Developers can also use **clear payload** to remove all metadata or delete fields to remove specific keys without affecting the rest. These options provide precise control for adapting to dynamic datasets.
@@ -251,6 +253,8 @@ Resulting in the following payload:
     }
 }
 ```
+
+Each component of `key` adds a nesting level and counts toward the [100-level nesting limit](#create-point-with-payload) together with the payload.
 
 ### Overwrite payload
 
