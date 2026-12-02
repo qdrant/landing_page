@@ -143,5 +143,11 @@ Each custom role can be renamed, duplicated or deleted via the action buttons lo
      qcloud iam role delete <ROLE_ID>
      ```
 
+   - To copy the role, read its permissions, and then create a new role with the same permissions as in [Creating a Custom Role](#creating-a-custom-role). The CLI has no command that duplicates a role.
+
+     ```sh
+     qcloud iam role describe <ROLE_ID>
+     ```
+
 {{< /tab >}}
 {{< /tabs >}}

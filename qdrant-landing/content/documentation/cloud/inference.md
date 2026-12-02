@@ -35,22 +35,22 @@ The Inference tab of the Cluster Details page in the Qdrant Cloud Console lists 
 {{< /tab >}}
 {{< tab label="qcloud CLI" >}}
 
-1. List the cloud providers.
+1. Find the ID of the cluster.
 
    ```sh
-   qcloud cloud-provider list
+   qcloud cluster list
    ```
 
-1. List the regions of a provider.
+1. Get the cloud provider and region of the cluster.
 
    ```sh
-   qcloud cloud-region list --cloud-provider aws
+   qcloud cluster describe <CLUSTER_ID>
    ```
 
-1. List the models that Qdrant Cloud offers in the region, with the vector type, the output dimensions, the token limit, and the price per million tokens. The listing is the same for every account.
+1. List the models that Qdrant Cloud offers in that region, with the vector type, the output dimensions, the token limit, and the price per million tokens. The listing is the same for every account.
 
    ```sh
-   qcloud inference models list --cloud-provider aws --cloud-region eu-central-1
+   qcloud inference models list --cloud-provider <CLOUD_PROVIDER> --cloud-region <CLOUD_REGION>
    ```
 
 {{< /tab >}}

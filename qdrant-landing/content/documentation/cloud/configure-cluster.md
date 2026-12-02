@@ -43,16 +43,22 @@ Set the defaults in the cluster configuration on the Cluster Details page.
    qcloud cluster list
    ```
 
-1. Set the defaults.
+1. Do one of the following. A change to the defaults restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
 
-   ```sh
-   qcloud cluster update <CLUSTER_ID> \
-     --replication-factor 2 \
-     --write-consistency-factor 1 \
-     --vectors-on-disk
-   ```
+   - To set the defaults:
 
-   A change to the defaults restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
+     ```sh
+     qcloud cluster update <CLUSTER_ID> \
+       --replication-factor 2 \
+       --write-consistency-factor 1 \
+       --vectors-on-disk
+     ```
+
+   - To store vectors in RAM again, turn off `--vectors-on-disk`:
+
+     ```sh
+     qcloud cluster update <CLUSTER_ID> --vectors-on-disk=false
+     ```
 
 {{< /tab >}}
 {{< /tabs >}}
@@ -235,10 +241,9 @@ The CLI does not support deactivating automatic shard rebalancing.
 {{< /tab >}}
 {{< /tabs >}}
 
-
 ## Rename a Cluster
 
-You can rename a Qdrant Cluster from the cluster's detail page. 
+You can rename a Qdrant Cluster from the Cluster Details page. 
 
 ![Cluster Actions](/documentation/cloud/cloud-cluster-actions.png)
 
@@ -253,7 +258,7 @@ You can add labels to a Qdrant Cluster. Labels are key-value pairs that help you
 {{< tabs >}}
 {{< tab label="Cloud UI" >}}
 
-Add the labels on the cluster's detail page.
+Add the labels on the Cluster Details page.
 
 ![Cluster Labels](/documentation/cloud/cloud-cluster-labels.png)
 ![Cluster Labels Cost Allocation](/documentation/cloud/cloud-cluster-labels-cost-allocation.png)
