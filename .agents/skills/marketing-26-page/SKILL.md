@@ -181,4 +181,5 @@ it exists: people edit it, and it can differ from the kit on purpose. So:
 - **A new page, or a new section on a page:** convert the kit's content to section files without asking.
 - **An existing section file or `_index.md`:** never overwrite it with the kit's content, not even when the kit's copy
   has changed or a generator would rewrite it. Show the user what would change (the fields and their old and new
-  text) and ask first. Update only what they agree to.
+  text) and ask first. Update only what they agree to. When the user has already said that the kit's copy should be
+  applied (to that page, or to the pages being worked on), skip the question and apply it, then list what changed.
