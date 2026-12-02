@@ -1,0 +1,62 @@
+{{- /*
+  site-form: one of the site's forms on a plate, as the kit's SiteForm (web/sections/contact.tsx): an optional title,
+  the fields with the site's labels in a two-column grid from sm (half-width fields share a row), the fine print, and
+  the submit button. The fields are the design system's Input, Textarea, NativeSelect, and Checkbox, drawn natively
+  (css/components/site-form.css).
+
+  Not wired, as the kit's: it submits nowhere (method "dialog" outside a dialog does nothing, and the browser still
+  checks required fields). A page connects it to the site's HubSpot form when it moves to its real URL.
+
+  Params:
+    id    string  required, unique on the page: the fields' ids start with it
+    form  map     required { title?, fields, submit, note? }; fields are maps of
+                    { name, label, type ("text", "email", "url", "textarea", "select", or "checkbox"), required?,
+                      placeholder?, options? (select), half? (half the row from sm) }
+
+  Example:
+    {{ partial "marketing-26/components/site-form.html" (dict "id" "waitlist" "form" .form) }}
+*/ -}}
+{{- if not .id }}{{ errorf "marketing-26/site-form: id is required" }}{{ end -}}
+{{- if not .form.fields }}{{ errorf "marketing-26/site-form: form.fields is required (%s)" .id }}{{ end -}}
+{{- if not .form.submit }}{{ errorf "marketing-26/site-form: form.submit is required (%s)" .id }}{{ end -}}
+{{- $id := .id -}}
+<form class="site-form web-plate" method="dialog" id="{{ $id }}-form"{{ with .form.title }} aria-labelledby="{{ $id }}-form-title"{{ end }}>
+  {{- with .form.title }}<h3 class="heading-card" id="{{ $id }}-form-title">{{ . }}</h3>{{ end }}
+  <div class="site-form__fields">
+    {{- range .form.fields }}
+      {{- $fid := printf "%s-%s" $id .name }}
+      {{- if not (in (slice "text" "email" "url" "textarea" "select" "checkbox") .type) }}{{ errorf "marketing-26/site-form: field %q has type %q" .name .type }}{{ end }}
+      {{- if eq .type "checkbox" }}
+    <div class="site-form__field" data-orientation="horizontal">
+      <span class="site-form__check">
+        <input type="checkbox" id="{{ $fid }}" name="{{ .name }}"{{ if .required }} required{{ end }}>
+        {{ partial "marketing-26/icon.html" (dict "name" "check" "size" 14) }}
+      </span>
+      <label class="site-form__check-label text-small" for="{{ $fid }}">{{ .label }}</label>
+    </div>
+      {{- else }}
+    <div class="site-form__field"{{ if .half }} data-half{{ end }}>
+      <label class="site-form__label" for="{{ $fid }}">{{ .label }}{{ if .required }}<span class="site-form__required" aria-hidden="true">*</span>{{ end }}</label>
+        {{- if eq .type "textarea" }}
+      <textarea class="site-form__control" id="{{ $fid }}" name="{{ .name }}" data-type="textarea"{{ if .required }} required{{ end }}{{ with .placeholder }} placeholder="{{ . }}"{{ end }}></textarea>
+        {{- else if eq .type "select" }}
+      <span class="site-form__select">
+        <select class="site-form__control" id="{{ $fid }}" name="{{ .name }}"{{ if .required }} required{{ end }}>
+          <option value="" disabled selected>Please Select</option>
+          {{- range .options }}
+          <option value="{{ . }}">{{ . }}</option>
+          {{- end }}
+        </select>
+        {{ partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 14 "class" "site-form__chevron") }}
+      </span>
+        {{- else }}
+      <input class="site-form__control" type="{{ .type }}" id="{{ $fid }}" name="{{ .name }}"{{ if .required }} required{{ end }}{{ with .placeholder }} placeholder="{{ . }}"{{ end }}>
+        {{- end }}
+    </div>
+      {{- end }}
+    {{- end }}
+  </div>
+  {{- with .form.note }}<p class="text-xsmall">{{ . }}</p>{{ end }}
+  {{ partial "marketing-26/components/button.html" (dict "label" .form.submit "size" "lg" "type" "submit" "class" "site-form__submit") }}
+</form>
+{{- /* */ -}}

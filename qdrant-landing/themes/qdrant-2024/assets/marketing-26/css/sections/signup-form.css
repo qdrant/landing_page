@@ -1,0 +1,82 @@
+/* The sign-up form (partials/marketing-26/sections/signup-form.html). Values from the kit's
+   web/sections/signup-form.tsx. */
+.signup-form__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+/* What joining gets you, 5 parts, and the form, 7, from lg. */
+.signup-form__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--qd-spacing-48);
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--qd-layout-column-gap);
+  }
+}
+.signup-form__sticky {
+  @media (width >= 1024px) {
+    position: sticky;
+    inset-block-start: 96px;
+  }
+}
+.signup-form__benefits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+}
+.signup-form__benefits-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}
+.signup-form__benefit-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+}
+/* The kit's heading.card at text-lg: 18px, its line 28px (Tailwind's text-lg sets it). */
+.signup-form__benefit-title {
+  font-size: var(--qd-font-size-18);
+  line-height: 1.75rem;
+}
+
+/* application: plates 8px apart, each an icon tile and its text. */
+.signup-form__plates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}
+.signup-form__plate {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--qd-spacing-16);
+  padding: 20px;
+  border-radius: var(--radius-xl);
+}
+
+/* waitlist: numbered rows between hairlines, the number in mono indigo. */
+.signup-form__reasons {
+  display: flex;
+  flex-direction: column;
+  border-block-start: 1px solid var(--web-line);
+}
+.signup-form__reason {
+  display: flex;
+  gap: 20px;
+  padding-block: var(--qd-spacing-24);
+  border-block-end: 1px solid var(--web-line);
+}
+.signup-form__number {
+  color: var(--web-indigo-text);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+}
