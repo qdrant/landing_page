@@ -1,12 +1,12 @@
 /*
- * recall-speedup-hybrid island: recall against speedup for four sparse models on Natural Questions.
+ * recall-speedup-sparse island: recall against speedup for four sparse models on Natural Questions.
  * Source: NQ, 2,000,000 documents, 10,000 queries sampled from them. Recall is the average recall at 10
- * against the top 10 of the same hybrid query without any cut. Speedups are server-side, relative to the uncut query, at p95 and p99.
+ * against the exact top 10 of the uncut query. Speedups are server-side, relative to the uncut query, at p95 and p99.
  * Only cuts that keep recall at 90% or above are drawn.
  */
 
 const NS = 'http://www.w3.org/2000/svg';
-const DATA = [{"id":"slideon","name":"SlideOn","pts":[{"cfg":"baseline","recall":0.9923,"recall_p50":1.0,"x50":1.0,"x95":1.0,"x99":1.0,"ms":36.26},{"cfg":"64","recall":0.8467,"recall_p50":0.9,"x50":8.97,"x95":9.41,"x99":8.81,"ms":4.04},{"cfg":"128","recall":0.8893,"recall_p50":0.9,"x50":4.75,"x95":5.22,"x99":4.82,"ms":7.63},{"cfg":"256","recall":0.9307,"recall_p50":0.9,"x50":2.41,"x95":2.84,"x99":2.7,"ms":15.02},{"cfg":"512","recall":0.9692,"recall_p50":1.0,"x50":1.35,"x95":1.65,"x99":1.65,"ms":26.78},{"cfg":"768","recall":0.9849,"recall_p50":1.0,"x50":1.05,"x95":1.23,"x99":1.24,"ms":34.52}]},{"id":"granite","name":"Granite 30M","pts":[{"cfg":"baseline","recall":0.9902,"recall_p50":1.0,"x50":1.0,"x95":1.0,"x99":1.0,"ms":9.27},{"cfg":"32","recall":0.8714,"recall_p50":0.9,"x50":4.18,"x95":5.74,"x99":5.33,"ms":2.22},{"cfg":"64","recall":0.9226,"recall_p50":0.9,"x50":2.68,"x95":3.69,"x99":3.7,"ms":3.46},{"cfg":"128","recall":0.9645,"recall_p50":1.0,"x50":1.61,"x95":2.25,"x99":2.5,"ms":5.74},{"cfg":"256","recall":0.9876,"recall_p50":1.0,"x50":1.03,"x95":1.33,"x99":1.56,"ms":9.01}]},{"id":"sparseup","name":"SparseUp","pts":[{"cfg":"baseline","recall":0.9908,"recall_p50":1.0,"x50":1.0,"x95":1.0,"x99":1.0,"ms":11.65},{"cfg":"32","recall":0.7971,"recall_p50":0.8,"x50":6.45,"x95":9.89,"x99":11.28,"ms":1.81},{"cfg":"64","recall":0.8548,"recall_p50":0.9,"x50":4.28,"x95":6.49,"x99":7.31,"ms":2.72},{"cfg":"128","recall":0.9126,"recall_p50":0.9,"x50":2.53,"x95":3.84,"x99":4.4,"ms":4.6},{"cfg":"256","recall":0.9626,"recall_p50":1.0,"x50":1.42,"x95":2.17,"x99":2.52,"ms":8.23},{"cfg":"512","recall":0.9892,"recall_p50":1.0,"x50":1.0,"x95":1.19,"x99":1.38,"ms":11.65},{"cfg":"768","recall":0.9907,"recall_p50":1.0,"x50":1.0,"x95":1.0,"x99":1.02,"ms":11.66}]},{"id":"splade","name":"SPLADE","pts":[{"cfg":"baseline","recall":0.9906,"recall_p50":1.0,"x50":1.0,"x95":1.0,"x99":1.0,"ms":6.65},{"cfg":"32","recall":0.8904,"recall_p50":0.9,"x50":3.79,"x95":3.5,"x99":3.14,"ms":1.76},{"cfg":"64","recall":0.9451,"recall_p50":1.0,"x50":2.2,"x95":2.17,"x99":2.1,"ms":3.02},{"cfg":"128","recall":0.9811,"recall_p50":1.0,"x50":1.25,"x95":1.38,"x99":1.44,"ms":5.32},{"cfg":"256","recall":0.9905,"recall_p50":1.0,"x50":1.0,"x95":1.01,"x99":1.04,"ms":6.67}]}];
+const DATA = [{"id":"slideon","name":"SlideOn","pts":[{"cfg":"baseline","recall":0.9991,"recall_p50":1.0,"x50":1.0,"x95":1.0,"x99":1.0,"ms":34.95},{"cfg":"64","recall":0.7254,"recall_p50":0.7,"x50":10.47,"x95":10.55,"x99":10.03,"ms":3.34},{"cfg":"128","recall":0.8095,"recall_p50":0.8,"x50":5.09,"x95":5.57,"x99":5.19,"ms":6.87},{"cfg":"256","recall":0.8899,"recall_p50":0.9,"x50":2.46,"x95":2.91,"x99":2.8,"ms":14.2},{"cfg":"512","recall":0.9618,"recall_p50":1.0,"x50":1.36,"x95":1.66,"x99":1.67,"ms":25.72},{"cfg":"768","recall":0.9883,"recall_p50":1.0,"x50":1.05,"x95":1.23,"x99":1.24,"ms":33.28}]},{"id":"granite","name":"Granite 30M","pts":[{"cfg":"baseline","recall":0.9993,"recall_p50":1.0,"x50":1.0,"x95":1.0,"x99":1.0,"ms":12.46},{"cfg":"32","recall":0.781,"recall_p50":0.8,"x50":5.61,"x95":7.39,"x99":8.32,"ms":2.22},{"cfg":"64","recall":0.884,"recall_p50":0.9,"x50":3.07,"x95":4.11,"x99":4.64,"ms":4.06},{"cfg":"128","recall":0.9597,"recall_p50":1.0,"x50":1.67,"x95":2.27,"x99":2.6,"ms":7.46},{"cfg":"256","recall":0.996,"recall_p50":1.0,"x50":1.03,"x95":1.3,"x99":1.49,"ms":12.15},{"cfg":"512","recall":0.9993,"recall_p50":1.0,"x50":1.0,"x95":1.0,"x99":1.01,"ms":12.44}]},{"id":"sparseup","name":"SparseUp","pts":[{"cfg":"baseline","recall":0.9994,"recall_p50":1.0,"x50":1.0,"x95":1.0,"x99":1.0,"ms":12.55},{"cfg":"32","recall":0.6239,"recall_p50":0.6,"x50":9.54,"x95":13.76,"x99":15.14,"ms":1.32},{"cfg":"64","recall":0.7399,"recall_p50":0.8,"x50":5.33,"x95":7.69,"x99":8.44,"ms":2.36},{"cfg":"128","recall":0.8537,"recall_p50":0.9,"x50":2.74,"x95":4.02,"x99":4.6,"ms":4.58},{"cfg":"256","recall":0.9515,"recall_p50":1.0,"x50":1.43,"x95":2.16,"x99":2.51,"ms":8.77},{"cfg":"512","recall":0.9967,"recall_p50":1.0,"x50":1.0,"x95":1.18,"x99":1.37,"ms":12.57},{"cfg":"768","recall":0.9993,"recall_p50":1.0,"x50":1.0,"x95":1.0,"x99":1.03,"ms":12.55}]},{"id":"splade","name":"SPLADE","pts":[{"cfg":"baseline","recall":0.9993,"recall_p50":1.0,"x50":1.0,"x95":1.0,"x99":1.0,"ms":11.1},{"cfg":"32","recall":0.8152,"recall_p50":0.8,"x50":5.63,"x95":4.54,"x99":4.18,"ms":1.97},{"cfg":"64","recall":0.9223,"recall_p50":0.9,"x50":2.57,"x95":2.42,"x99":2.33,"ms":4.31},{"cfg":"128","recall":0.9862,"recall_p50":1.0,"x50":1.28,"x95":1.4,"x99":1.45,"ms":8.64},{"cfg":"256","recall":0.9992,"recall_p50":1.0,"x50":1.0,"x95":1.0,"x99":1.02,"ms":11.1}]}];
 const MIN_RECALL = 0.9;
 const COLORS = ['var(--qi-cat-1)', 'var(--qi-cat-4)', 'var(--qi-cat-3)', 'var(--qi-cat-2)'];
 const ORDER = ['slideon', 'granite', 'sparseup', 'splade'];
@@ -48,14 +48,13 @@ export function mount(node) {
     '    <span class="qi-hint">hover or focus a point</span>',
     '  </div>',
     `  <svg class="qi-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Recall at 10 against speedup for four sparse models"></svg>`,
-    '  <p class="qi-status" aria-live="polite"></p>',
+    '  <div class="rs-tip" role="status" aria-live="polite"></div>',
     '</div>',
   ].join('\n');
 
   const svg = node.querySelector('svg');
-  const status = node.querySelector('.qi-status');
+  const tip = node.querySelector('.rs-tip');
   const chips = [...node.querySelectorAll('[data-p]')];
-  const defaultStatus = 'Each point is one cut. Hover or focus a point to read its recall and speedups.';
   let pi = 0;
 
   const series = ORDER.map((id, i) => {
@@ -112,15 +111,52 @@ export function mount(node) {
       // Larger invisible target, focusable so keyboard users can read each point.
       const hit = el('circle', { cx: x(p.recall), cy: y(p[key]), r: 14, fill: 'transparent', tabindex: 0, class: 'rs-hit', 'aria-label': `${p.name}, ${cfgLabel(p.cfg)}: recall ${pct(p.recall)}, speedup ${times(p[key])} at ${PERCENTILES[pi].label}` });
       const on = () => {
-        marks.forEach((o) => o.setAttribute('stroke', 'var(--qi-surface)'));
+        marks.forEach((o) => {
+          o.setAttribute('stroke', 'var(--qi-surface)');
+          o.setAttribute('stroke-width', 1.5);
+        });
         m.setAttribute('stroke', 'var(--qi-fg)');
         m.setAttribute('stroke-width', 3);
-        status.innerHTML = `<b>${p.name}</b>, ${cfgLabel(p.cfg)}: average recall ${pct(p.recall)}, median query ${pct(p.recall_p50)}. Speedup ${times(p.x50)} at p50, ${times(p.x95)} at p95, ${times(p.x99)} at p99. Median time ${p.ms.toFixed(2)} ms.`;
+        tip.replaceChildren();
+        const title = document.createElement('div');
+        title.className = 'rs-tip__title';
+        title.textContent = `${p.name}: ${cfgLabel(p.cfg)}`;
+        tip.append(title);
+        for (const [k, v] of [
+          ['Recall, average', pct(p.recall)],
+          ['Recall, median query', pct(p.recall_p50)],
+          ['Speedup p50', times(p.x50)],
+          ['Speedup p95', times(p.x95)],
+          ['Speedup p99', times(p.x99)],
+          ['Median time', p.ms.toFixed(2) + ' ms'],
+        ]) {
+          const row = document.createElement('div');
+          row.className = 'rs-tip__row';
+          const a = document.createElement('span');
+          a.className = 'rs-tip__k';
+          a.textContent = k;
+          const b = document.createElement('span');
+          b.className = 'rs-tip__v';
+          b.textContent = v;
+          row.append(a, b);
+          tip.append(row);
+        }
+        tip.classList.add('is-on');
+        // Place the box in the plot, above the point, or below it when there is no room.
+        const sr = svg.getBoundingClientRect();
+        const nr = node.getBoundingClientRect();
+        const k = sr.width / W;
+        const px = sr.left - nr.left + x(p.recall) * k;
+        const py = sr.top - nr.top + y(p[key]) * k;
+        const left = Math.max(4, Math.min(px - tip.offsetWidth / 2, nr.width - tip.offsetWidth - 4));
+        const above = py - tip.offsetHeight - 14;
+        tip.style.left = left + 'px';
+        tip.style.top = (above >= 4 ? above : py + 16) + 'px';
       };
       const off = () => {
         m.setAttribute('stroke', 'var(--qi-surface)');
         m.setAttribute('stroke-width', 1.5);
-        status.textContent = defaultStatus;
+        tip.classList.remove('is-on');
       };
       hit.addEventListener('pointerenter', on);
       hit.addEventListener('pointerdown', on);
@@ -129,7 +165,7 @@ export function mount(node) {
       hit.addEventListener('blur', off);
       svg.append(hit);
     }
-    status.textContent = defaultStatus;
+    tip.classList.remove('is-on');
   }
 
   chips.forEach((c) =>

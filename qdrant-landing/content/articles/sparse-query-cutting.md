@@ -1,13 +1,13 @@
 ---
 draft: false
-title: "A Few Dimensions Are All You Need (For Sparse Search)"
-short_description: "How to achieve approximate sparse search by cutting query dimensions"
+title: "Approximate Sparse Search in Qdrant: Speed Up Retrieval by Cutting Dimensions"
+short_description: "How to achieve faster (approximate) sparse search in Qdrant by cutting query dimensions"
 description: "We introduce a new search parameter for querying sparse vectors that enables approximate sparse search, and we talk about the theory and benchmarks behind it"
-social_preview_image: /articles_data/a-few-dimensions-are-all-you-need/preview/social_preview.jpg
-preview_dir: /articles_data/a-few-dimensions-are-all-you-need/preview
+social_preview_image: /articles_data/sparse-query-cutting/preview/social_preview.jpg
+preview_dir: /articles_data/sparse-query-cutting/preview
 weight: 1
 author: Clelia Bertelli and Evgeniya Sukhodolskaya
-date: 2026-11-30T00:00:00Z
+date: 2026-12-02T00:00:00Z
 keywords:
   - sparse search
   - anns
@@ -16,7 +16,7 @@ keywords:
 category: qdrant-internals
 ---
 
-In vector search, we often talk about Approximate Nearest Neighbors Search (ANN Search). While exact search needs to scan an entire collection to find the true *k* most similar vectors to a given query, approximate search organizes data in a way that allows us to reach most of the nearest neighbours of this query with a far smaller number of vector comparisons. 
+In vector search, we often talk about Approximate Nearest Neighbors Search (ANN Search). While exact search needs to scan an entire collection to find the true *k* most similar vectors to a given query, approximate search organizes data in a way that allows us to reach most of the nearest neighbors of this query with a far smaller number of vector comparisons. 
 
 We achieve this in Qdrant with an HNSW index, a graph-like structure that enables far more efficient, scalable vector search than a scan of all vectors.
 
@@ -104,6 +104,10 @@ In simpler terms, **the amount of information that a sparse vector carries is of
 
 **With fewer dimensions, a query has to walk fewer posting lists in the inverted index. Fewer lists visited = faster search.**
 
+{{< island path="content/articles/headless/sparse-query-cutting/query-cutting" ratio="900 / 360" >}}
+Diagram of a sparse query with five weighted terms. Keeping only the highest-weight terms means the search reads fewer posting lists.
+{{< /island >}}
+
 Now that we understand why this should work *in theory*, let’s take a look at how it holds up *in practice*. 
 
 ### Speeding Up The Long Tail
@@ -112,8 +116,8 @@ Since Qdrant’s exact search is already fast enough (in the benchmarks here, we
 
 We ran benchmarks on 2M pre-computed sparse embeddings from [SPLADE](https://huggingface.co/naver/splade-v3), [Granite-30M](https://huggingface.co/ibm-granite/granite-embedding-30m-english), [SlideOn](https://huggingface.co/lightonai/SlideOn), and [SparseUP](https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v1), using the Natural Questions dataset and holding out 10 K of its documents to use as queries.  We compare exact search with our query cutting on recall@10, MRR@10, and NDCG@10. 
 
-{{< island path="content/articles/headless/a-few-dimensions-are-all-you-need/recall-speedup-sparse" ratio="760 / 460" title="Recall at 10 against speedup for sparse-only search. Each line is one model, and each dot is one cut, from keeping fewer dimensions up to keeping nearly all of them. Only cuts that keep recall at 90% or above are shown. Switch between p95 and p99 to see the slow end of the distribution." >}}
-An interactive chart of recall against speedup for SPLADE, SlideOn, SparseUP, and Granite-30M. The measured values are in the tables that follow.
+{{< island path="content/articles/headless/sparse-query-cutting/recall-speedup-sparse" ratio="760 / 460" title="Recall at 10 against speedup for sparse-only search. Each dot is one cut, and only cuts with 90% recall or more are shown. Switch between p95 and p99 to compare the slow end of the distribution." >}}
+Chart of recall against speedup for four sparse models. The tables that follow list the same values.
 {{< /island >}}
 
 
@@ -145,8 +149,8 @@ An interactive chart of recall against speedup for SPLADE, SlideOn, SparseUP, an
 ## “And What If I Use Hybrid Search?”
 
 We used the same 2M Natural Questions documents and the same 10K documents-as-queries, now with [dense embeddings from Cohere embed v3](https://huggingface.co/datasets/CohereLabs/beir-embed-english-v3/viewer/nq-corpus) next to each sparse model. Each query runs two prefetches, one dense and one sparse (100 candidates each), and fuses them with RRF, with no rescoring. We cut only the sparse side. The ground truth is the top 10 of the same hybrid query without any cut.
-{{< island path="content/articles/headless/a-few-dimensions-are-all-you-need/recall-speedup-hybrid" ratio="760 / 460" title="Recall at 10 against speedup for hybrid search with dense Cohere embed v3 vectors. Speedups are for the whole hybrid query, dense search included, and only the sparse side is cut. Each line is one model and each dot is one cut." >}}
-An interactive chart of recall against speedup for SPLADE, SlideOn, SparseUP, and Granite-30M. The measured values are in the tables that follow.
+{{< island path="content/articles/headless/sparse-query-cutting/recall-speedup-hybrid" ratio="760 / 460" title="Recall at 10 against speedup for hybrid search with Cohere embed v3 as the dense side. Speedups cover the whole hybrid query, and only the sparse side is cut." >}}
+Chart of recall against speedup for four sparse models in hybrid search. The tables that follow list the same values.
 {{< /island >}}
 
 
