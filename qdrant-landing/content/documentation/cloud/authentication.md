@@ -26,7 +26,7 @@ This page covers Database API keys. Creating one needs the `write:api_keys` perm
 </aside>
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 ![API Key](/documentation/cloud/create-api-key.png)
 
@@ -104,7 +104,7 @@ Use one key per application or environment, so that revoking one key interrupts 
 To find and revoke a key:
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Revoke the key in the **API Keys** section of the Cluster Detail Page.
 
@@ -141,7 +141,7 @@ Revoke the key in the **API Keys** section of the Cluster Detail Page.
 Before or when you [remove a user from an account](/documentation/cloud-account-setup/user-management/#removing-a-user-from-an-account):
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 1. Revoke every Database API key that the user created, in the **API Keys** section of each cluster.
 2. Revoke every Cloud Management Key that the user created, in **Access Management** > **Cloud Management Keys**.
