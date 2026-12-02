@@ -150,9 +150,9 @@ textarea.site-form__control {
     opacity: 1;
   }
 }
-/* dark:bg-input/30, on dark only. */
-[data-theme="dark"] .site-form__check input:not(:checked) {
-  background: color-mix(in oklab, var(--input) 30%, transparent);
+/* dark:bg-input/30, on dark only (--check-fill, kit-bridge.css). */
+.site-form__check input:not(:checked) {
+  background: var(--check-fill);
 }
 .site-form__check-label {
   cursor: pointer;

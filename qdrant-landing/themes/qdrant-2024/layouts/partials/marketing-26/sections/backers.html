@@ -1,0 +1,57 @@
+{{- /*
+  backers: a company's investors in a hairline cell grid that reaches the rails, and a funding line of links to the
+  rounds' stories. Kit: web/sections/backers.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/backers.
+
+  Params:
+    page       Page    required
+    header     map     required { kicker?, title, description? }
+    investors  slice   required, maps of { name }: each name set as text in its cell
+    links      slice   optional, maps of { label, href }: the funding stories, after the grid
+    surface    string  optional: "default" or "raised"
+    id         string  optional, the section's id
+
+  Two columns on phones, three from md; empty cells fill the last row so the grid's line color never shows
+  through a gap. Left out from the kit for now: an investor's logo file (`src`). The kit has no investor logos
+  yet, so its names stand in, as the kit's own example does; add a logo param when the files are exported (shown
+  as drawn, never recolored).
+
+  Example:
+    {{ partial "marketing-26/sections/backers.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- range slice "header" "investors" }}
+  {{- if not (index $ .) }}{{ errorf "marketing-26/backers: %s is required (page %s)" . $.page.File.Path }}{{ end }}
+{{- end -}}
+{{- if not .header.title }}{{ errorf "marketing-26/backers: header.title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $n := len .investors -}}
+{{- $smPads := mod $n 2 -}}
+{{- $mdPads := mod (sub 3 (mod $n 3)) 3 -}}
+{{- $titleId := printf "%s-title" (.id | default (urlize .header.title)) -}}
+
+<section class="backers section web-seam" data-spacing="default"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner backers__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
+          "kicker" .kicker "title" .title "description" .description) }}
+    {{- end }}
+    <div class="backers__body">
+      <ul class="backers__grid web-grid">
+        {{- range .investors }}
+        <li class="backers__cell"><span class="backers__name">{{ .name }}</span></li>
+        {{- end }}
+        {{- /* Empty cells complete the last row: on phones (two columns), then from md (three). */}}
+        {{- range $smPads }}<li class="backers__filler" data-until="md" aria-hidden="true"></li>{{ end }}
+        {{- range $mdPads }}<li class="backers__filler" data-from="md" aria-hidden="true"></li>{{ end }}
+      </ul>
+      {{- with .links }}
+      <ul class="backers__links">
+        {{- range . }}
+        <li>{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}</li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </div>
+  </div>
+</section>

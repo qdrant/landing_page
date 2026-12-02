@@ -1,4 +1,5 @@
-/* Bento (partials/marketing-26/sections/bento.html), the checklist layout of the kit's web/sections/bento.tsx. */
+/* Bento (partials/marketing-26/sections/bento.html, and lib/bento-cards.html for the cards layout). Values from the
+   kit's web/sections/bento.tsx. */
 .bento__inner {
   display: flex;
   flex-direction: column;
@@ -97,4 +98,91 @@
   padding: 0 var(--qd-spacing-8) var(--qd-spacing-4);
   color: var(--foreground);
   font-weight: var(--qd-font-weight-medium);
+}
+
+/* cards: 4 to 6 cards arranged by count (lib/bento-cards.html sets each card's span): two columns from md, six
+   from lg. */
+.bento__cards {
+  display: grid;
+  gap: var(--web-card-gap);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.bento__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+
+  @media (width >= 768px) {
+    &[data-full-md] {
+      grid-column: span 2;
+    }
+  }
+  @media (width >= 1024px) {
+    &[data-span="2"] {
+      grid-column: span 2;
+    }
+    &[data-span="3"] {
+      grid-column: span 3;
+    }
+    &[data-span="4"] {
+      grid-column: span 4;
+    }
+    &[data-tall] {
+      grid-row: span 2;
+    }
+  }
+}
+/* A large card's media, above its text, growing to fill a tall card. */
+.bento__card-media {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 11rem;
+}
+/* The kit's MediaFrame: a placeholder for media a page will supply, a dotted ground and a quiet label. For review
+   only. */
+.bento__placeholder {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: 16px 16px;
+    opacity: 0.6;
+  }
+}
+.bento__placeholder-label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+  text-transform: uppercase;
+}
+.bento__card-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+}
+/* The icon beside the title, centered on it. */
+.bento__card-title {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-16);
 }

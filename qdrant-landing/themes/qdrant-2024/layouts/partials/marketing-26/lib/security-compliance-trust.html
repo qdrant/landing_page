@@ -1,0 +1,28 @@
+{{- /*
+  security-compliance-trust: the Trust Center block of security-compliance (the kit's TrustCenter in
+  web/sections/security-compliance.tsx): the badges in the text color, a title and line, and the action, on a plate.
+
+  Params:
+    badges      slice  required, maps of { name, file } (files in the kit's web/assets/badges)
+    compliance  map    required { title?, text?, action { label, href } }
+    row         bool   optional: everything on one line from lg, for under the grid
+*/ -}}
+<div class="security-compliance__trust web-plate"{{ if .row }} data-row{{ end }}>
+  <ul class="security-compliance__badges">
+    {{- range .badges }}
+    <li>{{ partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/badges/%s.svg" .file) "label" .name "width" "56px" "height" "56px") }}</li>
+    {{- end }}
+  </ul>
+  {{- with .compliance }}
+    {{- if or .title .text }}
+  <div class="security-compliance__trust-text">
+    {{- with .title }}<h3 class="heading-card">{{ . }}</h3>{{ end }}
+    {{- with .text }}<p class="text-small">{{ . }}</p>{{ end }}
+  </div>
+    {{- end }}
+  <div class="security-compliance__trust-action">
+    {{- partial "marketing-26/components/button.html" (dict "label" .action.label "href" .action.href) -}}
+  </div>
+  {{- end }}
+</div>
+{{- /* */ -}}

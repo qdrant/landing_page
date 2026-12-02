@@ -1,0 +1,47 @@
+/* The announcement bar (partials/marketing-26/sections/announcement-bar.html). Values from the kit's
+   web/sections/announcement-bar.tsx: no section padding, no lines, 10px above and below the line. The registry's
+   rules mention a hairline under it, but the kit's section draws none, so neither does this. */
+.announcement-bar__inner {
+  display: flex;
+  justify-content: center;
+  padding-block: 10px;
+}
+.announcement-bar__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--qd-spacing-4) var(--qd-spacing-12);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+  text-align: center;
+}
+a.announcement-bar__line {
+  border-radius: var(--radius-sm);
+
+  &:focus-visible {
+    outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+    outline-offset: var(--qd-spacing-4);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+.announcement-bar__text {
+  color: var(--foreground);
+}
+.announcement-bar__more {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+  color: var(--web-link);
+  font-weight: var(--font-weight-medium);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .announcement-bar__arrow {
+    transition: translate 150ms var(--default-transition-timing-function);
+
+    .announcement-bar__line:hover & {
+      translate: 2px 0;
+    }
+  }
+}

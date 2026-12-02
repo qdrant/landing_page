@@ -1,0 +1,35 @@
+{{- /*
+  events-list-event: one event of the events list (the kit's Row and Card in web/sections/events-list.tsx), as an <li>:
+  a row between hairlines, or a plate. The whole row or card is the link, unless the href is "#".
+
+  Params:
+    event   map     required { date (ISO), type, title, text?, location, time?, href }
+    layout  string  required: "list" or "cards"
+*/ -}}
+{{- $e := .event -}}
+{{- if not $e.date }}{{ errorf "marketing-26/events-list: %q needs a date" $e.title }}{{ end -}}
+{{- $d := time.AsTime $e.date -}}
+{{- $link := and $e.href (ne $e.href "#") -}}
+{{- $out := and $link (hasPrefix $e.href "http") -}}
+{{- $tag := cond $link "a" "div" -}}
+{{- $attrs := cond $link (printf ` href="%s"%s` (htmlEscape $e.href) (cond $out ` target="_blank" rel="noreferrer"` "")) "" -}}
+{{- $date := printf `<time class="events-list__date" datetime="%s"><span class="events-list__date-small">%s</span><span class="events-list__day">%s</span><span class="events-list__date-small">%s</span></time>`
+      ($d.Format "2006-01-02") ($d.Format "Jan") ($d.Format "2") ($d.Format "Mon") -}}
+{{- $type := printf `<span class="events-list__type">%s</span>` (htmlEscape $e.type) -}}
+{{- $title := printf `<h3 class="heading-card events-list__title">%s</h3>` (htmlEscape $e.title) -}}
+{{- $text := "" -}}
+{{- with $e.text }}{{ $text = printf `<p class="text-small events-list__text">%s</p>` (htmlEscape .) }}{{ end -}}
+{{- if eq .layout "list" -}}
+  {{- $arrow := cond $link (partial "marketing-26/icon.html" (dict "name" "arrow-up-right" "size" 20 "class" "events-list__arrow")) "" -}}
+  {{- $place := printf `<p class="text-small events-list__place"><span class="events-list__location">%s</span>%s</p>` (htmlEscape $e.location) (cond (isset $e "time") (printf `<span class="events-list__time">%s</span>` (htmlEscape $e.time)) "") -}}
+<li class="events-list__item web-rule web-bleed">
+  {{ printf `<%s class="events-list__event"%s>%s<div class="events-list__body"><div class="events-list__meta">%s<span class="events-list__year">%s</span></div>%s%s</div>%s%s</%s>`
+      $tag $attrs $date $type ($d.Format "2006") $title $text $place $arrow $tag | safeHTML }}
+</li>
+{{- else -}}
+  {{- $arrow := cond $link (partial "marketing-26/icon.html" (dict "name" "arrow-up-right" "size" 16 "class" "events-list__arrow")) "" -}}
+<li class="events-list__item">
+  {{ printf `<%s class="events-list__event web-plate"%s><div class="events-list__top">%s%s</div>%s%s<p class="text-small events-list__place"><span class="events-list__location">%s</span>%s</p></%s>`
+      $tag $attrs $date $type $title $text (htmlEscape $e.location) $arrow $tag | safeHTML }}
+</li>
+{{- end -}}

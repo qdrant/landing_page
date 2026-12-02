@@ -1,0 +1,57 @@
+{{- /*
+  community-wall: short posts from community members on plates in columns of uneven height, each with the quote,
+  an initials avatar, the name, and the handle as written. Kit: web/sections/community-wall.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/community-wall.
+
+  Params:
+    page     Page    required
+    header   map     required { kicker?, title, description?, action? { label, href } }: the action is a secondary
+                     button on the heading's right
+    quotes   slice   required, 6-12 maps of { name, handle, quote }, in the site's order
+    layout   string  optional: "masonry" (default and only: one column on phones, two from md, three from lg)
+    surface  string  optional: "default" or "raised"
+    id       string  optional, the section's id
+
+  Avatars stay initials until a member's own picture is supplied (the kit's rule). A quote longer than a sentence
+  keeps its first full sentence.
+
+  Example:
+    {{ partial "marketing-26/sections/community-wall.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- range slice "header" "quotes" }}
+  {{- if not (index $ .) }}{{ errorf "marketing-26/community-wall: %s is required (page %s)" . $.page.File.Path }}{{ end }}
+{{- end -}}
+{{- if not .header.title }}{{ errorf "marketing-26/community-wall: header.title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "masonry" -}}
+{{- if ne $layout "masonry" }}{{ errorf "marketing-26/community-wall: layout %q is not masonry (page %s)" $layout .page.File.Path }}{{ end -}}
+{{- $titleId := printf "%s-title" (.id | default (urlize .header.title)) -}}
+
+<section class="community-wall section web-seam" data-spacing="default"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner community-wall__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
+          "layout" (cond (isset . "action") "action" "stacked")
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    <ul class="community-wall__posts">
+      {{- range .quotes }}
+      <li class="community-wall__post web-plate">
+        <figure class="community-wall__figure">
+          <blockquote class="text-lead community-wall__quote">{{ .quote }}</blockquote>
+          <figcaption class="community-wall__member">
+            {{- /* Initials in capitals, without a leading @, as the kit's. The name is written beside it. */}}
+            {{- partial "marketing-26/components/avatar.html" (dict "name" (upper (strings.TrimPrefix "@" .name)) "size" "lg") }}
+            <span class="community-wall__who">
+              <span class="community-wall__name">{{ .name }}</span>
+              <span class="text-xsmall community-wall__handle">{{ .handle }}</span>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

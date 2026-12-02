@@ -1,0 +1,173 @@
+/* Pricing tiers (partials/marketing-26/sections/pricing-tiers.html). Values from the kit's
+   web/sections/pricing-tiers.tsx. */
+.pricing-tiers__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+
+/* grid: the toggle, centered, over the shown group. */
+.pricing-tiers__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-40);
+}
+.pricing-tiers__toggle {
+  align-self: center;
+}
+/* Without the script every group shows, each under its label. */
+.pricing-tiers__panel-label {
+  margin-block-end: var(--qd-spacing-12);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: var(--qd-line-height-150);
+  text-transform: uppercase;
+
+  qd-tabs[data-enhanced] & {
+    display: none;
+  }
+}
+.pricing-tiers__panel:focus-visible {
+  outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+  outline-offset: var(--qd-ui-focus-offset);
+}
+
+/* The tiers split by hairlines (web.css .web-grid draws them): one column, then as many as the group has from md
+   (four go two by two until lg). */
+.pricing-tiers__grid {
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (width >= 768px) {
+    &[data-count="2"],
+    &[data-count="4"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    &[data-count="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 1024px) {
+    &[data-count="4"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+.pricing-tiers__tier {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-32);
+  padding: var(--qd-spacing-40) var(--qd-spacing-24);
+
+  /* The highlighted tier: an indigo mark on its top edge. */
+  &[data-highlight]::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 2px;
+    background: var(--web-indigo);
+  }
+}
+.pricing-tiers__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+}
+/* The price line, as the site writes it, in Mona Sans (words, not figures). */
+.pricing-tiers__price {
+  color: var(--foreground);
+  font-size: var(--qd-font-size-18);
+  line-height: 1.75rem; /* the kit's text-lg sets it */
+}
+.pricing-tiers__tier-cta {
+  inline-size: 100%;
+}
+.pricing-tiers__included {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+  padding-block-start: var(--qd-spacing-32);
+  border-block-start: 1px solid var(--web-line);
+}
+
+/* What a tier includes: small indigo checks; a group's label in mono capitals. */
+.pricing-tiers__feature-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+}
+.pricing-tiers__group-label {
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.pricing-tiers__features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+}
+.pricing-tiers__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px; /* the kit's gap-2.5 */
+  color: var(--foreground);
+}
+.pricing-tiers__check {
+  flex-shrink: 0;
+  margin-block-start: 2px;
+  color: var(--web-indigo);
+}
+
+/* enterprise: wide cards, two side by side from lg. */
+.pricing-tiers__cards {
+  display: grid;
+  gap: var(--web-card-gap);
+
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pricing-tiers__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-32);
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+
+  @media (width >= 768px) {
+    padding: var(--qd-spacing-32);
+  }
+}
+.pricing-tiers__lists {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: var(--qd-spacing-24);
+  padding-block-start: var(--qd-spacing-24);
+  border-block-start: 1px solid var(--web-line);
+
+  @media (width >= 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pricing-tiers__card-cta {
+  align-self: flex-start;
+}
+
+/* The line under the tiers that points to the calculator. */
+.pricing-tiers__calculator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--qd-spacing-4) var(--qd-spacing-8);
+  text-align: center;
+}
+.pricing-tiers__calculator-text {
+  color: var(--foreground);
+}

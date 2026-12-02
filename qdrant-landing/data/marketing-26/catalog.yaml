@@ -15,11 +15,32 @@
 # `more:` under a section lists examples of options the kit has no variant for, each with a `label`.
 
 sections:
+  announcement-bar:
+    # The announcement bar's catalog examples (partials/marketing-26/sections/announcement-bar.html), the kit's copy from
+    # web/content/site.ts (announcement), word for word.
+    release:
+      entry:
+        section: announcement-bar
+        tag: "1.20"
+        text: "Qdrant 1.20: BM25 hybrid search without sparse vectors, and more"
+        link: { label: Read the release notes, href: "https://qdrant.tech/blog/qdrant-1.20.x/" }
+    plain:
+      entry:
+        section: announcement-bar
+        text: "Qdrant 1.20: BM25 hybrid search without sparse vectors, and more"
+        link: { label: Read the release notes, href: "https://qdrant.tech/blog/qdrant-1.20.x/" }
+
   navbar:
     full:
       note: The page's own navbar, at the top of this page.
     minimal:
       block: navbar-minimal
+    # featured and developers: the navbar is rendered by the baseof from data/marketing-26/site.yaml, so these are
+    # catalog blocks that render a second navbar with its own ids.
+    featured:
+      block: navbar-featured
+    developers:
+      block: navbar-developers
 
   anchor-nav:
     tabs:
@@ -45,6 +66,65 @@ sections:
             - { label: Proof point with an icon, icon: star }
             - { label: Another proof point, icon: users }
             - { label: A third proof point, icon: shield-check }
+    # code and page: the kit's copy from
+    # web/content/site.ts (homeHero, pricingHero) and its quickstart search (web/lib/code-panel.tsx quickstartQuery),
+    # word for word.
+    code:
+      entry:
+        section: hero
+        layout: split
+        title: High-Performance Vector Search at Scale
+        description: Qdrant helps you build the AI retrieval you want. Ship high performance, full-feature vector search at any scale and with any deployment model.
+        primary: { label: Start Free in Qdrant Cloud, href: "https://cloud.qdrant.io/signup" }
+        secondary: { label: See How It Works, href: /qdrant-vector-database/ }
+        media: code
+        code:
+          title: quickstart.py
+          code: |
+            from qdrant_client import QdrantClient
+
+            client = QdrantClient(url="http://localhost:6333")
+
+            search_result = client.query_points(
+                collection_name="test_collection",
+                query=[0.2, 0.1, 0.9, 0.7],
+                with_payload=False,
+                limit=3,
+            ).points
+    page:
+      entry:
+        section: hero
+        layout: centered
+        title: Qdrant Cloud Pricing
+        description: Start free. Scale to production with fully managed vector search. Meet all enterprise security and compliance requirements.
+        primary: { label: Talk to our Team, href: /contact-us/ }
+        secondary: { label: Try our Pricing Calculator, href: "https://cloud.qdrant.io/calculator" }
+
+  page-header:
+    # The page header's catalog examples (partials/marketing-26/sections/page-header.html), the kit's copy from
+    # web/content/listings.ts (customersHeader, integrationsHeader, blogHeader), word for word.
+    simple:
+      entry:
+        section: page-header
+        layout: simple
+        kicker: Customer Case Studies
+        title: Explore What Leading Teams Build with Qdrant
+        primary: { label: Talk to Sales, href: /contact-us/ }
+    simple-actions:
+      entry:
+        section: page-header
+        layout: simple
+        title: Integrations
+        description: Connect Qdrant to the embedding models, AI frameworks, data pipelines, platforms, and observability tools you already use.
+        primary: { label: Browse documentation, href: /documentation/ecosystem/ }
+        secondary: { label: Request an integration, href: "#request-integration" }
+    search:
+      entry:
+        section: page-header
+        layout: search
+        title: Qdrant Blog
+        description: A place to learn how to become an expert traveler through vector space. Subscribe and we will update you on features and news.
+        search: { placeholder: What are you Looking for? }
 
   logo-cloud:
     row:
@@ -150,6 +230,54 @@ sections:
   bento:
     checklist:
       from: { page: home/tooling, section: bento }
+    # bento: the kit's cards variants (web/registry/bento.ts), copy from web/content/sections.ts (Cloud's composable
+    # search). The media slots show the kit's placeholder, as in the kit. Each has its own id, so the three titles' ids
+    # stay unique on the catalog page.
+    cards-4:
+      entry:
+        section: bento
+        layout: cards
+        id: bento-cards-4
+        header:
+          kicker: "Capabilities Included with Every Cloud Cluster"
+          title: "Composable Search for the Whole Retrieval Pipeline"
+          description: "You choose how each query is ranked, filtered, and scored."
+        cards:
+          - { icon: search, title: "Hybrid Search", text: "Keyword and semantic search lives in the same engine." }
+          - { icon: layers, title: "Filterable HNSW", text: "Latency stays predictable under filters." }
+          - { icon: braces, title: "Built-in Multivector", text: "More precise multimodal search in one query." }
+          - { icon: chart-scatter, title: "Full-Spectrum Reranking", text: "Apply business logic and token-level precision. Score boosting, ColBERT, and Maximal Marginal Relevance in-engine." }
+    cards-5:
+      entry:
+        section: bento
+        layout: cards
+        id: bento-cards-5
+        header:
+          kicker: "Capabilities Included with Every Cloud Cluster"
+          title: "Composable Search for the Whole Retrieval Pipeline"
+          description: "You choose how each query is ranked, filtered, and scored."
+        cards:
+          - { icon: search, title: "Hybrid Search", text: "Keyword and semantic search lives in the same engine." }
+          - { icon: layers, title: "Filterable HNSW", text: "Latency stays predictable under filters." }
+          - { icon: braces, title: "Built-in Multivector", text: "More precise multimodal search in one query." }
+          - { icon: chart-scatter, title: "Full-Spectrum Reranking", text: "Apply business logic and token-level precision. Score boosting, ColBERT, and Maximal Marginal Relevance in-engine." }
+          - { icon: file-text, title: "Advanced Metadata Filters", text: "Enable more precise and efficient retrieval. Store metadata in JSON and use advanced filters, such as nested, text, geo, has_vector, and more." }
+    cards-6:
+      entry:
+        section: bento
+        layout: cards
+        id: bento-cards-6
+        header:
+          kicker: "Capabilities Included with Every Cloud Cluster"
+          title: "Composable Search for the Whole Retrieval Pipeline"
+          description: "You choose how each query is ranked, filtered, and scored."
+        cards:
+          - { icon: search, title: "Hybrid Search", text: "Keyword and semantic search lives in the same engine." }
+          - { icon: layers, title: "Filterable HNSW", text: "Latency stays predictable under filters." }
+          - { icon: braces, title: "Built-in Multivector", text: "More precise multimodal search in one query." }
+          - { icon: chart-scatter, title: "Full-Spectrum Reranking", text: "Apply business logic and token-level precision. Score boosting, ColBERT, and Maximal Marginal Relevance in-engine." }
+          - { icon: file-text, title: "Advanced Metadata Filters", text: "Enable more precise and efficient retrieval. Store metadata in JSON and use advanced filters, such as nested, text, geo, has_vector, and more." }
+          - { icon: arrow-right-left, title: "Ingestion and Updates", text: "Bulk upserts and streaming. Insert, update, and delete on a live index." }
 
   feature-tabs:
     vertical:
@@ -220,12 +348,464 @@ sections:
           - { quote: "@qdrant_engine is ultra super powerful!", name: Ifioravanti, handle: "@ivanfioravanti" }
           - { quote: "Qdrant is awesome", name: sengpt, handle: "@sengpt" }
           - { quote: "I am so inspired by Qdrant's performance.", name: Charlie Greenman, handle: "@razroo_chief" }
+    # testimonials: the kit's metric variant (web/registry/testimonials.ts), copy from web/content/conversion.ts
+    # (Deutsche Telekom). The lead variant is a kit proposal.
+    metric:
+      entry:
+        section: testimonials
+        layout: metric
+        quotes:
+          - quote: "I looked at Qdrant and immediately loved the simplicity, Rust-based efficiency, and memory management capabilities."
+            name: "Arun Joseph"
+            company: "Deutsche Telekom"
+        metric:
+          value: "7x Faster"
+          label: "Production Time"
+          text: "After replacing their vector stack with Qdrant, Deutsche Telekom cut AI agent development from 15 days to 2 days."
+          link: { label: "Read Case Study", href: "https://qdrant.tech/blog/case-study-deutsche-telekom/" }
 
   case-studies:
     cards:
       from: { page: cloud/case-studies, section: case-studies }
     featured:
       from: { page: resilience/case-study, section: case-studies }
+
+  code-showcase:
+    # Catalog examples for code-showcase, keyed by the kit's variant ids. Copy word for word from the pinned kit's
+    # web/content/sections.ts (builders), as web/registry/code-showcase.ts passes it.
+    split:
+      entry:
+        section: "code-showcase"
+        layout: "split"
+        header:
+          title: "Engineered for Builders"
+          description: "Intuitive APIs and built-in tools — crafted for developers who demand more."
+          action: { label: "Explore the API Docs", href: "https://api.qdrant.tech/api-reference" }
+        tabs:
+          - label: "Python"
+            file: "search.py"
+            code: |-
+              from qdrant_client import QdrantClient
+
+              client = QdrantClient(url="http://localhost:6333")
+
+              search_result = client.query_points(
+                  collection_name="test_collection",
+                  query=[0.2, 0.1, 0.9, 0.7],
+                  with_payload=False,
+                  limit=3,
+              ).points
+          - label: "TypeScript"
+            file: "search.ts"
+            code: |-
+              import { QdrantClient } from "@qdrant/js-client-rest";
+
+              const client = new QdrantClient({ host: "localhost", port: 6333 });
+
+              let searchResult = await client.query("test_collection", {
+                query: [0.2, 0.1, 0.9, 0.7],
+                limit: 3,
+              });
+        result:
+          label: "The results are returned in decreasing similarity order."
+          code: |-
+            [
+              { "id": 4, "score": 1.362, "payload": null, "vector": null },
+              { "id": 1, "score": 1.273, "payload": null, "vector": null },
+              { "id": 3, "score": 1.208, "payload": null, "vector": null }
+            ]
+    aside:
+      entry:
+        section: "code-showcase"
+        layout: "aside"
+        header:
+          title: "Engineered for Builders"
+          description: "Intuitive APIs and built-in tools — crafted for developers who demand more."
+          action: { label: "Explore the API Docs", href: "https://api.qdrant.tech/api-reference" }
+        tabs:
+          - label: "Python"
+            file: "search.py"
+            code: |-
+              from qdrant_client import QdrantClient
+
+              client = QdrantClient(url="http://localhost:6333")
+
+              search_result = client.query_points(
+                  collection_name="test_collection",
+                  query=[0.2, 0.1, 0.9, 0.7],
+                  with_payload=False,
+                  limit=3,
+              ).points
+          - label: "TypeScript"
+            file: "search.ts"
+            code: |-
+              import { QdrantClient } from "@qdrant/js-client-rest";
+
+              const client = new QdrantClient({ host: "localhost", port: 6333 });
+
+              let searchResult = await client.query("test_collection", {
+                query: [0.2, 0.1, 0.9, 0.7],
+                limit: 3,
+              });
+
+  install-command:
+    # Catalog examples for install-command, keyed by the kit's variant ids. Copy word for word from the pinned kit's
+    # web/content/platform.ts (installCommand), as web/registry/install-command.ts passes it.
+    terminal:
+      entry:
+        section: "install-command"
+        layout: "terminal"
+        header: { kicker: "Download and run", title: "How to Get Started with Qdrant Locally", description: "Before you start, please make sure Docker is installed and running on your system." }
+        lines:
+          - comment: "First, download the latest Qdrant image from Dockerhub:"
+            command: "docker pull qdrant/qdrant"
+          - comment: "Then, run the service:"
+            command: |-
+              docker run -p 6333:6333 -p 6334:6334 \
+                  -v "$(pwd)/qdrant_storage:/qdrant/storage:z" \
+                  qdrant/qdrant
+        output:
+          title: "Qdrant is now accessible:"
+          items:
+            - label: "REST API"
+              value: "localhost:6333"
+            - label: "Web UI"
+              value: "localhost:6333/dashboard"
+            - label: "GRPC API"
+              value: "localhost:6334"
+        links:
+          - label: "See the Quickstart"
+            href: "https://qdrant.tech/documentation/quickstart/"
+          - label: "Documentation"
+            href: "https://qdrant.tech/documentation/"
+    inline:
+      entry:
+        section: "install-command"
+        layout: "inline"
+        header: { kicker: "Download and run", title: "How to Get Started with Qdrant Locally", description: "Before you start, please make sure Docker is installed and running on your system." }
+        lines:
+          - comment: "First, download the latest Qdrant image from Dockerhub:"
+            command: "docker pull qdrant/qdrant"
+          - comment: "Then, run the service:"
+            command: |-
+              docker run -p 6333:6333 -p 6334:6334 \
+                  -v "$(pwd)/qdrant_storage:/qdrant/storage:z" \
+                  qdrant/qdrant
+        links:
+          - label: "See the Quickstart"
+            href: "https://qdrant.tech/documentation/quickstart/"
+          - label: "Documentation"
+            href: "https://qdrant.tech/documentation/"
+
+  sdk-grid:
+    # Catalog examples for sdk-grid, keyed by the kit's variant ids. Copy word for word from the pinned kit's
+    # web/content/platform.ts (sdks), as web/registry/sdk-grid.ts passes it.
+    grid:
+      entry:
+        section: "sdk-grid"
+        layout: "grid"
+        header:
+          kicker: "Interfaces"
+          title: "Client Libraries"
+          description: "Qdrant supports these “official” clients."
+          action: { label: "Documentation", href: "https://qdrant.tech/documentation/interfaces/" }
+        items:
+          - name: "Python"
+            install: "pip install qdrant-client[fastembed]"
+            repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-client" }
+            docs: { label: "Docs", href: "https://python-client.qdrant.tech/" }
+            release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-client/releases" }
+          - name: "JavaScript / Typescript"
+            install: "npm install @qdrant/js-client-rest"
+            repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-js" }
+            release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-js/releases" }
+          - name: "Rust"
+            install: "cargo add qdrant-client"
+            repo: { label: "GitHub", href: "https://github.com/qdrant/rust-client" }
+            release: { label: "Latest Release", href: "https://github.com/qdrant/rust-client/releases" }
+          - name: "Go"
+            install: "go get github.com/qdrant/go-client"
+            repo: { label: "GitHub", href: "https://github.com/qdrant/go-client" }
+            release: { label: "Latest Release", href: "https://github.com/qdrant/go-client/releases" }
+          - name: ".NET"
+            install: "dotnet add package Qdrant.Client"
+            repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-dotnet" }
+            release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-dotnet/releases" }
+          - name: "Java"
+            repo: { label: "GitHub", href: "https://github.com/qdrant/java-client" }
+            registry: { label: "Available on Maven Central", href: "https://central.sonatype.com/artifact/io.qdrant/client" }
+            release: { label: "Latest Release", href: "https://github.com/qdrant/java-client/releases" }
+    tabs:
+      entry:
+        section: "sdk-grid"
+        layout: "tabs"
+        header:
+          kicker: "Interfaces"
+          title: "Client Libraries"
+          description: "Qdrant supports these “official” clients."
+          action: { label: "Documentation", href: "https://qdrant.tech/documentation/interfaces/" }
+        items:
+          - name: "Python"
+            install: "pip install qdrant-client[fastembed]"
+            repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-client" }
+            docs: { label: "Docs", href: "https://python-client.qdrant.tech/" }
+            release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-client/releases" }
+          - name: "JavaScript / Typescript"
+            install: "npm install @qdrant/js-client-rest"
+            repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-js" }
+            release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-js/releases" }
+          - name: "Rust"
+            install: "cargo add qdrant-client"
+            repo: { label: "GitHub", href: "https://github.com/qdrant/rust-client" }
+            release: { label: "Latest Release", href: "https://github.com/qdrant/rust-client/releases" }
+          - name: "Go"
+            install: "go get github.com/qdrant/go-client"
+            repo: { label: "GitHub", href: "https://github.com/qdrant/go-client" }
+            release: { label: "Latest Release", href: "https://github.com/qdrant/go-client/releases" }
+          - name: ".NET"
+            install: "dotnet add package Qdrant.Client"
+            repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-dotnet" }
+            release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-dotnet/releases" }
+          - name: "Java"
+            repo: { label: "GitHub", href: "https://github.com/qdrant/java-client" }
+            registry: { label: "Available on Maven Central", href: "https://central.sonatype.com/artifact/io.qdrant/client" }
+            release: { label: "Latest Release", href: "https://github.com/qdrant/java-client/releases" }
+
+  benchmark-chart:
+    # Catalog examples for benchmark-chart, keyed by the kit's variant ids. Copy word for word from the pinned kit's
+    # web/content/platform.ts (benchmark), as web/registry/benchmark-chart.ts passes it.
+    bars:
+      entry:
+        section: "benchmark-chart"
+        layout: "bars"
+        header: { kicker: "Benchmarking Vector Search", title: "Single node benchmarks", description: "We benchmarked several vector search engines using various configurations of them on different datasets to check how the results may vary." }
+        data:
+          updated: "Updated: January/June 2024"
+          engines: { qdrant: "Qdrant", weaviate: "Weaviate", elasticsearch: "Elasticsearch", redis: "Redis", milvus: "Milvus" }
+          metrics:
+            - id: "rps"
+              label: "RPS"
+              unit: "RPS"
+              lowerIsBetter: false
+              threads: 100
+            - id: "latency"
+              label: "Latency"
+              unit: "ms"
+              lowerIsBetter: true
+              threads: 1
+            - id: "p95"
+              label: "p95 latency"
+              unit: "ms"
+              lowerIsBetter: true
+              threads: 1
+            - id: "index"
+              label: "Index time"
+              unit: "min"
+              lowerIsBetter: true
+              threads: 100
+          precisions:
+            - "0.9"
+            - "0.95"
+            - "0.99"
+          datasets:
+            - id: "dbpedia-openai-1M-1536-angular"
+              vectors: "1M"
+              dimensions: "1536"
+              distance: "cosine"
+            - id: "deep-image-96-angular"
+              vectors: "10M"
+              dimensions: "96"
+              distance: "cosine"
+            - id: "gist-960-euclidean"
+              vectors: "1M"
+              dimensions: "960"
+              distance: "euclidean"
+            - id: "glove-100-angular"
+              vectors: "1.2M"
+              dimensions: "100"
+              distance: "cosine"
+          results:
+            dbpedia-openai-1M-1536-angular:
+              "0.9":
+                rps: { qdrant: 1260.52, weaviate: 1142.13, redis: 951.49, elasticsearch: 716.8, milvus: 219.11 }
+                latency: { redis: 1.42, qdrant: 1.51, weaviate: 4.41, elasticsearch: 9.26, milvus: 13.84 }
+                p95: { qdrant: 1.71, redis: 1.76, weaviate: 6.03, elasticsearch: 10.52, milvus: 20.29 }
+                index: { milvus: 1.16, qdrant: 7.53, weaviate: 13.94, redis: 36.53, elasticsearch: 73.05 }
+              "0.95":
+                rps: { qdrant: 1260.52, weaviate: 1142.13, elasticsearch: 716.8, redis: 709.39, milvus: 219.11 }
+                latency: { qdrant: 1.63, redis: 1.92, weaviate: 6.2, elasticsearch: 9.26, milvus: 13.84 }
+                p95: { qdrant: 1.85, redis: 2.51, weaviate: 8.52, elasticsearch: 10.52, milvus: 20.29 }
+                index: { milvus: 1.16, qdrant: 7.53, weaviate: 13.94, redis: 36.53, elasticsearch: 73.05 }
+              "0.99":
+                rps: { qdrant: 1238, weaviate: 845.49, elasticsearch: 712.98, redis: 337.35, milvus: 219.11 }
+                latency: { qdrant: 2.56, redis: 3.4, elasticsearch: 11.17, milvus: 13.84, weaviate: 13.95 }
+                p95: { qdrant: 3.12, redis: 4.28, elasticsearch: 11.59, weaviate: 19.74, milvus: 20.29 }
+                index: { milvus: 1.16, qdrant: 8.92, weaviate: 13.94, redis: 36.53, elasticsearch: 73.05 }
+            deep-image-96-angular:
+              "0.9":
+                rps: { weaviate: 2087.6, qdrant: 1608.64, elasticsearch: 1151.34, redis: 925.28, milvus: 580.72 }
+                latency: { redis: 2.21, qdrant: 3.01, elasticsearch: 7.22, milvus: 7.47, weaviate: 8.17 }
+                p95: { redis: 2.5, qdrant: 3.56, elasticsearch: 8.86, milvus: 9.25, weaviate: 11.4 }
+                index: { weaviate: 13.94, milvus: 15.14, qdrant: 23.66, redis: 106.25, elasticsearch: 308.36 }
+              "0.95":
+                rps: { qdrant: 1501.75, weaviate: 1079.15, elasticsearch: 894.96, redis: 689.65, milvus: 580.72 }
+                latency: { redis: 2.57, qdrant: 3.11, milvus: 7.47, elasticsearch: 8.32, weaviate: 9.78 }
+                p95: { redis: 3.17, qdrant: 3.76, milvus: 9.25, elasticsearch: 10.22, weaviate: 12.15 }
+                index: { weaviate: 13.94, milvus: 15.14, qdrant: 23.66, redis: 106.25, elasticsearch: 308.36 }
+              "0.99":
+                rps: { qdrant: 1010.27, weaviate: 819.98, elasticsearch: 574.77, milvus: 538.48, redis: 365.05 }
+                latency: { redis: 3.95, qdrant: 4.32, milvus: 7.47, elasticsearch: 12.58, weaviate: 12.72 }
+                p95: { qdrant: 5.03, redis: 5.04, milvus: 9.25, elasticsearch: 16.29, weaviate: 16.4 }
+                index: { weaviate: 13.94, milvus: 15.14, qdrant: 23.66, redis: 284.99, elasticsearch: 608.62 }
+            gist-960-euclidean:
+              "0.9":
+                rps: { qdrant: 1033.59, weaviate: 791.5, elasticsearch: 419.19, milvus: 316.03, redis: 278.06 }
+                latency: { qdrant: 4.43, redis: 4.88, milvus: 8.48, elasticsearch: 14.26, weaviate: 14.41 }
+                p95: { qdrant: 5.29, redis: 6.31, milvus: 10.12, elasticsearch: 17.75, weaviate: 19.53 }
+                index: { qdrant: 6.26, milvus: 7.93, weaviate: 12.32, redis: 37.93, elasticsearch: 66.21 }
+              "0.95":
+                rps: { qdrant: 710.23, weaviate: 496.17, milvus: 281.52, elasticsearch: 275.11, redis: 160.13 }
+                latency: { qdrant: 5.36, redis: 7.47, milvus: 8.77, elasticsearch: 20.63, weaviate: 21.51 }
+                p95: { qdrant: 6.81, redis: 9.8, milvus: 11.03, elasticsearch: 26.26, weaviate: 29.73 }
+                index: { qdrant: 6.26, milvus: 7.93, weaviate: 13.94, redis: 101.88, elasticsearch: 122.79 }
+              "0.99":
+                rps: { qdrant: 360.33, milvus: 152.72 }
+                latency: { qdrant: 9.96, milvus: 12.04 }
+                p95: { qdrant: 13.19, milvus: 15.54 }
+                index: { qdrant: 8.99, milvus: 9.53 }
+            glove-100-angular:
+              "0.9":
+                rps: { qdrant: 1395.88, milvus: 1157.5, elasticsearch: 782.76, weaviate: 653.23, redis: 448.55 }
+                latency: { redis: 3.35, qdrant: 4.82, milvus: 6.11, elasticsearch: 9.99, weaviate: 10.07 }
+                p95: { redis: 4.2, qdrant: 6.04, milvus: 8.18, weaviate: 12.46, elasticsearch: 13.05 }
+                index: { milvus: 3.7, qdrant: 5.31, weaviate: 12.75, redis: 24.88, elasticsearch: 37 }
+              "0.95":
+                rps: { qdrant: 872.95, milvus: 536.59, elasticsearch: 486.7, weaviate: 466.68, redis: 257.66 }
+                latency: { redis: 5.17, qdrant: 7.11, milvus: 10.82, elasticsearch: 15.06, weaviate: 16.19 }
+                p95: { redis: 6.61, qdrant: 9.26, milvus: 15.95, elasticsearch: 20, weaviate: 21.47 }
+                index: { qdrant: 9.52, milvus: 12.38, weaviate: 13.94, redis: 61.93, elasticsearch: 96.45 }
+              "0.99":
+                rps: { milvus: 139.9 }
+                latency: { qdrant: 11.48, milvus: 20.68 }
+                p95: { qdrant: 15.08, milvus: 36.57 }
+                index: { milvus: 26.72 }
+        methodology: { label: "Benchmarks F.A.Q.", href: "https://qdrant.tech/benchmarks/#benchmarks-faq" }
+        rawData: { label: "Download raw data", href: "https://qdrant.tech/benchmarks/results-1-100-thread-2024-06-15.json" }
+        defaultPrecision: "0.95"
+
+  architecture-diagram:
+    # architecture-diagram: the kit's variants, with the kit's copy word for word (web/content/platform.ts, hybridArchitecture).
+    hybrid:
+      entry:
+        section: architecture-diagram
+        layout: hybrid
+        header:
+          kicker: Qdrant Hybrid Cloud
+          title: A clear split between what you own and what Qdrant operates.
+          description: Manage every cluster from the central Qdrant Cloud control plane.
+          action: { label: See the Quickstart, href: "https://qdrant.tech/documentation/hybrid-cloud/hybrid-cloud-setup/" }
+        control: { title: Qdrant Cloud, label: Control plane }
+        data: { title: Your Kubernetes cluster, label: Data plane }
+        rows:
+          - control: { name: Qdrant Cloud control plane, detail: "api.cloud.qdrant.io · grpc.cloud.qdrant.io" }
+            data: [{ name: Cloud Agent }]
+            links:
+              - { note: "01", to: control }
+              - { note: "02", to: control }
+          - control: { name: Container registry }
+            data: [{ name: Qdrant clusters }]
+            links:
+              - { note: "03", to: data }
+          - control: { name: Qdrant Cloud Console }
+            data: [{ name: Qdrant Operator }]
+          - data: [{ name: Load balancers }, { name: Block storage }]
+        legend:
+          - note: "01"
+            text: The Cloud Agent in your cluster opens outbound connections to api.cloud.qdrant.io and grpc.cloud.qdrant.io on port 443.
+          - note: "02"
+            text: "Qdrant Cloud receives operational metadata only: cluster health and resource usage, your Kubernetes configuration, and collection names and counts."
+          - note: "03"
+            text: Qdrant operates the control plane, the Kubernetes Operator, and the container registry that delivers Qdrant container images to your cluster.
+          - note: "04"
+            text: You own the Kubernetes environment, the load balancers, and block storage.
+        dataNote: "04"
+        footnote: No user data leaves your environment.
+
+  security-compliance:
+    # security-compliance: the kit's variants, with the kit's copy word for word (web/content/platform.ts, security and
+    # enterpriseTooling).
+    grid:
+      entry:
+        section: security-compliance
+        layout: grid
+        tones: indigo
+        header:
+          title: Secure Every Deployment
+          description: Security controls are available across all Qdrant Cloud deployment modes. Hybrid Cloud and Private Cloud add full data isolation for stricter residency and compliance requirements.
+          action: { label: Explore the Security Docs, href: "https://qdrant.tech/documentation/security/" }
+        features:
+          - icon: boxes
+            title: Cluster Isolation
+            text: Hardened, unprivileged containers, isolated from one another.
+            link: { label: Explore Cluster Isolation, href: "https://qdrant.tech/documentation/cloud-security/#managed-cloud" }
+          - icon: lock-keyhole
+            title: Encryption in Transit, at Rest
+            text: Data protected in transit with TLS and storage volumes encrypted at rest.
+            link: { label: See How Encryption Works, href: "https://qdrant.tech/documentation/cloud-security/#managed-cloud" }
+          - icon: square-activity
+            title: Telemetry and Logs
+            text: Originate from Qdrant cluster, but then are pushed to Qdrant's US management plane.
+            link: { label: Monitor Your Clusters, href: "https://qdrant.tech/documentation/cloud/cluster-monitoring/" }
+          - icon: globe-lock
+            title: In-region Data Residency
+            text: Data in Qdrant clusters stored only in the cluster's deployment region.
+            link: { label: Choose Your Region, href: "https://qdrant.tech/documentation/cloud/create-cluster/#create-a-cluster" }
+          - icon: file-text
+            title: Audit Logging
+            text: Audit logging, available on paid clusters, captures operations performed through the Qdrant API, including user and API key attribution, timestamp, target collection, and result of the action.
+            link: { label: Activate Audit Logging, href: "https://qdrant.tech/documentation/cloud/configure-cluster/#audit-logging" }
+          - icon: network
+            title: Network Isolation and Private Connectivity
+            tag: Only available on Premium tier
+            text: Connect your Qdrant Managed Cloud cluster to your VPC using private links, so traffic between your application and the cluster travels over your private network.
+            link: { label: Learn About Private Connectivity, href: "https://qdrant.tech/documentation/cloud-premium/" }
+          - icon: key-round
+            title: Single Sign-On
+            tag: Only available on Premium tier
+            text: Qdrant Cloud supports enterprise SSO for Premium tier customers, with support for Active Directory/LDAP, ADFS, Azure Active Directory Native, Google Workspace, OpenID Connect, Okta, PingFederate, and SAML.
+            link: { label: Set Up SSO, href: "https://qdrant.tech/documentation/cloud-account-setup/#enterprise-single-sign-on-sso" }
+          - icon: user-cog
+            title: Access Control and RBAC
+            text: Qdrant Cloud lets you manage permissions for cloud resources at the collection-level inside the Qdrant Cloud Management Cloud Console.
+            link: { label: Configure RBAC, href: "https://qdrant.tech/documentation/cloud-rbac/role-management/" }
+        badges: &badges
+          - { name: SOC 2, file: soc-2 }
+          - { name: GDPR, file: gdpr }
+          - { name: HIPAA, file: hipaa }
+        compliance: &compliance
+          title: Compliance and Certifications
+          text: Qdrant holds SOC 2 Type 2 and HIPAA certifications. Pull compliance reports directly from the Trust Center.
+          action: { label: Request Reports in the Trust Center, href: "https://qdrant.to/trust-center" }
+
+    split:
+      entry:
+        section: security-compliance
+        layout: split
+        header:
+          title: Enterprise-ready tooling
+          description: Deploy on any cloud, hybrid, or edge environment with full data control. Choose the setup that fits your infrastructure and scale securely without compromise.
+          action: { label: Talk to our Team, href: "https://qdrant.tech/contact-us/" }
+        checklist:
+          - SOC 2 · GDPR-aligned Options
+          - Prometheus · Grafana · Datadog
+          - SSO (SAML/OIDC)
+          - Multitenancy & Granular RBAC
+          - Private Networking
+          - Zero-downtime upgrades
+          - Backups & Point-in-time restore
+          - Vector-scoped API Keys
+        badges: *badges
+        compliance: *compliance
 
   comparison-table:
     plans:
@@ -303,6 +883,85 @@ sections:
         primary: { label: Primary action, href: "#" }
         secondary: { label: Secondary action, href: "#" }
 
+  newsletter:
+    # Catalog examples for newsletter (partials/marketing-26/sections/newsletter.html), keyed by the kit's variant ids. Copy word for
+    # word from the pinned kit's web/registry/newsletter.ts props (web/content/*.ts).
+    band:
+      entry:
+        section: "newsletter"
+        layout: "band"
+        title: "Sign up for Qdrant updates"
+        description: "We'll occasionally send you best practices for using vector data and similarity search, as well as product news."
+        placeholder: "Enter your email"
+        submit: "Subscribe"
+    card:
+      entry:
+        section: "newsletter"
+        layout: "card"
+        title: "Sign up for Qdrant updates"
+        description: "We'll occasionally send you best practices for using vector data and similarity search, as well as product news."
+        placeholder: "Enter your email"
+        submit: "Subscribe"
+
+  contact:
+    # Catalog examples for contact (partials/marketing-26/sections/contact.html), keyed by the kit's variant ids. Copy word for
+    # word from the pinned kit's web/registry/contact.ts props (web/content/*.ts).
+    default:
+      entry:
+        section: "contact"
+        title: "Contact Qdrant"
+        description: "Let us know how we can help by filling out the form. We will respond within 48 business hours."
+        options:
+          - icon: "messages-square"
+            title: "Qdrant Cloud Support"
+            text: "For questions or issues with Qdrant Cloud, contact"
+            link:
+              label: "support@qdrant.io"
+              href: "mailto:support@qdrant.io"
+          - icon: "message-square-code"
+            title: "Developer Support"
+            text: "For developer questions about Qdrant usage, join our"
+            link:
+              label: "Discord Server"
+              href: "https://qdrant.to/discord"
+        form:
+          title: "Talk to our Team"
+          fields:
+            - name: "email"
+              label: "Business Email"
+              type: "email"
+              required: true
+            - name: "firstname"
+              label: "First Name"
+              type: "text"
+              required: true
+              half: true
+            - name: "lastname"
+              label: "Last Name"
+              type: "text"
+              required: true
+              half: true
+            - name: "company"
+              label: "Company"
+              type: "text"
+              required: true
+              half: true
+            - name: "jobtitle"
+              label: "Job Title (optional)"
+              type: "text"
+              half: true
+            - name: "message"
+              label: "Message"
+              type: "textarea"
+              required: true
+            - name: "country"
+              label: "Country/Region"
+              type: "select"
+              required: true
+              options: ["Afghanistan", "Åland Islands", "Albania", "Algeria", "American Samoa", "Andorra", "Angola", "Anguilla", "Antarctica", "Antigua and Barbuda", "Argentina", "Armenia", "Aruba", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bermuda", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Bouvet Island", "Brazil", "British Indian Ocean Territory", "British Virgin Islands", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia", "Cameroon", "Canada", "Canary Islands", "Caribbean Netherlands", "Cayman Islands", "Central African Republic", "Chad", "Chile", "China", "Christmas Island", "Cocos (Keeling) Islands", "Colombia", "Comoros", "Congo", "Cook Islands", "Costa Rica", "Côte d'ivoire", "Croatia", "Cuba", "Curaçao", "Cyprus", "Czechia", "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominica", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia", "Falkland Islands", "Faroe Islands", "Fiji", "Finland", "France", "French Guiana", "French Polynesia", "French Southern and Antarctic Lands", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Gibraltar", "Greece", "Greenland", "Grenada", "Guadeloupe", "Guam", "Guatemala", "Guernsey", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Honduras", "Hong Kong", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Isle of Man", "Israel", "Italy", "Jamaica", "Japan", "Jersey", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kosovo", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Macao", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Martinique", "Mauritania", "Mauritius", "Mayotte", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Montserrat", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nauru", "Nepal", "Netherlands", "New Caledonia", "New Zealand", "Nicaragua", "Niger", "Nigeria", "Niue", "Norfolk Island", "North Korea", "North Macedonia", "Northern Mariana Islands", "Norway", "Oman", "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Pitcairn Islands", "Poland", "Portugal", "Puerto Rico", "Qatar", "Réunion", "Romania", "Russia", "Rwanda", "Saint Barthélemy", "Saint Helena", "Saint Kitts and Nevis", "Saint Lucia", "Saint Martin", "Saint Pierre and Miquelon", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Sint Maarten", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Georgia and the South Sandwich Islands", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Svalbard and Jan Mayen", "Sweden", "Switzerland", "Syria", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tokelau", "Tonga", "Trinidad and Tobago", "Tunisia", "Türkiye", "Turkmenistan", "Turks and Caicos Islands", "Tuvalu", "U.S. Virgin Islands", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "United States Minor Outlying Islands", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican City", "Venezuela", "Vietnam", "Wallis and Futuna", "Western Sahara", "Yemen", "Zambia", "Zimbabwe"]
+          submit: "Send Message"
+          note: "Qdrant needs the contact information you provide to us to contact you about our products and services. You may unsubscribe from these communications at any time. For information on how to unsubscribe, as well as our privacy practices and commitment to protecting your privacy, please review our Privacy Policy."
+
   with-without:
     columns:
       from:
@@ -316,6 +975,122 @@ sections:
         action:
           label: Join the Waitlist
           href: https://qdrant.tech/serverless/#form
+
+  promo-banner:
+    # promo-banner: the kit's variants, with the kit's copy word for word (web/content/platform.ts, agentsWebinar and
+    # ragGuide). Split shows the kit's placeholder for the webinar's cover, which exists outside production only.
+    split:
+      entry:
+        section: promo-banner
+        layout: split
+        media: right
+        mediaLabel: Webinar cover
+        tone: purple
+        promo:
+          kicker: On-demand Webinar
+          icon: video
+          title: Building Agents with LlamaIndex & Qdrant
+          text: Ready to build more advanced AI agents? Watch this webinar to learn how to use LlamaIndex and Qdrant to create intelligent agents capable of handling complex, multi-modal queries in RAG-enabled systems.
+          action: { label: Watch Now, href: "https://www.youtube.com/watch?v=3mWIFsooibQ" }
+
+    slim:
+      entry:
+        section: promo-banner
+        layout: slim
+        tone: blue
+        promo:
+          kicker: A comprehensive guide
+          icon: book-open
+          title: Best Practices in RAG Evaluation
+          text: Learn how to assess, calibrate, and optimize your RAG applications for long-term success.
+          action: { label: Get the Guide, href: "https://qdrant.tech/rag/rag-evaluation-guide/" }
+
+  pricing-tiers:
+    # pricing-tiers: the kit's non-proposal variants, with the kit's copy word for word (web/content/conversion.ts,
+    # pricingTiers). The kit's "rows" variant is a proposal and is not ported.
+    grid:
+      entry:
+        section: pricing-tiers
+        layout: grid
+        header:
+          title: Qdrant Cloud Pricing
+          description: Start free. Scale to production with fully managed vector search. Meet all enterprise security and compliance requirements.
+          action: { label: Talk to our Team, href: /contact-us/ }
+          secondaryAction: { label: Try our Pricing Calculator, href: "https://cloud.qdrant.io/calculator" }
+        groups:
+          - label: Managed
+            tiers:
+              - name: Free Tier
+                price: Free forever
+                description: For testing, and prototypes
+                features: [Single Node Cluster, "0.5 vCPU / 1GB RAM/ 4 GB Disk.", Free Cloud Inference With Selected Models]
+                cta: { label: Start Free, href: "https://cloud.qdrant.io" }
+              - name: Standard Tier
+                price: Usage-based pricing
+                description: For production workloads and scaling applications
+                features:
+                  - Dedicated Resources
+                  - Flexible Vertical and Horizontal Scaling
+                  - Highly Available Setups
+                  - Backup & Disaster Recovery
+                  - Free Tokens for Paid Inference Models
+                  - 99.5% Uptime SLA
+                note: Subscribe on Marketplace.
+                cta: { label: Deploy on Cloud, href: "https://cloud.qdrant.io" }
+                highlight: true
+              - name: Premium Tier
+                price: Minimum spend required
+                description: For enterprises with additional security and compliance needs
+                features: [SSO, Private VPC Links, 99.9% Uptime SLA, Extra Support]
+                cta: { label: Talk to Our Engineers, href: /contact-us/ }
+          - &onpremise
+            label: On-Premise
+            tiers:
+              - name: Hybrid Cloud
+                description: Run managed Qdrant clusters on your own infrastructure using your compute, network and storage.
+                featureGroups:
+                  - { label: "Best for:", items: [Local Data Residency, Regulated Workloads, Easy Operations in Your Own Cloud] }
+                  - { label: "Benefits:", items: [Data Stays in Your Network, Fully Managed Through Qdrant Cloud, Production-Grade Uptime] }
+                cta: { label: Talk to Our Engineers, href: /contact-us/ }
+                highlight: true
+              - name: Private Cloud
+                description: Dedicated, isolated deployment for strict security or compliance needs.
+                featureGroups:
+                  - { label: "Best for:", items: [Large Enterprises, Sensitive Workloads, Air-Gapped Setups] }
+                  - { label: "Benefits:", items: [Custom SLAs, Full Isolation] }
+                cta: { label: Talk to Our Engineers, href: /contact-us/ }
+                highlight: true
+        calculator: &calculator
+          text: Not sure how large your cluster needs to be?
+          prefix: Try our
+          link: { label: Pricing Calculator, href: "https://cloud.qdrant.io/calculator" }
+
+    enterprise:
+      entry:
+        section: pricing-tiers
+        layout: enterprise
+        groups: [*onpremise]
+        calculator: *calculator
+
+  pricing-calculator:
+    # pricing-calculator: the kit's variants, with the kit's copy word for word (web/content/conversion.ts, sizing).
+    aside:
+      entry:
+        section: pricing-calculator
+        layout: aside
+        header: &header
+          title: Not sure how large your cluster needs to be?
+          description: Sizing a Qdrant cluster means estimating how much storage and memory your collections need and deciding how to distribute that load across nodes.
+          action: { label: Try our Pricing Calculator, href: "https://cloud.qdrant.io/calculator" }
+        source: &source { label: Capacity Planning, href: "https://qdrant.tech/documentation/capacity-planning/" }
+
+    stacked:
+      entry:
+        section: pricing-calculator
+        layout: stacked
+        header: *header
+        source: *source
+        defaults: { quantization: turbo4 }
   signup-form:
     application:
       entry:
@@ -720,9 +1495,1751 @@ sections:
       from: { page: blog/posts, section: blog-grid }
       with: { paginate: false, limit: 3 }
 
+  resource-cards:
+    # Catalog examples for resource-cards (partials/marketing-26/sections/resource-cards.html), keyed by the kit's variant ids. Copy word for
+    # word from the pinned kit's web/registry/resource-cards.ts props (web/content/*.ts).
+    grid:
+      entry:
+        section: "resource-cards"
+        layout: "grid"
+        header:
+          title: "Recently Published"
+          description: "The latest research and engineering explanations from the team."
+          action:
+            label: "Technical Articles"
+            href: "/articles/"
+        items:
+          - type: "Article"
+            topic: "Embeddings & Machine Learning"
+            title: "Embedding at the Speed of Light"
+            text: "Static embedding models in FastEmbed: how they work, how fast they run, and the retrieval tradeoffs."
+            meta:
+              - value: "Clelia Bertelli, Minish"
+              - value: "November 4, 2026"
+            href: "/articles/embedding-at-the-speed-of-light/"
+          - type: "Article"
+            topic: "Indexing & Storage"
+            title: "Universal I/O in Qdrant"
+            text: "How Qdrant talks to different storage backends through a unified I/O interface"
+            meta:
+              - value: "Luis Cossío, Clelia Bertelli"
+              - value: "October 12, 2026"
+            href: "/articles/universal-io/"
+          - type: "Article"
+            topic: "Embeddings & Machine Learning"
+            title: "miniCOIL EN-ES: Sparse Neural Retrieval Across the Language Barrier"
+            text: "miniCOIL goes bilingual: concept-based exact matching for English and Spanish, research preview."
+            meta:
+              - value: "Juan Pablo Sotelo and Evgeniya Sukhodolskaya"
+              - value: "October 8, 2026"
+            href: "/articles/minicoil-en-es/"
+          - type: "Article"
+            topic: "Relevance & Evaluation"
+            title: "Predicting Weak Retrieval Without an LLM"
+            text: "Cheap signals flag weak retrieval before you pay for a rerank or LLM judge. The one that works depends on how your search fails."
+            meta:
+              - value: "Dylan Couzon"
+              - value: "June 24, 2026"
+            href: "/articles/predicting-weak-retrieval/"
+          - type: "Article"
+            topic: "Relevance & Evaluation"
+            title: "Relevance Feedback in Qdrant"
+            text: "The story behind the vector search-native relevance feedback feature, available since 1.17.0, which increases the relevance of search results universally, cheaply, and at scale."
+            meta:
+              - value: "Evgeniya Sukhodolskaya"
+              - value: "February 20, 2026"
+            href: "/articles/relevance-feedback/"
+          - type: "Article"
+            topic: "Vector Search Fundamentals"
+            title: "What is a Vector Database?"
+            text: "What Is a Vector Database? Concepts, Architecture & Use Cases | Qdrant"
+            meta:
+              - value: "Sabrina Aquino & Chadha Sridi"
+              - value: "October 9, 2024"
+            href: "/articles/what-is-a-vector-database/"
+    list:
+      entry:
+        section: "resource-cards"
+        layout: "list"
+        header:
+          kicker: "Qdrant Academy"
+          title: "Available Now"
+          description: "Qdrant Academy is your step-by-step learning hub for mastering vector search, hybrid retrieval, and real-world AI applications with structured, free, online courses."
+        items:
+          - type: "Course"
+            title: "Qdrant Beginner Course"
+            meta:
+              - label: "Time to Complete"
+                value: "under 5 hours"
+              - label: "Includes"
+                value: "videos, code notebooks, projects, certification"
+            href: "/course/beginners/"
+          - type: "Course"
+            title: "Qdrant Essentials Course"
+            meta:
+              - label: "Time to Complete"
+                value: "9-12 hours"
+              - label: "Includes"
+                value: "videos, code notebooks, projects, certification"
+            href: "/course/essentials/"
+          - type: "Course"
+            title: "Multi-Vector Search Course"
+            meta:
+              - label: "Time to Complete"
+                value: "4-6 hours"
+              - label: "Includes"
+                value: "videos, code notebooks, projects, certification"
+            href: "/course/multi-vector-search/"
+
+  filterable-index:
+    # Catalog examples for filterable-index (partials/marketing-26/sections/filterable-index.html), keyed by the kit's variant ids. Copy word for
+    # word from the pinned kit's web/registry/filterable-index.ts props (web/content/*.ts).
+    # countLabel and emptyText are the kit's own placeholders (the site has no copy for them).
+    grid:
+      entry:
+        section: "filterable-index"
+        label: "Explore What Leading Teams Build with Qdrant"  # the section's name: the page header above it on the site (web/content/listings.ts, customersHeader.title)
+        layout: "grid"
+        filterTitle: "Filter and Sort"
+        groups:
+          - id: "industry"
+            label: "Industry"
+            options: ["Customer support", "Developer tools", "E-commerce", "Financial services", "GovTech", "Healthcare", "Hospitality", "Legal tech", "Media and entertainment", "Security", "Technology", "Telecommunications"]
+          - id: "product"
+            label: "Product"
+            options: ["Hybrid", "Qdrant Cloud", "Qdrant Enterprise", "Self-managed"]
+          - id: "size"
+            label: "Size"
+            options: ["1-50", "51-200", "201-1000", "1000+"]
+          - id: "geography"
+            label: "Geography"
+            options: ["Asia Pacific", "Europe", "Global", "North America"]
+          - id: "useCase"
+            label: "Use Case(s)"
+            options: ["Customer support", "E-commerce discovery", "Generative AI", "Graph RAG", "Hybrid search", "Media search", "Multimodal search", "Patent and legal research", "RAG", "Real-time analytics", "Recommendations", "Semantic search", "Threat detection"]
+        searchPlaceholder: "Search Customer Stories"
+        clearLabel: "Clear Filters"
+        countLabel: "results"
+        emptyText: "No results"
+        items:
+          - name: "Alhena AI"
+            title: "How Alhena AI unified its AI stack and improved ecommerce conversions with Qdrant"
+            meta: "6 min read"
+            href: "/blog/case-study-alhena/"
+            facets:
+              industry: ["E-commerce"]
+              product: ["Qdrant Cloud"]
+              size: ["51-200"]
+              geography: ["Europe"]
+              useCase: ["Customer support", "E-commerce discovery", "Generative AI"]
+          - name: "&AI"
+            title: "How &AI scaled global legal retrieval with Qdrant"
+            meta: "5 min read"
+            href: "/blog/case-study-and-ai/"
+            facets:
+              industry: ["Legal tech"]
+              product: ["Qdrant Cloud"]
+              size: ["51-200"]
+              geography: ["Europe"]
+              useCase: ["Patent and legal research", "RAG", "Hybrid search"]
+          - name: "Anima Health"
+            title: "How Anima Health scaled clinical document intelligence with Qdrant"
+            meta: "5 min read"
+            href: "/blog/case-study-anima-health/"
+            facets:
+              industry: ["Healthcare"]
+              product: ["Self-managed"]
+              size: ["51-200"]
+              geography: ["Europe"]
+              useCase: ["RAG", "Customer support", "Real-time analytics"]
+          - name: "Aracor"
+            title: "Precision at Scale: How Aracor Accelerated Legal Due Diligence with Hybrid Vector Search"
+            meta: "3 min read"
+            href: "/blog/case-study-aracor/"
+            facets:
+              industry: ["Legal tech"]
+              product: ["Hybrid"]
+              size: ["1-50"]
+              geography: ["North America"]
+              useCase: ["Patent and legal research", "Hybrid search", "RAG"]
+          - name: "Bazaarvoice"
+            title: "How Bazaarvoice scaled AI-powered product insights with Qdrant"
+            meta: "6 min read"
+            href: "/blog/case-study-bazaarvoice/"
+            facets:
+              industry: ["E-commerce"]
+              product: ["Hybrid"]
+              size: ["1000+"]
+              geography: ["North America"]
+              useCase: ["E-commerce discovery", "Recommendations", "Real-time analytics"]
+          - name: "Bloop"
+            title: "Powering Bloop semantic code search"
+            meta: "4 min read"
+            href: "/blog/case-study-bloop/"
+            facets:
+              industry: ["Developer tools"]
+              product: ["Self-managed"]
+              size: ["1-50"]
+              geography: ["Europe"]
+              useCase: ["Semantic search", "RAG"]
+          - name: "Cosmos"
+            title: "How Cosmos delivered editorial-grade visual search with Qdrant"
+            meta: "5 min read"
+            href: "/blog/case-study-cosmos/"
+            facets:
+              industry: ["Media and entertainment"]
+              product: ["Qdrant Cloud"]
+              size: ["1-50"]
+              geography: ["North America"]
+              useCase: ["Multimodal search", "Hybrid search", "Media search"]
+          - name: "Dailymotion"
+            title: "Dailymotion's Journey to Crafting the Ultimate Content-Driven Video Recommendation Engine with Qdrant Vector Search"
+            meta: "7 min read"
+            href: "/blog/case-study-dailymotion/"
+            facets:
+              industry: ["Media and entertainment"]
+              product: ["Self-managed"]
+              size: ["201-1000"]
+              geography: ["Europe"]
+              useCase: ["Recommendations", "Media search", "Real-time analytics"]
+          - name: "Data Graphs"
+            title: "How Data Graphs Built a True Hybrid Graph RAG Platform - Qdrant"
+            meta: "6 min read"
+            href: "/blog/case-study-datagraphs/"
+            facets:
+              industry: ["Developer tools"]
+              product: ["Hybrid"]
+              size: ["51-200"]
+              geography: ["Europe"]
+              useCase: ["Customer support", "Graph RAG", "Generative AI"]
+          - name: "Deutsche Telekom"
+            title: "How Deutsche Telekom Built a Multi-Agent Enterprise Platform Leveraging Qdrant"
+            meta: "6 min read"
+            href: "/blog/case-study-deutsche-telekom/"
+            facets:
+              industry: ["Telecommunications"]
+              product: ["Qdrant Enterprise"]
+              size: ["1000+"]
+              geography: ["Europe"]
+              useCase: ["Customer support", "RAG", "Generative AI"]
+          - name: "Dragonfruit AI"
+            title: "How Dragonfruit AI scaled real-time computer vision with Qdrant"
+            meta: "4 min read"
+            href: "/blog/case-study-dragonfruit/"
+            facets:
+              industry: ["Security"]
+              product: ["Self-managed"]
+              size: ["51-200"]
+              geography: ["North America"]
+              useCase: ["Multimodal search", "Real-time analytics", "Threat detection"]
+          - name: "Dust"
+            title: "How Dust Scaled to 5,000+ Data Sources with Qdrant"
+            meta: "4 min read"
+            href: "/blog/case-study-dust-v2/"
+            facets:
+              industry: ["Developer tools"]
+              product: ["Self-managed"]
+              size: ["51-200"]
+              geography: ["Europe"]
+              useCase: ["RAG", "Semantic search", "Customer support"]
+          - name: "FAZ"
+            title: "How FAZ unlocked 75 years of journalism with Qdrant"
+            meta: "6 min read"
+            href: "/blog/case-study-faz/"
+            facets:
+              industry: ["Media and entertainment"]
+              product: ["Hybrid"]
+              size: ["1000+"]
+              geography: ["Europe"]
+              useCase: ["Hybrid search", "Media search", "Semantic search"]
+          - name: "Fieldy AI"
+            title: "How Fieldy AI Achieved Reliable AI Memory with Qdrant"
+            meta: "4 min read"
+            href: "/blog/case-study-fieldy/"
+            facets:
+              industry: ["Developer tools"]
+              product: ["Self-managed"]
+              size: ["1-50"]
+              geography: ["Europe"]
+              useCase: ["RAG", "Hybrid search", "Semantic search"]
+          - name: "Flipkart"
+            title: "Building real-time multimodal similarity search in Flipkart Trust & Safety with Qdrant"
+            meta: "3 min read"
+            href: "/blog/case-study-flipkart/"
+            facets:
+              industry: ["E-commerce"]
+              product: ["Self-managed"]
+              size: ["1000+"]
+              geography: ["Asia Pacific"]
+              useCase: ["Threat detection", "Multimodal search", "Real-time analytics"]
+          - name: "Garden"
+            title: "How Garden Scaled Patent Intelligence with Qdrant"
+            meta: "3 min read"
+            href: "/blog/case-study-garden-intel/"
+            facets:
+              industry: ["Legal tech"]
+              product: ["Qdrant Cloud"]
+              size: ["1-50"]
+              geography: ["North America"]
+              useCase: ["Patent and legal research", "Semantic search", "Real-time analytics"]
+          - name: "GlassDollar"
+            title: "How GlassDollar improved high-recall sourcing by migrating from Elasticsearch to Qdrant"
+            meta: "5 min read"
+            href: "/blog/case-study-glassdollar/"
+            facets:
+              industry: ["Financial services"]
+              product: ["Self-managed"]
+              size: ["51-200"]
+              geography: ["Europe"]
+              useCase: ["Semantic search", "RAG", "Recommendations"]
+          - name: "GoodData"
+            title: "How GoodData turbocharged AI analytics with Qdrant"
+            meta: "3 min read"
+            href: "/blog/case-study-gooddata/"
+            facets:
+              industry: ["Developer tools"]
+              product: ["Self-managed"]
+              size: ["201-1000"]
+              geography: ["Europe"]
+              useCase: ["Real-time analytics", "RAG", "Generative AI"]
+          - name: "Himalayas"
+            title: "How Himalayas Built Semantic Job Matching for 100,000+ Remote Listings with Qdrant"
+            meta: "5 min read"
+            href: "/blog/case-study-himalayas/"
+            facets:
+              industry: ["Technology"]
+              product: ["Qdrant Cloud"]
+              size: ["1-50"]
+              geography: ["Global"]
+              useCase: ["Semantic search", "Recommendations", "Hybrid search"]
+          - name: "HubSpot"
+            title: "HubSpot & Qdrant: Scaling an Intelligent AI Assistant"
+            meta: "3 min read"
+            href: "/blog/case-study-hubspot/"
+            facets:
+              industry: ["Customer support"]
+              product: ["Qdrant Enterprise"]
+              size: ["1000+"]
+              geography: ["North America"]
+              useCase: ["Customer support", "Recommendations", "RAG"]
+          - name: "Kairoswealth"
+            title: "Kairoswealth & Qdrant: Transforming Wealth Management with AI-Driven Insights and Scalable Vector Search"
+            meta: "3 min read"
+            href: "/blog/case-study-kairoswealth/"
+            facets:
+              industry: ["Financial services"]
+              product: ["Self-managed"]
+              size: ["1-50"]
+              geography: ["Europe"]
+              useCase: ["Recommendations", "RAG", "Generative AI"]
+          - name: "Kakao"
+            title: "How Kakao Built an AI-Powered Internal Service Desk with Qdrant"
+            meta: "5 min read"
+            href: "/blog/case-study-kakao/"
+            facets:
+              industry: ["Technology"]
+              product: ["Self-managed"]
+              size: ["1000+"]
+              geography: ["Asia Pacific"]
+              useCase: ["Customer support", "Hybrid search", "RAG"]
+          - name: "Kern AI"
+            title: "Kern AI & Qdrant: Precision AI Solutions for Finance and Insurance"
+            meta: "4 min read"
+            href: "/blog/case-study-kern/"
+            facets:
+              industry: ["Financial services"]
+              product: ["Self-managed"]
+              size: ["51-200"]
+              geography: ["Europe"]
+              useCase: ["Customer support", "RAG", "Semantic search"]
+          - name: "Lawme"
+            title: "How Lawme Scaled AI Legal Assistants and Significantly Cut Costs with Qdrant"
+            meta: "4 min read"
+            href: "/blog/case-study-lawme/"
+            facets:
+              industry: ["Legal tech"]
+              product: ["Hybrid"]
+              size: ["1-50"]
+              geography: ["Asia Pacific"]
+              useCase: ["Patent and legal research", "Hybrid search", "RAG"]
+          - name: "Lettria"
+            title: "GraphRAG: How Lettria Unlocked 20% Accuracy Gains with Qdrant and Neo4j"
+            meta: "13 min read"
+            href: "/blog/case-study-lettria-v2/"
+            facets:
+              industry: ["Legal tech"]
+              product: ["Self-managed"]
+              size: ["51-200"]
+              geography: ["Europe"]
+              useCase: ["RAG", "Hybrid search", "Patent and legal research"]
+          - name: "Lyzr"
+            title: "How Lyzr Supercharged AI Agent Performance with Qdrant"
+            meta: "5 min read"
+            href: "/blog/case-study-lyzr/"
+            facets:
+              industry: ["Developer tools"]
+              product: ["Self-managed"]
+              size: ["51-200"]
+              geography: ["Asia Pacific"]
+              useCase: ["RAG", "Generative AI", "Customer support"]
+          - name: "Mixpeek"
+            title: "How Mixpeek Uses Qdrant for Efficient Multimodal Feature Stores"
+            meta: "4 min read"
+            href: "/blog/case-study-mixpeek/"
+            facets:
+              industry: ["Media and entertainment"]
+              product: ["Self-managed"]
+              size: ["1-50"]
+              geography: ["North America"]
+              useCase: ["Multimodal search", "RAG", "Media search"]
+          - name: "My AskAI"
+            title: "How My AskAI Built Self-Improving Support Agents"
+            meta: "6 min read"
+            href: "/blog/case-study-my-askai/"
+            facets:
+              industry: ["Customer support"]
+              product: ["Qdrant Cloud"]
+              size: ["1-50"]
+              geography: ["Europe"]
+              useCase: ["Customer support", "RAG", "Hybrid search"]
+          - name: "Nyris"
+            title: "Nyris & Qdrant: How Vectors are the Future of Visual Search"
+            meta: "6 min read"
+            href: "/blog/case-study-nyris/"
+            facets:
+              industry: ["E-commerce"]
+              product: ["Self-managed"]
+              size: ["51-200"]
+              geography: ["Europe"]
+              useCase: ["Multimodal search", "E-commerce discovery", "Media search"]
+          - name: "OpenTable"
+            title: "How OpenTable Reinvented Restaurant Discovery with Qdrant"
+            meta: "3 min read"
+            href: "/blog/case-study-opentable/"
+            facets:
+              industry: ["Hospitality"]
+              product: ["Qdrant Cloud"]
+              size: ["1000+"]
+              geography: ["North America"]
+              useCase: ["Generative AI", "RAG", "Semantic search"]
+          - name: "Pariti"
+            title: "How Pariti Doubled Its Fill Rate with Qdrant"
+            meta: "4 min read"
+            href: "/blog/case-study-pariti/"
+            facets:
+              industry: ["Technology"]
+              product: ["Qdrant Cloud"]
+              size: ["1-50"]
+              geography: ["Global"]
+              useCase: ["Recommendations", "Semantic search", "Real-time analytics"]
+          - name: "Pathwork"
+            title: "Pathwork Optimizes Life Insurance Underwriting with Precision Vector Search"
+            meta: "3 min read"
+            href: "/blog/case-study-pathwork/"
+            facets:
+              industry: ["Financial services"]
+              product: ["Qdrant Cloud"]
+              size: ["1-50"]
+              geography: ["North America"]
+              useCase: ["RAG", "Recommendations", "Real-time analytics"]
+          - name: "Pento"
+            title: "How Pento modeled aesthetic taste with Qdrant"
+            meta: "9 min read"
+            href: "/blog/case-study-pento/"
+            facets:
+              industry: ["Technology"]
+              product: ["Self-managed"]
+              size: ["1-50"]
+              geography: ["Europe"]
+              useCase: ["Recommendations", "Semantic search", "Multimodal search"]
+          - name: "Pienso"
+            title: "Pienso & Qdrant: Future Proofing Generative AI for Enterprise-Level Customers"
+            meta: "4 min read"
+            href: "/blog/case-study-pienso/"
+            facets:
+              industry: ["Developer tools"]
+              product: ["Self-managed"]
+              size: ["51-200"]
+              geography: ["North America"]
+              useCase: ["Generative AI", "RAG", "Semantic search"]
+          - name: "Poliscope"
+            title: "How Poliscope Made All of Germany's Local Politics Searchable on One Server with Qdrant"
+            meta: "9 min read"
+            href: "/blog/case-study-poliscope/"
+            facets:
+              industry: ["GovTech"]
+              product: ["Self-managed"]
+              size: ["1-50"]
+              geography: ["Europe"]
+              useCase: ["Semantic search", "Hybrid search", "RAG"]
+          - name: "PortfolioMind"
+            title: "How PortfolioMind Delivered Real-Time Crypto Intelligence with Qdrant"
+            meta: "2 min read"
+            href: "/blog/case-study-portfolio-mind/"
+            facets:
+              industry: ["Financial services"]
+              product: ["Qdrant Cloud"]
+              size: ["1-50"]
+              geography: ["Global"]
+              useCase: ["Real-time analytics", "Recommendations", "Semantic search"]
+          - name: "QA.tech"
+            title: "Empowering QA.tech’s Testing Agents with Real-Time Precision and Scale"
+            meta: "4 min read"
+            href: "/blog/case-study-qatech/"
+            facets:
+              industry: ["Developer tools"]
+              product: ["Self-managed"]
+              size: ["1-50"]
+              geography: ["Europe"]
+              useCase: ["Real-time analytics", "RAG", "Threat detection"]
+          - name: "Qovery"
+            title: "How Qovery Accelerated Developer Autonomy with Qdrant"
+            meta: "3 min read"
+            href: "/blog/case-study-qovery/"
+            facets:
+              industry: ["Developer tools"]
+              product: ["Qdrant Cloud"]
+              size: ["51-200"]
+              geography: ["Europe"]
+              useCase: ["Customer support", "RAG", "Real-time analytics"]
+          - name: "SayOne"
+            title: "How SayOne Enhanced Government AI Services with Qdrant"
+            meta: "3 min read"
+            href: "/blog/case-study-sayone/"
+            facets:
+              industry: ["Technology"]
+              product: ["Hybrid"]
+              size: ["201-1000"]
+              geography: ["Asia Pacific"]
+              useCase: ["Customer support", "RAG", "Real-time analytics"]
+          - name: "Shakudo"
+            title: "Qdrant and Shakudo: Secure & Performant Vector Search in VPC Environments"
+            meta: "3 min read"
+            href: "/blog/case-study-shakudo/"
+            facets:
+              industry: ["Developer tools"]
+              product: ["Hybrid"]
+              size: ["51-200"]
+              geography: ["North America"]
+              useCase: ["Semantic search", "RAG", "Recommendations"]
+          - name: "Sprinklr"
+            title: "How Sprinklr Leverages Qdrant to Enhance AI-Driven Customer Experience Solutions"
+            meta: "7 min read"
+            href: "/blog/case-study-sprinklr/"
+            facets:
+              industry: ["Customer support"]
+              product: ["Qdrant Enterprise"]
+              size: ["1000+"]
+              geography: ["North America"]
+              useCase: ["Customer support", "RAG", "Real-time analytics"]
+          - name: "Tavus"
+            title: "How Tavus used Qdrant Edge to create conversational AI"
+            meta: "4 min read"
+            href: "/blog/case-study-tavus/"
+            facets:
+              industry: ["Media and entertainment"]
+              product: ["Self-managed"]
+              size: ["51-200"]
+              geography: ["North America"]
+              useCase: ["Generative AI", "RAG", "Real-time analytics"]
+          - name: "Tripadvisor"
+            title: "How Tripadvisor Drives 2 to 3x More Revenue with Qdrant-Powered AI"
+            meta: "4 min read"
+            href: "/blog/case-study-tripadvisor/"
+            facets:
+              industry: ["Hospitality"]
+              product: ["Qdrant Enterprise"]
+              size: ["1000+"]
+              geography: ["North America"]
+              useCase: ["Recommendations", "Generative AI", "Multimodal search"]
+          - name: "TrustGraph"
+            title: "How TrustGraph built enterprise-grade agentic AI with Qdrant"
+            meta: "4 min read"
+            href: "/blog/case-study-trustgraph/"
+            facets:
+              industry: ["Developer tools"]
+              product: ["Self-managed"]
+              size: ["1-50"]
+              geography: ["Europe"]
+              useCase: ["RAG", "Generative AI", "Semantic search"]
+          - name: "VISUA"
+            title: "Using vector search for quality control and anomaly detection in computer vision."
+            meta: "5 min read"
+            href: "/blog/case-study-visua/"
+            facets:
+              industry: ["Security"]
+              product: ["Self-managed"]
+              size: ["51-200"]
+              geography: ["Europe"]
+              useCase: ["Multimodal search", "Threat detection", "Media search"]
+          - name: "Voiceflow"
+            title: "Voiceflow & Qdrant: Powering No-Code AI Agent Creation with Scalable Vector Search"
+            meta: "5 min read"
+            href: "/blog/case-study-voiceflow/"
+            facets:
+              industry: ["Customer support"]
+              product: ["Qdrant Cloud"]
+              size: ["201-1000"]
+              geography: ["North America"]
+              useCase: ["Customer support", "RAG", "Generative AI"]
+          - name: "Xaver"
+            title: "How Xaver scaled personalized financial advice with Qdrant"
+            meta: "5 min read"
+            href: "/blog/case-study-xaver/"
+            facets:
+              industry: ["Financial services"]
+              product: ["Self-managed"]
+              size: ["51-200"]
+              geography: ["Europe"]
+              useCase: ["Customer support", "RAG", "Recommendations"]
+          - name: "IrisAgent"
+            title: "IrisAgent and Qdrant: Redefining Customer Support with AI"
+            meta: "5 min read"
+            href: "/blog/iris-agent-qdrant/"
+            facets:
+              industry: ["Customer support"]
+              product: ["Self-managed"]
+              size: ["51-200"]
+              geography: ["North America"]
+              useCase: ["Customer support", "RAG", "Generative AI"]
+
+  integrations-directory:
+    # Catalog examples for integrations-directory (partials/marketing-26/sections/integrations-directory.html), keyed by the kit's variant ids. Copy word for
+    # word from the pinned kit's web/registry/integrations-directory.ts props (web/content/*.ts).
+    tabs:
+      entry:
+        section: "integrations-directory"
+        label: "Integrations"  # the section's name: the page header above it on the site (web/content/listings.ts, integrationsHeader.title)
+        allLabel: "All"
+        categories: ["Embeddings", "Frameworks", "Data Management", "Platforms", "Observability"]
+        searchPlaceholder: "Search integrations"
+        emptyText: "No integrations match your search."
+        items:
+          - name: "Amazon Bedrock"
+            category: "Embeddings"
+            text: "Embed text with Amazon Titan Text Embeddings V2 and images with Amazon Nova Multimodal Embeddings on Amazon Bedrock, then search them in Qdrant."
+            href: "/documentation/embeddings/bedrock/"
+          - name: "Cohere"
+            category: "Embeddings"
+            text: "Embed text and images with Cohere Embed v5 and v4 models and search them in Qdrant, directly or through Qdrant Cloud Inference."
+            href: "/documentation/embeddings/cohere/"
+          - name: "FastEmbed"
+            category: "Embeddings"
+            text: "Browse FastEmbed's supported dense, sparse, image, and multivector embedding models, with dimensions, licenses, and links to setup guides."
+            href: "/documentation/embeddings/fastembed/"
+          - name: "Gemini"
+            category: "Embeddings"
+            text: "Embed text, images, video, audio, and PDFs with Google gemini-embedding-2 and search them in Qdrant, with adjustable vector dimensions."
+            href: "/documentation/embeddings/gemini/"
+          - name: "Jina AI"
+            category: "Embeddings"
+            text: "Embed text, images, video, audio, and PDFs with Jina AI jina-embeddings-v5 models and search them in Qdrant, through Qdrant Cloud Inference."
+            href: "/documentation/embeddings/jina-embeddings/"
+          - name: "Mistral"
+            category: "Embeddings"
+            text: "Embed text with Mistral Embed and code with Codestral Embed, then search the vectors in Qdrant, directly or through Qdrant Cloud Inference."
+            href: "/documentation/embeddings/mistral/"
+          - name: "Mixedbread"
+            category: "Embeddings"
+            text: "Run Mixedbread mxbai embedding models with sentence-transformers or on Qdrant Cloud Inference, and search the vectors in Qdrant."
+            href: "/documentation/embeddings/mixedbread/"
+          - name: "Nomic"
+            category: "Embeddings"
+            text: "Embed text and images with nomic-embed-text-v1.5 and nomic-embed-vision-v1.5 through the Nomic API or FastEmbed, and search them in Qdrant."
+            href: "/documentation/embeddings/nomic/"
+          - name: "NVIDIA"
+            category: "Embeddings"
+            text: "Embed text and images with NVIDIA Nemotron models through the NVIDIA API or a self-hosted NIM, then store and search the vectors in Qdrant."
+            href: "/documentation/embeddings/nvidia/"
+          - name: "Ollama"
+            category: "Embeddings"
+            text: "Embed documents and queries locally with Ollama models such as qwen3-embedding and embeddinggemma-2, and search them in Qdrant."
+            href: "/documentation/embeddings/ollama/"
+          - name: "OpenAI"
+            category: "Embeddings"
+            text: "Embed documents and queries with OpenAI text-embedding-3 models and search them in Qdrant, directly or through Qdrant Cloud Inference."
+            href: "/documentation/embeddings/openai/"
+          - name: "Qdrant Cloud Inference"
+            category: "Embeddings"
+            text: "Generate dense, sparse, multivector, and image embeddings in Qdrant Cloud, or route to OpenAI, Cohere, Jina AI, and OpenRouter."
+            href: "/documentation/embeddings/qdrant-cloud-inference/"
+          - name: "Superlinked"
+            category: "Embeddings"
+            text: "Serve dense, sparse, and ColBERT embeddings from the Superlinked Inference Engine (SIE) and search them in Qdrant, including hybrid search."
+            href: "/documentation/embeddings/superlinked/"
+          - name: "TwelveLabs"
+            category: "Embeddings"
+            text: "Embed video, audio, images, and text with TwelveLabs Marengo 3.5 in one vector space, and run cross-modal search over the vectors in Qdrant."
+            href: "/documentation/embeddings/twelvelabs/"
+          - name: "Upstage"
+            category: "Embeddings"
+            text: "Embed documents and queries with Upstage solar-embedding-2 passage and query models through the OpenAI SDK, and search them in Qdrant."
+            href: "/documentation/embeddings/upstage/"
+          - name: "Voyage AI"
+            category: "Embeddings"
+            text: "Embed text and images with Voyage AI voyage-4 and voyage-multimodal-3.5 models and search them in Qdrant, or run voyage-4-nano locally."
+            href: "/documentation/embeddings/voyage/"
+          - name: "Agno"
+            category: "Frameworks"
+            text: "Power Agno multi-agent systems with Qdrant as the vector knowledge base for fast retrieval, memory, and tool-augmented agent workflows."
+            href: "/documentation/frameworks/agno/"
+          - name: "AutoGen"
+            category: "Frameworks"
+            text: "Build multi-agent RetrieveChat workflows with Microsoft AutoGen and Qdrant, giving cooperating agents fast vector search over your documents."
+            href: "/documentation/frameworks/autogen/"
+          - name: "AWS Lakechain"
+            category: "Frameworks"
+            text: "Stream document embeddings from AWS Project Lakechain pipelines into Qdrant collections using the Qdrant storage connector and AWS CDK."
+            href: "/documentation/frameworks/lakechain/"
+          - name: "CamelAI"
+            category: "Frameworks"
+            text: "Use Qdrant as the vector storage backend in CAMEL-AI to ingest, retrieve, and reason over data inside LLM-based agents."
+            href: "/documentation/frameworks/camel/"
+          - name: "Cheshire Cat"
+            category: "Frameworks"
+            text: "Run Cheshire Cat agents on Qdrant as the default vector memory, taking advantage of collection aliases, quantization, and snapshots."
+            href: "/documentation/frameworks/cheshire-cat/"
+          - name: "Cognee"
+            category: "Frameworks"
+            text: "Pair Qdrant's vector breadth with Cognee's graph precision to give agents semantic memory grounded in entities, relationships, and time."
+            href: "/documentation/frameworks/cognee/"
+          - name: "CrewAI"
+            category: "Frameworks"
+            text: "Back CrewAI's short-term and entity memory with Qdrant so role-playing agents can recall context, relationships, and past interactions reliably."
+            href: "/documentation/frameworks/crewai/"
+          - name: "Dagster"
+            category: "Frameworks"
+            text: "Orchestrate AI data pipelines in Dagster with the Qdrant resource to ingest, embed, and query vector collections from declarative assets."
+            href: "/documentation/frameworks/dagster/"
+          - name: "DeepEval"
+            category: "Frameworks"
+            text: "Evaluate Qdrant-backed RAG pipelines with DeepEval, scoring answer relevancy, faithfulness, hallucination, and contextual precision against your retrieval results."
+            href: "/documentation/frameworks/deepeval/"
+          - name: "Dynamiq"
+            category: "Frameworks"
+            text: "Add Qdrant as a writer, retriever, or agent memory inside Dynamiq Gen AI workflows to orchestrate RAG and tool-using LLM agents."
+            href: "/documentation/frameworks/dynamiq/"
+          - name: "Feast"
+            category: "Frameworks"
+            text: "Use Qdrant as the online vector store in Feast to serve embedding features and similarity lookups in production ML systems at scale."
+            href: "/documentation/frameworks/feast/"
+          - name: "FiftyOne"
+            category: "Frameworks"
+            text: "Run image and text similarity search over computer vision datasets in FiftyOne, backed by Qdrant for fast vector retrieval."
+            href: "/documentation/frameworks/fifty-one/"
+          - name: "Firebase Genkit"
+            category: "Frameworks"
+            text: "Build production AI apps with Firebase Genkit using Qdrant for indexing and semantic retrieval via the official Qdrant Genkit plugin."
+            href: "/documentation/frameworks/genkit/"
+          - name: "Google ADK"
+            category: "Frameworks"
+            text: "Connect Google Agent Development Kit agents to Qdrant via the Qdrant MCP Server for semantic memory, retrieval, and tool-augmented reasoning."
+            href: "/documentation/frameworks/google-adk/"
+          - name: "Haystack"
+            category: "Frameworks"
+            text: "Build generative AI, QA, and semantic search systems in Haystack with the Qdrant document store, including support for quantization and advanced indexing."
+            href: "/documentation/frameworks/haystack/"
+          - name: "HoneyHive"
+            category: "Frameworks"
+            text: "Trace and evaluate Qdrant-powered RAG pipelines in HoneyHive to monitor latency, retrieval quality, and embedding performance in production."
+            href: "/documentation/frameworks/honeyhive/"
+          - name: "LangChain"
+            category: "Frameworks"
+            text: "Build LangChain apps with Qdrant as the vector store, supporting dense, sparse, and hybrid retrieval for semantic search and RAG."
+            href: "/documentation/frameworks/langchain/"
+          - name: "LangChain4j"
+            category: "Frameworks"
+            text: "Use Qdrant as the embedding store in LangChain4j to build context-aware AI applications in Java with full semantic retrieval support."
+            href: "/documentation/frameworks/langchain4j/"
+          - name: "LangGraph"
+            category: "Frameworks"
+            text: "Add Qdrant retrieval nodes to LangGraph workflows in Python or JavaScript to ground stateful, multi-actor agent applications in your data."
+            href: "/documentation/frameworks/langgraph/"
+          - name: "LlamaIndex"
+            category: "Frameworks"
+            text: "Index and retrieve private data in LlamaIndex with Qdrant as the vector store, augmenting LLMs with grounded context from your documents."
+            href: "/documentation/frameworks/llama-index/"
+          - name: "Mastra"
+            category: "Frameworks"
+            text: "Add Qdrant as the vector store in Mastra TypeScript AI apps to power RAG, agents, workflows, and evaluations on local or serverless deployments."
+            href: "/documentation/frameworks/mastra/"
+          - name: "Mem0"
+            category: "Frameworks"
+            text: "Power Mem0's self-improving memory layer with Qdrant to give chatbots and AI assistants personalized, long-lasting recall of user preferences."
+            href: "/documentation/frameworks/mem0/"
+          - name: "Microsoft GraphRAG"
+            category: "Frameworks"
+            text: "Plug Qdrant in as a custom vector store for Microsoft GraphRAG to combine knowledge-graph indexing with fast vector retrieval."
+            href: "/documentation/frameworks/microsoft-graphrag/"
+          - name: "Microsoft NLWeb"
+            category: "Frameworks"
+            text: "Add natural language interfaces to websites with Microsoft NLWeb backed by Qdrant as the vector store for embedding storage and context retrieval."
+            href: "/documentation/frameworks/nlweb/"
+          - name: "Neo4j GraphRAG"
+            category: "Frameworks"
+            text: "Run GraphRAG with Neo4j and Qdrant — vector search in Qdrant retrieves candidates that the Neo4j knowledge graph turns into grounded answers."
+            href: "/documentation/frameworks/neo4j-graphrag/"
+          - name: "Rig-rs"
+            category: "Frameworks"
+            text: "Build scalable LLM apps in Rust with Rig and use Qdrant as the vector store for semantic ingestion, retrieval, and RAG workflows."
+            href: "/documentation/frameworks/rig-rs/"
+          - name: "RocketRide"
+            category: "Frameworks"
+            text: "Build RAG pipelines and AI agents with RocketRide's multithreaded C++ runtime and Qdrant for vector search, retrieval, and memory."
+            href: "/documentation/frameworks/rocketride/"
+          - name: "Semantic-Router"
+            category: "Frameworks"
+            text: "Route LLM and agent requests by semantic meaning using Semantic-Router with Qdrant as the vector index for fast, embedding-based decisions."
+            href: "/documentation/frameworks/semantic-router/"
+          - name: "SmolAgents"
+            category: "Frameworks"
+            text: "Pair Hugging Face SmolAgents with Qdrant retrieval to build code-writing agents that query vector collections through reusable tools."
+            href: "/documentation/frameworks/smolagents/"
+          - name: "Spring AI"
+            category: "Frameworks"
+            text: "Add Qdrant as the vector store in Spring AI Java apps to power semantic search and RAG with Spring Boot configuration and starter packages."
+            href: "/documentation/frameworks/spring-ai/"
+          - name: "Stanford DSPy"
+            category: "Frameworks"
+            text: "Use Qdrant as the retrieval model in Stanford DSPy programs to ground prompting, reasoning, and self-improving LLM pipelines in your data."
+            href: "/documentation/frameworks/dspy/"
+          - name: "Swiftide"
+            category: "Frameworks"
+            text: "Build streaming indexing and querying pipelines in Rust with Swiftide using Qdrant as the vector store for dense and hybrid retrieval."
+            href: "/documentation/frameworks/swiftide/"
+          - name: "Sycamore"
+            category: "Frameworks"
+            text: "Process complex unstructured documents with Sycamore and write or read embeddings against Qdrant collections for GenAI and RAG analytics."
+            href: "/documentation/frameworks/sycamore/"
+          - name: "Testcontainers"
+            category: "Frameworks"
+            text: "Spin up disposable Qdrant instances inside integration tests with Testcontainers modules for Java, Go, Node.js, Python, and .NET."
+            href: "/documentation/frameworks/testcontainers/"
+          - name: "txtai"
+            category: "Frameworks"
+            text: "Use Qdrant as the embedding backend for txtai semantic applications, powering similarity search over Transformer-based neural embeddings."
+            href: "/documentation/frameworks/txtai/"
+          - name: "Vanna.AI"
+            category: "Frameworks"
+            text: "Train Vanna.AI text-to-SQL agents with Qdrant as the RAG vector store to generate accurate SQL queries grounded in your database schema and docs."
+            href: "/documentation/frameworks/vanna-ai/"
+          - name: "VectaX - Mirror Security"
+            category: "Frameworks"
+            text: "Secure vector search in Qdrant with Mirror Security VectaX — encrypt embeddings and enforce role-based access on similarity queries."
+            href: "/documentation/frameworks/mirror-security/"
+          - name: "VoltAgent"
+            category: "Frameworks"
+            text: "Build TypeScript AI agents with VoltAgent and Qdrant retrieval, using the framework's observability dashboard to monitor agent actions and tool calls."
+            href: "/documentation/frameworks/voltagent/"
+          - name: "Airbyte"
+            category: "Data Management"
+            text: "Replicate data into Qdrant with Airbyte to power vector search pipelines from hundreds of source connectors with minimal code."
+            href: "/documentation/data-management/airbyte/"
+          - name: "Apache Airflow"
+            category: "Data Management"
+            text: "Schedule and monitor Qdrant ingestion workflows with Apache Airflow's Python-native DAGs and provider hooks for vector pipelines."
+            href: "/documentation/data-management/airflow/"
+          - name: "Apache Spark"
+            category: "Data Management"
+            text: "Write big-data embeddings into Qdrant from Apache Spark jobs using the Qdrant-Spark connector for distributed ingestion."
+            href: "/documentation/data-management/spark/"
+          - name: "Chonkie"
+            category: "Data Management"
+            text: "Chunk, embed, and store text in Qdrant directly from the Chonkie SDK for fast, lightweight RAG ingestion pipelines."
+            href: "/documentation/data-management/chonkie/"
+          - name: "CocoIndex"
+            category: "Data Management"
+            text: "Build incremental ETL flows that transform documents into Qdrant-ready embeddings with CocoIndex for real-time AI pipelines."
+            href: "/documentation/data-management/cocoindex/"
+          - name: "Confluent Kafka"
+            category: "Data Management"
+            text: "Stream events from Confluent Cloud Kafka topics into Qdrant collections for real-time, event-driven vector ingestion."
+            href: "/documentation/data-management/confluent/"
+          - name: "DLT"
+            category: "Data Management"
+            text: "Load messy data into Qdrant with DLT, an open-source Python library for declarative, schema-aware vector ingestion."
+            href: "/documentation/data-management/dlt/"
+          - name: "InfinyOn Fluvio"
+            category: "Data Management"
+            text: "Stream records from InfinyOn Fluvio topics into Qdrant collections for low-latency, real-time vector ingestion."
+            href: "/documentation/data-management/fluvio/"
+          - name: "POMA"
+            category: "Data Management"
+            text: "Pair POMA structure-aware document chunking with Qdrant for clean, retrieval-ready vector indexes and RAG datasets."
+            href: "/documentation/data-management/poma/"
+          - name: "Redpanda Connect"
+            category: "Data Management"
+            text: "Build declarative, stateless streaming pipelines that sink data from Redpanda Connect into Qdrant collections."
+            href: "/documentation/data-management/redpanda/"
+          - name: "Unstructured"
+            category: "Data Management"
+            text: "Preprocess documents with Unstructured and ingest the cleaned text and embeddings into Qdrant for retrieval-ready RAG datasets."
+            href: "/documentation/data-management/unstructured/"
+          - name: "Apify"
+            category: "Platforms"
+            text: "Use Apify to crawl and clean web content, then load it into Qdrant for RAG and semantic search powered by the official Apify integration."
+            href: "/documentation/platforms/apify/"
+          - name: "BuildShip"
+            category: "Platforms"
+            text: "Add semantic search to BuildShip workflows with the Qdrant integration, building AI-assisted APIs and backend automations without code."
+            href: "/documentation/platforms/buildship/"
+          - name: "Keboola"
+            category: "Platforms"
+            text: "Connect Keboola to Qdrant to load embeddings from your data pipelines and orchestrate vector search as part of end-to-end data operations."
+            href: "/documentation/platforms/keboola/"
+          - name: "Kotaemon"
+            category: "Platforms"
+            text: "Configure Kotaemon to use Qdrant as its vector store for chatting with your documents through a customizable open-source RAG UI."
+            href: "/documentation/platforms/kotaemon/"
+          - name: "Make.com"
+            category: "Platforms"
+            text: "Add Qdrant to Make scenarios with the official app to automate vector search and AI workflows alongside thousands of other integrations."
+            href: "/documentation/platforms/make/"
+          - name: "N8N"
+            category: "Platforms"
+            text: "Add semantic search to n8n workflows with the official Qdrant node for managing collections, indexing points, and running vector queries."
+            href: "/documentation/platforms/n8n/"
+          - name: "Pipedream"
+            category: "Platforms"
+            text: "Connect Qdrant to Pipedream workflows with the official app to add vector search to automations spanning thousands of APIs and data sources."
+            href: "/documentation/platforms/pipedream/"
+          - name: "Power Apps"
+            category: "Platforms"
+            text: "Use the Qdrant connector in Microsoft Power Apps to add vector search to custom business apps and Power Platform automation flows."
+            href: "/documentation/platforms/powerapps/"
+          - name: "PrivateGPT"
+            category: "Platforms"
+            text: "Configure PrivateGPT to use Qdrant as its default vector store for offline, private question-answering over your own documents."
+            href: "/documentation/platforms/privategpt/"
+          - name: "Salesforce Mulesoft"
+            category: "Platforms"
+            text: "Bring vector search into Salesforce MuleSoft Anypoint by connecting Qdrant through the open-source MuleSoft Vectors connector for AI-powered integrations."
+            href: "/documentation/platforms/mulesoft/"
+          - name: "ToolJet"
+            category: "Platforms"
+            text: "Connect ToolJet to Qdrant with the marketplace plugin to build low-code business apps backed by collections, filtered search, and vector queries."
+            href: "/documentation/platforms/tooljet/"
+          - name: "Vectorize.io"
+            category: "Platforms"
+            text: "Use Vectorize.io to extract data from many sources and stream embeddings into Qdrant, deploying real-time RAG pipelines that stay in sync."
+            href: "/documentation/platforms/vectorize/"
+          - name: "Datadog"
+            category: "Observability"
+            text: "Monitor Qdrant in Datadog with the official integration to track REST and gRPC performance, cluster readiness, and deployment health."
+            href: "/documentation/observability/datadog/"
+          - name: "New Relic"
+            category: "Observability"
+            text: "Monitor Qdrant in New Relic by forwarding Prometheus metrics via remote write or the OpenMetrics integration, or by sending OpenTelemetry data over OTLP."
+            href: "/documentation/observability/newrelic/"
+          - name: "OpenLIT"
+            category: "Observability"
+            text: "Instrument Qdrant with OpenLIT, an OpenTelemetry-native LLM observability tool, to trace operations and surface performance insights."
+            href: "/documentation/observability/openlit/"
+          - name: "OpenLLMetry"
+            category: "Observability"
+            text: "Trace Qdrant operations with OpenLLMetry, the OpenTelemetry-based LLM observability toolkit from Traceloop, for end-to-end visibility."
+            href: "/documentation/observability/openllmetry/"
+
+  events-list:
+    # Catalog examples for events-list (partials/marketing-26/sections/events-list.html), keyed by the kit's variant ids. Copy word for
+    # word from the pinned kit's web/registry/events-list.ts props (web/content/*.ts).
+    list:
+      entry:
+        section: "events-list"
+        layout: "list"
+        upcomingTitle: "Upcoming Events"
+        upcoming:
+          - date: "2026-11-24"
+            type: "meetup"
+            title: "Search Week After Party: Pub Quiz by Qdrant"
+            text: "A technical pub quiz for engineers and builders. Come join us for a pint."
+            location: "London, UK"
+            href: "https://luma.com/londonsearchweek_2026"
+        pastTitle: "Past Events"
+        past:
+          - date: "2026-11-17"
+            type: "webinar"
+            title: "Building AI Memory: From a Local Robot to a 1,000-Fly Hive Mind"
+            text: "We walk through building both memory systems, from storing the first observation to retrieving useful experiences and sharing them across agents."
+            location: "Virtual"
+            href: "https://luma.com/odscai-jzxx"
+          - date: "2026-11-10"
+            type: "meetup"
+            title: "Hard Negatives Meetup | Engineers Debate Night"
+            text: "Our debate night is back. Argue or spectate over the biggest discussions about AI."
+            location: "NYC"
+            href: "https://luma.com/nyc-meetup-november"
+          - date: "2026-10-13"
+            type: "conference"
+            title: "In The Loop | n8n conference"
+            text: "We will be at n8n's inaugaral conference! Come say hello."
+            location: "Berlin"
+            href: "#"
+          - date: "2026-10-01"
+            type: "meetup"
+            title: "Personalization at Agent Scale"
+            text: "Engineering talks and networking with Vista, OLX, Qdrant, Superoptimal, the AI Collective, HackBCN and the AI Engineers Community Barcelona."
+            location: "Barcelona, Spain"
+            href: "https://luma.com/xpfemx2v"
+          - date: "2026-09-23"
+            type: "conference"
+            title: "AI Engineer Paris"
+            text: "We will be at AI Engineer Paris from Sept 23-24, a premier technical conference at Station F gathering 1,000+ engineers, VPs of AI, founders, and CEOs building the future of AI."
+            location: "Paris, France"
+            href: "#"
+          - date: "2026-09-17"
+            type: "webinar"
+            title: "Vector Space Stream"
+            text: "Tune in for a research-first broadcast for engineers. Eight talks on compression, edge, hybrid search, and more."
+            location: "Virtual, global"
+            href: "https://luma.com/vector-space-stream"
+          - date: "2026-09-16"
+            type: "meetup"
+            title: "Berlin Community Meetup"
+            text: "Join us in Berlin for an evening of engineering conversations, practical demos, and great company."
+            location: "Berlin, Germany"
+            time: "6:30 PM"
+            href: "https://luma.com/berlin-sept-meetup"
+          - date: "2026-09-16"
+            type: "workshop"
+            title: "Engineering Product Search for Business Impact"
+            text: "We'll walk you through a product catalog and tackle the retrieval and ranking problems that actually affect businesses."
+            location: "Seattle, Washington"
+            href: "https://luma.com/19mw3lea"
+    cards:
+      entry:
+        section: "events-list"
+        layout: "cards"
+        upcomingTitle: "Upcoming Events"
+        upcoming:
+          - date: "2026-11-24"
+            type: "meetup"
+            title: "Search Week After Party: Pub Quiz by Qdrant"
+            text: "A technical pub quiz for engineers and builders. Come join us for a pint."
+            location: "London, UK"
+            href: "https://luma.com/londonsearchweek_2026"
+        pastTitle: "Past Events"
+        past:
+          - date: "2026-11-17"
+            type: "webinar"
+            title: "Building AI Memory: From a Local Robot to a 1,000-Fly Hive Mind"
+            text: "We walk through building both memory systems, from storing the first observation to retrieving useful experiences and sharing them across agents."
+            location: "Virtual"
+            href: "https://luma.com/odscai-jzxx"
+          - date: "2026-11-10"
+            type: "meetup"
+            title: "Hard Negatives Meetup | Engineers Debate Night"
+            text: "Our debate night is back. Argue or spectate over the biggest discussions about AI."
+            location: "NYC"
+            href: "https://luma.com/nyc-meetup-november"
+          - date: "2026-10-13"
+            type: "conference"
+            title: "In The Loop | n8n conference"
+            text: "We will be at n8n's inaugaral conference! Come say hello."
+            location: "Berlin"
+            href: "#"
+          - date: "2026-10-01"
+            type: "meetup"
+            title: "Personalization at Agent Scale"
+            text: "Engineering talks and networking with Vista, OLX, Qdrant, Superoptimal, the AI Collective, HackBCN and the AI Engineers Community Barcelona."
+            location: "Barcelona, Spain"
+            href: "https://luma.com/xpfemx2v"
+          - date: "2026-09-23"
+            type: "conference"
+            title: "AI Engineer Paris"
+            text: "We will be at AI Engineer Paris from Sept 23-24, a premier technical conference at Station F gathering 1,000+ engineers, VPs of AI, founders, and CEOs building the future of AI."
+            location: "Paris, France"
+            href: "#"
+          - date: "2026-09-17"
+            type: "webinar"
+            title: "Vector Space Stream"
+            text: "Tune in for a research-first broadcast for engineers. Eight talks on compression, edge, hybrid search, and more."
+            location: "Virtual, global"
+            href: "https://luma.com/vector-space-stream"
+
   article:
     post:
       block: article
+
+  legal:
+    # Catalog examples for legal (partials/marketing-26/sections/legal.html), keyed by the kit's variant ids, with the
+    # kit's content copied word for word from web/content/listings.ts (as web/registry/legal.ts uses it).
+    policy:
+      entry:
+        section: "legal"
+        title: "Privacy Policy"
+        contentsTitle: "Contents"
+        blocks:
+          - type: "h2"
+            id: "1-introduction"
+            text: "1. Introduction"
+          - type: "p"
+            text: "In the following, we provide information about the collection of personal data when using:"
+          - type: "list"
+            items: ["our website (https://qdrant.tech)", "our Cloud Panel (https://cloud.qdrant.io/)", "Qdrant’s social media profiles."]
+          - type: "p"
+            text: "Personal data is any data that can be related to a specific natural person, such as their name or IP address."
+          - type: "h3"
+            id: "11-contact-details"
+            text: "1.1. Contact details"
+          - type: "p"
+            text: "The controller within the meaning of Art. 4 para. 7 EU General Data Protection Regulation (GDPR) is Qdrant Solutions GmbH, Chausseestraße 86, 10115 Berlin, Germany, email: info@qdrant.com. We are legally represented by André Zayarni."
+          - type: "p"
+            text: "Our data protection officer can be reached via heyData GmbH, Schützenstraße 5, 10117 Berlin, www.heydata.eu, E-Mail: datenschutz@heydata.eu."
+          - type: "h3"
+            id: "12-scope-of-data-processing-processing-purposes-and-legal-bases"
+            text: "1.2. Scope of data processing, processing purposes and legal bases"
+          - type: "p"
+            text: "We detail the scope of data processing, processing purposes and legal bases below. In principle, the following come into consideration as the legal basis for data processing:"
+          - type: "list"
+            items: ["Art. 6 para. 1 s. 1 lit. a GDPR serves as our legal basis for processing operations for which we obtain consent.", "Art. 6 para. 1 s. 1 lit. b GDPR is the legal basis insofar as the processing of personal data is necessary for the performance of a contract, e.g. if a site visitor purchases a product from us or we perform a service for him. This legal basis also applies to processing that is necessary for pre-contractual measures, such as in the case of inquiries about our products or services.", "Art. 6 para. 1 s. 1 lit. c GDPR applies if we fulfill a legal obligation by processing personal data, as may be the case, for example, in tax law.", "Art. 6 para. 1 s. 1 lit. f GDPR serves as the legal basis when we can rely on legitimate interests to process personal data, e.g. for cookies that are necessary for the technical operation of our website."]
+          - type: "h3"
+            id: "13-data-processing-outside-the-eea"
+            text: "1.3. Data processing outside the EEA"
+          - type: "p"
+            text: "Insofar as we transfer data to service providers or other third parties outside the EEA, the security of the data during the transfer is guaranteed by adequacy decisions of the EU Commission, insofar as they exist (e.g. for Great Britain, Canada and Israel) (Art. 45 para. 3 GDPR)."
+          - type: "p"
+            text: "In the case of data transfer to service providers in the USA, the legal basis for the data transfer is an adequacy decision of the EU Commission if the service provider has also certified itself under the EU US Data Privacy Framework."
+          - type: "p"
+            text: "In other cases (e.g. if no adequacy decision exists), the legal basis for the data transfer are usually, i.e. unless we indicate otherwise, standard contractual clauses. These are a set of rules adopted by the EU Commission and are part of the contract with the respective third party. According to Art. 46 para. 2 lit. b GDPR, they ensure the security of the data transfer. Many of the providers have given contractual guarantees that go beyond the standard contractual clauses to protect the data. These include, for example, guarantees regarding the encryption of data or regarding an obligation on the part of the third party to notify data subjects if law enforcement agencies wish to access the respective data."
+          - type: "h3"
+            id: "14-storage-duration"
+            text: "1.4. Storage duration"
+          - type: "p"
+            text: "Unless expressly stated in this privacy policy, the data stored by us will be deleted as soon as they are no longer required for their intended purpose and no legal obligations to retain data conflict with the deletion. If the data are not deleted because they are required for other and legally permissible purposes, their processing is restricted, i.e. the data are blocked and not processed for other purposes. This applies, for example, to data that must be retained for commercial or tax law reasons."
+          - type: "h3"
+            id: "15-rights-of-data-subjects"
+            text: "1.5. Rights of data subjects"
+          - type: "p"
+            text: "Data subjects have the following rights against us with regard to their personal data:"
+          - type: "list"
+            items: ["Right of access,", "Right to correction or deletion,", "Right to limit processing,", "Right to object to the processing,", "Right to data transferability,", "Right to revoke a given consent at any time."]
+          - type: "p"
+            text: "Data subjects also have the right to complain to a data protection supervisory authority about the processing of their personal data. Contact details of the data protection supervisory authorities are available at https://www.bfdi.bund.de/EN/Service/Anschriften/Laender/Laender-node.html."
+          - type: "h2"
+            id: "2-newsletter"
+            text: "2. Newsletter"
+          - type: "p"
+            text: "We reserve the right to inform customers who have already used services from us or purchased goods from time to time by e-mail or other means about our offers, if they have not objected to this. The legal basis for this data processing is Art. 6 para. 1 s. 1 lit. f GDPR. Our legitimate interest is to conduct direct advertising (recital 47 GDPR). Customers can object to the use of their e-mail address for advertising purposes at any time without incurring additional costs, for example via the link at the end of each e-mail or by sending an e-mail to our above-mentioned e-mail address."
+          - type: "p"
+            text: "Interested parties have the option to subscribe to a free newsletter. We process the data provided during registration exclusively for sending the newsletter. Subscription takes place by selecting the corresponding field on our website, by ticking the corresponding field in a paper document or by another clear action, whereby interested parties declare their consent to the processing of their data, so that the legal basis is Art. 6 para. p. 1 lit. a GDPR. Consent can be revoked at any time, e.g. by clicking the corresponding link in the newsletter or notifying our e-mail address given above. The processing of the data until revocation remains lawful even in the event of revocation."
+          - type: "p"
+            text: "Based on the consent of the recipients (Art. 6 para. 1 s. 1 lit. a GDPR), we also measure the opening and click-through rate of our newsletters to understand what is relevant for our audience."
+
+  changelog:
+    # Catalog examples for changelog (partials/marketing-26/sections/changelog.html), keyed by the kit's variant ids, with the
+    # kit's content copied word for word from web/content/listings.ts (as web/registry/changelog.ts uses it).
+    timeline:
+      entry:
+        section: "changelog"
+        layout: "timeline"
+        header:
+          title: "Releases"
+          action:
+            label: "All releases on GitHub"
+            href: "https://github.com/qdrant/qdrant/releases"
+        items:
+          - version: "v1.20.2"
+            date: "2026-11-16"
+            changes:
+              - kind: "Improvements"
+                text: "Make batch searches with the same filter on the same vector significantly faster"
+              - kind: "Improvements"
+                text: "Build HNSW graphs with the classic algorithm again by default, so `ef_construct` tunes graph quality on large segments"
+              - kind: "Bug Fixes"
+                text: "Fix a new peer failing to join the cluster when it joins right after a leader election"
+            links:
+              - label: "Release notes"
+                href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.2"
+          - version: "v1.20.1"
+            date: "2026-11-13"
+            changes:
+              - kind: "Improvements"
+                text: "Build HNSW graphs of large segments faster with PiPNN"
+              - kind: "Improvements"
+                text: "Make filters with several conditions much faster on cold on-disk payload indexes"
+              - kind: "Bug Fixes"
+                text: "Fix HNSW index builds being up to 3x slower on hosts with many cores, a regression in v1.20.0"
+              - kind: "Security"
+                text: "Hide snapshot telemetry of collections a collection-scoped JWT has no access to"
+            links:
+              - label: "Release notes"
+                href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.1"
+          - version: "v1.20.0"
+            date: "2026-10-22"
+            title: "Qdrant 1.20 - Full-Text Search Improvements"
+            changes:
+              - kind: "Features"
+                text: "BM25 scoring directly on the full-text payload index"
+              - kind: "Features"
+                text: "TurboQuant: new `turbo8` and `turbo16` vector datatypes"
+              - kind: "Features"
+                text: "Per-element payload indexes: new `nested` index parameter, faster nested condition filtering."
+              - kind: "Security"
+                text: "Internal auth is enforced by default: `service.enforce_internal_auth` now defaults to `true` when an API key is configured"
+            links:
+              - label: "Release notes"
+                href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.0"
+              - label: "Qdrant 1.20 - Full-Text Search Improvements"
+                href: "/blog/qdrant-1.20.x/"
+          - version: "v1.19.2"
+            date: "2026-10-05"
+            changes:
+              - kind: "Improvements"
+                text: "Don't rewrite full sparse posting list on every upsert, making sparse vector upserts significantly faster"
+              - kind: "Bug Fixes"
+                text: "Fix zero search results when HNSW entry point does not satisfy filter"
+              - kind: "Security"
+                text: "Accept only read-write API keys on the internal gRPC API"
+            links:
+              - label: "Release notes"
+                href: "https://github.com/qdrant/qdrant/releases/tag/v1.19.2"
+          - version: "v1.19.0"
+            date: "2026-08-05"
+            title: "Qdrant 1.19 - TurboQuant Datatype & Memory Tiers"
+            changes:
+              - kind: "Features"
+                text: "TurboQuant 4-bit as a datatype of primary vector storage. Only store 4-bit quantized vectors and spare disk space on original vectors."
+              - kind: "Features"
+                text: "Allow `\"match\": {\"prefix\": \"...\"}` in `filter` to match keywords by prefix, must be enabled in keyword index."
+              - kind: "Improvements"
+                text: "Use batched reads in vector and payload storage"
+              - kind: "Bug Fixes"
+                text: "Fix data loss when a payload index drop races the background segment flush"
+            links:
+              - label: "Release notes"
+                href: "https://github.com/qdrant/qdrant/releases/tag/v1.19.0"
+              - label: "Qdrant 1.19 - TurboQuant Datatype & Memory Tiers"
+                href: "/blog/qdrant-1.19.x/"
+    compact:
+      entry:
+        section: "changelog"
+        layout: "compact"
+        header:
+          title: "Releases"
+          action:
+            label: "All releases on GitHub"
+            href: "https://github.com/qdrant/qdrant/releases"
+        items:
+          - version: "v1.20.2"
+            date: "2026-11-16"
+            changes:
+              - kind: "Improvements"
+                text: "Make batch searches with the same filter on the same vector significantly faster"
+              - kind: "Improvements"
+                text: "Build HNSW graphs with the classic algorithm again by default, so `ef_construct` tunes graph quality on large segments"
+              - kind: "Bug Fixes"
+                text: "Fix a new peer failing to join the cluster when it joins right after a leader election"
+            links:
+              - label: "Release notes"
+                href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.2"
+          - version: "v1.20.1"
+            date: "2026-11-13"
+            changes:
+              - kind: "Improvements"
+                text: "Build HNSW graphs of large segments faster with PiPNN"
+              - kind: "Improvements"
+                text: "Make filters with several conditions much faster on cold on-disk payload indexes"
+              - kind: "Bug Fixes"
+                text: "Fix HNSW index builds being up to 3x slower on hosts with many cores, a regression in v1.20.0"
+              - kind: "Security"
+                text: "Hide snapshot telemetry of collections a collection-scoped JWT has no access to"
+            links:
+              - label: "Release notes"
+                href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.1"
+          - version: "v1.20.0"
+            date: "2026-10-22"
+            title: "Qdrant 1.20 - Full-Text Search Improvements"
+            changes:
+              - kind: "Features"
+                text: "BM25 scoring directly on the full-text payload index"
+              - kind: "Features"
+                text: "TurboQuant: new `turbo8` and `turbo16` vector datatypes"
+              - kind: "Features"
+                text: "Per-element payload indexes: new `nested` index parameter, faster nested condition filtering."
+              - kind: "Security"
+                text: "Internal auth is enforced by default: `service.enforce_internal_auth` now defaults to `true` when an API key is configured"
+            links:
+              - label: "Release notes"
+                href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.0"
+              - label: "Qdrant 1.20 - Full-Text Search Improvements"
+                href: "/blog/qdrant-1.20.x/"
+          - version: "v1.19.2"
+            date: "2026-10-05"
+            changes:
+              - kind: "Improvements"
+                text: "Don't rewrite full sparse posting list on every upsert, making sparse vector upserts significantly faster"
+              - kind: "Bug Fixes"
+                text: "Fix zero search results when HNSW entry point does not satisfy filter"
+              - kind: "Security"
+                text: "Accept only read-write API keys on the internal gRPC API"
+            links:
+              - label: "Release notes"
+                href: "https://github.com/qdrant/qdrant/releases/tag/v1.19.2"
+          - version: "v1.19.0"
+            date: "2026-08-05"
+            title: "Qdrant 1.19 - TurboQuant Datatype & Memory Tiers"
+            changes:
+              - kind: "Features"
+                text: "TurboQuant 4-bit as a datatype of primary vector storage. Only store 4-bit quantized vectors and spare disk space on original vectors."
+              - kind: "Features"
+                text: "Allow `\"match\": {\"prefix\": \"...\"}` in `filter` to match keywords by prefix, must be enabled in keyword index."
+              - kind: "Improvements"
+                text: "Use batched reads in vector and payload storage"
+              - kind: "Bug Fixes"
+                text: "Fix data loss when a payload index drop races the background segment flush"
+            links:
+              - label: "Release notes"
+                href: "https://github.com/qdrant/qdrant/releases/tag/v1.19.0"
+              - label: "Qdrant 1.19 - TurboQuant Datatype & Memory Tiers"
+                href: "/blog/qdrant-1.19.x/"
+
+  team-grid:
+    # Catalog examples for team-grid (partials/marketing-26/sections/team-grid.html), keyed by the kit's variant ids, with the
+    # kit's content copied word for word from web/content/company.ts (as web/registry/team-grid.ts uses it).
+    grid:
+      entry:
+        section: "team-grid"
+        layout: "grid"
+        header:
+          title: "Leadership"
+        people:
+          - name: "André Zayarni"
+            role: "CEO & Co-Founder"
+          - name: "Andrey Vasnetsov"
+            role: "CTO & Co-Founder"
+          - name: "David Stockton"
+            role: "VP of Engineering"
+          - name: "Bastian Hofmann"
+            role: "Head of Product"
+          - name: "Dominik Alberts"
+            role: "Finance"
+          - name: "Manuel Meyer"
+            role: "COO"
+          - name: "Randy Petkoff"
+            role: "Sales"
+          - name: "Neil Kanungo"
+            role: "Head of Growth & DevRel"
+    compact:
+      entry:
+        section: "team-grid"
+        layout: "compact"
+        header:
+          title: "Leadership"
+        people:
+          - name: "André Zayarni"
+            role: "CEO & Co-Founder"
+          - name: "Andrey Vasnetsov"
+            role: "CTO & Co-Founder"
+          - name: "David Stockton"
+            role: "VP of Engineering"
+          - name: "Bastian Hofmann"
+            role: "Head of Product"
+          - name: "Dominik Alberts"
+            role: "Finance"
+          - name: "Manuel Meyer"
+            role: "COO"
+          - name: "Randy Petkoff"
+            role: "Sales"
+          - name: "Neil Kanungo"
+            role: "Head of Growth & DevRel"
+
+  profile-grid:
+    # Catalog examples for profile-grid (partials/marketing-26/sections/profile-grid.html), keyed by the kit's variant ids, with the
+    # kit's content copied word for word from web/content/company.ts (as web/registry/profile-grid.ts uses it).
+    grid:
+      entry:
+        section: "profile-grid"
+        header:
+          title: "Meet our Stars"
+          action:
+            label: "Read the Qdrant Stars Handbook"
+            href: "https://qdrant.github.io/qdrant-stars-handbook/"
+        profiles:
+          - name: "M K Pavan Kumar"
+            role: "Data Scientist and Lead GenAI"
+            distinguished: true
+            bio: "Kameshwara Pavan Kumar Mantha is a seasoned technology expert with +14 years of extensive experience in full stack development, cloud solutions, and AI."
+          - name: "Robert Caulk"
+            role: "Founder of Emergent Methods"
+            distinguished: true
+            bio: "Robert is working with a team on AskNews.app to adaptively enrich, index, and report on over 1 million news articles per day"
+          - name: "Tarun Jain"
+            role: "Founding Engineer at Kaivid Labs"
+            distinguished: true
+            bio: "Google Developer Expert in AI and two-time Google Summer of Code contributor (Red Hen Lab and caMicroscope)."
+          - name: "Nicola Procopio"
+            role: "Senior Data Scientist @ ACSoftware"
+            bio: "Data scientist and contributor to FastEmbed, Haystack, and Cheshire Cat A.I., powered by Qdrant."
+          - name: "Miguel Otero Pedrido"
+            role: "Founder @ The Neural Maze"
+            bio: "Machine Learning Engineer with 7+ years of experience."
+          - name: "Benito Martin"
+            role: "Independent Consultant"
+            bio: "Process engineer, with a passion for ML and AI."
+          - name: "Eduardo Vasquez"
+            role: "Data Scientist and MLOps Engineer"
+            bio: "Exploring generative AI and LLMs, with a focus on RAG workflows and fine-tuning."
+          - name: "Niranjan Akella"
+            role: "MLOps R&D @ Genesys"
+            bio: "AI engineer with a passion for science and deep expertise in deploying LLMs, diffusion, and vision models at scale."
+          - name: "Parichay Das"
+            role: "Global Solutions Lead @ LTIMindtree"
+            bio: "Tech leader with 14+ years of experience in AI and GenAI, helping global clients drive innovation through strategy, architecture, and data."
+          - name: "Athos Georgiou"
+            role: "R&D Technical AI Lead @ CGI"
+            bio: "R&D Technical AI Lead with 10+ years across AI, finance, academia, and energy."
+          - name: "Saurabh Rai"
+            role: "Lead Engineer @ Resume Matcher"
+            bio: "Creator of Resume Matcher, an open-source tool trusted by 30K+ users worldwide to optimize resumes for ATS and real-world roles, powered by Qdrant."
+          - name: "Roan Weigert"
+            role: "DevRel AI Engineer @ APARAVI"
+            bio: "AI creator spotlighting San Francisco's tech scene through interviews with leading founders, investors, and experts."
+        badge: "Distinguished Ambassador"
+        columns: 3
+
+  partner-directory:
+    # Catalog examples for partner-directory (partials/marketing-26/sections/partner-directory.html), keyed by the kit's variant ids, with the
+    # kit's content copied word for word from web/content/company.ts (as web/registry/partner-directory.ts uses it).
+    grouped:
+      entry:
+        section: "partner-directory"
+        layout: "grouped"
+        header:
+          title: "Partner Directory"
+          description: "Our global network of cloud service providers, implementation partners, and local resellers."
+          action:
+            label: "Become a partner"
+            href: "#become-a-partner"
+        groups:
+          - title: "Cloud Service Providers"
+            text: "Run Qdrant on the cloud platform your team already uses."
+            partners:
+              - name: "AWS"
+                text: "Run Qdrant Cloud on Amazon Web Services, and choose to subscribe through AWS Marketplace."
+                link:
+                  label: "Get started for free"
+                  href: "https://aws.amazon.com/marketplace/pp/prodview-rtphb42tydtzg?sr=0-1&ref_=beagle&applicationId=AWS-Marketplace-Console"
+              - name: "Google Cloud"
+                text: "Run Qdrant Cloud on Google Cloud, and choose to subscribe through Google Cloud Marketplace."
+                link:
+                  label: "Get started for free"
+                  href: "https://console.cloud.google.com/marketplace/product/qdrant-public/qdrant?project=qdrant-public"
+              - name: "Microsoft Azure"
+                text: "Run Qdrant Cloud on Microsoft Azure, and choose to subscribe through Azure Marketplace."
+                link:
+                  label: "Get started for free"
+                  href: "https://azuremarketplace.microsoft.com/en-en/marketplace/apps/qdrantsolutionsgmbh1698769709989.qdrant-db"
+          - title: "Implementation Partners"
+            text: "Experts who design, build, and ship vector search and AI applications with Qdrant."
+            partners:
+              - name: "Airnauts"
+                text: "Airnauts is a digital product agency with offices in Warsaw, New York, and Paris that combines strategy, design, and technology."
+              - name: "Antz AI"
+                text: "Antz AI is an agentic AI consulting and automation company based in Hyderabad, India."
+              - name: "Bloomteq"
+                text: "Bloomteq is an enterprise software and product development company based in Sarajevo, Bosnia and Herzegovina."
+              - name: "dida"
+                text: "dida is a Berlin-based AI company that develops tailor-made AI software for process automation."
+              - name: "LAB3"
+                text: "LAB3 is an AI and cloud consulting company headquartered in Seongnam, South Korea, serving public sector and enterprise customers."
+              - name: "Pento"
+                text: "Pento is an AI and machine learning consulting company serving clients across the Americas."
+          - title: "Resell Partners"
+            text: "Local partners who sell, license, and support Qdrant in your region."
+            partners:
+              - name: "Aman Group"
+                text: "Aman Group is an international IT group with offices in Israel, Europe, the United States, and Australia."
+              - name: "boxxe"
+                text: "boxxe is a UK tech solutions provider based in York, England, serving public and corporate sector organizations."
+              - name: "Genesis Data Culture"
+                text: "Genesis Data Culture is an AI and data analytics company based in São José dos Campos, Brazil."
+              - name: "Hewlett Packard Enterprise"
+                text: "Hewlett Packard Enterprise (HPE) is a global technology company that helps organizations use AI, cloud, and networking to turn data into results."
+              - name: "Tata Communications"
+                text: "Tata Communications, part of the Tata Group, is a global digital ecosystem enabler serving enterprises in more than 190 countries and territories."
+              - name: "Tegara Corporation"
+                text: "Tegara Corporation is a research and development platform company based in Hamamatsu, Japan, that has supported developers since 1991."
+              - name: "tkxel"
+                text: "tkxel is a technology partner with offices in the United States, Saudi Arabia, Portugal, and Pakistan."
+    grid:
+      entry:
+        section: "partner-directory"
+        layout: "grid"
+        header:
+          title: "Partner Directory"
+          description: "Our global network of cloud service providers, implementation partners, and local resellers."
+          action:
+            label: "Become a partner"
+            href: "#become-a-partner"
+        groups:
+          - title: "Cloud Service Providers"
+            text: "Run Qdrant on the cloud platform your team already uses."
+            partners:
+              - name: "AWS"
+                text: "Run Qdrant Cloud on Amazon Web Services, and choose to subscribe through AWS Marketplace."
+                link:
+                  label: "Get started for free"
+                  href: "https://aws.amazon.com/marketplace/pp/prodview-rtphb42tydtzg?sr=0-1&ref_=beagle&applicationId=AWS-Marketplace-Console"
+              - name: "Google Cloud"
+                text: "Run Qdrant Cloud on Google Cloud, and choose to subscribe through Google Cloud Marketplace."
+                link:
+                  label: "Get started for free"
+                  href: "https://console.cloud.google.com/marketplace/product/qdrant-public/qdrant?project=qdrant-public"
+              - name: "Microsoft Azure"
+                text: "Run Qdrant Cloud on Microsoft Azure, and choose to subscribe through Azure Marketplace."
+                link:
+                  label: "Get started for free"
+                  href: "https://azuremarketplace.microsoft.com/en-en/marketplace/apps/qdrantsolutionsgmbh1698769709989.qdrant-db"
+          - title: "Implementation Partners"
+            text: "Experts who design, build, and ship vector search and AI applications with Qdrant."
+            partners:
+              - name: "Airnauts"
+                text: "Airnauts is a digital product agency with offices in Warsaw, New York, and Paris that combines strategy, design, and technology."
+              - name: "Antz AI"
+                text: "Antz AI is an agentic AI consulting and automation company based in Hyderabad, India."
+              - name: "Bloomteq"
+                text: "Bloomteq is an enterprise software and product development company based in Sarajevo, Bosnia and Herzegovina."
+              - name: "dida"
+                text: "dida is a Berlin-based AI company that develops tailor-made AI software for process automation."
+              - name: "LAB3"
+                text: "LAB3 is an AI and cloud consulting company headquartered in Seongnam, South Korea, serving public sector and enterprise customers."
+              - name: "Pento"
+                text: "Pento is an AI and machine learning consulting company serving clients across the Americas."
+          - title: "Resell Partners"
+            text: "Local partners who sell, license, and support Qdrant in your region."
+            partners:
+              - name: "Aman Group"
+                text: "Aman Group is an international IT group with offices in Israel, Europe, the United States, and Australia."
+              - name: "boxxe"
+                text: "boxxe is a UK tech solutions provider based in York, England, serving public and corporate sector organizations."
+              - name: "Genesis Data Culture"
+                text: "Genesis Data Culture is an AI and data analytics company based in São José dos Campos, Brazil."
+              - name: "Hewlett Packard Enterprise"
+                text: "Hewlett Packard Enterprise (HPE) is a global technology company that helps organizations use AI, cloud, and networking to turn data into results."
+              - name: "Tata Communications"
+                text: "Tata Communications, part of the Tata Group, is a global digital ecosystem enabler serving enterprises in more than 190 countries and territories."
+              - name: "Tegara Corporation"
+                text: "Tegara Corporation is a research and development platform company based in Hamamatsu, Japan, that has supported developers since 1991."
+              - name: "tkxel"
+                text: "tkxel is a technology partner with offices in the United States, Saudi Arabia, Portugal, and Pakistan."
+
+  about-story:
+    # Catalog examples for about-story (partials/marketing-26/sections/about-story.html), keyed by the kit's variant ids, with the
+    # kit's content copied word for word from web/content/company.ts (as web/registry/about-story.ts uses it).
+    rows:
+      entry:
+        section: "about-story"
+        layout: "rows"
+        header:
+          title: "Our story"
+          description: "In 2021, André Zayarni and Andrey Vasnetsov collaborated on a project aimed at leveraging vector similarity search to build a matching engine for unstructured data objects."
+        chapters:
+          - text: ["After exploring available options, including libraries like FAISS, it became clear that none of them met the requirements of features and scalability."]
+            media: "Qdrant Team"
+          - text: ["As a result, Andrey decided to develop his own vision for a production-ready vector search engine from scratch.", "The first version was published on GitHub, quickly attracting significant interest from developers. The overwhelming feedback and questions from developers and startups confirmed that there was a shared need for such a tool."]
+            media: "Team"
+          - text: ["As the project gained traction, the decision was made to formally establish Qdrant and continue developing the vector search engine into its current form.", "Today, Qdrant is the backbone of the most ambitious AI applications, powering everything from groundbreaking startups to enterprise-scale deployments with the best open-source vector search and enterprise-ready solutions."]
+            media: "Team"
+        statement: "Our team has grown to 100+ experts across 20+ countries, but our mission remains unchanged: building the most scalable, high-performance vector search engine to fuel the future of AI and machine learning."
+        vision:
+          title: "Our Vision"
+          text: "To build the most efficient, scalable vector search engine, available as open source and managed cloud services, giving engineers explicit control over how they index, search, and retrieve high-dimensional data."
+        mission:
+          title: "Our Mission"
+          text: "To deliver cutting-edge vector search software, available as open-source and scalable cloud services, empowering developers and businesses to unlock the full potential of high-dimensional data."
+    mission:
+      entry:
+        section: "about-story"
+        layout: "mission"
+        header:
+          title: "Our story"
+        statement: "Our team has grown to 100+ experts across 20+ countries, but our mission remains unchanged: building the most scalable, high-performance vector search engine to fuel the future of AI and machine learning."
+        vision:
+          title: "Our Vision"
+          text: "To build the most efficient, scalable vector search engine, available as open source and managed cloud services, giving engineers explicit control over how they index, search, and retrieve high-dimensional data."
+        mission:
+          title: "Our Mission"
+          text: "To deliver cutting-edge vector search software, available as open-source and scalable cloud services, empowering developers and businesses to unlock the full potential of high-dimensional data."
+
+  values:
+    # values: the kit's registry examples (web/registry/values.ts), copy from web/content/company.ts.
+    numbered:
+      entry:
+        section: values
+        layout: numbered
+        header:
+          title: Why join Qdrant for Startups?
+          action: { label: Apply Now, href: "#form" }
+        items:
+          - { icon: percent, title: Discount for Qdrant Cloud, text: Enjoy a 20% discount on Qdrant Cloud for the first year. }
+          - { icon: messages-square, title: Expert Technical Advice, text: Get access to sessions with experts for personalized technical advice. }
+          - { icon: gift, title: Partner Perks, text: "Receive exclusive perks from Hugging Face, LlamaIndex, and Airbyte, ensuring you have access to key tools and resources for AI-driven applications." }
+    icons:
+      entry:
+        section: values
+        layout: icons
+        tones: mixed
+        header:
+          kicker: About the Program
+          title: Everything you need to extend your current reach to be the voice of the developer community and represent Qdrant
+          action: { label: Become a Star, href: "https://forms.gle/vTuy8Fe9RFdt4SiB9" }
+        items:
+          - { icon: graduation-cap, title: Training, text: "You will be equipped with the assets and knowledge to organize and execute successful talks and events. Get access to our content library with slide decks, templates, and more." }
+          - { icon: award, title: Recognition, text: "Win a certificate and be featured on our website page. Plus, enjoy the distinction of receiving exclusive Qdrant swag." }
+          - { icon: plane, title: Travel, text: Benefit from a dedicated travel fund for speaking engagements at developer conferences. }
+          - { icon: flask-conical, title: Beta-tests, text: Get a front-row seat to the future of Qdrant with opportunities to beta-test new releases and access our detailed product roadmap. }
+
+  backers:
+    # backers: the kit's registry example (web/registry/backers.ts), copy from web/content/company.ts. The kit takes the
+    # names from the site's logo file names: confirm them before shipping.
+    grid:
+      entry:
+        section: backers
+        header: { title: Our Investors }
+        investors:
+          - { name: AVP }
+          - { name: Bosch Ventures }
+          - { name: Spark Capital }
+          - { name: Unusual Ventures }
+          - { name: IBB Ventures }
+          - { name: 42CAP }
+        links:
+          - { label: "We're Celebrating Series B", href: /blog/series-b-announcement/ }
+          - { label: Read Our Series A Story, href: /blog/series-a-funding-round/ }
+          - { label: Read About Our Seed Funding, href: /blog/seed-round/ }
+
+  community-channels:
+    # community-channels: the kit's registry examples (web/registry/community-channels.ts), copy from
+    # web/content/company.ts.
+    cards:
+      entry:
+        section: community-channels
+        layout: cards
+        tones: mixed
+        header:
+          title: Join the Qdrant Community
+          description: Connect with over 30,000 community members, get access to educational resources, and stay up to date on all news and discussions about Qdrant and the vector search space.
+          action: { label: Join our Discord, href: "https://discord.gg/qdrant" }
+        items:
+          - { icon: award, title: Qdrant Stars, text: "Qdrant Stars are our top contributors, organizers, and evangelists. Learn more about how you can become a Star.", link: { label: Learn More, href: /stars/ } }
+          - { icon: shopping-bag, title: Merch, text: "Get your Qdrant t-shirt, hoodie, and more.", link: { label: Shop Now, href: "https://www.bystadium.com/us/en/stores/qdrant-swag-for-qdrant-fans-68093/S075175157" } }
+          - { icon: globe, title: Vector Space Talks, text: Tech talks with Qdrant users and industry experts., link: { label: Join Live or Watch On-demand, href: "https://www.youtube.com/watch?v=4aUq5VnR_VI&list=PL9IXkWSmb36_eANzd_sKeQ3tXbFiEGEWn&pp=iAQB" } }
+          - { icon: rocket, title: Events, text: "Meet us at upcoming hackathons, meetups, webinars and conferences." }
+          - { icon: book-open, title: Contributors Guide, text: "Whatever your strengths are, we got you covered. Learn more about how to contribute to Qdrant.", link: { label: Learn More, href: "https://github.com/qdrant/qdrant/blob/master/docs/CONTRIBUTING.md" } }
+          - { icon: handshake, title: Partners, text: Technology partners and applications that support Qdrant., link: { label: Learn More, href: /partners/ } }
+    list:
+      entry:
+        section: community-channels
+        layout: list
+        tones: indigo
+        header:
+          title: Join our Growing Community
+          action: { label: Join Discord, href: "https://discord.com/invite/qdrant" }
+        items:
+          - { mark: github, title: Contribute on GitHub, text: "We’re open source, and always looking to build together.", link: { label: Start Contributing, href: "https://github.com/qdrant/qdrant" } }
+          - { mark: discord, title: Problem-solve on Discord, text: Discover and chat with a community of developers., link: { label: Join our Conversations, href: "https://qdrant.to/discord" } }
+          - { mark: x, title: Follow on X, text: Find out about our updates and releases before anyone else., link: { label: Spread the Word, href: "https://qdrant.to/twitter" } }
+
+  community-wall:
+    # community-wall: the kit's registry example (web/registry/community-wall.ts), copy from web/content/company.ts.
+    masonry:
+      entry:
+        section: community-wall
+        layout: masonry
+        header:
+          title: What Our Community Members Are Saying
+          action: { label: Join Discord, href: "https://discord.com/invite/qdrant" }
+        quotes:
+          - { name: Owen Colegrove, handle: "@ocolegro", quote: "qdrant has been amazing!" }
+          - { name: Darren, handle: "@darrenangle", quote: "qdrant is so fast I'm using Rust for all future projects goodnight everyone" }
+          - { name: Greg Schoeninger, handle: "@gregschoeninger", quote: "Indexing millions of embeddings into @qdrant_engine has been the smoothest experience I've had so far with a vector db." }
+          - { name: Ifioravanti, handle: "@ivanfioravanti", quote: "@qdrant_engine is ultra super powerful!" }
+          - { name: sengpt, handle: "@sengpt", quote: "Qdrant is awesome" }
+          - { name: Charlie Greenman, handle: "@razroo_chief", quote: "I am so inspired by Qdrant's performance." }
+
+  event-agenda:
+    # event-agenda: the kit's registry examples (web/registry/event-agenda.ts), copy from web/content/platform.ts
+    # (Vector Space Day San Francisco). The page gives no session times or tracks, so the schedule has neither.
+    tracks:
+      entry:
+        section: event-agenda
+        layout: tracks
+        header:
+          kicker: "Agenda"
+          title: "Why Attend Vector Space Day"
+          description: "A single-track, full-day conference for engineers and researchers building with vector search and AI"
+        facts:
+          - { icon: map-pin, text: "The Midway, San Francisco" }
+          - { icon: calendar-days, text: "Thursday, June 11" }
+          - { icon: clock, text: "8:30 am until happy hour" }
+        action: { label: "Watch the Recap", href: "https://qdrant.tech/vector-space-day-sf-26-recap/" }
+        tracks:
+          - { title: "Search & AI Retrieval", icon: search }
+          - { title: "Agents & Memory", icon: bot }
+          - { title: "Edge & Robotics", icon: cpu }
+          - { title: "Happy Hour", icon: glass-water }
+    schedule:
+      entry:
+        section: event-agenda
+        layout: schedule
+        id: event-agenda-schedule
+        header:
+          kicker: "Speakers"
+          title: "Meet the Speakers"
+          description: "We've built a handpicked lineup of technical talks across 3 agenda tracks: Search & AI Retrieval, Agents & Memory, and Edge & Robotics AI."
+        facts:
+          - { icon: map-pin, text: "The Midway, San Francisco" }
+          - { icon: calendar-days, text: "Thursday, June 11" }
+          - { icon: clock, text: "8:30 am until happy hour" }
+        action: { label: "Watch the Recap", href: "https://qdrant.tech/vector-space-day-sf-26-recap/" }
+        sessions:
+          - { company: "Mem0", speakers: ["Taranjeet Singh, CEO, Co-Founder"], title: "Continual Learning Starts with Memory" }
+          - { company: "Adobe", speakers: ["Murthy Chandrapaty, Principal Engineer", "Ankush Gumber, Software Engineer"], title: "Using GraphRAG to Improve Enterprise Governance" }
+          - { company: "Google DeepMind", speakers: ["Paige Bailey, Developer Relations Lead"], title: "Literal Skill Issue: Are SKILLS.md Holding Your Agents Back?" }
+          - { company: "Neo4j", speakers: ["Stephen Chin, VP of Developer Relations"], title: "Free Your Agent's Mind...with Context Graphs" }
+          - { company: "Hubspot", speakers: ["Oleg Tereshin, Sr Software Engineer & Xin Liu, Tech Lead"], title: "Building the Infra Behind 20 Billion+ Vectors" }
+          - { company: "Slack", speakers: ["Avirek Ghatia, Staff Software Engineer"], title: "Scaling to Billions: Lessons from Slack’s Semantic Search Indexing" }
+          - { company: "Vultr", speakers: ["Gabriel Lebow, Sr GPU Solutions Engineer"], title: "Building Distributed, Enterprise-ready Agentic AI" }
+          - { company: "LlamaIndex", speakers: ["Preston Carlson, AI Engineer"], title: "The Document Harness: What Your AI Misses in the 90%" }
+          - { company: "Arize", speakers: ["Laurie Voss, Head of Developer Relations"], title: "Stop Vibe Shipping: Evaluate Your Retrieval" }
+          - { company: "Twelve Labs", speakers: ["James Le, Head of Dev Experience"], title: "Beyond the Single API Call: Agentic Video Intelligence" }
+          - { company: "Cognee", speakers: ["Dave Nielsen, Head of Developer Relations"], title: "The Long and the Short of AI Memory" }
+          - { company: "Qualcomm", speakers: ["Alan Zhu, Senior Product Manager"], title: "When Latency Is the Product: Practical Patterns for On-Device GenAI" }
+          - { company: "AWS", speakers: ["Sandhya Subramani, Sr. Dev Advocate, GenAI"], title: "Tell the Robot What You Want" }
+
+  sponsor-tiers:
+    # sponsor-tiers: the kit's registry example (web/registry/sponsor-tiers.ts), copy from web/content/platform.ts
+    # (Vector Space Day San Francisco), names as text until the logos are exported.
+    tiers:
+      entry:
+        section: sponsor-tiers
+        layout: tiers
+        header:
+          kicker: "Sponsorship"
+          title: "How do I become a sponsor?"
+          description: "Sponsorship packages range from $5,000 to $30,000 and include booth space, brand presence, and direct access to the audience."
+          action: { label: "vectorspaceday@qdrant.com", href: "mailto:vectorspaceday@qdrant.com" }
+        tiers:
+          - { name: "Sponsors", sponsors: ["AWS", "Vultr"] }
+          - { name: "Community Sponsor", sponsors: ["Hackersquad"] }
+
+  not-found:
+    # The 404 page's catalog example (partials/marketing-26/sections/not-found.html), the kit's copy from
+    # web/content/listings.ts (notFoundPage), word for word.
+    stars:
+      entry:
+        section: not-found
+        code: "404"
+        title: Oops! We can't find the page you were looking for.
+        help:
+          - "Looking for documentation? Start at the "
+          - { label: documentation index, href: /documentation/ }
+          - " or "
+          - { label: llms.txt, href: /llms.txt }
+          - ", which lists every page with a link to its Markdown version."
+        primary: { label: Go to Home, href: / }
+        secondary: { label: Get Support, href: "https://discord.gg/qdrant" }
 
   footer:
     full:

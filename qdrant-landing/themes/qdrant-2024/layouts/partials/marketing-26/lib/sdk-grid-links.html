@@ -1,0 +1,10 @@
+{{- /*
+  sdk-grid-links: a library's repository, docs, and latest release as text links. Part of sections/sdk-grid.html.
+
+  Params: map { repo { label, href }, docs? { label, href }, release { label, href } }
+*/ -}}
+<div class="sdk-grid__links">
+  {{- range slice .repo .docs .release }}
+    {{- with . }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
+  {{- end }}
+</div>

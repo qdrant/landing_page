@@ -1,0 +1,15 @@
+{{- /*
+  sdk-grid-install: a library's install line to copy (components/copy-snippet.html, colored as shell), or, for a
+  library the docs give no line for, its registry link. Part of sections/sdk-grid.html.
+
+  Params:
+    page  Page  required
+    sdk   map   required { install?, registry? { label, href } }
+*/ -}}
+{{- with .sdk.install }}
+  {{- partial "marketing-26/components/copy-snippet.html" (dict "page" $.page "text" . "language" "shell") }}
+{{- else }}
+  {{- with .sdk.registry }}
+    {{- partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}
+  {{- end }}
+{{- end -}}

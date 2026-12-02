@@ -1,0 +1,42 @@
+{{- /*
+  announcement-bar: one line above the navbar for the news of the moment, like a release. The whole bar is the link.
+  Kit: web/sections/announcement-bar.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/announcement-bar.
+
+  On the raised surface, with no rails or seam and no section padding: 10px above and below the line. Keep the text
+  to one line at 1200px; on phones it wraps, centered.
+
+  Params:
+    page     Page    required
+    text     string  required, the news
+    tag      string  optional, a short label before the text in an outline badge (a release number): the kit's
+                     "release" variant; without it, "plain"
+    link     map     optional { label, href }: makes the whole bar a link, its label in the link color with an arrow
+    surface  string  optional: "raised" (default, as the kit's) or "default"
+
+  Example (front matter):
+    - section: announcement-bar
+      tag: "1.20"
+      text: "Qdrant 1.20: BM25 hybrid search without sparse vectors, and more"
+      link: { label: Read the release notes, href: "https://qdrant.tech/blog/qdrant-1.20.x/" }
+*/ -}}
+{{- if not .text }}{{ errorf "marketing-26/announcement-bar: text is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $surface := .surface | default "raised" -}}
+{{- if not (in (slice "default" "raised") $surface) }}{{ errorf "marketing-26/announcement-bar: surface %q is not default or raised" $surface }}{{ end -}}
+
+{{- $content := "" -}}
+{{- with .tag }}{{ $content = partial "marketing-26/components/badge.html" (dict "label" .) }}{{ end -}}
+{{- $content = printf `%s<span class="announcement-bar__text">%s</span>` $content (htmlEscape .text) -}}
+{{- with .link }}
+  {{- $content = printf `%s<span class="announcement-bar__more">%s%s</span>` $content (htmlEscape .label) (partial "marketing-26/icon.html" (dict "name" "arrow-right" "size" 14 "class" "announcement-bar__arrow")) -}}
+{{- end -}}
+
+<section class="announcement-bar section"{{ if eq $surface "raised" }} data-surface="raised"{{ end }} aria-label="Announcement">
+  <div class="section__inner announcement-bar__inner">
+    {{- with .link }}
+    <a class="announcement-bar__line" href="{{ .href }}">{{ $content | safeHTML }}</a>
+    {{- else }}
+    <p class="announcement-bar__line">{{ $content | safeHTML }}</p>
+    {{- end }}
+  </div>
+</section>
+{{- /* */ -}}

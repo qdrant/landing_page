@@ -1,0 +1,117 @@
+/* The partner directory (partials/marketing-26/sections/partner-directory.html). Values from the kit's
+   web/sections/partner-directory.tsx. */
+.partner-directory__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+
+/* grouped: a row per category, the rows split by hairlines that reach the rails; the first row has no top padding. */
+.partner-directory__groups {
+  display: flex;
+  flex-direction: column;
+}
+.partner-directory__group {
+  display: grid;
+  gap: var(--qd-spacing-32);
+  padding-block: var(--qd-spacing-40);
+
+  &:first-child {
+    padding-block-start: 0;
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--qd-layout-column-gap);
+    padding-block: var(--qd-spacing-48);
+
+    &:first-child {
+      padding-block-start: 0;
+    }
+  }
+}
+.partner-directory__group-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+
+  @media (width >= 1024px) {
+    padding-inline-end: var(--qd-spacing-32);
+  }
+}
+/* The category's cards, 16px apart, two columns from md, across two thirds of the row from lg. */
+.partner-directory__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--web-card-gap);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
+    grid-column: span 2;
+  }
+}
+.partner-directory__card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  padding: var(--qd-spacing-24);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+/* grid: every partner in one hairline grid (web.css .web-grid), two columns from md, three from lg. */
+.partner-directory__grid {
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.partner-directory__cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  padding: var(--qd-spacing-32) var(--qd-spacing-24);
+}
+/* The empty cells that fill the last row: the two-column ones at md only, the three-column ones from lg. */
+.partner-directory__pad {
+  display: none;
+
+  &[data-columns="2"] {
+    @media (768px <= width < 1024px) {
+      display: block;
+    }
+  }
+  &[data-columns="3"] {
+    @media (width >= 1024px) {
+      display: block;
+    }
+  }
+}
+
+/* A partner: its category in mono capitals (grid), its name as a text logo, its line taking the free height. */
+.partner-directory__tag {
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.partner-directory__wordmark {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: var(--qd-font-size-20);
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 1.75rem; /* the kit's text-xl sets it */
+  letter-spacing: -0.025em;
+}
+.partner-directory__text {
+  flex: 1;
+}

@@ -97,13 +97,16 @@
 
 /* Not from the kit: values our components need that differ by theme, so components never select on a theme.
    - color-scheme, so form controls and scrollbars follow the theme.
-   - The outline badge's fill: the kit's Badge is bg-input/20 on light and bg-input/30 on dark. */
+   - The outline badge's fill: the kit's Badge is bg-input/20 on light and bg-input/30 on dark.
+   - An unchecked checkbox's fill: the kit's Checkbox is dark:bg-input/30, transparent on light. */
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
   --badge-outline-fill: color-mix(in oklab, var(--input) 30%, transparent);
+  --check-fill: color-mix(in oklab, var(--input) 30%, transparent);
 }
 [data-theme="light"] {
   color-scheme: light;
   --badge-outline-fill: color-mix(in oklab, var(--input) 20%, transparent);
+  --check-fill: transparent;
 }
