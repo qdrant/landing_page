@@ -18,7 +18,7 @@ Qdrant supports this through the Query API ([API reference](https://api.qdrant.t
 1. Runs the prefetch queries.
 2. Applies the main query to the results of the prefetches.
 
-Additionally, prefetches can have prefetches themselves, so you can have nested prefetches.
+Additionally, prefetches can have prefetches themselves, so you can have nested prefetches, up to 64 levels deep. Qdrant rejects deeper requests with a 400 error.
 
 <aside role="status">Using <code>offset</code> parameter only affects the main query. This means that the prefetches must have a <code>limit</code> of at least <code>limit + offset</code> of the main query, otherwise you can get an empty result.</aside>
 

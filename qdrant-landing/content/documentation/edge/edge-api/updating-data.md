@@ -78,7 +78,7 @@ Add or remove named vectors to an existing Edge Shard’s schema. This is useful
 
 ### Parameters
 
-The `key` parameter on the payload operations targets a nested field path rather than the payload root.
+The `key` parameter on the payload operations targets a nested field path rather than the payload root. Each component of `key` counts toward the 100-level payload nesting limit.
 
 The `condition` parameter gates the write by a filter, but the two operations differ. On `update_vectors` it applies to the whole operation: only points matching the filter are updated. On `upsert_points` it applies only to points that already exist, so an existing point that fails the filter is left untouched while a point that is new to the shard is inserted regardless of the filter.
 
