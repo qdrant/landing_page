@@ -138,9 +138,7 @@ The [support bundle script](https://github.com/qdrant/qdrant-cloud-support-tools
 
 ## Service Status
 
-Before you open a ticket, check the status page for known incidents and scheduled maintenance.
-
-<a href="https://status.qdrant.io/" class="button button_contained button_sm" target="_blank">Check Status</a>
+Before you open a ticket, check the [status page](https://status.qdrant.io/) for known incidents and scheduled maintenance.
 
 ## Community Support
 

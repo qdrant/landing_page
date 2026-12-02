@@ -47,6 +47,21 @@
       background: linear-gradient($neutral-20, #0e1424);
       border-radius: pxToRem(12);
     }
+
+    // Three cards don't fill a 2x2 grid, so they stack until there is room
+    // for one row of three, where the icon moves above the text.
+    &__item:first-child:nth-last-child(3),
+    &__item:first-child:nth-last-child(3) ~ &__item {
+      width: 100%;
+    }
+  }
+
+  @include media-breakpoint-up(xl) {
+    &__item:first-child:nth-last-child(3),
+    &__item:first-child:nth-last-child(3) ~ &__item {
+      flex-direction: column;
+      width: calc((100% - #{$spacer * 4}) / 3);
+    }
   }
 }
 
