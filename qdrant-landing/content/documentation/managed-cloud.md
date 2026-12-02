@@ -13,6 +13,8 @@ With Qdrant Managed Cloud, Qdrant hosts and operates Qdrant for you. You manage 
 - **[Dedicated Clusters](/documentation/cloud/)** run on AWS, GCP, or Azure. You size, configure, and scale them, and you use the same [APIs and client libraries](/documentation/interfaces/) as with open source Qdrant. You can start with a free cluster and move to a paid one for production.
 - **[Serverless](/documentation/serverless/)** spaces have no nodes to provision, no capacity to plan, and no index parameters to tune. You choose a region and a precision tier for each vector, and the platform scales with demand. You pay for what you use.
 
+<aside role="status">Qdrant Serverless is in beta.</aside>
+
 ## Dedicated Clusters or Serverless
 
 Serverless fits workloads whose data size or traffic is hard to predict, such as large multi-tenant applications, low or bursty search traffic, and data volumes that change all the time. See [When to Use Serverless](/documentation/serverless/#when-to-use-serverless).

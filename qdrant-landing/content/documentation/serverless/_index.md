@@ -6,6 +6,8 @@ weight: 270
 partition: deploy
 ---
 
+<aside role="status">Qdrant Serverless is in beta. We'd love to hear your <a href="https://qdrant.to/discord">feedback</a>.</aside>
+
 # About Qdrant Serverless
 
 Qdrant Serverless is vector search with no nodes to provision, no capacity to plan, and no index parameters to tune. You choose a precision tier for each vector. Qdrant handles quantization and HNSW tuning, and scales capacity with demand.
