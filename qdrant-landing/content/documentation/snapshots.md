@@ -70,8 +70,6 @@ To recover from a URL or local file use the [snapshot recovery endpoint](https:/
 
 <aside role="status">When recovering from a URL, the URL must be reachable by the Qdrant node that you are restoring. In Qdrant Cloud, restoring via URL is not supported since all outbound traffic is blocked for security purposes. You may still restore via file URI or via an uploaded file.</aside>
 
-As of 1.21.0, Qdrant always verifies the certificate of an HTTPS snapshot URL, against the system root certificates or against [`tls.ca_cert`](/documentation/security/#tls) if you set it. To recover from a server with a self-signed or private certificate, set `tls.ca_cert` to the CA certificate.
-
 To reduce the risk of server-side request forgery, you can disable recovery from URLs with `service.enable_snapshot_url_recovery: false`. Snapshot shard transfers between cluster peers keep working when it is disabled. As of 1.21.0, a node then downloads shard snapshots only from the source peer's host.
 
 ### Recover from an uploaded file

@@ -624,8 +624,6 @@ tls:
   ca_cert: ./tls/cacert.pem
 ```
 
-As of 1.21.0, Qdrant also uses `ca_cert` to verify the certificates of HTTPS URLs when you [recover a snapshot from a URL](/documentation/snapshots/#recover-from-a-url-or-local-file).
-
 ## Hardening
 
 We recommend reducing the amount of permissions granted to Qdrant containers so that you can reduce the risk of exploitation. Here are some ways to reduce the permissions of a Qdrant container:
