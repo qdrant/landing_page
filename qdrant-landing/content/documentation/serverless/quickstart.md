@@ -5,6 +5,8 @@ description: "Qdrant Serverless quickstart: create a space, connect with the Ser
 weight: 1
 ---
 
+<aside role="status">Qdrant Serverless is in beta. We'd love to hear your <a href="https://qdrant.to/discord">feedback</a>.</aside>
+
 # Serverless Quickstart
 
 Set up a serverless space and run your first hybrid search in a few minutes. You'll index a short restaurant menu and search it in two ways: by meaning, with dense vectors from the [`sentence-transformers/all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) model, and by keyword, with BM25 ranking over a full-text index. You'll let Qdrant generate vector embeddings using [Cloud Inference](/documentation/cloud/inference/).
