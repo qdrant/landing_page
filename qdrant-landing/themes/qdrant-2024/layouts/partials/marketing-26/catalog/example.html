@@ -1,5 +1,5 @@
 {{- /*
-  example: one catalog example (data/marketing-26/catalog.yaml): a section from a preview page (`from`, with
+  example: one catalog example (data/marketing-26/catalog.yaml): a section from a preview page (`from`, a section file, with
   optional `with` overrides), a section entry (`entry`), one of the catalog's blocks (`block`), or a line of text
   (`note`).
 
@@ -11,11 +11,11 @@
 {{- with .example -}}
   {{- $entry := dict -}}
   {{- with .from }}
-    {{- $data := index hugo.Data "marketing-26" .page -}}
-    {{- if not $data }}{{ errorf "marketing-26 catalog: no data/marketing-26/%s.yaml" .page }}{{ end -}}
-    {{- $entry = index $data.sections (int .index) -}}
+    {{- $file := site.GetPage (printf "/marketing-26/%s" .page) -}}
+    {{- if not $file }}{{ errorf "marketing-26 catalog: no content/marketing-26/%s.md" .page }}{{ end -}}
+    {{- $entry = partial "marketing-26/lib/section-data.html" $file -}}
     {{- if ne $entry.section .section }}
-      {{- errorf "marketing-26 catalog: %s.yaml sections[%d] is %q, not %q; update data/marketing-26/catalog.yaml" .page .index $entry.section .section -}}
+      {{- errorf "marketing-26 catalog: content/marketing-26/%s.md is %q, not %q; update data/marketing-26/catalog.yaml" .page $entry.section .section -}}
     {{- end -}}
   {{- end -}}
   {{- with .entry }}{{ $entry = . }}{{ end -}}

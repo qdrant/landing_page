@@ -123,7 +123,10 @@ mounts its CSS and SVGs under `assets/brand-kit/` and Lucide icons under
 `assets/lucide/`. Defining those mounts replaced Hugo's default mounts, so the
 project's own folders are listed there too. The catalog at
 `/marketing-26/catalog/` is built only on request, with
-`HUGO_PARAMS_CATALOG=true hugo serve`, and never in production.
+`HUGO_PARAMS_CATALOG=true hugo serve`, and never in production. The pages on
+the new design are previewed at `/marketing-26/<name>/` in every build but
+production, each a folder in `content/marketing-26/` with one file per section,
+until they move to their real URLs.
 Read the `marketing-26-*` skills before changing anything in it.
 
 ## Every page has two outputs

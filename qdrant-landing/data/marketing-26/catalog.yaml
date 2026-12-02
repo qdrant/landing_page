@@ -5,10 +5,11 @@
 # new kit section shows up the same way after a kit bump.
 #
 # An example is one of:
-#   from:   a section as a preview page uses it: { page: <data/marketing-26 file>, index: N, section: <name> },
-#           optionally `with:` params merged over it (the section name is checked, so a reordered page fails the build)
-#   entry:  a section entry, in the same shape as a page's front matter `sections:` item (placeholder copy is allowed
-#           here and nowhere else)
+#   from:   a section as a preview page uses it: { page: <page>/<section file>, section: <name> }, the file
+#           content/marketing-26/<page>/<section file>.md, optionally `with:` params merged over it (the section name
+#           is checked, so a file that changes to another section fails the build)
+#   entry:  a section entry, in the same shape as a section file's front matter (placeholder copy is allowed here and
+#           nowhere else)
 #   block:  one of the catalog's own blocks (partials/marketing-26/catalog/blocks/<name>.html)
 #   note:   a line of text, for a variant shown elsewhere on this page
 # `more:` under a section lists examples of options the kit has no variant for, each with a `label`.
@@ -22,13 +23,13 @@ sections:
 
   anchor-nav:
     tabs:
-      from: { page: resilience, index: 3, section: anchor-nav }
+      from: { page: resilience/capabilities-nav, section: anchor-nav }
 
   hero:
     home:
-      from: { page: home, index: 0, section: hero }
+      from: { page: home/hero, section: hero }
     product:
-      from: { page: resilience, index: 0, section: hero }
+      from: { page: resilience/hero, section: hero }
     more:
       - label: Centered, with pills and proof points
         entry:
@@ -62,15 +63,15 @@ sections:
           - { name: Deutsche Telekom, logo: telekom }
 
     grid:
-      from: { page: home, index: 1, section: logo-cloud }
+      from: { page: home/customers, section: logo-cloud }
 
   feature-grid:
     cards:
-      from: { page: home, index: 4, section: feature-grid }
+      from: { page: home/deployment, section: feature-grid }
     cells:
-      from: { page: resilience, index: 1, section: feature-grid }
+      from: { page: resilience/how-it-works, section: feature-grid }
     index:
-      from: { page: qdrant-vector-database, index: 2, section: feature-grid }
+      from: { page: qdrant-vector-database/features, section: feature-grid }
     numbered:
       entry:
         section: feature-grid
@@ -109,9 +110,9 @@ sections:
               # belongs in a normal card, as on the Resilience page.
               visual: { name: console-create-cluster }
       - label: Demo cards, each with a drawn cover, a tag, and several links
-        from: { page: edge, index: 1, section: feature-grid }
+        from: { page: edge/demos, section: feature-grid }
       - label: Cards with a static SVG drawing as their cover, 4 columns
-        from: { page: edge, index: 3, section: feature-grid }
+        from: { page: edge/what-you-get, section: feature-grid }
       - label: "The kit's canvas diagrams, imported unmodified"
         entry:
           section: feature-grid
@@ -124,7 +125,7 @@ sections:
 
   feature-rows:
     alternating:
-      from: { page: home, index: 2, section: feature-rows }
+      from: { page: home/why-qdrant, section: feature-rows }
     media-left:
       entry:
         section: feature-rows
@@ -148,13 +149,13 @@ sections:
 
   bento:
     checklist:
-      from: { page: home, index: 5, section: bento }
+      from: { page: home/tooling, section: bento }
 
   feature-tabs:
     vertical:
-      from: { page: home, index: 7, section: feature-tabs }
+      from: { page: home/performance, section: feature-tabs }
     top:
-      from: { page: home, index: 9, section: feature-tabs }
+      from: { page: home/solutions, section: feature-tabs }
 
   # The kit's registry examples, with the Hybrid Cloud page's steps.
   steps:
@@ -177,7 +178,7 @@ sections:
           - { text: Run the generated install command to deploy the Qdrant Operator and Cloud Agent into your cluster. }
           - { text: Create a Qdrant cluster and select your Hybrid Cloud environment as the target. }
     cells:
-      from: { page: hybrid-cloud, index: 2, section: steps }
+      from: { page: hybrid-cloud/steps, section: steps }
     pipeline:
       entry:
         section: steps
@@ -200,11 +201,11 @@ sections:
           - { value: "100+", label: employees }
 
     results:
-      from: { page: home, index: 3, section: stats }
+      from: { page: home/use-cases, section: stats }
 
   testimonials:
     single:
-      from: { page: home, index: 6, section: testimonials }
+      from: { page: home/testimonial, section: testimonials }
     wall:
       entry:
         section: testimonials
@@ -222,9 +223,9 @@ sections:
 
   case-studies:
     cards:
-      from: { page: cloud, index: 3, section: case-studies }
+      from: { page: cloud/case-studies, section: case-studies }
     featured:
-      from: { page: resilience, index: 7, section: case-studies }
+      from: { page: resilience/case-study, section: case-studies }
 
   comparison-table:
     plans:
@@ -264,7 +265,7 @@ sections:
               - { label: First row, values: [A longer explanation in the first column., A longer explanation in the second.] }
               - { label: Second row, values: [Short, Short] }
     matrix:
-      from: { page: resilience, index: 6, section: comparison-table }
+      from: { page: resilience/deployment-models, section: comparison-table }
 
   faq:
     narrow:
@@ -277,9 +278,9 @@ sections:
           - { question: A question without an answer cannot open }
           - { question: Another question with an answer?, answer: Another answer. }
     split:
-      from: { page: resilience, index: 8, section: faq }
+      from: { page: resilience/faq, section: faq }
     categories:
-      from: { page: cloud, index: 9, section: faq }
+      from: { page: cloud/faq, section: faq }
 
   cta:
     centered:
@@ -292,7 +293,7 @@ sections:
         secondary: { label: Secondary action, href: "#" }
 
     panel:
-      from: { page: resilience, index: 9, section: cta }
+      from: { page: resilience/get-started, section: cta }
     band:
       entry:
         section: cta
@@ -305,8 +306,7 @@ sections:
   with-without:
     columns:
       from:
-        page: serverless
-        index: 1
+        page: serverless/what-is
         section: with-without
       with:
         header:
@@ -708,17 +708,16 @@ sections:
     more:
     - label: The heading beside the form, without benefits (the Serverless page)
       from:
-        page: serverless
-        index: 2
+        page: serverless/waitlist
         section: signup-form
       with:
         id: catalog-form
 
   blog-grid:
     featured:
-      from: { page: blog, index: 0, section: blog-grid }
+      from: { page: blog/featured, section: blog-grid }
     grid:
-      from: { page: blog, index: 1, section: blog-grid }
+      from: { page: blog/posts, section: blog-grid }
       with: { paginate: false, limit: 3 }
 
   article:
