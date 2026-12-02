@@ -19,19 +19,26 @@ tags:
 
 BYOC keeps your vector data in your own cloud account and your platform team on call for the cluster. See what your team runs and what Qdrant runs.
 
-## Know Who Runs What When Qdrant Lives in Your Kubernetes
+## Confirm Hybrid Cloud Fits Your Team and Your Data
 
 The search team has picked Qdrant. Then the platform lead opens the security questionnaire: which cloud account holds the vectors, what the vendor can see, and who gets paged when a node fails at 2 a.m.
 
-Hybrid Cloud, Qdrant's bring your own cloud (BYOC) option, answers where the vectors live: they stay in your account. Its fit depends on the person who gets paged when a node fails. Hybrid Cloud keeps the data in your environment because Qdrant runs on your Kubernetes, and your team runs that cluster. So it fits when the data has to stay in your account and your team already runs Kubernetes in production. When the data has to stay and the Kubernetes team is still forming, another deployment fits better, and the next section shows which.
+Hybrid Cloud, Qdrant's bring your own cloud (BYOC) option, makes sense when each of these holds for your team:
+
+- **Your data has to stay in your own account:** Qdrant runs the database on your Kubernetes, on your storage and compute.
+- **Your team already runs Kubernetes in production:** it keeps the nodes, storage, network, and recovery under Qdrant, on any standards-compliant distribution, in the cloud, on-premises, or behind a proxy.
+- **You want Qdrant to run the database work:** upgrades, scaling, backups, and failover start from the Console, CLI, API, or Terraform.
+- **Telemetry and metadata can leave the cluster:** your security review accepts the list Qdrant Cloud receives, set out item by item below.
+
+The next section matches each other case to the deployment that fits it.
 
 Qdrant's Operator is a controller. It runs the database inside your cluster, on the schedule you set. An operator is also a person: the one who keeps everything under that controller running, and whose phone rings at 2 a.m. The questionnaire wants a name.
 
-Self-hosting keeps the data in your environment too, and your team runs every part of the database on top of the cluster. Hybrid Cloud splits that work. Your Qdrant clusters run in your Kubernetes, on your storage and compute. Onboarding installs Qdrant's Operator, Cloud Agent, and Prometheus Agent in a namespace you choose, and Qdrant runs the database work through them, applying the changes you make in the Qdrant Cloud Console, CLI, API, or Terraform.
+Self-hosting keeps the data in your environment too, and your team runs every part of the database on top of the cluster. Hybrid Cloud splits that work. Onboarding installs Qdrant's Operator, Cloud Agent, and Prometheus Agent in a namespace you choose, and Qdrant runs the database work through them.
 
-Your team runs the cluster underneath: Kubernetes, nodes, storage, networking, and recovery for the cluster itself. Qdrant receives telemetry, metrics, and status information, listed item by item below. The vectors, payloads, keys, backups, and logs stay in your cluster ([Hybrid Cloud](/documentation/hybrid-cloud/)). Your team owns the cluster and the data on it, and Qdrant owns the database running on top, which is the split your security review will ask you to write down.
+Your team runs the cluster underneath: Kubernetes, nodes, storage, networking, and recovery for the cluster itself. The vectors, payloads, keys, backups, and logs stay in your cluster ([Hybrid Cloud](/documentation/hybrid-cloud/)). Your team owns the cluster and the data on it, and Qdrant owns the database running on top, which is the split your security review will ask you to write down.
 
-## Choose Hybrid Cloud When Your Team Already Runs Kubernetes
+## Own Your Data Plane and Let Qdrant Run the Database With Hybrid Cloud
 
 Qdrant's components work inside one namespace, and everything beneath it stays with your team. How much sits beneath it depends on the deployment you choose. This table compares where each deployment runs and who does the work underneath it:
 
@@ -45,13 +52,6 @@ Qdrant's components work inside one namespace, and everything beneath it stays w
 | **Air-gapped operation** | No | No | Yes |
 
 Source: [Shared Responsibility](/documentation/shared-responsibility/). Hybrid Cloud is part of the Enterprise plan.
-
-Hybrid Cloud is the right call when the data has to stay in your own account and your team already runs Kubernetes in production. It fits teams such as:
-
-- A team that runs open-source Qdrant on its own Helm chart and wants Qdrant to take over the database work
-- A software company whose enterprise customers audit its data handling
-- A team that keeps regulated documents in its own environment for retrieval-augmented generation (RAG) or search
-- A team on a European provider, on-premises, or behind a proxy
 
 > **FAZ** runs Qdrant in its own Azure Kubernetes Service environment and indexes more than 14 million vectors with daily ingest. [Read the FAZ case study](/blog/case-study-faz/)
 
