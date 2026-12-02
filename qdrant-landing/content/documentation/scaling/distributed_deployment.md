@@ -373,15 +373,7 @@ This code sample creates a collection with a total of 6 logical shards backed by
 
 Since a replication factor of "2" would require twice as much storage space, it is advised to make sure the hardware can host the additional shard replicas beforehand.
 
-#### Replication Factor Exceeds Node Count {version="1.21.0"}
-
-A node can hold only one replica of a shard, so the maximum number of replicas per shard equals the number of nodes in the cluster.
-
-If a collection's `replication_factor` exceeds the number of nodes, the collection info response (`GET /collections/{collection_name}`) includes a warning:
-
-> `replication_factor` is 3, but the cluster has only 2 peers, so a shard can't have more than 2 replicas.
-
-To resolve the warning, add nodes to the cluster or reduce the `replication_factor`.
+As of 1.21.0, if a collection's `replication_factor` exceeds the number of nodes, the collection info response (`GET /collections/{collection_name}`) includes a warning, because a node can hold only one replica of a shard. To resolve it, add nodes or reduce the `replication_factor`.
 
 ### Creating New Shard Replicas {products="!cloud"}
 
