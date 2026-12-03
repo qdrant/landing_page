@@ -38,7 +38,7 @@
 .web-ui__nav {
   flex: 1;
   min-block-size: 0;
-  /* On a short screen the window hugs, the menu runs under its footer, clipped (the kit's sidebar content). */
+  /* A menu longer than the window runs under its footer, clipped (the kit's sidebar content). */
   overflow: hidden;
   padding: var(--qd-spacing-16) var(--qd-spacing-12) var(--qd-spacing-4);
 }

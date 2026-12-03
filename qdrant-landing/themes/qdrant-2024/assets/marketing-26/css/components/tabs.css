@@ -1,7 +1,8 @@
 /* The website's one tab pill (the kit's web/lib/tabs.ts, design lead 2026-11-30): every row of tabs or toggles uses it.
    Mona Sans at 14px; the selected one filled with the text color (the kit's .web-selected), the others muted; never an
    underline. A row on its own sits in a tray that hugs it (.tab-list); a row in a panel's header sits on that header's
-   bar (.tab-bar). The selected tab is the one with aria-selected="true" (or aria-pressed for a toggle). */
+   bar (.tab-bar). The selected tab is the one with aria-selected="true" (or aria-pressed for a toggle). Its fill and
+   edge are web.css's: neutral-850 on dark, white and raised like the secondary button on light (2026-12-01). */
 .tab {
   flex-shrink: 0;
   padding: 6px var(--qd-spacing-12);
@@ -24,17 +25,19 @@
   &:is([aria-selected="true"], [aria-pressed="true"]) {
     --muted-foreground: var(--web-selected-muted);
     background: var(--web-selected);
+    box-shadow: var(--web-selected-edge);
     color: var(--foreground);
   }
 }
 /* A row of tabs on its own: a tray that hugs them (with the kit's .web-tray in the markup), scrolling sideways on
-   phones when they don't fit. */
+   phones when they don't fit. Its corners are 16px, the tab's 8px plus the 7px between them rounded up, so the two
+   curves run parallel (the kit's tabListClass, 2026-12-01; 8px before). */
 .tab-list {
   display: inline-flex;
   gap: var(--qd-spacing-4);
   max-inline-size: 100%;
   overflow-x: auto;
-  border-radius: var(--radius-lg);
+  border-radius: var(--qd-radius-md);
 }
 /* A row of tabs in a panel's header: the header's bar, with a hairline under it. */
 .tab-bar {

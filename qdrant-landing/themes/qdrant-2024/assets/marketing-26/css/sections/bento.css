@@ -40,12 +40,16 @@
   }
 }
 
-/* The Pixel drift pattern in the tall tile's bottom half, faded up into the list (kit: absolute inset-x-0 bottom-0
-   h-1/2, a mask from black at the bottom to transparent, 70% opacity). */
+/* The Pixel drift pattern in the tall tile's bottom half, faded up into the list and full at the tile's bottom edge,
+   the pattern's open version without its own fade (kit: absolute inset-x-0 bottom-0 h-1/2 overflow-hidden
+   rounded-b-xl, a mask from black at the bottom to transparent, 70% opacity; 2026-12-01). */
 .bento__pattern {
   position: absolute;
   inset: auto 0 0;
   height: 50%;
+  overflow: hidden;
+  border-end-start-radius: var(--radius-xl);
+  border-end-end-radius: var(--radius-xl);
   pointer-events: none;
   mask-image: linear-gradient(to top, black, transparent);
   opacity: 0.7;
@@ -180,9 +184,15 @@
   flex-direction: column;
   gap: var(--qd-spacing-12);
 }
-/* The icon beside the title, centered on it. */
+/* The icon beside the title, centered on it: bare, in its family's color, at the title's 20px (design lead,
+   2026-12-01; an icon tile 16px away before). */
 .bento__card-title {
   display: flex;
   align-items: center;
-  gap: var(--qd-spacing-16);
+  gap: var(--qd-spacing-12);
+}
+.bento__card-icon {
+  display: flex;
+  flex-shrink: 0;
+  color: var(--tone-fg);
 }

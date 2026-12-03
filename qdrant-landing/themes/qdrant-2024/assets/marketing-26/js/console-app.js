@@ -13,7 +13,8 @@
  *   left, and switches between the table and the cards (a toggle group: one tab stop, the arrows move focus).
  * - The cluster list on a card (ClusterPickCard): the row under the pointer lifts, and the default one when the
  *   pointer leaves; the rows are one tab stop, focus lifts a row, and the arrows, Home and End move the lift.
- * - Reports the height its screen needs (`qd-hug`) to the browser window around it.
+ * The window around it keeps its size whatever the screen shows (the kit's "A product screen keeps its size",
+ * 2026-12-01), so nothing here reports the screen's height any more.
  */
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -60,33 +61,17 @@ class QdConsoleApp extends HTMLElement {
     if (rules) this.setUpForm(JSON.parse(rules.textContent));
     for (const chart of this.querySelectorAll('[data-cc-chart]')) this.setUpChart(chart);
 
-    this.observer = new ResizeObserver(() => {
-      this.scrollToSettings();
-      this.hug();
-    });
+    // The form opens at Cluster Settings once it has a size (the window lays it out after the fonts and the scale).
+    this.observer = new ResizeObserver(() => this.scrollToSettings());
     this.observer.observe(this);
     const content = this.querySelector('[data-screen]');
     if (content) this.observer.observe(content);
-    // Focus can scroll the form (a field above Cluster Settings); the window follows the screen's new end.
-    this.querySelector('[data-cc-scroll]')?.addEventListener('scroll', () => this.hug(), { passive: true });
     this.scrollToSettings();
-    this.hug();
   }
 
   disconnectedCallback() {
     this.observer?.disconnect();
     document.removeEventListener('pointerdown', this.onOutside);
-  }
-
-  hug() {
-    const content = this.querySelector('[data-screen]');
-    if (!content) return;
-    const scroll = this.querySelector('[data-cc-scroll]');
-    const bar = this.querySelector('.console-app__topbar');
-    const height = scroll
-      ? (bar?.offsetHeight ?? 0) + content.offsetHeight - scroll.scrollTop
-      : content.offsetHeight;
-    this.dispatchEvent(new CustomEvent('qd-hug', { bubbles: true, detail: { height } }));
   }
 
   // The kit's placement opens the form at Cluster Settings, 24px under the top of the screen.
@@ -120,7 +105,6 @@ class QdConsoleApp extends HTMLElement {
       const next = this.querySelector('[data-cc-resources] .console-app__select-trigger');
       banner?.remove();
       next?.focus({ preventScroll: true });
-      this.hug();
       return;
     }
     const copy = t.closest('[data-cc-copy]');
@@ -425,7 +409,6 @@ class QdConsoleApp extends HTMLElement {
 
     this.renderSummary(base);
     this.rovingTabindex();
-    this.hug();
   }
 
   renderSummary(base) {
@@ -480,7 +463,6 @@ class QdConsoleApp extends HTMLElement {
       if (on && el.matches('tr')) shown += 1;
     }
     browser.querySelector('[data-cc-empty]').hidden = shown > 0;
-    this.hug();
   }
 
   // The grid or list switch: pressing the other view shows it; pressing the shown one keeps it (Base UI's group).
@@ -495,7 +477,6 @@ class QdConsoleApp extends HTMLElement {
     for (const panel of browser.querySelectorAll('[data-cc-view-panel]')) {
       panel.hidden = panel.dataset.ccViewPanel !== button.dataset.ccView;
     }
-    this.hug();
   }
 
   onViewKey(e, button) {

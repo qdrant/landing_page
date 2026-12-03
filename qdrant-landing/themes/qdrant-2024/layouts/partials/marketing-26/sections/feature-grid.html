@@ -16,7 +16,8 @@
     appearance  string  optional: "cards" (default, each on a plate), "cells" (a hairline grid), or "index" (the
                         heading held on the left, sticky from lg, the features as rows of a hairline list on the right:
                         marker and title, then the text and link beside them; columns, wide cards and visuals don't apply)
-    marker      string  optional: "icon" (default), "number", or "none"
+    marker      string  optional: "icon" (default), "number" (01, 02... in mono: 40px in --web-number in cards and
+                        cells, read like a large icon; 14px and muted in the index's rows; 2026-12-01), or "none"
     tones       string  optional: an icon family for all (indigo by default) or "mixed" (each the next family)
     surface     string  optional: "default" or "raised"
     id          string  optional, the section's id
@@ -60,7 +61,7 @@
           {{- if and (eq $marker "icon") $item.icon }}
             {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon "tone" $tone) }}
           {{- else if ne $marker "none" }}
-          <span class="feature-grid__number">{{ printf "%02d" (add $i 1) }}</span>
+          <span class="feature-grid__number" data-size="row">{{ printf "%02d" (add $i 1) }}</span>
           {{- end }}
           <h3 class="heading-card">{{ $title | safeHTML }}</h3>
         </div>
@@ -111,7 +112,7 @@
           <div class="feature-grid__centered-head">
             {{ $markerHTML }}{{ with $tag }}{{ . }}{{ end }}
             <h3 class="heading-card">{{ $title | safeHTML }}</h3>
-            {{- with $item.text }}<p class="text-small feature-grid__centered-text">{{ . }}</p>{{ end }}
+            {{- with $item.text }}<p class="text-small">{{ . }}</p>{{ end }}
           </div>
           <div class="feature-grid__around">
             <div class="feature-grid__around-visual">{{ $visual }}</div>

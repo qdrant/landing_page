@@ -14,7 +14,8 @@
     tones   string  optional, for cards: "mixed" (default, each icon the next family) or one family
     id      string  optional, the section's id (also keeps the title's id unique when one page repeats a title)
 
-  The tall tile's empty bottom holds the Pixel drift pattern, faded up into the list, as in the kit.
+  The tall tile's empty bottom holds the Pixel drift pattern, faded up into the list and full to the tile's bottom
+  edge, where there's no text to quiet it for (the kit's PixelDriftOpenLayer, design lead, 2026-12-01).
 
   cards, on six columns from lg (the kit's arrangements, design lead 2026-11-24); the large cards hold media:
     4: wide and narrow, then narrow and wide (the wide ones have media)
@@ -44,7 +45,7 @@
     {{- end }}
     <div class="bento__grid">
       <div class="bento__list web-plate">
-        <span class="bento__pattern">{{ partial "marketing-26/patterns/pixel-drift.html" (dict "page" $page) }}</span>
+        <span class="bento__pattern">{{ partial "marketing-26/patterns/pixel-drift.html" (dict "page" $page "open" true) }}</span>
         {{- with .list.title }}<h3 class="heading-card">{{ . }}</h3>{{ end }}
         <ul class="bento__checks">
           {{- range .list.items }}

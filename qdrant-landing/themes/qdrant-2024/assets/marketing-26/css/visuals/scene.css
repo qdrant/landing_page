@@ -55,7 +55,9 @@ qd-pixel-drift {
 }
 
 /* The kit's canvas diagrams (visuals/diagram.html, js/diagrams.js) in the kit's DiagramFrame: their own width and
-   shape, narrower on phones, with a see-through scene background so the plate behind them shows. */
+   shape, narrower on phones, with a see-through scene background so the plate behind them shows, over the default
+   style's field (Plated, design lead, 2026-12-01): a quiet grid of 1px squares every 16px in the scene's line color,
+   at 60% (round 2px dots until then). */
 .diagram {
   --web-scene-bg: transparent;
   position: relative;
@@ -65,6 +67,15 @@ qd-pixel-drift {
 
   @media (width < 640px) {
     aspect-ratio: var(--diagram-aspect-phone, var(--diagram-aspect, 4 / 3));
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(at 1px 1px, transparent 75%, var(--web-scene-line) 0) 8px 8px / 16px 16px;
+    opacity: 0.6;
+    pointer-events: none;
   }
 }
 qd-diagram {

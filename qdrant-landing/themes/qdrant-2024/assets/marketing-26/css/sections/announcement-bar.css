@@ -29,6 +29,12 @@ a.announcement-bar__line {
 .announcement-bar__text {
   color: var(--foreground);
 }
+/* The tag where the text names it (the kit, 2026-12-01: mr-0.5 inline-flex align-middle). */
+.announcement-bar__tag {
+  display: inline-flex;
+  margin-inline-end: 2px;
+  vertical-align: middle;
+}
 .announcement-bar__more {
   display: inline-flex;
   align-items: center;

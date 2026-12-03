@@ -6,7 +6,10 @@
   Params:
     page          Page    required
     title         string  required, the page's H1
-    layout        string  optional: "centered" (default) or "split" (the visual on the right from lg)
+    layout        string  optional: "centered" (default), "split" (the visual on the right from lg), or "wide" (the
+                          title on the left, 60%, and the text and actions on the right, 40%, 64px apart, from xl,
+                          stacked below; then the media across the container and the proof points; for a product
+                          screen or code people should read; kept 2026-12-01)
     kicker        string  optional
     description   string  optional
     primary       map     optional { label, href }: the primary button
@@ -23,11 +26,10 @@
     code          map     required with media "code": { code, title?, language? } (components/code-panel.html)
     visualFrame   string  optional: "plate" (default, a plate in a tray that hugs it) or "none" (bare)
     pattern       slice   optional, background patterns behind the hero (lib/section-patterns.html): "space"
-    aboveFold     bool    optional: from lg, 96px above and 48px below instead of the section's padding, so the
-                          proof row sits close to what follows and that shows above the fold (the kit's Home hero)
+    spacious      bool    optional: from lg, 120px above (the section maximum) and 80px below (the minimum) instead
+                          of the section's padding, for more room around the hero (the kit's Home hero, 2026-12-01)
 
-  Left out from the kit: the "image" media (a placeholder for review only; a page passes a visual instead), and
-  the "wide" layout (a proposal).
+  Left out from the kit: the "image" media (a placeholder for review only; a page passes a visual instead).
 
   Example (front matter):
     - section: hero
@@ -38,7 +40,7 @@
 */ -}}
 {{- if not .title }}{{ errorf "marketing-26/hero: title is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $layout := .layout | default "centered" -}}
-{{- if not (in (slice "centered" "split") $layout) }}{{ errorf "marketing-26/hero: layout %q is not centered or split" $layout }}{{ end -}}
+{{- if not (in (slice "centered" "split" "wide") $layout) }}{{ errorf "marketing-26/hero: layout %q is not centered, split, or wide" $layout }}{{ end -}}
 {{- $frame := .visualFrame | default "plate" -}}
 {{- $media := .media | default "none" -}}
 {{- if not (in (slice "none" "code") $media) }}{{ errorf "marketing-26/hero: media %q is not none or code (page %s)" $media .page.File.Path }}{{ end -}}
@@ -50,7 +52,7 @@
 
 {{- $visual := partial "marketing-26/lib/visual.html" (dict "page" .page "visual" .visual) -}}
 
-<section class="hero section" data-spacing="default" data-layout="{{ $layout }}"{{ if .aboveFold }} data-above-fold{{ end }} aria-labelledby="hero-title">
+<section class="hero section" data-spacing="default" data-layout="{{ $layout }}"{{ if .spacious }} data-spacious{{ end }} aria-labelledby="hero-title">
   {{- partial "marketing-26/lib/section-patterns.html" (dict "page" .page "patterns" .pattern) }}
   <div class="section__inner hero__inner">
     <div class="hero__body">
@@ -59,7 +61,7 @@
         <div class="hero__snippet">{{ partial "marketing-26/components/copy-snippet.html" (dict "page" $.page "text" .text "label" .label "agents" .agents) }}</div>
         {{- end }}
         {{- partial "marketing-26/components/section-header.html" (dict
-            "level" "h1" "id" "hero-title" "align" (cond (eq $layout "centered") "center" "left")
+            "level" "h1" "id" "hero-title" "align" (cond (eq $layout "centered") "center" "left") "layout" (cond (eq $layout "wide") "split" "stacked")
             "kicker" .kicker "title" .title "description" .description "actions" $actions) }}
         {{- with .pills }}
         <ul class="hero__pills">
@@ -98,3 +100,4 @@
     {{- end }}
   </div>
 </section>
+{{- /* */ -}}

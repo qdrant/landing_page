@@ -2,7 +2,11 @@
    its node, the title, a line or two of text, and actions.
    - stacked: one column, left-aligned or centered.
    - split: the title on the left, the text and actions on the right, from lg.
-   - action: the title and text on the left, the action on the right on the same line, from md. */
+   - action: the title and text on the left, the action on the right on the same line, from md.
+   A left-aligned block (stacked or action, under an h2) is one box as wide as its text's reading measure, so the
+   kicker, title, and description wrap at the same edge; the box sets the lead's 18px, so its 52ch is the
+   description's own measure. A page's H1 keeps its layout's width. A centered block grows wider for balance
+   instead: the title up to 1024px, the text up to 768px (the kit's section-header.tsx, design lead, 2026-12-01). */
 .section-header {
   display: flex;
   flex-direction: column;
@@ -12,6 +16,10 @@
   &[data-align="center"] {
     align-items: center;
     text-align: center;
+  }
+  &[data-layout="stacked"][data-align="left"][data-level="h2"] {
+    max-inline-size: var(--web-measure);
+    font-size: var(--qd-font-size-18);
   }
   &[data-layout="split"] {
     display: grid;
@@ -42,6 +50,10 @@
   [data-layout="action"] > & {
     max-inline-size: 42rem;
   }
+  [data-layout="action"][data-level="h2"] > & {
+    max-inline-size: var(--web-measure);
+    font-size: var(--qd-font-size-18);
+  }
 }
 .section-header__aside {
   display: flex;
@@ -51,12 +63,12 @@
 }
 .section-header__title {
   [data-align="center"] & {
-    max-inline-size: 56rem;
+    max-inline-size: 64rem;
   }
 }
 .section-header__description {
   [data-align="center"] & {
-    max-inline-size: 42rem;
+    max-inline-size: 48rem;
     margin-inline: auto;
   }
 }

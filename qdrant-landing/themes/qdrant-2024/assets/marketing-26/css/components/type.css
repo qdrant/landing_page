@@ -15,6 +15,7 @@
 .heading-page,
 .heading-section,
 .heading-statement,
+.heading-row,
 .heading-card {
   color: var(--foreground);
   font-family: var(--qd-font-family-display);
@@ -72,6 +73,22 @@
     line-height: var(--qd-type-h2-line-height);
   }
 }
+/* A feature row's title, one step under the section's H2 at every width (the kit's heading.row, design lead,
+   2026-12-01): H6 on phones, H5 from md, H4 from lg. */
+.heading-row {
+  font-size: var(--qd-type-h6-size);
+  line-height: var(--qd-type-h6-line-height);
+  letter-spacing: var(--qd-type-h6-letter-spacing);
+
+  @media (width >= 768px) {
+    font-size: var(--qd-type-h5-size);
+    line-height: var(--qd-type-h5-line-height);
+  }
+  @media (width >= 1024px) {
+    font-size: var(--qd-type-h4-size);
+    line-height: var(--qd-type-h4-line-height);
+  }
+}
 /* A card or column title: 20px. */
 .heading-card {
   font-size: var(--qd-type-text-xl-size);
@@ -87,7 +104,10 @@
   line-height: var(--qd-line-height-130);
 }
 
-/* Text sizes: 20px, 18px lead, 16px body, 14px and 12px small print, in the muted text color. */
+/* Text sizes: 20px, 18px lead, 16px body, 14px and 12px small print, in the muted text color. Running text (20px,
+   lead, body, and small) is never wider than the reading measure, --web-measure (52ch, web.css), whatever its
+   container (the kit's type.tsx, design lead, 2026-12-01): a narrower max-inline-size still wins, and a centered
+   block or a table cell sets its own (max-inline-size: none where the kit writes max-w-none). */
 .text-xl,
 .text-lead,
 .text-body,
@@ -95,6 +115,12 @@
 .text-xsmall {
   color: var(--muted-foreground);
   line-height: var(--qd-line-height-150);
+}
+.text-xl,
+.text-lead,
+.text-body,
+.text-small {
+  max-inline-size: var(--web-measure);
 }
 .text-xl {
   font-size: var(--qd-type-text-xl-size);

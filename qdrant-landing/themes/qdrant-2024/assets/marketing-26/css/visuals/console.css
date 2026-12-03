@@ -62,14 +62,22 @@
 
 /* ---- Frames ---------------------------------------------------------------------------------------------- */
 
-/* A console visual's own size (the kit's Frame), 516 by 460, narrower on a phone. The section's frame hugs it. */
+/* A console visual's own size (the kit's ProductInset), 516 by 460, narrower on a phone. The section's frame hugs it.
+   An inset ends at the app's bottom, 460px at most (--console-app-height, the app's height at its zoom; the kit's
+   ProductInset since 2026-12-01). It's <qd-clean-cut> (js/clean-cut.js) where the cut is cleaned. */
 .console-frame {
+  --console-inset-top: calc(var(--spacing) * 8);
   position: relative;
   isolation: isolate;
+  display: block;
   inline-size: 516px;
   max-inline-size: 100%;
-  block-size: 460px;
+  block-size: min(460px, var(--console-inset-top) + var(--console-app-height, 460px));
   overflow: hidden;
+
+  @media (width >= 640px) {
+    --console-inset-top: calc(var(--spacing) * 12);
+  }
 
   &[data-size="tall"] {
     block-size: 500px;
@@ -79,7 +87,7 @@
 /* The screen set in from the frame's top-left corner and cropped by its right and bottom edges (ConsoleFrame). */
 .console-window {
   position: absolute;
-  inset: calc(var(--spacing) * 8) 0 0 calc(var(--spacing) * 6);
+  inset: var(--console-inset-top) 0 0 calc(var(--spacing) * 6);
   overflow: hidden;
   border-block-start: 1px solid var(--border);
   border-inline-start: 1px solid var(--border);
@@ -87,7 +95,6 @@
   background: var(--background);
 
   @media (width >= 640px) {
-    inset-block-start: calc(var(--spacing) * 12);
     inset-inline-start: calc(var(--spacing) * 14);
   }
 }
@@ -619,6 +626,7 @@
 
 .console-setup {
   position: relative;
+  display: block;
   inline-size: 440px;
   max-inline-size: 100%;
   block-size: 518px;

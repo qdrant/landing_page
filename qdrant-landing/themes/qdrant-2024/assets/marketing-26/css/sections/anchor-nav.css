@@ -4,9 +4,11 @@
   z-index: 20;
   border-block-end: 1px solid var(--web-line);
 
+  /* Below lg it sticks under the navbar, which always sticks there (--web-nav-offset, 64px, from web.css; the kit,
+     2026-12-01). js/anchor-nav.js reads the computed top, so a click stops under both. */
   &[data-sticky] {
     position: sticky;
-    inset-block-start: var(--web-sticky-top, 0px);
+    inset-block-start: calc(var(--web-sticky-top, 0px) + var(--web-nav-offset, 0px));
   }
 }
 .anchor-nav__nav {

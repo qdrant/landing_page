@@ -3,10 +3,11 @@
   60% and cropped (its summary column falls outside), fading into the page at the bottom. Product UI, so its
   accent is indigo (data-context="product"); an inert picture, no behavior. A visual for a hero's `visual` slot.
   Kit: web/visuals/console-setup.tsx (ConsoleClusterSetup), copy from the Resilience page's Figma.
-  CSS: assets/marketing-26/css/visuals/console.css.
+  CSS: assets/marketing-26/css/visuals/console.css. Its right edge cuts cleanly, never through a control, and fades
+  into the page (<qd-clean-cut>, js/clean-cut.js: the kit's web/visuals/clean-cut.ts, 2026-12-01).
 
   Params:
-    page  Page  required (unused for now; every visual receives it)
+    page  Page  required
 
   Example:
     {{ partial "marketing-26/visuals/console-cluster-setup.html" (dict "page" .page) }}
@@ -27,8 +28,9 @@
   (dict "name" "North America" "options" (slice (dict "label" "🇺🇸 N. Virginia" "selected" true)))
   (dict "name" "Asia Pacific" "options" (slice (dict "label" "🇦🇺 Sidney")))
 -}}
-<div class="console-setup">
-  <div class="console-setup__window" data-context="product">
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "clean-cut") -}}
+<qd-clean-cut class="console-setup">
+  <div class="console-setup__window" data-cut-box data-context="product">
     <div class="console-setup__screen" inert>
       <div class="console-setup__bar">
         <p class="console-setup__title">Create a Cluster</p>
@@ -119,5 +121,5 @@
     </div>
   </div>
   <div class="console-setup__fade" aria-hidden="true"></div>
-</div>
+</qd-clean-cut>
 {{- /* */ -}}
