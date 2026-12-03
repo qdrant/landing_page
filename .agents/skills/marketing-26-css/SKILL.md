@@ -168,9 +168,6 @@ Not available: `@custom-media`, CSS `@function` and `@mixin`.
 
 ## Selectors
 
-- One class plus at most an element, state, attribute, or pseudo-class. No
-  IDs, no chains of three.
-- Nesting one level deep for states, parts, and media.
 - State from ARIA and data attributes.
 
 ## Motion and accessibility
@@ -183,6 +180,4 @@ Not available: `@custom-media`, CSS `@function` and `@mixin`.
 
 ## Check
 
-Build and look at the catalog (`HUGO_PARAMS_CATALOG=true hugo serve`) in both themes at 1440px and 390px. A CSS budget
-and stylelint check (`automation/check-marketing-26.sh`) do not exist yet; say
-so when you report.
+Build and look at the catalog (`HUGO_PARAMS_CATALOG=true hugo serve`) in both themes at 1440px and 390px.
