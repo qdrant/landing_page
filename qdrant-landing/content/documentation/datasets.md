@@ -181,8 +181,7 @@ filtering, and `name` has a full-text index with BM25 scoring.
 
 The embeddings were generated with the clip-ViT-B-32 model from the image at `image_url`, using the
 following code snippet. Because CLIP maps text and images into the same space, you can search the images
-with text queries encoded by the same model. [FastEmbed](/documentation/fastembed/) provides the same models
-as `Qdrant/clip-ViT-B-32-vision` and `Qdrant/clip-ViT-B-32-text`:
+with text queries encoded by the same model:
 
 ```python
 from PIL import Image
@@ -194,6 +193,9 @@ model = SentenceTransformer("clip-ViT-B-32")
 embedding = model.encode(Image.open(image_path))
 query_embedding = model.encode("a red travel case")
 ```
+
+[FastEmbed](/documentation/fastembed/) provides the same models as `Qdrant/clip-ViT-B-32-vision` and
+`Qdrant/clip-ViT-B-32-text`.
 
 [Download the snapshot](https://snapshots.qdrant.io/amazon-berkeley-objects.snapshot) of the dataset.
 It requires Qdrant 1.20 or later. ABO is provided by Amazon.com and UC Berkeley under the
