@@ -34,7 +34,7 @@
       "kicker" .header.kicker "title" .header.title "description" .header.description) -}}
 {{- $form := "" -}}
 {{- with .hubspot }}
-  {{- $form = printf `<div class="site-form web-plate">%s</div>` (partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $formId) "region" .region "portalId" .portalId "formId" .formId "submit" $.form.submit)) | safeHTML -}}
+  {{- $form = printf `<div class="site-form web-plate">%s</div>` (partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $formId) "region" .region "portalId" .portalId "formId" .formId "submit" $.form.submit "look" "site-form")) | safeHTML -}}
 {{- else }}
   {{- $form = partial "marketing-26/components/site-form.html" (dict "id" $formId "form" .form) -}}
 {{- end -}}

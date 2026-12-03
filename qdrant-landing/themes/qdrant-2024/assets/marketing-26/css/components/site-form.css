@@ -1,6 +1,13 @@
 /* A site form (partials/marketing-26/components/site-form.html), as the kit's SiteForm (web/sections/contact.tsx),
    its fields drawn natively as the design system's Field, Label, Input, Textarea, NativeSelect, and Checkbox
-   (design-system/components/ui/), through the kit's input and selection tokens. */
+   (design-system/components/ui/), through the kit's input and selection tokens.
+
+   A HubSpot form in the site-form look (components/hubspot-form.html, the Serverless waitlist) takes the same
+   rules: each one also names HubSpot's markup for its part (its <form> for the fields' grid, .hs-form-field for a
+   field, .hs-input for a control). HubSpot redraws its markup, so these are selectors, not classes added to it.
+   They weigh more than the site form's, so where two of the site form's rules compete, the HubSpot side of the
+   one that should win names one more class (the textarea's .hs-fieldtype-textarea).
+   What HubSpot's markup alone needs closes the file. */
 .site-form {
   display: flex;
   flex-direction: column;
@@ -12,7 +19,8 @@
     padding: var(--qd-spacing-32);
   }
 }
-.site-form__fields {
+.site-form__fields,
+.hubspot-form[data-look="site-form"] form {
   display: grid;
   gap: 20px;
 
@@ -21,14 +29,15 @@
   }
 }
 /* Field: a column, 8px apart, its parts the full width; horizontal (a checkbox) puts them in a row. */
-.site-form__field {
+.site-form__field,
+.hubspot-form[data-look="site-form"] .hs-form-field {
   display: flex;
   flex-direction: column;
   gap: var(--qd-spacing-8);
   min-inline-size: 0;
 
   @media (width >= 640px) {
-    &:not([data-half]) {
+    &:not([data-half], .hs_firstname, .hs_lastname) {
       grid-column: 1 / -1;
     }
   }
@@ -38,7 +47,8 @@
   }
 }
 /* Label: 12px at the label weight, its line 1.375 (the field's leading-snug over the label's text-xs). */
-.site-form__label {
+.site-form__label,
+.hubspot-form[data-look="site-form"] .hs-form-field > label {
   display: flex;
   align-items: center;
   gap: var(--qd-spacing-8);
@@ -47,12 +57,14 @@
   font-weight: var(--qd-ui-label-weight);
   line-height: 1.375;
 }
-.site-form__required {
+.site-form__required,
+.hubspot-form[data-look="site-form"] .hs-form-required {
   color: var(--muted-foreground);
 }
 
 /* Input, Textarea, and NativeSelect: the input tokens, 14px (the input font size from md, line 1.625). */
-.site-form__control {
+.site-form__control,
+.hubspot-form[data-look="site-form"] .hs-input:not([type="checkbox"], [type="radio"]) {
   display: block;
   inline-size: 100%;
   min-inline-size: 0;
@@ -81,7 +93,8 @@
   }
 }
 /* Textarea: its own height, at least 112px, growing with its text. */
-textarea.site-form__control {
+textarea.site-form__control,
+.hubspot-form[data-look="site-form"] textarea.hs-input.hs-fieldtype-textarea {
   block-size: auto;
   min-block-size: 112px;
   padding-block: var(--qd-spacing-8);
@@ -89,7 +102,8 @@ textarea.site-form__control {
   field-sizing: content;
 }
 /* NativeSelect: no native arrow, the chevron drawn over the end, 6px in. */
-.site-form__select {
+.site-form__select,
+.hubspot-form[data-look="site-form"] .hs-fieldtype-select .input {
   position: relative;
   display: block;
 
@@ -124,21 +138,6 @@ textarea.site-form__control {
   & input {
     position: absolute;
     inset: 0;
-    margin: 0;
-    border: 1px solid var(--input);
-    border-radius: var(--qd-ui-checkbox-radius);
-    appearance: none;
-    cursor: pointer;
-    transition: box-shadow 150ms;
-  }
-  & input:checked {
-    border-color: var(--qd-ui-check-color);
-    background: var(--qd-ui-check-color);
-  }
-  & input:focus-visible {
-    border-color: var(--ring);
-    outline: none;
-    box-shadow: 0 0 0 var(--qd-ui-focus-offset) var(--background), 0 0 0 calc(var(--qd-ui-focus-offset) + var(--qd-ui-focus-width)) var(--qd-ui-focus-color);
   }
   & .icon {
     position: relative;
@@ -150,13 +149,120 @@ textarea.site-form__control {
     opacity: 1;
   }
 }
+.site-form__check input,
+.hubspot-form[data-look="site-form"] input[type="checkbox"] {
+  margin: 0;
+  border: 1px solid var(--input);
+  border-radius: var(--qd-ui-checkbox-radius);
+  appearance: none;
+  cursor: pointer;
+  transition: box-shadow 150ms;
+
+  &:checked {
+    border-color: var(--qd-ui-check-color);
+    background: var(--qd-ui-check-color);
+  }
+  &:focus-visible {
+    border-color: var(--ring);
+    outline: none;
+    box-shadow: 0 0 0 var(--qd-ui-focus-offset) var(--background), 0 0 0 calc(var(--qd-ui-focus-offset) + var(--qd-ui-focus-width)) var(--qd-ui-focus-color);
+  }
+}
 /* dark:bg-input/30, on dark only (--check-fill, kit-bridge.css). */
-.site-form__check input:not(:checked) {
+.site-form__check input:not(:checked),
+.hubspot-form[data-look="site-form"] input[type="checkbox"]:not(:checked) {
   background: var(--check-fill);
 }
-.site-form__check-label {
+.site-form__check-label,
+.hubspot-form[data-look="site-form"] .hs-form-booleancheckbox-display {
   cursor: pointer;
 }
-.site-form__submit {
+.site-form__submit,
+.hubspot-form[data-look="site-form"] .hs-submit {
   align-self: flex-start;
+}
+
+/* HubSpot's markup in the site-form look. */
+.hubspot-form[data-look="site-form"] {
+  /* Its rich text title repeats the section's heading. */
+  & form > div:has(> .hs-richtext :is(h1, h2, h3)) {
+    display: none;
+  }
+  /* The consent text, the privacy note, and the button: full rows, 24px after the fields as in the site form. */
+  & .legal-consent-container,
+  & .hs-submit {
+    grid-column: 1 / -1;
+  }
+  & .legal-consent-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qd-spacing-12);
+    margin-block-start: 4px;
+    /* .text-xsmall, the site form's note */
+    color: var(--muted-foreground);
+    font-size: var(--qd-font-size-12);
+    line-height: var(--qd-line-height-150);
+
+    & a {
+      color: var(--web-link);
+    }
+  }
+  & .inputs-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* A checkbox's label holds its input: the label is the horizontal field, the check drawn over the input. */
+  & .hs-form-booleancheckbox-display {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--qd-spacing-8);
+    /* .text-small, the site form's checkbox label */
+    color: var(--muted-foreground);
+    font-size: var(--qd-font-size-14);
+    line-height: var(--qd-line-height-150);
+
+    & input {
+      position: relative;
+      flex-shrink: 0;
+      inline-size: var(--qd-ui-checkbox-size);
+      block-size: var(--qd-ui-checkbox-size);
+    }
+    &:has(input:checked)::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset-inline-start: 1px;
+      inline-size: 14px;
+      block-size: 14px;
+      background: var(--qd-ui-check-foreground);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+      pointer-events: none;
+    }
+  }
+  /* NativeSelect's chevron: HubSpot's select has no element for it, so its wrapper draws it. */
+  & .hs-fieldtype-select .input::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: 6px;
+    inline-size: 14px;
+    block-size: 14px;
+    background: var(--muted-foreground);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+    translate: 0 -50%;
+  }
+  & .hs-error-msgs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--destructive);
+    font-size: var(--text-xs);
+  }
+  & .submitted-message {
+    grid-column: 1 / -1;
+    color: var(--foreground);
+  }
 }
