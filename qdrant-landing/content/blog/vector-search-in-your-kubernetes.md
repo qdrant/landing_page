@@ -89,7 +89,7 @@ Pass this checklist and Qdrant starts with the disks, headroom, and network it n
 These steps take the review from questions to sign-off:
 
 1. Share the table of data that stays and data that's sent, the hosts, and the agent's scope with your security team. Ask us how long Qdrant keeps telemetry.
-2. Walk the checklist with your platform team.
+2. Go through the checklist with your platform team.
 3. Size the first cluster with [Capacity Planning](/documentation/capacity-planning/), then run the [setup](/documentation/hybrid-cloud/hybrid-cloud-setup/).
 
 The deployment that fits is the one whose Kubernetes column names a team you already have.
