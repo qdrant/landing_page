@@ -104,6 +104,14 @@ DBSF is a reasonable choice when you trust your retrievers' raw scores to carry 
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-dbsf/" >}}
 
+#### Weighted DBSF {version="1.21.0"}
+
+By default, DBSF gives each prefetch the same weight. To change that, pass `weights` in a `dbsf` query, one weight per prefetch, in the order the prefetches are defined. The score of a point is the sum of its normalized scores, each multiplied by the weight of its prefetch.
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-dbsf-weights/" >}}
+
+A `dbsf` query without `weights`, or with every weight set to `1.0`, behaves like `"fusion": "dbsf"`. A weight of `0` removes the influence of a prefetch, although its points can still be returned with a score of 0. The number of weights must match the number of prefetches, and each weight must be a finite number greater than or equal to 0, otherwise the request fails with a 400 error. In a distributed cluster, every node must run 1.21.0 or later.
+
 ### Choosing a Fusion Method
 
 | If you have... | Use |
