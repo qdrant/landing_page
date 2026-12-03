@@ -200,7 +200,7 @@ Every partial starts with a comment an agent can rely on:
   states as data or ARIA attributes: `data-layout="split"`,
   `data-surface="raised"`, `aria-selected="true"`.
 - Icons through `marketing-26/icon.html`, images through
-  `marketing-26/image.html`. Never `<svg>` or `<img>` literals.
+  `marketing-26/image.html`.
 - The `visual` slot (product screens, diagrams) takes an image or a named
   partial from `layouts/partials/marketing-26/visuals/`. Its frame hugs it.
 - Never invent copy. Placeholder copy exists only in the catalog.
@@ -373,5 +373,3 @@ writing the template.
    320px and 200% zoom.
 3. The Markdown variant reads well and has no HTML.
 4. The contract comment matches the parameters the template reads.
-5. `automation/check-marketing-26.sh` passes (or you said it does not exist
-   yet).

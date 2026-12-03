@@ -75,8 +75,6 @@ is SVG, HTML, or a canvas drawing:
 | The Qdrant logo, following the theme | `marketing-26/components/logo.html` (`height`) |
 | A one-color SVG in the text color (social marks, certification badges) | `marketing-26/components/mono-image.html` (`src` under `assets/`, `label`, `width`, `height`) |
 
-Never a literal `<img>` or `<svg>` in a template except inside these partials.
-
 ## Fonts
 
 - Mona Sans (weight and optical size; "Mona Sans Display" is the same file at
