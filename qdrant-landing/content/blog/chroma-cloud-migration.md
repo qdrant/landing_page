@@ -16,13 +16,13 @@ tags:
   - wordpress
 ---
 
-Copy your Chroma Cloud collections into Qdrant with the Qdrant Migration Tool, or re-embed the text your app already stores, the route the AI Engine WordPress plugin built into its settings.
+Copy your Chroma Cloud collections into [Qdrant Cloud](https://cloud.qdrant.io/signup?utm_source=qdrant-blog&utm_medium=blog&utm_campaign=chroma-cloud-migration) with the Qdrant Migration Tool, or re-embed the text your app already stores, the route the AI Engine WordPress plugin built into its settings.
 
 ## Moving Day for Chroma Cloud
 
-Chroma Cloud goes read-only on December 7. On October 23, Chroma told every Chroma Cloud team to "move active workloads to another Chroma deployment or database" and to "begin exporting and validating any data you need to retain."
+Chroma Cloud goes read-only on December 7, 2026. On October 23, 2026, Chroma told every Chroma Cloud team to "move active workloads to another Chroma deployment or database" and to "begin exporting and validating any data you need to retain."
 
-Chroma's [wind-down notice](https://www.trychroma.com/cloud-wind-down) sets the schedule for the hosted service; open-source Chroma remains available under Apache 2.0. From December 7, your app keeps reading its data, and every create, update, and delete stops. On December 22, Chroma Cloud stops serving reads. That's a short window for a team that also ships a product, and your users will expect search to find what it found last week.
+Chroma's [wind-down notice](https://www.trychroma.com/cloud-wind-down) sets the schedule for the hosted service; open-source Chroma remains available under Apache 2.0. From December 7, 2026, your app keeps reading its data, and every create, update, and delete stops. On December 22, 2026, Chroma Cloud stops serving reads. That's a short window for a team that also ships a product, and your users will expect search to find what it found last week.
 
 ## Choose a Qdrant Route That Fits Your App's Data
 
@@ -58,8 +58,6 @@ Set these for Chroma Cloud:
 
 - **Batch size.** Chroma Cloud returns at most 300 records per request, so keep `--migration.batch-size` at 300 or lower.
 - **Distance metric.** Set `--qdrant.distance-metric` to match your collection: `euclid` for Chroma's default `l2`, `cosine` for `cosine`, and `dot` for `ip`. The example command assumes a cosine collection.
-
-If you run a hybrid retrieval pipeline on Chroma Cloud, the tutorial on [migrating hybrid search from Chroma Cloud](/documentation/tutorials-operations/chroma-hybrid-retrieval-migration/) walks you through the same move end to end. Dense vectors, indexed sparse vectors, and metadata filters carry over, and Qdrant Cloud Inference or FastEmbed takes over from Chroma's embedding functions with the same model.
 
 This route reads from Chroma, so plan to finish before December 22. The read-only window that opens on December 7 helps here, because your Chroma data holds its final state. Run the migration after December 7 and you capture every collection as it stands: your Qdrant copy matches what your users saw on Chroma Cloud's last day of writes.
 
