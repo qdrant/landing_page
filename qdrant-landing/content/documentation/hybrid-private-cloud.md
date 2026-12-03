@@ -29,4 +29,4 @@ The difference is who manages the clusters:
 - [Security & Exposure](/documentation/private-cloud/security-exposure/): expose clusters and secure them with network policies, API keys, and TLS.
 - [Backups](/documentation/private-cloud/backups/): take one-time and scheduled snapshots, and restore them.
 
-For a comparison with Managed Cloud, see [Dedicated Cluster Deployment Models](/documentation/deployment-options/#dedicated-cluster-deployment-models).
+For a comparison with Managed Cloud, see [Dedicated Cluster Deployment Models](/documentation/deployment-options/cluster-deployment/).
