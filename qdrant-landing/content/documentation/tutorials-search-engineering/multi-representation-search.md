@@ -1,5 +1,6 @@
 ---
 title: Multi-Representation Search
+nav_title: "Multi-Representation"
 weight: 11
 aliases:
   - /documentation/tutorials/multi-representation-search/

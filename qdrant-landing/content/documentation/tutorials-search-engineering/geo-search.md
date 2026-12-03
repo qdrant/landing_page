@@ -1,5 +1,6 @@
 ---
 title: Geo-Filtered Vector Search
+nav_title: "Geo-Filtered Search"
 short_description: "Combine semantic search with location in Qdrant: an interactive demo, why a geo filter is more than a filter, how Qdrant keeps the index connected, and how to build it."
 description: "A hands-on geo search tutorial for Qdrant: try geo filtering with vector search in an interactive demo, see why naive approaches miss results, learn how geo-aware index links and the query planner fix it, and build it step by step."
 layout: immersive
