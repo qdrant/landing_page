@@ -15,6 +15,7 @@ seo_schema_json:
   - schema/faq-schema.json
 aliases: [edge-beta, edge-beta/]
 type: marketing-26/edge
+journeyTracking: true
 outputs: [html, markdown]
 cascade:
   # The section files: listed only here, never pages of their own.

@@ -11,6 +11,7 @@
 title: 'Qdrant Cloud: Scalable Managed Cloud Services'
 description: Discover Qdrant Cloud, the cutting-edge managed cloud for scalable, high-performance AI applications. Manage and deploy your vector data with ease today.
 type: marketing-26/cloud
+journeyTracking: true
 outputs: [html, markdown]
 cascade:
   # The section files: listed only here, never pages of their own.

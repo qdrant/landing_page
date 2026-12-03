@@ -8,7 +8,7 @@
     kicker       string  optional
     description  string  optional
     action       map     optional { label, href }: a secondary button
-    actions      slice   optional, instead of action: maps of { label, href, variant?, size? } for buttons
+    actions      slice   optional, instead of action: maps of { label, href, variant?, size?, attrs? } for buttons
     actionsHTML  string  optional, instead of buttons: rendered HTML for the actions' place (a search field)
     layout       string  optional: "stacked" (default), "split", or "action"
     align        string  optional: "left" (default) or "center" (stacked only)
@@ -42,7 +42,7 @@
 {{- if $buttons }}
   {{- $html := "" }}
   {{- range $buttons }}
-    {{- $html = printf "%s%s" $html (partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" (.variant | default "primary") "size" (.size | default "default"))) }}
+    {{- $html = printf "%s%s" $html (partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" (.variant | default "primary") "size" (.size | default "default") "attrs" .attrs)) }}
   {{- end }}
   {{- $actions = printf `<div class="section-header__actions">%s</div>` $html -}}
 {{- else if .actionsHTML }}
