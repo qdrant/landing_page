@@ -9,7 +9,8 @@
  * region, each shard has replicas in different zones, and traffic is routed between zones, so the cluster stays
  * available if one zone goes down. The globe rocks gently with the region in front; the three zones (AZ-A, AZ-B,
  * AZ-C) are linked by replication arcs carrying a pulse, and a client request arrives at one of them. Every ten
- * seconds AZ-B goes down for four: it turns gray with the accent dot, its links go quiet, and the request
+ * seconds AZ-B goes down for four: it turns gray with a gray dot (a status, never amaranth: the kit's p.dim since
+ * 2026-12-01, the accent before), its links go quiet, and the request
  * reroutes to AZ-A. The zones are drawn apart to read at this size; the region's place on the globe is
  * schematic.
  *
@@ -164,7 +165,7 @@ const scene = {
       label(ctx, p, 'CLIENT REQUEST', Math.max(c.x - 8, width + 4), c.y - 14, { align: 'right' });
     }
 
-    // The zones: bright with a ring, or gray with the accent dot while down.
+    // The zones: bright with a ring, or gray with a dot while down.
     s.zones.forEach((zone, n) => {
       const { x, y, z } = project(zone);
       if (z < 0) return;
@@ -174,7 +175,7 @@ const scene = {
       ctx.arc(x, y, 3.2, 0, Math.PI * 2);
       ctx.fill();
       if (isDown) {
-        ctx.fillStyle = p.accent;
+        ctx.fillStyle = p.dim;
         ctx.beginPath();
         ctx.arc(x, y, 1.4, 0, Math.PI * 2);
         ctx.fill();

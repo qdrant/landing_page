@@ -5,10 +5,13 @@
   section's `visual` slot: 516 by 460, narrower on a phone. The sidebar's Qdrant logo is left out, as in the kit
   (at this scale it would fall under the logo's minimum size).
   Kit: web/visuals/console.tsx (ConsoleClusterOverview, ClusterOverviewMockup), copy from the Resilience page's
-  Figma. CSS: assets/marketing-26/css/visuals/console.css.
+  Figma. CSS: assets/marketing-26/css/visuals/console.css. Its cut edges never slice a control and fade into the frame
+  (<qd-clean-cut>, js/clean-cut.js: the kit's web/visuals/clean-cut.ts in ProductInset, 2026-12-01). The frame ends
+  at the app's bottom, 460px at most: the kit's ProductInset draws this screen 810px tall at 50% (since 2026-12-01;
+  900 before), so --console-app-height is 405px.
 
   Params:
-    page  Page  required (unused for now; every visual receives it)
+    page  Page  required
 
   Example:
     {{ partial "marketing-26/visuals/console-cluster-overview.html" (dict "page" .page) }}
@@ -41,8 +44,9 @@
   (dict "label" "2.00 GiB of 4.00 GiB" "value" 6)
   (dict "label" "2.00 vCPUs of 4.00 vCPUs" "value" 5)
 -}}
-<div class="console-frame">
-  <div class="console-window" role="img" aria-label="Qdrant Cloud console: a cluster's overview" data-context="product">
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "clean-cut") -}}
+<qd-clean-cut class="console-frame" style="--console-app-height: 405px">
+  <div class="console-window" data-cut-box role="img" aria-label="Qdrant Cloud console: a cluster's overview" data-context="product">
     <div class="console-overview__screen" inert>
       <div class="console-overview__layout">
         <div class="console-sidebar">
@@ -228,5 +232,5 @@
       </div>
     </div>
   </div>
-</div>
+</qd-clean-cut>
 {{- /* */ -}}

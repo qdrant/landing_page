@@ -11,11 +11,11 @@
     }
   }
 }
-/* From lg, 96px above and 48px below, so the proof row sits close to the next section and that shows above the fold
-   (the kit's Home hero, className "lg:py-0 lg:pt-24 lg:pb-12"). */
-.hero[data-above-fold] {
+/* From lg, 120px above (the section maximum) and 80px below (the minimum), for more room around the hero (the kit's
+   Home hero, className "lg:py-0 lg:pt-30 lg:pb-20", 2026-12-01). */
+.hero[data-spacious] {
   @media (width >= 1024px) {
-    padding-block: 96px 48px;
+    padding-block: var(--qd-layout-section-padding-max) var(--qd-layout-section-padding-min);
   }
 }
 
@@ -88,6 +88,7 @@
   gap: var(--qd-spacing-8);
 }
 .hero__note {
+  max-inline-size: var(--web-measure); /* the kit's type.small, 2026-12-01 */
   color: var(--muted-foreground);
   font-size: var(--qd-font-size-14);
   line-height: 1.25rem; /* the kit's text-sm sets it */
@@ -135,6 +136,48 @@
 
   & > * {
     margin-inline: auto;
+  }
+}
+
+/* wide: the heading block, then the media across the whole container, then the proof points, 48px apart (64px from
+   lg). The title takes the left 60% and the text and actions the right 40%, 64px apart, from xl; below xl they
+   stack, where a 64px title would break word by word (the kit's hero.tsx, kept 2026-12-01). Pills and the note
+   follow the heading, on the right from lg. */
+.hero[data-layout="wide"] {
+  & .hero__inner,
+  & .hero__body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--qd-spacing-48);
+
+    @media (width >= 1024px) {
+      gap: var(--qd-spacing-64);
+    }
+  }
+  & .hero__text {
+    align-items: stretch;
+    gap: var(--qd-spacing-32);
+  }
+  & .hero__text > .section-header {
+    @media (width >= 1024px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @media (width >= 1280px) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: var(--qd-spacing-64);
+    }
+  }
+  & .hero__pills,
+  & .hero__note {
+    @media (width >= 1024px) {
+      align-self: flex-end;
+    }
+  }
+  & .hero__visual,
+  & .hero__visual.media-frame {
+    justify-self: auto;
+    inline-size: 100%;
   }
 }
 

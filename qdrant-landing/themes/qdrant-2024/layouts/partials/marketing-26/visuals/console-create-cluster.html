@@ -4,10 +4,11 @@
   UI, so its accent is indigo (data-context="product"); one image for assistive tech, inert inside. A visual
   for a section's `visual` slot: 516 by 460, narrower on a phone.
   Kit: web/visuals/console.tsx (ConsoleCreateCluster, CreateClusterMockup), copy from the Resilience page's Figma.
-  CSS: assets/marketing-26/css/visuals/console.css.
+  CSS: assets/marketing-26/css/visuals/console.css. Its cut edges never slice a control and fade into the frame
+  (<qd-clean-cut>, js/clean-cut.js: the kit's web/visuals/clean-cut.ts in ProductInset, 2026-12-01).
 
   Params:
-    page  Page  required (unused for now; every visual receives it)
+    page  Page  required
 
   Example:
     {{ partial "marketing-26/visuals/console-create-cluster.html" (dict "page" .page) }}
@@ -22,8 +23,9 @@
   (dict "name" "Asia" "options" (slice "🇯🇵 Tokyo" "🇸🇬 Singapore" "🇮🇳 Mumbai"))
   (dict "name" "Australia" "options" (slice "🇦🇺 Sidney"))
 -}}
-<div class="console-frame">
-  <div class="console-window" role="img" aria-label="Qdrant Cloud console: Create a Cluster" data-context="product">
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "clean-cut") -}}
+<qd-clean-cut class="console-frame">
+  <div class="console-window" data-cut-box role="img" aria-label="Qdrant Cloud console: Create a Cluster" data-context="product">
     <div class="console-create__screen" inert>
       <div class="console-create__bar">
         <p class="console-create__title">Create a Cluster</p>
@@ -118,5 +120,5 @@
       </div>
     </div>
   </div>
-</div>
+</qd-clean-cut>
 {{- /* */ -}}

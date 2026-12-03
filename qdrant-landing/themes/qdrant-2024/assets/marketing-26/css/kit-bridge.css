@@ -98,15 +98,21 @@
 /* Not from the kit: values our components need that differ by theme, so components never select on a theme.
    - color-scheme, so form controls and scrollbars follow the theme.
    - The outline badge's fill: the kit's Badge is bg-input/20 on light and bg-input/30 on dark.
-   - An unchecked checkbox's fill: the kit's Checkbox is dark:bg-input/30, transparent on light. */
+   - An unchecked checkbox's fill: the kit's Checkbox is dark:bg-input/30, transparent on light.
+   - A logo wall's hover (the kit's logo-cloud.tsx, 2026-12-01): the "light" version (white) on dark; on light the
+     color file (--logo-wall-color: 1) or, without one, the "dark" version (neutral-900). */
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
   --badge-outline-fill: color-mix(in oklab, var(--input) 30%, transparent);
   --check-fill: color-mix(in oklab, var(--input) 30%, transparent);
+  --logo-wall-hover: var(--qd-color-neutral-0);
+  --logo-wall-color: 0;
 }
 [data-theme="light"] {
   color-scheme: light;
   --badge-outline-fill: color-mix(in oklab, var(--input) 20%, transparent);
   --check-fill: transparent;
+  --logo-wall-hover: var(--qd-color-neutral-900);
+  --logo-wall-color: 1;
 }

@@ -1,6 +1,7 @@
 {{- /*
   section-header: the heading block that opens most sections (the kit's web/lib/section-header.tsx): an optional
-  kicker with its blinking node, the title, a line or two of text, and actions.
+  kicker with its blinking node, the title, a line or two of text, and actions. A left-aligned block under an h2
+  wraps at its text's reading measure; a centered one grows wider (components/section-header.css, 2026-12-01).
 
   Params:
     title        string  required
@@ -48,7 +49,7 @@
   {{- $actions = printf `<div class="section-header__actions">%s</div>` .actionsHTML -}}
 {{- end -}}
 
-<div class="section-header" data-layout="{{ $layout }}" data-align="{{ $align }}">
+<div class="section-header" data-layout="{{ $layout }}" data-align="{{ $align }}" data-level="{{ $level }}">
   {{- if eq $layout "split" }}
   <div class="section-header__lead">{{ $kicker | safeHTML }}{{ $title | safeHTML }}</div>
   <div class="section-header__aside">{{ $description | safeHTML }}{{ $actions | safeHTML }}</div>

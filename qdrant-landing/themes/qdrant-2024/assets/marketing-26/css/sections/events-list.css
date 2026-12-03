@@ -181,7 +181,6 @@
 }
 .events-list__text {
   display: -webkit-box;
-  max-inline-size: 42rem;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -214,6 +213,7 @@
   border-radius: var(--radius-xl);
 
   & .events-list__place {
+    max-inline-size: none; /* the card's bottom line runs its full width (the kit's max-w-none, 2026-12-01) */
     display: flex;
     align-items: center;
     justify-content: space-between;

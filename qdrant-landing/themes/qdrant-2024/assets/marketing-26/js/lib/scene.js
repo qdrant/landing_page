@@ -1,95 +1,36 @@
 /**
- * The engine for the marketing-26 canvas and WebGL visuals (the zone globe, the depth haze).
+ * The engine for the marketing-26 canvas and WebGL visuals (the canvas diagrams, the zone globe, the depth haze, the
+ * Space pattern).
  *
- * Ported from the brand kit's web/visuals/scene.tsx (SceneCanvas, SceneShader, runLoop, readPalette, rgb,
- * alpha, clear, label, chip, GLSL_NOISE). It mirrors the kit at the commit pinned in
- * themes/qdrant-2024/package.hugo.json ("qdrant-brand-kit"): keep it in step when the kit is bumped. The kit
- * ships these only inside React components, so the drawing code is copied here as plain JS; the React
- * wrappers (useEffect) become mountCanvasScene() and mountShader(), which a custom element calls from
- * connectedCallback and whose returned cleanup it calls from disconnectedCallback.
+ * Since the kit bump of 2026-12-03 (kit 6b57322), the canvas runtime itself is the kit's: its diagram system moved
+ * SceneCanvas's loop (runLoop, readPalette, rgb, alpha, clear) into the framework-free diagrams/runtime.ts
+ * (@qdrant/diagrams, 2026-12-01), with mountScene for pages without React, and web/visuals/scene.tsx now runs on it
+ * with the website's palette reader (--web-scene-*). So this file imports that runtime unmodified, as scene.tsx does,
+ * and only ports what scene.tsx still keeps inside React components: label, chip, SceneShader (mountShader) and
+ * GLSL_NOISE, at the commit pinned in themes/qdrant-2024/package.hugo.json ("qdrant-brand-kit"). Keep those in step
+ * when the kit is bumped. The React wrappers (useEffect) become mountCanvasScene() and mountShader(), which a custom
+ * element calls from connectedCallback and whose returned cleanup it calls from disconnectedCallback.
  *
  * Every scene:
  * - reads its colors from the --web-scene-* variables in the kit's web.css, so it follows the theme
- *   (read again when data-theme or class changes on <html>);
+ *   (read again when data-theme or class changes on <html>, or a family or theme on an element around it);
  * - draws only while it's on screen and the tab is visible;
  * - draws one still frame (t = 12s) when the visitor prefers reduced motion;
  * - gets the pointer, relative to the canvas, from the element around it.
  */
+import {
+  alpha,
+  clear,
+  mountScene,
+  readPalette as readDiagramPalette,
+  rgb,
+  runLoop,
+} from 'qdrant-brand-kit/diagrams/runtime.ts';
 
-const KEYS = [
-  'bg',
-  'star',
-  'dim',
-  'grid',
-  'line',
-  'label',
-  'surface',
-  'haze',
-  'violet',
-  'glow',
-  'bright',
-  'accent',
-  'plum',
-  'faint',
-  'ramp-0',
-  'ramp-1',
-  'ramp-2',
-  'ramp-3',
-  'ramp-4',
-  // Categorical series for a diagram with several groups (tenants, clusters, documents), in the charts' order:
-  // teal, blue, orange, purple, green, cyan (the kit's scene.tsx; a proposal there).
-  'series-1',
-  'series-2',
-  'series-3',
-  'series-4',
-  'series-5',
-  'series-6',
-];
+export { alpha, clear, rgb, runLoop };
 
-/** The scene palette, from the --web-scene-* variables as the element sees them. */
-export function readPalette(el) {
-  const style = getComputedStyle(el);
-  const palette = {
-    mono: style.getPropertyValue('--qd-font-family-mono').trim() || 'monospace',
-  };
-  for (const key of KEYS) {
-    palette[key] = style.getPropertyValue(`--web-scene-${key}`).trim() || 'transparent';
-  }
-  return palette;
-}
-
-// Any CSS color as [r, g, b] (0 to 255), read back from a 1px canvas.
-const rgbCache = new Map();
-export function rgb(color) {
-  const cached = rgbCache.get(color);
-  if (cached) return cached;
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 1;
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  if (!ctx) return [0, 0, 0];
-  ctx.fillStyle = color;
-  ctx.fillRect(0, 0, 1, 1);
-  const [r = 0, g = 0, b = 0] = ctx.getImageData(0, 0, 1, 1).data;
-  const value = [r, g, b];
-  rgbCache.set(color, value);
-  return value;
-}
-
-/** A palette color with an alpha, for gradients. */
-export function alpha(color, a) {
-  const [r, g, b] = rgb(color);
-  return `rgb(${r} ${g} ${b} / ${a})`;
-}
-
-/**
- * Clears the frame and paints the scene's background. A wrapper can set --web-scene-bg: transparent to lay the
- * scene over another background.
- */
-export function clear(ctx, p, w, h) {
-  ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = p.bg;
-  ctx.fillRect(0, 0, w, h);
-}
+/** The website's palette: the --web-scene-* variables as the element sees them (the kit's scene.tsx readPalette). */
+export const readPalette = (el) => readDiagramPalette(el, '--web-scene-');
 
 /** Mono labels in canvas scenes: 12px, the smallest size on the type scale. */
 export function label(ctx, p, text, x, y, options = {}) {
@@ -124,99 +65,6 @@ export function chip(ctx, p, text, x, y, opacity = 1) {
 }
 
 /**
- * Runs a scene on a canvas: sizes it, watches the theme, the pointer and visibility, and calls loop.frame().
- * loop = { setup(size, palette, canvas), frame(t, pointer), animate }. Returns the cleanup.
- */
-export function runLoop(canvas, loop) {
-  const host = canvas.parentElement ?? canvas;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pointer = { x: 0, y: 0, inside: false, clicks: 0 };
-  const start = performance.now();
-  let ready = false;
-  let visible = false;
-  let raf = 0;
-
-  const draw = (now) => {
-    raf = 0;
-    if (!ready) return;
-    loop.frame(reduce ? 12 : (now - start) / 1000, pointer);
-    if (loop.animate && !reduce && visible && !document.hidden) raf = requestAnimationFrame(draw);
-  };
-  const request = () => {
-    if (!raf && visible) raf = requestAnimationFrame(draw);
-  };
-  let stopped = false;
-  const build = () => {
-    if (stopped) return;
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width < 1 || rect.height < 1) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
-    loop.setup({ width: rect.width, height: rect.height, dpr }, readPalette(canvas), canvas);
-    ready = true;
-    request();
-  };
-  const move = (event) => {
-    const rect = canvas.getBoundingClientRect();
-    pointer.x = event.clientX - rect.left;
-    pointer.y = event.clientY - rect.top;
-    pointer.inside = true;
-    request();
-  };
-  const leave = () => {
-    pointer.inside = false;
-    request();
-  };
-  const click = () => {
-    pointer.clicks += 1;
-    request();
-  };
-
-  const resize = new ResizeObserver(build);
-  const seen = new IntersectionObserver(([entry]) => {
-    visible = entry?.isIntersecting ?? false;
-    request();
-  });
-  const theme = new MutationObserver(build);
-  resize.observe(canvas);
-  seen.observe(canvas);
-  theme.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['data-theme', 'class'],
-  });
-  // The colors also come from the elements around the canvas: a diagram's family (data-diagram-tone) or a section's
-  // own theme. When one of those changes on an element holding this canvas, read them again (the kit's scene.tsx).
-  const around = new MutationObserver((records) => {
-    if (records.some((r) => r.target instanceof Element && r.target.contains(canvas))) build();
-  });
-  around.observe(document.body, {
-    attributes: true,
-    subtree: true,
-    attributeFilter: ['data-diagram-tone', 'data-theme', 'data-web-pattern-tone'],
-  });
-  host.addEventListener('pointermove', move);
-  host.addEventListener('pointerleave', leave);
-  host.addEventListener('click', click);
-  document.addEventListener('visibilitychange', request);
-  // Labels are drawn in Mona Sans Mono: draw again once the fonts are in.
-  document.fonts?.ready.then(build);
-
-  return () => {
-    stopped = true;
-    cancelAnimationFrame(raf);
-    resize.disconnect();
-    seen.disconnect();
-    theme.disconnect();
-    around.disconnect();
-    host.removeEventListener('pointermove', move);
-    host.removeEventListener('pointerleave', leave);
-    host.removeEventListener('click', click);
-    document.removeEventListener('visibilitychange', request);
-  };
-}
-
-/**
  * The decorative canvas a scene draws on, filling `host` (which must be positioned; scene.css does it for the
  * qd-* scene elements). Reuses the canvas already there, so a reconnected element keeps its WebGL context.
  */
@@ -232,27 +80,12 @@ export function sceneCanvas(host) {
 }
 
 /**
- * A 2D canvas scene (the kit's SceneCanvas). scene = { setup(size, palette, canvas) => state,
- * draw(ctx, state, t, pointer, size), animate? }. Returns the cleanup.
+ * A 2D canvas scene (the kit's SceneCanvas, which is the runtime's own SceneCanvas with the website's palette reader).
+ * scene = { setup(size, palette, canvas) => state, draw(ctx, state, t, pointer, size), animate? }. The canvas gets
+ * data-drawn once it has drawn (the runtime's mountScene). Returns the cleanup.
  */
 export function mountCanvasScene(canvas, scene) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return () => {};
-  let state = null;
-  let size = { width: 0, height: 0, dpr: 1 };
-  return runLoop(canvas, {
-    animate: scene.animate ?? true,
-    setup(next, palette, el) {
-      size = next;
-      // The canvas too, for a scene that reads the page around it (the Space pattern keeps its stars off the text).
-      state = scene.setup(next, palette, el);
-    },
-    frame(t, pointer) {
-      if (!state) return;
-      ctx.setTransform(size.dpr, 0, 0, size.dpr, 0, 0);
-      scene.draw(ctx, state, t, pointer, size);
-    },
-  });
+  return mountScene(canvas, scene, { read: readPalette });
 }
 
 const VERTEX = `#version 300 es
@@ -347,25 +180,29 @@ function mount(gl, canvas, fragment, colors) {
   const uDpr = at('u_dpr');
   let size = { width: 0, height: 0, dpr: 1 };
 
-  const stop = runLoop(canvas, {
-    animate: true,
-    setup(next, palette) {
-      size = next;
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      colors.forEach((key, i) => {
-        const [r, g, b] = rgb(palette[key]);
-        gl.uniform3f(at(`u_c${i}`), r / 255, g / 255, b / 255);
-      });
+  const stop = runLoop(
+    canvas,
+    {
+      animate: true,
+      setup(next, palette) {
+        size = next;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        colors.forEach((key, i) => {
+          const [r, g, b] = rgb(palette[key]);
+          gl.uniform3f(at(`u_c${i}`), r / 255, g / 255, b / 255);
+        });
+      },
+      frame(t, pointer) {
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform1f(uTime, t);
+        gl.uniform1f(uDpr, size.dpr);
+        if (pointer.inside) gl.uniform2f(uPointer, pointer.x * size.dpr, canvas.height - pointer.y * size.dpr);
+        else gl.uniform2f(uPointer, -1, -1);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      },
     },
-    frame(t, pointer) {
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, t);
-      gl.uniform1f(uDpr, size.dpr);
-      if (pointer.inside) gl.uniform2f(uPointer, pointer.x * size.dpr, canvas.height - pointer.y * size.dpr);
-      else gl.uniform2f(uPointer, -1, -1);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    },
-  });
+    readPalette,
+  );
   return () => {
     stop();
     if (!gl.isContextLost()) {

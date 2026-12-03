@@ -53,7 +53,7 @@
     <ol class="changelog__timeline">
       {{- range $i, $r := .items }}
       <li class="changelog__release">
-        <svg class="node web-hex web-hex-solid{{ if eq $i 0 }} web-hex-active{{ end }} changelog__node" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0.5 6.53,2.25 6.53,5.75 3.5,7.5 0.47,5.75 0.47,2.25" /></svg>
+        <svg class="node web-hex web-hex-solid web-hex-clear{{ if eq $i 0 }} web-hex-active{{ end }} changelog__node" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0.5 6.53,2.25 6.53,5.75 3.5,7.5 0.47,5.75 0.47,2.25" /></svg>
         <div class="changelog__when">
           {{ printf $version (htmlEscape $r.version) | safeHTML }}
           <time class="changelog__date" data-font="mono" datetime="{{ $r.date }}">{{ (time.AsTime $r.date).Format "Jan 2, 2006" }}</time>

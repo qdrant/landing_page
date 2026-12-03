@@ -8,8 +8,9 @@
   Params:
     page     Page    required
     text     string  required, the news
-    tag      string  optional, a short label before the text in an outline badge (a release number): the kit's
-                     "release" variant; without it, "plain"
+    tag      string  optional, a short mono label in an outline badge (a release number): the kit's "release"
+                     variant; without it, "plain". The version shows once (design lead, 2026-12-01): when the text
+                     names the tag ("Qdrant 1.20: ..."), the badge takes its place in the line; otherwise it leads it
     link     map     optional { label, href }: makes the whole bar a link, its label in the link color with an arrow
     surface  string  optional: "raised" (default, as the kit's) or "default"
 
@@ -23,9 +24,21 @@
 {{- $surface := .surface | default "raised" -}}
 {{- if not (in (slice "default" "raised") $surface) }}{{ errorf "marketing-26/announcement-bar: surface %q is not default or raised" $surface }}{{ end -}}
 
-{{- $content := "" -}}
-{{- with .tag }}{{ $content = partial "marketing-26/components/badge.html" (dict "label" .) }}{{ end -}}
-{{- $content = printf `%s<span class="announcement-bar__text">%s</span>` $content (htmlEscape .text) -}}
+{{- $content := htmlEscape .text -}}
+{{- with .tag }}
+  {{- $badge := partial "marketing-26/components/badge.html" (dict "label" .) -}}
+  {{- $parts := split $.text . -}}
+  {{- if gt (len $parts) 1 }}
+    {{- /* The first time the text names the tag, the badge stands there (the kit's text.indexOf(tag)). */ -}}
+    {{- $rest := delimit (after 1 $parts) . -}}
+    {{- $content = printf `%s<span class="announcement-bar__tag">%s</span>%s` (htmlEscape (index $parts 0)) $badge (htmlEscape $rest) -}}
+    {{- $content = printf `<span class="announcement-bar__text">%s</span>` $content -}}
+  {{- else }}
+    {{- $content = printf `%s<span class="announcement-bar__text">%s</span>` $badge $content -}}
+  {{- end }}
+{{- else }}
+  {{- $content = printf `<span class="announcement-bar__text">%s</span>` $content -}}
+{{- end -}}
 {{- with .link }}
   {{- $content = printf `%s<span class="announcement-bar__more">%s%s</span>` $content (htmlEscape .label) (partial "marketing-26/icon.html" (dict "name" "arrow-right" "size" 14 "class" "announcement-bar__arrow")) -}}
 {{- end -}}

@@ -10,3 +10,12 @@
   mask: var(--customer-logo) center / contain no-repeat;
   mask-mode: luminance;
 }
+/* The logo in its own colors (version "color"), at the mono version's height. */
+.customer-logo-color {
+  display: block;
+  flex-shrink: 0;
+  block-size: var(--customer-logo-height, 28px);
+  inline-size: auto;
+  max-inline-size: var(--customer-logo-max-width, none);
+  object-fit: contain;
+}

@@ -50,8 +50,9 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
   overflow-x: auto;
 
   @media (width >= 768px) {
-    margin-inline: calc(-1 * var(--qd-spacing-40));
-    padding-inline: var(--qd-spacing-40);
+    /* The section's side padding from md, 48px since 2026-12-01 (the kit's section.tsx). */
+    margin-inline: calc(-1 * var(--qd-spacing-48));
+    padding-inline: var(--qd-spacing-48);
   }
   @media (width >= 1024px) {
     flex-direction: column;

@@ -5,7 +5,8 @@
  *   open the collections; a row (click or Enter) opens its collection. Focus follows to the new screen.
  * - the graph: a point under the pointer grows, a line joins it to the open point, and a tooltip names it.
  * - copies the payload (the JSON as shown) and the vector, and says "Copied" for 1.5s.
- * - reports the height its screen needs (`qd-hug`) to the browser window around it.
+ * The window around it keeps its size whatever the screen shows (the kit's "A product screen keeps its size",
+ * 2026-12-01): a longer screen is cut and fades, a shorter one leaves room below.
  */
 class QdWebUi extends HTMLElement {
   connectedCallback() {
@@ -29,13 +30,6 @@ class QdWebUi extends HTMLElement {
     });
 
     this.setUpGraph();
-    this.observer = new ResizeObserver(() => this.hug());
-    for (const el of [this.header, ...this.screens]) if (el) this.observer.observe(el);
-    this.hug();
-  }
-
-  disconnectedCallback() {
-    this.observer?.disconnect();
   }
 
   go(screen, collection) {
@@ -54,14 +48,6 @@ class QdWebUi extends HTMLElement {
         ? target.querySelector('[data-go="collections"]')
         : target.querySelector(`tr[data-collection="${CSS.escape(from ?? '')}"]`) ?? target.querySelector('tr[data-go]');
     focus?.focus({ preventScroll: true });
-    this.hug();
-  }
-
-  hug() {
-    const screen = this.screens.find((el) => !el.hidden);
-    if (!screen) return;
-    const height = (this.header?.offsetHeight ?? 0) + screen.offsetHeight;
-    this.dispatchEvent(new CustomEvent('qd-hug', { bubbles: true, detail: { height } }));
   }
 
   setUpGraph() {

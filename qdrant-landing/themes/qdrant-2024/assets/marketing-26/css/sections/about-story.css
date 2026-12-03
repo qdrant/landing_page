@@ -102,8 +102,8 @@
     }
   }
 }
+/* At the reading measure, the 20px text's own (the kit's type.xl, 2026-12-01; 56rem before). */
 .about-story__statement {
-  max-inline-size: 56rem;
   color: var(--foreground);
   text-wrap: pretty;
 }

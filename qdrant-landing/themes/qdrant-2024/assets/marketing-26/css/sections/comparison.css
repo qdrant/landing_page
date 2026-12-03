@@ -98,6 +98,7 @@
   }
 }
 .comparison__label {
+  max-inline-size: none; /* a table cell, not running text (the kit's max-w-none, 2026-12-01) */
   padding: var(--qd-spacing-16) var(--qd-spacing-24) var(--qd-spacing-16) 0;
   vertical-align: top;
   color: var(--foreground);
@@ -105,6 +106,7 @@
   text-align: start;
 }
 .comparison__cell {
+  max-inline-size: none;
   padding: var(--qd-spacing-16);
   vertical-align: top;
 }

@@ -58,10 +58,10 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `components/logo.html` | The logo for the current theme |
 | `components/mono-image.html` | A one-color SVG in the text color |
 | `components/hubspot-form.html` | A HubSpot form in the design system's look |
-| `components/customer-logo.html` | A customer logo from the kit, mono by default, `balance` to size by area |
+| `components/customer-logo.html` | A customer logo from the kit, mono by default, `balance` to size by area, `version: color` for its color file (nothing when it has none) |
 | `components/copy-snippet.html` | One line to copy: a command (`language` colors it) or a prompt for `agents` |
 | `components/code-panel.html` | Code in a window frame, colored by the kit's tokenizer (`<qd-code>`) |
-| `components/search-field.html` | The kit's search field; opens the site's qdrant-page-search dialog, restyled as the design system's Command dialog (`js/search-field.js`) |
+| `components/search-field.html` | The kit's search field; opens the site's qdrant-page-search dialog, restyled as the design system's Command dialog (`js/search-field.js`); 40px tall |
 | `components/post-card.html` | A blog post (a Hugo page) as a card: `md`, `lg`, `row`; its old preview image (`lib/post-image.html`) |
 | `components/authors.html`, `components/avatar.html` | A post's authors with GitHub pictures (logins read from the kit's `web/content/authors.ts` by `lib/github-logins.html`); the design system's Avatar |
 | `components/pagination.html` | The design system's Pagination, for Hugo's `page/N/` URLs |
@@ -69,7 +69,7 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `icon.html` | A Lucide icon (`marketing-26-assets`) |
 | `lib/rails.html` | A section's rails and junctions |
 | `require-js.html` | Asks for a script module on this page |
-| `components/section-header.html` | The heading block: kicker with its node, title (h1 or h2), lead, actions; `stacked`, `split`, `action` |
+| `components/section-header.html` | The heading block: kicker with its node, title (h1 or h2), lead, actions; `stacked`, `split`, `action`; a left-aligned h2 block wraps at the reading measure (`--web-measure`), a centered one grows wider. The `.text-xl`, `.text-lead`, `.text-body`, `.text-small` classes stop at the measure too (`max-inline-size: none` for table cells and one-line rows) |
 | `components/arrow-link.html` | A text link whose chevron turns into an arrow |
 | `components/feature-points.html`, `lib/feature-point.html` | A feature's labeled points; one point with its icon tile |
 | `lib/visual.html` | Renders a `visual: { name, ... }` slot from `visuals/<name>.html` |
@@ -77,15 +77,15 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `patterns/depth-haze.html` | The approved card surface pattern (WebGL), for `cardPattern` |
 | `components/tabs.css` (`.tab`, `.tab-list` with `web-tray`, `.tab-bar`) | The website's one tab pill (the kit's `lib/tabs.ts`): every row of tabs or toggles uses it |
 | `lib/section-patterns.html` | A section's background patterns as its first layer (the kit's Section `pattern`); ported: `space` (`patterns/space.html`, `js/space.js`, the kit's file imported unmodified) |
-| `visuals/web-ui.html`, `lib/browser-window.html` | The Qdrant Web UI (`<qd-web-ui>`, `js/web-ui.js`) in the kit's plate browser window (`<qd-browser-window>`: scaled to fit, hugging the screen, faded when cut). A hand port of the kit's `product/web-ui` (React there), data in `data/marketing-26/web-ui.yaml`: update it by hand when the kit's product app changes. The kit's rule is that product screens are the whole app in a browser window |
+| `visuals/web-ui.html`, `lib/browser-window.html` | The Qdrant Web UI (`<qd-web-ui>`, `js/web-ui.js`) in the kit's glass browser window (`<qd-browser-window>`: the website tray's look, scaled to fit, keeping its size when a visitor clicks inside, faded at the bottom). Insets wrap their screen in `<qd-clean-cut>` (`js/clean-cut.js`, the kit's `clean-cut.ts`), so a cut edge never slices a control and fades into the frame. A hand port of the kit's `product/web-ui` (React there), data in `data/marketing-26/web-ui.yaml`: update it by hand when the kit's product app changes. The kit's rule is that product screens are the whole app in a browser window |
 | `visuals/deployment-options.html` | Where each deployment runs (the kit's DeploymentOptions, HTML in the scene's colors), ported by hand |
 | `visuals/console-app.html` | Cloud Console screens in the browser window (`<qd-console-app>`, `js/console-app.js`): `create-cluster` (settings and summary, with the kit's form rules) and `metrics` (charts drawn at build time, hover and keyboard readout). A hand port of the kit's `product/console`, data in `data/marketing-26/console.yaml`; links to other screens are inert. The older static `console-*.html` visuals still serve the Resilience preview |
 | `visuals/vector-planet.html` | The Home hero's planet (the kit's `VectorPlanet`, drawn by `js/diagrams.js`), sized to reach past its column from lg |
-| `patterns/pixel-drift.html` | The kit's Pixel drift (an exploration), filling a parent the caller positions; the bento's tall tile |
-| `sections/navbar.html`, `lib/navbar-panel.html`, `sections/footer.html` | Rendered by the baseof; data in `data/marketing-26/site.yaml`. The navbar takes `featured` (a release card in the first panel), `openMenu` (a menu open from the start, for previews), and `id` (an id prefix for a second navbar on a page); the catalog shows its variants as blocks |
-| `sections/hero.html` | `centered`, `split`; pills, note, trust, visual; `media: code` (a code panel filling the slot, the kit's Split with code) |
-| `sections/feature-grid.html` | `cards`, `cells`, `index` (heading held on the left, rows on the right); markers; wide cards with a side or centered visual; title links, several links; a `cover` across a card's top (a demo's diagram or a drawing) |
-| `sections/feature-rows.html` | Alternating rows with framed visuals and an optional card pattern |
+| `patterns/pixel-drift.html` | The kit's Pixel drift (an exploration), filling a parent the caller positions; `open` for the version without its own fade (the bento's tall tile) |
+| `sections/navbar.html`, `lib/navbar-panel.html`, `sections/footer.html` | Rendered by the baseof; data in `data/marketing-26/site.yaml`. The navbar takes `featured` (a release card in the first panel), `openMenu` (a menu open from the start, for previews), and `id` (an id prefix for a second navbar on a page); one bar (the kit dropped the minimal one), sticky below lg, with the phone menu a full-screen modal `<dialog>`; the catalog shows its variants as blocks |
+| `sections/hero.html` | `centered`, `split`, `wide` (title 60% beside text and actions 40% from xl, then the media across the container); pills, note, trust, visual; `media: code` (a code panel filling the slot, the kit's Split with code) |
+| `sections/feature-grid.html` | `cards`, `cells`, `index` (heading held on the left, rows on the right); markers (numbers 40px in `--web-number` in cards and cells); wide cards with a side or centered visual; title links, several links; a `cover` across a card's top (a demo's diagram or a drawing) |
+| `sections/feature-rows.html` | Alternating rows with framed visuals and an optional card pattern; titles in `heading-row` (one step under the H2), no numbers |
 | `sections/anchor-nav.html` | Sticky in-page tabs with scroll-spy (`js/anchor-nav.js`) |
 | `sections/comparison-table.html` | `plans`, `versus`, `matrix` |
 | `sections/with-without.html` | When to use a product and when not to: two plates of checks (teal) and x marks (orange), a note and an action under them. The kit's `diff` layout is a proposal, not ported |
@@ -94,9 +94,9 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `sections/case-studies.html` | `cards` (a customer logo instead of the name with `logo`), `featured` |
 | `sections/faq.html` | `narrow`, `split`, `categories` (tab pills per category, `js/tabs.js`), on `<details>` (`lib/faq-questions.html`) |
 | `sections/cta.html` | `centered`, `panel`, `band` |
-| `sections/logo-cloud.html` | `row`, `grid` |
+| `sections/logo-cloud.html` | `row`, `grid` (columns from the logo count, the last cell spans), `wall` (six across, own colors on hover), `marquee`; `label`, `intro` (an h2 in the h6 style), `action` above the logos |
 | `sections/stats.html` | `cells`, `cards` |
-| `sections/bento.html`, `lib/bento-cards.html` | `checklist` (the checklist tile beside captioned visual tiles); `cards`: 4 to 6 cards arranged by count on six columns, media on the large ones |
+| `sections/bento.html`, `lib/bento-cards.html` | `checklist` (the checklist tile beside captioned visual tiles); `cards`: 4 to 6 cards arranged by count on six columns, media on the large ones, a bare 20px icon beside each title |
 | `sections/testimonials.html` | `single`, `wall`, `metric` (quote beside its result in a hairline grid); `lead` is a kit proposal, not ported |
 | `sections/feature-tabs.html` | `vertical`, `top` (`js/tabs.js`); the kit dropped `window` (2026-11-30) |
 | `sections/article.html` | A blog post (the kit's Article): header, hero, the page's own content as Prose, sticky "On this page" (`js/contents.js`), share links, the author's bio |
@@ -104,7 +104,7 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `layouts/marketing-26/_shortcodes/code-snippet.html` | The `code-snippet` shortcode on marketing-26 pages: the documentation's snippet files, order, and deployment types, rendered through the code fence hook so they join into one tabbed plate; deployment type pills (`<qd-code-snippet>`). The Markdown output keeps `layouts/shortcodes/code-snippet.markdown.md` |
 | `layouts/marketing-26/_shortcodes/quote.html` | The `quote` shortcode on marketing-26 pages, as the kit's Prose quote |
 | `lib/preview-href.html` | On a preview page, a page's preview URL (so previews link to each other) |
-| `sections/steps.html` | `row`, `list` (heading sticks from lg), `cells` (hairline grid, large mono numbers), `pipeline` (plates joined through nodes); the last two are kit proposals |
+| `sections/steps.html` | `row`, `list` (heading sticks from lg), `cells` (hairline grid, large mono numbers in `--web-number`), `pipeline` (plates joined through filled nodes 8px clear of the line); the last two are kit proposals. Labels indigo, nodes on lines `web-hex-clear` |
 | `sections/group.html` | Sections kept in one element, so a sticky one (the anchor nav) sticks only while the group is on screen; its Markdown renders its children |
 | `components/code-tabs.html`, `visuals/code-tabs.html` | The same code in several forms, tab pills in the code panel's bar (the kit's `CodeTabs`) |
 | `sections/blog-grid.html` | The site's own posts from a content section, selected as the live blog selects them: `featured`, `grid` (paginated) |
@@ -242,7 +242,9 @@ ported:
 - `js/diagrams.js` imports the canvas diagrams
   (`web/visuals/diagrams/*.tsx`) and the vector planet, reads each one's scene
   out of its component (called with empty props), takes its `role="img"` and
-  label when it has one, and runs it on `js/lib/scene.js`.
+  label when it has one, and runs it on `js/lib/scene.js`, which runs on the
+  kit's framework-free `diagrams/runtime.ts` (the `@qdrant/diagrams` package,
+  resolved through `js/shims/diagrams-*.js` in `scripts.html`).
 - `js/drawings.js` imports the static SVG drawings (the Edge page's
   `web/visuals/diagrams/edge-*-card.tsx`): it calls the components and turns
   the `{ type, props }` tree the JSX shim returns into DOM (SVG namespace,
@@ -251,8 +253,8 @@ ported:
   those boxes by structure, so check it when a kit bump changes `CardSvg`.
 - `js/space.js` imports the Space pattern (`web/patterns/space.tsx`). Its scene
   reads the section around it, so `js/lib/scene.js` passes the canvas to
-  `setup`, as the kit's `scene.tsx` does; keep that engine in step with
-  `scene.tsx` on a kit bump (palette keys, observers, arguments).
+  `setup`, as the kit's `scene.tsx` does; keep `scene.js`'s hand-ported
+  parts (labels, chips, the shader) in step with `scene.tsx` on a kit bump.
 - `js/pixel-drift.js` imports `generativePattern`
   (`web/patterns/explorations/generative.tsx`). Only the look's settings are
   copied, from `explorations/index.ts`, because that file pulls in every

@@ -253,11 +253,15 @@
   & > figure:not([class]) > img,
   & > p:has(> img:only-child) > img {
     padding: 6px;
+    border: 1px solid var(--web-tray-edge); /* the kit's .web-tray: a quieter outer line (2026-12-01) */
     border-radius: calc(var(--radius-xl) + 6px);
     background: var(--web-tray);
   }
-  /* An image's caption, centered under it, as the kit's figures. */
+  /* An image's caption, centered under it at the reading measure, as the kit's figures (type.small with mx-auto,
+     2026-12-01). */
   & figure:not([class]) > figcaption {
+    max-inline-size: var(--web-measure);
+    margin-inline: auto;
     color: var(--muted-foreground);
     font-size: var(--qd-font-size-14);
     line-height: var(--qd-line-height-150);

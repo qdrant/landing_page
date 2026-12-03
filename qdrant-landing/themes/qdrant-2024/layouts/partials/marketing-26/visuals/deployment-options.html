@@ -3,8 +3,10 @@
   DeploymentOptions, web/visuals/diagrams/deployment-options.tsx, in its DiagramFrame: 552px wide, its height following
   its content). HTML in the scene's colors (--web-scene-*), so it follows the theme. Three columns, Managed, Hybrid and
   Private Cloud, over two bands, Qdrant Cloud and your infrastructure; Hybrid Cloud's outbound connection between them.
-  One image for assistive tech, with the kit's description. Ported by hand from the pinned kit: keep it in step on a
-  kit bump.
+  One image for assistive tech, with the kit's description. Qdrant itself (a band or a chip whose text starts with
+  "Qdrant") leads with the Qdrant brandmark in amaranth, and its band takes an amaranth line (the kit's isQdrant and
+  BrandMark, design lead, 2026-12-01; the mark is the kit's brand-assets/logo/qdrant-brandmark-white.svg, the file
+  its BrandMark's paths come from). Ported by hand from the pinned kit: keep it in step on a kit bump.
 
   Params:
     page  Page  required (unused; every visual receives it)
@@ -15,17 +17,20 @@
   (dict "name" "Hybrid Cloud" "cloud" (slice (dict "text" "Control plane" "kind" "control")) "yours" (slice (dict "text" "Data plane" "kind" "data")) "outbound" true)
   (dict "name" "Private Cloud" "cloud" (slice (dict "text" "No connection" "kind" "none")) "yours" (slice (dict "text" "Qdrant operator" "kind" "control") (dict "text" "Data plane" "kind" "data")))
 -}}
+{{- /* The kit's BrandMark name="qdrant" size={12}: 12px tall in the mark's 70 by 80 box. */ -}}
+{{- $mark := partial "marketing-26/components/mono-image.html" (dict "src" "brand-kit/brand-assets/logo/qdrant-brandmark-white.svg" "label" "Qdrant" "width" "10.5px" "height" "12px") -}}
+{{- $isQdrant := `(?i)^qdrant\b` -}}
 <div class="diagram deployment-options" style="--diagram-width: 552px; --diagram-aspect: auto" role="img" aria-label="{{ $description }}">
   <div class="deployment-options__inner" aria-hidden="true">
     <div class="deployment-options__names">
       {{- range $columns }}<span>{{ .name }}</span>{{ end }}
     </div>
-    <div class="deployment-options__band">
-      <span class="deployment-options__band-name">Qdrant Cloud</span>
+    <div class="deployment-options__band" data-qdrant>
+      <span class="deployment-options__band-name"><span class="deployment-options__mark">{{ $mark }}</span>Qdrant Cloud</span>
       <div class="deployment-options__grid">
         {{- range $columns }}
         <div class="deployment-options__column" data-align="end">
-          {{- range .cloud }}<span class="deployment-options__chip" data-kind="{{ .kind }}">{{ .text }}</span>{{ end }}
+          {{- range .cloud }}<span class="deployment-options__chip" data-kind="{{ .kind }}">{{ if findRE $isQdrant .text }}<span class="deployment-options__mark">{{ $mark }}</span>{{ end }}{{ .text }}</span>{{ end }}
         </div>
         {{- end }}
       </div>
@@ -45,7 +50,7 @@
       <div class="deployment-options__grid">
         {{- range $columns }}
         <div class="deployment-options__column">
-          {{- range .yours }}<span class="deployment-options__chip" data-kind="{{ .kind }}">{{ .text }}</span>{{ end }}
+          {{- range .yours }}<span class="deployment-options__chip" data-kind="{{ .kind }}">{{ if findRE $isQdrant .text }}<span class="deployment-options__mark">{{ $mark }}</span>{{ end }}{{ .text }}</span>{{ end }}
         </div>
         {{- end }}
       </div>

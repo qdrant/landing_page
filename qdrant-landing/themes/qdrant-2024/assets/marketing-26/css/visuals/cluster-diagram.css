@@ -117,8 +117,9 @@
   }
 }
 
-/* The request's lines to the three nodes, with a dot where each one lands: light violet on the outer nodes,
-   the accent on the middle one, which is down and whose line is gray (as drawn in the kit). */
+/* The request's lines to the three nodes, with a dot where each one lands: light violet on the outer nodes, a gray
+   dot on the middle one, which is down and whose line is gray (the kit's neutral-500: a status, never amaranth,
+   design lead 2026-12-01; the accent before). */
 .cluster-diagram__connectors {
   position: relative;
   inline-size: 100%;
@@ -176,6 +177,6 @@
   inline-size: calc(var(--spacing) * 2);
   block-size: calc(var(--spacing) * 2);
   border-radius: var(--qd-radius-full);
-  background: var(--primary);
+  background: var(--qd-color-neutral-500);
   translate: -50% 50%;
 }

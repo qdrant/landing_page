@@ -3,11 +3,17 @@
        scripts of the shortcodes on this page.
 
        The shims replace React and the kit's design-system utils with small stand-ins (js/shims/), so modules can
-       import the kit's canvas diagrams unmodified (js/diagrams.js). */ -}}
+       import the kit's canvas diagrams unmodified (js/diagrams.js). The kit's diagram package, @qdrant/diagrams (a
+       workspace package inside the kit, which npm doesn't link), resolves to its folder in the pinned kit, through one-line re-exports in js/shims/. */ -}}
 {{- $shims := dict
       "react" "marketing-26/js/shims/react.js"
       "react/jsx-runtime" "marketing-26/js/shims/jsx-runtime.js"
       "@qdrant/design-system/lib/utils" "marketing-26/js/shims/design-system-utils.js"
+      "@qdrant/diagrams/canvas" "marketing-26/js/shims/diagrams-canvas.js"
+      "@qdrant/diagrams/kit" "marketing-26/js/shims/diagrams-kit.js"
+      "@qdrant/diagrams/lib" "marketing-26/js/shims/diagrams-lib.js"
+      "@qdrant/diagrams/rand" "marketing-26/js/shims/diagrams-rand.js"
+      "@qdrant/diagrams/brandmark" "marketing-26/js/shims/diagrams-brandmark.js"
 -}}
 {{- range .Store.Get "marketing-26-js" | default slice }}
   {{- $opts := dict "format" "esm" "target" "es2022" "minify" (not hugo.IsServer) "sourceMap" (cond hugo.IsServer "linked" "none") "shims" $shims "JSX" "automatic" }}

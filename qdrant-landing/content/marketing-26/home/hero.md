@@ -2,9 +2,9 @@
 section: hero
 weight: 10
 layout: split
-# The kit's Space pattern behind it, and 96px above, 48px below from lg, so the logo grid shows above the fold.
+# The kit's Space pattern behind it, and 120px above, 80px below from lg, for more room around the hero.
 pattern: [space]
-aboveFold: true
+spacious: true
 title: High-Performance Vector Search at Scale
 description: Qdrant helps you build the AI retrieval you want. Ship high performance, full-feature vector search at any scale and with any deployment model.
 primary: { label: Start Free in Qdrant Cloud, href: "https://cloud.qdrant.io/signup" }

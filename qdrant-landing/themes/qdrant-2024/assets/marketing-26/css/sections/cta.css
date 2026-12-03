@@ -59,9 +59,11 @@
     justify-content: center;
   }
 }
+/* Centered, so the statement and its line grow wider than the reading measure for balance: up to 1024px and 768px
+   (the kit's cta.tsx, max-w-5xl and max-w-3xl, design lead, 2026-12-01). */
 .cta__statement {
-  max-inline-size: 56rem;
+  max-inline-size: 64rem;
 }
 .cta__description {
-  max-inline-size: 42rem;
+  max-inline-size: 48rem;
 }

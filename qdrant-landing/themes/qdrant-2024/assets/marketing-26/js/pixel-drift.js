@@ -1,10 +1,12 @@
 /**
  * <qd-pixel-drift>: the kit's Pixel drift surface pattern (partials/marketing-26/patterns/pixel-drift.html):
- * dithered hexagons along a 40° gradient, thinning out as they drift, fading out toward the bottom.
+ * dithered hexagons along a 40° gradient, thinning out as they drift, fading out toward the bottom. With the `open`
+ * attribute, the kit's open version (pixelDriftOpen, 2026-12-01): the same look without its own fade, for a tile whose
+ * text sits above it and which fades the pattern up into that text itself (the bento's checklist tile).
  *
  * The look is drawn by the kit's own code, imported unmodified: generativePattern
  * (qdrant-brand-kit web/patterns/explorations/generative.tsx) and its engine. Only the look's settings are copied,
- * from the "pixel-drift" entry in web/patterns/explorations/index.ts, because that file pulls in every exploration
+ * from pixelDriftLook in web/patterns/explorations/index.ts (shared by "pixel-drift" and pixelDriftOpen since 2026-12-01), because that file pulls in every exploration
  * the studio shows. Keep PARAMS in step with it when the kit is bumped.
  *
  * As in js/diagrams.js, React is the stand-in from js/shims/, so the pattern's Layer returns plain { type, props }
@@ -13,7 +15,7 @@
 import { generativePattern } from 'qdrant-brand-kit/web/patterns/explorations/generative.tsx';
 import { mountCanvasScene, sceneCanvas } from './lib/scene.js';
 
-// qdrant-brand-kit web/patterns/explorations/index.ts, id "pixel-drift".
+// qdrant-brand-kit web/patterns/explorations/index.ts, pixelDriftLook.params.
 const PARAMS = {
   layout: 'grid',
   cell: 10,
@@ -44,11 +46,15 @@ function findScene(node) {
   return findScene(node.props?.children);
 }
 
-const scene = findScene(generativePattern({ id: 'pixel-drift', name: 'Pixel drift', kind: 'surface', params: PARAMS }).Layer());
+const look = { id: 'pixel-drift', name: 'Pixel drift', kind: 'surface', params: PARAMS };
+const scene = findScene(generativePattern(look).Layer());
+// pixelDriftOpen: the same look with fade: false.
+const openScene = findScene(generativePattern({ ...look, id: 'pixel-drift-open', fade: false }).Layer());
 
 class QdPixelDrift extends HTMLElement {
   connectedCallback() {
-    if (scene) this.cleanup = mountCanvasScene(sceneCanvas(this), scene);
+    const chosen = this.hasAttribute('open') ? openScene : scene;
+    if (chosen) this.cleanup = mountCanvasScene(sceneCanvas(this), chosen);
   }
 
   disconnectedCallback() {

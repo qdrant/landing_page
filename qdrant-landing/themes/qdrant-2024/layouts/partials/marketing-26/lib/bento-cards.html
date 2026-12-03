@@ -1,6 +1,7 @@
 {{- /*
   bento-cards: the bento's cards layout (sections/bento.html, which documents the arrangements): 4, 5, or 6 cards on
-  six columns from lg, each an icon tile beside its title and a line of text, the large ones with media above.
+  six columns from lg, each an icon beside its title and a line of text, the large ones with media above. The icon is
+  bare, without a tile, in its color family, at the title's 20px (the kit's bento.tsx, design lead, 2026-12-01).
 
   Params: the bento's own (page, header, cards, tones?, id?, surface?).
 */ -}}
@@ -48,7 +49,7 @@
         {{- end }}
         <div class="bento__card-text">
           <div class="bento__card-title">
-            {{- with $card.icon }}{{ partial "marketing-26/components/icon-tile.html" (dict "icon" . "tone" $tone) }}{{ end }}
+            {{- with $card.icon }}<span class="bento__card-icon web-tone-{{ $tone }}">{{ partial "marketing-26/icon.html" (dict "name" . "size" 20) }}</span>{{ end }}
             <h3 class="heading-card">{{ $card.title }}</h3>
           </div>
           {{- with $card.text }}<p class="text-small">{{ . }}</p>{{ end }}

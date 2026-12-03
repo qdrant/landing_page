@@ -1,5 +1,5 @@
 /* The search field (partials/marketing-26/components/search-field.html), drawn as the kit's SearchField
-   (web/lib/search-field.tsx: the design system's InputGroup, h-12, on the card color), and the search dialog it
+   (web/lib/search-field.tsx: the design system's InputGroup on the card color), and the search dialog it
    opens: the qdrant-page-search widget's markup (#searchModal, .qdr-search*), restyled from scratch as the design
    system's Command dialog (design-system/components/ui/command.tsx and dialog.tsx). The widget's own stylesheet is
    not loaded. */
@@ -14,8 +14,9 @@
   align-items: center;
   gap: var(--qd-spacing-8);
   inline-size: 100%;
-  block-size: 48px;
-  padding-inline: var(--qd-spacing-8);
+  /* 40px tall, the icon 12px from the edge (the kit, design lead, 2026-12-01; 48px and 8px before). */
+  block-size: var(--qd-spacing-40);
+  padding-inline: var(--qd-spacing-12) var(--qd-spacing-8);
   border: 1px solid var(--qd-ui-input-border);
   border-radius: var(--qd-ui-input-radius);
   background: var(--card);

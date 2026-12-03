@@ -9,7 +9,28 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--qd-spacing-16);
+  gap: var(--qd-spacing-16) var(--qd-spacing-32);
+}
+/* The action on the right from md, above the logos in every layout (the kit, 2026-12-01). */
+.logo-cloud__action {
+  @media (width >= 768px) {
+    margin-inline-start: auto;
+  }
+}
+/* The label and the intro on the left, 8px apart. */
+.logo-cloud__heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}
+/* The intro: an h2 in the h6 style (the kit's type.h6, design lead, 2026-12-01). */
+.logo-cloud__intro {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: var(--qd-type-h6-size);
+  font-weight: var(--web-heading-weight, var(--qd-font-weight-semibold));
+  line-height: var(--qd-type-h6-line-height);
+  letter-spacing: var(--qd-type-h6-letter-spacing);
 }
 .logo-cloud__label {
   font-family: var(--qd-font-family-mono);
@@ -70,25 +91,31 @@
   place-items: center;
   block-size: 96px;
   padding-inline: var(--qd-spacing-24);
+  /* The last cell spans what its row has left, at each width (sections/logo-cloud.html). */
+  grid-column: span var(--span, 1);
+
+  @media (width >= 768px) {
+    grid-column: span var(--span-md, 1);
+  }
+  @media (width >= 1024px) {
+    grid-column: span var(--span-lg, 1);
+  }
 
   &:hover .logo-mark {
     color: var(--foreground);
   }
 }
-.logo-cloud__link,
-.logo-cloud__action {
+.logo-cloud__link {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
+  padding-inline: var(--qd-spacing-24);
 
   &:focus-visible {
     outline: none;
     box-shadow: inset 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
   }
-}
-.logo-cloud__link {
-  padding-inline: var(--qd-spacing-24);
 }
 .logo-cloud__glow,
 .logo-cloud__arrow {
@@ -116,25 +143,70 @@
   display: grid;
   place-items: center;
 }
-/* The action is the grid's last cell: the label centered, its arrow kept with the last word. */
-.logo-cloud__action {
-  padding-inline: var(--qd-spacing-16);
-  color: var(--muted-foreground);
-  font-size: var(--qd-font-size-14);
-  line-height: 1.25rem; /* the kit's text-sm sets it */
-  text-align: center;
-  text-wrap: balance;
-  transition: color 150ms;
 
-  &:hover {
-    color: var(--foreground);
+/* wall: a denser hairline grid, two across on phones, three from sm, six from lg; each logo in the muted color turns
+   to its own colors on hover, crossfading over 300ms (the kit's logo-cloud.tsx, kept 2026-12-01). The colors by
+   theme are kit-bridge.css's --logo-wall-* tokens: white on dark (the kit's "light" version), the color file on light
+   where the logo has one, near-black where it has none. */
+.logo-cloud__wall {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @media (width >= 640px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
-.logo-cloud__action-end {
-  white-space: nowrap;
+.logo-cloud__wall-cell {
+  display: grid;
+  place-items: center;
+  block-size: 96px;
+  padding-inline: 20px;
+
+  & .logo-mark {
+    transition: color 300ms, opacity 300ms;
+  }
+  &:hover .logo-mark {
+    color: var(--logo-wall-hover);
+  }
+  &[data-color]:hover .logo-mark {
+    opacity: calc(1 - var(--logo-wall-color));
+  }
+  &[data-color]:hover .logo-cloud__color-layer {
+    opacity: var(--logo-wall-color);
+  }
 }
-.logo-cloud__action-icon {
-  display: inline;
-  margin-inline-start: var(--qd-spacing-4);
-  vertical-align: -3px;
+.logo-cloud__wall-logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.logo-cloud__color-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 300ms;
+  pointer-events: none;
+}
+.logo-cloud__color {
+  --customer-logo-max-width: 8rem;
+}
+
+/* marquee: one row that drifts left, 60s a lap, still on hover and for reduced motion, faded at both ends, reaching
+   the rails (web.css .web-marquee and .web-marquee-track draw the motion; kept 2026-12-01). */
+.logo-cloud__marquee {
+  overflow: hidden;
+}
+.logo-cloud__track {
+  display: flex;
+  inline-size: max-content;
+  align-items: center;
+
+  & > li {
+    flex-shrink: 0;
+    padding-inline: var(--qd-spacing-32);
+  }
 }
