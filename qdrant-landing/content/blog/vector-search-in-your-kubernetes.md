@@ -60,7 +60,7 @@ Your team adds the nodes, and every database job Qdrant runs depends on somethin
 | Operator and Agent | Clears their updates with its change board | Applies updates on its own schedule and keeps them applied |
 | Qdrant versions | Starts each version update | Runs a rolling restart that keeps replicated multi-node clusters serving |
 | Scaling | Adds nodes and disk | Scales clusters onto them and rebalances shards |
-| Backups | Provides the VolumeSnapshotClass and plans recovery from losing the cluster or its region | Runs the schedule, and restores in place or into a new cluster |
+| Backups | Sets up volume snapshots and plans recovery from losing the cluster or its region | Runs the schedule, and restores in place or into a new cluster |
 | Monitoring | Monitors Kubernetes and alerts on the Operator's and Agent's metrics | Emails fixed alerts to the account owner |
 | Availability | Sets the availability target and meets it | Provides 24x7 support on Premium; its uptime SLA covers Managed Cloud |
 
