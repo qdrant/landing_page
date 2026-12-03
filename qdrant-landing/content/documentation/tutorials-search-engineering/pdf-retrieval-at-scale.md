@@ -1,6 +1,6 @@
 ---
 title: Multivector Document Retrieval
-nav_title: "Document Retrieval"
+nav_title: "Multivector PDF Retrieval"
 aliases:
   - /documentation/tutorials/pdf-retrieval-at-scale/
   - /documentation/advanced-tutorials/pdf-retrieval-at-scale/

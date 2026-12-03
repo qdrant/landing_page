@@ -1,6 +1,6 @@
 ---
 title: Secure a Self-Hosted Qdrant Instance
-nav_title: "Secure Self-Hosted"
+nav_title: "Secure Self-Hosted Qdrant"
 short_description: "Harden a self-hosted Qdrant deployment with TLS, an Admin API key, a Read-Only key, and Granular Access Control."
 description: "Tutorial: secure a self-hosted Qdrant instance step by step: enable TLS, set up an Admin API key, restrict consumers with a Read-Only key, and issue collection-scoped JWT tokens."
 weight: 45

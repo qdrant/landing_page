@@ -1,6 +1,6 @@
 ---
 title: Hybrid Search with Reranking
-nav_title: "Hybrid Reranking"
+nav_title: "Reranking Hybrid Search"
 short_description: "Combine dense embeddings, BM25 full-text search, and late-interaction embeddings in Qdrant to build hybrid search with reranking for high-precision results."
 description: "Step-by-step tutorial: build hybrid search in Qdrant combining dense, BM25, and late-interaction reranking for higher precision on large corpora."
 weight: 60

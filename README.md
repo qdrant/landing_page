@@ -261,8 +261,12 @@ title: Here goes the title of the page #required
 weight: 10 # This is the order of the page in the sidebar. The lower the number, the higher the page will be in the sidebar.
 canonicalUrl: https://qdrant.io/documentation/ # Optional. This is the canonical URL of the page.
 hideInSidebar: true # Optional. If true, the page will not be shown in the sidebar. It can be used in regular documentation pages and in documentation section pages (_index.md).
+nav_title: Short label # Optional. Replaces the title in the sidebar only. The H1, the tab title, and the examples library keep `title`.
+nav_parent: first-part # Optional. The file name of a page in the same section. Nests this page under it, for the parts of a series.
 ---
 ```
+
+`nav_parent` supports one level of nesting, and the parent must be a visible page of the same section, not a reference stub or another child. The build fails when it names a page that doesn't qualify. The parent's own link opens its page, so make the first part of a series the parent. Pages nested under a subsection (a folder with its own `_index.md`) ignore `nav_parent`.
 
 ### Product and version tags
 
