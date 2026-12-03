@@ -88,7 +88,7 @@ Pass this checklist and Qdrant starts with the disks, headroom, and network it n
 
 These steps take the review from questions to sign-off:
 
-1. Share the table of data that stays and data that's sent, the hosts, and the agent's scope with your security team. Ask us how long Qdrant keeps telemetry.
+1. Share the section on what Qdrant sees and changes with your security team. Ask us how long Qdrant keeps telemetry.
 2. Go through the checklist with your platform team.
 3. Size the first cluster with [Capacity Planning](/documentation/capacity-planning/), then run the [setup](/documentation/hybrid-cloud/hybrid-cloud-setup/).
 
