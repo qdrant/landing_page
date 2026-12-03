@@ -584,7 +584,7 @@ clients:
     company_size: 51-200
     location: Latin America
     use_cases: ["RAG", "Patent and legal research", "Semantic search"]
-    title: "How Webdox Outgrew Its First Vector Search Setup and Moved Its Contract AI to Qdrant Cloud"
+    title: "How Webdox Scaled Its Contract AI with Qdrant Cloud"
     blog_path: /blog/case-study-webdox
     logo:
       src: /img/customers-case-studies-logo/webdox.svg
