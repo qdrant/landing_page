@@ -7,7 +7,7 @@ weight: 27
 
 # Troubleshooting Qdrant Private Cloud
 
-Private Cloud has no Console that shows the state of your clusters, and Qdrant cannot see your environment. You diagnose with `kubectl` and your own logs and metrics. Some problems come from the Kubernetes layer, which you operate, and some from the database. See [Shared Responsibility](/documentation/deployment-options/#shared-responsibility-in-qdrant-cloud) for who owns what.
+Private Cloud has no Console that shows the state of your clusters, and Qdrant cannot see your environment. You diagnose with `kubectl` and your own logs and metrics. Some problems come from the Kubernetes layer, which you operate, and some from the database. See [Shared Responsibility](/documentation/deployment-options/shared-responsibility/) for who owns what.
 
 ## Collect Information First
 
