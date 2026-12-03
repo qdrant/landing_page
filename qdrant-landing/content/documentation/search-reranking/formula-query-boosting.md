@@ -31,7 +31,7 @@ Writing a formula might just take you a few minutes, but choosing its weights ta
 
 We used [WANDS](https://github.com/wayfair/wands), Wayfair's product search dataset, which has 42,994 products and 480 queries with human relevance labels (Exact, Partial, Irrelevant). Search ran on Qdrant Cloud 1.20.2 with `mxbai-embed-large-v1` dense vectors, SPLADE sparse vectors, and reciprocal rank fusion (RRF). WANDS includes review counts and ratings but no price, stock, or dates, so we generated those three signals with a fixed seed.
 
-We measure relevance with nDCG@10, a score from 0 to 1 that rises when the products humans labeled best appear near the top of the 10 results. Without any boost, nDCG@10 is about 0.70 on our data. The [`qdrant-labs/formula-query-boosting-bench` repository](https://github.com/qdrant-labs/formula-query-boosting-bench) contains all the code and raw results.
+We measure relevance with nDCG@10, a score from 0 to 1 that rises when the products humans labeled best appear near the top of the 10 results. Without any boost, nDCG@10 is about 0.70 over all 480 queries. Two experiments use only a subset of the queries, so their baselines differ: the price filter experiment uses the 379 queries with at least one Exact product, because only those queries have a price range, and starts at about 0.73. The personalization and candidate pool experiments use the 293 to 316 queries that have a favorite attribute to match, and start at about 0.74. The [`qdrant-labs/formula-query-boosting-bench` repository](https://github.com/qdrant-labs/formula-query-boosting-bench) contains all the code and raw results.
 
 ## A Practical Example
 
@@ -71,13 +71,13 @@ def search(
     ).points
 ```
 
-The final score of each candidate is its similarity score plus a popularity term (which derives from the payload field `pop_norm`, holding a popularity value between 0 and 1). The `defaults` parameter gives products without a `pop_norm` value a fallback of 0.0, so a missing field cannot silently break the score. The [documentation](/documentation/search/search-relevance/#score-boosting) lists every expression that a formula can use, including conditions, decay functions, and geo distance.
+The final score of each candidate is its similarity score plus a popularity term (which derives from the payload field `pop_norm`, holding a popularity value between 0 and 1). The `defaults` parameter gives products without a `pop_norm` value a fallback of 0.0. Without it, Qdrant returns an error for the whole query as soon as one candidate has no `pop_norm` value. The [documentation](/documentation/search/search-relevance/#score-boosting) lists every expression that a formula can use, including conditions, decay functions, and geo distance.
 
 But what is `SPREAD`? Let's take a look at how we derive it from the data in the next section.
 
-## Don't Leave Your Weights Unscaled
+## Scale Each Weight to Your Score Spread
 
-A formula adds numbers to `$score`, so a boost only has an effect when it is comparable to the gaps between scores. Those gaps depend on the retrieval method: across our 480 queries, the cosine scores of a dense-only search have a gap of about 0.12 between the first to the hundredth candidat, while, with RRF (using `k=2`, Qdrant's default), the score gap over the same ranks is about 0.64.
+A formula adds numbers to `$score`, so a boost only has an effect when it is comparable to the gaps between scores. Those gaps depend on the retrieval method: across our 480 queries, the cosine scores of a dense-only search have a gap of about 0.12 between the first to the hundredth candidate, while, with RRF (using `k=2`, Qdrant's default), the score gap over the same ranks is about 0.64.
 
 Let's consider a popularity boost with a raw weight of 0.2: on the dense-only search, a weight of 0.2 exceeds the entire gap between rank 1 and rank 100, so a very popular product can jump past every other candidate, even if irrelevant. On the hybrid search, the same weight of 0.2 only moves products that were already close together. The results confirm this: with the raw weight, nDCG on the dense-only search fell from 0.70 to 0.65 at a weight of 0.2, while nDCG on the hybrid search barely changed.
 
@@ -131,7 +131,7 @@ capped_popularity: models.MinExpression = models.MinExpression(
 
 A cap has no effect at normal weights, because a normalized signal never reaches it, and a cap matters only at extreme weights. With a multiplier of 2, the uncapped boost filled 32% of the top 10 slots with the 5% most popular products (they fill 3.5% without a boost), and nDCG dropped to 0.57. With the cap, the 5% most popular products filled 17% of the slots, and nDCG was 0.61. The cap improves both numbers, but a cap mainly protects against signals that can spike, such as raw view counts, and a large weight stays risky with a cap in place. The `min` expression requires Qdrant 1.19.1 or later.
 
-## Hard Filters, Soft Boosts
+## Filter Hard Rules and Boost Shopper Preferences
 
 A constraint can work as a filter, which removes non-matching products from the results, or as a boost, which keeps every product and ranks matching products higher. A filter fits constraints where showing a violating product is a mistake, and a boost fits constraints where a violating product is merely less welcome.
 
@@ -161,11 +161,13 @@ The following chart shows what are the consequences of each choice. A filter gua
 
 {{< chart id="formula-boosting/filter-vs-boost-share" caption="The share of the top 10 that satisfies the constraint, for a boost by weight multiplier and for a filter, which has no weight and stays at 100%." >}}
 
-Of course, as for everything in computer science, we have tradeoffs: strictness costs recall. A filter lowers relevance for a price range, and the cost stays the same at every multiplier because a filter has no weight. A boost costs almost nothing at small multipliers, and its cost grows with the multiplier. Stock follows the same pattern on a much smaller scale, because availability has nothing to do with the meaning of a query.
+The cost of a filter grows with the share of the top 10 that it removes, so the selectivity of the constraint predicts the cost. Only 43% of the top 10 products fell inside our price range, and the price filter lowered nDCG by 0.16, about three times the cost of the worst price boost. The stock filter removed the 15% of the top 10 that were out of stock and lowered nDCG by 0.01. In the runs where prices and stock are unrelated to the relevance labels, the difference between the two filters comes from how many products each one removes. A boost costs almost nothing at small multipliers, and its cost grows with the multiplier.
 
 {{< chart id="formula-boosting/filter-vs-boost" caption="Change in nDCG@10 for a boost, by weight multiplier, and for a filter, which has no weight and stays flat. Both the price range and the stock status are unrelated to relevance in this data." >}}
 
 Start a boost at a multiplier of 0.2 and raise the multiplier only while relevance holds. In the chart of relevance cost, the boost lines stay near zero at small multipliers and drop at large ones.
+
+The price result needs one caveat: WANDS has no prices, so its relevance labels were written without any shopper budget in mind. A filter is penalized for removing products that the labels rate as relevant, even though a shopper with a budget would not consider products outside the range relevant. The measured cost of the price filter therefore likely overstates the cost for real shoppers, and a test with your own labels or an A/B test shows what a price filter costs on your catalog.
 
 It is also important to note that a filter has a failure mode that a boost lacks: a narrow filter can leave fewer candidates than a results page needs. In our run, the price filter returned fewer than 10 products for 52 of 379 queries. In production settings, you should try your most selective filter on real queries and count the results: if they're not enough to fill a page and you can allow for some looseness, you should consider using boosts instead.
 
@@ -185,13 +187,25 @@ def shippable_prefetch(dense_vector: list[float], country: str) -> models.Prefet
     )
 ```
 
-## Good Relevance Signal, Good Boost
+## Boost Signals That Predict Relevance
 
 ### Personalization
 
 Price and stock are facts about a product, while personalization and freshness are more of bets: boosting the shopper's favorite color or boosting recently added products assumes that the shopper wants those products. 
 
 For personalization, we boosted products that share the shopper's favorite attribute, such as color or material. We generated shopper profiles at three strengths: unrelated to the query's relevant products, half of the profiles related, and all profiles related. The formula and the weights stayed the same in all three runs.
+
+The boost multiplies a condition on the product's attributes by a weight, so products that carry the shopper's favorite attribute receive the boost and other products do not:
+
+```python
+def favorite_attribute_boost(
+    favorite_attribute: str, multiplier: float
+) -> models.MultExpression:
+    has_favorite_attribute = models.FieldCondition(
+        key="attrs", match=models.MatchValue(value=favorite_attribute)
+    )
+    return models.MultExpression(mult=[multiplier * SPREAD, has_favorite_attribute])
+```
 
 {{< chart id="formula-boosting/signal-quality" caption="Change in nDCG@10 when boosting the shopper's favorite attribute, by weight multiplier. An unrelated signal only lowers relevance, and a closely related signal raises relevance at every weight." >}}
 
@@ -201,7 +215,27 @@ The business metric rose in all three cases while relevance did not. The share o
 
 ### Freshness
 
-A freshness boost gives the largest bonus to products added today and shrinks that bonus as products age. The fade length sets how fast the bonus shrinks: a short fade rewards only the newest products, while a long fade spreads the bonus over products added in the last several months.
+A freshness boost gives the largest bonus to products added today and shrinks that bonus as products age. We used an exponential decay on the `created_at` field, and its `scale` parameter is the fade length: the number of days of age at which the bonus drops to half (`midpoint` of 0.5). A short `scale` rewards only the newest products, while a long `scale` spreads the bonus over products added in the last several months.
+
+The following function builds the boost. For datetime fields, `scale` is given in seconds, so the function converts the fade length from days:
+
+```python
+from datetime import datetime, timezone
+
+
+def freshness_boost(multiplier: float, fade_days: int) -> models.MultExpression:
+    recency = models.ExpDecayExpression(
+        exp_decay=models.DecayParamsExpression(
+            x=models.DatetimeKeyExpression(datetime_key="created_at"),
+            target=models.DatetimeExpression(
+                datetime=datetime.now(timezone.utc).isoformat()
+            ),
+            scale=fade_days * 24 * 60 * 60,
+            midpoint=0.5,
+        )
+    )
+    return models.MultExpression(mult=[multiplier * SPREAD, recency])
+```
 
 In our data, new products were more likely to be relevant, and a freshness boost still improved relevance only slightly. The boost did fill the top 10 with more new products, so it changes which products shoppers see more than it improves the match with their query. A long fade is the safer choice when you raise the weight, because the chart shows that long fades lose less relevance than short fades.
 
@@ -209,13 +243,13 @@ In our data, new products were more likely to be relevant, and a freshness boost
 
 Keep personalization and freshness boosts at a multiplier of 0.2 or lower until your own data shows that the signal predicts relevance, and measure relevance before raising the multiplier further.
 
-## More Candidates ≠ Better Results
+## A Pool of 100 Candidates Is Enough
 
 A formula reorders only the candidates that the prefetch returns. We ran the same boost, with a multiplier of 0.2, over pools of 50, 100, 200, and 500 candidates. nDCG changed by less than 0.003, and the share of matching products in the top 10 changed by less than 0.01. At modest weights, a boost reorders products that were already close in score, so a product that retrieval ranks 300th has little-to-no chance of reaching the top 10.
 
 {{< chart id="formula-boosting/candidate-pool" caption="nDCG@10 and the share of the top 10 that matches the shopper, for pools of 50 to 500 candidates at a multiplier of 0.2. Both lines stay flat as the pool grows, for an unrelated and for a closely related profile signal." >}}
 
-Two consequences follow: a pool of 100 candidates is enough for a top 10 at the recommended weights, and a bigger pool does not repair a boost that performs badly. When an important product never appears, check retrieval and filters before the formula, and see the [candidate depth guide](/documentation/search-tuning/candidate-depth/) for choosing how many candidates to fetch. You also have to keep in mind that a larger pool of candidates means increased latency, so you should measure that before changing the size of the pool.
+Two consequences follow: from 50 candidates up, a bigger pool barely moves the top 10, so a pool of 100 candidates is enough at the recommended weights, and a bigger pool does not repair a boost that performs badly. When an important product never appears, check retrieval and filters before the formula, and see the [candidate depth guide](/documentation/search-tuning/candidate-depth/) for choosing how many candidates to fetch. You also have to keep in mind that a larger pool of candidates means increased latency, so you should measure that before changing the size of the pool.
 
 ## What to Ship
 
@@ -225,7 +259,7 @@ For a marketplace, we would start with these steps:
 2. Measure the spread of the candidate scores on a sample of real queries, and write each weight as a multiplier times that spread.
 3. Start every soft boost at a multiplier between 0.1 and 0.2, and cap any signal that can spike.
 4. Use filters only for what must hold, and put them in the prefetches.
-5. Index the payload fields the formula reads, and evaluate with your own relevance labels and/or an A/B test before raising a multiplier past 0.2.
+5. Index the payload fields the formula reads, using a float index for `pop_norm` and the other numeric fields, because the formula reads each field for every candidate and Qdrant reads indexed fields faster. Then evaluate with your own relevance labels and/or an A/B test before raising a multiplier past 0.2.
 
 Keep in mind that our benchmark ran on a small-to-medium-size dataset, with 480 queries and synthetic prices, shopper profiles and dates that we could modify to experiment with relevance signals: real data are most likely messier and more difficult to cleanly correlate with relevance, so we encourage you to run your own benchmarks.
 
@@ -233,4 +267,4 @@ Keep in mind that our benchmark ran on a small-to-medium-size dataset, with 480 
 
 To try the weights on your own catalog, run the [benchmark code](https://github.com/qdrant-labs/formula-query-boosting-bench) against any Qdrant Cloud cluster. The [relevance documentation](/documentation/search/search-relevance/) covers every expression, and the post on [decay functions](/blog/decay-functions/) goes deeper on freshness and distance boosts.
 
-After the formula is tuned, test a reranker against your best first stage before paying for one, using the guide [When Is a Reranker Worth It?](/documentation/search-tuning/when-a-reranker-is-worth-it/). If the products you want never reach the candidate pool, revisit [candidate depth](/documentation/search-tuning/candidate-depth/).
+The post [Rethink Reranking](/blog/rethink-reranking/) places formula queries among the other reranking approaches in this series. After the formula is tuned, test a reranker against your best first stage before paying for one, using the guide [When Is a Reranker Worth It?](/documentation/search-tuning/when-a-reranker-is-worth-it/). If the products you want never reach the candidate pool, revisit [candidate depth](/documentation/search-tuning/candidate-depth/).
