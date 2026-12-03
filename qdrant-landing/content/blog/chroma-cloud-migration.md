@@ -71,9 +71,9 @@ Re-embedding has a cost you can estimate up front: one embedding call per docume
 
 ### Bring Your AI Engine Knowledge from Chroma Cloud to Qdrant in the Plugin Settings
 
-[AI Engine](https://wordpress.org/plugins/ai-engine/) is the WordPress AI plugin by Jordy Meow, with more than 90,000 active installs on WordPress.org. It builds the re-embed route into its own settings, so a site owner switches their knowledge base to Qdrant from the plugin. AI Engine stores each knowledge entry's text in WordPress, so it re-embeds that text into Qdrant with the embedding model your site already uses. When you create a new knowledge environment, AI Engine marks Qdrant as its **Recommended cloud**.
+[AI Engine](https://wordpress.org/plugins/ai-engine/) is the WordPress AI plugin by Jordy Meow, used on more than 100,000 WordPress sites across its free and Pro versions. It builds the re-embed route into its own settings, so a site owner switches their knowledge base to Qdrant from the plugin. AI Engine stores each knowledge entry's text in WordPress, so it re-embeds that text into Qdrant with the embedding model your site already uses. When you create a new knowledge environment, AI Engine marks Qdrant as its **Recommended cloud**.
 
-1. Update the plugin. Chroma Cloud environments show a closing notice with a **Move this environment** button.
+1. Update AI Engine to version 3.9.8 or later, so that when you move the environment, it also switches its automatic sync to Qdrant. Chroma Cloud environments show a closing notice with a **Move this environment** button.
 2. [Create a free Qdrant Cloud cluster](https://cloud.qdrant.io/signup?utm_source=qdrant-blog&utm_medium=blog&utm_campaign=chroma-cloud-migration) and copy its Cluster URL and an API key. AI Engine creates the collection on its first write.
 3. In AI Engine, open **Settings → Knowledge**, select the Chroma Cloud environment, and click **Move this environment**.
 4. Choose Qdrant as the destination, paste the API key and Cluster URL, and keep **Then use it everywhere** selected so your chatbots, sync, and search switch to Qdrant when the move finishes.
