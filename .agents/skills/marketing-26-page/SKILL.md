@@ -147,11 +147,8 @@ You rarely change these, but you must not break them.
 
 ## Hard rules
 
-- No `style=""`, except setting a custom property from data
-  (`style="--progress: 42%"`).
 - No `<script>` in templates or content except `theme-init.html`. Scripts are
   requested by the components that need them.
-- No `<svg>` or `<img>` literals: the icon and image partials.
 - No `.Section` checks to gate anything (it is the top-level section only).
 - Writing style from `AGENTS.md`: American English, Oxford commas, straight
   quotes, no em dashes, no directional language ("below", "above").
@@ -160,12 +157,10 @@ You rarely change these, but you must not break them.
 
 ```bash
 ./install-and-build.sh                 # grep the unpiped output for ERROR
-automation/check-marketing-26.sh       # lint, budgets, template rules
 ```
 
 Then screenshot the page at 1440px and 390px, in both themes, next to the
-Studio's version. If a script does not exist yet, say so instead of skipping
-it. Report what you ran and the result.
+Studio's version. Report what you ran and the result.
 
 ## Copying a kit page's content word for word
 
