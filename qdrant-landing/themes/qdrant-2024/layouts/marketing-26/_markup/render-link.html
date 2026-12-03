@@ -1,0 +1,8 @@
+{{- /* A link in a marketing-26 page's Markdown (a blog post's text): a link to another site opens in a new tab and says
+       so to screen readers (partials/marketing-26/lib/external-link.html); one on qdrant.tech stays in the tab. Like the
+       site's hook (layouts/_default/_markup/render-link.html), external links keep rel="nofollow". The note is not in
+       the link's text, as it is in templates: rendered Markdown also goes to the RSS feeds, where our CSS doesn't hide
+       it, and to auto summaries. The link points aria-describedby at the shell's one hidden note (shell-start.html). */ -}}
+{{- $ext := partial "marketing-26/lib/external-link.html" .Destination -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $ext.external }} target="_blank" rel="noopener nofollow" aria-describedby="new-tab-note"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* */ -}}

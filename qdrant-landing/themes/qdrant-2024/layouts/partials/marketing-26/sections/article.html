@@ -67,7 +67,7 @@
           <p><strong>{{ .name }}</strong>{{ with .role }} | {{ . }}{{ end }}</p>
           <p>{{ .bio }}</p>
           {{- if or .linkedin .x }}
-          <p>{{ with .linkedin }}<a href="{{ . }}" target="_blank" rel="noopener nofollow">LinkedIn</a>{{ end }}{{ if and .linkedin .x }} | {{ end }}{{ with .x }}<a href="{{ . }}" target="_blank" rel="noopener nofollow">X</a>{{ end }}</p>
+          <p>{{ with .linkedin }}<a href="{{ . }}" target="_blank" rel="noopener nofollow">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>{{ end }}{{ if and .linkedin .x }} | {{ end }}{{ with .x }}<a href="{{ . }}" target="_blank" rel="noopener nofollow">X<span class="visually-hidden"> (opens in a new tab)</span></a>{{ end }}</p>
           {{- end }}
           {{- end }}
         </div>

@@ -33,7 +33,7 @@
       {{- with .help }}
       <p class="text-lead not-found__help">
         {{- range . }}
-          {{- if reflect.IsMap . }}<a class="web-link" href="{{ .href }}">{{ .label }}</a>{{ else }}{{ . }}{{ end }}
+          {{- if reflect.IsMap . }}<a class="web-link" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>{{ .label }}{{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>{{ else }}{{ . }}{{ end }}
         {{- end -}}
       </p>
       {{- end }}

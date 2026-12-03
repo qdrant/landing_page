@@ -124,9 +124,10 @@ mounts its CSS and SVGs under `assets/brand-kit/` and Lucide icons under
 project's own folders are listed there too. The catalog at
 `/marketing-26/catalog/` is built only on request, with
 `HUGO_PARAMS_CATALOG=true hugo serve`, and never in production. The pages on
-the new design are previewed at `/marketing-26/<name>/` in every build but
-production, each a folder in `content/marketing-26/` with one file per section,
-until they move to their real URLs.
+the new design (home, the blog and its posts, cloud, resilience,
+qdrant-vector-database, hybrid-cloud, private-cloud, edge, serverless) are at
+their real URLs, each a folder in `content/` with one file per section; the
+home page's and the blog's section files are in `content/page-sections/`.
 Read the `marketing-26-*` skills before changing anything in it.
 
 ## Every page has two outputs

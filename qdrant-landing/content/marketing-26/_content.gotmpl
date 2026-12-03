@@ -1,14 +1,10 @@
 {{- /* The marketing-26 catalog, every component and section in every variant, for building and visual checks
-       (layouts/marketing-26/catalog/single.html), and the blog's posts on the new design. Built only when asked for,
-       with the `catalog` site param:
+       (layouts/marketing-26/catalog/single.html). Built only when asked for, with the `catalog` site param:
 
          HUGO_PARAMS_CATALOG=true hugo serve
 
        (Hugo reads HUGO_PARAMS_* environment variables as site params.) Never in production, even with the param
-       set. Not listed anywhere, not in the sitemap, noindex; the catalog has no Markdown output.
-
-       The preview pages themselves are content files, one folder per page (content/marketing-26/<name>/), built in
-       every environment but production (the cascade in config.toml). */ -}}
+       set. Not listed anywhere, not in the sitemap, noindex; the catalog has no Markdown output. */ -}}
 {{- if and .Site.Params.catalog (not hugo.IsProduction) }}
   {{- .AddPage (dict
       "path" "catalog"
@@ -20,39 +16,4 @@
       "build" (dict "list" "never" "render" "always")
       "params" (dict "noindex" true "sitemapExclude" true)
   ) }}
-
-  {{- /* Every published blog post on the new design, at /marketing-26/blog/<slug>/, the post's URL under the
-         preview. Each one is built from the post's own file, read here (other pages are not available to a content
-         adapter yet): its front matter for the page's params and its Markdown, shortcodes and all, as the page's
-         content, so it renders through this design and its shortcodes' assets load. The text is the post's,
-         unchanged. The page shows it with the `article` section (layouts/partials/marketing-26/sections/article.html). */}}
-  {{- range os.ReadDir "content/blog" }}
-    {{- if or .IsDir (not (strings.HasSuffix .Name ".md")) (eq .Name "_index.md") }}{{ continue }}{{ end }}
-    {{- $file := printf "content/blog/%s" .Name }}
-    {{- $parts := findRESubmatch `(?s)\A---\s*\n(.*?)\n---\s*\n(.*)\z` (os.ReadFile $file) 1 }}
-    {{- if not $parts }}{{ errorf "marketing-26/_content.gotmpl: %s has no YAML front matter" $file }}{{ end }}
-    {{- $fm := transform.Unmarshal (dict "format" "yaml") (index $parts 0 1) }}
-    {{- if $fm.draft }}{{ continue }}{{ end }}
-    {{- $slug := $fm.slug | default (strings.TrimSuffix ".md" .Name) }}
-    {{- $params := merge $fm (dict
-        "noindex" true
-        "sitemapExclude" true
-        "source" (printf "/blog/%s" (strings.TrimSuffix ".md" .Name))
-        "sections" (slice (dict "section" "article"))
-    ) }}
-    {{- $dates := dict "date" (time.AsTime $fm.date) }}
-    {{- with $fm.lastmod }}{{ $dates = merge $dates (dict "lastmod" (time.AsTime .)) }}{{ end }}
-    {{- $.AddPage (dict
-        "path" (printf "blog/%s" $slug)
-        "kind" "page"
-        "title" $fm.title
-        "type" "marketing-26/blog-post"
-        "dates" $dates
-        "outputs" (slice "html" "markdown")
-        "sitemap" (dict "disable" true)
-        "build" (dict "list" "never" "render" "always")
-        "params" $params
-        "content" (dict "mediaType" "text/markdown" "value" (index $parts 0 2))
-    ) }}
-  {{- end }}
 {{- end }}

@@ -45,7 +45,7 @@ Under `qdrant-landing/themes/qdrant-2024/` unless the path says otherwise:
 | Markdown output | `qdrant-landing/layouts/marketing-26/single.markdown.md` and `list.markdown.md`, through `qdrant-landing/layouts/partials/markdown-page/marketing-26.md`, with one partial per section in `qdrant-landing/layouts/partials/marketing-26/markdown/<name>.md` |
 | Navbar and footer data | `qdrant-landing/data/marketing-26/site.yaml` |
 | Catalog | `layouts/marketing-26/catalog/single.html`, at `/marketing-26/catalog/`, built only with `HUGO_PARAMS_CATALOG=true hugo serve`, never in production (`qdrant-landing/content/marketing-26/_content.gotmpl`) |
-| Preview pages | Every new page is built first at `/marketing-26/<name>/`, in every build but production (the `cascade` in `qdrant-landing/config.toml` keeps them out of production and out of listings), as the folder `qdrant-landing/content/marketing-26/<name>/`: see step 3. They are `noindex` and outside the sitemap. So far `home`, `resilience`, `blog`, `qdrant-vector-database` (the kit's Vector Search Engine page), `cloud` (Managed Cloud), `hybrid-cloud`, `private-cloud`, `edge`, and `serverless`. With the catalog (`HUGO_PARAMS_CATALOG=true`), `_content.gotmpl` also adds every published blog post at `/marketing-26/blog/<slug>/`, built from the post's own file (its front matter as params, its Markdown as the page's content), since a content adapter cannot read other pages. The real URLs keep the old design until all new pages move there together, in one change: each folder then replaces the old page's folder at the real URL |
+| Pages | The pages on this design are at their real URLs, each a folder `qdrant-landing/content/<name>/`: an `_index.md` and one front-matter-only file per section (see step 3). So far the home page (`content/_index.md`), `/blog/` and every post (the blog's cascade gives each post the `article` section, type `marketing-26/blog-post`; their Markdown output stays the old blog's, `layouts/marketing-26/blog-post/single.markdown.md`), `/cloud/`, `/resilience/`, `/qdrant-vector-database/`, `/hybrid-cloud/`, `/private-cloud/`, `/edge/`, and `/serverless/`. A page whose folder holds other pages (the home page, at the site's root, and the blog, with its posts) keeps its section files in `content/page-sections/<page>/`, named by its `sectionsFrom` |
 
 ## Steps
 
@@ -67,7 +67,7 @@ Under `qdrant-landing/themes/qdrant-2024/` unless the path says otherwise:
    folder with an `_index.md` and one front-matter-only `.md` per section,
    named by its role (`hero.md`, `demos.md`, `faq.md`), never by the section
    type, since a page can use one section several times. Parameter names
-   follow the kit's props. `_index.md` (copy the rest from a preview page's):
+   follow the kit's props. `_index.md` (copy the rest from an existing page's):
 
    ```yaml
    ---
@@ -172,8 +172,8 @@ it. Report what you ran and the result.
 A long page's copy is safest generated, not retyped: copy the kit's `web/content/<page>.ts` (and the shared files it
 draws from, such as `conversion.ts` or `platform.ts`) to a temporary folder, import them with Node (24+ strips the
 types, but not under `node_modules`), write the exports as JSON, and turn that into the page's section files in
-`content/marketing-26/<name>/`, converting the kit's PascalCase icon names to Lucide's kebab case. Say in the
-`_index.md` comment which kit files it came from. `content/marketing-26/cloud/` was made this way.
+`content/<name>/`, converting the kit's PascalCase icon names to Lucide's kebab case. Say in the
+`_index.md` comment which kit files it came from. `content/cloud/` was made this way.
 
 **Ask before changing content that is already in the repository.** The pages' Markdown is the site's content once
 it exists: people edit it, and it can differ from the kit on purpose. So:

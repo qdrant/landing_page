@@ -55,7 +55,7 @@
       {{- range $i, $item := .items }}
         {{- $tone := $item.tone | default (cond (eq $tones "mixed") (index $toneList (mod $i (len $toneList))) $tones) }}
         {{- $title := $item.title | htmlEscape }}
-        {{- with $item.href }}{{ $title = printf `<a class="web-link-quiet" href="%s">%s</a>` (htmlEscape .) $title }}{{ end }}
+        {{- with $item.href }}{{ $ext := partial "marketing-26/lib/external-link.html" . }}{{ $title = printf `<a class="web-link-quiet" href="%s"%s>%s%s</a>` (htmlEscape .) (string $ext.attrs) $title (string $ext.note) }}{{ end }}
       <li class="feature-grid__index-row"{{ with $item.id }} id="{{ . }}"{{ end }}>
         <div class="feature-grid__index-title">
           {{- if and (eq $marker "icon") $item.icon }}
@@ -99,7 +99,7 @@
         {{- end }}
         {{- /* A title that links itself, quiet until hovered (the kit's web-link-quiet). */}}
         {{- $title := $item.title | htmlEscape }}
-        {{- with $item.href }}{{ $title = printf `<a class="web-link-quiet" href="%s">%s</a>` (htmlEscape .) $title }}{{ end }}
+        {{- with $item.href }}{{ $ext := partial "marketing-26/lib/external-link.html" . }}{{ $title = printf `<a class="web-link-quiet" href="%s"%s>%s%s</a>` (htmlEscape .) (string $ext.attrs) $title (string $ext.note) }}{{ end }}
         {{- $visual := partial "marketing-26/lib/visual.html" (dict "page" $page "visual" $item.visual) }}
         {{- $placement := $item.visualPlacement | default "side" }}
       <li class="feature-grid__item{{ if eq $appearance "cards" }} card web-plate web-plate-simple{{ end }}"

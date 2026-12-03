@@ -40,9 +40,12 @@
 {{- $label := cond $iconOnly "" (printf "<span>%s</span>" (htmlEscape .label)) -}}
 {{- $content := cond (.iconEnd | default false) (printf "%s%s" $label $icon) (printf "%s%s" $icon $label) -}}
 {{- $class := printf "button%s" (cond (isset . "class") (printf " %s" .class) "") -}}
+{{- /* A link to another site opens in a new tab and says so (lib/external-link.html). */ -}}
+{{- $ext := partial "marketing-26/lib/external-link.html" (.href | default "") -}}
+{{- if and $ext.external (not $iconOnly) }}{{ $content = printf "%s%s" $content $ext.note }}{{ end -}}
 {{- if eq $tag "a" -}}
-<a class="{{ $class }}" data-variant="{{ $variant }}" data-size="{{ $size }}" href="{{ .href }}"
-  {{- if $iconOnly }} aria-label="{{ .label }}"{{ end }}
+<a class="{{ $class }}" data-variant="{{ $variant }}" data-size="{{ $size }}" href="{{ .href }}"{{ $ext.attrs }}
+  {{- if $iconOnly }} aria-label="{{ .label }}{{ $ext.label }}"{{ end }}
   {{- range $k, $v := .attrs }} {{ printf "%s=%q" $k (string $v) | safeHTMLAttr }}{{ end }}>{{ $content | safeHTML }}</a>
 {{- else -}}
 <button class="{{ $class }}" data-variant="{{ $variant }}" data-size="{{ $size }}" type="{{ $type }}"

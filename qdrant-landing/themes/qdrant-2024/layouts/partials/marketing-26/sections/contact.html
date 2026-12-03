@@ -36,7 +36,7 @@
           {{- with $o.icon }}{{ partial "marketing-26/components/icon-tile.html" (dict "icon" . "index" $i) }}{{ end }}
           <div class="contact__option-text">
             <h2 class="heading-card">{{ $o.title }}</h2>
-            <p class="text-small">{{ with $o.text }}{{ . }} {{ end }}<a class="web-link contact__link" href="{{ $o.link.href }}">{{ $o.link.label }}</a></p>
+            <p class="text-small">{{ with $o.text }}{{ . }} {{ end }}<a class="web-link contact__link" href="{{ $o.link.href }}"{{ (partial "marketing-26/lib/external-link.html" $o.link.href).attrs }}>{{ $o.link.label }}{{ (partial "marketing-26/lib/external-link.html" $o.link.href).note }}</a></p>
           </div>
         </li>
         {{- end }}

@@ -8,21 +8,10 @@
        Front matter it reads:
          navbar: { sticky: bool }                            optional
          footer: { variant: full | minimal }                 optional
-         journeyTracking: bool   optional, Segment click, scroll, and section-view tracking (js/cjp-tracking.js) */ -}}
-{{- if .Params.journeyTracking }}{{ partial "marketing-26/require-js.html" (dict "page" . "name" "cjp-tracking") }}{{ end -}}
-{{- $navbar := .Params.navbar | default dict -}}
-{{- $footer := .Params.footer | default dict -}}
-<!doctype html>
-<html lang="en" data-web data-context="marketing">
-  {{ partial "marketing-26/head.html" . }}
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    {{ partial "marketing-26/sections/navbar.html" (dict "page" . "sticky" ($navbar.sticky | default false)) }}
-    <main id="main" class="page-main" tabindex="-1">
+         journeyTracking: bool   optional, Segment click, scroll, and section-view tracking (js/cjp-tracking.js)
+
+       The shell itself is in partials/marketing-26/shell-start.html and shell-end.html, shared with the home page
+       (layouts/index.html). */ -}}
+{{ partial "marketing-26/shell-start.html" . }}
       {{ block "main" . }}{{ end }}
-    </main>
-    {{ partial "marketing-26/sections/footer.html" (dict "page" . "variant" ($footer.variant | default "full")) }}
-    {{ partial "common/analytics/body.html" . }}
-    {{ partial "marketing-26/scripts.html" . }}
-  </body>
-</html>
+{{ partial "marketing-26/shell-end.html" . -}}

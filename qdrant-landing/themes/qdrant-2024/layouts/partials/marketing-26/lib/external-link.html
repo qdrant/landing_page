@@ -1,0 +1,27 @@
+{{- /*
+  external-link: whether a link leaves qdrant.tech, and what that link then needs. An external link opens in a new
+  tab, without giving the new page a handle on this one (rel="noopener"), and says so to screen readers: the note is
+  visually hidden text for the end of the link's text (WCAG G201). A link to another host is external (GitHub,
+  cloud.qdrant.io, qdrant.to); a path, an anchor, or an absolute link to qdrant.tech is not.
+
+  Params: the link's href (string)
+  Returns: map of { external (bool), attrs (HTMLAttr: ` target="_blank" rel="noopener"` or ""), note (HTML: the
+    hidden " (opens in a new tab)" or ""), label (" (opens in a new tab)" or "", for an aria-label) }
+
+  Example:
+    {{- $ext := partial "marketing-26/lib/external-link.html" .href }}
+    <a href="{{ .href }}"{{ $ext.attrs }}>{{ .label }}{{ $ext.note }}</a>
+*/ -}}
+{{- $href := string . -}}
+{{- $external := false -}}
+{{- if findRE `^(?i)(https?:)?//` $href }}
+  {{- $host := lower (urls.Parse (cond (hasPrefix $href "//") (printf "https:%s" $href) $href)).Hostname -}}
+  {{- $external = not (in (slice "qdrant.tech" "www.qdrant.tech") $host) -}}
+{{- end -}}
+{{- $label := cond $external " (opens in a new tab)" "" -}}
+{{- return dict
+    "external" $external
+    "attrs" (cond $external ` target="_blank" rel="noopener"` "" | safeHTMLAttr)
+    "note" (cond $external (printf `<span class="visually-hidden">%s</span>` $label) "" | safeHTML)
+    "label" $label
+-}}

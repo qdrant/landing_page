@@ -1,0 +1,14 @@
+{{- /* The marketing-26 page shell up to the start of <main>: see layouts/marketing-26/baseof.html, which puts the page's
+       "main" block between this and shell-end.html, and layouts/index.html (the home page, which can't take a
+       marketing-26 type). Params: the Page. */ -}}
+{{- if .Params.journeyTracking }}{{ partial "marketing-26/require-js.html" (dict "page" . "name" "cjp-tracking") }}{{ end -}}
+{{- $navbar := .Params.navbar | default dict -}}
+<!doctype html>
+<html lang="en" data-web data-context="marketing">
+  {{ partial "marketing-26/head.html" . }}
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {{- /* What a link from the page's Markdown to another site describes itself with (_markup/render-link.html). */}}
+    <span id="new-tab-note" hidden>Opens in a new tab</span>
+    {{ partial "marketing-26/sections/navbar.html" (dict "page" . "sticky" ($navbar.sticky | default false)) }}
+    <main id="main" class="page-main" tabindex="-1">

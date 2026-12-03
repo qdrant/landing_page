@@ -76,7 +76,7 @@
           <ul class="integrations-directory__cards">
             {{- range $list }}
             <li class="integrations-directory__item" data-category="{{ .category }}" data-search="{{ lower (printf "%s %s %s" .name (.text | default "") .category) }}">
-              <a class="integrations-directory__card web-plate" href="{{ .href }}">
+              <a class="integrations-directory__card web-plate" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
                 <span class="integrations-directory__card-head">
                   {{ printf `<%s class="heading-card integrations-directory__name">%s</%s>` $cardLevel (htmlEscape .name) $cardLevel | safeHTML }}
                   <span class="integrations-directory__category">{{ .category }}</span>
@@ -84,7 +84,7 @@
                 {{- with .text }}
                 <span class="text-small integrations-directory__text">{{ . }}</span>
                 {{- end }}
-              </a>
+              {{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>
             </li>
             {{- end }}
           </ul>

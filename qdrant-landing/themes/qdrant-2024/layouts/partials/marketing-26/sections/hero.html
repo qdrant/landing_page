@@ -69,7 +69,7 @@
         </ul>
         {{- end }}
         {{- with .note }}
-        <p class="hero__note">{{ .text }}{{ with .link }} <a class="web-link hero__note-link" href="{{ .href }}">{{ .label }}</a>{{ end }}{{ with .after }} {{ . }}{{ end }}</p>
+        <p class="hero__note">{{ .text }}{{ with .link }} <a class="web-link hero__note-link" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>{{ .label }}{{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>{{ end }}{{ with .after }} {{ . }}{{ end }}</p>
         {{- end }}
       </div>
 
