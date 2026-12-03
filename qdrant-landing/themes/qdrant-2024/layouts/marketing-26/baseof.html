@@ -6,7 +6,9 @@
        paint; the page is all one theme.
 
        Front matter it reads:
-         navbar: { sticky: bool }                            optional
+         announcement: { text, tag?, link? }                 optional, the announcement bar above the navbar
+                                                             (partials/marketing-26/sections/announcement-bar.html)
+         navbar: { sticky: bool, featured: map }             optional; featured as the navbar partial's
          footer: { variant: full | minimal }                 optional
          journeyTracking: bool   optional, Segment click, scroll, and section-view tracking (js/cjp-tracking.js)
 

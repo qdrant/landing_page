@@ -10,5 +10,8 @@
     <a class="skip-link" href="#main">Skip to content</a>
     {{- /* What a link from the page's Markdown to another site describes itself with (_markup/render-link.html). */}}
     <span id="new-tab-note" hidden>Opens in a new tab</span>
-    {{ partial "marketing-26/sections/navbar.html" (dict "page" . "sticky" ($navbar.sticky | default false)) }}
+    {{- with .Params.announcement }}
+    {{ partial "marketing-26/sections/announcement-bar.html" (merge . (dict "page" $)) }}
+    {{- end }}
+    {{ partial "marketing-26/sections/navbar.html" (dict "page" . "sticky" ($navbar.sticky | default false) "featured" $navbar.featured) }}
     <main id="main" class="page-main" tabindex="-1">
