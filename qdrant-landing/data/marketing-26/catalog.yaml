@@ -5,8 +5,8 @@
 # new kit section shows up the same way after a kit bump.
 #
 # An example is one of:
-#   from:   a section as a preview page uses it: { page: <page>/<section file>, section: <name> }, the file
-#           content/marketing-26/<page>/<section file>.md, optionally `with:` params merged over it (the section name
+#   from:   a section as a page uses it: { page: <page>/<section file>, section: <name> }, the file
+#           content/<page>/<section file>.md (the home page's and the blog's are in page-sections/), optionally `with:` params merged over it (the section name
 #           is checked, so a file that changes to another section fails the build)
 #   entry:  a section entry, in the same shape as a section file's front matter (placeholder copy is allowed here and
 #           nowhere else)
@@ -46,7 +46,7 @@ sections:
 
   hero:
     home:
-      from: { page: home/hero, section: hero }
+      from: { page: page-sections/home/hero, section: hero }
     product:
       from: { page: resilience/hero, section: hero }
     more:
@@ -169,7 +169,7 @@ sections:
           - { name: Deutsche Telekom, logo: telekom }
 
     grid:
-      from: { page: home/customers, section: logo-cloud }
+      from: { page: page-sections/home/customers, section: logo-cloud }
     # wall and marquee (kept 2026-12-01): the kit's wall selection and intro (web/content/sections.ts, customers.wall,
     # customers.intro), word for word. The kit notes that the names without a published case study (Canva, Roche,
     # Discord, ServiceNow, Zscaler) need product marketing's approval before a page ships them.
@@ -206,7 +206,7 @@ sections:
 
   feature-grid:
     cards:
-      from: { page: home/deployment, section: feature-grid }
+      from: { page: page-sections/home/deployment, section: feature-grid }
     cells:
       from: { page: resilience/how-it-works, section: feature-grid }
     index:
@@ -264,7 +264,7 @@ sections:
 
   feature-rows:
     alternating:
-      from: { page: home/why-qdrant, section: feature-rows }
+      from: { page: page-sections/home/why-qdrant, section: feature-rows }
     media-left:
       entry:
         section: feature-rows
@@ -288,7 +288,7 @@ sections:
 
   bento:
     checklist:
-      from: { page: home/tooling, section: bento }
+      from: { page: page-sections/home/tooling, section: bento }
     # bento: the kit's cards variants (web/registry/bento.ts), copy from web/content/sections.ts (Cloud's composable
     # search). The media slots show the kit's placeholder, as in the kit. Each has its own id, so the three titles' ids
     # stay unique on the catalog page.
@@ -340,9 +340,9 @@ sections:
 
   feature-tabs:
     vertical:
-      from: { page: home/performance, section: feature-tabs }
+      from: { page: page-sections/home/performance, section: feature-tabs }
     top:
-      from: { page: home/solutions, section: feature-tabs }
+      from: { page: page-sections/home/solutions, section: feature-tabs }
 
   # The kit's registry examples, with the Hybrid Cloud page's steps.
   steps:
@@ -388,11 +388,11 @@ sections:
           - { value: "100+", label: employees }
 
     results:
-      from: { page: home/use-cases, section: stats }
+      from: { page: page-sections/home/use-cases, section: stats }
 
   testimonials:
     single:
-      from: { page: home/testimonial, section: testimonials }
+      from: { page: page-sections/home/testimonial, section: testimonials }
     wall:
       entry:
         section: testimonials
@@ -1549,9 +1549,9 @@ sections:
 
   blog-grid:
     featured:
-      from: { page: blog/featured, section: blog-grid }
+      from: { page: page-sections/blog/featured, section: blog-grid }
     grid:
-      from: { page: blog/posts, section: blog-grid }
+      from: { page: page-sections/blog/posts, section: blog-grid }
       with: { paginate: false, limit: 3 }
 
   resource-cards:

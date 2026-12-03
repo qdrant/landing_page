@@ -48,7 +48,7 @@
         {{- if not .href }}{{ errorf "marketing-26/resource-cards: %q needs an href" .title }}{{ end }}
         {{- $kind := index $kinds .type | default (dict "icon" "file" "tone" "indigo") }}
       <li class="resource-cards__item">
-        <a class="resource-cards__card web-plate" href="{{ .href }}">
+        <a class="resource-cards__card web-plate" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
           {{- if eq $layout "grid" }}
           <span class="resource-cards__top">
             {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $kind.icon "tone" $kind.tone "size" "sm") }}
@@ -70,7 +70,7 @@
           {{ partial "marketing-26/lib/resource-cards-facts.html" . }}
           {{- partial "marketing-26/icon.html" (dict "name" "chevron-right" "size" 16 "class" "resource-cards__chevron") }}
           {{- end }}
-        </a>
+        {{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>
       </li>
       {{- end }}
     </ul>

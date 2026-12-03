@@ -19,7 +19,8 @@
   </blockquote>
   {{- if $name }}
   <figcaption class="quote-block__cite">
-    {{- with $nameURL }}<a href="{{ . }}">{{ $name }}</a>{{ else }}{{ $name }}{{ end -}}
+    {{- /* In content, so the new-tab note is the shell's (see _markup/render-link.html), not text in the link. */}}
+    {{- with $nameURL }}{{ $ext := partial "marketing-26/lib/external-link.html" . }}<a href="{{ . }}"{{ $ext.attrs }}{{ if $ext.external }} aria-describedby="new-tab-note"{{ end }}>{{ $name }}</a>{{ else }}{{ $name }}{{ end -}}
     {{- with $detail }}, {{ delimit . ", " }}{{ end -}}
   </figcaption>
   {{- end }}

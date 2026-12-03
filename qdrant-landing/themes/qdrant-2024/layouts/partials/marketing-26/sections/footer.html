@@ -30,7 +30,7 @@
         <ul class="footer__social">
           {{- range $data.social }}
           <li>
-            <a class="footer__social-link" href="{{ .href }}" aria-label="{{ .name }}">
+            <a class="footer__social-link" href="{{ .href }}" aria-label="{{ .name }}{{ (partial "marketing-26/lib/external-link.html" .href).label }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
               {{- partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/social/%s.svg" .file) "label" .name "width" .width "height" .height) -}}
             </a>
           </li>
@@ -43,7 +43,7 @@
           <p class="footer__heading">{{ .title }}</p>
           <ul class="footer__links">
             {{- range .links }}
-            <li><a class="footer__link" href="{{ .href }}">{{ .label }}</a></li>
+            <li><a class="footer__link" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>{{ .label }}{{ (partial "marketing-26/lib/external-link.html" .href).note }}</a></li>
             {{- end }}
           </ul>
         </div>

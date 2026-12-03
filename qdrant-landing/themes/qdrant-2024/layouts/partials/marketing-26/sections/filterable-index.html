@@ -100,14 +100,14 @@
         {{- range $items }}
           {{- if not .href }}{{ errorf "marketing-26/filterable-index: %q needs an href" .name }}{{ end }}
         <li class="filterable-index__item" data-search="{{ lower (printf "%s %s" .name .title) }}" data-facets="{{ jsonify (.facets | default dict) }}">
-          <a class="filterable-index__card web-plate" href="{{ .href }}">
+          <a class="filterable-index__card web-plate" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
             <span class="filterable-index__name">{{ .name }}</span>
             <h3 class="heading-card filterable-index__title">{{ .title }}</h3>
             <span class="text-xsmall filterable-index__meta">
               {{- with index (.facets | default dict) "industry" }}<span class="filterable-index__facet">{{ index . 0 }}</span>{{ end }}
               {{- with .meta }}<span class="filterable-index__meta-end">{{ . }}</span>{{ end -}}
             </span>
-          </a>
+          {{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>
         </li>
         {{- end }}
       </ul>

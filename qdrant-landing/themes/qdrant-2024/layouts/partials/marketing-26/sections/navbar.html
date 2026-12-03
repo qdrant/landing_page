@@ -66,7 +66,7 @@
           </li>
             {{- else }}
           <li class="navbar__item">
-            <a class="navbar__trigger" href="{{ $menu.href }}"{{ if eq $menu.href $.page.RelPermalink }} aria-current="page"{{ end }}>{{ $menu.label }}</a>
+            <a class="navbar__trigger" href="{{ $menu.href }}"{{ (partial "marketing-26/lib/external-link.html" $menu.href).attrs }}{{ if eq $menu.href $.page.RelPermalink }} aria-current="page"{{ end }}>{{ $menu.label }}{{ (partial "marketing-26/lib/external-link.html" $menu.href).note }}</a>
           </li>
             {{- end }}
           {{- end }}
@@ -126,10 +126,10 @@
                 {{- if $isHome }}
                 <div class="navbar__sheet-highlight">
                   <div class="navbar__highlight web-plate web-plate-simple">
-                    <a class="navbar__highlight-link" href="{{ $highlight.href }}">
+                    <a class="navbar__highlight-link" href="{{ $highlight.href }}"{{ (partial "marketing-26/lib/external-link.html" $highlight.href).attrs }}>
                       {{- $highlight.label -}}
                       {{- partial "marketing-26/icon.html" (dict "name" "arrow-up-right" "size" 14 "class" "web-icon-text navbar__highlight-icon" "stroke" 2.75) -}}
-                    </a>
+                    {{ (partial "marketing-26/lib/external-link.html" $highlight.href).note }}</a>
                   </div>
                 </div>
                 {{- end }}
@@ -138,7 +138,7 @@
                   <li>
                     {{- if $group.feature }}
                     {{- /* A feature group's item as on desktop, smaller: its tile, its label, and its description. */}}
-                    <a class="navbar__sheet-feature" href="{{ $item.href }}">
+                    <a class="navbar__sheet-feature" href="{{ $item.href }}"{{ (partial "marketing-26/lib/external-link.html" $item.href).attrs }}>
                       {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon "index" $i "size" "md") -}}
                       <span class="navbar__sheet-feature-text">
                         <span class="navbar__sheet-feature-label">
@@ -147,13 +147,13 @@
                         </span>
                         {{- with $item.description }}<span class="navbar__sheet-feature-description">{{ . }}</span>{{ end -}}
                       </span>
-                    </a>
+                    {{ (partial "marketing-26/lib/external-link.html" $item.href).note }}</a>
                     {{- else }}
-                    <a class="navbar__sheet-link" href="{{ $item.href }}">
+                    <a class="navbar__sheet-link" href="{{ $item.href }}"{{ (partial "marketing-26/lib/external-link.html" $item.href).attrs }}>
                       {{- partial "marketing-26/icon.html" (dict "name" $item.icon "size" 18 "class" "navbar__link-icon") -}}
                       <span class="navbar__link-label">{{ $item.label }}</span>
                       {{- with $item.tag }}{{ partial "marketing-26/components/badge.html" (dict "label" .) }}{{ end -}}
-                    </a>
+                    {{ (partial "marketing-26/lib/external-link.html" $item.href).note }}</a>
                     {{- end }}
                   </li>
                   {{- end }}
@@ -163,7 +163,7 @@
             </div>
           </details>
           {{- else }}
-          <a class="navbar__sheet-summary" href="{{ .href }}"{{ if eq .href $.page.RelPermalink }} aria-current="page"{{ end }}>{{ .label }}</a>
+          <a class="navbar__sheet-summary" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}{{ if eq .href $.page.RelPermalink }} aria-current="page"{{ end }}>{{ .label }}{{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>
           {{- end }}
         </li>
         {{- end }}

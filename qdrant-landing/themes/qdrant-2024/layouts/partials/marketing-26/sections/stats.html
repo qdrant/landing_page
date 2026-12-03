@@ -31,7 +31,7 @@
       <li class="stats__card web-plate">
         {{- $inner := partial "marketing-26/lib/stats-card.html" . }}
         {{- with .href }}
-        <a class="stats__card-body" href="{{ . }}">{{ $inner }}</a>
+        <a class="stats__card-body" href="{{ . }}"{{ (partial "marketing-26/lib/external-link.html" .).attrs }}>{{ $inner }}{{ (partial "marketing-26/lib/external-link.html" .).note }}</a>
         {{- else }}
         <div class="stats__card-body">{{ $inner }}</div>
         {{- end }}
@@ -43,7 +43,7 @@
       {{- range .items }}
       <li class="stats__cell">
         {{- $inner := printf `<span class="stats__value">%s</span>%s` (htmlEscape .value) (cond (isset . "label") (printf `<span class="text-small">%s</span>` (htmlEscape .label)) "") }}
-        {{- with .href }}<a class="stats__cell-link" href="{{ . }}">{{ $inner | safeHTML }}</a>{{ else }}{{ $inner | safeHTML }}{{ end }}
+        {{- with .href }}<a class="stats__cell-link" href="{{ . }}"{{ (partial "marketing-26/lib/external-link.html" .).attrs }}>{{ $inner | safeHTML }}{{ (partial "marketing-26/lib/external-link.html" .).note }}</a>{{ else }}{{ $inner | safeHTML }}{{ end }}
       </li>
       {{- end }}
     </ul>

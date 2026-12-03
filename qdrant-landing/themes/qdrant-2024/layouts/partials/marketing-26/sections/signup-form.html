@@ -13,9 +13,13 @@
     benefitsDescription  string  optional
     aside                string  optional, a closing line under the benefits
     id                   string  optional, the section's id (the Serverless hero's button links to "form")
+    hubspot              map     optional { region, portalId, formId }: the site's HubSpot form in the plate instead of
+                                 the kit's fields, which aren't wired (components/hubspot-form.html); HubSpot draws
+                                 the form's own fields, and `form` keeps its submit text and the Markdown's fields
 
   Without benefits or the text around them, the heading takes the left column beside the form, sticky from lg (the
-  Serverless page, where the reasons to join are the section above). The form isn't wired (see site-form.html).
+  Serverless page, where the reasons to join are the section above). Without `hubspot` the form isn't wired (see
+  site-form.html).
 */ -}}
 {{- if not .header }}{{ errorf "marketing-26/signup-form: header is required (page %s)" .page.File.Path }}{{ end -}}
 {{- if not .form }}{{ errorf "marketing-26/signup-form: form is required (page %s)" .page.File.Path }}{{ end -}}
@@ -28,7 +32,12 @@
 {{- $toneList := slice "indigo" "teal" "blue" "purple" "cyan" "green" "orange" "pink" -}}
 {{- $header := partial "marketing-26/components/section-header.html" (dict "id" $titleId "align" "left" "layout" "stacked"
       "kicker" .header.kicker "title" .header.title "description" .header.description) -}}
-{{- $form := partial "marketing-26/components/site-form.html" (dict "id" $formId "form" .form) -}}
+{{- $form := "" -}}
+{{- with .hubspot }}
+  {{- $form = printf `<div class="site-form web-plate">%s</div>` (partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $formId) "region" .region "portalId" .portalId "formId" .formId "submit" $.form.submit)) | safeHTML -}}
+{{- else }}
+  {{- $form = partial "marketing-26/components/site-form.html" (dict "id" $formId "form" .form) -}}
+{{- end -}}
 
 <section class="signup-form section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
   {{ partial "marketing-26/lib/rails.html" (dict) }}
