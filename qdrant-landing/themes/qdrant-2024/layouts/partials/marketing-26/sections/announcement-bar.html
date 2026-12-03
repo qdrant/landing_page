@@ -46,7 +46,8 @@
 <section class="announcement-bar section"{{ if eq $surface "raised" }} data-surface="raised"{{ end }} aria-label="Announcement">
   <div class="section__inner announcement-bar__inner">
     {{- with .link }}
-    <a class="announcement-bar__line" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>{{ $content | safeHTML }}{{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>
+    {{- /* A Segment click event from "banner", as the old top banner's (data-metric-loc). */}}
+    <a class="announcement-bar__line" href="{{ .href }}" data-metric-loc="banner" data-metric-label="{{ $.text }} {{ .label }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>{{ $content | safeHTML }}{{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>
     {{- else }}
     <p class="announcement-bar__line">{{ $content | safeHTML }}</p>
     {{- end }}

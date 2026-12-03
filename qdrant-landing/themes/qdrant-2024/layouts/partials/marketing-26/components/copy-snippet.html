@@ -12,6 +12,7 @@
                       (js/code.js): python, typescript, json, shell, http. Not for agents.
     agents    slice   optional, the coding agents a prompt is for: "claude", "codex", "cursor" (marks from the kit's
                     web/assets/logos/agents)
+    attrs     map     optional, extra attributes for the button, for example the analytics' data-metric-loc
 
   Example:
     {{ partial "marketing-26/components/copy-snippet.html" (dict "page" .page "label" "Give this to your agent"
@@ -44,7 +45,8 @@
     {{- end }}
   </span>
   {{- end }}
-  <button class="button copy-snippet__button" data-variant="ghost" data-size="icon-sm" type="button" aria-label="{{ $buttonLabel }}"{{ if $forAgents }} title="{{ .text }}"{{ end }}>
+  <button class="button copy-snippet__button" data-variant="ghost" data-size="icon-sm" type="button" aria-label="{{ $buttonLabel }}"{{ if $forAgents }} title="{{ .text }}"{{ end }}
+    {{- range $k, $v := .attrs }} {{ printf "%s=%q" $k (string $v) | safeHTMLAttr }}{{ end }}>
     {{- partial "marketing-26/icon.html" (dict "name" "copy" "size" 12 "class" "copy-snippet__icon-copy") -}}
     {{- partial "marketing-26/icon.html" (dict "name" "check" "size" 12 "class" "copy-snippet__icon-done") -}}
   </button>
