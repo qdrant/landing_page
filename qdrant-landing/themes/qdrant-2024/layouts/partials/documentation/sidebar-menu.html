@@ -37,7 +37,10 @@
               <h3 class="docs-menu__links-title">{{ .Title }}</h3>
             {{ else if eq .Params.type "reference" }}
               {{ $page := site.GetPage .Params.reference }}
-
+              {{ $pageLink := $page.Permalink }}
+              {{ if $page.Params.is_empty }}
+                {{ $pageLink = (index $page.RegularPages 0).Permalink }}
+              {{ end }}
 
               <div
                 class="docs-menu__links-group {{ if eq $page.File.UniqueID $currentNode.File.UniqueID }}active{{ end }}
@@ -48,7 +51,7 @@
                     href="{{ if (eq $page.Params.type "external-link") }}
                       {{ $page.Params.external_url }}
                     {{ else }}
-                      {{ $page.Permalink }}
+                      {{ $pageLink }}
                     {{ end }}"
                     {{ if (eq $page.Params.type "external-link") }}target="_blank"{{ end }}
                   >
