@@ -1,13 +1,18 @@
 /* A product screen in a browser window (partials/marketing-26/lib/browser-window.html), the kit's BrowserWindow with
-   its "plate" chrome (web/visuals/browser-window.tsx): the website's plate as a bezel, rounded 28px at the top, a
-   40px bar with the three window dots, the app inset 12px at the sides with rounded top corners and a hairline.
-   js/browser-window.js sets the scale, the frame's height and the bleed; without it, the scale steps with the screen's
-   width and the window shows its full height, cut and faded. */
+   its "glass" chrome (web/visuals/browser-window.tsx, the decided frame since 2026-12-01; the plate before): a frame in
+   the website tray's colors (--web-line, --web-tray, the plate's top highlight --web-highlight, a 24px backdrop blur),
+   its sides 6px and its rim 1px on the page at any scale, rounded 14px plus the side at the top, a 40px bar with the
+   three window dots, the app inside with rounded top corners and a hairline. No glow or hover effect (web/guidelines.ts).
+   The window keeps its size: the app's height and the bar, whatever the app shows (2026-12-01).
+   js/browser-window.js sets the scale and the bleed; without it, the scale steps with the screen's width. */
 qd-browser-window {
-  /* Without the script: the scale the column allows, roughly, and the full height. */
+  /* Without the script: the scale the column allows, roughly. */
   --browser-window-scale: 0.42;
   --browser-window-frame-height: calc(var(--browser-window-height) + 40px);
   --browser-window-bleed: 0px;
+  /* The glass's sides and rim at the app's own size, so they're 6px and 1px on the page (the kit's side and edge). */
+  --browser-window-side: calc(6px / var(--browser-window-scale));
+  --browser-window-edge: calc(1px / var(--browser-window-scale));
   display: block;
   inline-size: 100%;
   max-inline-size: var(--browser-window-max-width);
@@ -32,7 +37,7 @@ qd-browser-window {
   pointer-events: auto;
 }
 .browser-window__scaler {
-  inline-size: var(--browser-window-frame-width);
+  inline-size: calc(var(--browser-window-frame-width) + var(--browser-window-side) * 2);
   color: var(--foreground);
   transform: scale(var(--browser-window-scale));
   transform-origin: top left;
@@ -41,10 +46,13 @@ qd-browser-window {
   display: flex;
   flex-direction: column;
   block-size: var(--browser-window-frame-height);
-  padding-inline: 12px;
-  /* The plate keeps its bottom edge: the kit asks for none, but its web.css (unlayered there) wins, so its window
-     shows the edge, a line under the window. */
-  border-radius: 28px 28px 0 0;
+  padding-inline: var(--browser-window-side);
+  border: var(--browser-window-edge) solid var(--web-line);
+  border-block-end: 0;
+  border-radius: calc(14px + var(--browser-window-side)) calc(14px + var(--browser-window-side)) 0 0;
+  background: var(--web-tray);
+  box-shadow: inset 0 1px 0 var(--web-highlight);
+  backdrop-filter: blur(24px);
 }
 .browser-window__bar {
   display: flex;
@@ -64,20 +72,16 @@ qd-browser-window {
   flex: 1;
   min-block-size: 0;
   overflow: clip;
-  border: 1px solid var(--border);
+  border: 1px solid var(--web-line);
   border-block-end: 0;
   border-radius: 14px 14px 0 0;
   background: var(--background);
 }
-/* A cut screen fades into the page over its bottom 40%. */
+/* The screen fades into the page over its bottom 40%, always (the kit dropped hugging, 2026-12-01). */
 .browser-window__fade {
   position: absolute;
   inset: auto 0 0;
   block-size: 40%;
   background: linear-gradient(to bottom, transparent, var(--background));
   pointer-events: none;
-
-  qd-browser-window[data-enhanced]:not([data-cut]) & {
-    display: none;
-  }
 }

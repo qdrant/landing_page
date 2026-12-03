@@ -61,11 +61,23 @@
   display: flex;
   margin-block-end: var(--qd-spacing-8);
 }
+/* In cards and cells the number reads like a large icon: 40px mono, twice the card title, in indigo (--web-number;
+   design lead, 2026-12-01). In the index's rows it stays 14px and muted. */
 .feature-grid__number {
-  color: var(--muted-foreground);
+  color: var(--web-number);
   font-family: var(--qd-font-family-mono);
-  font-size: var(--qd-font-size-14);
-  line-height: 1.25rem; /* the kit's text-sm sets it */
+  font-size: var(--qd-font-size-40);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+
+  &[data-size="row"] {
+    color: var(--muted-foreground);
+    font-size: var(--qd-font-size-14);
+    line-height: 1.25rem; /* the kit's text-sm sets it */
+    letter-spacing: normal;
+    font-variant-numeric: normal;
+  }
 }
 .feature-grid__visual {
   padding-block: var(--qd-spacing-16);
@@ -122,9 +134,6 @@
   align-items: center;
   gap: var(--qd-spacing-16);
   text-align: center;
-}
-.feature-grid__centered-text {
-  max-inline-size: 36rem;
 }
 .feature-grid__around {
   display: grid;
@@ -212,6 +221,14 @@
   padding-block: 28px;
   border-block-end: 1px solid var(--web-line);
   scroll-margin-block-start: 96px;
+
+  /* On phones the last row has no line under it: the next section's seam ends the list (marketing designer,
+     2026-12-01). */
+  @media (width < 768px) {
+    &:last-child {
+      border-block-end: 0;
+    }
+  }
 
   @media (width >= 640px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));

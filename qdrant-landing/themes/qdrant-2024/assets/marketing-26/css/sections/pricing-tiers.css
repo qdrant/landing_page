@@ -161,6 +161,7 @@
 
 /* The line under the tiers that points to the calculator. */
 .pricing-tiers__calculator {
+  max-inline-size: none; /* one centered line, not running text (the kit's max-w-none, 2026-12-01) */
   display: flex;
   flex-wrap: wrap;
   align-items: center;

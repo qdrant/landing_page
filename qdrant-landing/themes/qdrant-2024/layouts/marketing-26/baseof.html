@@ -6,7 +6,7 @@
        paint; the page is all one theme.
 
        Front matter it reads:
-         navbar: { variant: full | minimal, sticky: bool }   both optional
+         navbar: { sticky: bool }                            optional
          footer: { variant: full | minimal }                 optional
          journeyTracking: bool   optional, Segment click, scroll, and section-view tracking (js/cjp-tracking.js) */ -}}
 {{- if .Params.journeyTracking }}{{ partial "marketing-26/require-js.html" (dict "page" . "name" "cjp-tracking") }}{{ end -}}
@@ -17,7 +17,7 @@
   {{ partial "marketing-26/head.html" . }}
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    {{ partial "marketing-26/sections/navbar.html" (dict "page" . "variant" ($navbar.variant | default "full") "sticky" ($navbar.sticky | default false)) }}
+    {{ partial "marketing-26/sections/navbar.html" (dict "page" . "sticky" ($navbar.sticky | default false)) }}
     <main id="main" class="page-main" tabindex="-1">
       {{ block "main" . }}{{ end }}
     </main>

@@ -33,8 +33,6 @@ sections:
   navbar:
     full:
       note: The page's own navbar, at the top of this page.
-    minimal:
-      block: navbar-minimal
     # featured and developers: the navbar is rendered by the baseof from data/marketing-26/site.yaml, so these are
     # catalog blocks that render a second navbar with its own ids.
     featured:
@@ -99,6 +97,34 @@ sections:
         description: Start free. Scale to production with fully managed vector search. Meet all enterprise security and compliance requirements.
         primary: { label: Talk to our Team, href: /contact-us/ }
         secondary: { label: Try our Pricing Calculator, href: "https://cloud.qdrant.io/calculator" }
+    # wide (kept 2026-12-01): the kit's homeHero and quickstart search, word for word, as in its registry.
+    wide:
+      entry:
+        section: hero
+        layout: wide
+        title: High-Performance Vector Search at Scale
+        description: Qdrant helps you build the AI retrieval you want. Ship high performance, full-feature vector search at any scale and with any deployment model.
+        primary: { label: Start Free in Qdrant Cloud, href: "https://cloud.qdrant.io/signup" }
+        secondary: { label: See How It Works, href: /qdrant-vector-database/ }
+        media: code
+        code:
+          title: quickstart.py
+          code: |
+            from qdrant_client import QdrantClient
+
+            client = QdrantClient(url="http://localhost:6333")
+
+            search_result = client.query_points(
+                collection_name="test_collection",
+                query=[0.2, 0.1, 0.9, 0.7],
+                with_payload=False,
+                limit=3,
+            ).points
+        trust:
+          - { label: 35k+ GitHub Stars, icon: star }
+          - { label: 60k+ Community Members, icon: users }
+          - { label: Rust Powered, icon: cog }
+          - { label: SOC2 & HIPAA compliant, icon: shield-check }
 
   page-header:
     # The page header's catalog examples (partials/marketing-26/sections/page-header.html), the kit's copy from
@@ -144,6 +170,39 @@ sections:
 
     grid:
       from: { page: home/customers, section: logo-cloud }
+    # wall and marquee (kept 2026-12-01): the kit's wall selection and intro (web/content/sections.ts, customers.wall,
+    # customers.intro), word for word. The kit notes that the names without a published case study (Canva, Roche,
+    # Discord, ServiceNow, Zscaler) need product marketing's approval before a page ships them.
+    wall:
+      entry:
+        section: logo-cloud
+        layout: wall
+        intro: From First Prototypes to Household Names
+        action: { label: See more customers, href: /customers/ }
+        logos: &logo-wall
+          - { name: HubSpot, logo: hubspot }
+          - { name: Bayer, logo: bayer }
+          - { name: Tripadvisor, logo: tripadvisor }
+          - { name: OpenTable, logo: opentable }
+          - { name: Bazaarvoice, logo: bazaarvoice }
+          - { name: Flipkart, logo: flipkart }
+          - { name: Sprinklr, logo: sprinklr }
+          - { name: Telekom, logo: telekom }
+          - { name: Canva, logo: canva }
+          - { name: Roche, logo: roche }
+          - { name: Discord, logo: discord }
+          - { name: Perplexity, logo: perplexity }
+          - { name: Cognizant, logo: cognizant }
+          - { name: Dailymotion, logo: dailymotion }
+          - { name: Zscaler, logo: zscaler }
+          - { name: ServiceNow, logo: servicenow }
+          - { name: Voiceflow, logo: voiceflow }
+          - { name: Deloitte, logo: deloitte }
+    marquee:
+      entry:
+        section: logo-cloud
+        layout: marquee
+        logos: *logo-wall
 
   feature-grid:
     cards:
@@ -215,7 +274,7 @@ sections:
           title: Media first, on the left
           description: Rows alternate sides, starting with the media on the left. No card pattern.
         rows:
-          - title: A row without an icon shows its number
+          - title: A row without an icon starts with its title
             points:
               - { label: Mechanics, text: Placeholder text for the first point. }
               - { label: Guarantees, text: Placeholder text for the second point. }

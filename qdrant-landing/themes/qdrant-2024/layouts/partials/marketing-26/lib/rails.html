@@ -1,7 +1,8 @@
 {{- /*
   rails: the website's lines for a section, the first child of every section that has them (the kit's
-  Section, web/lib/section.tsx). A hairline down each side, 24px outside the container, and, with a seam,
-  a junction where the seam meets each rail. web.css draws them (.web-rails, .web-node, .web-star).
+  Section, web/lib/section.tsx). A hairline down each side, --web-rail-gap outside the container (24px, 32px
+  from md since 2026-12-01), and, with a seam, a junction where the seam meets each rail. web.css draws them
+  (.web-rails, .web-node, .web-star), and on phones hides the rails and their junctions.
 
   Params:
     seam  bool or "bottom"  optional, true by default:

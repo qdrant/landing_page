@@ -12,8 +12,10 @@
 
   Params:
     page  Page  required
+    open  bool  optional: the kit's open version (pixelDriftOpen, PixelDriftOpenLayer, 2026-12-01), the same look
+                without its own fade, for a tile that fades it up into its text itself (the bento's checklist)
 */ -}}
 {{- if not .page }}{{ errorf "marketing-26/patterns/pixel-drift: page is required" }}{{ end -}}
 {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "pixel-drift") -}}
-<span class="web-pattern pattern-fill" aria-hidden="true"><qd-pixel-drift class="web-generative"></qd-pixel-drift></span>
+<span class="web-pattern pattern-fill" aria-hidden="true"><qd-pixel-drift class="web-generative"{{ if .open }} open{{ end }}></qd-pixel-drift></span>
 {{- /* */ -}}

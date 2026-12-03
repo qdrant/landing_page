@@ -79,9 +79,12 @@
     border-radius: var(--radius-sm);
     font-size: var(--button-font-size, var(--text-xs));
   }
+  /* lg: 40px with 16px text, so its text fills it as the default's 14px fills 36px (button-web.css, design lead,
+     2026-12-01). Heroes, the closing CTA, the 404 and the contact form's submit take it. */
   &[data-size="lg"] {
     --button-height: calc(var(--qd-ui-button-height) + var(--spacing));
     --button-padding-x: calc(var(--qd-ui-button-padding-x) + var(--spacing) * 0.5);
+    font-size: var(--button-font-size, var(--qd-ui-button-font-size-lg));
   }
   &[data-size="icon"],
   &[data-size="icon-sm"],

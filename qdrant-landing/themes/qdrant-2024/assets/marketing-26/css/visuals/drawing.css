@@ -12,11 +12,12 @@
     inline-size: 100%;
     block-size: 100%;
   }
-  /* Its dot grid: 1px dots in the line color, 14px apart, at half opacity. */
+  /* Its grid: 1px squares in the line color, 14px apart, at half opacity (the Plated style's field, 2026-12-01;
+     round dots before). */
   & > div > span {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(circle, var(--web-scene-line) 1px, transparent 1.5px);
+    background-image: conic-gradient(at 1px 1px, transparent 75%, var(--web-scene-line) 0);
     background-position: center;
     background-size: 14px 14px;
     opacity: 0.5;
