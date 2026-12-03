@@ -1,5 +1,6 @@
 ---
 title: "Serverless Semantic Search"
+nav_title: "Serverless Search"
 short_description: "Build a serverless semantic search service in Rust on AWS Lambda, with Cohere embeddings and Qdrant."
 description: "Tutorial: deploy a Rust function on AWS Lambda that embeds a query with Cohere, searches it in Qdrant, and returns JSON, using free tiers only."
 social_preview_image: /articles_data/serverless/preview/social-preview.jpg
