@@ -33,7 +33,7 @@ The following table lists what changes when you move from Standard to Premium. T
 
 ## Premium on Hybrid Cloud
 
-SSO, 24/7 support, and migration support also apply to [Hybrid Cloud](/documentation/hybrid-cloud/) clusters. The uptime SLA does not, as described in [Uptime SLA](#uptime-sla). For who is responsible for what on Hybrid Cloud, see [Shared Responsibility](/documentation/deployment-options/#shared-responsibility-in-qdrant-cloud).
+SSO, 24/7 support, and migration support also apply to [Hybrid Cloud](/documentation/hybrid-cloud/) clusters. The uptime SLA does not, as described in [Uptime SLA](#uptime-sla). For who is responsible for what on Hybrid Cloud, see [Shared Responsibility](/documentation/deployment-options/shared-responsibility/).
 
 ## Uptime SLA
 
