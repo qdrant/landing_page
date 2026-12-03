@@ -1,7 +1,8 @@
 /* A HubSpot form (js/hubspot-form.js) in the design system's look. HubSpot renders its own markup into the
-   element; these rules give its fields the kit's Input and its submit the primary Button
-   (design-system/components/ui/input.tsx, button.tsx). Its default stylesheet is turned off. */
-.hubspot-form {
+   element, without its default stylesheet. The inline look (the footer's newsletter) is here: the kit's Input
+   and primary Button (design-system/components/ui/input.tsx, button.tsx) in one wrapping row. The site-form look
+   (a signup form's) shares the site form's rules in site-form.css. */
+.hubspot-form[data-look="inline"] {
   font-size: var(--qd-font-size-14);
 
   & form {

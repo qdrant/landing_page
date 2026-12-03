@@ -11,7 +11,9 @@
    - shortcodes: shortcode CSS, when a shortcode renders inside a marketing-26 page.
    - sections: one file per section.
    - utilities: a few single-purpose classes. The only layer that may use !important. */
-@layer reset, kit, base, layout, components, shortcodes, sections, utilities;
+/* hubspot: the base stylesheet HubSpot's forms script injects with each form, which js/hubspot-form.js moves into
+   this layer, first, so that the site's rules win over it. */
+@layer hubspot, reset, kit, base, layout, components, shortcodes, sections, utilities;
 
 @import "./reset.css" layer(reset);
 

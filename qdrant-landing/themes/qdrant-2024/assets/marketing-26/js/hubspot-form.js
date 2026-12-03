@@ -7,6 +7,10 @@
  *   - a honeypot field that disables the submit button when a bot fills it;
  *   - the explicit consent text instead of the legitimate-interest one, for countries that require it, when
  *     the form has a country field and both disclaimers.
+ * In the site-form look (data-look="site-form"), the submit becomes the design system's large primary Button
+ * (css/components/button.css); site-form.css styles the rest from HubSpot's own classes.
+ * HubSpot injects a base stylesheet with each form, outside any cascade layer, so it would beat every rule of
+ * the site's. It is moved into the "hubspot" layer, the first (css/main.css), where it only fills in.
  * If the script was blocked, a short message replaces the form.
  */
 const HONEYPOT_NAME = 'my-work-email';
@@ -49,11 +53,26 @@ function syncConsent(form) {
   country.addEventListener('change', update);
 }
 
+function layerHubspotStyles() {
+  for (const style of document.querySelectorAll('style[id^="hs-form-style"]:not([data-layered])')) {
+    style.textContent = `@layer hubspot {${style.textContent}}`;
+    style.dataset.layered = '';
+  }
+}
+
+function asButton(form) {
+  const submit = form.querySelector('.hs-button[type="submit"]');
+  if (!submit) return;
+  submit.classList.add('button');
+  submit.dataset.variant = 'primary';
+  submit.dataset.size = 'lg';
+}
+
 class QdHubspotForm extends HTMLElement {
   connectedCallback() {
     if (this.hasAttribute('data-rendered')) return;
     this.setAttribute('data-rendered', '');
-    const { region, portalId, formId, pageUrl, submit } = this.dataset;
+    const { region, portalId, formId, pageUrl, submit, look } = this.dataset;
 
     if (!window.hbspt?.forms) {
       const message = document.createElement('p');
@@ -75,9 +94,11 @@ class QdHubspotForm extends HTMLElement {
       pageId: pageUrl,
       onFormReady: (form) => {
         const element = form instanceof HTMLElement ? form : form?.[0];
+        layerHubspotStyles();
         if (!element) return;
         addHoneypot(element);
         syncConsent(element);
+        if (look === 'site-form') asButton(element);
       },
     });
   }
