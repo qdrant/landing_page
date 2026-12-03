@@ -32,10 +32,10 @@ For dense vector models, you also have to ensure that the vector size configured
 The models hosted by Qdrant Cloud are text models. To embed images, choose one of these options:
 
 - **A multimodal model from an external provider.** Cloud Inference can route `Image` inference objects to a provider's multimodal model, such as Jina AI's `jinaai/jina-clip-v2` or Cohere's `cohere/embed-v4.0`. These models place images and text in one vector space, so you can search images with a text query. See [External Providers](/documentation/inference/external-inference-providers/) for examples.
-- **Local inference with FastEmbed.** [FastEmbed](/documentation/fastembed/) runs image models such as `Qdrant/clip-ViT-B-32-vision` on your machine. In Python, keep `cloud_inference=False`, and the client embeds `Image` objects locally before sending the vectors to Qdrant. See [Local Inference Compatibility](#local-inference-compatibility).
+- **Local inference with FastEmbed.** [FastEmbed](/documentation/fastembed/) runs image models such as `Qdrant/clip-ViT-B-32-vision` on your machine. In Python, set `cloud_inference=False` to let the client embed locally with FastEmbed before sending the vectors to Qdrant. See [Local Inference Compatibility](#local-inference-compatibility).
 - **Text embeddings of image descriptions.** If your images come with captions, alt text, or other descriptions, embed that text with a text model hosted by Qdrant Cloud.
 
-With an external provider, you can pass the image as a URL or as a base64-encoded string, depending on what the provider accepts. Each model has limitations on the file size and extensions it can work with. Refer to the provider's model card for details.
+With an external provider, you can pass the image as a URL or as a base64-encoded string, depending on what the provider accepts. Each model limits the file size and formats it accepts. Refer to the provider's documentation for details.
 
 ## Automatic Query and Passage Prefixes
 

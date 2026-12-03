@@ -51,7 +51,7 @@ For models that expect query and document prefixes, Qdrant adds them for you. Se
 
 ## Embed Images
 
-The models hosted by Qdrant Cloud embed text only. To embed images through Cloud Inference, pass an `Image` with an image URL or base64 data and a multimodal model from an [external provider](#external-providers), such as `jinaai/jina-clip-v2` or `cohere/embed-v4.0`. Both place images and text in one vector space, so you can search images with text. This example stores an image with `jinaai/jina-clip-v2`:
+The models hosted by Qdrant Cloud embed text only. To embed images through Cloud Inference, pass an `Image` and a multimodal model from an [external provider](#external-providers), such as `jinaai/jina-clip-v2` or `cohere/embed-v4.0`. Depending on the provider, the image is a URL or base64 data. Both models place images and text in one vector space, so you can search images with text. This example stores an image with `jinaai/jina-clip-v2`:
 
 {{< code-snippet path="/documentation/headless/snippets/inference/jinaai-upsert/" >}}
 
