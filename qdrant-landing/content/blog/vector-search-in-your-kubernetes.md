@@ -52,7 +52,7 @@ With the table, the hosts, and the agent's scope in writing, your security team 
 
 ## Assign an Owner to Every Operations Job
 
-Your team adds the nodes, and every database job Qdrant runs depends on something your team keeps running ([Configure, Scale and Upgrade](/documentation/hybrid-cloud/configure-scale-upgrade/)). This table pairs them:
+Your team adds the nodes, and every database job Qdrant runs depends on something your team keeps running ([Configure, Scale and Upgrade](/documentation/hybrid-cloud/configure-scale-upgrade/)):
 
 | Job | Your Team | Qdrant |
 |---|---|---|
