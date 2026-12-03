@@ -2,8 +2,8 @@
 <text x="190" y="30" fill="#303547" font-family="ui-monospace,monospace" font-size="18" text-anchor="middle">Contrastive loss</text>
 <path d="M37 124L93 124" fill="none" stroke="#656b7f" stroke-width="2"/>
 <path d="M135 65L171 98" fill="none" stroke="#656b7f" stroke-width="2"/>
-<circle cx="37" cy="124" r="8" fill="#6047ff"/>
-<circle cx="93" cy="124" r="8" fill="#6047ff"/>
+<circle cx="37" cy="124" r="8" fill="#544dff"/>
+<circle cx="93" cy="124" r="8" fill="#544dff"/>
 <circle cx="135" cy="65" r="8" fill="#656b7f"/>
 <circle cx="171" cy="98" r="8" fill="#ef6c00"/>
 <circle cx="150" cy="124" r="8" fill="#00838f"/>
@@ -12,8 +12,8 @@
 <text x="100" y="220" fill="#303547" font-family="ui-monospace,monospace" font-size="14" text-anchor="middle">Before</text>
 <path d="M232 124L249 124" fill="none" stroke="#656b7f" stroke-width="2"/>
 <path d="M315 65L378 98" fill="none" stroke="#656b7f" stroke-width="2"/>
-<circle cx="232" cy="124" r="8" fill="#6047ff"/>
-<circle cx="249" cy="124" r="8" fill="#6047ff"/>
+<circle cx="232" cy="124" r="8" fill="#544dff"/>
+<circle cx="249" cy="124" r="8" fill="#544dff"/>
 <circle cx="315" cy="65" r="8" fill="#656b7f"/>
 <circle cx="378" cy="98" r="8" fill="#ef6c00"/>
 <circle cx="345" cy="124" r="8" fill="#00838f"/>
@@ -24,8 +24,8 @@
 <text x="570" y="30" fill="#303547" font-family="ui-monospace,monospace" font-size="18" text-anchor="middle">Triplet loss</text>
 <path d="M417 124L473 124" fill="none" stroke="#656b7f" stroke-width="2"/>
 <path d="M473 124L530 124" fill="none" stroke="#656b7f" stroke-width="2"/>
-<circle cx="417" cy="124" r="8" fill="#6047ff"/>
-<circle cx="473" cy="124" r="8" fill="#6047ff"/>
+<circle cx="417" cy="124" r="8" fill="#544dff"/>
+<circle cx="473" cy="124" r="8" fill="#544dff"/>
 <circle cx="515" cy="65" r="8" fill="#656b7f"/>
 <circle cx="551" cy="98" r="8" fill="#ef6c00"/>
 <circle cx="530" cy="124" r="8" fill="#00838f"/>
@@ -34,8 +34,8 @@
 <text x="480" y="220" fill="#303547" font-family="ui-monospace,monospace" font-size="14" text-anchor="middle">Before</text>
 <path d="M612 124L629 124" fill="none" stroke="#656b7f" stroke-width="2"/>
 <path d="M629 124L725 124" fill="none" stroke="#656b7f" stroke-width="2"/>
-<circle cx="612" cy="124" r="8" fill="#6047ff"/>
-<circle cx="629" cy="124" r="8" fill="#6047ff"/>
+<circle cx="612" cy="124" r="8" fill="#544dff"/>
+<circle cx="629" cy="124" r="8" fill="#544dff"/>
 <circle cx="710" cy="65" r="8" fill="#656b7f"/>
 <circle cx="746" cy="98" r="8" fill="#ef6c00"/>
 <circle cx="725" cy="124" r="8" fill="#00838f"/>
@@ -50,8 +50,8 @@
 <path d="M93 379L150 379" fill="none" stroke="#656b7f" stroke-width="2"/>
 <path d="M93 379L171 413" fill="none" stroke="#656b7f" stroke-width="2"/>
 <path d="M93 379L135 445" fill="none" stroke="#656b7f" stroke-width="2"/>
-<circle cx="37" cy="379" r="8" fill="#6047ff"/>
-<circle cx="93" cy="379" r="8" fill="#6047ff"/>
+<circle cx="37" cy="379" r="8" fill="#544dff"/>
+<circle cx="93" cy="379" r="8" fill="#544dff"/>
 <circle cx="135" cy="320" r="8" fill="#656b7f"/>
 <circle cx="171" cy="353" r="8" fill="#ef6c00"/>
 <circle cx="150" cy="379" r="8" fill="#00838f"/>
@@ -64,8 +64,8 @@
 <path d="M249 379L345 379" fill="none" stroke="#656b7f" stroke-width="2"/>
 <path d="M249 379L366 413" fill="none" stroke="#656b7f" stroke-width="2"/>
 <path d="M249 379L330 445" fill="none" stroke="#656b7f" stroke-width="2"/>
-<circle cx="232" cy="379" r="8" fill="#6047ff"/>
-<circle cx="249" cy="379" r="8" fill="#6047ff"/>
+<circle cx="232" cy="379" r="8" fill="#544dff"/>
+<circle cx="249" cy="379" r="8" fill="#544dff"/>
 <circle cx="330" cy="320" r="8" fill="#656b7f"/>
 <circle cx="366" cy="353" r="8" fill="#ef6c00"/>
 <circle cx="345" cy="379" r="8" fill="#00838f"/>
@@ -90,8 +90,8 @@
 <path d="M532 379L540 397" fill="none" stroke="#656b7f" stroke-width="2"/>
 <path d="M532 379L520 417" fill="none" stroke="#656b7f" stroke-width="2"/>
 <path d="M540 397L520 417" fill="none" stroke="#656b7f" stroke-width="2"/>
-<circle cx="417" cy="379" r="8" fill="#6047ff"/>
-<circle cx="473" cy="379" r="8" fill="#6047ff"/>
+<circle cx="417" cy="379" r="8" fill="#544dff"/>
+<circle cx="473" cy="379" r="8" fill="#544dff"/>
 <circle cx="520" cy="345" r="8" fill="#656b7f"/>
 <circle cx="540" cy="361" r="8" fill="#ef6c00"/>
 <circle cx="532" cy="379" r="8" fill="#00838f"/>
@@ -114,8 +114,8 @@
 <path d="M718 379L738 422" fill="none" stroke="#656b7f" stroke-width="2"/>
 <path d="M718 379L690 454" fill="none" stroke="#656b7f" stroke-width="2"/>
 <path d="M738 422L690 454" fill="none" stroke="#656b7f" stroke-width="2"/>
-<circle cx="612" cy="379" r="8" fill="#6047ff"/>
-<circle cx="629" cy="379" r="8" fill="#6047ff"/>
+<circle cx="612" cy="379" r="8" fill="#544dff"/>
+<circle cx="629" cy="379" r="8" fill="#544dff"/>
 <circle cx="690" cy="310" r="8" fill="#656b7f"/>
 <circle cx="738" cy="342" r="8" fill="#ef6c00"/>
 <circle cx="718" cy="379" r="8" fill="#00838f"/>

@@ -2,14 +2,14 @@
 <title id="t">How qdrant-client embeds with FastEmbed</title>
 <desc id="d">A sequence diagram with your code, qdrant-client, FastEmbed, and the Qdrant collection. Your code calls qdrant-client. The client asks FastEmbed, in the same Python process, to embed the texts or the query, then sends the vectors to Qdrant to store them or search with them.</desc>
 <defs>
-<marker id="h80" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#6047ff"/></marker>
+<marker id="h80" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#544dff"/></marker>
 <marker id="h300" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#9c27b0"/></marker>
 <marker id="h520" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#00838f"/></marker>
 <marker id="h740" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#dc244c"/></marker>
 <style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.n{font-size:15px;font-weight:700;fill:#303547}.s{font-size:13px;fill:#656b7f}.m{font-size:14px;font-weight:600;fill:#303547}.b{font-size:12px;font-weight:700;fill:#303547}</style></defs>
 <rect width="820" height="400" fill="#f0f3fa"/>
 <line x1="80" y1="60" x2="80" y2="386" stroke="#abb1c7" stroke-width="1.5" stroke-dasharray="4 4"/>
-<rect x="4" y="4" width="152" height="48" rx="6" fill="#6047ff" fill-opacity="0.14" stroke="#6047ff" stroke-width="1.5"/>
+<rect x="4" y="4" width="152" height="48" rx="6" fill="#544dff" fill-opacity="0.14" stroke="#544dff" stroke-width="1.5"/>
 <text class="n" x="80" y="25" text-anchor="middle">Your code</text><text class="s" x="80" y="43" text-anchor="middle">Python process</text>
 <line x1="300" y1="60" x2="300" y2="386" stroke="#abb1c7" stroke-width="1.5" stroke-dasharray="4 4"/>
 <rect x="224" y="4" width="152" height="48" rx="6" fill="#9c27b0" fill-opacity="0.14" stroke="#9c27b0" stroke-width="1.5"/>
@@ -20,8 +20,8 @@
 <line x1="740" y1="60" x2="740" y2="386" stroke="#abb1c7" stroke-width="1.5" stroke-dasharray="4 4"/>
 <rect x="664" y="4" width="152" height="48" rx="6" fill="#dc244c" fill-opacity="0.14" stroke="#dc244c" stroke-width="1.5"/>
 <text class="n" x="740" y="25" text-anchor="middle">Qdrant</text><text class="s" x="740" y="43" text-anchor="middle">collection</text>
-<line x1="86" y1="122" x2="294" y2="122" stroke="#6047ff" stroke-width="2.5" stroke-linecap="round" marker-end="url(#h80)"/>
-<circle cx="94.6" cy="91" r="11" fill="#fff" stroke="#6047ff" stroke-width="1.5"/><text class="b" x="94.6" y="95" text-anchor="middle">1</text>
+<line x1="86" y1="122" x2="294" y2="122" stroke="#544dff" stroke-width="2.5" stroke-linecap="round" marker-end="url(#h80)"/>
+<circle cx="94.6" cy="91" r="11" fill="#fff" stroke="#544dff" stroke-width="1.5"/><text class="b" x="94.6" y="95" text-anchor="middle">1</text>
 <text class="m" x="111.6" y="96" text-anchor="start">upload_collection(...)</text>
 <text class="m" x="111.6" y="114" text-anchor="start">or query_points(...)</text>
 <line x1="306" y1="182" x2="514" y2="182" stroke="#9c27b0" stroke-width="2.5" stroke-linecap="round" marker-end="url(#h300)"/>

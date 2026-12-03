@@ -8,7 +8,7 @@
    color, so they recede in both themes. */
 
 .qi-cb {
-  --cb-dense: #6047ff;
+  --cb-dense: #544dff;
   --cb-sparse: #009688;
 
   display: block;

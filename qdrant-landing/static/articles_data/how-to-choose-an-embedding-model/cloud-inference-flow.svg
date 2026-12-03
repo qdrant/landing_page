@@ -8,7 +8,7 @@
   </marker>
   </defs>
   <rect x="0.5" y="0.5" width="639" height="383" rx="6" fill="#f0f3fa" stroke="#d3d9eb" stroke-width="1"/>
-  <rect x="190" y="24" width="260" height="44" rx="6" fill="#eeeaff" stroke="#6047ff" stroke-width="1"/>
+  <rect x="190" y="24" width="260" height="44" rx="6" fill="#eeeaff" stroke="#544dff" stroke-width="1"/>
   <text x="320" y="52" font-size="16" fill="#303547" text-anchor="middle">Client</text>
   <path d="M320 68 V119" fill="none" stroke="#656b7f" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <text class="small" x="340" y="100" font-size="14" fill="#656b7f">Upsert / query</text>
@@ -18,7 +18,7 @@
   <text class="small" x="382" y="217" font-size="14" fill="#656b7f">Document / image</text>
   <rect x="190" y="262" width="260" height="98" rx="6" fill="#f0f3fa" stroke="#d3d9eb" stroke-width="1"/>
   <text x="320" y="291" font-size="16" fill="#303547" text-anchor="middle">Inference service</text>
-  <rect x="210" y="305" width="220" height="34" rx="6" fill="#eeeaff" stroke="#6047ff" stroke-width="1"/>
+  <rect x="210" y="305" width="220" height="34" rx="6" fill="#eeeaff" stroke="#544dff" stroke-width="1"/>
   <text x="320" y="328" font-size="16" fill="#303547" text-anchor="middle">Embedding model</text>
   <path d="M190 311 H148 V156 H178" fill="none" stroke="#656b7f" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
   <text class="small" x="24" y="247" font-size="14" fill="#656b7f">Embeddings</text>

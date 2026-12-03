@@ -6,7 +6,7 @@
    blinking outline = optimizing) is shared by all optimizer islands. */
 
 .qi-om {
-  --om-point: #6047ff; /* neon-blue-500: points, as Tenant A in the multitenancy islands */
+  --om-point: #544dff; /* neon-blue-500: points, as Tenant A in the multitenancy islands */
   display: block;
 }
 

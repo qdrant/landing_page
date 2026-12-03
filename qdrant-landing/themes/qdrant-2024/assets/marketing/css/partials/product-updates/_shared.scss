@@ -3,7 +3,7 @@
 $product-updates-colors: (
   // dot and accent, readable text on dark surfaces
   'qdrant': ($primary-50, $primary-70),
-  'cloud': (#6047ff, #c2c5ff),
+  'cloud': (#544dff, #c2c5ff),
   'private-cloud': ($secondary-teal-50, $secondary-teal-70),
 );
 
@@ -14,7 +14,7 @@ $product-updates-colors: (
   overflow: hidden;
   background:
     radial-gradient(60% 80% at 15% 0%, rgba(220, 36, 76, 0.22) 0%, rgba(220, 36, 76, 0) 70%),
-    radial-gradient(60% 80% at 85% 0%, rgba(96, 71, 255, 0.24) 0%, rgba(96, 71, 255, 0) 70%),
+    radial-gradient(60% 80% at 85% 0%, rgba(84, 77, 255, 0.24) 0%, rgba(84, 77, 255, 0) 70%),
     $neutral-10;
 
   &__overlay {
@@ -213,7 +213,7 @@ $product-updates-colors: (
   border: pxToRem(1) solid $neutral-30;
   border-radius: $spacer;
   background:
-    radial-gradient(80% 140% at 100% 0%, rgba(96, 71, 255, 0.18) 0%, rgba(96, 71, 255, 0) 70%),
+    radial-gradient(80% 140% at 100% 0%, rgba(84, 77, 255, 0.18) 0%, rgba(84, 77, 255, 0) 70%),
     $neutral-20;
 
   &__title {

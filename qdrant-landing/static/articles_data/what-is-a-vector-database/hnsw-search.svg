@@ -9,7 +9,7 @@
       <path d="M0 0 L10 5 L0 10 Z" fill="#dc244c"/>
     </marker>
     <marker id="arrow-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#6047ff"/>
+      <path d="M0 0 L10 5 L0 10 Z" fill="#544dff"/>
     </marker>
   </defs>
   <g font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">

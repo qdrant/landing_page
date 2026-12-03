@@ -111,10 +111,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</metadata>
   <text x="96" y="36" text-anchor="middle" dominant-baseline="central">Question</text>
   <text x="96" y="58" text-anchor="middle" dominant-baseline="central">How do I</text>
   <text x="96" y="80" text-anchor="middle" dominant-baseline="central">do X?</text>
-  <rect x="220" y="24" width="152" height="68" rx="6" fill="#f0f3fa" stroke="#6047ff" stroke-width="2"/>
+  <rect x="220" y="24" width="152" height="68" rx="6" fill="#f0f3fa" stroke="#544dff" stroke-width="2"/>
   <text x="296" y="47" text-anchor="middle" dominant-baseline="central">Embedding</text>
   <text x="296" y="69" text-anchor="middle" dominant-baseline="central">model</text>
-  <rect x="420" y="24" width="152" height="68" rx="6" fill="#f0f3fa" stroke="#6047ff" stroke-width="2"/>
+  <rect x="420" y="24" width="152" height="68" rx="6" fill="#f0f3fa" stroke="#544dff" stroke-width="2"/>
   <text x="496" y="47" text-anchor="middle" dominant-baseline="central">Query</text>
   <text x="496" y="69" text-anchor="middle" dominant-baseline="central">embedding</text>
   <rect x="620" y="24" width="152" height="68" rx="6" fill="#f0f3fa" stroke="#dc244c" stroke-width="2"/>
@@ -124,7 +124,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</metadata>
   <rect x="620" y="174" width="152" height="68" rx="6" fill="#f0f3fa" stroke="#9c27b0" stroke-width="2"/>
   <text x="696" y="197" text-anchor="middle" dominant-baseline="central">Relevant</text>
   <text x="696" y="219" text-anchor="middle" dominant-baseline="central">chunks</text>
-  <rect x="220" y="324" width="152" height="68" rx="6" fill="#f0f3fa" stroke="#6047ff" stroke-width="2"/>
+  <rect x="220" y="324" width="152" height="68" rx="6" fill="#f0f3fa" stroke="#544dff" stroke-width="2"/>
   <text x="296" y="336" text-anchor="middle" dominant-baseline="central">LLM</text>
   <text x="296" y="358" text-anchor="middle" dominant-baseline="central">Question</text>
   <text x="296" y="380" text-anchor="middle" dominant-baseline="central">+ context</text>

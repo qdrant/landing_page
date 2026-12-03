@@ -9,30 +9,30 @@
 <path d="M320 136H472V160" fill="none" stroke="#656b7f" stroke-width="2" marker-end="url(#arrow)"/>
 <text x="168" y="190" font-size="18" fill="#303547" text-anchor="middle">Late Interaction</text>
 <text x="472" y="190" font-size="18" fill="#303547" text-anchor="middle">Embed 5</text>
-<rect x="72" y="214" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="104" y="214" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="136" y="214" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="168" y="214" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="200" y="214" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="232" y="214" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="72" y="226" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="104" y="226" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="136" y="226" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="168" y="226" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="200" y="226" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="232" y="226" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="72" y="238" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="104" y="238" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="136" y="238" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="168" y="238" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="200" y="238" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="232" y="238" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="72" y="250" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="104" y="250" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="136" y="250" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="168" y="250" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="200" y="250" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
-<rect x="232" y="250" width="25" height="6" rx="2" fill="#6047ff" stroke="none" stroke-width="1.5"/>
+<rect x="72" y="214" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="104" y="214" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="136" y="214" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="168" y="214" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="200" y="214" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="232" y="214" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="72" y="226" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="104" y="226" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="136" y="226" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="168" y="226" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="200" y="226" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="232" y="226" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="72" y="238" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="104" y="238" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="136" y="238" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="168" y="238" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="200" y="238" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="232" y="238" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="72" y="250" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="104" y="250" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="136" y="250" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="168" y="250" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="200" y="250" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
+<rect x="232" y="250" width="25" height="6" rx="2" fill="#544dff" stroke="none" stroke-width="1.5"/>
 <rect x="376" y="226" width="192" height="18" rx="2" fill="#dc244c" stroke="none" stroke-width="1.5"/>
 <text x="168" y="290" font-size="16" fill="#656b7f" text-anchor="middle">Many Patch Vectors</text>
 <text x="472" y="290" font-size="16" fill="#656b7f" text-anchor="middle">One Page Vector</text>

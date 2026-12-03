@@ -4,7 +4,7 @@
    constant across themes (design-system palette, see Colors). */
 
 .qi-tp {
-  --tp-u1: #6047ff; /* neon-blue-500 */
+  --tp-u1: #544dff; /* neon-blue-500 */
   --tp-u2: #dc244c; /* amaranth-500 */
   --tp-u3: #ef6c00; /* warning-800 */
   --tp-u4: #388e3c; /* green-700 */
