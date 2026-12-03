@@ -35,7 +35,7 @@ On Hybrid Cloud, your team runs Kubernetes, from patching the nodes to recoverin
 
 Onboarding installs three Qdrant components in a namespace you choose: the Operator, the Cloud Agent, and the Prometheus Agent. Installing them takes cluster-admin access ([Setup](/documentation/hybrid-cloud/hybrid-cloud-setup/)). From then on, Hybrid Cloud needs outbound connections on port 443 only: its components reach grpc.cloud.qdrant.io and api.cloud.qdrant.io, and your nodes pull Qdrant's images and charts from registry.cloud.qdrant.io or from your own mirror. This table splits what stays from what Qdrant Cloud receives ([Hybrid Cloud](/documentation/hybrid-cloud/)):
 
-| Stays in Your Cluster | Sent to Qdrant Cloud |
+| In Your Cluster | To Qdrant Cloud |
 |---|---|
 | Vectors and payloads, on your storage | Health, resource use, and metrics of the databases and Qdrant's components |
 | Backups, as volume snapshots in your cloud account | Cluster details: node count and capacity, storage and snapshot classes, Kubernetes distribution and version |
