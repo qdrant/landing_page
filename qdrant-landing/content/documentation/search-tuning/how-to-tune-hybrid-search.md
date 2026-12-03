@@ -122,7 +122,7 @@ On three of these five datasets, DBSF scored higher than default RRF by a margin
 | DBPedia-entity | 0.4822 | +0.0184 |
 | WANDS | 0.7637 | +0.0383 |
 
-As of 1.21.0, DBSF accepts [weights](/documentation/search/hybrid-queries/#weighted-dbsf), but they multiply normalized scores instead of dividing positions as RRF weights do.
+DBSF takes no parameters: `k` and the weight pair are RRF settings, and the public API accepts them only on an `RrfQuery`. So if DBSF wins on your labels, skip the next two sections and go to the held-out check.
 
 ## Use Labels to Choose a `k` Range
 
@@ -157,7 +157,7 @@ Tied scores are more common at low <code>k</code>. Averaged over SciFact's queri
 
 ## Tune Weights Last
 
-An RRF weight pair gives one multiplier to each prefetch, in the order the prefetches appear in the query. The pair is absolute, so `(1, 2)` and `(2, 4)` are two different settings: the formula divides the position by the weight, so scaling both weights changes every score. On WANDS at `k=5`, `(1, 2)` scores 0.7390 and `(2, 4)` scores 0.7508.
+A weight pair gives one multiplier to each prefetch, in the order the prefetches appear in the query. The pair is absolute, so `(1, 2)` and `(2, 4)` are two different settings: the formula divides the position by the weight, so scaling both weights changes every score. On WANDS at `k=5`, `(1, 2)` scores 0.7390 and `(2, 4)` scores 0.7508.
 
 Settle `k` first, since a pair is only valid for the `k` you tested it with. On WANDS, `(2, 4)` beats equal weights at `k=5`. At `k=61`, that dataset's best value, equal weights win: 0.7614 against 0.7567.
 
@@ -168,14 +168,6 @@ On DBPedia-entity, dense retrieval scores 0.4677 against sparse retrieval's 0.38
 Equal weights are a real outcome. Six pairs ran at each dataset's best `k`, and `(1, 1)` won outright on two of the five. ArguAna's best pair gained 0.0029, with an interval that crosses zero.
 
 A weight of 0.0 keeps every document from that prefetch and scores each one 0.0. The documents stay at the bottom of the fused list instead of disappearing.
-
-### Weights in DBSF {version="1.21.0"}
-
-Each DBSF weight multiplies the normalized scores of one prefetch before the scores are summed, so a higher weight gives that prefetch more influence on the final ranking. Weights follow the order of the prefetches, and they don't have to add up to 1.
-
-Scaling all weights by the same factor scales every fused score equally and doesn't change the ranking. Only the ratio between the weights matters, so `(0.7, 0.3)` and `(7, 3)` rank results the same way.
-
-To choose weights, sweep a few weight sets and let your labels choose what fits better, then confirm it on held-out queries. Keep the default, equal weights, if there is no better alternative on your labels. A weight of 0.0 removes a prefetch's influence, but its points can still be returned with a score of 0.
 
 ## Confirm the Selected Configuration on Held-Out Queries
 
@@ -190,7 +182,7 @@ Each step is cheap enough to run in a single session.
 1. Confirm fusion beats either prefetch alone.
 2. Pick RRF or DBSF on your labels.
 3. Set `k` from the number of relevant documents per query.
-4. Sweep a few weight pairs at that `k`, or a few DBSF weight sets.
+4. Sweep a few weight pairs at that `k`.
 5. Validate the winner on held-out queries before shipping.
 
 Next, if a downstream model could improve the ranking of your retrieved candidates, [test whether a reranker is worth its cost](/documentation/search-tuning/when-a-reranker-is-worth-it/).
