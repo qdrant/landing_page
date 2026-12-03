@@ -44,7 +44,7 @@ Onboarding installs three Qdrant components in a namespace you choose: the Opera
 
 Management instructions travel the other way. The Cloud Agent acts on them inside its namespace: it creates, updates, and deletes your Qdrant clusters, and Qdrant's built-in Helm controller keeps the Operator and Agent on the versions Qdrant ships. [TODO: the agent's permissions after installation, pending sign-off]
 
-[TODO: how customers review each change, pending sign-off] To see each change as it lands, turn on Kubernetes audit logging for the Qdrant namespace and alert on changes to its network policies. When your review calls for a cluster that stays fully isolated, Private Cloud runs the same Operator, air-gapped if you need it ([Hybrid and Private Cloud](/documentation/hybrid-private-cloud/)).
+[TODO: how customers review each change, pending sign-off] To see each change as it lands, turn on Kubernetes audit logging for the Qdrant namespace and alert on changes to its network policies. When your review calls for full isolation, Private Cloud runs the same Operator ([Hybrid and Private Cloud](/documentation/hybrid-private-cloud/)).
 
 If the connection drops, [TODO: what keeps running while disconnected, pending sign-off]. Your team owns the alert for this: the Agent's own metrics cover its connection to Qdrant Cloud ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
 
@@ -88,8 +88,8 @@ Pass this checklist and Qdrant starts with the disks, headroom, and network it n
 
 These steps take the review from questions to sign-off:
 
-1. Share the table of what stays and what's sent, the hosts, and the agent's scope with your security team, and ask us how long Qdrant keeps telemetry.
+1. Share the table of what stays and what's sent, the hosts, and the agent's scope with your security team. Ask us how long Qdrant keeps telemetry.
 2. Walk the checklist with your platform team.
 3. Size the first cluster with [Capacity Planning](/documentation/capacity-planning/), then run the [setup](/documentation/hybrid-cloud/hybrid-cloud-setup/).
 
-Qdrant's Operator runs the database wherever your cluster lives, so the deployment that fits is the one whose Kubernetes column names a team you already have.
+The deployment that fits is the one whose Kubernetes column names a team you already have.
