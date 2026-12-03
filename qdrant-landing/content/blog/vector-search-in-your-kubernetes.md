@@ -29,9 +29,7 @@ Hybrid Cloud keeps your vectors in your own cloud account: Qdrant runs upgrades,
 | Data stays in your own cloud account | Hybrid Cloud | Your team |
 | The cluster stays fully isolated | Private Cloud, air-gapped if you need it | Your team |
 
-Hybrid Cloud and Private Cloud both make your team responsible for a Kubernetes cluster, which is why the [Qdrant Beginner Course](/course/beginners/) starts teams on Managed Cloud and saves the Kubernetes modes for data requirements that call for them ([Where It Runs](/course/beginners/module-4/where-it-runs/), [Shared Responsibility](/documentation/shared-responsibility/)).
-
-Hybrid Cloud fits the middle row: your vectors stay in your account, and your team runs the Kubernetes cluster that Qdrant works inside, from patching nodes to recovering from the loss of a region.
+On Hybrid Cloud, your team runs Kubernetes, from patching the nodes to recovering the cluster and its storage after a disaster ([Shared Responsibility](/documentation/shared-responsibility/)). Private Cloud asks the same of your team, so the [Qdrant Beginner Course](/course/beginners/) recommends a Kubernetes mode only when a data requirement calls for one ([Where It Runs](/course/beginners/module-4/where-it-runs/)).
 
 ## Know What Qdrant Sees and Changes in Your Cluster
 
