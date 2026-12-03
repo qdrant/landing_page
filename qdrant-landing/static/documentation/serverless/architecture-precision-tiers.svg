@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="232" viewBox="0 0 960 232" role="img" aria-label="Precision tier High (default): High, the default, keeps a quantized copy in memory and the vectors on disk. Searches run on the quantized copy, and the best candidates are rescored with the vectors from disk. It costs less than Full, with more recall than Medium."><style>svg{--qi-fg:#303547;--qi-muted:#656b7f;--qi-surface:#f0f3fa;--qi-border:#d3d9eb;--qi-line:#abb1c7;--qi-accent-ink:#ffffff;--qi-cat-1:#6047ff;--qi-cat-2:#9c27b0;--qi-cat-3:#00838f;--qi-cat-4:#dc244c;--qi-mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--qi-radius:6px;}@media (prefers-color-scheme: dark){svg{--qi-fg:#e2e7f5;--qi-muted:#898ea3;--qi-surface:#111824;--qi-border:#303547;--qi-line:#4e5366;}}.qi-label{fill:var(--qi-muted);font-family:var(--qi-mono);font-size:12px}
+
+
+.qi-spt {
+  display: block;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--qi-border);
+  border-radius: 8px;
+}
+
+.qi-spt .qi-status--3 {
+  min-height: calc(3 * 1.45em);
+}
+
+.qi-spt__k--cost {
+  --spt-c: var(--qi-cat-1);
+}
+.qi-spt__k--recall {
+  --spt-c: var(--qi-cat-3);
+}
+
+/* Slider */
+.qi-spt__slider {
+  cursor: pointer;
+  outline: none;
+  touch-action: none;
+}
+.qi-spt__hit {
+  fill: transparent;
+}
+.qi-spt__track {
+  stroke: var(--qi-line);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.qi-spt__fill {
+  fill: var(--qi-fg);
+  transition: width 0.25s ease;
+}
+.qi-spt__stop {
+  fill: var(--qi-surface);
+  stroke: var(--qi-line);
+  stroke-width: 2;
+}
+.qi-spt__stop.is-on {
+  fill: var(--qi-fg);
+  stroke: var(--qi-fg);
+}
+.qi-spt__stop-label {
+  fill: var(--qi-muted);
+  font-family: var(--qi-mono);
+  font-size: 14px;
+}
+.qi-spt__stop-label.is-hot {
+  fill: var(--qi-fg);
+  font-weight: 600;
+}
+.qi-spt__knob {
+  fill: var(--qi-surface);
+  stroke: var(--qi-fg);
+  stroke-width: 3;
+  transition: transform 0.25s ease;
+}
+.qi-spt__slider:focus-visible .qi-spt__knob {
+  stroke-width: 5;
+}
+
+/* Bars */
+.qi-spt__row-label {
+  fill: var(--qi-fg);
+  font-family: var(--qi-mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+.qi-spt__slot {
+  fill: none;
+  stroke: var(--qi-line);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+.qi-spt__bar {
+  fill: color-mix(in srgb, var(--spt-c) 22%, transparent);
+  stroke: var(--spt-c);
+  stroke-width: 1.5;
+  transition: width 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qi-spt__fill,
+  .qi-spt__knob,
+  .qi-spt__bar {
+    transition: none;
+  }
+}
+</style><g class="qi-spt"><rect x="0" y="0" width="960" height="232" fill="var(--qi-surface)"/><g class="qi-spt__slider"><rect class="qi-spt__hit" x="96" y="20" width="828" height="72"/><line class="qi-spt__track" x1="120" y1="44" x2="900" y2="44"/><rect class="qi-spt__fill" x="120" y="42" width="520" height="4" style="width: 520px"/><circle class="qi-spt__stop is-on" cx="120" cy="44" r="5"/><text class="qi-spt__stop-label" x="120" y="76" text-anchor="middle">Low</text><circle class="qi-spt__stop is-on" cx="380" cy="44" r="5"/><text class="qi-spt__stop-label" x="380" y="76" text-anchor="middle">Medium</text><circle class="qi-spt__stop is-on" cx="640" cy="44" r="5"/><text class="qi-spt__stop-label is-hot" x="640" y="76" text-anchor="middle">High</text><text class="qi-label" x="640" y="94" text-anchor="middle">default</text><circle class="qi-spt__stop" cx="900" cy="44" r="5"/><text class="qi-spt__stop-label" x="900" y="76" text-anchor="middle">Full</text><circle class="qi-spt__knob" cx="0" cy="44" r="10" style="transform: translateX(640px)"/></g><text class="qi-spt__row-label" x="20" y="151">cost</text><rect class="qi-spt__slot" x="120" y="132" width="780" height="28" rx="5"/><rect class="qi-spt__bar qi-spt__k--cost" data-bar="cost" x="120" y="132" width="468" height="28" rx="5" style="width: 468px"/><text class="qi-spt__row-label" x="20" y="197">recall</text><rect class="qi-spt__slot" x="120" y="178" width="780" height="28" rx="5"/><rect class="qi-spt__bar qi-spt__k--recall" data-bar="recall" x="120" y="178" width="686" height="28" rx="5" style="width: 686px"/><text class="qi-label" x="900" y="226" text-anchor="end">not to scale</text></g></svg>

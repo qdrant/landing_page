@@ -1,0 +1,90 @@
+/* overview island. Scoped under .qi-sov. Controls, labels and status come from
+   the shared island design system (island.scss); this file only styles the
+   parts of the diagram. The write path is neon blue and the read path cyan in
+   both themes; shared parts are neutral. */
+
+.qi-sov {
+  display: block;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--qi-border);
+  border-radius: 8px;
+}
+
+.qi-sov .qi-status--3 {
+  min-height: calc(3 * 1.45em);
+}
+
+.qi-sov__k--app,
+.qi-sov__k--api,
+.qi-sov__k--both,
+.qi-sov__k--store {
+  --sov-c: var(--qi-muted);
+}
+.qi-sov__k--write {
+  --sov-c: var(--qi-cat-1);
+}
+.qi-sov__k--read {
+  --sov-c: var(--qi-cat-3);
+}
+
+.qi-sov__part {
+  transition: opacity 0.2s ease;
+}
+.qi-sov__part.is-dim {
+  opacity: 0.2;
+}
+
+.qi-sov__box {
+  fill: color-mix(in srgb, var(--sov-c) 12%, var(--qi-surface));
+  stroke: var(--sov-c);
+  stroke-width: 1.5;
+}
+.qi-sov__k--store .qi-sov__box {
+  fill: var(--qi-surface);
+  stroke: var(--qi-fg);
+}
+.qi-sov__frame {
+  fill: none;
+  stroke: var(--qi-line);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+.qi-sov__frame-label {
+  fill: var(--qi-muted);
+  font-family: var(--qi-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+.qi-sov__strip {
+  fill: var(--qi-surface);
+  stroke: var(--sov-c);
+  stroke-width: 1;
+}
+.qi-sov__name {
+  fill: var(--qi-fg);
+  font-family: var(--qi-mono);
+  font-size: 15px;
+  font-weight: 600;
+}
+.qi-sov__name--sm {
+  font-size: 13px;
+}
+.qi-sov__edge {
+  fill: none;
+  stroke: var(--sov-c);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.qi-sov__head {
+  fill: var(--sov-c);
+}
+.qi-sov__edge-label {
+  fill: var(--qi-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qi-sov__part {
+    transition: none;
+  }
+}

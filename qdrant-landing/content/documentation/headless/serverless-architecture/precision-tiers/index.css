@@ -1,0 +1,97 @@
+/* precision-tiers island. Scoped under .qi-spt. Labels and status come from
+   the shared island design system (island.scss); this file only styles the
+   slider and the bars. The slider is neutral, like every island selection.
+   Hues stay constant across themes: cost is neon blue, recall cyan. */
+
+.qi-spt {
+  display: block;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--qi-border);
+  border-radius: 8px;
+}
+
+.qi-spt .qi-status--3 {
+  min-height: calc(3 * 1.45em);
+}
+
+.qi-spt__k--cost {
+  --spt-c: var(--qi-cat-1);
+}
+.qi-spt__k--recall {
+  --spt-c: var(--qi-cat-3);
+}
+
+/* Slider */
+.qi-spt__slider {
+  cursor: pointer;
+  outline: none;
+  touch-action: none;
+}
+.qi-spt__hit {
+  fill: transparent;
+}
+.qi-spt__track {
+  stroke: var(--qi-line);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.qi-spt__fill {
+  fill: var(--qi-fg);
+  transition: width 0.25s ease;
+}
+.qi-spt__stop {
+  fill: var(--qi-surface);
+  stroke: var(--qi-line);
+  stroke-width: 2;
+}
+.qi-spt__stop.is-on {
+  fill: var(--qi-fg);
+  stroke: var(--qi-fg);
+}
+.qi-spt__stop-label {
+  fill: var(--qi-muted);
+  font-family: var(--qi-mono);
+  font-size: 14px;
+}
+.qi-spt__stop-label.is-hot {
+  fill: var(--qi-fg);
+  font-weight: 600;
+}
+.qi-spt__knob {
+  fill: var(--qi-surface);
+  stroke: var(--qi-fg);
+  stroke-width: 3;
+  transition: transform 0.25s ease;
+}
+.qi-spt__slider:focus-visible .qi-spt__knob {
+  stroke-width: 5;
+}
+
+/* Bars */
+.qi-spt__row-label {
+  fill: var(--qi-fg);
+  font-family: var(--qi-mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+.qi-spt__slot {
+  fill: none;
+  stroke: var(--qi-line);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+.qi-spt__bar {
+  fill: color-mix(in srgb, var(--spt-c) 22%, transparent);
+  stroke: var(--spt-c);
+  stroke-width: 1.5;
+  transition: width 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qi-spt__fill,
+  .qi-spt__knob,
+  .qi-spt__bar {
+    transition: none;
+  }
+}
