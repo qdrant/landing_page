@@ -373,6 +373,8 @@ This code sample creates a collection with a total of 6 logical shards backed by
 
 Since a replication factor of "2" would require twice as much storage space, it is advised to make sure the hardware can host the additional shard replicas beforehand.
 
+As of 1.21.0, if a collection's `replication_factor` exceeds the number of nodes, the collection info response (`GET /collections/{collection_name}`) includes a warning, because a node can hold only one replica of a shard. To resolve it, add nodes or reduce the `replication_factor`.
+
 ### Creating New Shard Replicas {products="!cloud"}
 
 It is possible to create or delete replicas manually on an existing collection using the [Update collection cluster setup API](https://api.qdrant.tech/master/api-reference/distributed/update-collection-cluster). This is only necessary if you run Qdrant open-source. In Qdrant Cloud shard replication is handled and updated automatically, matching the configured `replication_factor`.

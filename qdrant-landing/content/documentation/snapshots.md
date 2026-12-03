@@ -70,6 +70,8 @@ To recover from a URL or local file use the [snapshot recovery endpoint](https:/
 
 <aside role="status">When recovering from a URL, the URL must be reachable by the Qdrant node that you are restoring. In Qdrant Cloud, restoring via URL is not supported since all outbound traffic is blocked for security purposes. You may still restore via file URI or via an uploaded file.</aside>
 
+To reduce the risk of server-side request forgery, you can disable recovery from URLs with `service.enable_snapshot_url_recovery: false`. Snapshot shard transfers between cluster peers keep working when it is disabled. As of 1.21.0, a node then downloads shard snapshots only from the source peer's host.
+
 ### Recover from an uploaded file
 
 The snapshot file can also be uploaded as a file and restored using the [recover from uploaded snapshot](https://api.qdrant.tech/master/api-reference/snapshots/recover-from-uploaded-snapshot). This endpoint accepts the raw snapshot data in the request body. If the target collection does not exist, it will be created.
