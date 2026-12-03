@@ -71,12 +71,12 @@ export function mount(node) {
     const [x, y] = pt(c.angle, c.r);
     const g = el('g', { class: `pn-hp__cand pn-hp__cand--${c.color}` });
     g.appendChild(el('line', { x1: CX, y1: CY, x2: f(x), y2: f(y) }));
-    g.appendChild(el('circle', { cx: f(x), cy: f(y), r: 7 }));
+    g.appendChild(el('circle', { cx: f(x), cy: f(y), r: 5 }));
     g.appendChild(el('text', { x: f(x + 12), y: f(y + 5) }, c.id));
-    if (!c.keep) g.appendChild(cross(x, y, 11));
+    if (!c.keep) g.appendChild(cross(x, y, 9));
     svg.appendChild(g);
   });
-  svg.appendChild(el('circle', { class: 'pn-hp__p', cx: CX, cy: CY, r: 9 }));
+  svg.appendChild(el('circle', { class: 'pn-hp__p', cx: CX, cy: CY, r: 6 }));
   svg.appendChild(el('text', { class: 'pn-hp__pname', x: CX + 14, y: CY + 26 }, 'p'));
 
   // Reservoir table
@@ -85,9 +85,9 @@ export function mount(node) {
   CANDIDATES.forEach((c, i) => {
     const top = 72 + i * 76;
     const g = el('g', { class: 'pn-hp__row' });
-    g.appendChild(el('rect', { class: 'qi-frame', x: 380, y: top, width: 380, height: 66, rx: 8 }));
-    g.appendChild(el('circle', { class: `pn-hp__dot pn-hp__dot--${c.color}`, cx: 398, cy: top + 22, r: 7 }));
-    if (!c.keep) g.appendChild(cross(398, top + 22, 11));
+    g.appendChild(el('rect', { class: 'qi-frame', x: 380, y: top, width: 380, height: 66, rx: 4 }));
+    g.appendChild(el('circle', { class: `pn-hp__dot pn-hp__dot--${c.color}`, cx: 398, cy: top + 22, r: 5 }));
+    if (!c.keep) g.appendChild(cross(398, top + 22, 9));
     g.appendChild(el('text', { class: 'pn-hp__strong', x: 412, y: top + 27 }, c.id));
     g.appendChild(el('text', { class: 'pn-hp__val', x: 478, y: top + 27 }, c.score));
     g.appendChild(el('text', { class: 'pn-hp__val pn-hp__val--hash', x: 550, y: top + 27 }, c.hash));
