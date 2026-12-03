@@ -1,0 +1,12 @@
+/* overview island. Scoped under .pn-ov; frames and labels come from the shared island styles. */
+.pn-ov { display: block; }
+.pn-ov .qi-title { font-size: 14px; }
+.pn-ov .qi-label { font-size: 14px; }
+.pn-ov__dot { fill: var(--qi-fg); }
+.pn-ov__dot--hot { fill: var(--qi-accent); }
+.pn-ov__ball { fill: var(--qi-cat-1); fill-opacity: 0.1; stroke: var(--qi-cat-1); stroke-width: 2.5; }
+.pn-ov__ball--alt { fill: var(--qi-accent); fill-opacity: 0.08; stroke: var(--qi-accent); stroke-dasharray: 7 5; }
+.pn-ov__ball--dim { fill: none; stroke-opacity: 0.35; }
+.pn-ov__pair { stroke: var(--qi-muted); stroke-width: 1.5; stroke-opacity: 0.7; }
+.pn-ov__edge { stroke: var(--qi-fg); stroke-width: 2.5; stroke-linecap: round; }
+.pn-ov__arrow { fill: none; stroke: var(--qi-muted); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
