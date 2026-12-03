@@ -7,7 +7,7 @@ weight: 22
 
 # Securing and Exposing Qdrant Private Cloud Clusters
 
-Qdrant has no access to a Private Cloud installation, so you own its security. This page covers how to reach a cluster, who can reach it, how it authenticates clients, and how to verify the software you run. For the split of duties across deployment models, see [Shared Responsibility](/documentation/deployment-options/#shared-responsibility-in-qdrant-cloud).
+Qdrant has no access to a Private Cloud installation, so you own its security. This page covers how to reach a cluster, who can reach it, how it authenticates clients, and how to verify the software you run. For the split of duties across deployment models, see [Shared Responsibility](/documentation/deployment-options/shared-responsibility/).
 
 By default, a cluster is reachable only through an internal `ClusterIP` Service inside your Kubernetes network, and it has no API key. If you expose it to anything beyond that, configure an API key first.
 
