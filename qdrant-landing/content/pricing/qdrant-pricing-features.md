@@ -25,7 +25,7 @@ tables:
         features:
           - name: Cloud Inference
             oss: false
-            free: Only free and external models
+            free: true
             standard: true
             premium: true
           - name: Cloud Providers

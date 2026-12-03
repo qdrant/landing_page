@@ -1,8 +1,8 @@
 ---
 title: Qdrant Cloud Inference
 weight: 10
-short_description: "Generate dense, sparse, multivector, and image embeddings in Qdrant Cloud, or route to OpenAI, Cohere, Jina AI, and OpenRouter."
-description: "Use Qdrant Cloud Inference to embed text and images server-side: hosted dense, sparse, and multivector models, plus OpenAI, Cohere, Jina AI, and OpenRouter."
+short_description: "Generate dense, sparse, and multivector embeddings in Qdrant Cloud at no token cost, or route to external providers such as OpenAI, Cohere, and OpenRouter."
+description: "Use Qdrant Cloud Inference to embed text and images server-side: hosted dense, sparse, and multivector models, plus external providers such as OpenAI, Cohere, and OpenRouter."
 directory:
   model_catalog: cloud-inference
   summary: "Embedding models hosted by Qdrant Cloud, plus external providers, called through the Qdrant API with no embedding service to run."
@@ -16,8 +16,8 @@ directory:
 
 Clusters on [Qdrant Cloud](/documentation/cloud/) can generate embeddings on the server. Instead of a vector, you send the text or image together with a model name, and Qdrant embeds it before storing or searching. You don't run a separate embedding service. Two kinds of models are available:
 
-- **Models hosted by Qdrant Cloud**, listed in the Models tables. They need no extra API key, and the free ones also work on free-tier clusters.
-- **Models from external providers**: OpenAI, Cohere, Jina AI, and any embedding model on OpenRouter, billed by the provider through your own API key. See [External Providers](#external-providers).
+- **Models hosted by Qdrant Cloud**, listed in the Models tables. They need no extra API key and work on every cluster, including free-tier clusters, at no token cost.
+- **Models from external providers**, such as OpenAI, Cohere, and any embedding model on OpenRouter, billed by the provider through your own API key. See [External Providers](#external-providers).
 
 ## Models
 

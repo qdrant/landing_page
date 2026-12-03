@@ -1,7 +1,7 @@
 ---
 title: Inference
-short_description: "Generate dense, sparse, and multimodal embeddings inside Qdrant Cloud, or proxy to OpenAI, Cohere, Jina, and OpenRouter without external infrastructure."
-description: "Generate dense, sparse, and multimodal embeddings inside Qdrant Cloud, or proxy requests to OpenAI, Cohere, Jina, and OpenRouter without managing inference servers."
+short_description: "Generate dense, sparse, and multivector embeddings inside Qdrant Cloud at no token cost, or proxy to external providers such as OpenAI, Cohere, and OpenRouter without external infrastructure."
+description: "Generate dense, sparse, and multivector embeddings inside Qdrant Cloud at no token cost, or proxy requests to external providers such as OpenAI, Cohere, and OpenRouter without managing inference servers."
 weight: 45
 ---
 
@@ -12,7 +12,7 @@ weight: 45
 Qdrant Managed Cloud allows you to use inference directly in the cloud, without the need to set up and maintain your own inference infrastructure. You can use [embedding models hosted on Qdrant Cloud](#qdrant-hosted-models), or use [externally hosted models](#external-models).
 
 <aside role="status">
-    Inference is executed within the EU for Qdrant clusters in EU regions and in the US for Qdrant clusters in all other regions. Free models are hosted in the US region only, but can be called from any region.
+    Inference is executed within the EU for Qdrant clusters in EU regions and in the US for Qdrant clusters in all other regions. The exceptions are `sentence-transformers/all-minilm-l6-v2`, `intfloat/multilingual-e5-small`, and `answerdotai/answerai-colbert-small-v1`, which run in the US for every cluster. The `qdrant/bm25` model runs inside the cluster itself.
 </aside>
 
 ## Enabling/Disabling Inference
@@ -47,7 +47,7 @@ The Inference tab of the Cluster Details page in the Qdrant Cloud Console lists 
    qcloud cluster describe <CLUSTER_ID>
    ```
 
-1. List the models that Qdrant Cloud offers in that region, with the vector type, the output dimensions, the token limit, and the price per million tokens. The listing is the same for every account.
+1. List the models that Qdrant Cloud offers in that region, with the vector type, the output dimensions, and the token limit. The listing is the same for every account.
 
    ```sh
    qcloud inference models list --cloud-provider <CLOUD_PROVIDER> --cloud-region <CLOUD_REGION>
@@ -76,9 +76,7 @@ Qdrant-hosted models embed text. For image embeddings, use a multimodal model fr
 
 #### Billing for Qdrant-Hosted Models
 
-Usage of paid embedding models is billed based on the number of tokens processed by the model. The cost is calculated per 1,000,000 tokens. The price depends on the model and is displayed on the Inference tab of the Cluster Details page. You can also see the current usage of each model there.
-
-Free models are also available on free-tier clusters.
+Qdrant-hosted models are free to use on every Managed Cloud cluster, including free-tier clusters. Qdrant still records usage per model, which you can see on the Inference tab of the Cluster Details page.
 
 ### External Models
 

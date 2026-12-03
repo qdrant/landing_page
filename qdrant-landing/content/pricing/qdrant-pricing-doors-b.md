@@ -12,7 +12,7 @@ tabs:
     features:
     - Single Node Cluster
     - 0.5 vCPU / 1GB RAM/ 4 GB Disk.
-    - Free Cloud Inference With Selected Models
+    - Free Cloud Inference on All Qdrant-Hosted Models
     cta:
       text: Start Free
       url: https://cloud.qdrant.io
@@ -26,7 +26,7 @@ tabs:
     - Flexible Vertical and Horizontal Scaling
     - Highly Available Setups
     - Backup & Disaster Recovery
-    - Free Tokens for Paid Inference Models
+    - Free Cloud Inference on All Qdrant-Hosted Models
     - 99.5% Uptime SLA
     marketplace:
       label: Subscribe on Marketplace.
