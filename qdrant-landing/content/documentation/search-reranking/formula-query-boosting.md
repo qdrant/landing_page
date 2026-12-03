@@ -141,7 +141,8 @@ The following table assigns common marketplace constraints to a filter or a boos
 | --- | --- | --- |
 | Ships to the shopper's country | Filter | A product that cannot be delivered is a mistake in the results |
 | Size, age limit, or compliance rule | Filter | A product that breaks the rule is a mistake in the results |
-| Price range | Boost | A product slightly outside the range can still be the right product |
+| Price range selected by the shopper | Filter | The shopper explicitly asked to exclude products outside the range |
+| Price range inferred from shopper behavior | Boost | A product slightly outside the range can still be the right product |
 | Brand or color preference | Boost | A product without the preference can still match the query |
 | In stock | Boost | A shopper who searches for an out-of-stock product still needs to find it |
 | Recently added | Boost | An older product can still match the query |
@@ -168,6 +169,8 @@ The cost of a filter grows with the share of the top 10 that it removes, so the 
 Start a boost at a multiplier of 0.2 and raise the multiplier only while relevance holds. In the chart of relevance cost, the boost lines stay near zero at small multipliers and drop at large ones.
 
 The price result needs one caveat: WANDS has no prices, so its relevance labels were written without any shopper budget in mind. A filter is penalized for removing products that the labels rate as relevant, even though a shopper with a budget would not consider products outside the range relevant. The measured cost of the price filter therefore likely overstates the cost for real shoppers, and a test with your own labels or an A/B test shows what a price filter costs on your catalog.
+
+A price range that the shopper selects in the interface is a different case from the inferred range in our benchmark, because the shopper asked for the exclusion, and a filter is then the right tool. Shoppers who sort by price after choosing a range need the same prefetch filter, followed by `order_by` on the candidates, and the [hybrid queries documentation](/documentation/search/hybrid-queries/#sort-results-by-a-payload-field) shows both steps, including the range index that `order_by` requires.
 
 It is also important to note that a filter has a failure mode that a boost lacks: a narrow filter can leave fewer candidates than a results page needs. In our run, the price filter returned fewer than 10 products for 52 of 379 queries. In production settings, you should try your most selective filter on real queries and count the results: if they're not enough to fill a page and you can allow for some looseness, you should consider using boosts instead.
 
