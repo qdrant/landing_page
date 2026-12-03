@@ -77,8 +77,8 @@ export function mount(node) {
   const chips = [...node.querySelectorAll('[data-point]')];
 
   svg.appendChild(el('defs', {})).innerHTML =
-    `<marker id="pn-ls-arrow-${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path class="pn-ls__arrowhead" d="M0 0L10 5L0 10Z"/></marker>` +
-    `<marker id="pn-ls-grey-${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path class="pn-ls__arrowhead pn-ls__arrowhead--grey" d="M0 0L10 5L0 10Z"/></marker>`;
+    `<marker id="pn-ls-arrow-${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path class="pn-ls__arrowhead" d="M0 0L10 5L0 10Z"/></marker>` +
+    `<marker id="pn-ls-grey-${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path class="pn-ls__arrowhead pn-ls__arrowhead--grey" d="M0 0L10 5L0 10Z"/></marker>`;
 
   svg.appendChild(el('text', { class: 'qi-title', x: 0, y: 16 }, 'Scores inside one leaf'));
   svg.appendChild(el('text', { class: 'qi-title', x: 330, y: 16 }, 'Edges from those picks'));
@@ -94,14 +94,14 @@ export function mount(node) {
       const x = MX + j * PITCH;
       const y = MY + i * PITCH;
       if (i === j) {
-        g.appendChild(el('rect', { class: 'pn-ls__self', x, y, width: CELL, height: CELL, rx: 6 }));
+        g.appendChild(el('rect', { class: 'pn-ls__self', x, y, width: CELL, height: CELL, rx: 3 }));
         return;
       }
       const hot = picked(i, j);
       g.appendChild(
         el('rect', {
           class: `pn-ls__cell${hot ? ' is-pick' : ''}`,
-          x, y, width: CELL, height: CELL, rx: 6,
+          x, y, width: CELL, height: CELL, rx: 3,
           'fill-opacity': (0.1 + SCORES[i][j] * 0.5).toFixed(2),
         }),
       );

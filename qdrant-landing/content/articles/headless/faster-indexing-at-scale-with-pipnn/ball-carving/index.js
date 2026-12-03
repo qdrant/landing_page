@@ -54,7 +54,7 @@ export function mount(node) {
 
   svg.appendChild(
     el('defs', {}),
-  ).innerHTML = `<marker id="pn-bc-arrow-${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path class="pn-bc__arrowhead" d="M0 0L10 5L0 10Z"/></marker>`;
+  ).innerHTML = `<marker id="pn-bc-arrow-${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path class="pn-bc__arrowhead" d="M0 0L10 5L0 10Z"/></marker>`;
 
   const panels = [];
   STEPS.forEach((step, i) => {
@@ -63,9 +63,9 @@ export function mount(node) {
     g.appendChild(el('text', { class: 'qi-title', x: 0, y: 16 }, step.title));
     g.appendChild(el('text', { class: 'qi-label', x: 0, y: 38 }, step.sub));
     g.appendChild(el('clipPath', { id: `pn-bc-clip-${uid}-${i}` })).appendChild(
-      el('rect', { x: 0, y: PANEL_Y, width: PANEL_W, height: PANEL_H, rx: 10 }),
+      el('rect', { x: 0, y: PANEL_Y, width: PANEL_W, height: PANEL_H, rx: 4 }),
     );
-    g.appendChild(el('rect', { class: 'qi-frame', x: 0, y: PANEL_Y, width: PANEL_W, height: PANEL_H, rx: 10 }));
+    g.appendChild(el('rect', { class: 'qi-frame', x: 0, y: PANEL_Y, width: PANEL_W, height: PANEL_H, rx: 4 }));
     const inner = el('g', { 'clip-path': `url(#pn-bc-clip-${uid}-${i})` });
     g.appendChild(inner);
     const c = el('g', { transform: `translate(0 ${PANEL_Y})` });
@@ -116,7 +116,7 @@ export function mount(node) {
     }
     LEADERS.forEach((l) => {
       const [x, y] = sc(l.at);
-      c.appendChild(el('rect', { class: 'pn-bc__leader', x: x - 7, y: y - 7, width: 14, height: 14, rx: 3 }));
+      c.appendChild(el('rect', { class: 'pn-bc__leader', x: x - 7, y: y - 7, width: 14, height: 14, rx: 2 }));
       c.appendChild(el('text', { class: 'pn-bc__leader-label', x: x + 11, y: y - 9 }, l.id));
     });
     if (i === 1) {
