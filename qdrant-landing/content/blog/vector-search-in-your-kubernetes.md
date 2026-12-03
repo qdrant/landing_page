@@ -46,7 +46,7 @@ Management instructions travel the other way. The Cloud Agent acts on them insid
 
 [TODO: how customers review each change, pending sign-off] To see each change as it lands, turn on Kubernetes audit logging for the Qdrant namespace and alert on changes to its network policies. When your review calls for full isolation, Private Cloud runs the same Operator ([Hybrid and Private Cloud](/documentation/hybrid-private-cloud/)).
 
-If the connection drops, [TODO: what keeps running while disconnected, pending sign-off]. Your team owns the alert for this: the Agent's own metrics cover its connection to Qdrant Cloud ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
+If the connection drops, [TODO: what keeps running while disconnected, pending sign-off]. Alert on the drop yourself: the Agent's own metrics cover its connection to Qdrant Cloud ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
 
 With the table, the hosts, and the agent's scope in writing, your security team reviews every action Qdrant takes in the cluster, and your platform team knows which alerts to build itself.
 
