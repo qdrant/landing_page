@@ -257,6 +257,34 @@ The result of this API contains one array per search requests.
 }
 ```
 
+### Handle Errors Per Query {version="1.21.0"}
+
+By default, if one query in a batch fails, for example because it references a point that doesn't exist, the whole batch fails. To get the results of the other queries anyway, set `on_error` to `fail_query`:
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/batch-search-fail-query/" >}}
+
+The item of the failed query has an empty `points` array and an `error` object with a `code` (`point_not_found`, `not_found`, `bad_request`, or `other`), a `message`, and, when relevant, a `point_id`:
+
+```json
+{
+  "result": [
+    { "points": [ { "id": 10, "score": 0.81 } ] },
+    {
+      "points": [],
+      "error": {
+        "code": "point_not_found",
+        "message": "No point with id 99999 found",
+        "point_id": 99999
+      }
+    }
+  ],
+  "status": "ok",
+  "time": 0.001
+}
+```
+
+Only errors caused by a single query fail just that query: a referenced point that is not found in the query or in its prefetches, an invalid text query, and errors converting the query into a shard request. Other errors still fail the whole batch, such as authorization and strict mode errors, a missing collection or `lookup_from` collection, inference errors, and timeouts. `on_error` is available only on the `query/batch` endpoint.
+
 ## Query by ID
 
 Whenever you need to use a vector as an input, you can always use a [point ID](/documentation/manage-data/points/#point-ids) instead.

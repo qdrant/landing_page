@@ -125,7 +125,7 @@ These vectors then used to perform the recommendation in the current collection,
 
 ## Batch Recommendation API {version="0.10.0"}
 
-Similar to the batch search API in terms of usage and advantages, it enables the batching of recommendation requests.
+Similar to the batch search API in terms of usage and advantages, it enables the batching of recommendation requests. If a request references a point that doesn't exist, the whole batch fails by default. Set `on_error` to `fail_query` to still get the results of the other requests. Refer to [Handle Errors Per Query](/documentation/search/search/#handle-errors-per-query).
 
 {{< code-snippet path="/documentation/headless/snippets/query-points-explore/recommend-batch/" >}}
 
