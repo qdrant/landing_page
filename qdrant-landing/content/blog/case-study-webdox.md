@@ -30,8 +30,10 @@ The team tested alternatives and found Qdrant the easiest to build on, with the 
 {{< quote
   text="Webdox works with contracts. They have to be available, and the information we serve has to be exact. Availability is our main driver."
   name="Marcelo Clavel"
-  role="Cloud Architect"
+  name_url="https://www.linkedin.com/in/marceloclavel/"
+  role="Head of Infrastructure"
   company="Webdox"
+  avatar="/img/customers/marcelo-clavel.png"
   logo="/img/customers-case-studies-logo/webdox.svg"
   featured="true" >}}
 
@@ -42,8 +44,10 @@ Legal Whisper, one of Webdox's products, began as a research assistant for Chile
 {{< quote
   text="Legal Whisper is mainly an AI product, and it's built around vector search. It combines semantic and lexical search with a language model to answer questions about Chilean legislation."
   name="Luis Tapia"
+  name_url="https://www.linkedin.com/in/luis-alberto-tapia-araya-b48b65120/"
   role="Head of Engineering"
   company="Webdox"
+  avatar="/img/customers/luis-tapia.png"
   logo="/img/customers-case-studies-logo/webdox.svg" >}}
 
 Usage climbs quickly when Webdox invites its CLM customers to try it, and Marcelo Clavel, who leads the platform team, says Qdrant has absorbed the load.
@@ -61,8 +65,10 @@ Qdrant was the easiest to start building on. The documentation covered what the 
 {{< quote
   text="We needed a partner like Qdrant that could absorb this flow of data and scale at the same pace."
   name="Marcelo Clavel"
-  role="Cloud Architect"
+  name_url="https://www.linkedin.com/in/marceloclavel/"
+  role="Head of Infrastructure"
   company="Webdox"
+  avatar="/img/customers/marcelo-clavel.png"
   logo="/img/customers-case-studies-logo/webdox.svg" >}}
 
 ## Moving the Data Through Webdox's Own Pipeline
@@ -76,8 +82,10 @@ Webdox holds other companies' contracts and is certified on ISO 27001, SOC 2, an
 {{< quote
   text="For us, security and not going over the internet mattered. All of our clusters connect internally through Private Service Connect, and it's one of the security features we use most."
   name="Marcelo Clavel"
-  role="Cloud Architect"
+  name_url="https://www.linkedin.com/in/marceloclavel/"
+  role="Head of Infrastructure"
   company="Webdox"
+  avatar="/img/customers/marcelo-clavel.png"
   logo="/img/customers-case-studies-logo/webdox.svg" >}}
 
 Cluster layout, cost, and security settings are managed in one place, the Qdrant Cloud console. When the team needs help, it talks to Qdrant engineers directly, which Marcelo says sped up adoption.
@@ -85,8 +93,10 @@ Cluster layout, cost, and security settings are managed in one place, the Qdrant
 {{< quote
   text="From an administration and infrastructure standpoint, I'm very happy with Qdrant. It works quite well, and our developers are happy with it too."
   name="Marcelo Clavel"
-  role="Cloud Architect"
+  name_url="https://www.linkedin.com/in/marceloclavel/"
+  role="Head of Infrastructure"
   company="Webdox"
+  avatar="/img/customers/marcelo-clavel.png"
   logo="/img/customers-case-studies-logo/webdox.svg" >}}
 
 ## Precision for Legal Research, Speed for Contract Questions
@@ -96,8 +106,10 @@ Webdox's search use cases ask for different things, so the team tunes search for
 {{< quote
   text="Two laws can be very similar on two topics, and one word can change how the law is understood. In that case, Qdrant's precision is essential."
   name="Luis Tapia"
+  name_url="https://www.linkedin.com/in/luis-alberto-tapia-araya-b48b65120/"
   role="Head of Engineering"
   company="Webdox"
+  avatar="/img/customers/luis-tapia.png"
   logo="/img/customers-case-studies-logo/webdox.svg" >}}
 
 Brain Companion answers questions about a single contract, where a business user wants speed more than precision. There Webdox may use [quantization](https://qdrant.tech/documentation/manage-data/quantization/) to make vectors smaller and responses faster, and Marcelo expects larger savings as more projects adopt it.
@@ -107,8 +119,10 @@ Across both, Webdox uses metadata [filters](https://qdrant.tech/documentation/se
 {{< quote
   text="Response time is not related to the vector search, because on our side that's fast. It's more on the LLM side."
   name="Luis Tapia"
+  name_url="https://www.linkedin.com/in/luis-alberto-tapia-araya-b48b65120/"
   role="Head of Engineering"
   company="Webdox"
+  avatar="/img/customers/luis-tapia.png"
   logo="/img/customers-case-studies-logo/webdox.svg" >}}
 
 ## Qdrant Lowers Risk as the AI Products Multiply
@@ -120,8 +134,10 @@ Vector search started with one product. Several projects use Qdrant now, and tog
 {{< quote
   text="We have a lot of uses for vectors. It's now in basically every part of the product."
   name="Luis Tapia"
+  name_url="https://www.linkedin.com/in/luis-alberto-tapia-araya-b48b65120/"
   role="Head of Engineering"
   company="Webdox"
+  avatar="/img/customers/luis-tapia.png"
   logo="/img/customers-case-studies-logo/webdox.svg" >}}
 
 ## What's Next: More AI Across the Contract Lifecycle
@@ -131,8 +147,10 @@ Webdox keeps adding AI features, and each one adds vectors.
 {{< quote
   text="Every day we have a new feature, a new idea. We have something projected, and tomorrow we think of a new idea and the projections go very, very high."
   name="Luis Tapia"
+  name_url="https://www.linkedin.com/in/luis-alberto-tapia-araya-b48b65120/"
   role="Head of Engineering"
   company="Webdox"
+  avatar="/img/customers/luis-tapia.png"
   logo="/img/customers-case-studies-logo/webdox.svg" >}}
 
 Webdox is confident it can handle that growth. With Qdrant, Luis says, the team can scale the way it needs to, and Marcelo says Qdrant will be Webdox's main engine for the projects ahead.
