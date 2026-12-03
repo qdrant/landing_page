@@ -12,11 +12,11 @@
       <h1 id="catalog-title" class="catalog__title">Hugo port of qdrant-brand-kit</h1>
       <p class="catalog__note">
         The brand kit's website components, rebuilt for qdrant.tech. Pages opt in with
-        <code>type: marketing-26/&lt;section&gt;</code>; the pages built so far are previewed at
-        <a class="web-link" href="/marketing-26/home/">/marketing-26/home/</a>,
-        <a class="web-link" href="/marketing-26/resilience/">/marketing-26/resilience/</a>,
-        <a class="web-link" href="/marketing-26/blog/">/marketing-26/blog/</a>, and
-        <a class="web-link" href="/marketing-26/qdrant-vector-database/">/marketing-26/qdrant-vector-database/</a>;
+        <code>type: marketing-26/&lt;section&gt;</code>, for example
+        <a class="web-link" href="/">the home page</a>,
+        <a class="web-link" href="/resilience/">/resilience/</a>,
+        <a class="web-link" href="/blog/">/blog/</a>, and
+        <a class="web-link" href="/qdrant-vector-database/">/qdrant-vector-database/</a>;
         the partials are in <code>layouts/partials/marketing-26/</code>, the styles and scripts in <code>assets/marketing-26/</code>.
       </p>
       <p class="catalog__note">
@@ -26,7 +26,7 @@
       </p>
       <p class="catalog__note">
         This page is built only with <code>HUGO_PARAMS_CATALOG=true</code>. It follows the kit's
-        <a class="web-link" href="https://qdrant-brand-studio.netlify.app/web/canvas">canvas</a>: its categories, sections, and
+        <a class="web-link" href="https://qdrant-brand-studio.netlify.app/web/canvas" target="_blank" rel="noopener">canvas</a>: its categories, sections, and
         variants, in its order. Compare each piece with the original there.
       </p>
       <div class="catalog__row" role="group" aria-label="Theme">
@@ -59,15 +59,15 @@
     <div class="section__inner catalog__stack">
       <div class="catalog__section-head">
         <h3 id="catalog-{{ .id }}" class="catalog__heading">{{ .name }}</h3>
-        <a class="web-link text-small" href="{{ $kitURL }}/docs/{{ .id }}">In the brand kit</a>
+        <a class="web-link text-small" href="{{ $kitURL }}/docs/{{ .id }}" target="_blank" rel="noopener">In the brand kit</a>
       </div>
       {{- if not $ported }}
       <p class="text-small catalog__unported">No ported components available, check the
-        <a class="web-link" href="{{ $kitURL }}/docs/{{ .id }}">brand kit</a> to see available designs.</p>
+        <a class="web-link" href="{{ $kitURL }}/docs/{{ .id }}" target="_blank" rel="noopener">brand kit</a> to see available designs.</p>
       {{- else if $missing }}
       <p class="text-small catalog__unported">Not ported yet:
         {{ range $i, $v := $missing }}{{ if $i }}, {{ end }}{{ $v.name }}{{ if $v.proposal }} (proposal){{ end }}{{ end }}.
-        See them in the <a class="web-link" href="{{ $kitURL }}/docs/{{ .id }}">brand kit</a>.</p>
+        See them in the <a class="web-link" href="{{ $kitURL }}/docs/{{ .id }}" target="_blank" rel="noopener">brand kit</a>.</p>
       {{- end }}
     </div>
   </section>

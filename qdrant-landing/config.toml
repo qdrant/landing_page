@@ -113,8 +113,8 @@ disableKinds = ["taxonomy", "term"]
     environment = '{production}'
     path = '{**.skip,**.skip/*}'
 
-# The marketing-26 preview pages (content/marketing-26/<name>/, one folder per page): never built in production, and
-# elsewhere built but not listed (no sitemap, RSS, or llms.txt entries), until they move to their real URLs.
+# The marketing-26 catalog (content/marketing-26/_content.gotmpl, /marketing-26/catalog/): never built in production,
+# and elsewhere built but not listed (no sitemap, RSS, or llms.txt entries).
 [[cascade]]
   [cascade.build]
     list = 'never'
@@ -128,6 +128,13 @@ disableKinds = ["taxonomy", "term"]
   [cascade.target]
     environment = '{development,staging}'
     path = '/marketing-26/*'
+[[cascade]]
+  [cascade.build]
+    list = 'never'
+    render = 'never'
+  [cascade.target]
+    environment = '{development,staging}'
+    path = '/marketing-26'
 
 [mediaTypes."text/markdown"]
   suffixes = ["md"]

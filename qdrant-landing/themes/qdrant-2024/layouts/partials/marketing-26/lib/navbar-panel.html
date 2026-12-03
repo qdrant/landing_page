@@ -30,10 +30,10 @@
 
       {{- if $isHome }}
       <div class="navbar__highlight web-plate web-plate-simple">
-        <a class="navbar__highlight-link" href="{{ $highlight.href }}">
+        <a class="navbar__highlight-link" href="{{ $highlight.href }}"{{ (partial "marketing-26/lib/external-link.html" $highlight.href).attrs }}>
           {{- $highlight.label -}}
           {{- partial "marketing-26/icon.html" (dict "name" "arrow-up-right" "size" 14 "class" "web-icon-text navbar__highlight-icon" "stroke" 2.75) -}}
-        </a>
+        {{ (partial "marketing-26/lib/external-link.html" $highlight.href).note }}</a>
       </div>
       {{- end }}
 
@@ -41,7 +41,7 @@
       <ul class="navbar__features" style="--rows: {{ math.Ceil (div (float (len $items)) 2) }}">
         {{- range $i, $item := $items }}
         <li>
-          <a class="navbar__feature" href="{{ $item.href }}">
+          <a class="navbar__feature" href="{{ $item.href }}"{{ (partial "marketing-26/lib/external-link.html" $item.href).attrs }}>
             {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon "index" $i "size" "lg") -}}
             <span class="navbar__feature-text">
               <span class="navbar__feature-label">
@@ -50,7 +50,7 @@
               </span>
               {{- with $item.description }}<span class="navbar__feature-description">{{ . }}</span>{{ end -}}
             </span>
-          </a>
+          {{ (partial "marketing-26/lib/external-link.html" $item.href).note }}</a>
         </li>
         {{- end }}
       </ul>
@@ -63,11 +63,11 @@
         <ul class="navbar__column">
           {{- range first $size (after (mul $c $size) $items) }}
           <li>
-            <a class="navbar__link" href="{{ .href }}">
+            <a class="navbar__link" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
               {{- partial "marketing-26/icon.html" (dict "name" .icon "size" 16 "class" "navbar__link-icon") -}}
               <span class="navbar__link-label">{{ .label }}</span>
               {{- with .tag }}{{ partial "marketing-26/components/badge.html" (dict "label" .) }}{{ end -}}
-            </a>
+            {{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>
           </li>
           {{- end }}
         </ul>
@@ -78,13 +78,13 @@
     {{- end }}
   </div>
   {{- with $featured }}
-  <a class="navbar__featured web-plate" href="{{ .link.href }}">
+  <a class="navbar__featured web-plate" href="{{ .link.href }}"{{ (partial "marketing-26/lib/external-link.html" .link.href).attrs }}>
     {{- with .tag }}{{ partial "marketing-26/components/badge.html" (dict "label" .) }}{{ end }}
     <span class="navbar__featured-text">
       <span class="navbar__featured-title">{{ .title }}</span>
       <span class="navbar__featured-link">{{ .link.label }}</span>
     </span>
-  </a>
+  {{ (partial "marketing-26/lib/external-link.html" .link.href).note }}</a>
   {{- end }}
 </div>
 {{- /* */ -}}
