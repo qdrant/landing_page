@@ -57,7 +57,7 @@
           <div>{{ partial "common/retirement-notice.html" $post | markdownify }}</div>
         </aside>
         {{- end }}
-        <div class="prose">
+        <div class="prose" data-size="lead">
           {{- $content | safeHTML }}
           {{- /* The author's bio, for posts that opt in with author_profile (common/blog-author-profile.html, read from
                  the original post), as the old pages and the Markdown output end. The kit has no author card, so it
