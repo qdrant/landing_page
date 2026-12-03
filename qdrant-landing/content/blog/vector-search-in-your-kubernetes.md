@@ -33,7 +33,7 @@ On Hybrid Cloud, your team runs Kubernetes, from patching the nodes to recoverin
 
 ## Know What Qdrant Sees and Changes in Your Cluster
 
-Onboarding installs three Qdrant components in a namespace you choose: the Operator, the Cloud Agent, and the Prometheus Agent. Installing them takes cluster-admin access ([Setup](/documentation/hybrid-cloud/hybrid-cloud-setup/)). From then on, Hybrid Cloud needs outbound connections on port 443 only: its components reach grpc.cloud.qdrant.io and api.cloud.qdrant.io, and your nodes pull Qdrant's images and charts from registry.cloud.qdrant.io or from your own mirror. This table splits what stays from what Qdrant Cloud receives ([Hybrid Cloud](/documentation/hybrid-cloud/)):
+Onboarding installs three Qdrant components in a namespace you choose: the Operator, the Cloud Agent, and the Prometheus Agent. Installing them takes cluster-admin access ([Setup](/documentation/hybrid-cloud/hybrid-cloud-setup/)). From then on, Hybrid Cloud needs outbound connections on port 443 only: its components reach grpc.cloud.qdrant.io and api.cloud.qdrant.io, and your nodes pull Qdrant's images and charts from registry.cloud.qdrant.io or from your own mirror. This table splits the data that stays in your cluster from the data Qdrant Cloud receives ([Hybrid Cloud](/documentation/hybrid-cloud/)):
 
 | In Your Cluster | To Qdrant Cloud |
 |---|---|
@@ -88,7 +88,7 @@ Pass this checklist and Qdrant starts with the disks, headroom, and network it n
 
 These steps take the review from questions to sign-off:
 
-1. Share the table of what stays and what's sent, the hosts, and the agent's scope with your security team. Ask us how long Qdrant keeps telemetry.
+1. Share the table of data that stays and data that's sent, the hosts, and the agent's scope with your security team. Ask us how long Qdrant keeps telemetry.
 2. Walk the checklist with your platform team.
 3. Size the first cluster with [Capacity Planning](/documentation/capacity-planning/), then run the [setup](/documentation/hybrid-cloud/hybrid-cloud-setup/).
 
