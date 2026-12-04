@@ -16,7 +16,7 @@ directory:
 
 Clusters on [Qdrant Cloud](/documentation/cloud/) can generate embeddings on the server. Instead of a vector, you send the text or image together with a model name, and Qdrant embeds it before storing or searching. You don't run a separate embedding service. Two kinds of models are available:
 
-- **Models hosted by Qdrant Cloud**, listed in the Models tables. They need no extra API key and work on every cluster, including free-tier clusters, at no token cost.
+- **Models hosted by Qdrant Cloud**, listed in the Models tables. They need no extra API key and have no token cost on any cluster. Free-tier clusters can only use a subset of the models.
 - **Models from external providers**, such as OpenAI, Cohere, and any embedding model on OpenRouter, billed by the provider through your own API key. See [External Providers](#external-providers).
 
 ## Models

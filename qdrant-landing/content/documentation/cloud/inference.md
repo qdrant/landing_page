@@ -76,7 +76,7 @@ Qdrant-hosted models embed text. For image embeddings, use a multimodal model fr
 
 #### Billing for Qdrant-Hosted Models
 
-Qdrant-hosted models are free to use on every Managed Cloud cluster, including free-tier clusters. Qdrant still records usage per model, which you can see on the Inference tab of the Cluster Details page.
+Qdrant-hosted models are free to use on every Managed Cloud cluster. Free-tier clusters can only use a subset of the models. Qdrant still records usage per model, which you can see on the Inference tab of the Cluster Details page.
 
 ### External Models
 
