@@ -42,11 +42,11 @@ Onboarding installs three Qdrant components in a namespace you choose: the Opera
 | API keys | Database details: collection names and configuration, and counts of vectors, queries, and indexing operations |
 | Database logs | Kubernetes operations and scheduling events for the databases and Qdrant's components |
 
-Management instructions travel the other way. The Cloud Agent acts on them inside its namespace: it creates, updates, and deletes your Qdrant clusters, and Qdrant's built-in Helm controller keeps the Operator and Agent on the versions Qdrant ships. [TODO: the agent's permissions after installation, pending sign-off]
+Management instructions travel the other way: the Cloud Agent polls Qdrant Cloud for them on a timer. It creates, updates, and deletes your Qdrant clusters in the Qdrant namespace, and its built-in Helm controller keeps the Operator and Agent on the versions Qdrant ships. The Operator works inside that namespace with least-privilege permissions, while the Agent, which installs and upgrades Qdrant's components, also holds the cluster-wide permissions those installs need ([Shared Responsibility](/documentation/shared-responsibility/)). To list the Operator's current permissions, run `kubectl get role -n <your-qdrant-namespace>`.
 
-[TODO: how customers review each change, pending sign-off] To see each change as it lands, turn on Kubernetes audit logging for the Qdrant namespace and alert on changes to its network policies. When your review calls for full isolation, Private Cloud runs the same Operator ([Hybrid and Private Cloud](/documentation/hybrid-private-cloud/)).
+Every change the Agent and Operator make lands in your cluster, where your team can see it. To track each one, turn on Kubernetes audit logging and filter by the Agent's and Operator's service accounts. If Qdrant's control plane were ever compromised, an attacker could make the changes those permissions allow. When your review calls for full isolation, Private Cloud runs the same Operator ([Hybrid and Private Cloud](/documentation/hybrid-private-cloud/)).
 
-If the connection drops, [TODO: what keeps running while disconnected, pending sign-off]. Alert on the drop yourself: the Agent's own metrics cover its connection to Qdrant Cloud ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
+When a poll fails, your clusters keep serving traffic, and configuration changes, API key changes, telemetry, and status updates wait for the next successful poll. To catch a run of failed polls, alert on the Agent's metrics when its failed calls to Qdrant Cloud keep rising or its successful calls stop ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
 
 With the table, the hosts, and the agent's scope in writing, your security team reviews every action Qdrant takes in the cluster, and your platform team knows which alerts to build itself.
 
@@ -66,7 +66,7 @@ Your team adds the nodes, and every database job Qdrant runs depends on somethin
 
 Sources: [Backup and Restore](/documentation/hybrid-cloud/backup-restore/), [Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/), [Premium](/documentation/cloud-premium/).
 
-If you run Argo CD or Flux, manage Qdrant clusters through Terraform or the Cloud API, and leave the Operator and Agent to Qdrant's built-in Helm controller. [TODO: Argo CD and Flux sync settings, pending sign-off] Check who the account owner is before go-live, since Qdrant's alert emails go there.
+If you run Argo CD or Flux, manage Qdrant clusters through Terraform or the Cloud API, leave the Operator and Agent to Qdrant's built-in Helm controller, and keep the resources Qdrant manages out of your syncs. Check who the account owner is before go-live, since Qdrant's alert emails go there.
 
 Put a name in your team's column for every row before the first cluster goes live, because any row still waiting for a name is a job that Managed Cloud runs for you.
 
@@ -78,8 +78,8 @@ Qdrant stores each node's data on its own volume and keeps a cluster serving thr
 - **Headroom:** Hybrid Cloud reserves 20% of each database pod's CPU and memory for system components, so plan capacity from the rest, and pick a shard count that's a multiple of your node count so every node carries an even share ([Capacity Planning](/documentation/capacity-planning/)).
 - **Network:** open outbound port 443 to the hosts, through your proxy if you use one, and mirror Qdrant's images and charts for nodes that pull from internal registries. If you change the default network policies, keep port 6335 open between a cluster's pods for node-to-node traffic.
 - **Scheduling:** set node selectors and tolerations in the environment for the Operator, Agent, and monitoring, and in each cluster's scheduling options for its database pods.
-- **Node maintenance:** roll nodes one at a time and let replicas recover before the next, whether Karpenter, EKS Auto Mode, or a node pool upgrade drives it. [TODO: disruption budgets, pending sign-off]
-- **Monitoring:** scrape the Operator on port 9290, the Cloud Agent on 9090, and each database on 6333, plus kube-state-metrics for the namespace's pods and volumes ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
+- **Node maintenance:** drain nodes one at a time and let replicas recover before the next, whether Karpenter, EKS Auto Mode, or a node pool upgrade drives it. The Operator sets a PodDisruptionBudget for each cluster that lets one pod go down at a time, and you can change it per cluster ([Operator Configuration](/documentation/hybrid-cloud/operator-configuration/)). A cluster with a single replica goes offline while its node drains, so replicate the collections that need to keep serving.
+- **Monitoring:** scrape the Operator on port 9290, the Cloud Agent on 9090, the cluster exporter for every database pod, and kube-state-metrics for the namespace's pods and volumes ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
 - **Teardown:** delete the clusters first, then the environment, then run the cleanup script.
 
 Pass this checklist and Qdrant starts with the disks, headroom, and network it needs, while your on-call team starts with the metrics to act on trouble early.
@@ -88,7 +88,7 @@ Pass this checklist and Qdrant starts with the disks, headroom, and network it n
 
 These steps take the review from questions to sign-off:
 
-1. Share the section on what Qdrant sees and changes with your security team. Ask us how long Qdrant keeps telemetry.
+1. Share the data table and the host list with your security team. Ask us how long Qdrant keeps telemetry.
 2. Go through the checklist with your platform team.
 3. Size the first cluster with [Capacity Planning](/documentation/capacity-planning/), then run the [setup](/documentation/hybrid-cloud/hybrid-cloud-setup/).
 
