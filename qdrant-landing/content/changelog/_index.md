@@ -246,6 +246,11 @@ entries:
     url: /documentation/private-cloud/changelog/#194-2026-01-15
 
   - product: cloud
+    version: "Free Usage of Cloud Inference Embedding Models"
+    kind: release
+    date: 2026-12-02
+    description: "All hosted embedding models in Qdrant Cloud Inference can now be used for free."
+  - product: cloud
     version: "New AWS Region: Seoul"
     kind: release
     date: 2026-11-17
