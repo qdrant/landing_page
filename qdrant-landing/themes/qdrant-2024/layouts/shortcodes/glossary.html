@@ -1,0 +1,72 @@
+{{- $topics := site.Data.learn.glossary -}}
+<div class="search-glossary" data-shortcode="glossary">
+  <h1>{{ .Page.Title }}</h1>
+  <p>Definitions for Qdrant and vector search, from points and collections to HNSW and reranking.</p>
+
+  <div class="search-glossary__layout">
+    <div>
+      <div class="search-glossary__controls" hidden>
+        <label class="search-glossary__lookup">
+          <span class="visually-hidden">Find a term</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4 4"/></svg>
+          <input type="search" autocomplete="off" spellcheck="false" placeholder="Find a term">
+        </label>
+        <div class="search-glossary__jump">
+          <label for="glossary-topic" class="visually-hidden">Jump to a topic</label>
+          <select id="glossary-topic">
+            <option value="">Jump to a topic</option>
+            {{ range $topics }}
+              <option value="#topic-{{ .id }}">{{ .name }}</option>
+            {{ end }}
+          </select>
+        </div>
+      </div>
+
+      <p class="search-glossary__status" role="status"></p>
+      {{ range $topics }}
+        <details class="search-glossary__topic" id="topic-{{ .id }}"{{ if eq .id "data-model" }} open{{ end }}>
+          <summary>
+            <h2>
+              <span class="search-glossary__topic-name">{{ .name }}</span>
+              <span class="search-glossary__count">{{ len .terms }} terms</span>
+              <svg class="search-glossary__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </h2>
+          </summary>
+
+          <dl class="search-glossary__entries">
+            {{ range .terms }}
+              <div class="search-glossary__term" id="{{ .id }}" {{ with .aliases }}data-aliases="{{ . }}"{{ end }}>
+                <dt><a href="#{{ .id }}">{{ .name }}<span aria-hidden="true" class="search-glossary__anchor">#</span></a></dt>
+                <dd>
+                  {{ $.Page.RenderString (dict "display" "block") .definition }}
+                  {{ with .image }}
+                    <figure class="search-glossary__figure">
+                      <div role="img" aria-label="{{ .alt }}">
+                        {{- $file := printf "static%s" .src -}}
+                        {{- $svg := readFile $file -}}
+                        {{- replaceRE `<svg\b` `<svg aria-hidden="true"` $svg | safeHTML -}}
+                      </div>
+                      <figcaption>{{ .caption }}</figcaption>
+                    </figure>
+                  {{ end }}
+                  {{ with .docs }}<a class="search-glossary__docs" href="{{ .url }}">{{ .label }}</a>{{ end }}
+                </dd>
+              </div>
+            {{ end }}
+          </dl>
+        </details>
+      {{ end }}
+    </div>
+    <nav class="search-glossary__topics" aria-label="Glossary topics">
+      <p>Topics</p>
+      <ul>
+        {{ range $topics }}
+          <li><a href="#topic-{{ .id }}">{{ .name }}</a></li>
+        {{ end }}
+      </ul>
+      <div class="d-none d-xl-block">
+        {{ partial "common/copy-markdown/button.html" (dict "page" .Page "glyph" "outline") }}
+      </div>
+    </nav>
+  </div>
+</div>
