@@ -98,6 +98,11 @@ items:
     status: planned
     area: Operations
     description: "Write collection snapshots straight to S3 or another snapshot storage without a temporary local copy, so snapshots no longer need spare disk space."
+  - title: Qdrant Serverless GA
+    product: cloud
+    status: planned
+    area: Deployment
+    description: "General availability launch of Qdrant Serverless in January 2027."
   - title: Cross-Region Replication
     product: cloud
     status: planned
