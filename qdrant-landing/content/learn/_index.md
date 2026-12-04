@@ -97,6 +97,11 @@ content:
         link:
           url: /documentation/search-tuning/
           text: Explore Search Tuning
+      - title: Glossary
+        description: Look up search terms such as cosine similarity, BM25, and embeddings.
+        link:
+          url: /learn/glossary/
+          text: Browse the Glossary
       - title: Watch Talks & Tutorials
         description: Learn from video walkthroughs, technical talks, and conversations with the Qdrant team.
         link:
@@ -114,6 +119,7 @@ Choose Guides for practical decisions, Tutorials & Examples for an implementatio
 - [Tutorials & Examples](/learn/examples/)
 - [Courses](/course/)
 - [Technical Articles](/articles/)
+- [Glossary](/learn/glossary/)
 - [Videos on YouTube](https://www.youtube.com/channel/UC6ftm8PwH1RU_LM1jwG0LQA)
 
 Start with the resource that answers your current question.

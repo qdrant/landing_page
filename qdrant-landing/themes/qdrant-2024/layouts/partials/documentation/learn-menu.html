@@ -46,6 +46,9 @@
   <div class="docs-menu__links-group{{ if eq $current "/learn/" }} active{{ end }}">
     <div class="docs-menu__links-group-heading"><a href="/learn/" {{ if eq $current "/learn/" }}aria-current="page"{{ end }}>Overview</a></div>
   </div>
+  <div class="docs-menu__links-group{{ if hasPrefix $current "/learn/glossary/" }} active{{ end }}">
+    <div class="docs-menu__links-group-heading"><a href="/learn/glossary/" {{ if eq $current "/learn/glossary/" }}aria-current="page"{{ end }}>Glossary</a></div>
+  </div>
   {{ range $items }}
     <h3 class="docs-menu__links-title">{{ .title }}</h3>
     <div class="docs-menu__links-group{{ if eq .url $current }} active{{ end }}" {{ if eq .url "/learn/examples/" }}data-example-nav-goal=""{{ end }}>

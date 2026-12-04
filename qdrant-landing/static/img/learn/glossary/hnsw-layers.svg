@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250" role="img" aria-labelledby="glossary-hnsw-layers-title glossary-hnsw-layers-description">
+  <title id="glossary-hnsw-layers-title">HNSW searches in layers</title>
+  <desc id="glossary-hnsw-layers-description">The search starts at the labeled entry point, follows links through an upper layer with few points, then drops to the same point on the base layer and follows more links to a match near the query.</desc>
+  <defs>
+    <marker id="glossary-hnsw-layers-route" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="var(--gl-figure-accent, #6047ff)"/>
+    </marker>
+  </defs>
+  <g fill="var(--gl-figure-surface, #f0f3fa)" stroke="var(--gl-figure-line, #d3d9eb)" stroke-width="1">
+    <rect x="19.5" y="18.5" width="441" height="82" rx="6"/>
+    <rect x="19.5" y="119.5" width="441" height="112" rx="6"/>
+  </g>
+  <g fill="var(--gl-figure-text, #303547)" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">
+    <text x="34" y="42">Upper layer</text>
+    <text x="34" y="145">Base layer</text>
+    <text x="139" y="64" text-anchor="middle">Entry</text>
+    <text x="370" y="220" text-anchor="middle">Match</text>
+    <text x="428" y="220" text-anchor="middle" fill="var(--gl-figure-query, #dc244c)">Query</text>
+  </g>
+  <g fill="none" stroke="var(--gl-figure-muted, #656b7f)" stroke-width="1.5">
+    <path d="M63 75 144 87 197 60 287 79"/>
+    <path d="M63 181 105 207 144 166 197 190 255 160 287 186 314 211 352 179 388 192 425 162"/>
+    <path d="M63 181 144 166m-39 41 92-17m-53-24 79 53 64-33m-90 4 58-30m-32 59 91-8m-59-51 97 19m-65 7 65-7m-38 32 74-19m-36-13 73-17"/>
+  </g>
+  <g fill="var(--gl-figure-muted, #656b7f)" stroke="var(--gl-figure-surface, #f0f3fa)" stroke-width="2">
+    <circle cx="63" cy="75" r="5"/><circle cx="144" cy="87" r="5"/><circle cx="197" cy="60" r="5"/><circle cx="287" cy="79" r="5"/>
+    <circle cx="63" cy="181" r="5"/><circle cx="105" cy="207" r="5"/><circle cx="144" cy="166" r="5"/><circle cx="197" cy="190" r="5"/>
+    <circle cx="223" cy="219" r="5"/><circle cx="255" cy="160" r="5"/><circle cx="287" cy="186" r="5"/><circle cx="314" cy="211" r="5"/>
+    <circle cx="352" cy="179" r="5"/><circle cx="388" cy="192" r="5"/><circle cx="425" cy="162" r="5"/>
+  </g>
+  <g fill="none" stroke="var(--gl-figure-accent, #6047ff)" stroke-width="2.5" stroke-linecap="round" marker-end="url(#glossary-hnsw-layers-route)">
+    <path d="M151 84 189 64"/><path d="M205 62 277 77"/>
+    <path d="M287 87v89" stroke-dasharray="4 5"/>
+    <path d="M295 185 343 180"/><path d="M359 182 379 189"/>
+  </g>
+  <g fill="var(--gl-figure-accent, #6047ff)" stroke="var(--gl-figure-surface, #f0f3fa)" stroke-width="2">
+    <circle cx="144" cy="87" r="5"/><circle cx="197" cy="60" r="5"/><circle cx="287" cy="79" r="5"/>
+    <circle cx="287" cy="186" r="5"/><circle cx="352" cy="179" r="5"/><circle cx="388" cy="192" r="6"/>
+  </g>
+  <path d="m383 198-7 9m41-9 6 9" fill="none" stroke="var(--gl-figure-muted, #656b7f)" stroke-width="1.5"/>
+  <path d="m411 189 5 5-5 5-5-5z" fill="var(--gl-figure-query, #dc244c)"/>
+</svg>
