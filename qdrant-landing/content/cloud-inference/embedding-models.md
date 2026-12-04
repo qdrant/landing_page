@@ -3,13 +3,14 @@ label: Why It Matters
 title: Pick the Right Embedding Model, Or Bring Your Own
 subheading: Use the embedding model that fits your use case.
 description: >-
-  Start at no cost: BM25 and a dense model like all-MiniLM-L6-v2 are free to use,
-  including on free-tier clusters. On paid clusters, models like mxbai and SPLADE run on
-  metered tokens with a monthly free allowance of up to 5 million tokens per model.
+  Every hosted model is free to use on every Managed Cloud cluster, including free-tier
+  clusters: dense models like all-MiniLM-L6-v2 and mxbai-embed-large-v1, sparse models like
+  SPLADE and BM25, and a ColBERT multivector model.
 
 
-  Choose from supported hosted models or bring your own API key for an external provider.
-  Send text or images; Qdrant embeds and searches in one call.
+  Choose a hosted model or bring your own API key for an external provider. Send text, and
+  Qdrant embeds and searches in one call. For images, use a multimodal model from an
+  external provider, such as Cohere.
 link:
   text: Follow the embedding model migration guide
   url: /documentation/tutorials-operations/embedding-model-migration/
@@ -18,20 +19,19 @@ cards:
     icon:
       src: /icons/outline/shield-check-blue.svg
       alt: Shield
-    title: Embed without leaving your cluster
+    title: Embed without a separate service
     description: >-
-      Inference runs inside your Qdrant Cloud cluster's network, so every upsert and
-      query stays on one path, with no external hops, no extra egress, and fewer moving
-      parts to maintain.
+      Qdrant embeds and searches in the same request, so there's no embedding service to
+      run, scale, or call from your application.
   - id: 1
     icon:
       src: /icons/outline/layers-blue.svg
       alt: Layers
-    title: Text, image, and sparse vector models included
+    title: Dense, sparse, and multivector models included
     description: >-
-      Managed Cloud gives you access to multimodal embeddings, plus sparse vector
-      support for BM25-style retrieval, all callable through the same API as your
-      database.
+      Managed Cloud hosts dense, sparse, and multivector text models, including SPLADE and
+      BM25 for keyword-precise retrieval, all callable through the same API you search
+      with.
   - id: 2
     icon:
       src: /icons/outline/puzzle-blue.svg

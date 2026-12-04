@@ -35,7 +35,6 @@ def main():
         entry = {"model": item["name"], "modality": modality}
         if group != "sparse":
             entry["dimensions"] = item["dimensionality"]
-        entry["cost"] = "Paid" if item.get("unitIntPrice") else "Free"
         catalog[group].append(entry)
     for models in catalog.values():
         models.sort(key=lambda model: model["model"].casefold())

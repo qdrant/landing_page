@@ -9,19 +9,19 @@ list:
         answer: Yes. The free tier is a single-node cluster with 0.5 vCPU, 1GB RAM, and 4GB disk. That fits roughly one million 768-dimension vectors. No credit card. Free clusters suspend after 1 week of inactivity and delete after 4 weeks if you don't reactivate them.
       - id: 1
         question: What clouds and regions are supported?
-        answer: AWS, GCP, and Azure across multiple regions. The current questions shows up in the cluster creation flow and on the pricing page. New regions get added when customers ask for them.
+        answer: AWS, GCP, and Azure across multiple regions. The current list shows up in the cluster creation flow and on the pricing page. New regions get added when customers ask for them.
       - id: 2
         question: Which clients and SDKs do you support?
         answer: Official SDKs for Python, TypeScript, Rust, Go, Java, and .NET. The REST and gRPC APIs are documented and identical to open-source Qdrant, so any community client built against the OSS engine works against Cloud.
       - id: 3
         question: Can I bring my own embedding model?
-        answer: Yes. Qdrant Cloud is model-agnostic, so you can bring vectors from OpenAI, Cohere, Voyage, or your own fine-tunes. If you want one less vendor, Qdrant Cloud Inference generates text and image embeddings inside the cluster using models like MiniLM, SPLADE, BM25, Mixedbread Embed-Large, and CLIP. Paid clusters get up to 5 million free tokens per model per month, with no token cap on BM25.
+        answer: Yes. Qdrant Cloud is model-agnostic, so you can bring vectors from OpenAI, Cohere, Voyage, or your own fine-tunes. If you want one less vendor, Qdrant Cloud Inference generates text embeddings in the same request as your search, using models like MiniLM, mxbai-embed-large-v1, SPLADE, and BM25, at no token cost.
   - id: 1
     title: Pricing and Billing
     questions:
       - id: 0
         question: How is pricing calculated?
-        answer: "Resource-based: vCPU, RAM, and storage, billed hourly. Cloud Inference adds usage charges only when you call paid embedding models. The pricing page has a sizing calculator."
+        answer: "Resource-based: vCPU, RAM, and storage, billed hourly. Qdrant-hosted Cloud Inference models carry no token charges. The pricing page has a sizing calculator."
       - id: 1
         question: Are there overage charges or surprise bills?
         answer: No. Cluster sizes are explicit and any change needs your authorization. Capacity alerts fire at 80% so you can upgrade on your own terms before anything breaks.
