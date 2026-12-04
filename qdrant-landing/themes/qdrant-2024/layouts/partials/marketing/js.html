@@ -51,6 +51,11 @@
   <script src="{{ $pageSearchScrollJs.RelPermalink }}"></script>
 {{ end }}
 
+{{ if in (slice "roadmap" "changelog") .Section }}
+  {{ $productUpdatesJs := resources.Get "marketing/js/product-updates.js" | js.Build | minify | resources.Fingerprint "sha512" }}
+  <script src="{{ $productUpdatesJs.RelPermalink }}"></script>
+{{ end }}
+
 {{ if in (slice "customers" "demo") .Section }}
   {{ $catalogFiltersJs := resources.Get "marketing/js/catalog-filters.js" | js.Build | minify | resources.Fingerprint "sha512" }}
   <script src="{{ $catalogFiltersJs.RelPermalink }}"></script>
@@ -72,6 +77,11 @@
 {{ if eq .Section "industries" }}
   {{ $customersJs := resources.Get "marketing/js/industries.js" | js.Build | minify | resources.Fingerprint "sha512" }}
   <script src="{{ $customersJs.RelPermalink }}"></script>
+{{ end }}
+
+{{ if eq .Section "stars" }}
+  {{ $starsJs := resources.Get "marketing/js/stars.js" | js.Build | minify | resources.Fingerprint "sha512" }}
+  <script src="{{ $starsJs.RelPermalink }}"></script>
 {{ end }}
 
 {{ if eq .Section "edge" }}

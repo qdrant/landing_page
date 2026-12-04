@@ -12,18 +12,21 @@ Qdrant Cloud uses three kinds of credentials. Each one protects a different surf
 | Credential | Protects | Created in | Sent as |
 |---|---|---|---|
 | Database API key | A cluster's REST and gRPC APIs, plus its `/metrics` and `/sys_metrics` endpoints | **API Keys** on the Cluster Detail page | The `api-key` header, or `Authorization: Bearer <key>` |
-| Cloud Management Key | The [Cloud API](/documentation/cloud-api/), the [`qcloud` CLI](/documentation/cloud-cli/), and [Terraform](/documentation/cloud-tools/terraform/) | **Access Management** > **Cloud Management Keys** | `Authorization: apikey <key>` |
-| Console sign-in | The Cloud Console | Email, Google, GitHub, or [SSO](/documentation/cloud-account-setup/#enterprise-single-sign-on-sso) | A session. What a user can do is set by [Cloud RBAC](/documentation/cloud-rbac/) |
+| Cloud Management Key | The [Cloud API](/documentation/cloud-automation/cloud-api/), the [`qcloud` CLI](/documentation/cloud-automation/cloud-cli/), and [Terraform](/documentation/cloud-automation/terraform/) | **Access Management** > **Cloud Management Keys** | `Authorization: apikey <key>` |
+| Console sign-in | The Cloud Console | Email, Google, GitHub, or [SSO](/documentation/cloud-account-setup/#enterprise-single-sign-on-sso) | A session. What a user can do is set by [Cloud RBAC](/documentation/cloud-account-setup/rbac/) |
 
 These credentials are independent: a key from one does not grant access to the others. SSO covers Console sign-in only.
 
-This page covers Database API keys. Creating one needs the `write:api_keys` permission, and revoking one needs `delete:api_keys`. See the [permission reference](/documentation/cloud-rbac/permission-reference/#api-keys).
+This page covers Database API keys. Creating one needs the `write:api_keys` permission, and revoking one needs `delete:api_keys`. See the [permission reference](/documentation/cloud-account-setup/permission-reference/#api-keys).
 
 ## Create Database API Keys
 
 <aside role="alert">
     The API key is only shown once after creation. If you lose it, you will need to create a new one. 
 </aside>
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
 
 ![API Key](/documentation/cloud/create-api-key.png)
 
@@ -35,6 +38,34 @@ This page covers Database API keys. Creating one needs the `write:api_keys` perm
 6. Click **Create** and retrieve your API key.
 
 ![API Key](/documentation/cloud/api-key.png)
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. Find the ID of the cluster.
+
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Create a key with manage access. Without `--access-type`, the key gets manage access.
+
+   ```sh
+   qcloud cluster key create <CLUSTER_ID> --name my-key --expires 2027-06-30 --wait
+   ```
+
+1. Create a read-only key.
+
+   ```sh
+   qcloud cluster key create <CLUSTER_ID> --name read-key --access-type read-only --expires 2027-06-30 --wait
+   ```
+
+The `--expires` flag takes a date in `YYYY-MM-DD` format, and the key is valid until the end of that day (UTC). The `--wait` flag returns when the key is active on the cluster.
+
+List the keys of a cluster with `qcloud cluster key list <CLUSTER_ID>`. The CLI creates keys with cluster-wide permissions. It does not create keys that are restricted to a subset of collections.
+
+{{< /tab >}}
+{{< /tabs >}}
 
 Database API keys with granular access control start with `eyJhb` and require cluster version **v1.11.0** or later. See the [Table of Access](/documentation/security/#table-of-access) for the actions each permission level allows.
 
@@ -70,18 +101,93 @@ Set an expiration on every key, and replace keys before they expire:
 
 Use one key per application or environment, so that revoking one key interrupts only the application that uses it. Give each key the narrowest permission it needs: read-only for query-only services, and collection-restricted keys for tenants or teams.
 
+To find and revoke a key:
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+Revoke the key in the **API Keys** section of the Cluster Detail Page.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. Find the ID of the cluster.
+
+   ```sh
+   qcloud cluster list
+   ```
+
+1. List the keys of the cluster to find the ID of the key.
+
+   ```sh
+   qcloud cluster key list <CLUSTER_ID>
+   ```
+
+1. Delete the key. The command asks for confirmation. Use the `--force` flag to skip it.
+
+   ```sh
+   qcloud cluster key delete <CLUSTER_ID> <KEY_ID>
+   ```
+
+{{< /tab >}}
+{{< /tabs >}}
+
 ### When a User Leaves
 
 <aside role="alert">
     A Database API key or Cloud Management Key is <strong>not</strong> deleted or revoked when the user who created it is removed or deleted from the account. The key keeps working with whatever permissions it was granted.
 </aside>
 
-Before or when you [remove a user from an account](/documentation/cloud-rbac/user-management/#removing-a-user-from-an-account):
+Before or when you [remove a user from an account](/documentation/cloud-account-setup/user-management/#removing-a-user-from-an-account):
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
 
 1. Revoke every Database API key that the user created, in the **API Keys** section of each cluster.
 2. Revoke every Cloud Management Key that the user created, in **Access Management** > **Cloud Management Keys**.
 3. Replace the revoked keys in the applications that used them.
-4. Remove the user.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+The tables that `qcloud` prints do not show who created a key. The JSON output includes the creator's email address as `createdByEmail`, so filter on it (needs `jq`).
+
+1. List your clusters, to get their IDs.
+
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Revoke every Database API key that the user created. For each cluster, find the keys that the user created.
+
+   ```sh
+   qcloud cluster key list <CLUSTER_ID> --json \
+     | jq -r '.items[]? | select(.createdByEmail == "<USER_EMAIL>") | .id'
+   ```
+
+1. Delete each of those keys.
+
+   ```sh
+   qcloud cluster key delete <CLUSTER_ID> <KEY_ID>
+   ```
+
+1. Find the Cloud Management Keys that the user created.
+
+   ```sh
+   qcloud iam key list --json \
+     | jq -r '.items[]? | select(.createdByEmail == "<USER_EMAIL>") | .id'
+   ```
+
+1. Delete each of those keys.
+
+   ```sh
+   qcloud iam key delete <KEY_ID>
+   ```
+
+1. Replace the revoked keys in the applications that used them.
+
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Admin Database API Keys
 

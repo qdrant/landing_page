@@ -7,10 +7,10 @@
 <link href="{{ $coreCss.RelPermalink }}" rel="stylesheet" integrity="{{ $coreCss.Data.Integrity }}" />
 
 <!--Code blocks (assets/lib/code-blocks/), shared by both parts-->
-{{ partial "common/code-blocks/css.html" . }}
+{{ if not (hasPrefix .Section "lp-") }}{{ partial "common/code-blocks/css.html" . }}{{ end }}
 
 <!--Heading anchors (assets/lib/heading-anchors/), shared by both parts-->
-{{ partial "common/heading-anchors/css.html" . }}
+{{ if not (hasPrefix .Section "lp-") }}{{ partial "common/heading-anchors/css.html" . }}{{ end }}
 
 <!--Shortcode styles for the shortcodes on this page (assets/shortcodes/), shared by both parts.
     Right after core so they keep the cascade position they had inside core.css.-->
@@ -60,11 +60,14 @@
   {{ $bundles = slice "benchmarks" }}
 {{ else if eq .Section "hybrid-cloud" }}
   {{ $bundles = slice "hybrid-cloud" }}
+{{ else if or (hasPrefix .Section "lp-") (eq .Section "elastic-lucene") }}
+  {{/* /lp/* landing pages: the lp-* sections and elastic-lucene (/lp/lucene/) publish under /lp/ via `url:` */}}
+  {{ $bundles = slice "lp" }}
 {{ else if eq .Section "pricing" }}
   {{ $bundles = slice "pricing" }}
-{{ else if in (slice "industries" "edge" "elastic-lucene" "healthcare") .Section }}
+{{ else if in (slice "industries" "edge" "healthcare") .Section }}
   {{ $bundles = slice "industries" }}
-{{ else if in (slice "partners" "customers" "stars" "community" "qdrant-for-startups" "brand-resources") .Section }}
+{{ else if in (slice "partners" "integrations" "customers" "stars" "community" "qdrant-for-startups" "brand-resources") .Section }}
   {{ $bundles = slice "partners-customers" }}
 {{ end }}
 {{ range $bundles }}

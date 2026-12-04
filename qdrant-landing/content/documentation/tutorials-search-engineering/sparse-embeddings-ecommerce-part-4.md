@@ -1,5 +1,7 @@
 ---
 title: "Fine-Tuning Sparse Embeddings for E-Commerce Search | Part 4: Specialization vs Generalization"
+nav_title: "Part 4: Specialization"
+nav_parent: sparse-embeddings-ecommerce-part-1
 short_description: "Part 4 (theory) of a 5-part tutorial: learn how far a fine-tuned sparse model generalizes and when to specialize."
 description: "Part 4 of a 5-part tutorial on fine-tuning SPLADE for e-commerce search: test cross-domain generalization and decide when to specialize."
 social_preview_image: /documentation/tutorials/sparse-embeddings-ecommerce-part-4/preview/social_preview.jpg

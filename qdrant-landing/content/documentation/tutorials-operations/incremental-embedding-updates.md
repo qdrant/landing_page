@@ -1,5 +1,6 @@
 ---
 title: Incremental Embedding Updates
+nav_title: "Incremental Updates"
 short_description: "Sync embeddings with raw text data that changes over time."
 description: "Keep embeddings in the Qdrant search engine in sync with documentation that changes over time, for up-to-date vector search."
 weight: 32
@@ -267,7 +268,7 @@ step_6 = {
 
 # the migration page moved: same texts, new addresses
 moved = [
-    {**c, "url": "https://qdrant.tech/documentation/tutorials-operations/migration-guide/"}
+    {**c, "url": "https://qdrant.tech/documentation/tutorials-operations/embedding-model-migration/"}
     for c in CHUNKS
     if c["url"] == "https://qdrant.tech/documentation/tutorials-operations/migration/"
 ]

@@ -27,6 +27,10 @@ menuItems:
           name: Qdrant Hybrid Cloud
           icon: hybrid-cloud.svg
           url: /hybrid-cloud/
+        - id: subMenu-0-4
+          name: Qdrant Private Cloud
+          icon: private-cloud.svg
+          url: /private-cloud/
         - id: subMenu-0-5
           name: Qdrant Edge (Beta)
           icon: edge.svg
@@ -35,10 +39,17 @@ menuItems:
           name: Qdrant Serverless (Waitlist)
           icon: serverless.svg
           url: /serverless/
-#       - id: subMenu-0-4
-#         name: Private Cloud
-#         icon: private-cloud.svg
-#         url: /private-cloud/
+      - id: mainMenu-0-1
+        name: Updates
+        subMenuItems:
+        - id: subMenu-0-7
+          name: Changelog
+          icon: changelog.svg
+          url: /changelog/
+        - id: subMenu-0-8
+          name: Roadmap
+          icon: roadmap.svg
+          url: /roadmap/
   - id: menu-1
     name: Solutions
     mainMenuItems:
@@ -167,6 +178,10 @@ menuItems:
             name: Services
             icon: qdrant-enterprise-solutions.svg
             url: /services/
+          - id: subMenu-3-1-1
+            name: Integrations
+            icon: integrations.svg
+            url: /integrations/
           - id: subMenu-3-2
             name: Migration
             icon: migrate.svg

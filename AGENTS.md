@@ -39,7 +39,7 @@ Three things about the build cause more lost time than everything else combined:
 | `qdrant-landing/content/headless/`, `.../documentation/headless/` | Page bundles that are never published as URLs: code snippets, prompts |
 | `qdrant-landing/themes/qdrant-2024/` | The theme: layouts, shortcodes, SCSS, JS |
 | `qdrant-landing/layouts/` | Project layouts, which override the theme's |
-| `netlify/edge-functions/` | Netlify Edge Functions (Deno). `agent-skills.ts` serves `/.well-known/agent-skills/` from skills.qdrant.tech |
+| `netlify/edge-functions/` | Netlify Edge Functions (Deno). `agent-skills.ts` serves `/.well-known/agent-skills/` from skills.qdrant.tech. `agents.ts` runs only for requests Netlify classifies as AI agents or crawlers: it counts them, and serves a page's `index.md` to the ones whose Accept header prefers `text/markdown` |
 | `automation/` | Checks and generators, each with its own README |
 | `.github/workflows/` | CI |
 
@@ -121,6 +121,9 @@ behave differently for agents, give it a `<name>.markdown.md` variant in
 `layouts/shortcodes/` rather than trying to detect the format inside the HTML
 one. `code-snippet`, `include`, `prompt`, and `prompt-index` all do this.
 
+For prose meant only for agents, wrap it in `{{< agents-only >}}...{{< /agents-only >}}`:
+it appears in `index.md` and renders nothing in HTML. See the root `README.md`.
+
 ## Content conventions
 
 - **`weight` in front matter orders the docs sidebar.** Adding a page without
@@ -138,6 +141,22 @@ one. `code-snippet`, `include`, `prompt`, and `prompt-index` all do this.
   a path that exists in the `qdrant/skills` repository is not necessarily
   published. `https://skills.qdrant.tech/llms.txt` lists what is actually
   served.
+
+## Full-width pages
+
+A documentation page can drop the sidebar and the article column with
+`layout: immersive` in its front matter. The layout
+(`themes/qdrant-2024/layouts/documentation/immersive.html`) keeps the
+documentation header and footer; its styles are in
+`assets/docs/css/immersive.scss`. Compose the page from the flat `im` shortcode
+(`{{< im kind="section" ... >}}` and `{{< im kind="end-section" >}}`, and the
+same for `hero`, `card`, `cells`, `cell`, `strip`, `frame`), with Markdown,
+`code-snippet`, and `island` between the calls. Don't nest them in a `{{% %}}`
+pair: Hugo then runs their HTML through Markdown, and indented HTML turns into
+code blocks. Every `im` call needs blank lines around it, or Hugo wraps it into
+a paragraph. The Markdown output turns the blocks into plain headings and text,
+so the content has to read well without the composition. The geo search tutorial
+(`documentation/tutorials-search-engineering/geo-search.md`) is the reference.
 
 ## Code snippets
 

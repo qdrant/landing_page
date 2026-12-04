@@ -12,9 +12,7 @@ aliases:
 
 By default, Qdrant ranks search results based on vector similarity scores. However, you may wish to consider additional factors when ranking results. Qdrant offers several tools to help you accomplish this.
 
-## Score Boosting
-
-_Available as of v1.14.0_
+## Score Boosting {version="1.14.0"}
 
 When introducing vector search to specific applications, sometimes business logic needs to be considered for ranking the final list of results.
 
@@ -66,8 +64,11 @@ There are multiple expressions available. Check the [API docs for specific detai
 - **datetime** - Parse a datetime string (see formats [here](/documentation/manage-data/payload/#datetime)), and use it as a POSIX timestamp in seconds.
 - **datetime key** - Specify that a payload key contains a datetime string to be parsed into POSIX seconds.
 
-It is possible to define a default for when the variable (either from payload or prefetch score) is not found. This is given in the form of a mapping from variable to value.
-If there is no variable and no defined default, a default value of `0.0` is used.
+It is possible to define a default for when a variable (either from payload or prefetch score) is not found. This is given in the form of a mapping from variable to value.
+If no default is defined, the two kinds of variable behave differently:
+
+- A prefetch score that is missing for a point, for example because the point is not in the results of that prefetch, falls back to `0.0`.
+- A payload field that is missing for a point returns an error, so define a default for every payload field that some points might not have.
 
 <aside role="status">
 
@@ -75,16 +76,16 @@ If there is no variable and no defined default, a default value of `0.0` is used
 
 - Formula queries can only be used as a rescoring step.
 - Formula results are always sorted in descending order (bigger is better). **For Euclidean scores, make sure to negate them** to sort closest to farthest.
-- If a score or variable is not available and there is no default value, it will return an error.
+- If a payload field is not available for a point and there is no default value, the query returns an error.
 - If a value is not a number (or the expected type), it will return an error.
 - To leverage payload indices, single-value arrays are considered the same as the inner value. For example, `[0.2]` is the same as `0.2`, but `[0.2, 0.7]` will be interpreted as `[0.2, 0.7]`
 - Multiplication and division are lazily evaluated, meaning that if a 0 is encountered, the rest of the operations don't execute (for example, `0.0 * condition` won't check the condition).
 - Payload variables used within the formula also benefit from having payload indices. Please try to always have a payload index set up for the variables used in the formula for better performance.
 </aside>
 
-### Max and Min
+A payload key can also serve as the whole score. For example, `{"mult": [-1, "price"]}` ranks the cheapest candidates first, because formula results sort in descending order. This works on a field with or without a payload index, although an index is faster. To sort by a payload field with `order_by` instead, see [Sort Results by a Payload Field](/documentation/search/hybrid-queries/#sort-results-by-a-payload-field).
 
-_Available as of v1.19.1_
+### Max and Min {version="1.19.1"}
 
 `max` and `min` take an array of expressions and return the largest or the smallest value. An empty array returns an error.
 
@@ -117,9 +118,7 @@ Place `defaults` alongside `formula`, and include the `$` in each score key. Qdr
 
 </aside>
 
-### Hyperbolic Distance
-
-_Available as of v1.19.1_
+### Hyperbolic Distance {version="1.19.1"}
 
 The `acosh` expression returns the inverse hyperbolic cosine of a single expression, like `sqrt`, `ln`, and `exp`. Use it to rescore hyperbolic embeddings, which place hierarchical data in the Poincaré ball or on the Lorentz hyperboloid, by their exact geodesic distance.
 
@@ -192,9 +191,7 @@ That's how it will look for an application where, after 1 day, results start bei
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/score-boost-time/" >}}
 
-## Maximal Marginal Relevance (MMR)
-
-_Available as of v1.15.0_
+## Maximal Marginal Relevance (MMR) {version="1.15.0"}
 
 [Maximal Marginal Relevance (MMR)](https://www.cs.cmu.edu/~jgc/publication/The_Use_MMR_Diversity_Based_LTMIR_1998.pdf) is an algorithm to improve the diversity of the results. It excels when the dataset has many redundant or very similar points for a query.
 
@@ -214,9 +211,7 @@ This is implemented in Qdrant as a parameter of a nearest neighbors query. You d
 
 **Caveat:** Since MMR ranks one point at a time, the scores produced by MMR in Qdrant refer to the similarity to the query vector. This means that the response will not be ordered by score, but rather by the order of selection of MMR.
 
-## Relevance Feedback
-
-*Available as of 1.17*
+## Relevance Feedback {version="1.17"}
 
 Relevance feedback distills signals from current search results into the next retrieval iteration to surface more relevant documents.
 

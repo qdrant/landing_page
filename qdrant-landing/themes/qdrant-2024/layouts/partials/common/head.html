@@ -1,8 +1,5 @@
 <head>
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, minimal-ui"
-  />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta charset="UTF-8" />
   {{ if partial "common/is-docs-part.html" . }}
     {{ partial "documentation/theme-init.html" . }}
@@ -69,6 +66,9 @@
   {{ with .OutputFormats.Get "Markdown" }}
     <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Page.Title }}" />
   {{ end }}
+
+  <link rel="ard" href="/.well-known/ard.json" />
+  <link rel="ai-catalog" href="/.well-known/ard.json" />
 
   {{ partial "common/seo_schema" . }}
   {{ partial "common/js-head" . }}

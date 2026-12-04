@@ -23,13 +23,36 @@ The **Metrics** and **Requests** sections of the Cluster Details page show the h
 
 ## Logs
 
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
 ![Cluster Logs](/documentation/cloud/cluster-logs.png)
 
-The **Logs** section of the Cluster Details page shows the logs of the database cluster. For a record of API calls, turn on [audit logging](/documentation/cloud/configure-cluster/#audit-logging).
+The **Logs** section of the Cluster Details page shows the logs of the database cluster.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. Find the ID of the cluster.
+
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Get the logs. By default, the command returns the last 3 days. The `--since` and `--until` flags take a duration such as `6h` or `7d`, a date in `YYYY-MM-DD` format, which is read as UTC, or an RFC3339 timestamp.
+
+   ```sh
+   qcloud cluster logs <CLUSTER_ID> --since 6h
+   ```
+
+{{< /tab >}}
+{{< /tabs >}}
+
+For a record of API calls, turn on [audit logging](/documentation/cloud/configure-cluster/#audit-logging).
 
 ## Alerts
 
-The account owner receives automatic emails when a cluster has a capacity, health, version, key, or load problem. Examples are memory or disk use above 80% for more than 5 minutes, a node that ran out of memory, and a Database API key that is about to expire. The [Cluster Alerts](/documentation/cloud/cluster-alerts/) reference lists every alert with its trigger, meaning, and fix. To read alerts from automation, use `qcloud cluster alert list` in the [Cloud CLI](/documentation/cloud-cli/) or the `ListClusterAlerts` method of the [Cloud API](/documentation/cloud-api/).
+The account owner receives automatic emails when a cluster has a capacity, health, version, key, or load problem. Examples are memory or disk use above 80% for more than 5 minutes, a node that ran out of memory, and a Database API key that is about to expire. The [Cluster Alerts](/documentation/cloud/cluster-alerts/) reference lists every alert with its trigger, meaning, and fix. To read alerts from automation, use `qcloud cluster alert list` in the [Cloud CLI](/documentation/cloud-automation/cloud-cli/) or the `ListClusterAlerts` method of the [Cloud API](/documentation/cloud-automation/cloud-api/).
 
 ## Qdrant Database Metrics and Telemetry
 

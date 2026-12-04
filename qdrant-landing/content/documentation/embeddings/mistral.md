@@ -12,7 +12,7 @@ directory:
 
 # Mistral
 
-[Mistral AI](https://docs.mistral.ai/studio/knowledge-rag/embeddings/text_embeddings) provides a text embedding model and a code embedding model through its Embeddings API. There are two ways to use them with Qdrant:
+[Mistral AI](https://docs.mistral.ai/inference/embeddings/text-embeddings) provides a text embedding model and a code embedding model through its Embeddings API. There are two ways to use them with Qdrant:
 
 - Call the Mistral API from your application and send the vectors to Qdrant. This works with any Qdrant deployment, and it's what most of this page covers.
 - On Qdrant Cloud, pass text to Qdrant and let [Qdrant Cloud Inference](#qdrant-cloud-inference) call Mistral Embed through OpenRouter for you.
@@ -88,7 +88,7 @@ For other ways to pass the key, see [External Providers](/documentation/inferenc
 
 ## Next Steps
 
-- Read Mistral's [code embeddings guide](https://docs.mistral.ai/studio/knowledge-rag/embeddings/code_embeddings) for the `codestral-embed` output types.
+- Read Mistral's [code embeddings guide](https://docs.mistral.ai/inference/embeddings/code-embeddings) for the `codestral-embed` output types.
 - [Filter search results](/documentation/search/filtering/) by payload fields.
 - [Combine Mistral vectors with sparse vectors](/documentation/search/hybrid-queries/) for hybrid search.
 - [Reduce memory use with quantization](/documentation/manage-data/quantization/).

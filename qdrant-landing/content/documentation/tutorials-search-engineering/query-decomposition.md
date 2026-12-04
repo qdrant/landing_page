@@ -1,5 +1,6 @@
 ---
 title: Query Decomposition for Multi-Hop Questions
+nav_title: "Query Decomposition"
 short_description: "Answer multi-hop questions by retrieving in steps: an LLM asks each follow-up sub-question, then fuse the per-hop results with RRF."
 description: "Answer multi-hop questions in Qdrant: decompose the query into retrieval steps, let an LLM ask each follow-up, and fuse results with RRF."
 weight: 16

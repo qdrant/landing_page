@@ -39,9 +39,14 @@ This value can range from 1 to the number of replicas you have for each shard.
 
 {{< code-snippet path="/documentation/headless/snippets/create-collection/with-write-consistency-factor/" >}}
 
-Write operations will fail if the number of active replicas is less than the
-`write_consistency_factor`. In this case, the client is expected to send the
-operation again to ensure a consistent state is reached.
+Write operations will fail if fewer than `write_consistency_factor` replicas
+acknowledge them. In this case, send the operation again to ensure a 
+consistent state is reached.
+
+Replicas that are already marked as dead don't receive writes and aren't
+counted. Writes can then succeed on fewer replicas than the
+`write_consistency_factor`. Dead replicas are recovered before they serve
+requests again.
 
 Setting the `write_consistency_factor` to a lower value may allow accepting
 writes even if there are unresponsive nodes. Unresponsive nodes are marked as
@@ -86,9 +91,7 @@ A read with `consistency=majority` returns the value most replicas hold.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/with-consistency-majority/" >}}
 
-### Read Affinity
-
-*Available as of v1.19.0*
+### Read Affinity {version="1.19.0"}
 
 Read `consistency` resolves inconsistencies by querying multiple replicas and comparing their results, at the cost of extra load. When you only need repeated reads to stay stable for a given client, read affinity is a lighter-weight alternative.
 
