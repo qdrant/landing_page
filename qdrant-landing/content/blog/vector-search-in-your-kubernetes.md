@@ -33,7 +33,7 @@ On Hybrid Cloud, your team runs Kubernetes, from patching the nodes to recoverin
 
 ## Know What Qdrant Sees and Changes in Your Cluster
 
-Onboarding installs three Qdrant components in a namespace you choose: the Operator, the Cloud Agent, and the Prometheus Agent. Installing them takes cluster-admin access ([Setup](/documentation/hybrid-cloud/hybrid-cloud-setup/)). From then on, Hybrid Cloud needs outbound connections on port 443 only: its components reach grpc.cloud.qdrant.io and api.cloud.qdrant.io, and your nodes pull Qdrant's images and charts from registry.cloud.qdrant.io or from your own mirror. This table splits the data that stays in your cluster from the data Qdrant Cloud receives ([Hybrid Cloud](/documentation/hybrid-cloud/)):
+Onboarding installs three Qdrant components in a namespace you choose: the Operator, the Cloud Agent, and the Prometheus Agent. Installing them takes cluster-admin access ([Setup](/documentation/hybrid-cloud/hybrid-cloud-setup/)). From then on, Hybrid Cloud needs outbound HTTPS connections only: to the Qdrant Cloud hosts listed in [Network Requirements](/documentation/hybrid-cloud/#network-requirements), and to Qdrant's image registry or your own mirror of it. This table splits the data that stays in your cluster from the data Qdrant Cloud receives ([Hybrid Cloud](/documentation/hybrid-cloud/)):
 
 | In Your Cluster | To Qdrant Cloud |
 |---|---|
@@ -48,7 +48,7 @@ Every change the Agent and Operator make lands in your cluster, where your team 
 
 When a poll fails, your clusters keep serving traffic, and configuration changes, API key changes, telemetry, and status updates wait for the next successful poll. To catch a run of failed polls, alert on the Agent's metrics when its failed calls to Qdrant Cloud keep rising or its successful calls stop ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
 
-With the table, the hosts, and the agent's scope in writing, your security team reviews every action Qdrant takes in the cluster, and your platform team knows which alerts to build itself.
+With the table, the network requirements, and the Agent's scope in writing, your security team reviews every action Qdrant takes in the cluster, and your platform team knows which alerts to build itself.
 
 ## Assign an Owner to Every Operations Job
 
@@ -75,11 +75,11 @@ Put a name in your team's column for every row before the first cluster goes liv
 Qdrant stores each node's data on its own volume and keeps a cluster serving through a node restart when the collections have replicas. This checklist covers what a stateful database asks of your cluster:
 
 - **Storage:** a CSI driver with block storage, volume expansion, and snapshots, plus a VolumeSnapshotClass created before the first cluster ([Setup](/documentation/hybrid-cloud/hybrid-cloud-setup/)). Pick each cluster's storage and snapshot classes on purpose, and set IOPS and throughput where your storage supports it.
-- **Headroom:** Hybrid Cloud reserves 20% of each database pod's CPU and memory for system components, so plan capacity from the rest, and pick a shard count that's a multiple of your node count so every node carries an even share ([Capacity Planning](/documentation/capacity-planning/)).
-- **Network:** open outbound port 443 to the hosts, through your proxy if you use one, and mirror Qdrant's images and charts for nodes that pull from internal registries. If you change the default network policies, keep port 6335 open between a cluster's pods for node-to-node traffic.
+- **Headroom:** Hybrid Cloud reserves part of each database pod's CPU and memory for system components ([Resource Reservation](/documentation/hybrid-cloud/configure-scale-upgrade/#resource-reservation)), so plan capacity from the rest, and pick a shard count that's a multiple of your node count so every node carries an even share ([Shard Count](/documentation/capacity-planning/#shard-count)).
+- **Network:** open outbound HTTPS to the hosts in [Network Requirements](/documentation/hybrid-cloud/#network-requirements), through your proxy if you use one, and mirror Qdrant's images and charts for nodes that pull from internal registries. If you change the default network policies, keep the traffic between a cluster's database pods open ([Configure Network Policies](/documentation/hybrid-cloud/networking-logging-monitoring/#configure-network-policies)).
 - **Scheduling:** set node selectors and tolerations in the environment for the Operator, Agent, and monitoring, and in each cluster's scheduling options for its database pods.
 - **Node maintenance:** drain nodes one at a time and let replicas recover before the next, whether Karpenter, EKS Auto Mode, or a node pool upgrade drives it. The Operator sets a PodDisruptionBudget for each cluster that lets one pod go down at a time, and you can change it per cluster ([Operator Configuration](/documentation/hybrid-cloud/operator-configuration/)). A cluster with a single replica goes offline while its node drains, so replicate the collections that need to keep serving.
-- **Monitoring:** scrape the Operator on port 9290, the Cloud Agent on 9090, the cluster exporter for every database pod, and kube-state-metrics for the namespace's pods and volumes ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
+- **Monitoring:** scrape the Operator, the Cloud Agent, the cluster exporter for every database pod, and kube-state-metrics for the namespace's pods and volumes, on the endpoints listed in [Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/#monitoring).
 - **Teardown:** delete the clusters first, then the environment, then run the cleanup script.
 
 Pass this checklist and Qdrant starts with the disks, headroom, and network it needs, while your on-call team starts with the metrics to act on trouble early.
@@ -88,7 +88,7 @@ Pass this checklist and Qdrant starts with the disks, headroom, and network it n
 
 These steps take the review from questions to sign-off:
 
-1. Share the data table and the host list with your security team. Ask us how long Qdrant keeps telemetry.
+1. Share the data table and the [network requirements](/documentation/hybrid-cloud/#network-requirements) with your security team. Ask us how long Qdrant keeps telemetry.
 2. Go through the checklist with your platform team.
 3. Size the first cluster with [Capacity Planning](/documentation/capacity-planning/), then run the [setup](/documentation/hybrid-cloud/hybrid-cloud-setup/).
 
