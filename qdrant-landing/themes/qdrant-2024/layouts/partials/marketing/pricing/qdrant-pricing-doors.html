@@ -13,6 +13,10 @@
     {{/* Per-tab pricing tiers */}}
     <div class="{{ $class }}__doors-wrapper">
       {{ range .context.Params.tabs }}
+        {{ if .serverless }}
+          {{ partial "marketing/pricing/qdrant-pricing-serverless.html" (dict "class" $class "tab" .) }}
+          {{ continue }}
+        {{ end }}
         <div
           class="{{ $class }}__doors{{ if not .active }}{{ " " }}{{ $class }}__doors--hidden{{ end }}"
           data-doors-tab="{{ .id }}"
@@ -145,5 +149,18 @@
         </div>
       {{ end }}
     </div>
+
+    {{/* Per-tab link under the tiers. Shown and hidden with its tab through data-doors-tab. */}}
+    {{ range .context.Params.tabs }}
+      {{ $tab := . }}
+      {{ with .footerLink }}
+        <p
+          class="{{ $class }}__footer{{ if not $tab.active }}{{ " " }}{{ $class }}__doors--hidden{{ end }}"
+          data-doors-tab="{{ $tab.id }}"
+        >
+          <a href="{{ .url }}" class="link {{ $class }}__footer-link">{{ .text }}</a>
+        </p>
+      {{ end }}
+    {{ end }}
   </div>
 </section>

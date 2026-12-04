@@ -1,0 +1,67 @@
+{{- /*
+  The Serverless panel of the pricing doors: one compact box instead of tier cards.
+  Takes (dict "class" <section class> "tab" <tab from qdrant-pricing-doors-b.md>).
+  It carries data-doors-tab, so the doors tabs show and hide it like the cards.
+*/ -}}
+{{ $class := .class }}
+{{ $tab := .tab }}
+{{ with $tab.serverless }}
+  <div
+    class="{{ $class }}__serverless{{ if not $tab.active }}{{ " " }}{{ $class }}__doors--hidden{{ end }}"
+    data-doors-tab="{{ $tab.id }}"
+  >
+    <div class="{{ $class }}__serverless-header">
+      <div>
+        <div class="{{ $class }}__serverless-heading">
+          <h3 class="{{ $class }}__title">{{ .title }}</h3>
+          {{ with .badge }}<span class="{{ $class }}__serverless-badge">{{ . }}</span>{{ end }}
+        </div>
+        {{ with .tagline }}<p class="{{ $class }}__serverless-tagline">{{ . }}</p>{{ end }}
+      </div>
+      {{ with .cta }}
+        <a href="{{ .url }}" class="{{ $class }}__cta-button {{ $class }}__cta-button--{{ .style }} {{ $class }}__serverless-cta">{{ .text }}</a>
+      {{ end }}
+    </div>
+
+    <div class="{{ $class }}__serverless-body">
+      <div class="{{ $class }}__serverless-choices">
+        {{ range .choices }}
+          <div class="{{ $class }}__serverless-choice">
+            <h4 class="{{ $class }}__serverless-choice-title">
+              {{ .title }}{{ with .subtitle }} <span>{{ . }}</span>{{ end }}
+            </h4>
+            <ul class="{{ $class }}__feature-list">
+              {{ range .items }}
+                <li class="{{ $class }}__feature-item">
+                  <svg class="{{ $class }}__check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M13.3334 4L6.00008 11.3333L2.66675 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>{{ . }}</span>
+                </li>
+              {{ end }}
+            </ul>
+          </div>
+        {{ end }}
+      </div>
+
+      {{ with .pricing }}
+        <div class="{{ $class }}__serverless-pricing">
+          <h4 class="{{ $class }}__serverless-choice-title">{{ .title }}</h4>
+          <dl class="{{ $class }}__serverless-prices">
+            {{ range .items }}
+              <div class="{{ $class }}__serverless-price-row">
+                <dt>{{ .label }}</dt>
+                <dd><strong>{{ .price }}</strong> {{ .unit }}</dd>
+              </div>
+            {{ end }}
+          </dl>
+          {{ with .offer }}
+            <p class="{{ $class }}__serverless-offer"><strong>{{ .title }}</strong> {{ .text }}</p>
+          {{ end }}
+        </div>
+      {{ end }}
+    </div>
+
+    {{ with .note }}<p class="{{ $class }}__serverless-note">{{ . }}</p>{{ end }}
+  </div>
+{{ end }}

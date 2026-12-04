@@ -1,0 +1,261 @@
+@use '../../helpers/functions' as *;
+
+// /pricing/managed-cloud/: package prices per provider and region.
+.managed-cloud-pricing {
+  padding: $spacer * 3 0 $spacer * 5;
+  background-color: $neutral-98;
+
+  &__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: $spacer * 1.5;
+    margin-bottom: $spacer * 2;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__providers {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: pxToRem(4);
+    padding: pxToRem(4);
+    background-color: $neutral-100;
+    border: 1px solid $neutral-90;
+    border-radius: pxToRem(8);
+  }
+
+  &__logo {
+    display: block;
+    flex-shrink: 0;
+    width: pxToRem(24);
+    height: pxToRem(24);
+    padding: pxToRem(2);
+    background-color: $neutral-100;
+    border-radius: pxToRem(4);
+
+    &_lg {
+      width: pxToRem(36);
+      height: pxToRem(36);
+      padding: pxToRem(4);
+      border: 0.5px solid $neutral-80;
+      border-radius: pxToRem(6);
+      align-self: center;
+    }
+  }
+
+  &__provider {
+    display: inline-flex;
+    align-items: center;
+    gap: pxToRem(8);
+    padding: pxToRem(8) pxToRem(16);
+    font-size: pxToRem(16);
+    font-weight: 500;
+    line-height: 1.5;
+    color: $neutral-40;
+    background: transparent;
+    border: 0;
+    border-radius: pxToRem(6);
+    cursor: pointer;
+
+    &:hover {
+      color: $neutral-20;
+    }
+
+    &[aria-pressed='true'] {
+      color: $neutral-100;
+      background-color: $neutral-20;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $secondary-blue-50;
+      outline-offset: 2px;
+    }
+  }
+
+  &__region-picker {
+    display: flex;
+    flex-direction: column;
+    gap: pxToRem(4);
+    min-width: pxToRem(280);
+    font-size: pxToRem(14);
+    font-weight: 500;
+    color: $neutral-40;
+
+    &[hidden] {
+      display: none;
+    }
+
+    select {
+      padding: pxToRem(10) pxToRem(12);
+      font-size: pxToRem(16);
+      color: $neutral-20;
+      background-color: $neutral-100;
+      border: 1px solid $neutral-80;
+      border-radius: pxToRem(8);
+
+      &:focus-visible {
+        outline: 2px solid $secondary-blue-50;
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  &__region {
+    margin-bottom: $spacer * 3;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__region-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: pxToRem(12);
+    margin: 0 0 $spacer;
+    font-size: pxToRem(24);
+    font-weight: 600;
+    line-height: 1.3;
+    color: $neutral-20;
+  }
+
+  &__region-id {
+    font-family: monospace;
+    font-size: pxToRem(16);
+    font-weight: 400;
+    color: $neutral-50;
+  }
+
+  &__chip {
+    padding: pxToRem(2) pxToRem(10);
+    font-size: pxToRem(13);
+    font-weight: 500;
+    line-height: 1.5;
+    color: $secondary-blue-30;
+    background-color: $secondary-blue-90;
+    border-radius: pxToRem(999);
+    white-space: nowrap;
+  }
+
+  &__table-wrapper {
+    overflow-x: auto;
+    background-color: $neutral-100;
+    border: 0.5px solid $neutral-80;
+    border-radius: pxToRem(8);
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: pxToRem(16);
+    line-height: 1.5;
+    color: $neutral-30;
+
+    th,
+    td {
+      padding: pxToRem(12) pxToRem(20);
+      text-align: left;
+      white-space: nowrap;
+      border-bottom: 0.5px solid $neutral-90;
+    }
+
+    thead th {
+      font-size: pxToRem(14);
+      font-weight: 600;
+      color: $neutral-50;
+      background-color: $secondary-blue-95;
+      border-bottom-color: $neutral-80;
+    }
+
+    tbody th {
+      font-family: monospace;
+      font-weight: 500;
+      color: $neutral-20;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background-color: $neutral-98;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    strong {
+      font-weight: 600;
+      color: $neutral-20;
+    }
+  }
+
+  &__badge {
+    display: inline-block;
+    margin-left: pxToRem(8);
+    padding: 0 pxToRem(8);
+    font-family: inherit;
+    font-size: pxToRem(12);
+    font-weight: 500;
+    line-height: 1.6;
+    color: $secondary-blue-30;
+    background-color: $secondary-blue-90;
+    border-radius: pxToRem(4);
+    vertical-align: middle;
+  }
+
+  &__addons {
+    margin: $spacer 0 0;
+    padding-left: pxToRem(20);
+    font-size: pxToRem(14);
+    line-height: 1.6;
+    color: $neutral-40;
+  }
+
+  &__notes {
+    padding-top: $spacer * 2;
+    border-top: 1px solid $neutral-90;
+    font-size: pxToRem(14);
+    line-height: 1.6;
+    color: $neutral-40;
+
+    ul {
+      margin: 0;
+      padding-left: pxToRem(20);
+    }
+
+    li + li {
+      margin-top: pxToRem(6);
+    }
+  }
+
+  @include media-breakpoint-down(md) {
+    padding: $spacer * 2 0 $spacer * 3;
+
+    &__controls {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__region-picker {
+      min-width: 0;
+    }
+
+    &__table {
+      font-size: pxToRem(14);
+
+      th,
+      td {
+        padding: pxToRem(10) pxToRem(12);
+      }
+    }
+  }
+}
