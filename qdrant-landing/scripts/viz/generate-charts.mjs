@@ -171,6 +171,24 @@ const UNITS = { _qps: 'QPS', _ms: 'ms', _s: 's' };
 const unitOf = (field) =>
   Object.entries(UNITS).find(([suf]) => field.endsWith(suf))?.[1] ?? '';
 
+// Tooltip numbers, for a chart that declares `units`. One decimal at most, so a
+// readout stays scannable. A latency column runs from microseconds to tens of
+// milliseconds, so anything under 1 ms switches to µs instead of rounding to 0.1
+// and collapsing every local point onto the same number.
+function tipValue(c, field, raw) {
+  if (!c.units || !(field in c.units)) {
+    return `${raw}${unitOf(field) ? ' ' + unitOf(field) : ''}`;
+  }
+  const v = Number(raw);
+  if (!Number.isFinite(v)) return String(raw);
+  let n = v, unit = c.units[field];
+  if (unit === 'ms' && n !== 0 && Math.abs(n) < 1) { n *= 1000; unit = 'µs'; }
+  const text = Math.abs(n) >= 10
+    ? Math.round(n).toLocaleString('en-US')
+    : n.toFixed(1).replace(/\.0$/, '');
+  return unit ? `${text} ${unit}` : text;
+}
+
 function panel(c, p, data, w, h) {
   const barKey = keyOf(c);
   const values = rawCol(c.data, p.y);
@@ -228,7 +246,7 @@ function panel(c, p, data, w, h) {
   const zones = data.map((d, i) => {
     const rows = Object.entries(c.tooltip).map(([field, label]) => ({
       k: label,
-      v: `${rawCol(c.data, field)[i]}${unitOf(field) ? ' ' + unitOf(field) : ''}`,
+      v: tipValue(c, field, rawCol(c.data, field)[i]),
       c: colors[i],
     }));
     return `<rect data-viz-zone data-viz-key="${esc(barKey(d))}"`
@@ -283,7 +301,7 @@ function panelH(c, p, data, w, h) {
   const zones = data.map((d, i) => {
     const rows = Object.entries(c.tooltip).map(([field, label]) => ({
       k: label,
-      v: `${rawCol(c.data, field)[i]}${unitOf(field) ? ' ' + unitOf(field) : ''}`,
+      v: tipValue(c, field, rawCol(c.data, field)[i]),
       c: colors[i],
     }));
     return `<rect data-viz-zone data-viz-key="${esc(barKey(d))}"`
@@ -673,7 +691,7 @@ function scatter(c) {
     const rows2 = c.tooltip
       ? Object.entries(c.tooltip).map(([field, label]) => ({
           k: label,
-          v: `${d[field]}${unitOf(field) ? ' ' + unitOf(field) : ''}`,
+          v: tipValue(c, field, d[field]),
           c: hue(si),
         }))
       : [{ k: c.yLabel, v: `${d[c.y]}`, c: hue(si) },

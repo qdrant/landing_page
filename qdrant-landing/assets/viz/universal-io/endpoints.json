@@ -60,5 +60,10 @@
     "mb": "throughput",
     "ms": "p50 latency",
     "p99": "p99 latency"
+  },
+  "units": {
+    "mb": "MB/s",
+    "ms": "ms",
+    "p99": "ms"
   }
 }

@@ -64,10 +64,17 @@
     2
   ],
   "tooltip": {
-    "mb": "throughput, MB/s",
-    "ms": "mean latency, ms",
-    "p99": "p99 latency, ms",
+    "mb": "throughput",
+    "ms": "mean latency",
+    "p99": "p99 latency",
     "reads": "reads per second",
     "inflight": "measured in flight"
+  },
+  "units": {
+    "mb": "MB/s",
+    "ms": "ms",
+    "p99": "ms",
+    "reads": "",
+    "inflight": ""
   }
 }
