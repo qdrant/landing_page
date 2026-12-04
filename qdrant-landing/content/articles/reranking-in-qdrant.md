@@ -1,13 +1,13 @@
 ---
-title: "Choosing and Sizing a Reranking Pipeline in Qdrant"
-short_description: "Choose and size a reranking pipeline in Qdrant: what late interaction rescoring, MUVERA, and mean pooling add in quality, latency, and storage over the first stage alone."
-description: "Choose and size a reranking pipeline in Qdrant with measured quality, latency, and storage for late interaction rescoring, MUVERA, and mean pooling, and the conditions that change the answer."
-preview_dir: /articles_data/reranking-guide/preview
-social_preview_image: /articles_data/reranking-guide/preview/social_preview.jpg
-weight: 155
+title: "Reranking in Qdrant: When It Helps, What It Costs"
+short_description: "What late interaction rescoring, MUVERA, mean pooling, and cross-encoders add in quality, latency, and storage over the first stage alone, and when they don't help."
+description: "Measured quality, latency, and storage for reranking in Qdrant with late interaction rescoring, MUVERA, mean pooling, and cross-encoders, and the conditions under which reranking doesn't help."
+preview_dir: /articles_data/reranking-in-qdrant/preview
+social_preview_image: /articles_data/reranking-in-qdrant/preview/social_preview.jpg
+weight: -200
 author: Chadha Sridi
 author_link: https://www.linkedin.com/in/chadha-sridi/
-date: 2026-11-27T00:00:00+01:00
+date: 2026-12-04T00:00:00+01:00
 draft: false
 keywords:
   - reranking
@@ -16,10 +16,10 @@ keywords:
   - MUVERA
   - MaxSim
   - mean pooling
-guide_series: true
+category: search-quality
 ---
 
-# Choosing and Sizing a Reranking Pipeline in Qdrant
+# Reranking in Qdrant: When It Helps, What It Costs
 
 Retrieval models differ in when the query and the document meet. A dense embedding model encodes each document on its own, before any query exists, so a search over a large collection costs one query encoding and a set of fast vector comparisons. BM25 is similar: the index stores term statistics ahead of time and scores each document on the query terms it contains. What this design gives up is detail. One vector summarizes the whole document, and the detail a particular query cares about may not stand out in that summary.
 
@@ -27,11 +27,11 @@ Rerankers let the query and the document interact more closely. A late interacti
 
 More interaction means more work per document. A cross-encoder over a collection of a million documents would need a million forward passes for every query. That's why rerankers run as a second stage: a fast first stage, which Qdrant runs as a prefetch, retrieves a pool of candidates, and the reranker reorders only that pool. The work it does per query grows with the number of candidates, not with the size of your collection. What it adds to latency and storage depends on the method.
 
-{{< island path="content/documentation/headless/search-tuning/rerank-pipeline" ratio="2 / 1" title="Every reranker in this guide runs on a pool of N candidates from a first stage. Switch methods to see what each one searches, where its reranker runs, what Qdrant stores, and what grows with depth." >}}
-![Pipeline diagram: a query goes to a dense or BM25 prefetch, which returns a pool of N candidates. MaxSim rescoring reorders the pool using the stored multivectors, and the top 10 return. A bracket marks the prefetch, the pool, and the rescoring as running inside Qdrant. With MUVERA, the first stage is an FDE prefetch instead. With a cross-encoder, the reranking step moves out of Qdrant into your application.](/articles_data/reranking-guide/rerank-pipeline.svg)
+{{< island path="content/documentation/headless/search-tuning/rerank-pipeline" ratio="2 / 1" title="Every reranker in this article runs on a pool of N candidates from a first stage. Switch methods to see what each one searches, where its reranker runs, what Qdrant stores, and what grows with depth." >}}
+![Pipeline diagram: a query goes to a dense or BM25 prefetch, which returns a pool of N candidates. MaxSim rescoring reorders the pool using the stored multivectors, and the top 10 return. A bracket marks the prefetch, the pool, and the rescoring as running inside Qdrant. With MUVERA, the first stage is an FDE prefetch instead. With a cross-encoder, the reranking step moves out of Qdrant into your application.](/articles_data/reranking-in-qdrant/rerank-pipeline.svg)
 {{< /island >}}
 
-Rerankers are usually described in one line: more precise, but more expensive. This guide puts numbers on both halves of that line, measured against the first stage alone, and shows where the first half doesn't hold: a reranker can add latency and storage without improving your results. The goal is to help you choose and size a reranking pipeline in Qdrant. It covers two approaches: late interaction and cross-encoders. It also introduces MUVERA and mean pooling, which compress each document's multivectors into one vector that can serve as the first stage. It answers three questions you'll face when you build a reranking pipeline: how the prefetch changes what rescoring adds, where to look when latency is too high, and what the extra vector storage buys. [What Decides Whether It Pays Off](#what-decides-whether-it-pays-off) answers them and shows what changed the answers in our runs. The [candidate depth guide](/documentation/search-tuning/candidate-depth/) covers how many candidates to retrieve, and [When Is a Reranker Worth It?](/documentation/search-tuning/when-a-reranker-is-worth-it/) covers testing and choosing a cross-encoder.
+Rerankers are usually described in one line: more precise, but more expensive. This article puts numbers on both halves of that line, measured against the first stage alone, and shows where the first half doesn't hold: a reranker can add latency and storage without improving your results. It covers two approaches: late interaction and cross-encoders. It also introduces MUVERA and mean pooling, which compress each document's multivectors into one vector that can serve as the first stage. It looks at three questions you'll face when you build a reranking pipeline: how the prefetch changes what rescoring adds, where to look when latency is too high, and what the extra vector storage buys. [What Decides Whether It Pays Off](#what-decides-whether-it-pays-off) answers them and shows what changed the answers in our runs. The [candidate depth guide](/documentation/search-tuning/candidate-depth/) covers how many candidates to retrieve, and [When Is a Reranker Worth It?](/documentation/search-tuning/when-a-reranker-is-worth-it/) covers testing and choosing a cross-encoder.
 
 The evidence comes from a benchmark on five BEIR datasets, from 3,633 to 522,931 documents, covering medical, scientific, financial, and duplicate-question search. It ran on Qdrant 1.20.0, on one shard, on a 16 vCPU machine with no GPU. Latencies are medians of one query at a time, so treat them as a lower bound: they don't reflect concurrent load or replicas. "Significant" means the difference passed a paired test on per-query nDCG@10, Bonferroni-corrected across all depths and pairs. We ran one model per method plus ColBERTv2 as a second late interaction model, so the numbers describe how each method behaves, not which method is best. Late interaction and MUVERA ran to depth 1,000, ColBERTv2 to depth 200, and the cross-encoder to depth 50.
 
