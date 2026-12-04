@@ -1,0 +1,8 @@
+metric,lambda,dense raw,dense scaled,hybrid raw,hybrid scaled
+Dense-only and hybrid search,0,0.7046,0.7048,0.6998,0.7009
+Dense-only and hybrid search,0.05,0.7033,0.7057,0.7007,0.701
+Dense-only and hybrid search,0.1,0.6911,0.7066,0.6999,0.701
+Dense-only and hybrid search,0.2,0.6522,0.7067,0.6974,0.6997
+Dense-only and hybrid search,0.5,0.5747,0.7004,0.6723,0.6919
+Dense-only and hybrid search,1,0.5312,0.6811,0.6061,0.6522
+Dense-only and hybrid search,2,0.5117,0.6365,0.5272,0.5727
