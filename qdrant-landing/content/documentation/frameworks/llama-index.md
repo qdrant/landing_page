@@ -1,13 +1,14 @@
 ---
-title: LlamaIndex
-short_description: "Index and retrieve private data in LlamaIndex with Qdrant as the vector store, augmenting LLMs with grounded context from your documents."
-description: "Use Qdrant as the vector store in LlamaIndex to ingest private data and augment LLM apps with semantic retrieval and retrieval-augmented generation."
+title: LlamaIndex Vector Store with Qdrant
+nav_title: LlamaIndex
+short_description: "Connect a Qdrant collection to LlamaIndex for document retrieval."
+description: "Use QdrantVectorStore to connect a Qdrant collection to LlamaIndex in Python and create an index for document retrieval."
 aliases:
   - ../integrations/llama-index/
   - /documentation/overview/integrations/llama-index/
 ---
 
-# LlamaIndex
+# LlamaIndex Vector Store with Qdrant {#llamaindex}
 
 Llama Index acts as an interface between your external data and Large Language Models. So you can bring your 
 private data and augment LLMs with it. LlamaIndex simplifies data ingestion and indexing, integrating Qdrant as a vector index.
