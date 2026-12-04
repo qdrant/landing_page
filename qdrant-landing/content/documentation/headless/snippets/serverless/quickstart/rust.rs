@@ -15,20 +15,22 @@ pub async fn main() -> anyhow::Result<()> {
     // @block-end connect
 
     // @block-start create-collection
-    client
-        .create_collection(
-            "menu",
-            CollectionConfig::new()
-                .named_dense_vector("dense", DenseVectorConfig::new(384, Distance::Cosine))
-                .payload_index(
-                    "description",
-                    TextIndex::new()
-                        .tokenizer(Tokenizer::Word)
-                        .stopwords(StopwordsSet::new().languages(["english"]))
-                        .bm25_scoring(),
-                ),
-        )
-        .await?;
+    if !client.collection_exists("menu").await? {
+        client
+            .create_collection(
+                "menu",
+                CollectionConfig::new()
+                    .named_dense_vector("dense", DenseVectorConfig::new(384, Distance::Cosine))
+                    .payload_index(
+                        "description",
+                        TextIndex::new()
+                            .tokenizer(Tokenizer::Word)
+                            .stopwords(StopwordsSet::new().languages(["english"]))
+                            .bm25_scoring(),
+                    ),
+            )
+            .await?;
+    }
     // @block-end create-collection
 
     // @block-start ingest
@@ -126,6 +128,10 @@ pub async fn main() -> anyhow::Result<()> {
         println!("{} {}", hit.payload["name"], hit.score);
     }
     // @block-end hybrid-search
+
+    // @block-start delete-collection
+    client.delete_collection("menu").await?;
+    // @block-end delete-collection
 
     Ok(())
 }

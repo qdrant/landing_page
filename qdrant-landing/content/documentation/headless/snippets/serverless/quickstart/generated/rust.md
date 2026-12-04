@@ -12,20 +12,22 @@ let client = QdrantServerless::from_url("https://serverless.<region>.cloud.qdran
     .api_key("<your-api-key>")
     .build()?;
 
-client
-    .create_collection(
-        "menu",
-        CollectionConfig::new()
-            .named_dense_vector("dense", DenseVectorConfig::new(384, Distance::Cosine))
-            .payload_index(
-                "description",
-                TextIndex::new()
-                    .tokenizer(Tokenizer::Word)
-                    .stopwords(StopwordsSet::new().languages(["english"]))
-                    .bm25_scoring(),
-            ),
-    )
-    .await?;
+if !client.collection_exists("menu").await? {
+    client
+        .create_collection(
+            "menu",
+            CollectionConfig::new()
+                .named_dense_vector("dense", DenseVectorConfig::new(384, Distance::Cosine))
+                .payload_index(
+                    "description",
+                    TextIndex::new()
+                        .tokenizer(Tokenizer::Word)
+                        .stopwords(StopwordsSet::new().languages(["english"]))
+                        .bm25_scoring(),
+                ),
+        )
+        .await?;
+}
 
 const MODEL: &str = "sentence-transformers/all-minilm-l6-v2";
 
@@ -114,4 +116,6 @@ let results = client
 for hit in results.result {
     println!("{} {}", hit.payload["name"], hit.score);
 }
+
+client.delete_collection("menu").await?;
 ```

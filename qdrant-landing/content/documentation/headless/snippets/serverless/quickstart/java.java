@@ -25,23 +25,25 @@ public class Snippet {
         // @block-end connect
 
         // @block-start create-collection
-        client
-            .createCollectionAsync(
-                "menu",
-                CollectionConfig.newBuilder()
-                    .putDenseVectors(
-                        "dense",
-                        DenseVectorConfig.newBuilder().setSize(384).setDistance(Distance.COSINE).build())
-                    .putPayloadIndexes(
-                        "description",
-                        text(
-                            TextIndex.newBuilder()
-                                .setTokenizer(Tokenizer.WORD)
-                                .setStopwords(StopwordsSet.newBuilder().addLanguages("english"))
-                                .setScoring(TextScoringParams.newBuilder().setType(TextScoringType.BM25))
-                                .build()))
-                    .build())
-            .get();
+        if (!client.collectionExistsAsync("menu").get()) {
+            client
+                .createCollectionAsync(
+                    "menu",
+                    CollectionConfig.newBuilder()
+                        .putDenseVectors(
+                            "dense",
+                            DenseVectorConfig.newBuilder().setSize(384).setDistance(Distance.COSINE).build())
+                        .putPayloadIndexes(
+                            "description",
+                            text(
+                                TextIndex.newBuilder()
+                                    .setTokenizer(Tokenizer.WORD)
+                                    .setStopwords(StopwordsSet.newBuilder().addLanguages("english"))
+                                    .setScoring(TextScoringParams.newBuilder().setType(TextScoringType.BM25))
+                                    .build()))
+                        .build())
+                .get();
+        }
         // @block-end create-collection
 
         // @block-start ingest
@@ -148,5 +150,9 @@ public class Snippet {
             System.out.println(hit.getPayloadMap().get("name").getStringValue() + " " + hit.getScore());
         }
         // @block-end hybrid-search
+
+        // @block-start delete-collection
+        client.deleteCollectionAsync("menu").get();
+        // @block-end delete-collection
     }
 }
