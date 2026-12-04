@@ -1,0 +1,195 @@
+/* Steps (partials/marketing-26/sections/steps.html), from the kit's web/sections/steps.tsx. */
+.steps__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+/* Mono and indigo, like the large numbers, in the indigo text role so it keeps AA at 12px (the kit's steps.tsx,
+   design lead, 2026-12-01). */
+.steps__label {
+  color: var(--web-indigo-text);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+  text-transform: uppercase;
+}
+/* A step without a title: its text in the text color. */
+.steps__step .text-body[data-lead] {
+  color: var(--foreground);
+}
+.steps__list {
+  display: grid;
+}
+/* Three per row from md, four when there are four. */
+.steps__list:is([data-count]) {
+  @media (width >= 768px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.steps__list[data-count="4"] {
+  @media (width >= 768px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* row: side by side on one line, a node on each step where its part of the line starts, 8px clear of it. From md
+   the line runs unbroken and each step's text keeps 40px clear on its right, so the texts sit 40px apart (the kit's
+   steps.tsx, design lead, 2026-12-01). */
+.steps[data-layout="row"] {
+  & .steps__list {
+    gap: 40px;
+
+    @media (width >= 768px) {
+      gap: 0;
+    }
+  }
+  & .steps__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--qd-spacing-12);
+    padding-block-start: var(--qd-spacing-32);
+    border-block-start: 1px solid var(--web-line);
+
+    @media (width >= 768px) {
+      padding-inline-end: 40px;
+    }
+  }
+  & .steps__node {
+    position: absolute;
+    inset-block-start: -4.5px;
+    inset-inline-start: 0;
+  }
+}
+
+/* list: down a line beside the heading, which sticks from lg. */
+.steps[data-layout="list"] {
+  & .steps__inner {
+    display: grid;
+    gap: var(--qd-spacing-48);
+
+    @media (width >= 1024px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--qd-layout-column-gap);
+    }
+  }
+  & .steps__head {
+    @media (width >= 1024px) {
+      position: sticky;
+      inset-block-start: 96px;
+      align-self: start;
+    }
+  }
+  & .steps__list {
+    display: flex;
+    flex-direction: column;
+    border-inline-start: 1px solid var(--web-line);
+  }
+  & .steps__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--qd-spacing-8);
+    padding: 0 0 40px var(--qd-spacing-32);
+
+    &:last-child {
+      padding-block-end: 0;
+    }
+  }
+  & .steps__node {
+    position: absolute;
+    inset-block-start: 6px;
+    inset-inline-start: -4px;
+  }
+}
+
+/* cells: each step a cell of a hairline grid, led by a large mono number. */
+.steps[data-layout="cells"] {
+  & .steps__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  & .steps__list[data-count]:not([data-count="4"]) {
+    @media (width >= 768px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  & .steps__list[data-count="4"] {
+    @media (width >= 768px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  & .steps__step {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qd-spacing-12);
+    padding: var(--qd-spacing-32) var(--qd-spacing-24) 40px;
+  }
+  & .steps__label[data-own] {
+    margin-block-start: var(--qd-spacing-24);
+  }
+}
+/* In the indigo of every large number on the site (--web-number, design lead, 2026-12-01). */
+.steps__number {
+  color: var(--web-number);
+  font-family: var(--qd-font-family-mono);
+  font-size: 3.75rem;
+  line-height: 1; /* the kit's text-6xl sets it */
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* pipeline: each step on a plate, the plates joined by a line through a filled node from md, the line stopping 8px
+   short of it on each side (the kit's LinkNode, 2026-12-01). */
+.steps[data-layout="pipeline"] {
+  & .steps__head .section-header {
+    margin-inline: auto;
+  }
+  & .steps__list {
+    gap: 40px;
+
+    @media (width >= 768px) {
+      gap: var(--qd-spacing-48);
+    }
+  }
+  & .steps__step {
+    position: relative;
+    display: flex;
+  }
+}
+.steps__plate {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+}
+.steps__joint {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: calc(-1 * var(--qd-spacing-48));
+  display: none;
+  inline-size: var(--qd-spacing-48);
+  align-items: center;
+  gap: var(--web-node-gap);
+
+  @media (width >= 768px) {
+    display: flex;
+  }
+  & > span {
+    flex: 1;
+    block-size: 1px;
+    background: var(--web-line-strong);
+  }
+  & > svg {
+    display: block;
+    flex-shrink: 0;
+    inline-size: 7px;
+    block-size: 8px;
+    overflow: visible;
+  }
+}

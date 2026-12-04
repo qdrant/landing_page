@@ -1,0 +1,32 @@
+{{- /*
+  hubspot-form: a HubSpot form, rendered by HubSpot into <qd-hubspot-form> (js/hubspot-form.js) and styled
+  as the design system's fields and button (css/components/hubspot-form.css). HubSpot's forms script is
+  loaded in <head> by common/analytics/head.html.
+
+  Params:
+    page      Page    required
+    id        string  required, unique on the page
+    region    string  required, for example "eu1"
+    portalId  string  required
+    formId    string  required
+    submit    string  optional, the submit button's text
+    look      string  optional: "inline" (default, the fields and the button in one wrapping row, the email's label
+                      for screen readers only: the footer's newsletter) or "site-form" (the fields as a site form's,
+                      css/components/site-form.css: labels over them, two columns from sm with first and last name
+                      sharing a row, the large primary button)
+
+  Example:
+    {{ partial "marketing-26/components/hubspot-form.html" (dict "page" .page "id" "footer-newsletter"
+         "region" "eu1" "portalId" "139603372" "formId" "049d96c6-...") }}
+*/ -}}
+{{- range slice "page" "id" "region" "portalId" "formId" }}
+  {{- if not (index $ .) }}{{ errorf "marketing-26/hubspot-form: %s is required" . }}{{ end }}
+{{- end -}}
+{{- $look := .look | default "inline" -}}
+{{- if not (in (slice "inline" "site-form") $look) }}{{ errorf "marketing-26/hubspot-form: look %q is not inline or site-form" $look }}{{ end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "hubspot-form") -}}
+<qd-hubspot-form class="hubspot-form" id="{{ .id }}" data-look="{{ $look }}" data-region="{{ .region }}" data-portal-id="{{ .portalId }}"
+  data-form-id="{{ .formId }}" data-page-url="{{ .page.Permalink }}"{{ with .submit }} data-submit="{{ . }}"{{ end }}>
+  <noscript><p class="hubspot-form__fallback">This form needs JavaScript.</p></noscript>
+</qd-hubspot-form>
+{{- /* */ -}}

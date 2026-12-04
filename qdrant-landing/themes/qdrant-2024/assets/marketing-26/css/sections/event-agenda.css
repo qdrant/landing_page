@@ -1,0 +1,131 @@
+/* Event agenda (partials/marketing-26/sections/event-agenda.html). Values from the kit's
+   web/sections/event-agenda.tsx. */
+.event-agenda__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+.event-agenda__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-40);
+}
+
+/* The facts: a cell row (web.css .web-grid), stacked on phones, three across from sm. */
+.event-agenda__facts {
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (width >= 640px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.event-agenda__fact {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+  padding: var(--qd-spacing-16) var(--qd-spacing-24);
+  color: var(--foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+}
+
+/* tracks: numbered plates, two across from sm, four (or three) from lg. */
+.event-agenda__tracks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--web-card-gap);
+
+  @media (width >= 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    &:not([data-count="1"], [data-count="2"], [data-count="3"]) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+.event-agenda__track-tile {
+  display: flex;
+  min-block-size: 12rem;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--qd-spacing-32);
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+}
+.event-agenda__track-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.event-agenda__number {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+}
+.event-agenda__track-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}
+
+/* schedule: rows between hairlines; from md the company (and the time, when sessions have times) in columns
+   before the talk. */
+.event-agenda__sessions {
+  display: flex;
+  flex-direction: column;
+  border-block-end: 1px solid var(--web-line);
+}
+.event-agenda__session {
+  display: grid;
+  gap: var(--qd-spacing-8) var(--qd-layout-column-gap);
+  padding-block: var(--qd-spacing-24);
+  border-block-start: 1px solid var(--web-line);
+
+  @media (width >= 768px) {
+    grid-template-columns: 12rem minmax(0, 1fr);
+
+    [data-timed] > & {
+      grid-template-columns: 7rem 10rem minmax(0, 1fr);
+    }
+  }
+}
+.event-agenda__time {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+  font-variant-numeric: tabular-nums;
+}
+.event-agenda__company {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+  text-transform: uppercase;
+
+  @media (width >= 768px) {
+    padding-block-start: var(--qd-spacing-4);
+  }
+}
+.event-agenda__talk {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-8);
+}
+/* The kit's heading.card with text-lg: 18px on its 28px line. */
+.event-agenda__talk-title {
+  font-size: var(--qd-font-size-18);
+  line-height: 1.75rem;
+}
+.event-agenda__speaker {
+  display: block;
+}

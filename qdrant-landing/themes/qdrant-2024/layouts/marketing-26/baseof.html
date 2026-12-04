@@ -1,0 +1,19 @@
+{{- /* The page shell of the marketing-26 design. A section opts in with type: marketing-26/<section> in its
+       _index.md, and the same under cascade (see the marketing-26-page skill).
+
+       data-web: the website's surfaces, lines, and type from the kit's web.css. data-context="marketing":
+       the design system's accent becomes amaranth. data-theme is set by theme-init.html before the first
+       paint; the page is all one theme.
+
+       Front matter it reads:
+         announcement: { text, tag?, link? }                 optional, the announcement bar above the navbar
+                                                             (partials/marketing-26/sections/announcement-bar.html)
+         navbar: { sticky: bool, featured: map }             optional; featured as the navbar partial's
+         footer: { variant: full | minimal }                 optional
+         journeyTracking: bool   optional, Segment click, scroll, and section-view tracking (js/cjp-tracking.js)
+
+       The shell itself is in partials/marketing-26/shell-start.html and shell-end.html, shared with the home page
+       (layouts/index.html). */ -}}
+{{ partial "marketing-26/shell-start.html" . }}
+      {{ block "main" . }}{{ end }}
+{{ partial "marketing-26/shell-end.html" . -}}

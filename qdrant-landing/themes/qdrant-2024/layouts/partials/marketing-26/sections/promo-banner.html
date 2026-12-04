@@ -1,0 +1,77 @@
+{{- /*
+  promo-banner: a promo for one piece of content (a webinar, a guide, a report) on a plate: a kicker with an icon
+  tile naming what it is, the title, a line, and one action. For a page's closing call to action, use cta.
+  Kit: web/sections/promo-banner.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/promo-banner.
+
+  Params:
+    page       Page    required
+    promo      map     required { kicker, icon? (Lucide name), title, text?, action { label, href } }
+    layout     string  optional: "split" (default: the text beside a media slot, a button) or "slim" (one line
+                       inside a plate, a text link; the line shows from lg)
+    visual     map     optional (split), the content's cover: { name, ... } from partials/marketing-26/visuals/,
+                       in a tray. Without one, the kit's placeholder (MediaFrame) holds its place, outside
+                       production only: the kit's rule is never to ship it, so a production build fails instead
+    media      string  optional (split): "right" (default) or "left", the media's side from lg
+    mediaLabel string  optional (split), the placeholder's label; the kicker by default
+    tone       string  optional, the kicker icon's family: purple (default), indigo, teal, blue, cyan, green,
+                       orange, or pink
+    surface    string  optional: "default" or "raised"
+    id         string  optional, the section's id
+
+  Example:
+    {{ partial "marketing-26/sections/promo-banner.html" (dict "page" .Page "layout" "slim" "promo" .promo "tone" "blue") }}
+*/ -}}
+{{- $promo := .promo -}}
+{{- if not $promo }}{{ errorf "marketing-26/promo-banner: promo is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- range slice "kicker" "title" "action" }}
+  {{- if not (index $promo .) }}{{ errorf "marketing-26/promo-banner: promo.%s is required (page %s)" . $.page.RelPermalink }}{{ end }}
+{{- end -}}
+{{- $layout := .layout | default "split" -}}
+{{- if not (in (slice "split" "slim") $layout) }}{{ errorf "marketing-26/promo-banner: layout %q is not split or slim" $layout }}{{ end -}}
+{{- $media := .media | default "right" -}}
+{{- if not (in (slice "right" "left") $media) }}{{ errorf "marketing-26/promo-banner: media %q is not right or left" $media }}{{ end -}}
+{{- $tone := .tone | default "purple" -}}
+{{- $titleId := .id | default (printf "promo-%s" (urlize $promo.title)) | printf "%s-title" -}}
+{{- $kicker := "" -}}
+{{- with $promo.icon }}{{ $kicker = partial "marketing-26/components/icon-tile.html" (dict "icon" . "tone" $tone "size" "sm") }}{{ end -}}
+
+<section class="promo-banner section web-seam" data-spacing="compact" data-layout="{{ $layout }}"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner">
+    {{- if eq $layout "slim" }}
+    <div class="promo-banner__slim web-plate">
+      <p class="kicker promo-banner__kicker">{{ $kicker }}{{ $promo.kicker }}</p>
+      <p class="promo-banner__line" id="{{ $titleId }}">
+        <span class="promo-banner__line-title">{{ $promo.title }}</span>
+        {{- with $promo.text }}<span class="promo-banner__line-text"> {{ . }}</span>{{ end -}}
+      </p>
+      {{ partial "marketing-26/components/arrow-link.html" (dict "label" $promo.action.label "href" $promo.action.href "size" "sm" "class" "promo-banner__link") }}
+    </div>
+    {{- else }}
+    <div class="promo-banner__split web-plate" data-media="{{ $media }}">
+      <div class="promo-banner__text">
+        <p class="kicker promo-banner__kicker">{{ $kicker }}{{ $promo.kicker }}</p>
+        <h2 class="heading-card promo-banner__title" id="{{ $titleId }}">{{ $promo.title }}</h2>
+        {{- with $promo.text }}<p class="text-body promo-banner__description">{{ . }}</p>{{ end }}
+        {{ partial "marketing-26/components/button.html" (dict "label" $promo.action.label "href" $promo.action.href "class" "promo-banner__action") }}
+      </div>
+      <div class="promo-banner__media web-tray">
+        {{- with partial "marketing-26/lib/visual.html" (dict "page" .page "visual" .visual) }}
+        <div class="promo-banner__frame web-plate">{{ . }}</div>
+        {{- else }}
+          {{- if hugo.IsProduction }}{{ errorf "marketing-26/promo-banner: split needs the content's cover as visual; the placeholder never ships (page %s)" .page.RelPermalink }}{{ end }}
+        <div class="promo-banner__frame promo-banner__placeholder web-plate">
+          <span class="promo-banner__placeholder-label">
+            {{- partial "marketing-26/icon.html" (dict "name" "image" "size" 16) -}}
+            {{ .mediaLabel | default $promo.kicker }}
+          </span>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- /* */ -}}

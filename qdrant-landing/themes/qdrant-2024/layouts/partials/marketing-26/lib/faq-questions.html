@@ -1,0 +1,30 @@
+{{- /*
+  faq-questions: a list of questions on the website's hairlines (sections/faq.html), each a native <details>; a
+  question without an answer is shown but cannot open (the kit's disabled item). Opening one closes the others in
+  the same list (`name`).
+
+  Params:
+    items  slice   required, maps of { question, answer? (Markdown) }
+    name   string  required, the list's name for its <details>
+*/ -}}
+<div class="faq__list">
+  {{- range .items }}
+    {{- if .answer }}
+  <details class="faq__item" name="{{ $.name }}">
+    <summary class="faq__question">
+      <span>{{ .question }}</span>
+      {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 16 "class" "faq__chevron") -}}
+    </summary>
+    <div class="faq__answer text-body">{{ .answer | markdownify }}</div>
+  </details>
+    {{- else }}
+  <div class="faq__item" aria-disabled="true">
+    <p class="faq__question">
+      <span>{{ .question }}</span>
+      {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 16 "class" "faq__chevron") -}}
+    </p>
+  </div>
+    {{- end }}
+  {{- end }}
+</div>
+{{- /* */ -}}

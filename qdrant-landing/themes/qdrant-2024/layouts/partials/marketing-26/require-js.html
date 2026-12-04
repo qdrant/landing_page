@@ -1,0 +1,24 @@
+{{- /*
+  require-js: asks for a script module on this page. A component that needs JS calls this; scripts.html,
+  at the end of <body>, emits one <script type="module"> per name, once, however many times it was asked.
+  So a script loads only on pages that render the component.
+
+  Params:
+    page   Page    required
+    name   string  required, a file in assets/marketing-26/js/ without ".js"
+
+  Example:
+    {{ partial "marketing-26/require-js.html" (dict "page" .page "name" "navbar") }}
+
+  Never call it from a partialCached partial: the cached output would skip the call on every page after
+  the first.
+*/ -}}
+{{- if not .page }}{{ errorf "marketing-26/require-js: page is required" }}{{ end -}}
+{{- if not .name }}{{ errorf "marketing-26/require-js: name is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- if not (resources.Get (printf "marketing-26/js/%s.js" .name)) }}
+  {{- errorf "marketing-26/require-js: no assets/marketing-26/js/%s.js (page %s)" .name .page.RelPermalink }}
+{{- end -}}
+{{- $names := .page.Store.Get "marketing-26-js" | default slice -}}
+{{- if not (in $names .name) }}
+  {{- .page.Store.Set "marketing-26-js" ($names | append .name) }}
+{{- end -}}

@@ -1,0 +1,88 @@
+{{- /*
+  legal: long legal text (a privacy policy, terms, an impressum, a DPA): the title, numbered sections in a reading
+  column, and the contents beside them from lg, sticky as the reader scrolls, the one in view in indigo
+  (js/contents.js); above the text on smaller screens. Kit: web/sections/legal.tsx (its Prose and Contents from
+  web/sections/article.tsx), spec at https://qdrant-brand-studio.netlify.app/web/docs/legal.
+
+  Params:
+    page           Page    required
+    title          string  optional, the H1 (the page's title by default)
+    updated        string  optional, a line under the title, like the date it took effect
+    contentsTitle  string  optional, the contents' title ("Contents" by default)
+    contentsDepth  int     optional: 3 (default, sections and subsections) or 2 (sections only)
+    blocks         slice   optional, the text as the kit's ProseBlocks: maps of { type: "h2" | "h3", id, text },
+                           { type: "p", text }, { type: "list", items, ordered? }; text may mark `code` and **bold**
+                           (lib/inline.html). Without blocks, the page's own content is the text, its h2 and h3 the
+                           contents
+    surface        string  optional: "default" or "raised"
+    id             string  optional, the section's id
+
+  Legal text is never shortened or reworded; links appear as written. No images, no actions. The text is styled by
+  the Prose rules in css/sections/article.css (.prose), the contents by its .contents rules.
+*/ -}}
+{{- $page := .page -}}
+{{- $title := .title | default $page.Title -}}
+{{- if not $title }}{{ errorf "marketing-26/legal: title is required (page %s)" $page.File.Path }}{{ end -}}
+{{- $depth := .contentsDepth | default 3 | int -}}
+{{- if not (in (slice 2 3) $depth) }}{{ errorf "marketing-26/legal: contentsDepth %d is not 2 or 3" $depth }}{{ end -}}
+{{- $titleId := printf "%s-title" (.id | default (printf "legal-%s" (urlize $title))) -}}
+
+{{- $entries := slice -}}
+{{- $html := "" -}}
+{{- if .blocks }}
+  {{- range .blocks }}
+    {{- if in (slice "h2" "h3") .type }}
+      {{- if not .id }}{{ errorf "marketing-26/legal: a %s block needs an id (%q, page %s)" .type .text $page.File.Path }}{{ end }}
+      {{- if or (eq .type "h2") (eq $depth 3) }}{{ $entries = $entries | append (dict "id" .id "label" .text "level" (strings.TrimPrefix "h" .type)) }}{{ end }}
+      {{- $html = printf `%s<%s id="%s">%s</%s>` $html .type (htmlEscape .id) (partial "marketing-26/lib/inline.html" .text) .type }}
+    {{- else if eq .type "p" }}
+      {{- $html = printf `%s<p>%s</p>` $html (partial "marketing-26/lib/inline.html" .text) }}
+    {{- else if eq .type "list" }}
+      {{- $tag := cond (eq .ordered true) "ol" "ul" }}
+      {{- $items := "" }}
+      {{- range .items }}{{ $items = printf `%s<li>%s</li>` $items (partial "marketing-26/lib/inline.html" .) }}{{ end }}
+      {{- $html = printf `%s<%s>%s</%s>` $html $tag $items $tag }}
+    {{- else }}
+      {{- errorf "marketing-26/legal: block type %q is not h2, h3, p, or list (page %s)" .type $page.File.Path }}
+    {{- end }}
+  {{- end }}
+{{- else }}
+  {{- $html = string $page.Content }}
+  {{- $levels := cond (eq $depth 3) "23" "2" }}
+  {{- range findRESubmatch (printf `<h([%s]) id="([^"]+)"[^>]*>(.*?)</h[23]>` $levels) $html }}
+    {{- $entries = $entries | append (dict "id" (index . 2) "label" (index . 3 | replaceRE `</?code>` "`" | plainify | htmlUnescape) "level" (index . 1)) }}
+  {{- end }}
+{{- end -}}
+{{- if not $html }}{{ errorf "marketing-26/legal: no text: give blocks or page content (page %s)" $page.File.Path }}{{ end -}}
+{{- if $entries }}{{ partial "marketing-26/require-js.html" (dict "page" $page "name" "contents") }}{{ end -}}
+
+<section class="legal section web-seam" data-spacing="compact" aria-labelledby="{{ $titleId }}"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner legal__inner">
+    <header class="legal__header">
+      <h1 id="{{ $titleId }}" class="heading-page">{{ $title }}</h1>
+      {{- with .updated }}<p class="text-small">{{ . }}</p>{{ end }}
+    </header>
+    <div class="web-rule web-bleed" role="presentation"></div>
+    <div class="legal__body">
+      {{- with $entries }}
+      <aside class="legal__aside">
+        <qd-contents class="contents">
+          <nav aria-labelledby="{{ $titleId }}-contents">
+            <p id="{{ $titleId }}-contents" class="kicker">{{ $.contentsTitle | default "Contents" }}</p>
+            <ol class="contents__list">
+              {{- range . }}
+              <li><a class="contents__link" data-level="{{ .level }}" href="#{{ .id }}">{{ partial "marketing-26/lib/inline.html" .label }}</a></li>
+              {{- end }}
+            </ol>
+          </nav>
+        </qd-contents>
+      </aside>
+      {{- end }}
+      <div class="legal__text prose">{{ $html | safeHTML }}</div>
+    </div>
+  </div>
+</section>
+{{- /* */ -}}

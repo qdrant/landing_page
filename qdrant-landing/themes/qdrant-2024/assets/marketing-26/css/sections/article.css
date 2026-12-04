@@ -1,0 +1,449 @@
+/* A blog post (partials/marketing-26/sections/article.html), from the kit's web/sections/article.tsx: Article for
+   the layout, Prose for the text, Contents for "On this page". The text is a post's rendered Markdown, so Prose's
+   blocks are styled by element. */
+/* The section keeps its overflow-x: clip (layout.css), which, unlike the kit's overflow-hidden, leaves "On this
+   page" free to stick, so the kit's overflow-visible is not needed and the rails' marks stay clipped on phones. */
+.article__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-40);
+
+  @media (width >= 1024px) {
+    gap: 56px;
+  }
+}
+/* The post's title is the page's H1, so it takes the whole container (the kit, 2026-12-02); .heading-page balances
+   its lines. */
+.article__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+}
+.article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-4) var(--qd-spacing-12);
+}
+.article__dot {
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: var(--qd-radius-full);
+  background: var(--web-line-strong);
+}
+.article__hero {
+  border-radius: calc(var(--radius-xl) + 6px);
+}
+.article__hero-plate {
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+
+  & > img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+.article__body {
+  display: grid;
+  align-items: start;
+  gap: var(--qd-spacing-48);
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    gap: 64px;
+  }
+}
+.article__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-40);
+  min-inline-size: 0;
+  /* A post reads at 18px in a 640px column, under 80 characters a line, and its text fills the column like its code
+     and figures instead of stopping at the reading measure (the kit, 2026-12-03). */
+  max-inline-size: 640px;
+  --web-measure: none;
+}
+.article__aside {
+  display: none;
+
+  @media (width >= 1024px) {
+    position: sticky;
+    inset-block-start: var(--qd-spacing-32);
+    display: flex;
+    flex-direction: column;
+    gap: var(--qd-spacing-32);
+  }
+}
+.article__share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-8) var(--qd-spacing-24);
+  padding-block-start: var(--qd-spacing-24);
+
+  &.article__share--aside {
+    flex-direction: column;
+  }
+}
+/* A note above the text (a retired post's notice), the kit's note block. */
+.article__note {
+  display: flex;
+  gap: var(--qd-spacing-16);
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  color: var(--foreground);
+  font-size: var(--qd-font-size-16);
+  line-height: var(--qd-line-height-150);
+
+  & a {
+    color: var(--web-link);
+  }
+}
+.article__note-icon {
+  flex-shrink: 0;
+  margin-block-start: 2px;
+  color: var(--web-indigo);
+}
+
+/* "On this page": the headings on a hairline, the current one in indigo. */
+.contents nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+}
+.contents__list {
+  display: flex;
+  flex-direction: column;
+  border-inline-start: 1px solid var(--web-line);
+}
+.contents__link {
+  display: block;
+  margin-inline-start: -1px;
+  padding: 6px 0 6px var(--qd-spacing-16);
+  border-inline-start: 1px solid transparent;
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.375;
+  transition: color 150ms;
+
+  &[data-level="3"] {
+    padding-inline-start: 28px;
+  }
+  &:hover {
+    color: var(--foreground);
+  }
+  &[aria-current="location"] {
+    border-inline-start-color: var(--web-indigo);
+    color: var(--foreground);
+  }
+}
+
+/* The text: the kit's Prose. Blocks 20px apart; long words and URLs break rather than overflow. */
+.prose {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-wrap: anywhere;
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-16);
+  line-height: var(--qd-line-height-150);
+
+  /* A blog post's text, at the kit's lead size (Prose size="lead", 2026-12-02); the legal pages keep the body size. */
+  &[data-size="lead"] {
+    font-size: var(--qd-font-size-18);
+  }
+  & > * {
+    margin: 0;
+  }
+  & :is(h2, h3, h4) {
+    scroll-margin-block-start: 96px;
+    color: var(--foreground);
+    font-family: var(--qd-font-family-display);
+    font-weight: var(--web-heading-weight, var(--qd-font-weight-semibold));
+  }
+  /* h2: the kit's type.h6, at H5's size from md. */
+  & h2 {
+    margin-block-start: var(--qd-spacing-32);
+    font-size: var(--qd-type-h6-size);
+    line-height: var(--qd-type-h6-line-height);
+    letter-spacing: var(--qd-type-h6-letter-spacing);
+
+    @media (width >= 768px) {
+      font-size: var(--qd-type-h5-size);
+      line-height: var(--qd-type-h5-line-height);
+    }
+  }
+  & > h2:first-child {
+    margin-block-start: 0;
+  }
+  /* h3: the card heading. h4, which the kit has none of, as body text in the heading face. */
+  & h3 {
+    margin-block-start: var(--qd-spacing-16);
+    font-size: var(--qd-type-text-xl-size);
+    line-height: var(--qd-type-text-xl-line-height);
+  }
+  & h4 {
+    margin-block-start: var(--qd-spacing-8);
+    font-size: var(--qd-font-size-16);
+    line-height: var(--qd-line-height-150);
+  }
+  & p {
+    text-wrap: pretty;
+  }
+  & :is(strong, b) {
+    color: var(--foreground);
+    font-weight: var(--qd-font-weight-semibold);
+  }
+  & a:not([class]) {
+    color: var(--web-link);
+  }
+  & a:not([class]):hover {
+    color: var(--web-link-hover);
+    text-decoration-line: underline;
+  }
+  & :is(ul, ol) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qd-spacing-8);
+    padding-inline-start: 20px;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & ul > li::marker {
+    color: var(--web-indigo-text);
+  }
+  & li {
+    padding-inline-start: 4px;
+  }
+  & li > :is(ul, ol) {
+    margin-block-start: var(--qd-spacing-8);
+  }
+  & :not(pre) > code {
+    padding: 2px 4px;
+    border-radius: var(--radius-sm);
+    background: var(--muted);
+    color: var(--foreground);
+    font-family: var(--qd-font-family-mono);
+    font-size: 0.9em;
+  }
+  & > blockquote {
+    padding: 4px 0 4px var(--qd-spacing-24);
+    border-inline-start: 2px solid var(--web-indigo);
+    color: var(--foreground);
+    font-size: var(--qd-type-text-xl-size);
+    line-height: var(--qd-type-text-xl-line-height);
+  }
+  & hr {
+    border: 0;
+    border-block-start: 1px solid var(--web-line);
+  }
+  /* Images: in a tray, as the kit's figures. */
+  & img {
+    max-inline-size: 100%;
+    block-size: auto;
+    border-radius: var(--radius-lg);
+  }
+  & > figure:not([class]),
+  & > p:has(> img:only-child) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qd-spacing-12);
+  }
+  & > figure:not([class]) > img,
+  & > p:has(> img:only-child) > img {
+    padding: 6px;
+    border: 1px solid var(--web-tray-edge); /* the kit's .web-tray: a quieter outer line (2026-12-01) */
+    border-radius: calc(var(--radius-xl) + 6px);
+    background: var(--web-tray);
+  }
+  /* An image's caption, centered under it at the reading measure, as the kit's figures (type.small with mx-auto,
+     2026-12-01). */
+  & figure:not([class]) > figcaption {
+    max-inline-size: var(--web-measure);
+    margin-inline: auto;
+    color: var(--muted-foreground);
+    font-size: var(--qd-font-size-14);
+    line-height: var(--qd-line-height-150);
+    text-align: center;
+  }
+  & iframe {
+    max-inline-size: 100%;
+    border: 0;
+    border-radius: var(--radius-lg);
+  }
+  & iframe[src*="youtube"] {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Tables: small text on hairlines. Wrapped by sections/article.html so a wide one scrolls on its own. */
+.prose table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+
+  & :is(th, td) {
+    padding: var(--qd-spacing-8) var(--qd-spacing-12);
+    border-block-end: 1px solid var(--web-line);
+    text-align: start;
+    vertical-align: top;
+  }
+  & th {
+    color: var(--foreground);
+    font-weight: var(--qd-font-weight-medium);
+  }
+}
+.article__table {
+  overflow-x: auto;
+
+  &:focus-visible {
+    outline: var(--qd-ui-focus-width, 2px) solid var(--qd-ui-focus-color, var(--ring));
+  }
+}
+
+/* Code in the text (layouts/marketing-26/_markup/render-codeblock.html), the kit's Prose code: a plate, an optional
+   title, 13px mono. The kit's tokenizer colors it through web-tok-* (web.css); for other languages, Hugo's highlighter
+   classes map onto the same roles. */
+.code-block {
+  margin-block: var(--qd-spacing-8);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+.code-block__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-4) var(--qd-spacing-12);
+  padding: 10px var(--qd-spacing-16);
+  border-block-end: 1px solid var(--web-line);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+}
+/* The language's name (lib/code-language.html), in Mona Sans like the tab it becomes. */
+.code-block__lang {
+  font-family: var(--qd-font-family-sans);
+}
+.code-block__note {
+  padding: 20px;
+  color: var(--muted-foreground);
+
+  & p {
+    margin: 0;
+  }
+}
+
+/* Consecutive code blocks joined into one plate with a tab per language (js/code-group.js), as the old design's
+   language switcher did: the tab pills on the plate's bar (components/tabs.css), one per language, and the blocks
+   inside as its panels, without plates or title bars of their own (a fence's file title stays). */
+.code-group {
+  display: block; /* a custom element is inline by default, which leaves the plate's ground and border unpainted */
+}
+.code-group__panel {
+  margin: 0;
+  border-radius: 0;
+
+  &:focus-visible {
+    outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+    outline-offset: calc(-1 * var(--qd-ui-focus-width));
+  }
+  & .code-block__lang {
+    display: none;
+  }
+  & .code-block__title:not(:has(.code-block__file)) {
+    display: none;
+  }
+}
+
+/* The code-snippet shortcode (_shortcodes/code-snippet.html): the deployment type pills over the code, shown by the
+   script; without it, each type's code under its name. */
+.code-snippet {
+  display: block;
+  margin-block: var(--qd-spacing-8);
+
+  & .code-block {
+    margin-block: var(--qd-spacing-8) 0;
+  }
+}
+.code-snippet__deployments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-8) var(--qd-spacing-12);
+}
+.code-snippet__deployments-label,
+.code-snippet__variant-label {
+  margin: 0;
+  color: var(--muted-foreground);
+}
+.code-snippet__variant-label {
+  margin-block-start: var(--qd-spacing-16);
+}
+.code-snippet[data-enhanced] .code-snippet__variant-label {
+  display: none;
+}
+.code-block__code {
+  display: block;
+
+  & pre {
+    margin: 0;
+    padding: 20px;
+    overflow-x: auto;
+    background: none;
+    color: var(--foreground);
+    font-family: var(--qd-font-family-mono);
+    font-size: var(--qd-font-size-13);
+    line-height: 1.625;
+    overflow-wrap: normal;
+  }
+}
+.code-block__code--chroma {
+  & :is(.k, .kd, .kn, .kr, .kp, .kv, .ow) { color: var(--web-code-keyword); }
+  & :is(.nf, .fm) { color: var(--web-code-function); }
+  & :is(.nc, .kt, .nn, .nb, .bp) { color: var(--web-code-type); }
+  & :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss) { color: var(--web-code-string); }
+  & :is(.m, .mi, .mf, .mh, .mo, .mb, .il) { color: var(--web-code-number); }
+  & .kc { color: var(--web-code-constant); }
+  & :is(.nt, .na, .nv, .nl) { color: var(--web-code-property); }
+  & :is(.c, .c1, .cm, .cs, .ch, .cp) { color: var(--muted-foreground); }
+}
+
+/* Inline code in "On this page" (lib/inline.html), smaller than in the text. */
+.contents__link .inline-code {
+  padding: 1px 4px;
+}
+
+/* A quote in the text (layouts/marketing-26/_shortcodes/quote.html), the kit's Prose quote. */
+.quote-block {
+  margin-block: var(--qd-spacing-8);
+  padding: 4px 0 4px var(--qd-spacing-24);
+  border-inline-start: 2px solid var(--web-indigo);
+}
+.quote-block__quote p {
+  color: var(--foreground);
+  font-size: var(--qd-type-text-xl-size);
+  line-height: var(--qd-type-text-xl-line-height);
+}
+.quote-block__cite {
+  margin-block-start: var(--qd-spacing-12);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-14);
+  line-height: var(--qd-line-height-150);
+  text-align: start;
+
+  & a {
+    color: var(--web-link);
+  }
+}

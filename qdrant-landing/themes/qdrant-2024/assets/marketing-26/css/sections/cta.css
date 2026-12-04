@@ -1,0 +1,69 @@
+/* Call to action (partials/marketing-26/sections/cta.html). Values from the kit's web/sections/cta.tsx. */
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-12);
+}
+.cta__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  max-inline-size: 42rem;
+}
+
+/* panel: a framed card, the heading on the left and the actions on the right, from lg. */
+.cta__panel {
+  display: grid;
+  gap: var(--qd-spacing-32);
+  padding: var(--qd-spacing-32);
+  border-radius: var(--radius-2xl);
+
+  @media (width >= 768px) {
+    padding: var(--qd-spacing-48);
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+/* band: one slim line between sections. */
+.cta__band {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+  padding-block: var(--qd-spacing-32);
+
+  @media (width >= 768px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* The band's text takes the room it needs (the kit sets no width on it). */
+  & .cta__text {
+    gap: var(--qd-spacing-4);
+    max-inline-size: none;
+  }
+}
+
+/* centered: a closing statement with room around it. */
+.cta[data-layout="centered"] .cta__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-spacing-32);
+  text-align: center;
+
+  & .cta__actions {
+    justify-content: center;
+  }
+}
+/* Centered, so the statement and its line grow wider than the reading measure for balance: up to 1024px and 768px
+   (the kit's cta.tsx, max-w-5xl and max-w-3xl, design lead, 2026-12-01). */
+.cta__statement {
+  max-inline-size: 64rem;
+}
+.cta__description {
+  max-inline-size: 48rem;
+}

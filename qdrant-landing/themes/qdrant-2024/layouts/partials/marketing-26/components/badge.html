@@ -1,0 +1,17 @@
+{{- /*
+  badge: the design system's Badge, outline variant, as the website uses it: tags (Beta, Waitlist, a release
+  number), a feature's tag in mono capitals, and pills of short claims in a hero.
+  Kit: design-system/components/ui/badge.tsx, web/lib/feature-parts.tsx (FeatureTag), web/sections/hero.tsx (pills).
+
+  Params:
+    label  string  required
+    mono   bool    optional, set in Mona Sans Mono (the navbar's tags are)
+    upper  bool    optional, in capitals (a feature's tag: mono and upper)
+    size   string  optional: "default" (20px high) or "pill" (28px, 12px text, the hero's claims)
+
+  Example:
+    {{ partial "marketing-26/components/badge.html" (dict "label" "All replicated clusters" "mono" true "upper" true) }}
+*/ -}}
+{{- if not .label }}{{ errorf "marketing-26/badge: label is required" }}{{ end -}}
+<span class="badge" data-variant="outline"{{ if .mono }} data-font="mono"{{ end }}{{ if .upper }} data-case="upper"{{ end }}{{ with .size }} data-size="{{ . }}"{{ end }}>{{ .label }}</span>
+{{- /* */ -}}

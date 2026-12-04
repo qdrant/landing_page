@@ -1,0 +1,17 @@
+{{- /*
+  logo: the Qdrant logo from the kit's brand-assets/logo, the version for dark backgrounds on dark and the
+  one for light backgrounds on light. Never redrawn or recolored. Kit: web/lib/logo.tsx.
+
+  Params:
+    height  string  optional, a CSS length for --logo-height (28px by default)
+
+  Example:
+    {{ partial "marketing-26/components/logo.html" (dict "height" "32px") }}
+*/ -}}
+{{- $dark := resources.Get "brand-kit/brand-assets/logo/qdrant-logo-dark.svg" | fingerprint "sha512" -}}
+{{- $light := resources.Get "brand-kit/brand-assets/logo/qdrant-logo-light.svg" | fingerprint "sha512" -}}
+<span class="logo"{{ with .height }} style="--logo-height: {{ . | safeCSS }}"{{ end }}>
+  <img class="logo__image" data-theme-variant="dark" src="{{ $dark.RelPermalink }}" alt="Qdrant" width="135" height="36" />
+  <img class="logo__image" data-theme-variant="light" src="{{ $light.RelPermalink }}" alt="Qdrant" width="135" height="36" />
+</span>
+{{- /* */ -}}

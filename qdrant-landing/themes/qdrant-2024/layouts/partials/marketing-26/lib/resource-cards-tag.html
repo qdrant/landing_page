@@ -1,0 +1,7 @@
+{{- /*
+  resource-cards-tag: a resource's tag in mono capitals, its type in the text color and its topic after a slash
+  (the kit's Tag in web/sections/resource-cards.tsx). Params: the resource (map { type, topic? }).
+*/ -}}
+<span class="text-xsmall resource-cards__tag"><span class="resource-cards__type">{{ .type }}</span>
+  {{- with .topic }}<span aria-hidden="true">/</span><span>{{ . }}</span>{{ end }}</span>
+{{- /* */ -}}

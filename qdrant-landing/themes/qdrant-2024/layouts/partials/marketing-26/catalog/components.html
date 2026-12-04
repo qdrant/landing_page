@@ -1,0 +1,191 @@
+{{- /*
+  The catalog's shared components: the design system's pieces and the parts sections are built from (buttons,
+  badges, icons, logos, plates, type, snippets, code panels, customer logos, patterns, search, post cards, authors,
+  pagination). They are not sections, so the kit's canvas has no place for them. Called with the catalog page.
+*/ -}}
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-buttons">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-buttons" class="catalog__heading">Button</h2>
+      {{- range slice "default" "sm" "lg" }}
+        {{- $size := . }}
+      <div class="catalog__row">
+        {{- range slice "primary" "secondary" "ghost" "outline" }}
+          {{ partial "marketing-26/components/button.html" (dict "label" (printf "%s %s" (title .) $size) "href" "#" "variant" . "size" $size) }}
+        {{- end }}
+        {{ partial "marketing-26/components/button.html" (dict "label" "With icon" "href" "#" "size" $size "icon" "arrow-right" "iconEnd" true) }}
+      </div>
+      {{- end }}
+      <div class="catalog__row">
+        {{ partial "marketing-26/components/button.html" (dict "label" "Menu" "variant" "ghost" "size" "icon-sm" "icon" "menu") }}
+        {{ partial "marketing-26/components/button.html" (dict "label" "Copy" "variant" "outline" "size" "icon" "icon" "copy") }}
+        {{ partial "marketing-26/components/button.html" (dict "label" "Disabled" "attrs" (dict "disabled" "")) }}
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog section web-seam" data-spacing="compact" data-surface="raised" aria-labelledby="catalog-badges">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-badges" class="catalog__heading">Badge, icon, icon tile (raised surface)</h2>
+      <div class="catalog__row">
+        {{ partial "marketing-26/components/badge.html" (dict "label" "Beta" "mono" true) }}
+        {{ partial "marketing-26/components/badge.html" (dict "label" "Waitlist" "mono" true) }}
+        {{ partial "marketing-26/components/badge.html" (dict "label" "1.20") }}
+      </div>
+      <div class="catalog__row">
+        {{- range slice 12 14 16 18 20 24 32 40 48 }}
+          {{ partial "marketing-26/icon.html" (dict "name" "shield-check" "size" . "label" (printf "Shield check, %dpx" .)) }}
+        {{- end }}
+      </div>
+      {{- range slice "sm" "md" "lg" }}
+        {{- $size := . }}
+      <div class="catalog__row">
+        {{- range $i, $icon := slice "database" "cloud" "layers" "shield-check" "cpu" "zap" "rocket" }}
+          {{ partial "marketing-26/components/icon-tile.html" (dict "icon" $icon "index" $i "size" $size) }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </section>
+
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-material">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-material" class="catalog__heading">Logo, marks, plate, type</h2>
+      <div class="catalog__row">
+        {{ partial "marketing-26/components/logo.html" (dict) }}
+        {{ partial "marketing-26/components/logo.html" (dict "height" "32px") }}
+      </div>
+      <div class="catalog__row">
+        {{- range slice "github" "linkedin" "x" "discord" "youtube" }}
+          {{ partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/social/%s.svg" .) "label" .) }}
+        {{- end }}
+        {{- range slice "soc-2" "gdpr" "hipaa" }}
+          {{ partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/badges/%s.svg" .) "label" . "width" "48px" "height" "48px") }}
+        {{- end }}
+      </div>
+      <div class="catalog__plates">
+        <div class="catalog__plate web-plate">A plate: the card material.</div>
+        <div class="catalog__plate web-plate web-plate-simple">A simple plate, without the inner top light.</div>
+        <div class="catalog__plate web-tray"><div class="catalog__plate web-plate">A plate in a tray.</div></div>
+      </div>
+      <div class="catalog__type">
+        <p class="catalog__type-h1">Heading 1, Mona Sans Display</p>
+        <p class="catalog__type-h2">Heading 2</p>
+        <p class="catalog__type-h3">Heading 3</p>
+        <p>Body text in Mona Sans with ss05 and ss06: a g y. <a class="web-link" href="#">A text link</a>.</p>
+        <p class="catalog__type-mono">MONO LABEL 0123456789</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-code">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-code" class="catalog__heading">Copy snippet, code panel</h2>
+      <div class="catalog__stack catalog__snippets">
+        {{ partial "marketing-26/components/copy-snippet.html" (dict "page" . "label" "Give this to your agent"
+            "text" "set up qdrant with https://qdrant.tech/llms.txt" "agents" (slice "claude" "codex" "cursor")) }}
+        {{ partial "marketing-26/components/copy-snippet.html" (dict "page" . "label" "Run locally"
+            "text" "docker run -p 6333:6333 qdrant/qdrant" "language" "shell") }}
+        {{ partial "marketing-26/components/copy-snippet.html" (dict "page" . "text" "pip install qdrant-client") }}
+      </div>
+      <div class="catalog__plates catalog__plates--wide">
+        {{ partial "marketing-26/components/code-panel.html" (dict "page" . "title" "search.py"
+            "code" "from qdrant_client import QdrantClient\n\nclient = QdrantClient(url=\"http://localhost:6333\")\nhits = client.query_points(collection_name=\"docs\", query=[0.2, 0.1, 0.9], limit=3).points") }}
+        {{ partial "marketing-26/components/code-panel.html" (dict "page" . "title" "search.ts"
+            "code" "import { QdrantClient } from \"@qdrant/js-client-rest\";\n\nconst client = new QdrantClient({ url: \"http://localhost:6333\" });\nconst hits = await client.query(\"docs\", { query: [0.2, 0.1, 0.9], limit: 3 });") }}
+        {{ partial "marketing-26/components/code-panel.html" (dict "page" . "title" "POST /collections/docs/points/query" "language" "json"
+            "code" "{\n  \"query\": [0.2, 0.1, 0.9],\n  \"filter\": { \"must\": [{ \"key\": \"lang\", \"match\": { \"value\": \"en\" } }] },\n  \"with_payload\": true,\n  \"limit\": 3\n}") }}
+        {{ partial "marketing-26/components/code-panel.html" (dict "page" . "title" "Terminal" "language" "shell"
+            "code" "# Start Qdrant\ndocker run -p 6333:6333 -v \"$(pwd)/storage:/qdrant/storage\" qdrant/qdrant") }}
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-logos">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-logos" class="catalog__heading">Customer logos, patterns</h2>
+      {{- $customers := slice "hubspot" "bayer" "tripadvisor" "opentable" "telekom" "canva" "discord" "disney" }}
+      <div class="catalog__row">
+        {{- range $customers }}{{ partial "marketing-26/components/customer-logo.html" (dict "id" .) }}{{ end }}
+      </div>
+      <div class="catalog__row">
+        {{- range $customers }}{{ partial "marketing-26/components/customer-logo.html" (dict "id" . "balance" true) }}{{ end }}
+      </div>
+      <div class="catalog__plates">
+        <div class="catalog__plate catalog__pattern web-plate">
+          {{ partial "marketing-26/patterns/depth-haze.html" (dict "page" .) }}
+          <p>Depth haze, behind a card's content.</p>
+        </div>
+        <div class="catalog__plate catalog__pattern web-plate">
+          {{ partial "marketing-26/patterns/pixel-drift.html" (dict "page" .) }}
+          <p>Pixel drift, filling its parent (an exploration in the kit).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-posts">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-posts" class="catalog__heading">Search field, post cards, authors, pagination</h2>
+      {{ partial "marketing-26/components/search-field.html" (dict "page" . "placeholder" "What are you Looking for?") }}
+      {{- $posts := where (site.GetPage "/blog").Pages.ByPublishDate.Reverse "Params.featured" true }}
+      <div class="catalog__posts">
+        {{ partial "marketing-26/components/post-card.html" (dict "post" (index $posts 0) "size" "lg") }}
+        {{ partial "marketing-26/components/post-card.html" (dict "post" (index $posts 4)) }}
+        {{ partial "marketing-26/components/post-card.html" (dict "post" (index $posts 5) "image" false) }}
+      </div>
+      <div class="catalog__posts catalog__posts--rows">
+        {{ partial "marketing-26/components/post-card.html" (dict "post" (index $posts 1) "size" "row") }}
+        {{ partial "marketing-26/components/post-card.html" (dict "post" (index $posts 2) "size" "row") }}
+      </div>
+      <div class="catalog__row text-xsmall">
+        {{ partial "marketing-26/components/authors.html" (dict "authors" "Andrey Vasnetsov") }}
+        {{ partial "marketing-26/components/authors.html" (dict "authors" "Dylan Couzon, Anush") }}
+        {{ partial "marketing-26/components/authors.html" (dict "authors" "David Myriel") }}
+        {{ partial "marketing-26/components/authors.html" (dict "authors" "Sasha Denisov & Chadha Sridi" "size" "default") }}
+      </div>
+      <div class="catalog__row">
+        {{- range slice "sm" "default" "lg" }}
+          {{ partial "marketing-26/components/avatar.html" (dict "name" "Andrey Vasnetsov" "src" "https://avatars.githubusercontent.com/generall?s=120" "size" .) }}
+          {{ partial "marketing-26/components/avatar.html" (dict "name" "David Myriel" "size" .) }}
+        {{- end }}
+      </div>
+      <div class="catalog__stack">
+        {{ partial "marketing-26/components/pagination.html" (dict "current" 1 "total" 22 "base" "/blog/" "label" "Example pages, first") }}
+        {{ partial "marketing-26/components/pagination.html" (dict "current" 7 "total" 22 "base" "/blog/" "label" "Example pages, middle") }}
+        {{ partial "marketing-26/components/pagination.html" (dict "current" 22 "total" 22 "base" "/blog/" "label" "Example pages, last") }}
+        {{ partial "marketing-26/components/pagination.html" (dict "current" 2 "total" 3 "base" "/blog/" "label" "Example pages, few") }}
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-code-tabs">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-code-tabs" class="catalog__heading">Code tabs</h2>
+      <div class="catalog__plate web-tray catalog__fit"><div class="web-plate catalog__fit-plate">
+        {{ partial "marketing-26/components/code-tabs.html" (dict "page" . "width" "552px" "tabs" (slice
+            (dict "label" "Python" "language" "python" "code" "from qdrant_client import QdrantClient\n\nclient = QdrantClient(url=\"http://localhost:6333\")\nclient.get_collections()")
+            (dict "label" "TypeScript" "language" "typescript" "code" "import { QdrantClient } from \"@qdrant/js-client-rest\";\n\nconst client = new QdrantClient({ url: \"http://localhost:6333\" });\nawait client.getCollections();")
+            (dict "label" "curl" "language" "shell" "code" "curl -sS http://localhost:6333/collections"))) }}
+      </div></div>
+    </div>
+  </section>
+
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-product">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-product" class="catalog__heading">Product screens in a browser window</h2>
+      <p class="text-small catalog__unported">The kit's product app (React there), ported by hand: interactive within each screen; links to other screens are inert.</p>
+      {{ partial "marketing-26/visuals/web-ui.html" (dict "page" .) }}
+      {{ partial "marketing-26/visuals/console-app.html" (dict "page" . "screen" "create-cluster") }}
+      {{ partial "marketing-26/visuals/console-app.html" (dict "page" . "screen" "metrics") }}
+      {{ partial "marketing-26/visuals/console-app.html" (dict "page" . "screen" "hybrid") }}
+      <div class="catalog__plate web-tray catalog__fit"><div class="web-plate catalog__fit-plate">{{ partial "marketing-26/visuals/console-pick-card.html" (dict "page" .) }}</div></div>
+    </div>
+  </section>

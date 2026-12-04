@@ -1,0 +1,47 @@
+{{- /*
+  A fenced code block on a marketing-26 page (a blog post's text, sections/article.html), as the kit's Prose draws
+  code (web/sections/article.tsx): a plate, a title bar (the language's name, lib/code-language.html, and the
+  fence's {title="..."} when it has one), the code in mono.
+
+  Consecutive code blocks are one example in several languages, as on the old design and in the documentation:
+  js/code-group.js joins them into one plate with a tab per language (data-lang), remembers the reader's language,
+  and shows it in every group on the page. Without the script each block shows on its own, with its title bar.
+
+  The languages the kit's tokenizer knows are colored by it (<qd-code>, js/code.js), as on the kit's pages;
+  others (Rust, Java, C#, Go, YAML, ...) by Hugo's highlighter, its classes mapped onto the same roles
+  (css/sections/article.css). Without a language, plain text.
+*/ -}}
+{{- $lang := lower .Type -}}
+{{- $plain := in (slice "" "text" "txt" "plaintext") $lang -}}
+{{- $kit := index (dict
+    "python" "python" "py" "python"
+    "typescript" "typescript" "ts" "typescript" "tsx" "typescript" "javascript" "typescript" "js" "typescript" "jsx" "typescript"
+    "json" "json"
+    "bash" "shell" "sh" "shell" "shell" "shell" "console" "shell" "zsh" "shell"
+    "http" "http") $lang -}}
+{{- $code := strings.TrimRight "\n" .Inner -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .Page "name" "code-group") }}
+<figure class="code-block web-plate"{{ if not $plain }} data-lang="{{ $lang }}"{{ end }}>
+  {{- if not $plain }}
+    {{- $language := partial "marketing-26/lib/code-language.html" $lang }}
+  <figcaption class="code-block__title">
+    <span class="code-block__lang" data-label="{{ $language.label }}">
+      <span class="code-block__lang-name">{{ $language.label }}</span>
+    </span>
+    {{- with .Attributes.title }}<span class="code-block__file">{{ . }}</span>{{ end }}
+  </figcaption>
+  {{- else }}
+    {{- with .Attributes.title }}
+  <figcaption class="code-block__title"><span class="code-block__file">{{ . }}</span></figcaption>
+    {{- end }}
+  {{- end }}
+  {{- if $kit }}
+  {{- partial "marketing-26/require-js.html" (dict "page" .Page "name" "code") }}
+  <qd-code class="code-block__code" language="{{ $kit }}"><pre><code>{{ $code }}</code></pre></qd-code>
+  {{- else if not $plain }}
+  <div class="code-block__code code-block__code--chroma">{{ transform.Highlight $code $lang "noClasses=false" }}</div>
+  {{- else }}
+  <div class="code-block__code"><pre><code>{{ $code }}</code></pre></div>
+  {{- end }}
+</figure>
+{{- /* */ -}}

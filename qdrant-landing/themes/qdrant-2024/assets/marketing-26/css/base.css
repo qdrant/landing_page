@@ -1,0 +1,44 @@
+/* Element defaults for marketing-26 pages. Values from the kit's tokens only. */
+:where(html) {
+  scroll-padding-block-start: calc(var(--navbar-height, 0px) + var(--qd-spacing-16));
+}
+@media (prefers-reduced-motion: no-preference) {
+  :where(html) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The kit's typography.css sets the family and ss05 and ss06 on html and body; the rest is here. */
+:where(body) {
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--qd-type-text-md-size);
+  line-height: var(--qd-type-text-md-line-height);
+}
+
+/* Headings: Mona Sans Display, in the website's heading weight (web.css trial: Medium), never Bold. The
+   size of a section's heading comes from its component, not from the element, and so does balancing its lines:
+   the kit balances page, section, and statement headings only (components/type.css). */
+:where(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--qd-font-family-display);
+  font-weight: var(--web-heading-weight, var(--qd-font-weight-semibold));
+}
+
+:where(code, kbd, samp, pre) {
+  font-family: var(--qd-font-family-mono);
+}
+
+/* Everything clickable shows the hand cursor (design lead, 2026-11-26; globals.css in the kit). */
+:where(a[href], button, summary, select, label[for], [role="button"], [role="tab"]):not(:disabled, [aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+/* Focus is indigo everywhere (web/guidelines.ts, "Focus is indigo"). Components may draw their own ring. */
+:where(:focus-visible) {
+  outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+  outline-offset: 2px;
+}
+
+:where(::selection) {
+  background: color-mix(in oklab, var(--qd-color-secondary) 35%, transparent);
+}

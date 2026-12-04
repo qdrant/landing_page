@@ -1,0 +1,23 @@
+{{- /*
+  console-logo: a cloud provider's logo in the Console port (visuals/console-app.html), as the kit's CloudLogo
+  (product/lib/cloud-logo.tsx): square, 24px. AWS has two files, its wordmark white for dark and ink for light;
+  css/visuals/console-app.css shows the one for the theme. Decorative: the control around it names the provider.
+
+  Params:
+    provider  string  required: "aws", "google-cloud", or "azure"
+    class     string  optional, extra classes (a size)
+*/ -}}
+{{- $class := printf "console-app__logo%s" (cond (isset . "class") (printf " %s" .class) "") -}}
+{{- if eq .provider "aws" -}}
+  {{- $dark := resources.Get "brand-kit/product/assets/logos/aws.svg" | fingerprint "sha512" -}}
+  {{- $light := resources.Get "brand-kit/product/assets/logos/aws-on-light.svg" | fingerprint "sha512" -}}
+  <img class="{{ $class }}" data-on="dark" src="{{ $dark.RelPermalink }}" alt="" width="24" height="24" />
+  <img class="{{ $class }}" data-on="light" src="{{ $light.RelPermalink }}" alt="" width="24" height="24" />
+{{- else -}}
+  {{- with resources.Get (printf "brand-kit/product/assets/logos/%s.svg" .provider) -}}
+    {{- $logo := . | fingerprint "sha512" -}}
+    <img class="{{ $class }}" src="{{ $logo.RelPermalink }}" alt="" width="24" height="24" />
+  {{- else -}}
+    {{- errorf "marketing-26/console-logo: no logo for provider %q" $.provider -}}
+  {{- end -}}
+{{- end -}}

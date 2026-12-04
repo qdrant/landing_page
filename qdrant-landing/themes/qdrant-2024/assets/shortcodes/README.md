@@ -48,12 +48,18 @@ The example pages are in `SHORTCODE_ROUTES` in `qdrant-landing/tests/routes.ts`.
    A missing file is skipped, so a shortcode can have CSS only, JS only, or
    neither.
 
-Both parts' `css.html` and `js.html` call these partials, and the new theme
-should call them too. Adding a shortcode never means editing those templates.
+Both parts' `css.html` and `js.html` call these partials, and so does the 2026
+marketing design (`partials/marketing-26/css.html` and `scripts.html`). Adding a
+shortcode never means editing those templates.
 
 `chart` and `island` still load through `.HasShortcode`, as they did before this
 layer existed. Their assets live here, but the wiring is in each part's
-`css.html` and `js.html`.
+`css.html` and `js.html`, marketing-26's included.
+
+A design can replace a shortcode on its own pages: Hugo looks up a shortcode
+under the page's type first, so `layouts/marketing-26/_shortcodes/quote.html`
+draws `quote` on marketing-26 pages in the design's own look, without the
+`data-shortcode` marker, so the shared `quote.scss` card does not load there.
 
 ## Rules
 

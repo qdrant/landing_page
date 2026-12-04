@@ -1,0 +1,21 @@
+{{- /*
+  pixel-drift: the kit's Pixel drift surface pattern (web/patterns/explorations/generative.tsx, id "pixel-drift"):
+  dithered hexagons along a 40° gradient, full at the top and gone by 87%. A canvas drawn by <qd-pixel-drift>
+  (js/pixel-drift.js, on the kit's own generative engine). Without the script it draws nothing.
+
+  Placed as the kit's PatternLayers places it: a layer filling its parent (the kit's .web-pattern wrapper), with
+  the pattern's .web-generative class, whose opacity web.css sets by theme (50% dark, 40% light). The parent
+  positions it; for example the bento's tall tile puts it in its bottom half, faded up into the list.
+  In the kit this pattern is still an exploration (status "exploring").
+
+  Never inside a partialCached partial: it calls require-js.
+
+  Params:
+    page  Page  required
+    open  bool  optional: the kit's open version (pixelDriftOpen, PixelDriftOpenLayer, 2026-12-01), the same look
+                without its own fade, for a tile that fades it up into its text itself (the bento's checklist)
+*/ -}}
+{{- if not .page }}{{ errorf "marketing-26/patterns/pixel-drift: page is required" }}{{ end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "pixel-drift") -}}
+<span class="web-pattern pattern-fill" aria-hidden="true"><qd-pixel-drift class="web-generative"{{ if .open }} open{{ end }}></qd-pixel-drift></span>
+{{- /* */ -}}

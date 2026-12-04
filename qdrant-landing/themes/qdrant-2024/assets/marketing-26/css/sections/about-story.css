@@ -1,0 +1,129 @@
+/* The about story (partials/marketing-26/sections/about-story.html). Values from the kit's
+   web/sections/about-story.tsx and its MediaFrame (web/lib/media-frame.tsx). */
+.about-story__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+
+/* rows: the chapters, 64px apart (96px from lg), each its text beside its photo slot from lg, alternating sides. */
+.about-story__chapters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-64);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-spacing-96);
+  }
+}
+.about-story__chapter {
+  display: grid;
+  align-items: center;
+  gap: var(--qd-spacing-32);
+
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--qd-layout-column-gap);
+  }
+}
+.about-story__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+
+  @media (width >= 1024px) {
+    max-inline-size: 28rem;
+  }
+}
+/* A chapter with its photo on the start side: the text moves to the end column, against its far edge. */
+.about-story__text[data-side="end"] {
+  @media (width >= 1024px) {
+    order: 2;
+    justify-self: end;
+  }
+}
+.about-story__number {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+}
+
+/* The photo slot: the kit's MediaFrame on a plate in a tray, 16 by 10, a dotted ground and a quiet label. */
+.about-story__media {
+  border-radius: calc(var(--radius-xl) + 6px);
+}
+.about-story__frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(var(--border) 1px, transparent 1px);
+    background-size: var(--qd-spacing-16) var(--qd-spacing-16);
+    opacity: 0.6;
+  }
+}
+.about-story__label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+  text-transform: uppercase;
+}
+
+/* The closing: the statement over the vision and mission. After the chapters it starts on a hairline that reaches
+   the rails. */
+.about-story__closing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-40);
+
+  &[data-layout="rows"] {
+    padding-block-start: var(--qd-layout-heading-to-content-min);
+
+    @media (width >= 1024px) {
+      padding-block-start: var(--qd-layout-heading-to-content-max);
+    }
+  }
+}
+/* At the reading measure, the 20px text's own (the kit's type.xl, 2026-12-01; 56rem before). */
+.about-story__statement {
+  color: var(--foreground);
+  text-wrap: pretty;
+}
+/* The vision and mission: two plates of equal size, side by side from md. */
+.about-story__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--web-card-gap);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.about-story__plate {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  padding: var(--qd-spacing-32);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}

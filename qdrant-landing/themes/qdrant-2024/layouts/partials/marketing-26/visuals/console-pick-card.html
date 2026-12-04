@@ -1,0 +1,39 @@
+{{- /*
+  console-pick-card: the Cloud Console's cluster list on a card, one row lifted out of it as if picked up, as the kit's
+  Hybrid Cloud page shows it (HybridConsoleCard in web/visuals/hybrid-cloud.tsx: ProductCard, 576px wide, around
+  ProductPart and ClusterPickCard from product/console/clusters.tsx). The row under the pointer lifts; with no pointer
+  over the card, my-cluster does, as on the site. Shown bare in a wide feature card.
+
+  A port, not the kit's React: lib/product-card.html (js/product-card.js) around the list, <qd-console-app>
+  (js/console-app.js) for the lift, css/visuals/console-app.css, and the clusters in data/marketing-26/console.yaml.
+  Beyond the kit, the rows are one tab stop: focus lifts a row, and the arrow keys, Home and End move the lift, so a
+  keyboard reaches what the pointer does. Nothing in it goes to another Console screen, in the kit either.
+
+  Params:
+    page  Page  required
+
+  Example (front matter, a wide feature-grid item):
+    visual: { name: console-pick-card }
+*/ -}}
+{{- if not .page }}{{ errorf "marketing-26/console-pick-card: page is required" }}{{ end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "console-app") -}}
+{{- $d := index hugo.Data "marketing-26" "console" -}}
+{{- $rows := slice -}}
+{{- range $d.pickCardRows }}{{ $rows = $rows | append (index (where $d.clusters "name" .) 0) }}{{ end -}}
+{{- $list := "" -}}
+{{- $list = printf `<qd-console-app class="console-app console-app--part"><div class="console-app__pick" role="table" aria-label="Clusters" data-cc-pick="%s">` $d.pickCardLifted -}}
+{{- $list = printf `%s<div class="console-app__pick-head" role="row"><span role="columnheader">Name</span><span role="columnheader">Status</span><span role="columnheader">Provider</span></div>` $list -}}
+{{- range $rows }}
+  {{- $lifted := eq .name $d.pickCardLifted -}}
+  {{- $status := partial "marketing-26/lib/console-status.html" (dict "label" .status "tone" (cond (eq .status "HEALTHY") "success" "neutral")) -}}
+  {{- $mark := partial "marketing-26/lib/console-provider-mark.html" (dict "provider" .provider) -}}
+  {{- $list = printf `%s<div class="console-app__pick-row" role="row" tabindex="%s" data-cc-pick-row="%s"%s><span class="console-app__pick-name" role="cell"><span class="console-app__truncate">%s</span><span class="console-app__pick-type">%s</span></span><span role="cell">%s</span><span class="console-app__pick-provider" role="cell">%s<span class="console-app__truncate">%s</span></span></div>`
+      $list (cond $lifted "0" "-1") .name (cond $lifted " data-lifted" "") .name (cond (eq .provider "hybrid") "Hybrid" "Dedicated") $status $mark .region -}}
+{{- end -}}
+{{- $list = printf `%s</div></qd-console-app>` $list -}}
+{{- partial "marketing-26/lib/product-card.html" (dict
+    "page" .page
+    "label" "Qdrant Cloud Console: the cluster list, with clusters in Hybrid Cloud environments and on Azure, one picked up from the list"
+    "content" $list
+    "width" 576
+) -}}

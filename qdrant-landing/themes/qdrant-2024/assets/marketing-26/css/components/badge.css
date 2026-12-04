@@ -1,0 +1,39 @@
+/* The design system's Badge (kit: design-system/components/ui/badge.tsx), from its values in badge.css.
+   Outline is the one variant the website uses so far (Beta, Waitlist, release tags), set in mono. */
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--qd-spacing-4);
+  inline-size: fit-content;
+  block-size: var(--qd-ui-badge-height);
+  padding: 2px var(--qd-ui-badge-padding-x);
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: var(--qd-ui-badge-radius);
+  font-family: var(--qd-ui-badge-font);
+  font-size: var(--qd-ui-badge-font-size);
+  font-weight: var(--qd-ui-badge-font-weight);
+  letter-spacing: var(--qd-ui-badge-tracking);
+  text-transform: var(--qd-ui-badge-case);
+  white-space: nowrap;
+
+  &[data-variant="outline"] {
+    border-color: var(--border);
+    background: var(--badge-outline-fill);
+    color: var(--foreground);
+  }
+  &[data-font="mono"] {
+    font-family: var(--qd-font-family-mono);
+  }
+  &[data-case="upper"] {
+    text-transform: uppercase;
+  }
+  /* A hero's pills: h-7, px-3, 12px text. */
+  &[data-size="pill"] {
+    block-size: 28px;
+    padding-inline: var(--qd-spacing-12);
+    font-size: var(--qd-font-size-12);
+  }
+}

@@ -1,0 +1,95 @@
+/* Sponsor tiers (partials/marketing-26/sections/sponsor-tiers.html). Values from the kit's
+   web/sections/sponsor-tiers.tsx. */
+.sponsor-tiers__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+.sponsor-tiers__tiers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-48);
+}
+.sponsor-tiers__tier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+}
+.sponsor-tiers__label {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+  font-weight: var(--qd-font-weight-regular);
+  text-transform: uppercase;
+}
+
+/* A tier's hairline cell grid (web.css .web-grid), one column on phones. Higher tiers get larger cells and larger
+   names: rank 1 two columns from sm, rank 2 three from md, rank 3 four from md. */
+.sponsor-tiers__grid {
+  --sponsor-cell: 6rem;
+  --sponsor-name: var(--qd-font-size-18);
+  --sponsor-name-line: 1.75rem; /* the kit's text-lg sets it */
+  grid-template-columns: minmax(0, 1fr);
+
+  &[data-rank="1"] {
+    --sponsor-cell: 10rem;
+    --sponsor-name: var(--qd-font-size-24);
+    --sponsor-name-line: 2rem; /* the kit's text-2xl sets it */
+
+    @media (width >= 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (width >= 768px) {
+      --sponsor-cell: 12rem;
+      --sponsor-name: 1.875rem; /* the kit's text-3xl; no 30px type token */
+      --sponsor-name-line: 2.25rem;
+    }
+  }
+  &[data-rank="2"] {
+    --sponsor-cell: 8rem;
+    --sponsor-name: var(--qd-font-size-20);
+
+    @media (width >= 768px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  &[data-rank="3"] {
+    @media (width >= 768px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+.sponsor-tiers__cell {
+  display: grid;
+  place-items: center;
+  block-size: var(--sponsor-cell);
+  padding-inline: var(--qd-spacing-24);
+}
+/* A name standing in for a logo until the file is exported. */
+.sponsor-tiers__name {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: var(--sponsor-name);
+  line-height: var(--sponsor-name-line);
+  font-weight: var(--qd-font-weight-medium);
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+/* Empty cells complete the last row once the tier has more than one column. */
+.sponsor-tiers__filler {
+  display: none;
+
+  [data-rank="1"] > & {
+    @media (width >= 640px) {
+      display: block;
+    }
+  }
+  @media (width >= 768px) {
+    display: block;
+  }
+}

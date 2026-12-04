@@ -1,0 +1,98 @@
+{{- /*
+  logo-cloud: customer or partner logos, never redrawn, shown in one color (the logo's mono file) in the text's
+  muted color. Kit: web/sections/logo-cloud.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/logo-cloud.
+
+  Params:
+    page    Page    required
+    logos   slice   required, maps of { name, logo? (an id in the kit's web/assets/logos/customers), href? (the
+                    customer's case study: in the grid its cell becomes a link, marked with an arrow) }; without a
+                    logo the name stands in, set as text
+    layout  string  optional: "row" (default, one row with an optional label), "grid" (a hairline cell grid that
+                    reaches the rails, only logos in its cells), "wall" (a denser hairline grid, six across, whose
+                    logos turn to their own colors on hover), or "marquee" (one row that drifts slowly sideways,
+                    faded at both ends, still on hover and for reduced motion); wall and marquee kept 2026-12-01
+    label   string  optional, a quiet label, on the left above the logos
+    intro   string  optional, a short heading on what the logos prove, on the left above them: an h2 in the h6
+                    style (the kit's intro, design lead, 2026-12-01); it names the section
+    action  map     optional { label, href }, a link on the right above the logos
+
+  Logos share an optical size, not a height: each gets about the same area (customer-logo "balance").
+*/ -}}
+{{- if not .logos }}{{ errorf "marketing-26/logo-cloud: logos is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "row" -}}
+{{- if not (in (slice "row" "grid" "wall" "marquee") $layout) }}{{ errorf "marketing-26/logo-cloud: layout %q is not row, grid, wall, or marquee" $layout }}{{ end -}}
+{{- $introId := "" -}}
+{{- with .intro }}{{ $introId = printf "%s-title" (urlize .) }}{{ end -}}
+
+<section class="logo-cloud section web-seam" data-spacing="compact" data-layout="{{ $layout }}"
+  {{- if $introId }} aria-labelledby="{{ $introId }}"{{ else }} aria-label="{{ .label | default "Customers" }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner logo-cloud__inner">
+    {{- if or .label .intro .action }}
+    <div class="logo-cloud__head">
+      {{- if or .label .intro }}
+      <div class="logo-cloud__heading">
+        {{- with .label }}<p class="text-small logo-cloud__label">{{ . }}</p>{{ end }}
+        {{- with .intro }}<h2 class="logo-cloud__intro" id="{{ $introId }}">{{ . }}</h2>{{ end }}
+      </div>
+      {{- end }}
+      {{- with .action }}<span class="logo-cloud__action">{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}</span>{{ end }}
+    </div>
+    {{- end }}
+
+    {{- if eq $layout "grid" }}
+    {{- /* Columns follow the number of logos (the kit, 2026-12-01): rows of 6 when they divide by 6 (3 on tablets), of 5
+         when by 5, else of 7 (4 on tablets). The grid never shows an empty cell: where a row comes up short at some
+         width, the last cell spans what the row has left (--span, --span-md, --span-lg). */}}
+    {{- $cells := len .logos }}
+    {{- $lg := cond (eq (mod $cells 6) 0) 6 (cond (eq (mod $cells 5) 0) 5 7) }}
+    {{- $md := index (dict "6" 3 "5" 5 "7" 4) (string $lg) }}
+    {{- $span := slice }}
+    {{- range $cols := slice 2 $md $lg }}{{ $span = $span | append (add (mod (sub $cols (mod $cells $cols)) $cols) 1) }}{{ end }}
+    <ul class="logo-cloud__grid web-grid" data-columns="{{ $lg }}">
+      {{- range $i, $logo := .logos }}
+      <li class="logo-cloud__cell"{{ if eq $i (sub $cells 1) }} style="--span: {{ index $span 0 }}; --span-md: {{ index $span 1 }}; --span-lg: {{ index $span 2 }}"{{ end }}>
+        {{- $mark := partial "marketing-26/lib/logo-mark.html" $logo }}
+        {{- with $logo.href }}
+        <a class="logo-cloud__link" href="{{ . }}" aria-label="{{ $logo.name }} case study">
+          <span class="logo-cloud__glow" aria-hidden="true"></span>
+          {{- partial "marketing-26/icon.html" (dict "name" "arrow-up-right" "size" 14 "class" "logo-cloud__arrow") -}}
+          <span class="logo-cloud__mark">{{ $mark }}</span>
+        </a>
+        {{- else }}
+        {{ $mark }}
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- else if eq $layout "wall" }}
+    {{- /* Six across from lg (three from sm, two on phones). Each logo in the muted color turns to its own colors on
+         hover: white on dark (the kit's "light" version), its color file on light, or near-black when it has none. */}}
+    <ul class="logo-cloud__wall web-grid">
+      {{- range .logos }}
+        {{- $color := "" }}
+        {{- with .logo }}{{ $color = partial "marketing-26/components/customer-logo.html" (dict "id" . "balance" true "version" "color" "class" "logo-cloud__color") }}{{ end }}
+      <li class="logo-cloud__wall-cell"{{ if $color }} data-color{{ end }}>
+        <span class="logo-cloud__wall-logo">
+          {{- partial "marketing-26/lib/logo-mark.html" . }}
+          {{- with $color }}<span class="logo-cloud__color-layer" aria-hidden="true">{{ . }}</span>{{ end -}}
+        </span>
+      </li>
+      {{- end }}
+    </ul>
+    {{- else if eq $layout "marquee" }}
+    {{- /* The list drawn twice, so a lap ends where it began (web.css .web-marquee, 60s a lap); the copy is hidden from
+         assistive tech. It reaches the rails, faded at both ends. */}}
+    <div class="logo-cloud__marquee web-marquee web-bleed">
+      <ul class="logo-cloud__track web-marquee-track">
+        {{- range .logos }}<li>{{ partial "marketing-26/lib/logo-mark.html" . }}</li>{{ end }}
+        {{- range .logos }}<li aria-hidden="true">{{ partial "marketing-26/lib/logo-mark.html" . }}</li>{{ end }}
+      </ul>
+    </div>
+    {{- else }}
+    <ul class="logo-cloud__row">
+      {{- range .logos }}<li>{{ partial "marketing-26/lib/logo-mark.html" . }}</li>{{ end }}
+    </ul>
+    {{- end }}
+  </div>
+</section>

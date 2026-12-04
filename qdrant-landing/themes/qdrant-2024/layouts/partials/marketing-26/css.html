@@ -1,0 +1,40 @@
+{{- /* The marketing-26 stylesheet: one file, built from assets/marketing-26/css/main.css with css.Build
+       (esbuild), which resolves the @imports, including the brand kit's files mounted under
+       assets/brand-kit/ (config.toml). Then the stylesheets of the shortcodes on this page, if any.
+
+       Hugo caches the css.Build result by its input resource only, so a change in an imported file alone would
+       reuse the old bundle. The input is renamed with a hash of every file it can import, so any change to them
+       makes a new build.
+
+       The kit's typography.css imports its fonts.css, whose @font-face rules point at 1.4 MB TTF files. The
+       "empty" loader for .ttf leaves those rules with an empty url(), which browsers drop, and copies no TTF.
+       fonts.html declares the woff2 subsets instead, after this stylesheet. */ -}}
+{{- $sources := slice -}}
+{{- range resources.Match "marketing-26/css/**.css" }}{{ $sources = $sources | append .Content }}{{ end -}}
+{{- range resources.Match "brand-kit/**.css" }}{{ $sources = $sources | append .Content }}{{ end -}}
+{{- $key := delimit $sources "" | md5 -}}
+{{- $main := resources.Get "marketing-26/css/main.css" | resources.Copy (printf "marketing-26/css/main-%s.css" $key) -}}
+{{- $opts := dict
+      "minify" (not hugo.IsServer)
+      "sourceMap" (cond hugo.IsServer "linked" "none")
+      "loaders" (dict ".ttf" "empty")
+-}}
+{{- with $main | css.Build $opts | fingerprint "sha512" }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" />
+{{- end }}
+{{ partial "common/shortcode-assets/css.html" . }}
+{{- /* The chart and island shortcodes have no data-shortcode marker; like the other parts (marketing/css.html), load
+       their stylesheets when the page uses them. `.HasShortcode` is parse-derived, so it works here in <head>. */}}
+{{- $sassOpts := dict "transpiler" "dartsass" "includePaths" (slice "node_modules") }}
+{{- if .HasShortcode "chart" }}
+  {{- with resources.Get "shortcodes/chart/chart.scss" | toCSS $sassOpts | minify | resources.Fingerprint "sha512" }}
+<link href="{{ .RelPermalink }}" rel="stylesheet" integrity="{{ .Data.Integrity }}" />
+  {{- end }}
+{{- end }}
+{{- if .HasShortcode "island" }}
+{{- /* JS is available before the body paints, so islands show a loader rather than their fallback image. */}}
+<script>document.documentElement.classList.add('islands-js');</script>
+  {{- with resources.Get "shortcodes/island/island.scss" | toCSS $sassOpts | minify | resources.Fingerprint "sha512" }}
+<link href="{{ .RelPermalink }}" rel="stylesheet" integrity="{{ .Data.Integrity }}" />
+  {{- end }}
+{{- end }}

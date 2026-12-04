@@ -1,0 +1,40 @@
+{{- /*
+  post-card: one blog post as a card (the kit's PostCard in web/sections/blog-grid.tsx): its preview image, the
+  title, a line, and who wrote it when. The whole card is the link: the title's link stretches over it. The post's
+  text is the site's, unchanged: its title, its description, its author, its date.
+
+  Params:
+    post   Page    required, a blog post
+    size   string  optional: "md" (default, a grid card with its image and line), "lg" (the featured post, larger,
+                   its title image), or "row" (a compact row beside the featured post: title and meta only)
+    image  bool    optional, show the preview image (true by default; never on rows)
+    href   string  optional, where the card links (the post's URL by default; the marketing-26 previews link to the
+                   post's preview)
+*/ -}}
+{{- if not .post }}{{ errorf "marketing-26/post-card: post is required" }}{{ end -}}
+{{- $size := .size | default "md" -}}
+{{- if not (in (slice "md" "lg" "row") $size) }}{{ errorf "marketing-26/post-card: size %q is not md, lg, or row" $size }}{{ end -}}
+{{- $post := .post -}}
+{{- $image := "" -}}
+{{- if and (ne $size "row") (ne .image false) }}
+  {{- $image = partial "marketing-26/lib/post-image.html" (dict "post" $post "use" (cond (eq $size "lg") "title" "small")) -}}
+{{- end -}}
+<article class="post-card web-plate" data-size="{{ $size }}">
+  {{- with $image }}
+  <div class="post-card__media"><img src="{{ . | absURL }}" alt="" loading="lazy" decoding="async"></div>
+  {{- end }}
+  <div class="post-card__body">
+    <h3 class="post-card__title"><a class="web-link-quiet post-card__link" href="{{ .href | default $post.RelPermalink }}">{{ $post.Title }}</a></h3>
+    {{- with and (ne $size "row") $post.Description }}
+    <p class="post-card__excerpt">{{ partial "marketing-26/lib/inline.html" . }}</p>
+    {{- end }}
+    <div class="text-xsmall post-card__meta">
+      {{- with $post.Params.author }}
+      {{ partial "marketing-26/components/authors.html" (dict "authors" .) }}
+      <span class="post-card__dot" aria-hidden="true"></span>
+      {{- end }}
+      <time class="post-card__date" datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "January 02, 2006" }}</time>
+    </div>
+  </div>
+</article>
+{{- /* */ -}}

@@ -1,0 +1,207 @@
+/* Testimonials (partials/marketing-26/sections/testimonials.html). Values from the kit's web/sections/testimonials.tsx. */
+.testimonials__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  [data-layout="single"] & {
+    align-items: center;
+  }
+  [data-layout="wall"] &,
+  [data-layout="metric"] & {
+    @media (width >= 1024px) {
+      gap: var(--qd-layout-heading-to-content-max);
+    }
+  }
+}
+/* single: one large quote, centered. */
+.testimonials__single {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-spacing-40);
+  max-inline-size: 56rem;
+  text-align: center;
+}
+.testimonials__mark {
+  color: var(--web-indigo-text);
+  font-family: var(--qd-font-family-mono);
+  font-size: 2.25rem;
+  line-height: 1;
+}
+/* A quote large enough to carry a section: H6 on phones, H5 from md, H4 from lg, in the display face. */
+.testimonials__quote {
+  margin-block-start: calc(-1 * var(--qd-spacing-24));
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: var(--qd-type-h6-size);
+  line-height: var(--qd-type-h6-line-height);
+  font-weight: var(--web-heading-weight, var(--qd-font-weight-semibold));
+  text-wrap: balance;
+
+  @media (width >= 768px) {
+    font-size: var(--qd-type-h5-size);
+    line-height: var(--qd-type-h5-line-height);
+  }
+  @media (width >= 1024px) {
+    font-size: var(--qd-type-h4-size);
+    line-height: var(--qd-type-h4-line-height);
+  }
+}
+.testimonials__source {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-spacing-16);
+}
+.quote-company {
+  --customer-logo-max-width: 9rem;
+  color: var(--muted-foreground);
+}
+.quote-company--text {
+  font-family: var(--qd-font-family-display);
+  font-size: var(--qd-font-size-24);
+  font-weight: var(--qd-font-weight-medium);
+  letter-spacing: -0.025em;
+}
+/* wall: quote cards in columns. */
+.testimonials__wall {
+  columns: 1;
+  column-gap: var(--web-card-gap);
+
+  @media (width >= 768px) {
+    columns: 2;
+  }
+  @media (width >= 1024px) {
+    columns: 3;
+  }
+}
+.testimonials__card {
+  margin-block-end: var(--qd-layout-column-gap);
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+  break-inside: avoid;
+
+  & figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qd-spacing-24);
+  }
+}
+.testimonials__card-quote {
+  color: var(--foreground);
+}
+/* A quote's person: initials in a circle, the name, a role or handle in mono. */
+.quote-author {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+  text-align: start;
+}
+.quote-author__avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--qd-radius-full);
+  background: var(--muted);
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+
+  [data-size="lg"] > & {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+}
+.quote-author__text {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+}
+.quote-author__name {
+  color: var(--foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+  font-weight: var(--qd-font-weight-medium);
+}
+.quote-author__detail {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: var(--qd-line-height-150);
+}
+
+/* metric: the quote beside the result it led to, in a hairline grid (web.css .web-grid), side by side from lg at
+   3 to 2. */
+.testimonials__result {
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+.testimonials__result-quote,
+.testimonials__metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--qd-spacing-40);
+  padding: var(--qd-spacing-40) var(--qd-spacing-24);
+
+  @media (width >= 1024px) {
+    padding-block: var(--qd-spacing-48);
+  }
+}
+.testimonials__result-quote {
+  @media (width >= 1024px) {
+    padding-inline-end: var(--qd-spacing-48);
+  }
+  & .testimonials__quote {
+    margin-block-start: 0;
+    text-wrap: pretty;
+  }
+}
+.testimonials__result-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-24);
+
+  /* The kit's CompanyMark at its default size here: a 28px logo, or the name at 20px. */
+  & .customer-logo {
+    block-size: 28px;
+  }
+  & .quote-company--text {
+    font-size: var(--qd-font-size-20);
+    line-height: 1.75rem; /* the kit's text-xl sets it */
+  }
+}
+.testimonials__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}
+.testimonials__value {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-48);
+  line-height: 1; /* the kit's text-5xl sets it */
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+
+  @media (width >= 768px) {
+    font-size: 3.75rem; /* the kit's text-6xl; no 60px type token */
+  }
+}
+.testimonials__label {
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.testimonials__metric-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-16);
+}

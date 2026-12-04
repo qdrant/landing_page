@@ -1,0 +1,114 @@
+{{- /*
+  console-metrics: a cluster's Metrics tab in the Cloud Console as the kit's product library draws it
+  (product/console/cluster.tsx with metrics.tsx, in the shell with its side menu, product/console/shell.tsx), for
+  visuals/console-app.html: the cluster's name, health and labels, its tabs, the observability banner, Resources with
+  the node and the date range, and RAM and CPU over a week (lib/console-chart.html). Example data:
+  data/marketing-26/console.yaml. <qd-console-app> (js/console-app.js) closes the banner, opens the node select, and
+  draws the charts' hover and legend.
+
+  Still, as the kit's screen goes elsewhere on them and this port has no other screen: the side menu (the kit's
+  Clusters, Serverless Spaces and Hybrid Cloud open their lists; its other items are still there too), the account
+  switcher, Scale Cluster, Cluster UI, More actions, Learn More, and the tabs other than Metrics. They're drawn as the
+  kit draws them, with aria-disabled; the tabs are plain buttons, as in the Web UI port, with Metrics the current one.
+
+  Params:
+    id  string  required, a prefix for the ids in the screen
+*/ -}}
+{{- $d := index hugo.Data "marketing-26" "console" -}}
+{{- $id := .id -}}
+{{- $c := $d.cluster -}}
+{{- $inert := dict "aria-disabled" "true" "data-inert" "" -}}
+
+<aside class="console-app__sidebar">
+  <div class="console-app__sidebar-header">
+    <span class="console-app__sidebar-logo">{{ partial "marketing-26/components/logo.html" (dict "height" "24px") }}</span>
+    <button class="button console-app__account" data-variant="outline" data-size="sm" type="button" aria-disabled="true" data-inert>
+      <span>{{ $d.account.name }}</span>{{ partial "marketing-26/icon.html" (dict "name" "chevrons-up-down" "size" 14) }}
+    </button>
+  </div>
+  <nav class="console-app__nav" aria-label="Console">
+    <ul class="console-app__menu">
+      {{- range $d.consoleNav }}
+      <li>
+        <button class="console-app__menu-button" type="button" aria-disabled="true"{{ if eq .label "Clusters" }} data-active aria-current="page"{{ end }}>
+          {{- partial "marketing-26/icon.html" (dict "name" .icon "size" 16) -}}
+          <span>{{ .label }}</span>
+        </button>
+      </li>
+      {{- end }}
+    </ul>
+  </nav>
+  <div class="console-app__sidebar-footer">
+    <div class="console-app__user">
+      <div class="console-app__user-text">
+        <span>{{ $d.account.user }}</span>
+        <span class="console-app__muted">{{ $d.account.email }}</span>
+      </div>
+      {{ partial "marketing-26/icon.html" (dict "name" "chevrons-up-down" "size" 14 "class" "console-app__muted") }}
+    </div>
+    <button class="console-app__menu-button" type="button" aria-disabled="true">
+      {{- partial "marketing-26/icon.html" (dict "name" "circle-help" "size" 16) -}}
+      <span>Get Support</span>
+    </button>
+  </div>
+</aside>
+
+<div class="console-app__main">
+  <div class="console-app__cluster" data-screen="metrics">
+    <div class="console-app__cluster-header">
+      <div class="console-app__cluster-id">
+        <div class="console-app__cluster-name">
+          <h1 class="console-app__heading">{{ $c.name }}</h1>
+          <span class="console-app__status"><span class="console-app__status-dot" aria-hidden="true"></span>{{ $c.status }}</span>
+        </div>
+        <div class="console-app__labels">
+          {{ partial "marketing-26/icon.html" (dict "name" "tag" "size" 14 "label" "Labels" "class" "console-app__muted") }}
+          {{- range $c.labels }}
+          <span class="console-app__label-badge">{{ . }}</span>
+          {{- end }}
+        </div>
+      </div>
+      <div class="console-app__cluster-actions">
+        {{ partial "marketing-26/components/button.html" (dict "label" "Scale Cluster" "variant" "outline" "icon" "arrow-up-down" "iconEnd" true "attrs" $inert) }}
+        {{ partial "marketing-26/components/button.html" (dict "label" "Cluster UI" "icon" "square-code" "iconEnd" true "attrs" $inert) }}
+        {{ partial "marketing-26/components/button.html" (dict "label" "More actions" "variant" "ghost" "size" "icon" "icon" "ellipsis" "attrs" $inert) }}
+      </div>
+    </div>
+
+    <div class="console-app__tabs" role="group" aria-label="Cluster">
+      {{- range $d.clusterTabs }}
+      {{- $on := eq .value "metrics" }}
+      <button class="console-app__tab" type="button"{{ if $on }} aria-current="true"{{ else }} aria-disabled="true"{{ end }}>{{ .label }}</button>
+      {{- end }}
+    </div>
+
+    <div class="console-app__tab-content">
+      <section class="console-app__card" aria-labelledby="{{ $id }}-banner" data-cc-banner>
+        <div class="console-app__card-content console-app__banner">
+          <span class="console-app__tile console-app__tile--large">{{ partial "marketing-26/icon.html" (dict "name" "chart-line" "size" 20) }}</span>
+          <div class="console-app__banner-text">
+            <p class="console-app__banner-title" id="{{ $id }}-banner">{{ $d.metricsBanner.title }}</p>
+            <p class="console-app__muted">{{ $d.metricsBanner.text }}</p>
+            {{ partial "marketing-26/components/button.html" (dict "label" "Learn More" "size" "sm" "attrs" $inert) }}
+          </div>
+          {{ partial "marketing-26/components/button.html" (dict "label" "Close" "variant" "ghost" "size" "icon-sm" "icon" "x" "attrs" (dict "data-cc-close" "")) }}
+        </div>
+      </section>
+
+      <section class="console-app__card" aria-labelledby="{{ $id }}-resources" data-cc-resources>
+        <div class="console-app__card-content console-app__resources">
+          <h2 class="console-app__resources-title" id="{{ $id }}-resources">Resources</h2>
+          <div class="console-app__resources-controls">
+            {{- $nodes := slice }}{{ range seq 0 (sub (int $c.nodes) 1) }}{{ $nodes = $nodes | append (dict "value" (string .) "label" (printf "Node #%d" .)) }}{{ end }}
+            {{ partial "marketing-26/lib/console-select.html" (dict "id" (printf "%s-node" $id) "label" "Node" "options" $nodes "value" "0" "class" "console-app__select--node") }}
+            <span class="console-app__range">{{ $d.metricsRange }}{{ partial "marketing-26/icon.html" (dict "name" "calendar" "size" 16 "class" "console-app__muted") }}</span>
+          </div>
+        </div>
+      </section>
+
+      {{- range $d.charts }}
+      {{ partial "marketing-26/lib/console-chart.html" (dict "chart" . "days" $d.metricsDays) }}
+      {{- end }}
+    </div>
+  </div>
+</div>

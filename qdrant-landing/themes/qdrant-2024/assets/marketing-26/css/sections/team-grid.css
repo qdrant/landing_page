@@ -1,0 +1,120 @@
+/* The team grid (partials/marketing-26/sections/team-grid.html). Values from the kit's web/sections/team-grid.tsx. */
+.team-grid__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+
+/* grid: a card per person, 16px apart: one column, two from sm, four from lg. */
+.team-grid__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--web-card-gap);
+
+  @media (width >= 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* The kit's Plate: p-2 pb-6, its photo slot 20px over the text. */
+.team-grid__card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: var(--qd-spacing-8) var(--qd-spacing-8) var(--qd-spacing-24);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+.team-grid__card-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+  padding-inline: var(--qd-spacing-16);
+}
+
+/* compact: rows in a hairline grid (web.css .web-grid), two columns from md. */
+.team-grid__rows {
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.team-grid__row {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-16);
+  padding: 20px var(--qd-spacing-24);
+}
+/* The name and the role stacked on phones, side by side on one baseline from sm. */
+.team-grid__row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+
+  @media (width >= 640px) {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--qd-spacing-16);
+  }
+}
+
+/* A photo slot (lib/team-grid-photo.html, also used by profile-grid): the Avatar at the slot's size, its initials
+   in mono, with the kit's hairline edge (border-(--web-line)) instead of the Avatar's own. */
+.team-grid-photo {
+  display: block;
+  flex-shrink: 0;
+
+  & > .avatar {
+    inline-size: 100%;
+    block-size: 100%;
+    border: 1px solid var(--web-line);
+  }
+  & > .avatar::after {
+    content: none;
+  }
+  & .avatar__fallback {
+    font-family: var(--qd-font-family-mono);
+  }
+  /* A team card's slot: square, the card's width, rounded-lg; the initials text-3xl, tracking-tight. */
+  &[data-shape="square"] {
+    aspect-ratio: 1;
+  }
+  &[data-shape="square"] > .avatar {
+    border-radius: var(--radius-lg);
+  }
+  &[data-shape="square"] .avatar__fallback {
+    font-size: 1.875rem; /* the kit's text-3xl: the scale has no 30px token */
+    line-height: 2.25rem; /* text-3xl sets it */
+    letter-spacing: -0.025em;
+  }
+  /* A compact row's: 48px round, text-sm. */
+  &[data-size="48"] {
+    inline-size: var(--qd-spacing-48);
+    block-size: var(--qd-spacing-48);
+  }
+  &[data-size="48"] .avatar__fallback {
+    font-size: var(--qd-font-size-14);
+    line-height: 1.25rem; /* the kit's text-sm sets it */
+  }
+  /* A profile card's: 64px round, text-lg. */
+  &[data-size="64"] {
+    inline-size: var(--qd-spacing-64);
+    block-size: var(--qd-spacing-64);
+  }
+  &[data-size="64"] .avatar__fallback {
+    font-size: var(--qd-font-size-18);
+    line-height: 1.75rem; /* the kit's text-lg sets it */
+  }
+}

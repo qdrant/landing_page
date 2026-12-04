@@ -1,0 +1,111 @@
+/* The heading block that opens most sections (the kit's web/lib/section-header.tsx): an optional kicker with
+   its node, the title, a line or two of text, and actions.
+   - stacked: one column, left-aligned or centered.
+   - split: the title on the left, the text and actions on the right, from lg.
+   - action: the title and text on the left, the action on the right on the same line, from md.
+   A left-aligned block (stacked or action, under an h2) is one box as wide as its text's reading measure, so the
+   kicker, title, and description wrap at the same edge; the box sets the lead's 18px, so its 52ch is the
+   description's own measure. A page's H1 keeps its layout's width. A centered block grows wider for balance
+   instead: the title up to 1024px, the text up to 768px (the kit's section-header.tsx, design lead, 2026-12-01). */
+.section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-16);
+
+  &[data-align="center"] {
+    align-items: center;
+    text-align: center;
+  }
+  &[data-layout="stacked"][data-align="left"][data-level="h2"] {
+    max-inline-size: var(--web-measure);
+    font-size: var(--qd-font-size-18);
+  }
+  &[data-layout="split"] {
+    display: grid;
+    /* Stretch, so the aside fills the row and its flex-end puts the text level with the title's last line. */
+    align-items: stretch;
+    gap: var(--qd-spacing-24);
+
+    @media (width >= 1024px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--qd-layout-column-gap);
+    }
+  }
+  &[data-layout="action"] {
+    gap: var(--qd-spacing-24);
+
+    @media (width >= 768px) {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+}
+.section-header__lead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+
+  [data-layout="action"] > & {
+    max-inline-size: 42rem;
+  }
+  [data-layout="action"][data-level="h2"] > & {
+    max-inline-size: var(--web-measure);
+    font-size: var(--qd-font-size-18);
+  }
+}
+.section-header__aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--qd-spacing-24);
+}
+.section-header__title {
+  [data-align="center"] & {
+    max-inline-size: 64rem;
+  }
+}
+.section-header__description {
+  [data-align="center"] & {
+    max-inline-size: 48rem;
+    margin-inline: auto;
+  }
+}
+.section-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-12);
+
+  [data-layout="stacked"] > & {
+    margin-block-start: var(--qd-spacing-16);
+  }
+  [data-align="center"] > & {
+    justify-content: center;
+  }
+  [data-layout="action"] > & {
+    flex-shrink: 0;
+  }
+}
+
+/* The kicker starts with a node, the hexagon where the page's lines meet, centered on the kicker's first line. */
+.section-header__kicker {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.section-header__kicker-node {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  block-size: 1lh;
+}
+
+/* A node (the kit's Node): the small hexagon, 7 by 8px. web.css colors it (.web-hex and its states). */
+.node {
+  display: block;
+  flex-shrink: 0;
+  inline-size: 7px;
+  block-size: 8px;
+  overflow: visible;
+}

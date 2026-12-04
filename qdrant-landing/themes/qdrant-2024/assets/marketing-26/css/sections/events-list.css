@@ -1,0 +1,231 @@
+/* Events (partials/marketing-26/sections/events-list.html), from the kit's web/sections/events-list.tsx. */
+.events-list__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+.events-list__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-64);
+}
+.events-list__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+}
+/* The group's title: a kicker, its node centered on the first line, and the count. */
+.events-list__group-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.events-list__node {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  block-size: 1lh;
+
+  & .node {
+    display: block;
+    inline-size: 7px;
+    block-size: var(--qd-spacing-8);
+    overflow: visible;
+  }
+}
+.events-list__count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The date block: month, day, and weekday in mono, on a hairline box 64px wide. */
+.events-list__date {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  inline-size: var(--qd-spacing-64);
+  padding-block: var(--qd-spacing-8);
+  border: 1px solid var(--web-line);
+  border-radius: var(--radius-lg);
+  font-family: var(--qd-font-family-mono);
+  line-height: 1;
+}
+.events-list__date-small {
+  color: var(--muted-foreground);
+  font-size: 11px; /* the kit's text-[11px]; the scale has no 11px token */
+  text-transform: uppercase;
+}
+.events-list__day {
+  padding-block: 6px;
+  color: var(--foreground);
+  font-size: var(--qd-font-size-24);
+  font-variant-numeric: tabular-nums;
+}
+/* The type as a mono tag on a hairline. */
+.events-list__type {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border: 1px solid var(--web-line);
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: 11px; /* the kit's text-[11px]; the scale has no 11px token */
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+.events-list__event {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+}
+.events-list__title {
+  transition: color 150ms;
+
+  a:hover > & {
+    color: var(--web-link);
+  }
+}
+.events-list__location {
+  color: var(--foreground);
+}
+.events-list__arrow {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  transition: translate 150ms, color 150ms;
+
+  a:hover > &,
+  a:hover > p > & {
+    color: var(--web-indigo);
+  }
+}
+
+/* list: rows between hairlines that reach the rails, the last one closed. */
+.events-list__list {
+  [data-layout="list"] & > :last-child {
+    border-block-end: 1px solid var(--web-line);
+  }
+  [data-layout="cards"] & {
+    display: grid;
+    gap: var(--web-card-gap);
+
+    @media (width >= 768px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (width >= 1024px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+/* A row: the date and the text; the place under the text; from md, the place (14rem) and the arrow beside them. */
+[data-layout="list"] .events-list__event {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--qd-spacing-12) 20px;
+  padding-block: var(--qd-spacing-24);
+
+  @media (width >= 768px) {
+    /* The arrow's column is its width, so rows without a link keep the place in line. */
+    grid-template-columns: auto minmax(0, 1fr) 14rem 20px;
+    align-items: center;
+    column-gap: var(--qd-spacing-32);
+  }
+  & .events-list__place {
+    grid-column-start: 2;
+
+    @media (width >= 768px) {
+      grid-column-start: auto;
+    }
+  }
+  & .events-list__arrow {
+    display: none;
+
+    @media (width >= 768px) {
+      display: block;
+    }
+  }
+  &:is(a):hover .events-list__arrow {
+    @media (prefers-reduced-motion: no-preference) {
+      translate: 2px -2px;
+    }
+  }
+}
+.events-list__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+  min-inline-size: 0;
+
+  a:hover > & > .events-list__title {
+    color: var(--web-link);
+  }
+}
+.events-list__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+}
+.events-list__year {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+}
+.events-list__text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+
+  [data-layout="cards"] & {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}
+.events-list__time {
+  margin-inline-start: var(--qd-spacing-8);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+}
+
+/* cards: a plate, the date and the type on top, the place at the foot under a hairline. */
+.events-list__item {
+  [data-layout="cards"] & {
+    display: flex;
+  }
+}
+[data-layout="cards"] .events-list__event {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+
+  & .events-list__place {
+    max-inline-size: none; /* the card's bottom line runs its full width (the kit's max-w-none, 2026-12-01) */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--qd-spacing-16);
+    margin-block-start: auto;
+    padding-block-start: var(--qd-spacing-16);
+    border-block-start: 1px solid var(--web-line);
+  }
+}
+.events-list__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--qd-spacing-16);
+}

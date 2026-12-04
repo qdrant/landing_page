@@ -1,0 +1,83 @@
+{{- /*
+  blog-grid: blog posts as cards (the kit's BlogGrid, web/sections/blog-grid.tsx). The posts are the site's own,
+  read from a content section and listed as the blog has always listed them, with their text unchanged:
+
+    featured  the newest post with `featured: true`, large, with the next three featured posts beside it as rows;
+    grid      every other post (the featured ones after the first four, and those with `featured: false`), newest
+              first, in three columns, paginated.
+
+  Posts without a `featured` value are left out, as on the live blog.
+
+  Params:
+    page        Page    required; for `paginate`, a list page (a section), since Hugo paginates only those
+    source      string  required, the content section to list ("/blog")
+    layout      string  optional: "featured" (default) or "grid"
+    header      map     optional { kicker?, title, description?, action? { label, href } }
+    level       string  optional: "h2" (default) or "h1", when the header is the page's heading
+    search      map     optional { placeholder, section?, partition? }: a search field to the header's right
+                        (components/search-field.html), instead of its action
+    images      bool    optional, the cards' preview images (true by default; featured rows never have one)
+    paginate    int     optional, grid: posts per page, with the pages after them (components/pagination.html)
+    limit       int     optional, grid: show only this many posts, without pages (for the catalog)
+*/ -}}
+{{- if not .source }}{{ errorf "marketing-26/blog-grid: source is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $layout := .layout | default "featured" -}}
+{{- if not (in (slice "featured" "grid") $layout) }}{{ errorf "marketing-26/blog-grid: layout %q is not featured or grid" $layout }}{{ end -}}
+{{- $section := site.GetPage .source -}}
+{{- if not $section }}{{ errorf "marketing-26/blog-grid: no section %q (page %s)" .source .page.RelPermalink }}{{ end -}}
+{{- $page := .page -}}
+{{- $images := ne .images false -}}
+
+{{- /* The live blog's selection (partials/marketing/qdrant-blog-features.html and qdrant-blog-posts.html). */ -}}
+{{- $all := $section.Pages.ByPublishDate.Reverse -}}
+{{- $featured := where $all "Params.featured" true -}}
+{{- $rest := (after 4 $featured | append (where $all "Params.featured" false)).ByPublishDate.Reverse -}}
+
+{{- $titleId := "" -}}
+{{- with .header }}{{ $titleId = printf "%s-title" (urlize .title) }}{{ end -}}
+{{- $searchHTML := "" -}}
+{{- with .search }}
+  {{- $searchHTML = partial "marketing-26/components/search-field.html" (dict "page" $page "placeholder" .placeholder "section" .section "partition" .partition) -}}
+{{- end -}}
+
+<section class="blog-grid section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner blog-grid__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "level" ($.level | default "h2")
+          "layout" (cond (or $searchHTML (isset . "action")) "action" "stacked")
+          "kicker" .kicker "title" .title "description" .description "action" .action "actionsHTML" $searchHTML) }}
+    {{- end }}
+
+    {{- if eq $layout "featured" }}
+      {{- with index $featured 0 }}
+    <div class="blog-grid__featured">
+      {{ partial "marketing-26/components/post-card.html" (dict "post" . "size" "lg" "image" $images "href" .RelPermalink) }}
+      <ul class="blog-grid__rows">
+        {{- range first 3 (after 1 $featured) }}
+        <li>{{ partial "marketing-26/components/post-card.html" (dict "post" . "size" "row" "href" .RelPermalink) }}</li>
+        {{- end }}
+      </ul>
+    </div>
+      {{- end }}
+    {{- else }}
+      {{- $posts := $rest }}
+      {{- $pager := false }}
+      {{- if .paginate }}
+        {{- $pager = $page.Paginate $rest (int .paginate) }}
+        {{- $posts = $pager.Pages }}
+      {{- else if .limit }}
+        {{- $posts = first (int .limit) $rest }}
+      {{- end }}
+    <ul class="blog-grid__cards">
+      {{- range $posts }}
+      <li>{{ partial "marketing-26/components/post-card.html" (dict "post" . "image" $images "href" .RelPermalink) }}</li>
+      {{- end }}
+    </ul>
+      {{- with $pager }}
+        {{- partial "marketing-26/components/pagination.html" (dict "current" .PageNumber "total" .TotalPages "base" $page.RelPermalink "label" "Blog pages") }}
+      {{- end }}
+    {{- end }}
+  </div>
+</section>
+{{- /* */ -}}

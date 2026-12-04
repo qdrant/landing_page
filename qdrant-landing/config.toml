@@ -113,6 +113,29 @@ disableKinds = ["taxonomy", "term"]
     environment = '{production}'
     path = '{**.skip,**.skip/*}'
 
+# The marketing-26 catalog (content/marketing-26/_content.gotmpl, /marketing-26/catalog/): never built in production,
+# and elsewhere built but not listed (no sitemap, RSS, or llms.txt entries).
+[[cascade]]
+  [cascade.build]
+    list = 'never'
+    render = 'never'
+  [cascade.target]
+    environment = '{production}'
+    path = '{/marketing-26,/marketing-26/**}'
+[[cascade]]
+  [cascade.build]
+    list = 'never'
+  [cascade.target]
+    environment = '{development,staging}'
+    path = '/marketing-26/*'
+[[cascade]]
+  [cascade.build]
+    list = 'never'
+    render = 'never'
+  [cascade.target]
+    environment = '{development,staging}'
+    path = '/marketing-26'
+
 [mediaTypes."text/markdown"]
   suffixes = ["md"]
 
@@ -164,3 +187,59 @@ disableKinds = ["taxonomy", "term"]
     [[server.headers.values]]
       Content-Security-Policy = 'frame-ancestors https://localhost:3000'
       X-Frame-Options = 'ALLOW-FROM https://localhost:3000'
+# Mounts. Declaring any mount replaces Hugo's defaults, so the project's own folders are listed first.
+# The rest bring in files from npm packages for the marketing-26 design: the brand kit
+# (qdrant-brand-kit, pinned to a commit in themes/qdrant-2024/package.hugo.json) and Lucide icons.
+# Kit files are used unmodified, so updating the kit is a version bump.
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "data"
+    target = "data"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "archetypes"
+    target = "archetypes"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+
+  # The kit's tokens (CSS generated from its .tokens.json). Its TTF font files are not used: css.html turns the
+  # kit's @font-face rules off, and partials/marketing-26/fonts.html declares woff2 subsets of the same fonts
+  # (automation/marketing-26/build-fonts.sh).
+  [[module.mounts]]
+    source = "node_modules/qdrant-brand-kit/primitives"
+    target = "assets/brand-kit/primitives"
+    files = ["**/*.css"]
+  # The design system's component values (plain CSS variables) and the website's material (web.css).
+  [[module.mounts]]
+    source = "node_modules/qdrant-brand-kit/design-system/styles/components"
+    target = "assets/brand-kit/design-system/styles/components"
+  [[module.mounts]]
+    source = "node_modules/qdrant-brand-kit/web/styles"
+    target = "assets/brand-kit/web/styles"
+  # Logos, social marks, certification badges, and customer and cloud logos (SVG only).
+  [[module.mounts]]
+    source = "node_modules/qdrant-brand-kit/brand-assets/logo"
+    target = "assets/brand-kit/brand-assets/logo"
+    files = ["**/*.svg"]
+  [[module.mounts]]
+    source = "node_modules/qdrant-brand-kit/web/assets"
+    target = "assets/brand-kit/web/assets"
+    files = ["social/**/*.svg", "badges/**/*.svg", "logos/**/*.svg"]
+  # The cloud providers' logos, which the kit keeps with its product screens (the Console's cluster screens).
+  [[module.mounts]]
+    source = "node_modules/qdrant-brand-kit/product/assets/logos"
+    target = "assets/brand-kit/product/assets/logos"
+    files = ["**/*.svg"]
+  # Lucide icons, the only icon set of the marketing-26 design (partials/marketing-26/icon.html).
+  [[module.mounts]]
+    source = "node_modules/lucide-static/icons"
+    target = "assets/lucide"

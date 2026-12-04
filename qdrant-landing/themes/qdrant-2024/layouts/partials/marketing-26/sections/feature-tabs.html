@@ -1,0 +1,105 @@
+{{- /*
+  feature-tabs: features as tabs that switch the media. Kit: web/sections/feature-tabs.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/feature-tabs.
+
+  Params:
+    page    Page    required
+    header  map     required { kicker?, title, description?, action? { label, href } }
+    items   slice   required, maps of { title, text?, link? { label, href }, visual? { name, ... },
+                    visualFrame? "plate" | "none" }
+    layout  string  optional:
+                      "vertical" (default) the list on the start side, the media beside it; the active item shows
+                                 its text, its link, and an indigo node on the list's rail;
+                      "top"      the titles as a row of tabs on a tray (the website's one tab pill), the active
+                                 one's text under them, the media under that.
+                    The kit dropped its "window" layout (2026-11-30).
+
+  Behavior (js/tabs.js): the ARIA tabs pattern, with arrow keys, Home, and End. Every panel is rendered on the
+  server; without JS, all items show their text and media, one after the other. Each item needs a visual: the kit's
+  placeholder is for review only.
+*/ -}}
+{{- if not .header }}{{ errorf "marketing-26/feature-tabs: header is required (page %s)" .page.File.Path }}{{ end -}}
+{{- if not .items }}{{ errorf "marketing-26/feature-tabs: items is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $page := .page -}}
+{{- $layout := .layout | default "vertical" -}}
+{{- if not (in (slice "vertical" "top") $layout) }}{{ errorf "marketing-26/feature-tabs: layout %q is not vertical or top" $layout }}{{ end -}}
+{{- $titleId := printf "%s-title" (urlize .header.title) -}}
+{{- $base := printf "tabs-%s" (urlize .header.title) -}}
+{{- partial "marketing-26/require-js.html" (dict "page" $page "name" "tabs") -}}
+
+{{- /* Each item's media: framed in a tray, or bare (visualFrame "none": a visual with its own frame, like the Web UI's
+       browser window). */ -}}
+{{- $panels := slice -}}
+{{- range $i, $item := .items }}
+  {{- $visual := partial "marketing-26/lib/visual.html" (dict "page" $page "visual" $item.visual) }}
+  {{- if not $visual }}{{ errorf "marketing-26/feature-tabs: item %q has no visual (page %s)" $item.title $page.File.Path }}{{ end }}
+  {{- $media := "" }}
+  {{- if eq $item.visualFrame "none" }}
+    {{- $media = printf `<div class="feature-tabs__media" data-frame="none">%s</div>` $visual }}
+  {{- else }}
+    {{- $media = printf `<div class="feature-tabs__media media-frame web-tray"><div class="media-frame__plate web-plate">%s</div></div>` $visual }}
+  {{- end }}
+  {{- $panels = $panels | append $media }}
+{{- end -}}
+
+<section class="feature-tabs section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner feature-tabs__inner">
+    {{- with .header }}
+      {{- $headerLayout := cond (and (eq $layout "vertical") (isset . "action")) "split" "stacked" }}
+      {{- partial "marketing-26/components/section-header.html" (dict "layout" $headerLayout "id" $titleId
+          "align" (cond (eq $layout "top") "center" "left")
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+
+    <qd-tabs class="feature-tabs__body">
+      {{- if eq $layout "top" }}
+      <ul class="feature-tabs__list tab-list web-tray" role="tablist" aria-labelledby="{{ $titleId }}">
+        {{- range $i, $item := .items }}
+        <li>
+          <button class="feature-tabs__tab tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>{{ $item.title }}</button>
+        </li>
+        {{- end }}
+      </ul>
+      <div class="feature-tabs__panels">
+        {{- range $i, $item := .items }}
+        <div class="feature-tabs__panel" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}">
+          <p class="feature-tabs__fallback-title">{{ $item.title }}</p>
+          {{- if or $item.text $item.link }}
+          <div class="feature-tabs__panel-text">
+            {{- with $item.text }}<p class="text-body">{{ . }}</p>{{ end }}
+            {{- with $item.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
+          </div>
+          {{- end }}
+          {{ index $panels $i | safeHTML }}
+        </div>
+        {{- end }}
+      </div>
+
+      {{- else }}
+      <div class="feature-tabs__vertical">
+        <ul class="feature-tabs__list" role="tablist" aria-orientation="vertical" aria-labelledby="{{ $titleId }}">
+          {{- range $i, $item := .items }}
+          <li class="feature-tabs__item">
+            <svg class="node web-hex web-hex-solid web-hex-clear feature-tabs__node" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0.5 6.53,2.25 6.53,5.75 3.5,7.5 0.47,5.75 0.47,2.25" /></svg>
+            <button class="feature-tabs__tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>
+              <span class="heading-card feature-tabs__tab-title">{{ $item.title }}</span>
+              {{- with $item.text }}<span class="text-small feature-tabs__tab-text">{{ . }}</span>{{ end }}
+            </button>
+            {{- with $item.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "class" "feature-tabs__link") }}{{ end }}
+          </li>
+          {{- end }}
+        </ul>
+        <div class="feature-tabs__panels">
+          {{- range $i, $item := .items }}
+          <div class="feature-tabs__panel" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}">
+            <p class="feature-tabs__fallback-title">{{ $item.title }}</p>
+            {{ index $panels $i | safeHTML }}
+          </div>
+          {{- end }}
+        </div>
+      </div>
+      {{- end }}
+    </qd-tabs>
+  </div>
+</section>

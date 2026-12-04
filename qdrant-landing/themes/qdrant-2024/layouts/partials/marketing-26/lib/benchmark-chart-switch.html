@@ -1,0 +1,20 @@
+{{- /*
+  benchmark-chart-switch: one of the benchmark chart's switches (the metric, the precision): radio buttons in a
+  fieldset, its legend as the kit's mono label, the options as the website's tab pills in a tray. Arrow keys move
+  between options, as radios do. Part of sections/benchmark-chart.html; js/benchmark-chart.js listens for changes.
+
+  Params:
+    label    string  required, the legend
+    name     string  required, the radio group's name, unique on the page
+    switch   string  required, what it sets on <qd-benchmark-chart>: "metric" or "precision"
+    value    string  required, the option checked first
+    options  slice   required, maps of { value, label }
+*/ -}}
+<fieldset class="benchmark-chart__switch">
+  <legend class="benchmark-chart__legend">{{ .label }}</legend>
+  <div class="tab-list web-tray benchmark-chart__options">
+    {{- range .options }}
+    <label class="tab benchmark-chart__option"><input class="visually-hidden" type="radio" name="{{ $.name }}" value="{{ .value }}" data-switch="{{ $.switch }}"{{ if eq (string .value) (string $.value) }} checked{{ end }}>{{ .label }}</label>
+    {{- end }}
+  </div>
+</fieldset>

@@ -1,0 +1,78 @@
+{{- /*
+  resource-cards: guides, articles, and courses to learn from, each a plate that is one link: the kind's icon on a
+  tile, a tag in mono capitals (type / topic), the title, a line, and its facts. Kit: web/sections/resource-cards.tsx,
+  spec at https://qdrant-brand-studio.netlify.app/web/docs/resource-cards.
+
+    grid  three columns from lg, two from md; the facts under a hairline at the card's foot
+    list  one resource per row; from md the icon, the text, the facts (16rem), and the chevron side by side
+
+  Each kind has its own icon and color, the same everywhere (the kit's rule): Article file-text indigo, Course
+  graduation-cap teal, Guide book-open blue, Video play purple; any other kind a file in indigo. Facts are the site's;
+  never estimate a reading time.
+
+  Params:
+    page    Page    required
+    items   slice   required, maps of { type, topic?, title, text?, meta (slice of { label?, value }), href }
+    layout  string  optional: "grid" (default) or "list"
+    header  map     optional { kicker?, title, description?, action? { label, href } }; with an action, the
+                    header's action layout (the button to the right from md)
+    level   string  optional: "h2" (default) or "h1", when the header is the page's heading
+    id      string  optional, the section's id
+
+  Example:
+    {{ partial "marketing-26/sections/resource-cards.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- if not .items }}{{ errorf "marketing-26/resource-cards: items is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $layout := .layout | default "grid" -}}
+{{- if not (in (slice "grid" "list") $layout) }}{{ errorf "marketing-26/resource-cards: layout %q is not grid or list" $layout }}{{ end -}}
+{{- $kinds := dict
+      "Article" (dict "icon" "file-text" "tone" "indigo")
+      "Course" (dict "icon" "graduation-cap" "tone" "teal")
+      "Guide" (dict "icon" "book-open" "tone" "blue")
+      "Video" (dict "icon" "play" "tone" "purple") -}}
+{{- $level := .level | default "h2" -}}
+{{- $cardLevel := cond (or (eq $level "h1") .header) "h3" "h2" -}}
+{{- $titleId := "" -}}
+{{- with .header }}{{ $titleId = printf "resource-cards-%s-title" (urlize .title) }}{{ end -}}
+
+<section class="resource-cards section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }}{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner resource-cards__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "level" $level
+          "layout" (cond (isset . "action") "action" "stacked")
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    <ul class="resource-cards__list">
+      {{- range .items }}
+        {{- if not .href }}{{ errorf "marketing-26/resource-cards: %q needs an href" .title }}{{ end }}
+        {{- $kind := index $kinds .type | default (dict "icon" "file" "tone" "indigo") }}
+      <li class="resource-cards__item">
+        <a class="resource-cards__card web-plate" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
+          {{- if eq $layout "grid" }}
+          <span class="resource-cards__top">
+            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $kind.icon "tone" $kind.tone "size" "sm") }}
+            {{- partial "marketing-26/icon.html" (dict "name" "chevron-right" "size" 16 "class" "resource-cards__chevron") }}
+          </span>
+          {{ partial "marketing-26/lib/resource-cards-tag.html" . }}
+          <span class="resource-cards__text">
+            {{ printf `<%s class="heading-card">%s</%s>` $cardLevel (htmlEscape .title) $cardLevel | safeHTML }}
+            {{- with .text }}<span class="text-small resource-cards__line">{{ . }}</span>{{ end }}
+          </span>
+          {{ partial "marketing-26/lib/resource-cards-facts.html" . }}
+          {{- else }}
+          {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $kind.icon "tone" $kind.tone) }}
+          <span class="resource-cards__text">
+            {{ partial "marketing-26/lib/resource-cards-tag.html" . }}
+            {{ printf `<%s class="heading-card">%s</%s>` $cardLevel (htmlEscape .title) $cardLevel | safeHTML }}
+            {{- with .text }}<span class="text-small resource-cards__line">{{ . }}</span>{{ end }}
+          </span>
+          {{ partial "marketing-26/lib/resource-cards-facts.html" . }}
+          {{- partial "marketing-26/icon.html" (dict "name" "chevron-right" "size" 16 "class" "resource-cards__chevron") }}
+          {{- end }}
+        {{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

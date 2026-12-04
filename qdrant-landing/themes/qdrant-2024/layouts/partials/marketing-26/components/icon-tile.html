@@ -1,0 +1,26 @@
+{{- /*
+  icon-tile: a Lucide icon on a small tile tinted with a color family (the kit's IconTile, web/lib/tone.tsx;
+  web.css gives the tint, edge, and icon color). Never amaranth.
+
+  Params:
+    icon   string  required, a Lucide name
+    tone   string  optional: indigo (default), teal, blue, purple, cyan, green, orange, or pink
+    index  int     optional, instead of tone: cycles through the families in the kit's order, for a set of
+                   features of equal weight
+    size   string  optional: "sm" (32px), "md" (40px, default), or "lg" (48px)
+
+  Example:
+    {{ partial "marketing-26/components/icon-tile.html" (dict "icon" "shield-check" "index" 3 "size" "lg") }}
+*/ -}}
+{{- if not .icon }}{{ errorf "marketing-26/icon-tile: icon is required" }}{{ end -}}
+{{- $tones := slice "indigo" "teal" "blue" "purple" "cyan" "green" "orange" "pink" -}}
+{{- $tone := .tone | default "indigo" -}}
+{{- with .index }}{{ $tone = index $tones (mod . (len $tones)) }}{{ end -}}
+{{- if not (in $tones $tone) }}{{ errorf "marketing-26/icon-tile: tone %q is not one of %s" $tone (delimit $tones ", ") }}{{ end -}}
+{{- $size := .size | default "md" -}}
+{{- $iconSize := index (dict "sm" 16 "md" 20 "lg" 24) $size -}}
+{{- if not $iconSize }}{{ errorf "marketing-26/icon-tile: size %q is not sm, md, or lg" $size }}{{ end -}}
+<span class="icon-tile web-icon-tile web-tone-{{ $tone }}" data-size="{{ $size }}">
+  {{- partial "marketing-26/icon.html" (dict "name" .icon "size" $iconSize) -}}
+</span>
+{{- /* */ -}}

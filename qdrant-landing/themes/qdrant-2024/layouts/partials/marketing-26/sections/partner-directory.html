@@ -1,0 +1,70 @@
+{{- /*
+  partner-directory: partners by category, each with its name as a text logo, a line, and a link where the site has
+  one. Kit: web/sections/partner-directory.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/partner-directory.
+
+  Params:
+    page     Page    required
+    header   map     required { kicker?, title, description?, action? { label, href } (a secondary button) }
+    groups   slice   required, the categories in the site's order: maps of
+                       { title, text, partners: [{ name, text, link? { label, href } }] }
+    layout   string  optional: "grouped" (default, each category a row: its title and line beside its cards) or
+                     "grid" (every partner in one hairline grid, tagged with its category)
+    surface  string  optional: "default" or "raised"
+    id       string  optional, the section's id
+
+  A partner's logo is its name set as text until its logo file is exported; never redrawn.
+*/ -}}
+{{- if not .header.title }}{{ errorf "marketing-26/partner-directory: header.title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- if not .groups }}{{ errorf "marketing-26/partner-directory: groups is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "grouped" -}}
+{{- if not (in (slice "grouped" "grid") $layout) }}{{ errorf "marketing-26/partner-directory: layout %q is not grouped or grid" $layout }}{{ end -}}
+{{- $titleId := printf "%s-title" (.id | default (printf "partner-directory-%s-%s" (urlize .header.title) $layout)) -}}
+
+<section class="partner-directory section web-seam" data-spacing="default" aria-labelledby="{{ $titleId }}"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner partner-directory__inner">
+    {{- with .header }}
+    {{- partial "marketing-26/components/section-header.html" (dict
+        "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
+        "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    {{- if eq $layout "grouped" }}
+    <div class="partner-directory__groups">
+      {{- range $i, $group := .groups }}
+      <div class="partner-directory__group{{ if $i }} web-rule web-bleed{{ end }}">
+        <div class="partner-directory__group-head">
+          <h3 class="heading-card">{{ $group.title }}</h3>
+          <p class="text-small">{{ $group.text }}</p>
+        </div>
+        <ul class="partner-directory__cards">
+          {{- range $group.partners }}
+          <li class="partner-directory__card web-plate">{{ partial "marketing-26/lib/partner-directory-partner.html" (dict "partner" .) }}</li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+    {{- else }}
+    {{- $count := 0 }}
+    {{- range .groups }}{{ $count = add $count (len .partners) }}{{ end }}
+    <ul class="partner-directory__grid web-grid">
+      {{- range $group := .groups }}
+        {{- range $group.partners }}
+      <li class="partner-directory__cell">{{ partial "marketing-26/lib/partner-directory-partner.html" (dict "partner" . "tag" $group.title) }}</li>
+        {{- end }}
+      {{- end }}
+      {{- /* Empty cells fill the last row, so the grid's line color doesn't show through a gap: for two columns
+             (md only) and for three (from lg). */}}
+      {{- range $columns := slice 2 3 }}
+        {{- $pads := mod (sub $columns (mod $count $columns)) $columns }}
+        {{- if gt $pads 0 }}{{ range seq $pads }}
+      <li class="partner-directory__pad" data-columns="{{ $columns }}" aria-hidden="true"></li>
+        {{- end }}{{ end }}
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+</section>
+{{- /* */ -}}

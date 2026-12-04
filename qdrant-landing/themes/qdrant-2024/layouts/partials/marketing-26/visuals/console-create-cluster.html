@@ -1,0 +1,124 @@
+{{- /*
+  console-create-cluster: the Qdrant Cloud Console's "Create a Cluster" screen (cloud provider, region, cluster
+  settings) at 65%, set in from the frame's top-left corner and cropped by its right and bottom edges. Product
+  UI, so its accent is indigo (data-context="product"); one image for assistive tech, inert inside. A visual
+  for a section's `visual` slot: 516 by 460, narrower on a phone.
+  Kit: web/visuals/console.tsx (ConsoleCreateCluster, CreateClusterMockup), copy from the Resilience page's Figma.
+  CSS: assets/marketing-26/css/visuals/console.css. Its cut edges never slice a control and fade into the frame
+  (<qd-clean-cut>, js/clean-cut.js: the kit's web/visuals/clean-cut.ts in ProductInset, 2026-12-01).
+
+  Params:
+    page  Page  required
+
+  Example:
+    {{ partial "marketing-26/visuals/console-create-cluster.html" (dict "page" .page) }}
+*/ -}}
+{{- $logos := dict -}}
+{{- range slice "aws" "aws-on-light" "google-cloud" "azure" -}}
+  {{- $logos = merge $logos (dict . (resources.Get (printf "brand-kit/product/assets/logos/%s.svg" .) | fingerprint "sha512")) -}}
+{{- end -}}
+{{- $regions := slice
+  (dict "name" "North America" "options" (slice "🇺🇸 N. Virginia" "🇺🇸 N. California" "🇺🇸 Oregon") "selected" "🇺🇸 N. Virginia")
+  (dict "name" "Europe" "options" (slice "🇩🇪 Frankfurt" "🇮🇪 Ireland" "🇬🇧 London"))
+  (dict "name" "Asia" "options" (slice "🇯🇵 Tokyo" "🇸🇬 Singapore" "🇮🇳 Mumbai"))
+  (dict "name" "Australia" "options" (slice "🇦🇺 Sidney"))
+-}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "clean-cut") -}}
+<qd-clean-cut class="console-frame">
+  <div class="console-window" data-cut-box role="img" aria-label="Qdrant Cloud console: Create a Cluster" data-context="product">
+    <div class="console-create__screen" inert>
+      <div class="console-create__bar">
+        <p class="console-create__title">Create a Cluster</p>
+      </div>
+      <div class="console-create__body">
+        <div class="console-card">
+          <div class="console-card__header">
+            <div class="console-card__title">Cluster Details</div>
+          </div>
+          <div class="console-card__content console-details">
+            <div class="console-field">
+              <span class="console-label">Name</span>
+              <span class="console-input">test</span>
+            </div>
+            <div class="console-field">
+              <span class="console-label">Cluster Version</span>
+              <span class="console-select">
+                <span class="console-select__value">v1.13.6 (default)</span>
+                {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 14) }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="console-card">
+          <div class="console-card__header">
+            <div class="console-card__title">Cloud Provider</div>
+          </div>
+          <div class="console-card__content console-provider-settings">
+            <div class="console-toggle-group console-create__providers">
+              <span class="console-toggle console-provider" data-pressed>
+                <img class="console-logo" data-on="dark" src="{{ $logos.aws.RelPermalink }}" alt="" width="24" height="24" />
+                <img class="console-logo" data-on="light" src="{{ (index $logos "aws-on-light").RelPermalink }}" alt="" width="24" height="24" />
+              </span>
+              <span class="console-toggle console-provider">
+                <img class="console-logo" src="{{ (index $logos "google-cloud").RelPermalink }}" alt="" width="24" height="24" />
+              </span>
+              <span class="console-toggle console-provider">
+                <img class="console-logo" src="{{ $logos.azure.RelPermalink }}" alt="" width="24" height="24" />
+              </span>
+              {{- /* The Figma's Hybrid Cloud icon is a cyan cloud; cloud-sync stands in, as in the kit. */}}
+              <span class="console-toggle console-provider">
+                {{- partial "marketing-26/icon.html" (dict "name" "cloud-sync" "size" 16 "class" "console-create__hybrid-icon") -}}
+                Hybrid Cloud
+              </span>
+            </div>
+            <div class="console-create__regions">
+              <div class="console-card__title">Region</div>
+              {{- range $regions }}
+              {{- $selected := .selected | default "" }}
+              <div class="console-create__region">
+                <span class="console-muted">{{ .name }}</span>
+                <div class="console-toggle-group">
+                  {{- range .options }}
+                  <span class="console-toggle" data-size="sm"{{ if eq . $selected }} data-pressed{{ end }}>{{ . }}</span>
+                  {{- end }}
+                </div>
+              </div>
+              {{- end }}
+            </div>
+          </div>
+        </div>
+
+        <div class="console-card">
+          <div class="console-card__header">
+            <div class="console-card__title">Cluster Settings</div>
+          </div>
+          <div class="console-card__content console-create__settings">
+            <div class="console-field">
+              <span class="console-label">
+                High Availability
+                {{- partial "marketing-26/icon.html" (dict "name" "info" "size" 14 "class" "console-label__hint") -}}
+              </span>
+              <div class="console-create__availability">
+                <span class="console-switch"><span class="console-switch__thumb"></span></span>
+                <span>On</span>
+                <span class="console-create__availability-note">Qdrant cluster with zero-downtime upgrades.</span>
+              </div>
+            </div>
+            <div class="console-field">
+              <span class="console-label">
+                Nodes
+                {{- partial "marketing-26/icon.html" (dict "name" "info" "size" 14 "class" "console-label__hint") -}}
+              </span>
+              <span class="console-select">
+                <span class="console-select__value">3</span>
+                {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 14) }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</qd-clean-cut>
+{{- /* */ -}}

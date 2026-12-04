@@ -1,0 +1,182 @@
+/* Small cluster diagrams (partials/marketing-26/visuals/cluster-diagram.html): three nodes with their shard
+   replicas, or a request's lines to the nodes with one node down. Kit: web/visuals/cluster-diagram.tsx.
+
+   The kit's light: variants, as values by theme, so nothing below selects on a theme (the Figma's colors as the
+   nearest palette steps):
+   - edge: violet tags and node borders, indigo-400 on dark, 600 on light.
+   - down: gray for what's down, about 2:1 on the page, neutral-700 on dark, 400 on light.
+   - landing: the dots where the request lands on a node that's up, indigo-200 on dark, 600 on light. */
+:root,
+[data-theme="dark"] {
+  --cluster-diagram-edge: var(--qd-color-indigo-400);
+  --cluster-diagram-down: var(--qd-color-neutral-700);
+  --cluster-diagram-landing: var(--qd-color-indigo-200);
+}
+[data-theme="light"] {
+  --cluster-diagram-edge: var(--qd-color-indigo-600);
+  --cluster-diagram-down: var(--qd-color-neutral-400);
+  --cluster-diagram-landing: var(--qd-color-indigo-600);
+}
+
+/* Centered in its slot, at most 20rem wide. */
+.cluster-diagram {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: calc(var(--spacing) * 80);
+  margin-inline: auto;
+}
+.cluster-diagram__request {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The three nodes. Replicas: one violet frame divided in three. Request: a frame per node, the one that's down
+   between two plain lines. */
+.cluster-diagram__nodes {
+  --cluster-diagram-shard-gap: calc(var(--spacing) * 4);
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  inline-size: 100%;
+
+  &[data-kind="replicas"] {
+    flex: 1;
+    border: 1px solid var(--cluster-diagram-edge);
+  }
+  &[data-kind="request"] {
+    --cluster-diagram-shard-gap: calc(var(--spacing) * 2);
+  }
+}
+.cluster-diagram__frame {
+  border: 1px solid var(--cluster-diagram-edge);
+
+  &[data-down] {
+    border: 0;
+    border-block: 1px solid var(--border);
+  }
+}
+.cluster-diagram__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 2);
+
+  /* Replicas: the dividers between the nodes. */
+  &:not(:first-child) {
+    border-inline-start: 1px solid var(--cluster-diagram-edge);
+  }
+}
+.cluster-diagram__shards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cluster-diagram-shard-gap);
+  inline-size: 100%;
+}
+
+/* A node or request label: a filled mono tag in the page's background color, gray when its node is down. */
+.cluster-diagram__tag {
+  padding-block: var(--spacing);
+  border-radius: var(--radius-xs);
+  background: var(--cluster-diagram-edge);
+  color: var(--background);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-14);
+  line-height: var(--qd-line-height-150);
+  text-align: center;
+
+  &[data-role="node"] {
+    inline-size: calc(var(--spacing) * 12);
+  }
+  &[data-role="request"] {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  &[data-down] {
+    background: var(--cluster-diagram-down);
+  }
+}
+.cluster-diagram__shard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  max-inline-size: calc(var(--spacing) * 20);
+  block-size: calc(var(--spacing) * 6);
+  border: 1px solid var(--muted-foreground);
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: var(--qd-line-height-150);
+
+  &[data-down] {
+    border-color: var(--cluster-diagram-down);
+    color: var(--cluster-diagram-down);
+  }
+}
+
+/* The request's lines to the three nodes, with a dot where each one lands: light violet on the outer nodes, a gray
+   dot on the middle one, which is down and whose line is gray (the kit's neutral-500: a status, never amaranth,
+   design lead 2026-12-01; the accent before). */
+.cluster-diagram__connectors {
+  position: relative;
+  inline-size: 100%;
+  block-size: calc(var(--spacing) * 8);
+}
+.cluster-diagram__trunk {
+  position: absolute;
+  inset-block: 0 50%;
+  inset-inline-start: 50%;
+  border-inline-start: 1px solid var(--muted-foreground);
+}
+.cluster-diagram__drop {
+  position: absolute;
+  inset-block: 50% 0;
+  inset-inline-start: 50%;
+  border-inline-start: 1px solid var(--cluster-diagram-down);
+}
+.cluster-diagram__branch {
+  position: absolute;
+  inset-block: 50% 0;
+  border-block-start: 1px solid var(--muted-foreground);
+
+  &[data-side="start"] {
+    inset-inline: calc(100% / 6) 50%;
+    border-inline-start: 1px solid var(--muted-foreground);
+    border-start-start-radius: var(--radius-md);
+  }
+  &[data-side="end"] {
+    inset-inline: 50% calc(100% / 6);
+    border-inline-end: 1px solid var(--muted-foreground);
+    border-start-end-radius: var(--radius-md);
+  }
+}
+.cluster-diagram__landing {
+  position: absolute;
+  inset-block-end: 0;
+  inline-size: calc(var(--spacing) * 3);
+  block-size: calc(var(--spacing) * 3);
+  border-radius: var(--qd-radius-full);
+  background: var(--cluster-diagram-landing);
+
+  &[data-side="start"] {
+    inset-inline-start: calc(100% / 6);
+    translate: -50% 50%;
+  }
+  &[data-side="end"] {
+    inset-inline-end: calc(100% / 6);
+    translate: 50% 50%;
+  }
+}
+.cluster-diagram__miss {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  inline-size: calc(var(--spacing) * 2);
+  block-size: calc(var(--spacing) * 2);
+  border-radius: var(--qd-radius-full);
+  background: var(--qd-color-neutral-500);
+  translate: -50% 50%;
+}

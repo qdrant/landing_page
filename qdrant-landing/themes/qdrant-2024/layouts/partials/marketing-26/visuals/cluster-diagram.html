@@ -1,0 +1,85 @@
+{{- /*
+  cluster-diagram: a small cluster diagram drawn in HTML. "replicas": three nodes with their shard replicas in
+  one violet frame. "request": a request's lines to the three nodes, the middle one down (its line gray, a
+  gray dot where it lands: a status, never amaranth, 2026-12-01). Centered in its slot, at most 20rem wide, hidden from assistive tech: the text
+  beside it says the same. A visual for a section's `visual` slot.
+  Kit: web/visuals/cluster-diagram.tsx (ClusterDiagram), from the Resilience page's Figma.
+  CSS: assets/marketing-26/css/visuals/cluster-diagram.css.
+
+  Params:
+    page     Page  required
+    diagram  map   required, the kit's ClusterDiagramData:
+                   { kind: "replicas" | "request", request? (string, required for "request"),
+                     nodes: exactly 3 maps of { label (string), shards (2 strings), down? (bool) } }
+                   The request's lines are drawn for the middle node down, as in the kit.
+
+  Example:
+    {{ partial "marketing-26/visuals/cluster-diagram.html" (dict "page" .page "diagram" (dict
+      "kind" "replicas"
+      "nodes" (slice
+        (dict "label" "N1" "shards" (slice "S1" "S2"))
+        (dict "label" "N2" "shards" (slice "S2" "S3"))
+        (dict "label" "N3" "shards" (slice "S3" "S1"))))) }}
+*/ -}}
+{{- $where := "unknown page" -}}
+{{- with .page }}{{ with .File }}{{ $where = .Path }}{{ end }}{{ end -}}
+{{- $diagram := .diagram -}}
+{{- if not (reflect.IsMap $diagram) }}{{ errorf "cluster-diagram: diagram is required and must be a map (page %s)" $where }}{{ end -}}
+{{- $kind := index $diagram "kind" -}}
+{{- if not (in (slice "replicas" "request") $kind) }}
+  {{- errorf "cluster-diagram: diagram.kind %q is not replicas or request (page %s)" $kind $where }}
+{{- end -}}
+{{- $request := index $diagram "request" -}}
+{{- if and (eq $kind "request") (not $request) }}{{ errorf "cluster-diagram: diagram.request is required when kind is request (page %s)" $where }}{{ end -}}
+{{- $nodes := index $diagram "nodes" -}}
+{{- if or (not (reflect.IsSlice $nodes)) (ne (len $nodes) 3) }}
+  {{- errorf "cluster-diagram: diagram.nodes must be a list of exactly 3 nodes (page %s)" $where }}
+{{- end -}}
+{{- range $i, $node := $nodes }}
+  {{- if not (reflect.IsMap $node) }}{{ errorf "cluster-diagram: diagram.nodes[%d] must be a map (page %s)" $i $where }}{{ end }}
+  {{- if not (index $node "label") }}{{ errorf "cluster-diagram: diagram.nodes[%d].label is required (page %s)" $i $where }}{{ end }}
+  {{- $shards := index $node "shards" }}
+  {{- if or (not (reflect.IsSlice $shards)) (ne (len $shards) 2) }}
+    {{- errorf "cluster-diagram: diagram.nodes[%d].shards must be a list of 2 shard labels (page %s)" $i $where }}
+  {{- end }}
+{{- end -}}
+<div class="cluster-diagram" aria-hidden="true">
+  {{- if eq $kind "replicas" }}
+  <div class="cluster-diagram__nodes" data-kind="replicas">
+    {{- range $nodes }}
+    {{ partial "inline/marketing-26/cluster-diagram-node.html" . }}
+    {{- end }}
+  </div>
+  {{- else }}
+  <div class="cluster-diagram__request">
+    <span class="cluster-diagram__tag" data-role="request">{{ $request }}</span>
+    <div class="cluster-diagram__connectors">
+      <span class="cluster-diagram__trunk"></span>
+      <span class="cluster-diagram__drop"></span>
+      <span class="cluster-diagram__branch" data-side="start"></span>
+      <span class="cluster-diagram__branch" data-side="end"></span>
+      <span class="cluster-diagram__landing" data-side="start"></span>
+      <span class="cluster-diagram__landing" data-side="end"></span>
+      <span class="cluster-diagram__miss"></span>
+    </div>
+    <div class="cluster-diagram__nodes" data-kind="request">
+      {{- range $nodes }}
+      <div class="cluster-diagram__frame"{{ if index . "down" }} data-down{{ end }}>
+        {{ partial "inline/marketing-26/cluster-diagram-node.html" . }}
+      </div>
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+</div>
+{{- define "_partials/inline/marketing-26/cluster-diagram-node.html" -}}
+{{- $down := index . "down" | default false -}}
+<div class="cluster-diagram__node">
+  <span class="cluster-diagram__tag" data-role="node"{{ if $down }} data-down{{ end }}>{{ index . "label" }}</span>
+  <div class="cluster-diagram__shards">
+    {{- range index . "shards" }}
+    <span class="cluster-diagram__shard"{{ if $down }} data-down{{ end }}>{{ . }}</span>
+    {{- end }}
+  </div>
+</div>
+{{- end -}}

@@ -1,0 +1,78 @@
+{{- /*
+  code-showcase: the same call in several languages, beside what it returns. Language tabs over one code plate, and
+  the response on a plate next to it, both in one tray. Kit: web/sections/code-showcase.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/code-showcase.
+
+  Params:
+    page    Page    required
+    header  map     required { kicker?, title, description?, action? { label, href } }: the action is a secondary
+                    button, on the heading's right in split and under the heading in aside
+    tabs    slice   required, maps of { label, file?, code }, one per language in the docs' order. The file name
+                    shows on the tab bar's right; give every tab one or none. Code is colored by the kit's
+                    tokenizer, its language read from the file, else from the label (lib/code-showcase-language.html)
+    result  map     optional { label?, code }: the response as JSON, captioned "Response", with label as a note
+                    under it. Beside the code in split from lg; under it in aside
+    layout  string  optional: "split" (default, the code and the response under the heading) or "aside" (the
+                    heading on the left, the code on the right, from lg)
+
+  Tabs are the ARIA tabs pattern (<qd-tabs>, js/tabs.js); without JS every language shows under its label.
+
+  Example:
+    {{ partial "marketing-26/sections/code-showcase.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- if not .header }}{{ errorf "marketing-26/code-showcase: header is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- if not .header.title }}{{ errorf "marketing-26/code-showcase: header.title is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- if not .tabs }}{{ errorf "marketing-26/code-showcase: tabs is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $layout := .layout | default "split" -}}
+{{- if not (in (slice "split" "aside") $layout) }}{{ errorf "marketing-26/code-showcase: layout %q is not split or aside (page %s)" $layout .page.RelPermalink }}{{ end -}}
+{{- $page := .page -}}
+{{- $titleId := printf "%s-title" (urlize .header.title) -}}
+{{- $base := printf "code-showcase-%s" (substr (md5 (jsonify .tabs)) 0 8) -}}
+{{- $first := index .tabs 0 -}}
+{{- partial "marketing-26/require-js.html" (dict "page" $page "name" "tabs") -}}
+
+<section class="code-showcase section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner code-showcase__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
+          "layout" (cond (and (eq $layout "split") (isset . "action")) "action" "stacked")
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    <div class="code-showcase__tray web-tray"{{ if .result }} data-result{{ end }}>
+      <qd-tabs class="code-showcase__code web-plate">
+        <div class="tab-bar code-showcase__bar">
+          <div class="code-showcase__tabs" role="tablist" aria-label="Language">
+            {{- range $i, $tab := .tabs }}
+            <button class="tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>{{ $tab.label }}</button>
+            {{- end }}
+          </div>
+          {{- with $first.file }}
+          <span class="code-showcase__file" data-tabs-title>{{ . }}</span>
+          {{- end }}
+        </div>
+        {{- range $i, $tab := .tabs }}
+          {{- if not $tab.code }}{{ errorf "marketing-26/code-showcase: tab %q has no code (page %s)" $tab.label $page.RelPermalink }}{{ end }}
+          {{- $lang := partial "marketing-26/lib/code-showcase-language.html" $tab.file }}
+          {{- if eq $lang "text" }}{{ $lang = partial "marketing-26/lib/code-showcase-language.html" $tab.label }}{{ end }}
+          {{- if ne $lang "text" }}{{ partial "marketing-26/require-js.html" (dict "page" $page "name" "code") }}{{ end }}
+        <div class="code-showcase__panel" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}"{{ with $tab.file }} data-title="{{ . }}"{{ end }}>
+          <p class="code-showcase__panel-label">{{ $tab.label }}{{ with $tab.file }} · {{ . }}{{ end }}</p>
+          <qd-code class="code-showcase__source" language="{{ $lang }}"><pre><code>{{ strings.TrimSpace $tab.code }}</code></pre></qd-code>
+        </div>
+        {{- end }}
+      </qd-tabs>
+      {{- with .result }}
+        {{- if not .code }}{{ errorf "marketing-26/code-showcase: result.code is required (page %s)" $page.RelPermalink }}{{ end }}
+        {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "code") }}
+      <figure class="code-showcase__result web-plate">
+        <figcaption class="code-showcase__caption">Response</figcaption>
+        <qd-code class="code-showcase__source" language="json"><pre><code>{{ strings.TrimSpace .code }}</code></pre></qd-code>
+        {{- with .label }}
+        <p class="code-showcase__note">{{ . }}</p>
+        {{- end }}
+      </figure>
+      {{- end }}
+    </div>
+  </div>
+</section>
