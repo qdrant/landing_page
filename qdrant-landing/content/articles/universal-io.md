@@ -23,7 +23,7 @@ In [serverless mode](https://qdrant.tech/serverless/) the source of truth is obj
 
 On our test box a cold `mmap` read of a local NVMe drive took 77 µs. From a same-region S3 bucket it took 23 ms, about 300 times slower. From another region, 131 ms. Faster local storage only widens the gap, and a network read can fail in ways a disk read cannot.
 
-One option was to re-implement every one of those interactions against object storage, but that would have meant maintaining two versions of the same logic, which tend to drift apart over time. Every data structure would also have needed to switch between the two versions, which could change the behavior of the local path that already worked well. 
+One option was to re-implement every one of those interactions against object storage. That means two versions of the same logic, which drift apart over time, and every data structure having to choose between them. It also risks changing the local path that already worked well.
 
 We therefore decided to build a single interface that lets us hot-swap the storage backend underneath the same code, and that work became **Universal I/O**. In this blog we focus on the read path, since that is where most of our optimizations ended up.
 
@@ -45,8 +45,8 @@ What we needed instead was a single abstract interface (a `trait`, in Rust terms
 
 Because of this gap in cost, the design of the interface seemed to be limited to two approaches, and each with a clear downside:
 
-- **Make everything async.** This is a great fit for network storage, but a poor fit for `mmap` and for data that is already cached, because async isn't free in Rust. It needs a runtime, and the compiler optimizes async code poorly. On our test box a warm 8-byte read took 18 ns. The same read inside a Tokio runtime took 106 ns. The extra 88 ns matters on cached data and not on an 77 µs cold read.
-- **Make everything blocking.** This suits the existing `mmap` code, but it is terrible for network requests. A same-region request took about 300 times longer than a cold disk read. When each request blocks until it finishes, that latency piles up quickly.
+- **Make everything async.** This is a great fit for network storage, but a poor fit for `mmap`, because async isn't free in Rust. It needs a runtime, and the compiler optimizes async code poorly. On our test box a warm 8-byte read took 18 ns. The same read inside a Tokio runtime took 106 ns. The extra 88 ns matters on cached data and not on a 77 µs cold read.
+- **Make everything blocking.** This suits the existing `mmap` code, but it is terrible for network requests. When each request blocks until it finishes, that latency piles up quickly.
 
 After a few iterations, we settled on a middle ground, a `ReadPipeline` abstraction modeled on `io_uring`, in which you schedule reads (like pushing to a submission queue) and then wait for results (like reading from a completion queue), while each backend implements the pipeline in the way that suits it best.
 
@@ -211,7 +211,7 @@ fn read(range) -> Slice {
 }
 ```
 
-Once every block is local, the `fully_populated` flag lets reads skip the bitmap and its lock entirely. At that point a read is just a slice of the local `MmapFile`, the same kind of operation the `mmap` backend performs. The first read of a block still costs a 23 ms round trip. Every read after it costs 77 µs, the price of a local `mmap`.
+Once every block is local, the `fully_populated` flag lets reads skip the bitmap and its lock. At that point a read is just a slice of the local `MmapFile`. The first read of a block still costs a 23 ms round trip. Every read after it costs 77 µs, the price of a local `mmap`.
 
 Append-only files can also grow, and reopening one would mean fetching everything again, so `DiskCache` grows the mirror in two phases: it first *stages* the change by learning the new remote size and prefetching the new tail, without any visible effect for readers, and then *applies* it by growing and remapping the local file. This lets Qdrant stage reloads for many files at once and pay only for the slowest one.
 
@@ -223,21 +223,21 @@ Every figure here is reads in flight, measured rather than requested. Each backe
 
 We fixed the read size at 4 KiB so that only concurrency changes. Qdrant's own reads vary in size.
 
-`io_uring` turns concurrency into throughput, and it gets nearly everything the device has. One read at a time gives 50.85 MB/s, and sixteen in flight give 594.57 MB/s. Reading the same file with fio, a disk benchmarking tool that talks to the device directly, reaches 591.62 MB/s at that depth. The pipeline costs nothing we can measure against raw device access.
+`io_uring` turns concurrency into throughput. One read at a time gives 51 MB/s, and sixteen in flight give 595 MB/s. Reading the same file with fio, a disk benchmarking tool that talks to the device directly, reaches 592 MB/s at that depth. The pipeline costs nothing we can measure against raw device access.
 
-Sixteen is where it stops, and the limit is ours rather than the drive's. The ring holds 16, so asking for 32 or 64 reads in flight still measures 16 in flight. The drive is nowhere near finished at that point. fio on the same file reaches 945.46 MB/s at depth 32 and 1,158.65 MB/s at depth 64, so a deeper ring would roughly double what we get.
+Sixteen is where it stops, and the limit is ours rather than the drive's. The ring holds 16, so asking for 32 or 64 reads in flight still measures 16 in flight. fio on the same file reaches 945 MB/s at depth 32 and 1,159 MB/s at depth 64, so a deeper ring would roughly double what we get.
 
-`mmap` runs one read at a time whatever you ask for. Ask it for sixteen in flight and the measurement comes back as one. Throughput sits at 51.28 MB/s, and a read takes 77 µs whether anything else is pending or not.
+`mmap` runs one read at a time whatever you ask for. Ask it for sixteen in flight and the measurement comes back as one. Throughput sits at 51 MB/s, and a read takes 77 µs whether anything else is pending or not.
 
-Concurrency can only buy what the disk has left to give. On this drive, going from one read in flight to sixteen multiplies throughput by 11.7. The same sweep on a network volume provisioned to 3,000 IOPS gives 1.8 times instead. One thread reading on its own already takes more than half of what that volume can serve.
-
-S3 turns concurrency into throughput, but never into lower latency. Throughput doubles at every doubling of concurrency, from 0.18 MB/s with one read in flight to 45.29 MB/s with 256. A read still takes about 23 ms at every one of those levels. Across that whole range the median moves only between 22.97 ms and 23.04 ms.
+S3 turns concurrency into throughput, but never into lower latency. Throughput doubles at every doubling of concurrency, from 0.2 MB/s with one read in flight to 45 MB/s with 256. A read still takes about 23 ms at every one of those levels. Across that whole range the median stays within 0.1 ms of 23 ms.
 
 {{< chart id="universal-io/endpoints" caption="One read at a time against each backend's own depth." caption2="By median latency. Nothing here is deeper than its backend holds, so no read waits for a slot and these are the devices' own times." caption3="And by tail latency. io_uring is 159 µs at p99 with sixteen reads in flight against 93 µs with one, so twelve times the throughput costs little at the tail." >}}
 
-Read in order and concurrency stops mattering. Opened with `MADV_SEQUENTIAL`, `io_uring` held about 1,259 MB/s at 1, 16 and 64 reads in flight alike, against 50.85 MB/s in random order at depth 1. The kernel reads ahead, so most reads never reach the disk and there is nothing left for the ring to overlap.
+Read in order and concurrency stops mattering. Opened with `MADV_SEQUENTIAL`, `io_uring` held about 1,259 MB/s at 1, 16 and 64 reads in flight alike, against 51 MB/s in random order at depth 1. The kernel reads ahead, so most reads never reach the disk and there is nothing left for the ring to overlap.
 
-`mmap` reads in order too, and on this drive it gets exactly as much. It holds the same 1,259 MB/s at one read in flight and at sixteen, because the kernel prefetch thread does the work in both cases and neither backend is the bottleneck. Object storage has no readahead at all. With 256 reads in flight it holds 43.76 MB/s in random order and 41.17 MB/s in order, so reading sequentially is fractionally slower rather than faster. Every read is its own round trip, and a round trip costs the same whichever block you ask for.
+`mmap` reads in order too, and on this drive it gets exactly as much. It holds the same 1,259 MB/s at one read in flight and at sixteen, because the kernel prefetch thread does the work in both cases.
+
+Object storage has no readahead. With 256 reads in flight it holds 43.8 MB/s in random order and 41.2 MB/s in order, so reading in order is fractionally slower. Every read is its own round trip, and a round trip costs the same whichever block you ask for.
 
 Concurrency only helps when there is more than one read to issue. One point by ID, one posting-list entry or a file header is still a single round trip of roughly 23 ms on object storage, however many reads the pipeline allows.
 
@@ -245,6 +245,6 @@ Concurrency only helps when there is more than one read to issue. One point by I
 
 Universal I/O started with a narrow question, which was how to read the data structures we already have from storage that isn't a local disk, and the answer turned out to be less about any single backend and more about finding the right interface between them.
 
-With that interface in place, the storage backend really is hot-swappable: the same search code reads vectors from a local `mmap` file on a laptop and from S3 in serverless mode. The local path keeps using `mmap`, and the interface costs it nothing we can measure. A warm read through `UniversalRead::read` took 18.00 ns, against 18.43 ns for the same read as a plain function call. The price on our side was having to create a complex set of interdependent traits to generalize the I/O interface, but we think it is a trade worth making, since every new backend can now plug into Qdrant without touching the data structures that use it.
+The same search code now reads vectors from a local `mmap` file on a laptop and from S3 in serverless mode. The local path keeps using `mmap`, and the interface adds nothing we can measure. A warm read through `UniversalRead::read` took 18.0 ns, against 18.4 ns for the same read as a plain function call. The cost on our side is a dense set of interdependent traits. In exchange, a new backend plugs into Qdrant without touching the data structures that use it.
 
 If you want to see how it fits together, start with the [`universal_io` module](https://github.com/qdrant/qdrant/tree/master/lib/common/common/src/universal_io) in the Qdrant repository and, if you have any questions about it, join our [Discord Community](https://discord.gg/qdrant) and we'll try to answer there!
