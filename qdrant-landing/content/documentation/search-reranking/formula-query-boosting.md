@@ -34,14 +34,13 @@ The results lead to four decisions, and the rest of the guide shows the measurem
 - **Filters and boosts:** Filter only when violating a rule would mean returning incorrect results, and boost every other preference.
 - **Weak signals:** A boost on a signal that does not predict relevance, such as an unrelated personalization signal, raised the targeted metric and still lowered relevance.
 
-<details>
-<summary>How We Tested</summary>
+{{< accordion >}}
+- title: "How We Tested"
+  content: |
+    We used [WANDS](https://github.com/wayfair/wands), Wayfair's product search dataset, which has 42,994 products and 480 queries with human relevance labels (Exact, Partial, Irrelevant). Search ran on Qdrant Cloud 1.20.2 with `mxbai-embed-large-v1` dense vectors, SPLADE sparse vectors, and reciprocal rank fusion (RRF). WANDS includes review counts and ratings but no price, stock, or dates, so we generated those three signals with a fixed seed.
 
-We used [WANDS](https://github.com/wayfair/wands), Wayfair's product search dataset, which has 42,994 products and 480 queries with human relevance labels (Exact, Partial, Irrelevant). Search ran on Qdrant Cloud 1.20.2 with `mxbai-embed-large-v1` dense vectors, SPLADE sparse vectors, and reciprocal rank fusion (RRF). WANDS includes review counts and ratings but no price, stock, or dates, so we generated those three signals with a fixed seed.
-
-We measure relevance with nDCG@10, a score from 0 to 1 that rises when the products humans labeled best appear near the top of the 10 results. Without any boost, nDCG@10 is about 0.70 over all 480 queries, and the price and personalization experiments use subsets of the queries with baselines of about 0.73 and 0.74. The [`qdrant-labs/formula-query-boosting-bench` repository](https://github.com/qdrant-labs/formula-query-boosting-bench) contains all the code and raw results.
-
-</details>
+    We measure relevance with nDCG@10, a score from 0 to 1 that rises when the products humans labeled best appear near the top of the 10 results. Without any boost, nDCG@10 is about 0.70 over all 480 queries, and the price and personalization experiments use subsets of the queries with baselines of about 0.73 and 0.74. The [`qdrant-labs/formula-query-boosting-bench` repository](https://github.com/qdrant-labs/formula-query-boosting-bench) contains all the code and raw results.
+{{< /accordion >}}
 
 ## Rescore a Hybrid Query with a Formula
 
