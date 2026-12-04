@@ -1,7 +1,7 @@
 ---
 title: Billing
-short_description: "Understand Qdrant Cloud pricing based on CPU, memory, and storage, and pay by credit card or AWS, GCP, or Azure Marketplace."
-description: "Qdrant Cloud billing explained: usage-based pricing for CPU, memory, and disk, with payment via credit card or AWS, GCP, and Azure Marketplaces."
+short_description: "Understand Qdrant Cloud pricing for clusters and Serverless, and pay by credit card or AWS, GCP, or Azure Marketplace."
+description: "Qdrant Cloud billing explained: clusters are priced on CPU, memory, and disk, and Serverless on usage. Pay by credit card or through AWS, GCP, and Azure Marketplaces."
 weight: 256
 partition: deploy
 aliases:
@@ -13,7 +13,7 @@ aliases:
 
 # Qdrant Cloud Billing & Payments
 
-Qdrant database clusters in Qdrant Cloud are priced based on CPU, memory, and disk storage usage. To get a clearer idea for the pricing structure, based on the amounts of vectors you want to store, please use our [Pricing Calculator](https://cloud.qdrant.io/calculator).
+Qdrant dedicated clusters in Qdrant Cloud are priced based on CPU, memory, and disk storage usage. To get a clearer idea for the pricing structure, based on the amounts of vectors you want to store, please use our [Pricing Calculator](https://cloud.qdrant.io/calculator). Qdrant Serverless is priced on usage: what you store, read, and write.
 
 ## What You Pay For
 
@@ -21,6 +21,7 @@ Qdrant database clusters in Qdrant Cloud are priced based on CPU, memory, and di
 |---|---|
 | Cluster | CPU, memory, and disk. Free clusters need no credit card. Estimate with the [Pricing Calculator](https://cloud.qdrant.io/calculator) |
 | Multi-AZ clusters (Premium) | At a higher rate than single-AZ clusters, to cover the cost of traffic between zones |
+| Serverless space | Storage, reads, data returned, and writes. See [What You Pay For](/documentation/serverless/architecture/#what-you-pay-for) |
 | Backups | On AWS and GCP, backups are incremental, so each one stores only the data that changed since the previous one. On Azure, the cost is half of the disk usage when the backup was taken. See [Backups](/documentation/cloud/backups/#backup-considerations) |
 | Paid inference models | Per 1,000,000 tokens that the model processes. Free models cost nothing. External providers bill you directly through your own API key. See [Inference](/documentation/cloud/inference/) |
 | Premium | Premium tier rates under a committed-spend contract with an annual minimum. See [Premium Tier](/documentation/cloud-premium/) |
@@ -29,20 +30,20 @@ You can attach a [label](/documentation/cloud/configure-cluster/#adding-labels-t
 
 ## Billing
 
-You can pay for your Qdrant Cloud database clusters either with a credit card or through an AWS, GCP, or Azure Marketplace subscription.
+You can pay for your Qdrant Cloud dedicated clusters and Serverless spaces either with a credit card or through an AWS, GCP, or Azure Marketplace subscription.
 
 Your payment method is charged at the beginning of each month for the previous month's usage. There is no difference in pricing between the different payment methods.
 
-If a payment fails, your paid clusters can be suspended. See [Cluster Suspensions](#cluster-suspensions).
+If a payment fails, your paid clusters and Serverless spaces can be suspended. See [Suspensions](#suspensions).
 
 If you choose to pay through a marketplace, the Qdrant Cloud usage costs are added as \\$0.01 Resource Usage Units to your existing billing for your cloud provider services.
 E.g. if you create a Qdrant Cluster that costs \\$85 in a month, 8,500 Resource Usage Units for Qdrant Cloud will be added to your cloud provider bill.  A detailed breakdown of your usage is available in the Qdrant Cloud Console.
 
-Note: Even if you pay using a marketplace subscription, your database clusters will still be deployed into Qdrant-owned infrastructure. The setup and management of Qdrant database clusters will also still be done via the Qdrant Cloud Console UI.
+Note: Even if you pay using a marketplace subscription, your dedicated clusters and Serverless spaces will still be deployed into Qdrant-owned infrastructure. You still set them up and manage them in the Qdrant Cloud Console.
 
 Note: If you choose to pay for your Qdrant Cloud clusters through a cloud provider marketplace, Qdrant Cluster creation is limited to paid clusters in regions of this cloud provider only. This is due to compliance requirements of the cloud provider. If you wish to run clusters in other regions or on other cloud providers, you can create additional accounts using a different payment method.
 
-If you wish to deploy Qdrant database clusters into your own environment from Qdrant Cloud then we recommend our [Hybrid Cloud](/documentation/hybrid-cloud/) solution.
+If you wish to deploy Qdrant dedicated clusters into your own environment from Qdrant Cloud then we recommend our [Hybrid Cloud](/documentation/hybrid-cloud/) solution.
 
 ![Payment Options](/documentation/cloud/payment-options.png)
 
@@ -62,7 +63,7 @@ To subscribe:
 4. On the next screen, under Purchase, click **Subscribe**.
 5. Up top, on the green banner, click **Set up your account**.
 
-You will be redirected to the Billing Details screen in the [Qdrant Cloud Console](https://cloud.qdrant.io/). From there you can start to create Qdrant database clusters.
+You will be redirected to the Billing Details screen in the [Qdrant Cloud Console](https://cloud.qdrant.io/). From there you can start to create Qdrant dedicated clusters and Serverless spaces.
 
 ### GCP Marketplace
 
@@ -76,7 +77,7 @@ To subscribe:
 4. On the next screen, choose options as required, and select **Subscribe**.
 5. On the pop-up window that appears, select **Sign up with Qdrant**.
 
-You will be redirected to the Billing Details screen in the [Qdrant Cloud Console](https://cloud.qdrant.io/). From there you can start to create Qdrant database clusters.
+You will be redirected to the Billing Details screen in the [Qdrant Cloud Console](https://cloud.qdrant.io/). From there you can start to create Qdrant dedicated clusters and Serverless spaces.
 
 ### Azure Marketplace
 
@@ -91,15 +92,16 @@ To subscribe:
 5. After reviewing all settings, select **Subscribe**.
 6. Once the SaaS subscription is created, select **Configure account now**.
    
-You will be redirected to the Billing Details screen in the [Qdrant Cloud Console](https://cloud.qdrant.io/). From there you can start to create Qdrant database clusters.
+You will be redirected to the Billing Details screen in the [Qdrant Cloud Console](https://cloud.qdrant.io/). From there you can start to create Qdrant dedicated clusters and Serverless spaces.
 
-## Cluster Suspensions
+<span id="cluster-suspensions"></span>
+## Suspensions
 
-When a payment fails, it will be retried several times. If it still fails after the retries, you receive a suspension notice, and your clusters are suspended 48 hours later. If you don't reactivate them, you get a deletion warning seven days after suspension. Clusters are deleted seven days after that.
+When a payment fails, it will be retried several times. If it still fails after the retries, you receive a suspension notice, and your clusters and Serverless spaces are suspended 48 hours later. If you don't reactivate them, you get a deletion warning seven days after suspension. Clusters and spaces are deleted seven days after that.
 
 Free clusters can also be suspended. A free cluster is suspended after one week without use. If you don't reactivate it, it's deleted three weeks after the suspension notice. Paid clusters are never suspended for inactivity.
 
-A suspended cluster can't serve requests. Its data is kept until the cluster is deleted, but scheduled backups don't run. Once deleted, a cluster can't be recovered.
+A suspended cluster can't serve requests. Its data is kept until the cluster is deleted, but scheduled backups don't run. A suspended space rejects all reads and writes. Its data is kept until the space is deleted. Once deleted, a cluster or space can't be recovered.
 
 ### Reactivate a Suspended Cluster
 
@@ -119,3 +121,7 @@ When Qdrant suspends your clusters for a failed payment, it removes the card on 
 Qdrant charges the outstanding balance to the new card in its next daily billing run, so you don't need to pay it separately. If that payment fails, your clusters can be suspended again.
 
 If you pay through the AWS, GCP, or Azure Marketplace, the same timeline applies. To reactivate your clusters, switch to a different, valid payment method on the **Billing Details** screen, then reactivate each cluster. If reactivation still fails, contact [Qdrant Support](https://support.qdrant.io/).
+
+### Reactivate a Suspended Space
+
+On the **Billing Details** screen in the [Qdrant Cloud Console](https://cloud.qdrant.io/), add a valid payment method. Your spaces are reactivated automatically.
