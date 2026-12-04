@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Universal I/O: Unified Interface for Efficiently Reading Disk and S3"
-short_description: "Serving low-latency disk reads and parallelized object storage reads through the same interface"
+short_description: "Reading from disk at low latency and from object storage in parallel"
 description: "A deep dive into Qdrant's Universal I/O, which allows consumer code to interact with different storage backends (mmap, io_uring, network-backed) through a unified interface"
 social_preview_image: /articles_data/universal-io/preview/social_preview.jpg
 preview_dir: /articles_data/universal-io/preview
