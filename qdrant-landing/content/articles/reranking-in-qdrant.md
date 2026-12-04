@@ -19,8 +19,6 @@ keywords:
 category: search-quality
 ---
 
-# Reranking in Qdrant: When It Helps, What It Costs
-
 Retrieval models differ in when the query and the document meet. A dense embedding model encodes each document on its own, before any query exists, so a search over a large collection costs one query encoding and a set of fast vector comparisons. BM25 is similar: the index stores term statistics ahead of time and scores each document on the query terms it contains. What this design gives up is detail. One vector summarizes the whole document, and the detail a particular query cares about may not stand out in that summary.
 
 Rerankers let the query and the document interact more closely. A late interaction model still encodes documents ahead of time, but it keeps one vector per token, so a query can be compared with each part of the document. A cross-encoder reads the query and the document together in one pass through the model, so nothing about the pair can be computed ahead of time. The [Multi-Vector Search course](/course/multi-vector-search/module-1/late-interaction-basics/) walks through these levels of interaction in more depth.
