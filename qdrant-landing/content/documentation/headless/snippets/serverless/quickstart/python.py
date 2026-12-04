@@ -20,17 +20,18 @@ client = QdrantServerless(
 # @block-end connect
 
 # @block-start create-collection
-client.create_collection(
-    "menu",
-    dense_vectors={"dense": DenseVectorConfig(size=384, distance=Distance.COSINE)},
-    payload_indexes={
-        "description": TextIndex(
-            tokenizer=TokenizerType.WORD,
-            stopwords=StopwordsSet(languages=[Language.ENGLISH]),
-            scoring=TextScoringParams(type=TextScoringType.BM25),
-        )
-    },
-)
+if not client.collection_exists("menu"):
+    client.create_collection(
+        "menu",
+        dense_vectors={"dense": DenseVectorConfig(size=384, distance=Distance.COSINE)},
+        payload_indexes={
+            "description": TextIndex(
+                tokenizer=TokenizerType.WORD,
+                stopwords=StopwordsSet(languages=[Language.ENGLISH]),
+                scoring=TextScoringParams(type=TextScoringType.BM25),
+            )
+        },
+    )
 # @block-end create-collection
 
 # @block-start ingest
@@ -106,3 +107,7 @@ results = client.query_points(
 for hit in results:
     print(hit.payload["name"], hit.score)
 # @block-end hybrid-search
+
+# @block-start delete-collection
+client.delete_collection("menu")
+# @block-end delete-collection
