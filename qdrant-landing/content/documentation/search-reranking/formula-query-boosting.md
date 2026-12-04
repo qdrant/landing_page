@@ -27,11 +27,21 @@ Writing a formula might just take you a few minutes, but choosing its weights ta
 ![A prefetch returns 100 candidates with similarity scores, and a formula that reads payload fields for popularity and stock adds a boost to each score. In the ranked list, the Leather sofa scores 1.00 and moves to first, the Velvet loveseat scores 0.98, the out-of-stock Linen 3-seater falls from first to third at 0.88, and the Sectional scores 0.86.](/docs/search-reranking/formula-query.svg)
 {{< /island >}}
 
-## How We Tested
+The results lead to four decisions, and the rest of the guide shows the measurements that support each one:
+
+- **Starting weight:** Measure the spread of your candidate scores once, and start every boost at 0.1 to 0.2 times that spread.
+- **Checking the result:** Compare nDCG@10 on labeled queries with and without the boost, and run an A/B test on the business metric, because a boost always improves the metric it targets.
+- **Filters and boosts:** Filter only when violating a rule would mean returning incorrect results, and boost every other preference.
+- **Weak signals:** A boost on a signal that does not predict relevance, such as an unrelated personalization signal, raised the targeted metric and still lowered relevance.
+
+<details>
+<summary>How We Tested</summary>
 
 We used [WANDS](https://github.com/wayfair/wands), Wayfair's product search dataset, which has 42,994 products and 480 queries with human relevance labels (Exact, Partial, Irrelevant). Search ran on Qdrant Cloud 1.20.2 with `mxbai-embed-large-v1` dense vectors, SPLADE sparse vectors, and reciprocal rank fusion (RRF). WANDS includes review counts and ratings but no price, stock, or dates, so we generated those three signals with a fixed seed.
 
-We measure relevance with nDCG@10, a score from 0 to 1 that rises when the products humans labeled best appear near the top of the 10 results. Without any boost, nDCG@10 is about 0.70 over all 480 queries. Three experiments use only a subset of the queries, so their baselines differ: the price filter experiment uses the 379 queries with at least one Exact product, because only those queries have a price range, and starts at about 0.73. The personalization and candidate pool experiments use the 293 to 316 queries that have a favorite attribute to match, and start at about 0.74. The [`qdrant-labs/formula-query-boosting-bench` repository](https://github.com/qdrant-labs/formula-query-boosting-bench) contains all the code and raw results.
+We measure relevance with nDCG@10, a score from 0 to 1 that rises when the products humans labeled best appear near the top of the 10 results. Without any boost, nDCG@10 is about 0.70 over all 480 queries, and the price and personalization experiments use subsets of the queries with baselines of about 0.73 and 0.74. The [`qdrant-labs/formula-query-boosting-bench` repository](https://github.com/qdrant-labs/formula-query-boosting-bench) contains all the code and raw results.
+
+</details>
 
 ## Rescore a Hybrid Query with a Formula
 
@@ -40,39 +50,58 @@ Every query in this guide has the same shape: dense and sparse retrieval each fe
 ```python
 from qdrant_client import QdrantClient, models
 
-client = QdrantClient(url="<YOUR_QDRANT_CLOUD_URL>", api_key="<YOUR_API_KEY>")  # use your cluster URL
+# use your cluster URL and API key
+client = QdrantClient(url="<YOUR_QDRANT_CLOUD_URL>", api_key="<YOUR_API_KEY>")
 
 SPREAD: float = 0.64  # the scale of the fused scores, derived in the next section
 
+# use Qdrant Cloud Inference,
+# no local model needed
+dense = models.Prefetch(
+    query=models.Document(
+        text="white sofa", model="mixedbread-ai/mxbai-embed-large-v1"
+    ),
+    using="dense",
+    limit=100,
+)
+sparse = models.Prefetch(
+    query=models.Document(text="white sofa", model="prithivida/splade_pp_en_v1"),
+    using="sparse",
+    limit=100,
+)
+hybrid = models.Prefetch(
+    prefetch=[dense, sparse],
+    query=models.RrfQuery(rrf=models.Rrf(k=2)),
+    limit=100,
+)
 
-def search(
-    dense_vector: list[float], sparse_vector: models.SparseVector
-) -> list[models.ScoredPoint]:
-    return client.query_points(
-        collection_name="products",
-        prefetch=models.Prefetch(
-            prefetch=[
-                models.Prefetch(query=dense_vector, using="dense", limit=100),
-                models.Prefetch(query=sparse_vector, using="sparse", limit=100),
-            ],
-            query=models.RrfQuery(rrf=models.Rrf(k=2)),
-            limit=100,
-        ),
-        query=models.FormulaQuery(
-            formula=models.SumExpression(
-                sum=[
-                    "$score",  # the fused similarity score
-                    models.MultExpression(mult=[0.2 * SPREAD, "pop_norm"]),
-                ]
-            ),
-            defaults={"pop_norm": 0.0},  # products without reviews
-        ),
-        limit=10,
-    ).points
+popularity_boost = models.MultExpression(mult=[0.2 * SPREAD, "pop_norm"])
+formula = models.FormulaQuery(
+    formula=models.SumExpression(sum=["$score", popularity_boost]),
+    defaults={"pop_norm": 0.0},  # products without reviews
+)
+
+points = client.query_points(
+    collection_name="products", prefetch=hybrid, query=formula, limit=10
+).points
 ```
 
-The final score of each candidate is its similarity score plus a popularity term (which derives from the payload field `pop_norm`, holding a popularity value between 0 and 1). The `defaults` parameter gives products without a `pop_norm` value a fallback of 0.0. Without it, Qdrant returns an error for the whole query as soon as one candidate has no `pop_norm` value. The [documentation](/documentation/search/search-relevance/#score-boosting) lists every expression that a formula can use, including conditions, decay functions, and geo distance.
+The final score of each candidate is its similarity score plus a popularity term, which reads the payload field `pop_norm`, a popularity value between 0 and 1. The [documentation](/documentation/search/search-relevance/#score-boosting) lists every expression that a formula can use, including conditions, decay functions, and geo distance.
 
+The formula reads each of these payload fields for every candidate, and Qdrant reads indexed fields faster, so create an index on every field that a formula reads: a float index for `pop_norm` and the other numeric fields, a datetime index for `created_at`, and a keyword index for `attrs`.
+
+```python
+for field_name, field_schema in [
+    ("pop_norm", models.PayloadSchemaType.FLOAT),
+    ("created_at", models.PayloadSchemaType.DATETIME),
+    ("attrs", models.PayloadSchemaType.KEYWORD),
+]:
+    client.create_payload_index(
+        collection_name="products",
+        field_name=field_name,
+        field_schema=field_schema,
+    )
+```
 
 ## Scale Each Weight to Your Score Spread
 
@@ -253,19 +282,9 @@ A formula reorders only the candidates that the prefetch returns. We ran the sam
 
 Two consequences follow: from 50 candidates up, a bigger pool barely moves the top 10, so a pool of 100 candidates is enough at the recommended weights, and adding candidates does not repair a boost that performs badly. When an important product never appears, check retrieval and filters before the formula, and see the [candidate depth guide](/documentation/search-tuning/candidate-depth/) for choosing how many candidates to fetch. A larger pool also adds latency, so measure latency before you change the pool size.
 
-## What to Ship
-
-For a marketplace, we would start with these steps:
-
-1. Normalize every signal to a range between 0 and 1 at indexing time, using a log for counts, and pass `defaults` for every payload field the formula reads.
-2. Measure the spread of the candidate scores on a sample of real queries, and write each weight as a multiplier times that spread.
-3. Start every soft boost at a multiplier between 0.1 and 0.2, and cap any signal that can spike.
-4. Use filters only for what must hold, and put them in the prefetches.
-5. Index the payload fields the formula reads, with a float index for `pop_norm` and the other numeric fields, a datetime index for `created_at`, and a keyword index for `attrs`, because the formula reads each field for every candidate and Qdrant reads indexed fields faster. Then evaluate with your own relevance labels, an A/B test, or both, before raising a multiplier past 0.2.
+## What to Tune Next
 
 Our benchmark used 480 queries on a mid-size catalog, with synthetic prices, shopper profiles, and dates that we could tune to test relevance signals. Real catalogs are messier, and their signals are harder to tie to relevance, so run the benchmark on your own data before you pick weights.
-
-## What to Tune Next
 
 To try the weights on your own catalog, run the [benchmark code](https://github.com/qdrant-labs/formula-query-boosting-bench) against any Qdrant cluster on 1.19.1 or later (a free Qdrant Cloud cluster works). The [relevance documentation](/documentation/search/search-relevance/) covers every expression, and the post on [decay functions](/blog/decay-functions/) goes deeper on freshness and distance boosts.
 

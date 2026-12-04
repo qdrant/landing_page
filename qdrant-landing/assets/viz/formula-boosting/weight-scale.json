@@ -1,7 +1,7 @@
 {
   "title": "The same boost weight, two score scales",
   "kind": "lines-facet",
-  "facet": "search",
+  "facet": "metric",
   "facetLabel": "{}",
   "x": "lambda",
   "xLabel": "weight multiplier",
@@ -18,10 +18,18 @@
     0.7
   ],
   "series": [
-    "raw weight",
-    "scaled weight"
+    "dense raw",
+    "dense scaled",
+    "hybrid raw",
+    "hybrid scaled"
   ],
   "unit": "",
-  "height": 420,
-  "width": 760
+  "height": 380,
+  "width": 760,
+  "seriesLabels": [
+    "Dense only, raw weight",
+    "Dense only, scaled weight",
+    "Hybrid, raw weight",
+    "Hybrid, scaled weight"
+  ]
 }

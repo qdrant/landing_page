@@ -7,8 +7,8 @@
   "xSuffix": "",
   "yScale": "linear",
   "unit": "",
-  "width": 760,
-  "height": 420,
+  "width": 680,
+  "height": 320,
   "title": "Boost results by candidate pool size",
   "yLabel": "value",
   "yDomains": {

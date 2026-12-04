@@ -7,8 +7,8 @@
   "xSuffix": "",
   "yScale": "linear",
   "unit": "",
-  "width": 760,
-  "height": 440,
+  "width": 680,
+  "height": 380,
   "title": "Freshness boost by fade length",
   "yLabel": "change in nDCG@10",
   "yDomain": [
