@@ -24,7 +24,7 @@ You can deploy Qdrant in three ways:
 | Who operates it | Qdrant, or you, depending on the [deployment model](/documentation/deployment-options/cluster-deployment/) | Qdrant | You, as part of your application |
 | Sizing and scaling | You choose CPU, RAM, and node count | Handled by the platform | Determined by the resources of the device |
 | Architecture | Client-server | Client-server | Embedded in your application |
-| Use cases | Larger single-tenant workloads, low latency, and full control over configuration | Multi-tenant applications, uneven traffic, and changing data volumes | Low-latency, on-device search with limited or intermittent connectivity |
+| Use cases | Larger single-tenant workloads, low latency, and full control over configuration | Multitenant applications, uneven traffic, and changing data volumes | Low-latency, on-device search with limited or intermittent connectivity |
 | Read more | [Dedicated clusters](/documentation/deployment-options/cluster-deployment/) | [Qdrant Serverless](/documentation/serverless/) | [What Is Qdrant Edge?](/documentation/edge/) |
 
 Dedicated clusters come in four deployment models: [Managed Cloud](/documentation/cloud/), [Hybrid Cloud](/documentation/hybrid-cloud/), [Private Cloud](/documentation/private-cloud/), and [open source](/documentation/installation/). They differ in where the clusters run and who operates them. To compare them, see [Cluster Deployment](/documentation/deployment-options/cluster-deployment/).

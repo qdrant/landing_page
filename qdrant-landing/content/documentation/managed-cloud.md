@@ -19,7 +19,7 @@ With Qdrant Managed Cloud, Qdrant hosts and operates Qdrant for you. You manage 
 
 If you've decided on Managed Cloud, choose whether to run your workload on a dedicated cluster or on Serverless.
 
-Serverless fits workloads whose data size or traffic is hard to predict, such as large multi-tenant applications, low or bursty search traffic, and data volumes that change all the time. See [When to Use Serverless](/documentation/serverless/#when-to-use-serverless).
+Serverless fits workloads whose data size or traffic is hard to predict, such as large multitenant applications, low or bursty search traffic, and data volumes that change all the time. See [When to Use Serverless](/documentation/serverless/#when-to-use-serverless).
 
 Dedicated clusters fit larger single-tenant workloads, especially where low latency is critical. They're also the choice when you need a specific cloud provider, fine control over index and quantization settings, or features that Serverless doesn't support. See [Limitations and Differences](/documentation/serverless/#limitations-and-differences).
 
