@@ -33,7 +33,7 @@ Multivector models:
 
 {{< cloud-inference-models type="multivector" >}}
 
-For pricing, context windows, and usage, see the cluster's Inference tab in the Qdrant Cloud Console and [Billing for Qdrant-Hosted Models](/documentation/cloud/inference/#billing-for-qdrant-hosted-models).
+For context windows and usage, see the cluster's Inference tab in the Qdrant Cloud Console and [Billing for Qdrant-Hosted Models](/documentation/cloud/inference/#billing-for-qdrant-hosted-models).
 
 ## Setup
 
