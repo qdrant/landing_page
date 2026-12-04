@@ -28,6 +28,85 @@ Qdrant dedicated clusters in Qdrant Cloud are priced based on CPU, memory, and d
 
 You can attach a [label](/documentation/cloud/configure-cluster/#adding-labels-to-a-cluster) to a cluster and use it for cost attribution in consumption reports.
 
+## Pricing
+
+For an overview of Qdrant Cloud plans and tiers, see the [Pricing page](/pricing/). The Console, the CLI, and the API show the prices for a specific configuration and region, and what your clusters and spaces used and cost.
+
+### Dedicated Clusters
+
+A dedicated cluster is billed hourly for the resources of its nodes: CPU, memory, and disk. The price depends on the node configuration, the number of nodes, and the cloud provider and region.
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+When you create a cluster in the [Qdrant Cloud Console](https://cloud.qdrant.io/), the Console shows the price per node and the total per month for the configuration you choose. Backups are billed separately. To estimate a price without creating a cluster, use the [Pricing Calculator](https://cloud.qdrant.io/calculator).
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+To list the node configurations available in a region, with their hourly price, use `qcloud package list`:
+
+```bash
+qcloud package list --cloud-provider aws --cloud-region eu-central-1
+```
+
+{{< /tab >}}
+{{< tab label="Cloud API" >}}
+
+To list the node configurations available in a region, with their hourly price, use `GET /api/booking/v1/accounts/{account_id}/packages`.
+
+{{< /tab >}}
+{{< /tabs >}}
+
+To see what a cluster used and what it cost:
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+Go to **Billing** and open the **Usages** tab. The usage breakdown shows the charges for each month and each cluster, per item, such as the cluster itself and its backup storage. You can filter by cluster and period, and download a usage summary.
+
+{{< /tab >}}
+{{< tab label="Cloud API" >}}
+
+To see the usage and charges per cluster, use `GET /api/metering/v1/accounts/{account_id}/usage-breakdown`. This needs the `read:payment_information` [permission](/documentation/cloud-account-setup/permission-reference/).
+
+{{< /tab >}}
+{{< /tabs >}}
+
+### Serverless
+
+To see the rates before you create a space, start creating it in the [Qdrant Cloud Console](https://cloud.qdrant.io/) and choose a region. Before you confirm, the Console shows the rates for that region: storage, written and indexed data, and cached and uncached reads, each per GiB. Creating a space is free. You're charged for usage once you create collections. Usage is metered per minute.
+
+To see what a space used and what it cost:
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+The **Metrics** tab of a space shows its usage over a time range you choose: search and write requests, points, and storage. See [View Metrics](/documentation/serverless/monitoring/#view-metrics).
+
+The space's [Max Monthly Spend](/documentation/serverless/spaces/#max-monthly-spend-for-searches-and-writes) section shows what searches and writes have cost so far this month.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+To see the usage and charges per space and billable item, use `qcloud serverless usage`:
+
+```bash
+qcloud serverless usage
+```
+
+This shows the current month so far. Add `--month YYYY-MM` for a past month.
+
+This needs the `read:payment_information` [permission](/documentation/cloud-account-setup/permission-reference/).
+
+{{< /tab >}}
+{{< tab label="Cloud API" >}}
+
+To see the usage and charges per space and billable item, use `GET /api/metering/v1/accounts/{account_id}/usage-breakdown`. This needs the `read:payment_information` [permission](/documentation/cloud-account-setup/permission-reference/).
+
+{{< /tab >}}
+{{< /tabs >}}
+
 ## Billing
 
 You can pay for your Qdrant Cloud dedicated clusters and Serverless spaces either with a credit card or through an AWS, GCP, or Azure Marketplace subscription.
