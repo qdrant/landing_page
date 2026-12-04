@@ -50,9 +50,12 @@ You have a broad choice of regions on AWS, Azure, and Google Cloud. For payment 
 
 ## Create a Cluster
 
-![Create Cluster Page](/documentation/cloud/create-cluster.png)
-
 > **Prerequisite:** Provide billing information before creating a standard cluster.
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+![Create Cluster Page](/documentation/cloud/create-cluster.png)
 
 1. Start in the **Clusters** section of the [Cloud Dashboard](https://cloud.qdrant.io/).
 2. Select **Clusters** and then click **+ Create**.
@@ -60,6 +63,60 @@ You have a broad choice of regions on AWS, Azure, and Google Cloud. For payment 
 4. Select a provider and region, or a [Hybrid Cloud](/documentation/hybrid-cloud/) environment.
 5. Choose the resources, using the table in [Cluster Options](#cluster-options).
 6. Review your cluster configuration and pricing, then select **Create**. It takes some time to provision your cluster.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. List the cloud providers.
+
+   ```sh
+   qcloud cloud-provider list
+   ```
+
+1. List the regions of a provider.
+
+   ```sh
+   qcloud cloud-region list --cloud-provider aws
+   ```
+
+1. List the packages available in a region.
+
+   ```sh
+   qcloud package list --cloud-provider aws --cloud-region us-east-1
+   ```
+
+1. Create the cluster. The CLI selects the package that matches the CPU and RAM that you give it. Use the `--wait` flag to return when the cluster is healthy.
+
+   ```sh
+   qcloud cluster create \
+     --cloud-provider aws --cloud-region us-east-1 \
+     --cpu 2 --ram 8Gi --nodes 3 --replication-factor 2 \
+     --name my-cluster --wait
+   ```
+
+   A free cluster has one node, so use the free package and leave out the resources and the node settings:
+
+   ```sh
+   qcloud cluster create \
+     --cloud-provider aws --cloud-region eu-central-1 \
+     --package free2 --name my-cluster --wait
+   ```
+
+Each option in [Cluster Options](#cluster-options) has a flag:
+
+| Option | Flag |
+|---|---|
+| Provider and region | `--cloud-provider` and `--cloud-region` |
+| RAM per node | `--ram` |
+| vCPU per node | `--cpu` |
+| GPU per node | `--gpu` |
+| Number of nodes | `--nodes` |
+| Multi AZ (Premium) | `--multi-az` |
+| Additional disk | `--disk`, the total disk size per node |
+| Disk speed tier (AWS) | `--disk-performance`, with `balanced`, `cost-optimised`, or `performance` |
+
+{{< /tab >}}
+{{< /tabs >}}
 
 Once provisioned, you can access your cluster on ports 443 and 6333 (REST) and 6334 (gRPC). See [Connect to a Cluster](/documentation/cloud/cluster-access/).
 
@@ -104,19 +161,49 @@ Then size the nodes:
 
 Migrations need more room than normal operation. When you restore a snapshot or use the Migration Tool, the target cluster needs twice the disk space that the source collection uses, and twice the RAM when you use the Migration Tool.
 
-These numbers are estimates. For the full formulas for sparse vectors, payloads, and indexes, see [Capacity Planning](/documentation/capacity-planning/). For ingestion-heavy workloads, it also covers [CPU](/documentation/capacity-planning/#cpu) and [disk speed](/documentation/capacity-planning/#storage-focused-configuration). For an interactive estimate, use the [Sizing Calculator](https://sizing.qdrant.tech/), and for cost, use the [Pricing Calculator](https://cloud.qdrant.io/calculator).
+These numbers are estimates. For the full formulas for sparse vectors, payloads, and indexes, see [Capacity Planning](/documentation/capacity-planning/). For ingestion-heavy workloads, it also covers [CPU](/documentation/capacity-planning/#cpu) and [disk speed](/documentation/capacity-planning/#storage-focused-configuration). For an interactive estimate, use the [Sizing Calculator](https://sizing.qdrant.tech/), and for cost, use the [Pricing Calculator](https://cloud.qdrant.io/calculator).
 
 ## Creating a Production-Ready Cluster
 
-A production-ready cluster has at least 3 nodes, collections with a replication factor of at least 2, enough shards to grow, a backup schedule, and alerts that reach you. To get the **High Availability** setup, check the **High Availability** checkbox when you create the cluster. A cluster without these settings runs with a single replica of each shard, which gets none of the availability guarantees. See [Setting Up a Resilient Qdrant Cluster](/documentation/scaling/resilience/#setting-up-a-resilient-qdrant-cluster).
+A production-ready cluster has at least 3 nodes, collections with a replication factor of at least 2, enough shards to grow, a backup schedule, and alerts that reach you.
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+To get the **High Availability** setup, check the **High Availability** checkbox when you create the cluster.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Create the cluster as described in [Create a Cluster](#create-a-cluster), with at least 3 nodes and a default replication factor of 2 or more for new collections: `--nodes 3 --replication-factor 2`.
+
+{{< /tab >}}
+{{< /tabs >}}
+
+A cluster without these settings runs with a single replica of each shard, which gets none of the availability guarantees. See [Setting Up a Resilient Qdrant Cluster](/documentation/scaling/resilience/#setting-up-a-resilient-qdrant-cluster).
 
 The [Cloud Production Checklist](/documentation/cloud/production-checklist/) lists every setting with its value, where to set it, and why. For the reasoning behind the checklist, see [Vector Search in Production](/documentation/deploy-and-scale/vector-search-in-production/).
 
 ## Deleting a Cluster
 
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
 You can delete a Qdrant database cluster from the cluster's detail page.
 
 ![Delete Cluster](/documentation/cloud/delete-cluster.png)
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+Delete a cluster with its ID. The command asks for confirmation. Use the `--force` flag to skip it.
+
+```sh
+qcloud cluster delete <CLUSTER_ID>
+```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Next Steps
 

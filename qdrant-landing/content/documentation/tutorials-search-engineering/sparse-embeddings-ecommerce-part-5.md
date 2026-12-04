@@ -1,5 +1,7 @@
 ---
 title: "Fine-Tuning Sparse Embeddings for E-Commerce Search | Part 5: From Research to Product"
+nav_title: "Part 5: Research to Product"
+nav_parent: sparse-embeddings-ecommerce-part-1
 short_description: "Part 5 (hands-on) of a 5-part tutorial: fine-tune SPLADE for your own product catalog with the qdrant-finetune CLI."
 description: "Part 5 of a 5-part tutorial on fine-tuning SPLADE for e-commerce search: fine-tune for your own catalog with the qdrant-finetune CLI."
 social_preview_image: /documentation/tutorials/sparse-embeddings-ecommerce-part-5/preview/social_preview.jpg

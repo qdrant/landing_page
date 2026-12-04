@@ -1,5 +1,7 @@
 ---
 title: "Fine-Tuning Sparse Embeddings for E-Commerce Search | Part 3: Evaluation and Hard Negatives"
+nav_title: "Part 3: Hard Negatives"
+nav_parent: sparse-embeddings-ecommerce-part-1
 short_description: "Part 3 (hands-on) of a 5-part tutorial: evaluate fine-tuned SPLADE in Qdrant, then improve it with hard negative mining."
 description: "Part 3 of a 5-part tutorial on fine-tuning SPLADE for e-commerce search: evaluate the model in Qdrant and add ANCE-inspired hard negative mining."
 social_preview_image: /documentation/tutorials/sparse-embeddings-ecommerce-part-3/preview/social_preview.jpg

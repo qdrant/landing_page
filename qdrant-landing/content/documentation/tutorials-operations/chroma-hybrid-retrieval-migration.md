@@ -1,5 +1,6 @@
 ---
 title: Migrate Hybrid Search from Chroma
+nav_title: "Migrate from Chroma"
 short_description: "Move a Chroma Cloud hybrid retrieval application to Qdrant Cloud: copy dense and sparse vectors, replace Chroma's embedding functions, and translate the fused query."
 description: "Migrate a hybrid retrieval workflow from Chroma Cloud to Qdrant Cloud before the shutdown: copy dense and sparse vectors with the migration tool, replace Chroma's embedding functions, and translate the fused query."
 weight: 36

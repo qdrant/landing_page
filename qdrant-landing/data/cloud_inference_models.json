@@ -13,18 +13,6 @@
       "cost": "Paid"
     },
     {
-      "model": "qdrant/clip-vit-b-32-text",
-      "modality": "Text",
-      "dimensions": 512,
-      "cost": "Paid"
-    },
-    {
-      "model": "qdrant/clip-vit-b-32-vision",
-      "modality": "Image",
-      "dimensions": 512,
-      "cost": "Paid"
-    },
-    {
       "model": "sentence-transformers/all-minilm-l6-v2",
       "modality": "Text",
       "dimensions": 384,

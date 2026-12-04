@@ -20,7 +20,7 @@ When a backup runs, the Operator creates `VolumeSnapshot` resources, and your cl
 
 Backups are on by default. The `backupManagement` block of the Helm values turns the snapshot, scheduled snapshot, and restore features on or off, and sets how long failed snapshots are kept.
 
-These backups are different from the [Qdrant snapshots](https://api.qdrant.tech/api-reference/snapshots/create-snapshot) that you create with the database API. A backup copies the volumes of the whole cluster. It does not use the snapshot storage of [Ephemeral Snapshot Volumes](/documentation/private-cloud/qdrant-cluster-management/#ephemeral-snapshot-volumes).
+These backups are different from the [Qdrant snapshots](https://api.qdrant.tech/api-reference/snapshots/create-snapshot) that you create with the database API. A backup copies the volumes of the whole cluster. It does not use the snapshot storage of [Ephemeral Snapshot Volumes](/documentation/private-cloud/qdrant-cluster-management/#ephemeral-snapshot-volumes). To keep Qdrant snapshots in a bucket instead of on snapshot volumes, see [Storing Snapshots in Object Storage](/documentation/private-cloud/qdrant-cluster-management/#storing-snapshots-in-object-storage).
 
 ## Resources
 

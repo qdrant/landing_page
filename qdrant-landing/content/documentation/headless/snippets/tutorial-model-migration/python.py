@@ -10,7 +10,7 @@ NEW_COLLECTION="new_collection"
 OLD_COLLECTION="old_collection"
 
 OLD_MODEL="sentence-transformers/all-minilm-l6-v2"
-NEW_MODEL="qdrant/clip-vit-b-32-text"
+NEW_MODEL="mixedbread-ai/mxbai-embed-large-v1"
 
 COLLECTION="my_collection"
 OLD_VECTOR="old-model"
@@ -22,7 +22,7 @@ client.create_collection(
     collection_name=NEW_COLLECTION,
     vectors_config=(
         models.VectorParams(
-            size=512,  # Size of the new embedding vectors
+            size=1024,  # Size of the new embedding vectors
             distance=models.Distance.COSINE  # Similarity function for the new model
         )
     )
@@ -145,7 +145,7 @@ client.create_vector_name(
     vector_name=NEW_VECTOR,
     vector_name_config=models.DenseVectorNameConfig(
         dense=models.DenseVectorConfig(
-            size=512,  # Size of the new embedding vectors
+            size=1024,  # Size of the new embedding vectors
             distance=models.Distance.COSINE  # Similarity function for the new model
         )
     ),

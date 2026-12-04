@@ -1,5 +1,6 @@
 ---
 title: Fine-Grained RAG Permissions with Qdrant and SpiceDB
+nav_title: "RAG Permissions with SpiceDB"
 short_description: "Add fine-grained, relationship-based permissions to a Qdrant RAG pipeline with SpiceDB, so the LLM only sees documents the user can read."
 description: "Tutorial: add a SpiceDB authorization node to a LangGraph RAG pipeline on Qdrant, check retrieved documents with CheckBulkPermissions, and share or revoke access without touching the collection."
 weight: 27

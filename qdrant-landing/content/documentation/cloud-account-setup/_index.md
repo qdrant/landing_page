@@ -35,9 +35,32 @@ The **Get Started** page (**Explore Qdrant Cloud**) is your landing page for con
 
 ## Switching Between Accounts
 
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
 If you have access to multiple accounts, you can switch between them with the account switcher at the top left of the Console. Each account shows your role in it, for example an **OWNER** badge for accounts you own.
 
 ![Switching between accounts](/documentation/cloud/account-switcher.png)
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+When you log in with `qcloud auth login`, the CLI creates a context for every account that you grant access to. Refer to [Named Contexts](/documentation/cloud-automation/cloud-cli/#named-contexts) for the details.
+
+1. List the contexts.
+
+   ```sh
+   qcloud context list
+   ```
+
+1. Switch to another context.
+
+   ```sh
+   qcloud context use <CONTEXT_NAME>
+   ```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Creating Additional Accounts
 
@@ -71,7 +94,30 @@ Open **Settings** for an account (from the **Accounts** page or the left navigat
 
 ### Editing Account Details
 
-Use **Edit Account Details** to rename an account or update its company name. If you use multiple accounts for different purposes, descriptive names make them easier to tell apart, and you can choose which account is the default when you log in.
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+Use **Edit Account Details** to rename an account or update its company name. You can also choose which account is the default when you log in.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. Find the ID of the account.
+
+   ```sh
+   qcloud account list
+   ```
+
+1. Rename the account, or update its company information. Only the flags that you set are changed. To change the current account, remove `<ACCOUNT_ID>` from the command.
+
+   ```sh
+   qcloud account update <ACCOUNT_ID> --name "Production" --company-name "Acme Corp"
+   ```
+
+{{< /tab >}}
+{{< /tabs >}}
+
+If you use multiple accounts for different purposes, descriptive names make them easier to tell apart.
 
 ### Transferring Account Ownership
 

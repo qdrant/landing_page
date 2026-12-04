@@ -17,7 +17,7 @@ Qdrant Managed Cloud allows you to use inference directly in the cloud, without 
 
 ## Enabling/Disabling Inference
 
-Inference is enabled by default for all new clusters created after July 7, 2025. You can enable it for existing clusters directly from the Inference tab of the Cluster Detail page in the Qdrant Cloud Console. Activating inference triggers a restart of your cluster to apply the new configuration.
+Inference is enabled by default for all new clusters created after July 7, 2025. You can enable it for existing clusters directly from the Inference tab of the Cluster Details page in the Qdrant Cloud Console. Activating inference triggers a restart of your cluster to apply the new configuration.
 
 ## Using Inference
 
@@ -27,6 +27,35 @@ Use inference through the Qdrant SDKs and the REST or gRPC APIs when upserting p
 
 Clusters on Qdrant Managed Cloud can access embedding models that are hosted on Qdrant Cloud and models that are hosted externally by other providers.
 
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+The Inference tab of the Cluster Details page in the Qdrant Cloud Console lists the models that are available to the cluster.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. Find the ID of the cluster.
+
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Get the cloud provider and region of the cluster.
+
+   ```sh
+   qcloud cluster describe <CLUSTER_ID>
+   ```
+
+1. List the models that Qdrant Cloud offers in that region, with the vector type, the output dimensions, the token limit, and the price per million tokens. The listing is the same for every account.
+
+   ```sh
+   qcloud inference models list --cloud-provider <CLOUD_PROVIDER> --cloud-region <CLOUD_REGION>
+   ```
+
+{{< /tab >}}
+{{< /tabs >}}
+
 ### Qdrant-Hosted Models
 
 The following models are available:
@@ -35,7 +64,7 @@ The following models are available:
 
 {{< cloud-inference-models type="dense" >}}
 
-The `qdrant/clip-vit-b-32-text` and `qdrant/clip-vit-b-32-vision` models share a vector space, so you can embed images with the vision model and search them with text queries embedded by the text model.
+Qdrant-hosted models embed text. For image embeddings, use a multimodal model from an [external provider](#external-models), such as Jina AI or Cohere, or run an image model locally with [FastEmbed](/documentation/fastembed/).
 
 #### Sparse Models
 
@@ -47,7 +76,7 @@ The `qdrant/clip-vit-b-32-text` and `qdrant/clip-vit-b-32-vision` models share a
 
 #### Billing for Qdrant-Hosted Models
 
-Usage of paid embedding models is billed based on the number of tokens processed by the model. The cost is calculated per 1,000,000 tokens. The price depends on the model and is displayed on the Inference tab of the Cluster Detail page. You can also see the current usage of each model there.
+Usage of paid embedding models is billed based on the number of tokens processed by the model. The cost is calculated per 1,000,000 tokens. The price depends on the model and is displayed on the Inference tab of the Cluster Details page. You can also see the current usage of each model there.
 
 Free models are also available on free-tier clusters.
 

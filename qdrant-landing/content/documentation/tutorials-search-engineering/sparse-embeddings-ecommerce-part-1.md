@@ -1,5 +1,6 @@
 ---
 title: "Fine-Tuning Sparse Embeddings for E-Commerce Search | Part 1: Why Sparse Embeddings Beat BM25"
+nav_title: "Sparse Embeddings for E-Commerce"
 short_description: "Part 1 (theory) of a 5-part tutorial: learn when sparse embeddings fit e-commerce search and how SPLADE builds them."
 description: "Part 1 of a 5-part tutorial on fine-tuning SPLADE for e-commerce search: when sparse embeddings help product search and how SPLADE works."
 social_preview_image: /documentation/tutorials/sparse-embeddings-ecommerce-part-1/preview/social_preview.jpg
