@@ -29,7 +29,7 @@ Hybrid Cloud keeps your vectors in your own cloud account: Qdrant runs upgrades,
 | Data stays in your own cloud account | Hybrid Cloud | Your team |
 | The cluster stays fully isolated | Private Cloud, air-gapped if you need it | Your team |
 
-On Hybrid Cloud, your team runs Kubernetes, from patching the nodes to recovering the cluster and its storage after a disaster ([Shared Responsibility](/documentation/shared-responsibility/)). Private Cloud asks the same of your team, so the [Qdrant Beginner Course](/course/beginners/) recommends a Kubernetes mode only when a data requirement calls for one ([Where It Runs](/course/beginners/module-4/where-it-runs/)).
+On Hybrid Cloud, your team runs Kubernetes, from patching the nodes to recovering the cluster and its storage after a disaster ([Shared Responsibility](/documentation/shared-responsibility/)). Private Cloud asks the same of your team, so the [Qdrant Beginner Course](/course/beginners/) recommends a Kubernetes mode only when a data requirement calls for one ([Where It Runs](/course/beginners/module-4/where-it-runs/)). [TODO: where Qdrant Cloud's control plane runs, and what teams whose data rules name a region tell their reviewers, pending sign-off]
 
 ## Know What Qdrant Sees and Changes in Your Cluster
 
@@ -66,7 +66,7 @@ Your team adds the nodes, and every database job Qdrant runs depends on somethin
 
 Sources: [Backup and Restore](/documentation/hybrid-cloud/backup-restore/), [Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/), [Premium](/documentation/cloud-premium/).
 
-If you run Argo CD or Flux, manage Qdrant clusters through Terraform or the Cloud API, leave the Operator and Agent to Qdrant's built-in Helm controller, and keep the resources Qdrant manages out of your syncs. Check who the account owner is before go-live, since Qdrant's alert emails go there.
+If you run Argo CD or Flux, manage Qdrant clusters through Terraform or the Cloud API, leave the Operator and Agent to Qdrant's built-in Helm controller, and keep the resources Qdrant manages out of your syncs. Check who the account owner is before go-live, since Qdrant's alert emails go there. When you open a support ticket, attach the support bundle, which collects your environment's metadata and leaves user data and API keys in your cluster ([Troubleshooting](/documentation/hybrid-cloud/troubleshooting/)). [TODO: running the bundle for one cluster in large environments, pending sign-off]
 
 Put a name in your team's column for every row before the first cluster goes live, because any row still waiting for a name is a job that Managed Cloud runs for you.
 
@@ -74,6 +74,7 @@ Put a name in your team's column for every row before the first cluster goes liv
 
 Qdrant stores each node's data on its own volume and keeps a cluster serving through a node restart when the collections have replicas. This checklist covers what a stateful database asks of your cluster:
 
+- **Environments:** [TODO: how many Hybrid environments one Kubernetes cluster can hold, and where dev, staging, and prod go, pending sign-off]
 - **Storage:** a CSI driver with block storage, volume expansion, and snapshots, plus a VolumeSnapshotClass created before the first cluster ([Setup](/documentation/hybrid-cloud/hybrid-cloud-setup/)). Pick each cluster's storage and snapshot classes on purpose, and set IOPS and throughput where your storage supports it.
 - **Headroom:** Hybrid Cloud reserves part of each database pod's CPU and memory for system components ([Resource Reservation](/documentation/hybrid-cloud/configure-scale-upgrade/#resource-reservation)), so plan capacity from the rest, and pick a shard count that's a multiple of your node count so every node carries an even share ([Shard Count](/documentation/capacity-planning/#shard-count)).
 - **Network:** open outbound HTTPS to the hosts in [Network Requirements](/documentation/hybrid-cloud/#network-requirements), through your proxy if you use one, and mirror Qdrant's images and charts for nodes that pull from internal registries. If you change the default network policies, keep the traffic between a cluster's database pods open ([Configure Network Policies](/documentation/hybrid-cloud/networking-logging-monitoring/#configure-network-policies)).
