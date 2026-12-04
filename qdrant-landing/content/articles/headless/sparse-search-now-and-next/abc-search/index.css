@@ -1,0 +1,47 @@
+/* abc-search island. Scoped under .sp-as; controls, frames and tokens come from the shared island styles. */
+.sp-as { display: block; --sp-bg: #ffffff; --c-love: var(--qi-cat-1); --c-qdr: var(--qi-cat-3); --c-we: var(--qi-cat-2); }
+html[data-theme='dark'] .sp-as { --sp-bg: #0b0f19; }
+@media (prefers-color-scheme: dark) { html:not([data-theme='light']) .sp-as { --sp-bg: #0b0f19; } }
+.sp-as .t { font-family:var(--qi-mono);fill:var(--qi-fg);font-size:15px }
+.sp-as .t-m { fill:var(--qi-muted) }
+.sp-as .t-b { font-weight:600 }
+.sp-as .t-s { font-size:14px }
+.sp-as .t-l { font-size:20px;font-weight:600 }
+.sp-as .t-c { text-anchor:middle }
+.sp-as .t-r { text-anchor:end }
+.sp-as .cell rect.base { fill:var(--sp-bg);stroke:var(--qi-border);stroke-width:1.5;transition:stroke .3s }
+.sp-as .cell rect.tint { fill:var(--c);opacity:0;transition:opacity .35s }
+.sp-as .cell.is-done rect.tint { opacity:.18 }
+.sp-as .cell.is-done rect.base { stroke:var(--c) }
+.sp-as .cell.is-now rect.base { stroke:var(--qi-accent);stroke-width:3 }
+.sp-as .cell.is-now rect.tint { opacity:.28 }
+.sp-as .cell.is-check rect.base { stroke:var(--qi-accent);stroke-width:2.5;stroke-dasharray:5 3 }
+.sp-as .cell.is-waste rect.base { stroke:var(--qi-accent);stroke-dasharray:5 3 }
+.sp-as .cell.is-skip { opacity:.4 }
+.sp-as .cell.is-skip rect.base { stroke-dasharray:4 4;stroke:var(--qi-muted) }
+.sp-as .cell.is-dim { opacity:.4 }
+.sp-as .cell .strike { stroke:var(--qi-muted);stroke-width:2;opacity:0 }
+.sp-as .cell.is-skip .strike { opacity:1 }
+.sp-as .c-love { --c:var(--c-love) }
+.sp-as .c-qdr { --c:var(--c-qdr) }
+.sp-as .c-we { --c:var(--c-we) }
+.sp-as .lbl-love { fill:var(--c-love) }
+.sp-as .lbl-qdr { fill:var(--c-qdr) }
+.sp-as .lbl-we { fill:var(--c-we) }
+.sp-as .slot rect { fill:var(--sp-bg);stroke:var(--qi-border);stroke-width:1.5 }
+.sp-as .slot.is-on rect { stroke:var(--qi-fg) }
+.sp-as .arc { fill:none;stroke:var(--qi-accent);stroke-width:3;opacity:0;transition:opacity .4s }
+.sp-as .arc.on { opacity:1 }
+.sp-as .arrowhead { fill:var(--qi-accent) }
+.sp-as .accent { fill:var(--qi-accent) }
+.sp-as .band { fill:none;stroke:var(--qi-accent);stroke-width:2;stroke-dasharray:6 4;opacity:0;transition:opacity .3s }
+.sp-as .band.on { opacity:1 }
+.sp-as .gap { fill:var(--qi-muted);opacity:0;transition:opacity .3s }
+.sp-as .gap.on { opacity:.18 }
+.sp-as .mark { fill:var(--qi-accent);font-family:var(--qi-mono);font-size:13px;font-weight:600;opacity:0;transition:opacity .3s }
+.sp-as .mark.on { opacity:1 }
+.sp-as .bar-bg { fill:var(--sp-bg);stroke:var(--qi-border);stroke-width:1.5 }
+.sp-as .bar { fill:var(--qi-accent);transition:width .4s }
+.sp-as .link { stroke:var(--qi-line);stroke-width:1.5;fill:none }
+.sp-as .t-a { fill:var(--qi-accent) }
+@media (prefers-reduced-motion: reduce) { .sp-as * { transition: none !important; } }
