@@ -101,6 +101,8 @@ Because compute follows usage, Serverless bills for what you use:
 - Writes, by the bytes written and indexed, and the number of requests
 - Stored data
 
+For an overview of Qdrant Cloud plans and tiers, see the [Pricing page](/pricing/).
+
 A search on a warm collection reads from the search worker's cache. A search on a cold collection, or one that needs data the worker hasn't cached, reads from object storage. The two kinds of read are metered separately, and each has its own price.
 
 To see what a single request used, check the `usage.hardware` field of the response. Every read and query response reports the bytes read from the cache, in `remote_io_cached_read`, and from object storage, in `remote_io_non_cached_read`. Write responses report the bytes written and indexed, in `updated_bytes` and `updated_indexed_bytes`. Queries that use inference also report the model tokens they used. The response doesn't include the bytes it returns, and it reports bytes, not what they cost.
