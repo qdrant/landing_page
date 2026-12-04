@@ -19,23 +19,25 @@ QdrantServerlessClient client =
             .withApiKey("<your-api-key>")
             .build());
 
-client
-    .createCollectionAsync(
-        "menu",
-        CollectionConfig.newBuilder()
-            .putDenseVectors(
-                "dense",
-                DenseVectorConfig.newBuilder().setSize(384).setDistance(Distance.COSINE).build())
-            .putPayloadIndexes(
-                "description",
-                text(
-                    TextIndex.newBuilder()
-                        .setTokenizer(Tokenizer.WORD)
-                        .setStopwords(StopwordsSet.newBuilder().addLanguages("english"))
-                        .setScoring(TextScoringParams.newBuilder().setType(TextScoringType.BM25))
-                        .build()))
-            .build())
-    .get();
+if (!client.collectionExistsAsync("menu").get()) {
+    client
+        .createCollectionAsync(
+            "menu",
+            CollectionConfig.newBuilder()
+                .putDenseVectors(
+                    "dense",
+                    DenseVectorConfig.newBuilder().setSize(384).setDistance(Distance.COSINE).build())
+                .putPayloadIndexes(
+                    "description",
+                    text(
+                        TextIndex.newBuilder()
+                            .setTokenizer(Tokenizer.WORD)
+                            .setStopwords(StopwordsSet.newBuilder().addLanguages("english"))
+                            .setScoring(TextScoringParams.newBuilder().setType(TextScoringType.BM25))
+                            .build()))
+                .build())
+        .get();
+}
 
 String model = "sentence-transformers/all-minilm-l6-v2";
 
@@ -133,4 +135,6 @@ results =
 for (ScoredPoint hit : results) {
     System.out.println(hit.getPayloadMap().get("name").getStringValue() + " " + hit.getScore());
 }
+
+client.deleteCollectionAsync("menu").get();
 ```

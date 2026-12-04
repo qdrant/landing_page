@@ -93,7 +93,7 @@ You'll work with a small sample dataset of menu items. For each item, send the d
 
 {{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/" block="ingest" >}}
 
-<aside role="status">New points can take a few seconds to become searchable. If a search in the next steps returns no results, wait a moment and run it again.</aside>
+<aside role="status">New points can take a few seconds to become searchable. If a search in the next steps returns no results, wait a moment and run it again. If you need a write to be searchable as soon as the call returns, set <code>wait=true</code> on the upsert. See <a href="/documentation/serverless/#delayed-update-visibility">Delayed Update Visibility</a>.</aside>
 
 ## 6. Semantic Search
 
@@ -114,6 +114,12 @@ Combine dense vector and BM25 queries using [hybrid search](/documentation/searc
 Run both and fuse the results with [reciprocal rank fusion](/documentation/search/hybrid-queries/#reciprocal-rank-fusion-rrf). Each prefetch retrieves its own candidates, and fusion ranks an item higher the better it places in both lists. The falafel wrap wins because it's the only dish that satisfies the meaning and the keyword at once.
 
 {{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/" block="hybrid-search" >}}
+
+## 9. Delete the Collection (Optional)
+
+If you don't need the collection anymore, you can delete it.
+
+{{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/" block="delete-collection" >}}
 
 ## What's Next
 

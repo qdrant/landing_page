@@ -8,25 +8,28 @@ var client = new QdrantServerlessClient(
     apiKey: "<your-api-key>"
 );
 
-await client.CreateCollectionAsync(
-    collectionName: "menu",
-    config: new Serverless.CollectionConfig
-    {
-        DenseVectors =
+if (!await client.CollectionExistsAsync("menu"))
+{
+    await client.CreateCollectionAsync(
+        collectionName: "menu",
+        config: new Serverless.CollectionConfig
         {
-            ["dense"] = new Serverless.DenseVectorConfig { Size = 384, Distance = Serverless.Distance.Cosine }
-        },
-        PayloadIndexes =
-        {
-            ["description"] = new Serverless.TextIndex
+            DenseVectors =
             {
-                Tokenizer = Serverless.Tokenizer.Word,
-                Stopwords = new Serverless.StopwordsSet { Languages = { "english" } },
-                Scoring = new Serverless.TextScoringParams { Type = Serverless.TextScoringType.Bm25 }
+                ["dense"] = new Serverless.DenseVectorConfig { Size = 384, Distance = Serverless.Distance.Cosine }
+            },
+            PayloadIndexes =
+            {
+                ["description"] = new Serverless.TextIndex
+                {
+                    Tokenizer = Serverless.Tokenizer.Word,
+                    Stopwords = new Serverless.StopwordsSet { Languages = { "english" } },
+                    Scoring = new Serverless.TextScoringParams { Type = Serverless.TextScoringType.Bm25 }
+                }
             }
         }
-    }
-);
+    );
+}
 
 const string model = "sentence-transformers/all-minilm-l6-v2";
 
@@ -116,4 +119,6 @@ foreach (var hit in results)
 {
     Console.WriteLine($"{hit.Payload["name"].StringValue} {hit.Score}");
 }
+
+await client.DeleteCollectionAsync("menu");
 ```

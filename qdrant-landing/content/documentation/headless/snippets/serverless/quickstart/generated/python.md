@@ -17,17 +17,18 @@ client = QdrantServerless(
     api_key="<your-api-key>",
 )
 
-client.create_collection(
-    "menu",
-    dense_vectors={"dense": DenseVectorConfig(size=384, distance=Distance.COSINE)},
-    payload_indexes={
-        "description": TextIndex(
-            tokenizer=TokenizerType.WORD,
-            stopwords=StopwordsSet(languages=[Language.ENGLISH]),
-            scoring=TextScoringParams(type=TextScoringType.BM25),
-        )
-    },
-)
+if not client.collection_exists("menu"):
+    client.create_collection(
+        "menu",
+        dense_vectors={"dense": DenseVectorConfig(size=384, distance=Distance.COSINE)},
+        payload_indexes={
+            "description": TextIndex(
+                tokenizer=TokenizerType.WORD,
+                stopwords=StopwordsSet(languages=[Language.ENGLISH]),
+                scoring=TextScoringParams(type=TextScoringType.BM25),
+            )
+        },
+    )
 
 MODEL = "sentence-transformers/all-minilm-l6-v2"
 
@@ -94,4 +95,6 @@ results = client.query_points(
 
 for hit in results:
     print(hit.payload["name"], hit.score)
+
+client.delete_collection("menu")
 ```
