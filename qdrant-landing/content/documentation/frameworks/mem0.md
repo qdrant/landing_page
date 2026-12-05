@@ -1,8 +1,11 @@
 ---
-title: Mem0
-short_description: "Power Mem0's self-improving memory layer with Qdrant to give chatbots and AI assistants personalized, long-lasting recall of user preferences."
-description: "Configure Mem0 to use Qdrant as its vector store backend, giving LLM applications a self-improving memory layer with personalized, long-term user recall."
+title: Mem0 Agent Memory with Qdrant
+nav_title: Mem0
+short_description: "Use Qdrant as the vector store for Mem0 agent memory."
+description: "Set up Mem0 with Qdrant in Python. Add and search memories by user, and update a memory by ID."
 ---
+
+# Mem0 Agent Memory with Qdrant
 
 ![Mem0 Logo](/documentation/frameworks/mem0/mem0-banner.png)
 

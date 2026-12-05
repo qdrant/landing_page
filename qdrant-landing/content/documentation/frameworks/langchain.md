@@ -1,13 +1,14 @@
 ---
-title: LangChain
-short_description: "Build LangChain apps with Qdrant as the vector store, supporting dense, sparse, and hybrid retrieval for semantic search and RAG."
-description: "Use the LangChain Qdrant integration to power semantic search and RAG with dense, sparse, and hybrid retrieval over your documents and embeddings."
+title: LangChain Vector Store with Qdrant
+nav_title: LangChain
+short_description: "Use Qdrant as a LangChain vector store for dense, sparse, and hybrid search."
+description: "Set up QdrantVectorStore in LangChain, connect an existing Qdrant collection, and run dense, sparse, or hybrid search in Python."
 aliases:
   - ../integrations/langchain/
   - /documentation/overview/integrations/langchain/
 ---
 
-# LangChain
+# LangChain Vector Store with Qdrant {#langchain}
 
 LangChain is a library that makes developing Large Language Model-based applications much easier. It unifies the interfaces
 to different libraries, including major embedding providers and Qdrant. Using LangChain, you can focus on the business value instead of writing the boilerplate.
