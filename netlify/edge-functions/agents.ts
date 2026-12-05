@@ -95,6 +95,8 @@ export const MARKDOWN_PAGES =
 // The page's index.md as a response, or undefined to serve the HTML.
 async function markdownFor(request: Request): Promise<Response | undefined> {
   const url = new URL(request.url);
+  // Edge functions run before redirects: let _redirects send qdrant.com away.
+  if (url.hostname === "qdrant.com") return;
   if (!MARKDOWN_PAGES.test(url.pathname)) return;
   if (!prefersMarkdown(request.headers.get("accept"))) return;
 
