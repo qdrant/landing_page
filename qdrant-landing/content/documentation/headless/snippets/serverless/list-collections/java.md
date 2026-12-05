@@ -1,3 +1,0 @@
-```java
-client.listCollectionsAsync().get();
-```

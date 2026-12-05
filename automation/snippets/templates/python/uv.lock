@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14'",
@@ -2519,8 +2519,8 @@ wheels = [
 
 [[package]]
 name = "qdrant-client"
-version = "1.20.0"
-source = { git = "https://github.com/qdrant/qdrant-client?tag=v1.20.0#bfb4438d1a4ff5a4fd4a1d9e4f4fe81b46d170d3" }
+version = "1.20.1.dev0"
+source = { git = "https://github.com/qdrant/qdrant-client?branch=dev#522b77ed90a905ec6ecb74c5bfc0e2c4fbe9baa0" }
 dependencies = [
     { name = "grpcio" },
     { name = "httpx", extra = ["http2"] },
@@ -2814,7 +2814,7 @@ requires-dist = [
     { name = "ollama", specifier = ">=0.6.3" },
     { name = "openai", specifier = ">=3.35" },
     { name = "pillow", specifier = ">=12.3.0" },
-    { name = "qdrant-client", git = "https://github.com/qdrant/qdrant-client?tag=v1.20.0" },
+    { name = "qdrant-client", git = "https://github.com/qdrant/qdrant-client?branch=dev" },
     { name = "qdrant-edge-py", specifier = "==0.9.0" },
     { name = "requests", specifier = ">=2.32.5" },
     { name = "sie-qdrant", specifier = ">=0.10.1" },

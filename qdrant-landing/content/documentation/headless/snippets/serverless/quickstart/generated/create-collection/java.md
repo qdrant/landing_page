@@ -1,0 +1,21 @@
+```java
+if (!client.collectionExistsAsync("menu").get()) {
+    client
+        .createCollectionAsync(
+            "menu",
+            CollectionConfig.newBuilder()
+                .putDenseVectors(
+                    "dense",
+                    DenseVectorConfig.newBuilder().setSize(384).setDistance(Distance.COSINE).build())
+                .putPayloadIndexes(
+                    "description",
+                    text(
+                        TextIndex.newBuilder()
+                            .setTokenizer(Tokenizer.WORD)
+                            .setStopwords(StopwordsSet.newBuilder().addLanguages("english"))
+                            .setScoring(TextScoringParams.newBuilder().setType(TextScoringType.BM25))
+                            .build()))
+                .build())
+        .get();
+}
+```

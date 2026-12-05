@@ -77,7 +77,7 @@ Install the serverless client.
 
 Using the endpoint URL and API key, connect to your space.
 
-{{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/connect/" >}}
+{{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/" block="connect" >}}
 
 ## 4. Create a Collection
 
@@ -85,27 +85,27 @@ Next, create a collection that supports hybrid search. It has a dense vector wit
 
 The index uses the `word` tokenizer, which splits text on word boundaries, so a search for `tahini` matches a description containing `tahini,` with a comma. It also ignores common English words, such as "a" and "with", that would otherwise match almost every description.
 
-{{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/create-collection/" >}}
+{{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/" block="create-collection" >}}
 
 ## 5. Ingest Data
 
 You'll work with a small sample dataset of menu items. For each item, send the description as a document, along with the model to embed it with. Qdrant generates the dense vector, and the text index picks up the same description from the payload.
 
-{{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/ingest/" >}}
+{{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/" block="ingest" >}}
 
-<aside role="status">New points can take a few seconds to become searchable. If a search in the next steps returns no results, wait a moment and run it again.</aside>
+<aside role="status">New points can take a few seconds to become searchable. If a search in the next steps returns no results, wait a moment and run it again. If you need a write to be searchable as soon as the call returns, set <code>wait=true</code> on the upsert. See <a href="/documentation/serverless/#delayed-update-visibility">Delayed Update Visibility</a>.</aside>
 
 ## 6. Semantic Search
 
 Now you're ready to query the data. A dense vector search matches on meaning. Send the query as a document too, and Qdrant embeds it with the same model. Ask for vegetarian dishes and you get the falafel wrap, the caprese salad, and the garden salad, even though not one of the descriptions contains the word "vegetarian".
 
-{{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/semantic-search/" >}}
+{{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/" block="semantic-search" >}}
 
 ## 7. Search by Keyword
 
 A BM25 search matches on the words themselves. Use the [`text` query](/documentation/search/text-search/full-text-search/#query-a-text-field), and set `using` to the indexed payload field you want to query. A search for `tahini` only returns the falafel wrap, because it's the one description containing that word.
 
-{{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/keyword-search/" >}}
+{{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/" block="keyword-search" >}}
 
 ## 8. Combine Both
 
@@ -113,7 +113,13 @@ Combine dense vector and BM25 queries using [hybrid search](/documentation/searc
 
 Run both and fuse the results with [reciprocal rank fusion](/documentation/search/hybrid-queries/#reciprocal-rank-fusion-rrf). Each prefetch retrieves its own candidates, and fusion ranks an item higher the better it places in both lists. The falafel wrap wins because it's the only dish that satisfies the meaning and the keyword at once.
 
-{{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/hybrid-search/" >}}
+{{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/" block="hybrid-search" >}}
+
+## 9. Delete the Collection (Optional)
+
+If you don't need the collection anymore, you can delete it.
+
+{{< code-snippet path="/documentation/headless/snippets/serverless/quickstart/" block="delete-collection" >}}
 
 ## What's Next
 
