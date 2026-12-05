@@ -1,3 +1,7 @@
+# qdrant.com is a domain alias of this site. First, so no other rule serves it.
+http://qdrant.com/*  https://qdrant.tech/:splat  301!
+https://qdrant.com/*  https://qdrant.tech/:splat  301!
+
 # Historical company and contributor posts moved to the blog
 /articles/geo-polygon-filter-gsoc/*  /blog/geo-polygon-filter-gsoc/:splat  301!
 /articles/geo-polygon-filter-gsoc  /blog/geo-polygon-filter-gsoc/  301!
