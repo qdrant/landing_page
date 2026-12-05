@@ -100,7 +100,7 @@ Both libraries expose an `EdgeShard` type with methods to manage and query data.
 
 Dedicated clusters, Serverless, and Edge share the same query API, but some features and behaviors differ. Check these differences when you move an application from one deployment type to another.
 
-| Feature | Dedicated Clusters | Serverless | Edge |
+| Feature | Dedicated clusters | Serverless | Edge |
 | :--- | :--- | :--- | :--- |
 | Collections | Yes | Yes | No, one Edge Shard per dataset |
 | Collection aliases | Yes | No | No |
@@ -134,7 +134,7 @@ Edge has no `wait` parameter: an update returns once Edge has applied it. If `pr
 
 The client libraries don't all use the same default for `wait`:
 
-| Client | Dedicated Clusters | Serverless |
+| Client | Dedicated clusters | Serverless |
 | :--- | :--- | :--- |
 | Python | `true` | `false` |
 | JavaScript/TypeScript | `true` | - |
