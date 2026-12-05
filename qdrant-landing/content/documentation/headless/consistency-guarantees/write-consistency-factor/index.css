@@ -4,10 +4,10 @@
    result. Same visual language as the concurrent-writes island. */
 
 .qi-wcf {
-  --wcf-write: #6047ff; /* neon-blue-500 */
+  --wcf-write: #544dff; /* neon-blue-500 */
   --wcf-empty: #ffffff;
   --wcf-client: #c2c5ff;
-  --wcf-client-text: #6047ff;
+  --wcf-client-text: #544dff;
 
   display: block;
 }

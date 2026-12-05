@@ -8,7 +8,7 @@
    for configuration 2. */
 
 .qi-oc {
-  --oc-point: #6047ff; /* neon-blue-500: points, as Tenant A in the multitenancy islands */
+  --oc-point: #544dff; /* neon-blue-500: points, as Tenant A in the multitenancy islands */
   --oc-hatch-opacity: 0.45;
   display: block;
 }

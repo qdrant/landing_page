@@ -9,7 +9,7 @@
       <path d="M0 0 L10 5 L0 10 Z" fill="#dc244c"/>
     </marker>
     <marker id="arrow-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#6047ff"/>
+      <path d="M0 0 L10 5 L0 10 Z" fill="#544dff"/>
     </marker>
   </defs>
   <g font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
@@ -37,7 +37,7 @@
     <text x="276" y="256" font-size="12.5" fill="#303547">454</text>
     <text x="262" y="278" font-size="12.5" fill="#656b7f">}</text>
     <path d="M338 212 H350" fill="none" stroke="#656b7f" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <rect x="354" y="194" width="132" height="36" rx="6" fill="none" stroke="#6047ff" stroke-width="1.2"/>
+    <rect x="354" y="194" width="132" height="36" rx="6" fill="none" stroke="#544dff" stroke-width="1.2"/>
     <text x="420" y="216.86" font-size="13.5" text-anchor="middle" fill="#303547">lexical model</text>
     <path d="M486 212 H498" fill="none" stroke="#656b7f" stroke-width="1.5" marker-end="url(#arrow)"/>
     <text x="502" y="146" font-size="12.5" fill="#656b7f">{</text>

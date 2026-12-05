@@ -39,7 +39,7 @@
   <text class="sentence" x="250" y="241">for her research&quot; (EN)</text>
 
   <rect class="card positive" x="800" y="160" width="540" height="120" rx="6"/>
-  <circle cx="838" cy="220" r="13" fill="#6047ff"/>
+  <circle cx="838" cy="220" r="13" fill="#544dff"/>
   <text class="sentence" x="870" y="201">&quot;ganó el premio</text>
   <text class="sentence" x="870" y="241">Nobel&quot; (ES)</text>
 
@@ -49,7 +49,7 @@
   <text class="sentence" x="250" y="681">by the hunters&quot; (EN)</text>
 
   <rect class="card negative" x="800" y="600" width="540" height="120" rx="6"/>
-  <circle cx="838" cy="660" r="13" fill="#6047ff"/>
+  <circle cx="838" cy="660" r="13" fill="#544dff"/>
   <text class="sentence" x="870" y="641">&quot;recompensa por</text>
   <text class="sentence" x="870" y="681">su captura&quot; (ES)</text>
 

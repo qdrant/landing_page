@@ -8,14 +8,14 @@ text { font-family: 'Geist Mono', monospace; font-size: 20px; fill: #303547; }
 .node { fill: #ffffff; stroke: #656b7f; stroke-width: 2; }
 .branch, .flow { fill: none; stroke: #656b7f; stroke-width: 2.4; stroke-linecap: butt; stroke-linejoin: round; }
 .flow { marker-end: url(#arrow); }
-.vector-outline { fill: none; stroke: #6047ff; stroke-width: 1.5; }
-.term-frame { fill: #ffffff; stroke: #6047ff; stroke-width: 2; }
-.term { fill: #e2deff; stroke: #6047ff; stroke-width: 1.5; }
+.vector-outline { fill: none; stroke: #544dff; stroke-width: 1.5; }
+.term-frame { fill: #ffffff; stroke: #544dff; stroke-width: 2; }
+.term { fill: #e2deff; stroke: #544dff; stroke-width: 1.5; }
 .term.active { fill: #00838f; stroke: #00838f; }
 .term-label { fill: #303547; }
 .term-label.active { fill: #ffffff; }
 .hybrid-search { fill: #b2ebf2; stroke: #00838f; stroke-width: 2; }
-.rerank { fill: #e2deff; stroke: #6047ff; stroke-width: 2; }
+.rerank { fill: #e2deff; stroke: #544dff; stroke-width: 2; }
 </style>
 <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
 <path d="M0 0 L10 5 L0 10 Z" fill="#656b7f"/>
@@ -30,7 +30,7 @@ text { font-family: 'Geist Mono', monospace; font-size: 20px; fill: #303547; }
 <text id="dense-label" x="256" y="44" text-anchor="start">Dense Embeddings</text>
 <rect x="256.000" y="60" width="19.772" height="24" fill="#b9afff"/>
 <rect x="275.772" y="60" width="34.151" height="24" fill="#ccc7ff"/>
-<rect x="309.922" y="60" width="55.720" height="24" fill="#6047ff"/>
+<rect x="309.922" y="60" width="55.720" height="24" fill="#544dff"/>
 <rect x="365.642" y="60" width="14.978" height="24" fill="#f0eeff"/>
 <rect x="380.621" y="60" width="16.177" height="24" fill="#b9afff"/>
 <rect x="396.797" y="60" width="43.737" height="24" fill="#ccc7ff"/>
@@ -51,7 +51,7 @@ text { font-family: 'Geist Mono', monospace; font-size: 20px; fill: #303547; }
 <text id="late-label" x="256" y="268" text-anchor="start">Late Interaction Embeddings</text>
 <rect x="256.000" y="284" width="19.772" height="24" fill="#b9afff"/>
 <rect x="275.772" y="284" width="34.151" height="24" fill="#ccc7ff"/>
-<rect x="309.922" y="284" width="55.720" height="24" fill="#6047ff"/>
+<rect x="309.922" y="284" width="55.720" height="24" fill="#544dff"/>
 <rect x="365.642" y="284" width="14.978" height="24" fill="#f0eeff"/>
 <rect x="380.621" y="284" width="16.177" height="24" fill="#b9afff"/>
 <rect x="396.797" y="284" width="43.737" height="24" fill="#ccc7ff"/>
@@ -62,9 +62,9 @@ text { font-family: 'Geist Mono', monospace; font-size: 20px; fill: #303547; }
 <rect x="256.000" y="314" width="19.857" height="24" fill="#b9afff"/>
 <rect x="275.857" y="314" width="17.450" height="24" fill="#ccc7ff"/>
 <rect x="293.307" y="314" width="54.156" height="24" fill="#9d92ff"/>
-<rect x="347.463" y="314" width="18.654" height="24" fill="#6047ff"/>
+<rect x="347.463" y="314" width="18.654" height="24" fill="#544dff"/>
 <rect x="366.117" y="314" width="15.043" height="24" fill="#f0eeff"/>
-<rect x="381.160" y="314" width="16.247" height="24" fill="#6047ff"/>
+<rect x="381.160" y="314" width="16.247" height="24" fill="#544dff"/>
 <rect x="397.407" y="314" width="43.926" height="24" fill="#ccc7ff"/>
 <rect x="441.333" y="314" width="19.255" height="24" fill="#3828a6"/>
 <rect x="476.234" y="314" width="19.857" height="24" fill="#ccc7ff"/>

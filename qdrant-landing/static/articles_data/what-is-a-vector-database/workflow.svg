@@ -9,7 +9,7 @@
       <path d="M0 0 L10 5 L0 10 Z" fill="#dc244c"/>
     </marker>
     <marker id="arrow-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#6047ff"/>
+      <path d="M0 0 L10 5 L0 10 Z" fill="#544dff"/>
     </marker>
   </defs>
   <g font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
@@ -24,11 +24,11 @@
     <circle cx="145" cy="74" r="3" fill="none" stroke="#656b7f" stroke-width="1.5"/>
     <circle cx="157" cy="72" r="3" fill="none" stroke="#656b7f" stroke-width="1.5"/>
     <path d="M110 86 V102" fill="none" stroke="#656b7f" stroke-width="1.5" marker-end="url(#arrow)"/>
-    <circle cx="54" cy="114" r="3" fill="none" stroke="#6047ff" stroke-width="1.5"/>
-    <circle cx="46" cy="122" r="3" fill="none" stroke="#6047ff" stroke-width="1.5"/>
-    <circle cx="62" cy="122" r="3" fill="none" stroke="#6047ff" stroke-width="1.5"/>
-    <circle cx="54" cy="130" r="3" fill="none" stroke="#6047ff" stroke-width="1.5"/>
-    <path d="M54 117 V127 M49 122 H59" fill="none" stroke="#6047ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="54" cy="114" r="3" fill="none" stroke="#544dff" stroke-width="1.5"/>
+    <circle cx="46" cy="122" r="3" fill="none" stroke="#544dff" stroke-width="1.5"/>
+    <circle cx="62" cy="122" r="3" fill="none" stroke="#544dff" stroke-width="1.5"/>
+    <circle cx="54" cy="130" r="3" fill="none" stroke="#544dff" stroke-width="1.5"/>
+    <path d="M54 117 V127 M49 122 H59" fill="none" stroke="#544dff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="72" y="127" font-size="12.5" fill="#303547">Embedding</text>
     <text x="72" y="145" font-size="12.5" fill="#303547">Model</text>
     <path d="M110 152 V168" fill="none" stroke="#656b7f" stroke-width="1.5" marker-end="url(#arrow)"/>
@@ -66,13 +66,13 @@
     <text x="567" y="130" font-size="12.5" text-anchor="middle" fill="#656b7f">Result</text>
     <path d="M526 144 H608" fill="none" stroke="#656b7f" stroke-width="1.5" marker-end="url(#arrow)"/>
     <rect x="612" y="44" width="136" height="178" rx="6" fill="#f0f3fa" stroke="#d3d9eb" stroke-width="1.2"/>
-    <rect x="640" y="62" width="40" height="27" rx="3" fill="none" stroke="#6047ff" stroke-width="2"/>
-    <path d="M660 89 V97 M651 97 H669" fill="none" stroke="#6047ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="690" y="64" width="15" height="27" rx="3" fill="none" stroke="#6047ff" stroke-width="2"/>
+    <rect x="640" y="62" width="40" height="27" rx="3" fill="none" stroke="#544dff" stroke-width="2"/>
+    <path d="M660 89 V97 M651 97 H669" fill="none" stroke="#544dff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="690" y="64" width="15" height="27" rx="3" fill="none" stroke="#544dff" stroke-width="2"/>
     <text x="680" y="128" font-size="12.5" text-anchor="middle" fill="#303547">Application</text>
     <text x="680" y="152" font-size="12.5" text-anchor="middle" fill="#656b7f">(e.g., Search,</text>
     <text x="680" y="172" font-size="12.5" text-anchor="middle" fill="#656b7f">Recommender)</text>
-    <path d="M384 260 V274" stroke="#6047ff" stroke-width="3"/><path d="M376 272 L384 282 L392 272 Z" fill="#6047ff"/>
+    <path d="M384 260 V274" stroke="#544dff" stroke-width="3"/><path d="M376 272 L384 282 L392 272 Z" fill="#544dff"/>
     <rect x="20" y="298" width="128" height="218" rx="6" fill="#f0f3fa" stroke="#d3d9eb" stroke-width="1.2"/>
     <text x="84" y="324" font-size="13.5" text-anchor="middle" fill="#303547">Query</text>
     <text x="84" y="343" font-size="13.5" text-anchor="middle" fill="#303547">Vector</text>
@@ -111,7 +111,7 @@
     <circle cx="240" cy="390" r="4.5" fill="#00838f"/>
     <circle cx="266" cy="406" r="4.5" fill="#03a9f4"/>
     <circle cx="194" cy="426" r="4.5" fill="#dc244c"/>
-    <circle cx="250" cy="426" r="4.5" fill="#6047ff"/>
+    <circle cx="250" cy="426" r="4.5" fill="#544dff"/>
     <circle cx="278" cy="440" r="4.5" fill="#dc244c"/>
     <circle cx="220" cy="470" r="4.5" fill="#656b7f"/>
     <circle cx="234" cy="462" r="4.5" fill="#656b7f"/>
@@ -119,7 +119,7 @@
     <circle cx="342" cy="384" r="4.5" fill="#656b7f"/>
     <circle cx="368" cy="382" r="4.5" fill="#03a9f4"/>
     <circle cx="424" cy="388" r="4.5" fill="#03a9f4"/>
-    <circle cx="416" cy="438" r="4.5" fill="#6047ff"/>
+    <circle cx="416" cy="438" r="4.5" fill="#544dff"/>
     <circle cx="342" cy="482" r="4.5" fill="#dc244c"/>
     <circle cx="426" cy="478" r="4.5" fill="#dc244c"/>
     <circle cx="372" cy="458" r="9" fill="#00838f" opacity="0.2"/>

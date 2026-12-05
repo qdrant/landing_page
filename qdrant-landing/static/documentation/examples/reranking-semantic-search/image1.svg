@@ -102,7 +102,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .heading { font-size: 20px; }
       .frame { fill: #f0f3fa; stroke: #d3d9eb; stroke-width: 2; }
       .node { fill: #ffffff; stroke: #656b7f; stroke-width: 2; }
-      .embedding { stroke: #6047ff; }
+      .embedding { stroke: #544dff; }
       .search { stroke: #dc244c; }
       .rerank { stroke: #00838f; }
       .inset { fill: #f0f3fa; }

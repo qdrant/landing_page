@@ -4,7 +4,7 @@
    hues are constant across themes (design-system palette, see Colors). */
 
 .qi-edge {
-  --edge-ingest: #6047ff; /* neon-blue-500 */
+  --edge-ingest: #544dff; /* neon-blue-500 */
   --edge-query: #00838f; /* cyan-800 */
   --edge-lost: #dc244c; /* amaranth-500 */
   --edge-op: var(--qi-line);

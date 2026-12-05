@@ -103,7 +103,7 @@ colors:
   - id: 1
     name: Neon Blue
     type: HEX
-    code: "6047FF"
+    code: "544DFF"
   - id: 3
     name: Black
     type: HEX

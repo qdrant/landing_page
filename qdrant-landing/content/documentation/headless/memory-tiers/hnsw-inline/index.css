@@ -6,7 +6,7 @@
    pinned and the compressed copy cyan, danger amaranth. */
 
 .qi-mt {
-  --mt-blue: #6047ff; /* neon-blue-500 */
+  --mt-blue: #544dff; /* neon-blue-500 */
   --mt-purple: #9c27b0; /* purple-500 */
   --mt-cyan: #00838f; /* cyan-800 */
   --mt-red: #dc244c; /* amaranth-500 */
@@ -26,7 +26,7 @@
   --mt-red-ink: #9e0d38; /* amaranth-800 */
   --mt-orange-ink: #7a4100;
 
-  --mt-blue-text: #6047ff;
+  --mt-blue-text: #544dff;
   --mt-purple-text: #9c27b0;
   --mt-cyan-text: #00838f;
 

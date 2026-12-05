@@ -11,12 +11,12 @@
 .be-cand { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; fill: #303547; }
 .be-result { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; fill: #656b7f; }
 .be-try.is-hit .be-result { fill: #303547; }
-.be-try.is-hit.is-1 rect { fill: #6047ff; stroke: #6047ff; }
+.be-try.is-hit.is-1 rect { fill: #544dff; stroke: #544dff; }
 .be-try.is-hit.is-2 rect { fill: #9c27b0; stroke: #9c27b0; }
 .be-try.is-hit.is-3 rect { fill: #00838f; stroke: #00838f; }
 .be-try.is-hit.is-4 rect { fill: #dc244c; stroke: #dc244c; }
 .be-try.is-hit .be-cand { fill: #fff; }
-.be-out.is-1 { fill: #6047ff; }
+.be-out.is-1 { fill: #544dff; }
 .be-out.is-2 { fill: #9c27b0; }
 .be-out.is-3 { fill: #00838f; }
 .be-out.is-4 { fill: #dc244c; }

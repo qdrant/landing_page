@@ -20,7 +20,7 @@ const license = readFileSync(
 const colors = {
   "--qi-fg": "#303547",
   "--qi-muted": "#656b7f",
-  "--qi-cat-1": "#6047ff",
+  "--qi-cat-1": "#544dff",
   "--qi-cat-3": "#00838f",
   "--qi-cat-4": "#dc244c",
 };
