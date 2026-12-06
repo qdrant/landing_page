@@ -1,0 +1,24 @@
+```rust
+use qdrant_client::serverless::{
+    Condition, Document, Filter, QdrantServerless, Query, QueryPointsBuilder,
+};
+
+let filter = Filter::must([
+    Condition::matches("author", "Larry Niven".to_string()),
+    Condition::matches("author", "Jerry Pournelle".to_string()),
+]);
+
+client
+    .query(
+        QueryPointsBuilder::new("books")
+            .query(Query::new_nearest(Document::new(
+                "space opera",
+                "sentence-transformers/all-minilm-l6-v2",
+            )))
+            .using("description-dense")
+            .filter(filter)
+            .with_payload(true)
+            .build(),
+    )
+    .await?;
+```
