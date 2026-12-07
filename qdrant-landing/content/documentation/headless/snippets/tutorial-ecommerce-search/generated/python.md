@@ -26,7 +26,7 @@ from fastembed import TextEmbedding
 from huggingface_hub import snapshot_download
 import math
 import numpy as np
-import pyarrow.parquet as pq
+import pyarrow.parquet as pq  # type: ignore[import-untyped]
 
 async def main() -> None:
 
