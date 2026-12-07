@@ -39,6 +39,10 @@ It is a remote server: there is nothing to install or run, and you sign in with 
 
 ## Connect Your Assistant
 
+<aside role="alert">
+    OAuth login is temporarily unavailable, so these steps don't work right now. See the note at the top of this page.
+</aside>
+
 ### Claude Code
 
 ```bash
