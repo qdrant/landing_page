@@ -149,7 +149,7 @@ Every pattern trades something. Each cost has a unit you can price from your own
 | Any of them, moved into the query | Extra engines and merge code leave the query path | A saving: each engine's monthly license and hosting bill, plus engineer hours per month × loaded hourly rate. |
 | Any of them, wherever your security team approves | [Qdrant Cloud](/documentation/cloud/getting-started/) with role-based access control, [Hybrid Cloud](/documentation/hybrid-cloud/) in your own Kubernetes cluster, or [Private Cloud](/documentation/private-cloud/), fully air-gapped in your own Kubernetes cluster | Qdrant Cloud is [SOC 2 Type 2 and HIPAA](/blog/soc-2-type-ii-hipaa/) certified, with HIPAA on the Standard and Premium tiers and reports in the Trust Center. Hybrid and Private Cloud run on your own infrastructure. Price it as the Cloud tier your compliance review requires. |
 
-Lead with rescoring when storage allows it. Use fusion when the budget is leanest.
+Lead with rescoring when storage allows it. Use fusion when the budget is leanest. [Reranking in Qdrant](/articles/reranking-in-qdrant/) measures what late interaction rescoring, MUVERA, and cross-encoders add in quality, latency, and storage on five public datasets.
 
 Find your trade by experiment. Plan three to five days (a coding agent can run the loop for you). The [search-tuning guides](/documentation/search-tuning/how-to-tune-hybrid-search/) walk through each step.
 
