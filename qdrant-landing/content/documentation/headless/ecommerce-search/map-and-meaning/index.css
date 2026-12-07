@@ -1,0 +1,463 @@
+/* map-and-meaning island of the e-commerce search tutorial. Scoped under .ecm.
+   The colors are the --im-* tokens of the immersive layout, so both themes work. */
+
+.ecm {
+  display: block;
+  text-align: left;
+}
+
+.ecm [hidden] {
+  display: none;
+}
+
+.ecm .ecm-lab {
+  border: 1px solid var(--im-line);
+  background: color-mix(in srgb, var(--im-bg) 82%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--im-fg);
+}
+
+.ecm .ecm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 40px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--im-line);
+}
+
+.ecm .ecm-grp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ecm .ecm-grow {
+  flex: 1 1 280px;
+}
+
+.ecm .ecm-label {
+  font: 400 12px/1 var(--im-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--im-dim);
+}
+
+.ecm .ecm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--im-line-2);
+  border-radius: 8px;
+  background: var(--im-surface-2);
+}
+
+.ecm .ecm-chip {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--im-muted);
+  font: 500 14px/1 var(--im-font);
+  cursor: pointer;
+}
+
+.ecm .ecm-chip:hover {
+  color: var(--im-fg);
+}
+
+.ecm .ecm-chip[aria-pressed='true'] {
+  background: var(--im-surface-4);
+  color: var(--im-fg);
+}
+
+.ecm .ecm-chip:focus-visible,
+.ecm input[type='range']:focus-visible,
+.ecm .ecm-svg--map:focus-visible {
+  outline: 2px solid var(--im-violet);
+  outline-offset: 2px;
+}
+
+.ecm .ecm-radius-val {
+  min-width: 4.5em;
+  font: 500 18px/1 var(--im-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.ecm input[type='range'] {
+  flex: 1;
+  min-width: 120px;
+  accent-color: var(--im-violet);
+}
+
+.ecm .ecm-panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.ecm .ecm-pane {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+  padding: 24px;
+}
+
+.ecm .ecm-panes .ecm-pane + .ecm-pane {
+  border-left: 1px solid var(--im-line);
+}
+
+.ecm .ecm-pane-head,
+.ecm .ecm-list-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.ecm .ecm-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ecm .ecm-sub {
+  font-size: 14px;
+  color: var(--im-muted);
+}
+
+.ecm .ecm-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  border: 1px solid var(--im-line);
+  border-radius: 8px;
+  background: var(--im-surface);
+}
+
+.ecm .ecm-svg--map {
+  cursor: grab;
+  touch-action: none;
+  aspect-ratio: 24 / 42;
+}
+
+.ecm .ecm-svg--map.is-drag {
+  cursor: grabbing;
+}
+
+.ecm .ecm-svg--meaning {
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+}
+
+/* Pickup points on the map: gray until they hold an eligible product. */
+.ecm .ecm-hub {
+  fill: var(--im-faint);
+  opacity: 0.6;
+}
+
+.ecm .ecm-hub.is-on {
+  fill: var(--im-fg);
+  opacity: 0.9;
+}
+
+.ecm .ecm-hub-text {
+  font: 600 1.35px var(--im-mono);
+  fill: var(--im-bg);
+  pointer-events: none;
+}
+
+/* Product dots in the meaning view: gray until eligible, then the WANDS label color. */
+.ecm .ecm-pt {
+  fill: var(--im-faint);
+  opacity: 0.55;
+}
+
+.ecm .ecm-pt.is-on {
+  opacity: 1;
+}
+
+.ecm .ecm-pt.l0.is-on {
+  fill: var(--im-red);
+}
+
+.ecm .ecm-pt.l1.is-on {
+  fill: var(--im-orange);
+}
+
+.ecm .ecm-pt.l2.is-on {
+  fill: var(--im-teal);
+}
+
+.ecm .ecm-circle {
+  fill: var(--im-violet-soft);
+  stroke: var(--im-violet);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+.ecm .ecm-pin-halo {
+  fill: var(--im-violet);
+  opacity: 0.25;
+}
+
+.ecm .ecm-pin-core {
+  fill: var(--im-violet);
+  stroke: var(--im-bg);
+  stroke-width: 0.25;
+}
+
+.ecm .ecm-ring-line {
+  fill: none;
+  stroke: var(--im-line-2);
+  stroke-width: 0.25;
+}
+
+.ecm .ecm-ring-text {
+  font: 400 2.8px var(--im-mono);
+  fill: var(--im-dim);
+}
+
+.ecm .ecm-top {
+  fill: none;
+  stroke: var(--im-fg);
+  stroke-width: 0.45;
+}
+
+.ecm .ecm-query-core {
+  fill: var(--im-violet);
+  stroke: var(--im-bg);
+  stroke-width: 0.4;
+}
+
+.ecm .ecm-query-text {
+  font: 500 3.4px var(--im-font);
+  fill: var(--im-fg);
+  paint-order: stroke;
+  stroke: var(--im-surface);
+  stroke-width: 1px;
+}
+
+.ecm .ecm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 0 24px 20px;
+  font-size: 14px;
+  color: var(--im-muted);
+}
+
+.ecm .ecm-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ecm .ecm-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.ecm .ecm-dot--off {
+  background: var(--im-faint);
+  opacity: 0.55;
+}
+
+.ecm .ecm-ring {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--im-fg);
+  border-radius: 50%;
+}
+
+.ecm .ecm-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px;
+  padding: 24px;
+  border-top: 1px solid var(--im-line);
+}
+
+.ecm .ecm-stats {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.ecm .ecm-stat-v {
+  font: 500 28px/1.1 var(--im-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.ecm .ecm-stat-k {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--im-muted);
+}
+
+.ecm .ecm-list-wrap {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+.ecm .ecm-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--im-line);
+  border-radius: 8px;
+}
+
+.ecm .ecm-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  font-size: 14px;
+}
+
+.ecm .ecm-row + .ecm-row,
+.ecm .ecm-empty {
+  border-top: 1px solid var(--im-line);
+}
+
+.ecm .ecm-empty {
+  padding: 16px;
+  color: var(--im-muted);
+  font-size: 14px;
+}
+
+.ecm .ecm-rank {
+  font: 500 14px/1 var(--im-mono);
+  color: var(--im-dim);
+}
+
+.ecm .ecm-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ecm .ecm-badge {
+  flex: none;
+}
+
+.ecm .ecm-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ecm .ecm-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font: 500 12px/1 var(--im-mono);
+  color: var(--im-bg);
+}
+
+.ecm .ecm-badge.l0 {
+  background: var(--im-red);
+  color: #fff;
+}
+
+.ecm .ecm-badge.l1 {
+  background: var(--im-orange);
+}
+
+.ecm .ecm-badge.l2 {
+  background: var(--im-teal);
+}
+
+.ecm .ecm-nums {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.ecm .ecm-num {
+  font: 400 14px/1 var(--im-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ecm .ecm-num--dim {
+  min-width: 4.5em;
+  text-align: right;
+  color: var(--im-muted);
+}
+
+.ecm .ecm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .ecm .ecm-panes,
+  .ecm .ecm-foot {
+    grid-template-columns: 1fr;
+  }
+
+  .ecm .ecm-panes .ecm-pane + .ecm-pane {
+    border-top: 1px solid var(--im-line);
+    border-left: 0;
+  }
+
+  .ecm .ecm-svg--map {
+    max-width: 360px;
+    margin-inline: auto;
+  }
+
+  .ecm .ecm-svg--meaning {
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 575px) {
+  .ecm .ecm-bar,
+  .ecm .ecm-pane,
+  .ecm .ecm-foot {
+    padding: 16px;
+  }
+
+  .ecm .ecm-legend {
+    padding: 0 16px 16px;
+  }
+
+  .ecm .ecm-row {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+  }
+
+  .ecm .ecm-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .ecm .ecm-nums {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .ecm .ecm-num--dim {
+    min-width: 0;
+  }
+}
