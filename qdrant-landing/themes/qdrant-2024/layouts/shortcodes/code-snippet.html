@@ -61,9 +61,9 @@
 
 <!-- Canonical deployment type order — edit here to add or reorder types -->
 {{ $deploymentTypes := slice
-  (dict "dir" "_server"     "label" "Qdrant Server")
+  (dict "dir" "_server"     "label" "Dedicated Clusters")
   (dict "dir" "_edge"       "label" "Qdrant Edge")
-  (dict "dir" "_serverless" "label" "Qdrant Serverless")
+  (dict "dir" "_serverless" "label" "Serverless")
 }}
 
 {{ $basePath := printf "content/%s" $path }}
