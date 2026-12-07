@@ -1,5 +1,6 @@
 ---
 title: "Question Answering with LangChain and Qdrant"
+nav_title: "Q&A with LangChain"
 short_description: "Build a retrieval-augmented question answering pipeline with LangChain, FastEmbed, Qdrant, and a chat model."
 description: "Tutorial: combine LangChain, a chat model like Claude or GPT, FastEmbed, and Qdrant to build a retrieval-augmented question answering pipeline in a few lines of code."
 social_preview_image: /articles_data/langchain-integration/preview/social_preview.jpg

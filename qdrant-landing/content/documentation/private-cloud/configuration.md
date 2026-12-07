@@ -24,6 +24,7 @@ Most installations change only a few values. These are the settings that most of
 | Network policies | `operator.settings.features.clusterManagement.qdrant.networkPolicies` | [Network Policies](/documentation/private-cloud/security-exposure/#network-policies) |
 | Ingress provider | `operator.settings.features.clusterManagement.ingress` | [Ingress](/documentation/private-cloud/security-exposure/#ingress) |
 | Backups | `operator.settings.features.backupManagement` | [Backups](/documentation/private-cloud/backups/) |
+| Moving snapshots to object storage | `operator.settings.features.clusterManagement.snapshotMigration` | [Move Existing Snapshots](/documentation/private-cloud/qdrant-cluster-management/#move-existing-snapshots) |
 | Log levels and Prometheus scraping | `operator.settings.logLevel`, `qdrant-cluster-exporter.config.logLevel`, and the `serviceMonitor` values of both | [Logging & Monitoring](/documentation/private-cloud/logging-monitoring/) |
 | Shard rebalancing and the cluster manager | `operator.settings.features.clusterManagement.clusterManager`, `qdrant-cluster-manager` | [Automatic Shard Rebalancing](/documentation/private-cloud/qdrant-cluster-management/#automatic-shard-rebalancing) |
 
@@ -337,6 +338,37 @@ operator:
           # Whether the operator may start a disk scale-down when the desired storage is smaller than an existing database volume.
           # Default is false.
           enable: false
+        snapshotMigration:
+          # Whether or not snapshot migration is enabled. It also turns on the carry-over of a
+          # replaced peer's snapshots when either peer keeps them in object storage.
+          # Default is false.
+          enable: false
+          # How long to keep an old snapshot PVC after every snapshot on it is copied and verified.
+          # Default is no retention: the PVC is deleted as soon as the copy is verified.
+          #pvcRetention: 0s
+          # The migration Jobs run the operator's own image.
+          # The pull secret for it, in the namespace of the cluster.
+          # Default is the pull secret of the Qdrant image.
+          #imagePullSecretName:
+          # Whether the copy and carry-over Jobs serve the Go profiles at
+          # 127.0.0.1:6060/debug/pprof/.
+          # Reach them with kubectl port-forward to profile a slow copy.
+          # Default is false.
+          pprof: false
+          # Requests and limits of the copy and carry-over Jobs, merged one resource at a time
+          # over the defaults. Set a CPU limit where a ResourceQuota requires one, and keep the
+          # limit-to-request ratio within the namespace's LimitRange.
+          # Default: the copy Jobs request 100m CPU and 128Mi memory, the carry-over Jobs 50m and
+          # 64Mi, with no CPU limit. The memory limit is a quarter of a Qdrant node's memory,
+          # between 128Mi and 512Mi. An upload splits files into chunks of an eighth of the memory
+          # limit, so a configured limit also sets the chunk size.
+          #resources:
+          #  requests:
+          #    cpu: 100m
+          #    memory: 512Mi
+          #  limits:
+          #    cpu: "1"
+          #    memory: 1Gi
       # BackupManagementConfig contains the settings for backup management
       backupManagement:
         # Whether or not the backup features are enabled.

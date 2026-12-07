@@ -12,7 +12,7 @@ use qdrant_client::Qdrant;
 client
     .create_collection(
         CreateCollectionBuilder::new(new_collection)
-            .vectors_config(VectorParamsBuilder::new(512, Distance::Cosine)), // Size of the new embedding vectors
+            .vectors_config(VectorParamsBuilder::new(1024, Distance::Cosine)), // Size of the new embedding vectors
     )
     .await?;
 
@@ -132,7 +132,7 @@ client
         CreateVectorNameRequestBuilder::new(
             collection,
             new_vector,
-            DenseVectorCreationConfigBuilder::new(512, Distance::Cosine), // Size of the new embedding vectors
+            DenseVectorCreationConfigBuilder::new(1024, Distance::Cosine), // Size of the new embedding vectors
         ),
     )
     .await?;
