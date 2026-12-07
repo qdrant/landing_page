@@ -93,7 +93,7 @@ or record-oriented equivalent:
 
 {{< code-snippet path="/documentation/headless/snippets/insert-points/list-of-points-simple/" >}}
 
-### Python Client Optimizations
+### Python Client Optimizations {products="!serverless"}
 
 The Python client has additional features for loading points, which include:
 
@@ -168,7 +168,7 @@ In this case, it means that points with the same id will be overwritten when re-
 Idempotence property is useful if you use, for example, a message queue that doesn't provide an exactly-once guarantee.
 Even with such a system, Qdrant ensures data consistency.
 
-### Update Mode {products="clusters[1.17.0],!serverless"}
+### Update Mode {version="1.17.0"}
 
 By default, an upsert operation inserts a point if it does not exist, or updates it if it does. To change this behavior, use the `update_mode` parameter:
 
