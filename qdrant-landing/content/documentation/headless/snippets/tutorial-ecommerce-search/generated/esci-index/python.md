@@ -1,0 +1,39 @@
+```python
+ESCI_COLLECTION = "esci_pickup"
+if await client.collection_exists(ESCI_COLLECTION):
+    await client.delete_collection(ESCI_COLLECTION)
+await client.create_collection(
+    collection_name=ESCI_COLLECTION,
+    vectors_config=models.VectorParams(
+        size=esci_vectors.shape[1], distance=models.Distance.COSINE
+    ),
+)
+for field, schema in [
+    ("in_stock", models.PayloadSchemaType.BOOL),
+    ("pickup_location", models.PayloadSchemaType.GEO),
+]:
+    await client.create_payload_index(
+        ESCI_COLLECTION, field, field_schema=schema, wait=True
+    )
+
+BATCH = 1000
+for start in range(0, len(esci_payloads), BATCH):
+    stop = start + BATCH
+    await client.upsert(
+        collection_name=ESCI_COLLECTION,
+        points=models.Batch(
+            ids=list(range(start, min(stop, len(esci_payloads)))),
+            vectors=esci_vectors[start:stop].tolist(),
+            payloads=esci_payloads[start:stop],
+        ),
+        wait=True,
+    )
+while (
+    await client.get_collection(ESCI_COLLECTION)
+).status != models.CollectionStatus.GREEN:
+    await asyncio.sleep(1)
+info = await client.get_collection(ESCI_COLLECTION)
+print(
+    f"Indexed {info.points_count} points; indexed payload fields: {sorted(info.payload_schema)}"
+)
+```

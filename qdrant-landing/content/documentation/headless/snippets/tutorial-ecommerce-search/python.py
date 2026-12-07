@@ -2,7 +2,7 @@
 #
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["qdrant-client==1.20.0", "fastembed==0.8.0", "pandas==2.3.3", "huggingface-hub==1.33.0", "httpx==0.28.1", "ipython>=8"]
+# dependencies = ["qdrant-client==1.20.0", "fastembed==0.8.0", "pandas==2.3.3", "huggingface-hub==1.33.0", "httpx==0.28.1", "pyarrow>=17", "numpy>=2", "ipython>=8"]
 # ///
 
 # Query blocks mirror the companion ecommerce-search notebook.
@@ -24,6 +24,8 @@ import pandas as pd  # type: ignore[import-untyped]
 from fastembed import TextEmbedding
 from huggingface_hub import snapshot_download
 import math
+import numpy as np
+import pyarrow.parquet as pq
 
 
 async def main() -> None:
@@ -606,6 +608,250 @@ async def main() -> None:
         )
     )
     # @block-end tuning-exercise
+
+    # @hide-start
+    ESCI_URL = "https://huggingface.co/buckets/itsclelia/esci-products-embeddings/resolve/esci/slice-000.parquet"
+    ESCI_SHA256 = "3d1ee36ab1488f1f03d0a4b5e2ebc8d128ad8048cb37d1c52e14f2fee932422e"
+    esci_path = runtime_dir / "esci-slice-000.parquet"
+    digest = hashlib.sha256()
+    async with (
+        httpx.AsyncClient(follow_redirects=True, timeout=600) as http,
+        http.stream("GET", ESCI_URL) as response,
+    ):
+        response.raise_for_status()
+        with esci_path.open("wb") as output:
+            async for chunk in response.aiter_bytes(1 << 20):
+                digest.update(chunk)
+                output.write(chunk)
+    assert digest.hexdigest() == ESCI_SHA256
+
+    esci = pq.read_table(
+        esci_path,
+        columns=[
+            "asin",
+            "title",
+            "brand",
+            "category",
+            "price",
+            "average_rating",
+            "stock",
+            "pop_norm",
+            "dense",
+        ],
+    ).to_pandas()
+    esci_vectors = np.stack(esci.pop("dense").to_numpy())
+
+    def simulate_location(asin: str) -> dict[str, float] | None:
+        bits = int(hashlib.sha256(asin.encode()).hexdigest()[:12], 16)
+        if bits % 37 == 0:
+            return None
+        hub = PICKUP_LOCATIONS[bits % len(PICKUP_LOCATIONS)]
+        return {
+            "lat": round(hub["lat"] + ((bits >> 8) % 1000 / 1000 - 0.5) * 0.08, 5),
+            "lon": round(hub["lon"] + ((bits >> 20) % 1000 / 1000 - 0.5) * 0.12, 5),
+        }
+
+    esci_payloads = []
+    for row in esci.to_dict(orient="records"):
+        payload = {
+            "asin": row["asin"],
+            "title": row["title"],
+            "brand": row["brand"],
+            "category": row["category"],
+            "price": row["price"],
+            "average_rating": row["average_rating"],
+            "pop_norm": row["pop_norm"],
+            "in_stock": row["stock"] > 0,
+        }
+        location = simulate_location(row["asin"])
+        if location:
+            payload["pickup_location"] = location
+        esci_payloads.append(payload)
+
+    esci_encoder = TextEmbedding("sentence-transformers/all-MiniLM-L6-v2", threads=2)
+    sample = esci.head(5)
+    recomputed = np.array(
+        list(
+            esci_encoder.passage_embed(
+                f"{t}. {c}" for t, c in zip(sample["title"], sample["category"])
+            )
+        )
+    )
+    agreement = (recomputed * esci_vectors[:5]).sum(axis=1)
+    assert agreement.min() > 0.999, agreement
+    print(
+        f"{len(esci)} products, {esci_vectors.shape[1]} dimensions; encoder agreement {agreement.min():.4f}"
+    )
+    print(f"In stock: {(esci['stock'] > 0).mean():.1%}")
+    # @hide-end
+
+    # @block-start esci-index
+    ESCI_COLLECTION = "esci_pickup"
+    if await client.collection_exists(ESCI_COLLECTION):
+        await client.delete_collection(ESCI_COLLECTION)
+    await client.create_collection(
+        collection_name=ESCI_COLLECTION,
+        vectors_config=models.VectorParams(
+            size=esci_vectors.shape[1], distance=models.Distance.COSINE
+        ),
+    )
+    for field, schema in [
+        ("in_stock", models.PayloadSchemaType.BOOL),
+        ("pickup_location", models.PayloadSchemaType.GEO),
+    ]:
+        await client.create_payload_index(
+            ESCI_COLLECTION, field, field_schema=schema, wait=True
+        )
+
+    BATCH = 1000
+    for start in range(0, len(esci_payloads), BATCH):
+        stop = start + BATCH
+        await client.upsert(
+            collection_name=ESCI_COLLECTION,
+            points=models.Batch(
+                ids=list(range(start, min(stop, len(esci_payloads)))),
+                vectors=esci_vectors[start:stop].tolist(),
+                payloads=esci_payloads[start:stop],
+            ),
+            wait=True,
+        )
+    while (
+        await client.get_collection(ESCI_COLLECTION)
+    ).status != models.CollectionStatus.GREEN:
+        await asyncio.sleep(1)
+    info = await client.get_collection(ESCI_COLLECTION)
+    print(
+        f"Indexed {info.points_count} points; indexed payload fields: {sorted(info.payload_schema)}"
+    )
+    # @block-end esci-index
+
+    # @block-start esci-filter
+    ESCI_QUERY = "waterproof hiking jacket for men"
+    esci_query_vector = next(iter(esci_encoder.query_embed(ESCI_QUERY))).tolist()
+
+    FAR_AWAY = models.GeoPoint(lat=50.0647, lon=19.9450)
+    rows = []
+    for label, origin, radius in [
+        ("Warsaw center, 2 km", SHOPPER_LOCATION, 2_000.0),
+        ("Warsaw center, 15 km", SHOPPER_LOCATION, 15_000.0),
+        ("Warsaw center, 60 km", SHOPPER_LOCATION, 60_000.0),
+        ("Krakow, 15 km", FAR_AWAY, 15_000.0),
+    ]:
+        in_circle = models.Filter(
+            must=[
+                models.FieldCondition(
+                    key="in_stock", match=models.MatchValue(value=True)
+                ),
+                models.FieldCondition(
+                    key="pickup_location",
+                    geo_radius=models.GeoRadius(center=origin, radius=radius),
+                ),
+            ]
+        )
+        count = (
+            await client.count(ESCI_COLLECTION, count_filter=in_circle, exact=True)
+        ).count
+        rows.append({"filter": label, "eligible_products": count})
+    print(pd.DataFrame(rows))
+
+    esci_filter = make_eligibility_filter(SHOPPER_LOCATION)
+    approximate = (
+        await client.query_points(
+            collection_name=ESCI_COLLECTION,
+            query=esci_query_vector,
+            query_filter=esci_filter,
+            limit=10,
+            with_payload=True,
+        )
+    ).points
+    exact = (
+        await client.query_points(
+            collection_name=ESCI_COLLECTION,
+            query=esci_query_vector,
+            query_filter=esci_filter,
+            search_params=EXACT,
+            limit=10,
+        )
+    ).points
+    overlap = len({p.id for p in approximate} & {p.id for p in exact})
+    print(f"Filtered HNSW vs exact top-10 overlap: {overlap}/10")
+    print(
+        pd.DataFrame(
+            {
+                "title": [
+                    str((p.payload or {})["title"])[:70] for p in approximate[:5]
+                ],
+                "similarity": [p.score for p in approximate[:5]],
+                "pop_norm": [(p.payload or {})["pop_norm"] for p in approximate[:5]],
+                "distance_km": [
+                    distance_m(SHOPPER_LOCATION, (p.payload or {})["pickup_location"])
+                    / 1000
+                    for p in approximate[:5]
+                ],
+            }
+        ).round(4)
+    )
+    # @block-end esci-filter
+
+    # @block-start esci-boost
+    ESCI_POP_WEIGHT = 0.10
+    ESCI_GEO_WEIGHT = 0.05
+    ESCI_CANDIDATES = 500
+    esci_proximity = make_proximity(SHOPPER_LOCATION)
+
+    plain = (
+        await client.query_points(
+            collection_name=ESCI_COLLECTION,
+            query=esci_query_vector,
+            query_filter=esci_filter,
+            limit=ESCI_CANDIDATES,
+        )
+    ).points
+    similarity = {p.id: p.score for p in plain}
+    boosted = (
+        await client.query_points(
+            collection_name=ESCI_COLLECTION,
+            prefetch=models.Prefetch(
+                query=esci_query_vector, filter=esci_filter, limit=ESCI_CANDIDATES
+            ),
+            query=models.FormulaQuery(
+                formula=models.SumExpression(
+                    sum=[
+                        "$score",
+                        models.MultExpression(mult=[ESCI_POP_WEIGHT, "pop_norm"]),
+                        models.MultExpression(mult=[ESCI_GEO_WEIGHT, esci_proximity]),
+                    ]
+                )
+            ),
+            limit=TOP_K,
+            with_payload=True,
+        )
+    ).points
+
+    plain_rank = {p.id: rank for rank, p in enumerate(plain, start=1)}
+    rows = []
+    for point in boosted:
+        payload = point.payload or {}
+        distance = distance_m(SHOPPER_LOCATION, payload["pickup_location"])
+        pop_bonus = ESCI_POP_WEIGHT * payload["pop_norm"]
+        geo_bonus = ESCI_GEO_WEIGHT * math.exp(
+            math.log(0.5) * (distance / DISTANCE_SCALE_M) ** 2
+        )
+        assert math.isclose(
+            similarity[point.id] + pop_bonus + geo_bonus, point.score, abs_tol=2e-5
+        )
+        rows.append(
+            {
+                "title": str(payload["title"])[:55],
+                "similarity": similarity[point.id],
+                "popularity_bonus": pop_bonus,
+                "proximity_bonus": geo_bonus,
+                "final_score": point.score,
+                "rank_before": plain_rank[point.id],
+            }
+        )
+    print(pd.DataFrame(rows).round(4))
+    # @block-end esci-boost
 
     # @hide-start
     await client.close()
