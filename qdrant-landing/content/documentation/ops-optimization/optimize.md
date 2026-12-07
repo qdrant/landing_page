@@ -74,6 +74,8 @@ Increase the `ef` and `m` parameters of the HNSW index to improve precision, eve
 ...
 ```
 
+As of 1.21.0, you can also raise `indexing_effort` instead of setting `ef_construct` yourself. `indexing_effort` applies to every graph builder, while `ef_construct` applies only to HNSW insertion. Refer to [Indexing Effort](/documentation/manage-data/indexing/#indexing-effort).
+
 **Note:** The speed of this setup depends on the disk’s IOPS (Input/Output Operations Per Second).</br>
 You can use [fio](https://gist.github.com/superboum/aaa45d305700a7873a8ebbab1abddf2b) to measure disk IOPS.
 

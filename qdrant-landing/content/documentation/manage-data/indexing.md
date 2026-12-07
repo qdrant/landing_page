@@ -217,6 +217,9 @@ A full-text index makes the words in string payload fields searchable. You can u
 
 The index configuration controls how text is processed: how it's tokenized (split into searchable _tokens_), whether matching is case-insensitive, and whether stemming or stopwords are applied.
 
+As of v1.20.1, Qdrant truncates tokens to 1024 characters at both indexing and query time. A lower `max_token_len` still drops longer tokens.
+Existing tokens exceeding 1024 characters stop matching until their segments are re-indexed.
+
 To create a full-text index for a field, create a payload index of type `text`. For example:
 
 {{< code-snippet path="/documentation/headless/snippets/create-payload-index/simple-full-text/" >}}
@@ -365,7 +368,10 @@ storage:
     m: 16
     # Number of neighbours to consider during the index building.
     # Larger the value - more accurate the search, more time required to build index.
-    ef_construct: 100
+    # If unset, derived from `indexing_effort`: 64 for `low`, 100 for `medium` (the default),
+    # 200 for `high`, 400 for `xhigh`.
+    # Setting it here makes it explicit for every new collection, so that `indexing_effort` no longer changes it.
+    # ef_construct: 100
     # Minimal size threshold (in KiloBytes) below which full-scan is preferred over HNSW search.
     # This measures the total size of vectors being queried against.
     # When the maximum estimated amount of points that a condition satisfies is smaller than
@@ -387,6 +393,26 @@ Second, it is one of the most accurate and fastest algorithms, according to [pub
 The HNSW parameters can also be configured on a collection and named vector
 level by setting [`hnsw_config`](/documentation/manage-data/indexing/#vector-index) to fine-tune search
 performance.
+
+### Indexing Effort {version="1.21.0"}
+
+The `indexing_effort` parameter of the HNSW configuration sets how much work Qdrant spends building the graph: `low`, `medium` (default), `high`, or `xhigh`. A higher effort makes search more accurate and index building slower. It sets the default `ef_construct` to 64, 100, 200, or 400 respectively. An `ef_construct` you set explicitly always takes precedence. This applies when Qdrant builds the graph with HNSW insertion. With [PiPNN](#indexing-algorithm-and-pipnn), `indexing_effort` selects matching PiPNN parameters.
+
+{{< code-snippet path="/documentation/headless/snippets/update-collection/set-indexing-effort/" >}}
+
+Changing `indexing_effort` triggers an HNSW rebuild, unless the resulting configuration is the same as the current one.
+
+### Indexing Algorithm and PiPNN {version="1.21.0"}
+
+The `indexing_algorithm` parameter of the HNSW configuration selects how Qdrant builds the main graph of a segment: `auto` (default) or `hnsw`.
+
+The alternative to HNSW insertion is PiPNN (Pick-in-Partitions Nearest Neighbors), a graph construction method that builds the links of the graph without searching it. HNSW insertion searches the partly built graph for every point it inserts. PiPNN instead splits the points into small overlapping groups, finds the nearest neighbors of each point inside its groups, and prunes the candidate links to the degree limit. Refer to the [PiPNN paper](https://arxiv.org/abs/2602.21247) for details.
+
+With `auto`, Qdrant builds the graph with PiPNN where it applies, and with HNSW insertion everywhere else. PiPNN applies to segments of 30,000 or more points that are built from scratch, for vectors that support it, when the build doesn't use a GPU. Healing an existing graph always uses HNSW insertion. Set `indexing_algorithm` to `hnsw` to always build with HNSW insertion, on a collection or on a named vector.
+
+PiPNN ignores `ef_construct` and follows `indexing_effort` and `m`. Operators can turn PiPNN off for a whole node with the `pipnn_graph_building` feature flag, in which case both algorithms build with HNSW insertion.
+
+Nothing is rebuilt when you upgrade. Existing collections move to PiPNN gradually, as their segments are rebuilt from scratch.
 
 ### Filterable HNSW Index
 
@@ -442,6 +468,8 @@ Next, update the collection with the value of `ef_construct` incremented by `1`:
 {{< code-snippet path="/documentation/headless/snippets/update-collection/increment-ef-construct/" block="update-collection" >}}
 
 Don’t immediately revert the value of `ef_construct` to its original value. Keep it set to the new value.
+
+As of 1.21.0, Qdrant builds large segments with [PiPNN](#indexing-algorithm-and-pipnn) by default, which ignores `ef_construct`, so a changed `ef_construct` no longer changes the rebuilt graph of a large segment.
 
 ## Sparse Vector Index {version="1.7.0"}
 
