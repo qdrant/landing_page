@@ -5,9 +5,9 @@
        in canonical order; empty when the snippet has no deployment variants.
        Keep in sync with themes/qdrant-2024/layouts/shortcodes/code-snippet.html. */ -}}
 {{- $deploymentTypes := slice
-  (dict "dir" "_server"     "label" "Qdrant Server")
+  (dict "dir" "_server"     "label" "Dedicated Clusters")
   (dict "dir" "_edge"       "label" "Qdrant Edge")
-  (dict "dir" "_serverless" "label" "Qdrant Serverless")
+  (dict "dir" "_serverless" "label" "Serverless")
 -}}
 {{- $available := slice -}}
 {{- range $deploymentTypes -}}

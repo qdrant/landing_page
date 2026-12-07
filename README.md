@@ -995,7 +995,7 @@ The shortcode reads the `.md` files in the snippet directory (or in each variant
 
 ##### 🖥️ Deployment Variants
 
-A snippet can have a separate variant per deployment type, in the `_server/`, `_edge/`, and `_serverless/` subdirectories of the snippet directory. When a snippet has two or more variants, the widget shows a "Deployment type" switcher, with Qdrant Server as the default. Once any variant directory exists, the shortcode ignores the files at the top level of the snippet directory. See [Deployment variants](automation/snippets/README.md#deployment-variants-_server-_edge-_serverless) for details.
+A snippet can have a separate variant per deployment type, in the `_server/`, `_edge/`, and `_serverless/` subdirectories of the snippet directory. When a snippet has two or more variants, the widget shows a "Deployment type" switcher, with Dedicated Clusters as the default. Once any variant directory exists, the shortcode ignores the files at the top level of the snippet directory. See [Deployment variants](automation/snippets/README.md#deployment-variants-_server-_edge-_serverless) for details.
 
 ##### 📄 Markdown Output
 
