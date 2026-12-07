@@ -1,17 +1,18 @@
 ---
-title: "Boost Marketplace Search with Formula Queries"
-short_description: "Mix popularity, price, stock, and freshness into your ranking, and size each weight to keep results relevant."
-description: "Boost search results with Qdrant formula queries: size the weights, choose between filters and boosts, and see what each boost costs in relevance on a product search dataset."
+title: "How to Boost Products in E-commerce Search"
+short_description: "Rank products by popularity, price, stock, and freshness, and measure how each boost affects search relevance."
+description: "Use Qdrant Formula Queries to boost products in e-commerce search. Learn how to set boost weights, choose between filters and boosts, and measure the impact on relevance."
 weight: 110
 author: Clelia Bertelli
-date: 2026-11-23T00:00:00+00:00
+date: 2026-12-07T00:00:00+00:00
 draft: false
 keywords:
-  - formula query
-  - score boosting
-  - ecommerce search
-  - reranking
-  - search relevance
+  - e-commerce search ranking
+  - boost products in search results
+  - e-commerce search relevance
+  - search ranking business rules
+  - product popularity boosting
+  - Qdrant Formula Query
 guide_series: true
 ---
 
