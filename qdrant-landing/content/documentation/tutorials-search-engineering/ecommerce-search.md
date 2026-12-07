@@ -1,7 +1,7 @@
 ---
 title: E-Commerce Search With Geo Filters and Score Boosting
 short_description: Search Wayfair products, filter nearby pickup offers, and balance relevance, free returns, and distance with Qdrant formula queries.
-description: Build e-commerce search with the WANDS dataset, geographic filters, and explainable score boosting in Qdrant. Explore Amazon ESCI embeddings as a larger-catalog extension.
+description: Build e-commerce search with the WANDS and Amazon ESCI datasets, a geo payload index for pickup radius filtering, and explainable score boosting in Qdrant.
 weight: 17
 author: Ewa Szyszka
 author_link: https://github.com/ESzyszka
@@ -13,36 +13,38 @@ stack:
   - FastEmbed
 example_resources:
   - label: Open Notebook
-    url: https://colab.research.google.com/github/qdrant/examples/blob/936426d5327cfe9d2e5497f5f9d4f04acfaf0a46/ecommerce-search/ecommerce-search.ipynb
+    url: https://colab.research.google.com/github/qdrant/examples/blob/f4593907bc8a39c3c6b3d31db4556b71b1969b6f/ecommerce-search/ecommerce-search.ipynb
 keywords:
   - e-commerce search
   - score boosting
   - formula queries
   - geographic filtering
   - WANDS
+  - Amazon ESCI
+  - geo payload index
 ---
 
 # Find Products Nearby With Score Boosting
 
 | Time | Level | Stack |
 | --- | --- | --- |
-| About 50 minutes | Intermediate | Python, FastEmbed, Qdrant |
+| About 65 minutes | Intermediate | Python, FastEmbed, Qdrant |
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qdrant/examples/blob/936426d5327cfe9d2e5497f5f9d4f04acfaf0a46/ecommerce-search/ecommerce-search.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qdrant/examples/blob/f4593907bc8a39c3c6b3d31db4556b71b1969b6f/ecommerce-search/ecommerce-search.ipynb)
 
 A shopper wants a piece of furniture they can pick up nearby. The closest offer may be a poor match for their search. A more relevant product may be farther away, while another comes with free returns. Your search needs to enforce pickup requirements and make those preferences explicit.
 
-You will build this search using real product descriptions and relevance judgments from Wayfair's WANDS dataset. First, retrieve products by text similarity. Then filter for stock and pickup distance, add score bonuses for free returns and proximity, and inspect what each bonus does to the ranking. Finally, use the human labels to check whether promoting convenient offers also sacrifices product relevance.
+You will build this search using real product descriptions and relevance judgments from Wayfair's WANDS dataset. First, retrieve products by text similarity. Then filter for stock and pickup distance, add score bonuses for free returns and proximity, and inspect what each bonus does to the ranking. Next, use the human labels to check whether promoting convenient offers also sacrifices product relevance. Finally, repeat the pattern on about 80,000 real Amazon ESCI products with a geo payload index, where approximate HNSW search replaces exact search and a real popularity field drives the boost.
 
 You should be comfortable running Python notebook cells and understand that an embedding represents text as a vector. For a first introduction, work through [Semantic Search 101](/documentation/tutorials-basics/search-beginners/).
 
 ## Start the Notebook
 
-Open the [companion notebook](https://colab.research.google.com/github/qdrant/examples/blob/936426d5327cfe9d2e5497f5f9d4f04acfaf0a46/ecommerce-search/ecommerce-search.ipynb) in a CPU runtime and run its setup cells in order. It downloads the data, starts a real Qdrant server, generates embeddings, and displays the query results. The code sections on this page follow the same sequence.
+Open the [companion notebook](https://colab.research.google.com/github/qdrant/examples/blob/f4593907bc8a39c3c6b3d31db4556b71b1969b6f/ecommerce-search/ecommerce-search.ipynb) in a CPU runtime and run its setup cells in order. It downloads the data, starts a real Qdrant server, generates embeddings, and displays the query results. The code sections on this page follow the same sequence.
 
 The notebook uses Qdrant 1.20.2, `qdrant-client` 1.20.0, FastEmbed 0.8.0, and a pinned revision of BGE small English v1.5. It verifies the server download's checksum and uses a dedicated temporary collection. You do not need a Qdrant account, API key, GPU, or Docker. Colab itself requires Google sign-in.
 
-Allow time for the first data, model, and server downloads. The lesson duration is an estimate. When you finish, set `CLEAN_UP=True` in the cleanup cell to stop the server and remove its temporary files.
+Allow time for the first data, model, and server downloads. The ESCI section later adds a 152 MB data download and a second small embedding model. The lesson duration is an estimate. When you finish, set `CLEAN_UP=True` in the cleanup cell to stop the server and remove its temporary files.
 
 ## Use Real Products and Simulated Pickup Offers
 
@@ -60,7 +62,7 @@ WANDS does not provide the pickup locations, stock, or return policies needed fo
 | `in_stock` | Simulated stock flag used as a hard eligibility requirement. |
 | `free_returns` | Simulated policy flag used as an optional score bonus. |
 
-Semantic similarity does not establish stock or pickup availability. Keep those requirements in structured [payload](/documentation/manage-data/payload/) fields. The setup creates payload indexes for the geographic and Boolean fields before ingestion. Exact vector search over this small slice removes approximate retrieval as a source of variation; it does not demonstrate production indexing performance.
+Semantic similarity does not establish stock or pickup availability. Keep those requirements in structured [payload](/documentation/manage-data/payload/) fields. The setup creates payload indexes for the geographic and Boolean fields before ingestion. Exact vector search over this small slice removes approximate retrieval as a source of variation; it does not demonstrate production indexing performance. The ESCI section later in this tutorial uses a larger catalog and the default approximate search.
 
 Some WANDS descriptions are empty. The embedding still includes the product name; inspect that name and its label when no description is available.
 
@@ -162,20 +164,71 @@ Try making free returns mandatory: add the flag to the eligibility filter and re
 
 To try another WANDS query, use query ID 34, 124, or 425 and rerun the data-selection and embedding cells. This reloads the corresponding judged products and labels. The comparison tables expect at least five eligible products, so very small judged pools need adjusted display limits. Changing only the query text would leave you evaluating against judgments for a different request.
 
-## Extend to Amazon ESCI Embeddings
+## Scale Up to Amazon ESCI
 
-For a larger experiment, the [Amazon ESCI products embeddings bucket](https://huggingface.co/buckets/itsclelia/esci-products-embeddings) provides precomputed product representations. This avoids embedding the full catalog yourself, but introduces a much larger download and ingestion step than the WANDS slice.
+The WANDS pool has 1,123 products, so exact search hides how a geo filter behaves inside an approximate index. The [Amazon ESCI products embeddings bucket](https://huggingface.co/buckets/itsclelia/esci-products-embeddings) provides about 5.78 million pre-embedded products. The complete bucket is about 17.7 GB in decimal units, which is far more than this exercise needs. The notebook downloads a single 152 MB slice with about 80,000 products and verifies its checksum.
 
-The bucket's README describes about 5.78 million product records, with dense and BM25 vectors, neural sparse vectors, and smaller CLIP and ColBERT subsets. The complete bucket is about 17.7 GB in decimal units. With a recent Hugging Face CLI that supports buckets, download it using:
+ESCI supplies real product fields: title, brand, category, price, average rating, a stock count, and a normalized popularity score called `pop_norm`. We use the stock count for the hard stock requirement and `pop_norm` for a score bonus. ESCI has no locations, so the notebook assigns **simulated pickup coordinates** around the same Warsaw hubs as before, with deterministic jitter. As with WANDS, they do not describe real stores.
 
-{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/esci-download/" >}}
+The bucket does not name its dense encoder. We checked empirically that `sentence-transformers/all-MiniLM-L6-v2`, applied to `"{title}. {category}"`, reproduces the stored 384-dimensional vectors with cosine similarity of 1.0000 on the rows we compared. That lets you embed free-text shopper queries. This is our inference, not a statement in the bucket's documentation, so the notebook asserts the match and fails loudly if the bucket changes. Do not assume that another 384-dimension model, such as the BGE model used for WANDS, is compatible.
 
-Inspect the README and each folder's `meta.json` before ingestion. The base export uses `asin` as the product ID; additional vector files use `id` for the same identifier. Join on that identifier rather than row position, and account for missing vectors. Different representations need separate vector configurations and compatible query encoders.
+The bucket also has no search queries with relevance judgments. Its 2,000 held-out "queries" are product titles. This section therefore measures filtering and boosting behavior, not relevance. Use the WANDS labels for that.
 
-The base dense vectors have 384 dimensions, but the inspected README and metadata do not identify their encoder. Do not query them with this tutorial's BGE model merely because its dimension matches. Verify the original encoder and preprocessing first, or generate a new, consistent set of document and query embeddings.
+## Create the Geo Index Before You Upload
 
-The bucket also does not contain the original ESCI search queries and relevance judgments. Its 2,000 "queries" are held-out product titles. You need separate judged search queries for a relevance evaluation comparable to the WANDS exercise; do not treat a title-retrieval experiment as an ESCI search benchmark.
+A geo filter is not just a filter applied after vector search. Location and meaning are unrelated spaces: the products nearest to a shopper are rarely the products nearest to the query in embedding space, so searching first and filtering afterward discards most results. HNSW also finds neighbors by walking a graph, and a restrictive filter can cut that graph into disconnected pieces so the walk never reaches the best matches.
 
-Keep the same separation of concerns: retrieve product candidates, filter verified offer eligibility, and apply optional score preferences. Join real operational metadata by product or offer ID in your own application, or label any simulated fields explicitly. Do not infer pickup locations from product text.
+Qdrant counters this by adding extra graph links for every indexed payload field while it builds the vector index. That only works if the payload indexes exist before ingestion. Create the `geo` index on `pickup_location` and the Boolean index on `in_stock` right after you create the collection, then upload.
 
-The [score boosting reference](/documentation/search/search-relevance/) describes the supported expressions. The [query-stage documentation](/documentation/search/hybrid-queries/) explains how prefetches feed a later query. For a broader e-commerce retrieval lesson, continue with [fine-tuning sparse embeddings on Amazon ESCI](/documentation/tutorials-search-engineering/sparse-embeddings-ecommerce-part-1/).
+{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="esci-index" >}}
+
+The upload sends the stored ESCI vectors directly, so no embedding step is needed. The final loop waits until the collection status is green, which means indexing has finished. For tuning, `payload_m` controls how many extra links the index adds per payload field, and `full_scan_threshold` sets where the query planner switches from graph search to an exact check of the matching points. Refer to [Vector Index](/documentation/manage-data/indexing/#vector-index) for both.
+
+## Filter a Larger Catalog by Pickup Radius
+
+Run the same eligibility filter as before, requiring stock and a 15 kilometer radius, with a free-text query. The same radius can match very different numbers of products, so the notebook first counts the eligible products for several circles.
+
+{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="esci-filter" >}}
+
+In our run, the in-stock products inside each circle were:
+
+| Filter | Eligible Products |
+| --- | ---: |
+| Warsaw center, 2 km | 4,665 |
+| Warsaw center, 15 km | 61,519 |
+| Warsaw center, 60 km | 71,904 |
+| Krakow, 15 km | 0 |
+
+One filter shape can match a handful of products or most of the collection, and Qdrant's query planner estimates the match count from the payload index to choose a strategy. You write the same filter either way. A circle with no simulated offers returns nothing, whatever the query.
+
+The notebook then runs the filtered query twice, once with the default HNSW search and once with `exact=True` under the identical filter. In our run, the top 10 overlapped in all 10 positions, so the filtered approximate search matched the exhaustive result for the query "waterproof hiking jacket for men". This is one query on one slice, not a recall benchmark.
+
+If a delivery zone is not a circle, replace the `geo_radius` condition with a `geo_polygon` or `geo_bounding_box` condition on the same indexed field.
+
+## Boost With Real Popularity and Proximity
+
+Apply the two-stage pattern from the WANDS section. The prefetch retrieves eligible candidates through the geo-indexed graph. The formula adds a bonus from the real `pop_norm` field, using the payload key directly as a variable, and the Gaussian proximity bonus.
+
+{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="esci-boost" >}}
+
+The notebook reconstructs each bonus in Python and asserts that the sum matches Qdrant's score. The popularity weight is 0.10, the proximity weight is 0.05, and the prefetch limit is 500. Here is the run on the same query, with titles shortened:
+
+| Product | Similarity | Popularity Bonus | Proximity Bonus | Final Score | Rank Before |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mountain Hardwear Mens Finder Waterproof Rain... | 0.7822 | 0.0352 | 0.0066 | 0.8240 | 1 |
+| RAINS Long Jacket - Waterproof Jacket for Men... | 0.7665 | 0.0186 | 0.0295 | 0.8146 | 2 |
+| Amazon Essentials Men's Waterproof Rain Jacket | 0.7386 | 0.0474 | 0.0282 | 0.8142 | 5 |
+| COOFANDY Men's Waterproof Rain Jacket with Hoo... | 0.7220 | 0.0479 | 0.0432 | 0.8131 | 9 |
+| Quicksilk Men's Mountain Waterproof Fleece Ski... | 0.7270 | 0.0377 | 0.0405 | 0.8052 | 7 |
+
+The bonuses promote items that started at similarity ranks 5, 9, and 7 into the top five, because the similarity differences among the leading results are small. These weights are starting points for this query and slice. Different embedding models produce cosine scores with different spreads, so do not copy the WANDS weights, and calibrate them for each model. Some ESCI products share a title across distinct product IDs, so you may see near-identical rows. Deduplicate before showing results to shoppers.
+
+Without human judgments, you cannot tell from this table whether the reordering improves relevance. Treat it as a demonstration of mechanism, as in the WANDS audit.
+
+## Next Steps
+
+The bucket also holds neural sparse, CLIP, and ColBERT representations, joined by `asin`. Inspect the README and each folder's `meta.json` before combining them, and account for missing vectors.
+
+For either dataset, obtain maintained operational metadata separately. A relevant product description does not establish local availability. Index offer-level coordinates and stock, deduplicate products when several stores carry them, and keep hard requirements in filters. Evaluate candidate recall, ranking metrics, and latency over representative held-out queries, and recalibrate weights after changing the embedding model, distance metric, or retrieval strategy.
+
+The [geo search reference](/documentation/search/geo-search/) covers every shape and distance-based ranking. The [geo-filtered vector search tutorial](/documentation/tutorials-search-engineering/geo-search/) explains why filters need geo-aware indexing. The [score boosting reference](/documentation/search/search-relevance/) describes the supported expressions, and the [query-stage documentation](/documentation/search/hybrid-queries/) explains how prefetches feed a later query. For a broader e-commerce retrieval lesson, continue with [fine-tuning sparse embeddings on Amazon ESCI](/documentation/tutorials-search-engineering/sparse-embeddings-ecommerce-part-1/).
