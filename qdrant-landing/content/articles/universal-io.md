@@ -23,7 +23,7 @@ In [serverless mode](https://qdrant.tech/serverless/) the source of truth is obj
 
 On our test box a cold `mmap` read of a local NVMe drive took 77 µs. From a same-region S3 bucket it took 23 ms, about 300 times slower. From another region, 131 ms. Faster local storage only widens the gap, and a network read can fail in ways a disk read cannot.
 
-One option was to re-implement every one of those interactions against object storage. That means two versions of the same logic, which drift apart over time, and every data structure having to choose between them. It also risks changing the local path that already worked well.
+One option was to re-implement every one of those interactions against object storage, but that would have meant maintaining two versions of the same logic, which tend to drift apart over time, and every data structure would have needed to switch between the two versions, which could change the behavior of the local path that already worked well.
 
 We therefore decided to build a single interface that lets us hot-swap the storage backend underneath the same code, and that work became **Universal I/O**. In this blog we focus on the read path, since that is where most of our optimizations ended up.
 

@@ -261,6 +261,12 @@ function panel(c, p, data, w, h) {
 }
 
 // Same panel with bars running left to right: names on the left, value at the bar's end.
+// Keep bar labels consistent with opt-in tooltip formatting.
+function barLabel(c, p, raw) {
+  if (c.units && p.y in c.units) return tipValue(c, p.y, raw);
+  return raw + (p.unit ? ' ' + p.unit : '');
+}
+
 function panelH(c, p, data, w, h) {
   const barKey = keyOf(c);
   const values = rawCol(c.data, p.y);
@@ -293,7 +299,7 @@ function panelH(c, p, data, w, h) {
   const labels = data.map((d, i) =>
     `<text x="${marginLeft - 12}" y="${mid(d) - 2}" text-anchor="end" font-family="${FONT}" font-size="${viz.type.axis}" font-weight="600" fill="${INK}">${esc(d[topCol(c)])}</text>`
     + `<text x="${marginLeft - 12}" y="${mid(d) + viz.type.label + 2}" text-anchor="end" font-family="${FONT}" font-size="${viz.type.label}" fill="${MUTED}">${esc(d[botCol(c)])}</text>`
-    + `<text x="${x.apply(num(values[i])) + 8}" y="${mid(d) + viz.type.axis * 0.35}" font-family="${FONT}" font-size="${viz.type.axis}" font-weight="600" fill="${INK}">${esc(values[i] + (p.unit ? ' ' + p.unit : ''))}</text>`).join('');
+    + `<text x="${x.apply(num(values[i])) + 8}" y="${mid(d) + viz.type.axis * 0.35}" font-family="${FONT}" font-size="${viz.type.axis}" font-weight="600" fill="${INK}">${esc(barLabel(c, p, values[i]))}</text>`).join('');
   const xlab = `<text x="${marginLeft + (w - marginLeft - marginRight) / 2}" y="${h - 12}" text-anchor="middle" font-family="${FONT}" font-size="${viz.type.label}" fill="${MUTED}">${esc(p.axis)}</text>`;
 
   // Full-width hit zones: you hover the row, not the bar.

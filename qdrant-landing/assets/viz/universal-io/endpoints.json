@@ -37,7 +37,7 @@
           "title": "Median latency",
           "subtitle": "4 KiB random reads at that concurrency, lower is better",
           "y": "ms",
-          "axis": "p50 latency (ms)",
+          "axis": "p50 latency",
           "unit": "ms"
         }
       ]
@@ -50,7 +50,7 @@
           "title": "Tail latency",
           "subtitle": "4 KiB random reads at that concurrency, the slowest 1%, lower is better",
           "y": "p99",
-          "axis": "p99 latency (ms)",
+          "axis": "p99 latency",
           "unit": "ms"
         }
       ]
