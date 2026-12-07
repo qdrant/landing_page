@@ -1,0 +1,97 @@
+/* Benchmark pipeline island. Scoped under .qi-bp. Labels and the title style
+   come from the shared island design system (islands.scss);
+   this file only styles the bands, the boxes, and the wires. */
+
+.qi-bp {
+  display: block;
+}
+/* One Qdrant categorical color per part of the benchmark: Secondary Violet
+   for the system, Teal for the experiments, Orange for the metrics. Each has a
+   pale tint for the band and a dark ink that stays readable on it. */
+.qi-bp__part--system {
+  --bp: #6047ff;
+  --bp-tint: #e9e6ff;
+  --bp-ink: #3b27b8;
+}
+.qi-bp__part--experiments {
+  --bp: #009688;
+  --bp-tint: #d9f0ed;
+  --bp-ink: #00685e;
+}
+.qi-bp__part--metrics {
+  --bp: #ff9800;
+  --bp-tint: #ffeed6;
+  --bp-ink: #8a4f00;
+}
+
+.qi-bp__frame {
+  fill: var(--bp-tint);
+  stroke: var(--bp);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+}
+.qi-bp__frame-label {
+  fill: var(--bp-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.qi-bp__box-rect {
+  fill: #fff;
+  stroke: var(--bp);
+  stroke-opacity: 0.55;
+  stroke-width: 1;
+}
+.qi-bp__disc {
+  fill: var(--bp);
+}
+.qi-bp__icon path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.qi-bp .qi-title {
+  fill: #303547;
+}
+.qi-bp .qi-label {
+  fill: #656b7f;
+  font-size: 13px;
+}
+.qi-bp__wire {
+  fill: none;
+  stroke: var(--qi-muted);
+  stroke-width: 1.5;
+}
+.qi-bp__arrowhead {
+  fill: var(--qi-muted);
+}
+
+
+/* This diagram is embedded on a light-only blog. Keep the host policy local;
+   these are the existing qi-light-tokens values, not a new theme palette. */
+html .island[data-island='content/headless/blog/agentic-benchmarking/pipeline'] {
+  --qi-fg: #303547;
+  --qi-muted: #656b7f;
+  --qi-surface: #f0f3fa;
+  --qi-border: #d3d9eb;
+  --qi-line: #abb1c7;
+  --qi-hot: #303547;
+}
+.island[data-island='content/headless/blog/agentic-benchmarking/pipeline'].is-ready .island__stage {
+  max-width: 100% !important;
+}
+
+/* Card border matching the charts (.viz-figure in viz.scss). Scoped to this island. */
+html .island[data-island='content/headless/blog/agentic-benchmarking/pipeline'] {
+  margin: 2rem 0;
+  padding: 1.25rem 1.25rem 1rem;
+  background: var(--qi-surface);
+  border: 1px solid var(--qi-border);
+  border-radius: var(--qi-radius);
+}
+html .island[data-island='content/headless/blog/agentic-benchmarking/pipeline'] .island__caption {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--qi-border);
+}
