@@ -47,7 +47,7 @@ If your input text already starts with the correct prefix, it's left unchanged, 
 
 This behavior applies to supported Qdrant-hosted models. Models accessed through [external providers](/documentation/inference/external-inference-providers/), such as `openai/`, `cohere/`, or `jinaai/`, are handled by those providers.
 
-## Local Inference Compatibility
+## Local Inference Compatibility {products="!serverless"}
 
 The Python SDK offers a unique capability: it supports both [local](/documentation/fastembed/fastembed-semantic-search/) and cloud inference through an identical interface.
 
