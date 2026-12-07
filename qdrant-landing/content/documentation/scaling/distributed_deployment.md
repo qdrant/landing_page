@@ -163,6 +163,8 @@ Resharding allows you to change the number of shards in your existing collection
 
 Resharding can change the number of shards both up and down, without having to recreate the collection from scratch.
 
+As of 1.21.0, resharding requires a cluster with at least two nodes. Qdrant rejects requests on a single-node cluster with a 400 error.
+
 Please refer to the [Resharding](/documentation/cloud/cluster-scaling/#resharding) section in our cloud documentation for more details.
 
 ### Moving Shards {version="0.9.0"}

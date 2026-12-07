@@ -1,0 +1,1 @@
+This code snippet enables `require_tenant_filter` on the strict mode configuration of a collection. When the collection has a payload index with `is_tenant` set to true, filter-based reads must then contain a `match` condition on a tenant key in the top-level `must` of their filter.
