@@ -140,8 +140,8 @@ Each variant directory is a snippet directory of its own, with its own `generate
 
 How the shortcode renders variants:
 
-- It shows the variants in the fixed order Qdrant Server, Qdrant Edge, Qdrant Serverless. A variant is shown when its directory contains `.md` files, either hand-written or in `generated/`.
-- With two or more variants, it shows a "Deployment type" switcher. Qdrant Server is the default. The reader's choice is stored in the browser and applies to all snippets on the site.
+- It shows the variants in the fixed order Dedicated Clusters, Qdrant Edge, Serverless. A variant is shown when its directory contains `.md` files, either hand-written or in `generated/`.
+- With two or more variants, it shows a "Deployment type" switcher. Dedicated Clusters is the default. The reader's choice is stored in the browser and applies to all snippets on the site.
 - Once any variant directory exists, the shortcode ignores the files at the top level of the snippet directory. Move the existing files into `_server/` when you add `_edge/`, and don't leave copies behind.
 
 Qdrant Edge snippets exist for Python and Rust, the languages that have an Edge SDK. An Edge snippet does the same thing as the matching server snippet.
