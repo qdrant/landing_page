@@ -11,6 +11,8 @@
  * (css/components/button.css); site-form.css styles the rest from HubSpot's own classes.
  * HubSpot injects a base stylesheet with each form, outside any cascade layer, so it would beat every rule of
  * the site's. It is moved into the "hubspot" layer, the first (css/main.css), where it only fills in.
+ * Once the form is sent, HubSpot replaces it with its thank-you message: it becomes a status message and takes the
+ * focus, since the field the visitor was in is gone.
  * If the script was blocked, a short message replaces the form.
  */
 const HONEYPOT_NAME = 'my-work-email';
@@ -68,6 +70,26 @@ function asButton(form) {
   submit.dataset.size = 'lg';
 }
 
+// HubSpot adds the message after its onFormSubmitted callback, so wait for it to appear.
+function announceSubmitted(root) {
+  const show = (message) => {
+    message.setAttribute('role', 'status');
+    message.tabIndex = -1;
+    message.focus({ preventScroll: true });
+    message.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  const found = root.querySelector('.submitted-message');
+  if (found) return show(found);
+  const observer = new MutationObserver(() => {
+    const message = root.querySelector('.submitted-message');
+    if (!message) return;
+    observer.disconnect();
+    show(message);
+  });
+  observer.observe(root, { childList: true, subtree: true });
+  setTimeout(() => observer.disconnect(), 10000);
+}
+
 class QdHubspotForm extends HTMLElement {
   connectedCallback() {
     if (this.hasAttribute('data-rendered')) return;
@@ -100,6 +122,7 @@ class QdHubspotForm extends HTMLElement {
         syncConsent(element);
         if (look === 'site-form') asButton(element);
       },
+      onFormSubmitted: () => announceSubmitted(this),
     });
   }
 }

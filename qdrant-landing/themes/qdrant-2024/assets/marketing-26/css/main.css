@@ -31,6 +31,7 @@
 @import "../../brand-kit/design-system/styles/components/button-web.css" layer(kit);
 @import "../../brand-kit/design-system/styles/components/badge.css" layer(kit);
 @import "../../brand-kit/design-system/styles/components/input.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/alert.css" layer(kit);
 @import "../../brand-kit/design-system/styles/components/menu.css" layer(kit);
 @import "../../brand-kit/design-system/styles/components/overlay.css" layer(kit);
 @import "../../brand-kit/design-system/styles/components/card.css" layer(kit);

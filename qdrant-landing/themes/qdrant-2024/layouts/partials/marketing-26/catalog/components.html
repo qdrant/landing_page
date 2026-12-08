@@ -164,6 +164,38 @@
     </div>
   </section>
 
+  {{- /* HubSpot's markup after a submit, drawn statically (no <qd-hubspot-form>, so its script never runs), to review
+     the feedback styles without sending a form: css/components/hubspot-form.css and site-form.css. */}}
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-hubspot">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h2 id="catalog-hubspot" class="catalog__heading">HubSpot form states</h2>
+      <p class="text-small catalog__unported">HubSpot's own markup, drawn statically: invalid fields, their messages, and the rollup by the button; then the thank-you message that replaces a sent form (its inline style is HubSpot's, overridden).</p>
+      <div class="web-plate site-form">
+        <div class="hubspot-form" data-look="site-form">
+          <form class="hs-form" method="dialog" novalidate>
+            <div class="hs_firstname hs-form-field"><label for="catalog-hs-site-firstname">First name<span class="hs-form-required">*</span></label><div class="input"><input id="catalog-hs-site-firstname" class="hs-input invalid error" type="text" value="" aria-invalid="true"></div><ul class="no-list hs-error-msgs inputs-list" role="alert"><li><label class="hs-error-msg hs-main-font-element">Please complete this required field.</label></li></ul></div>
+            <div class="hs_lastname hs-form-field"><label for="catalog-hs-site-lastname">Last name<span class="hs-form-required">*</span></label><div class="input"><input id="catalog-hs-site-lastname" class="hs-input invalid error" type="text" value="" aria-invalid="true"></div><ul class="no-list hs-error-msgs inputs-list" role="alert"><li><label class="hs-error-msg hs-main-font-element">Please complete this required field.</label></li></ul></div>
+            <div class="hs_email hs-form-field"><label for="catalog-hs-site-email">Work email<span class="hs-form-required">*</span></label><div class="input"><input id="catalog-hs-site-email" class="hs-input invalid error" type="email" value="name@" aria-invalid="true"></div><ul class="no-list hs-error-msgs inputs-list" role="alert"><li><label class="hs-error-msg hs-main-font-element">Email must be formatted correctly.</label></li></ul></div>
+            <div class="hs_error_rollup"><ul class="no-list hs-error-msgs inputs-list" role="alert"><li><label class="hs-main-font-element">Please complete all required fields.</label></li></ul></div>
+            <div class="hs_submit hs-submit"><div class="actions"><input type="submit" class="hs-button primary large button" data-variant="primary" data-size="lg" value="Submit"></div></div>
+          </form>
+        </div>
+      </div>
+      <div class="web-plate site-form">
+        <div class="hubspot-form" data-look="site-form"><div class="submitted-message hs-main-font-element"><p style="color:#33475b;font-size:16px">Thanks for submitting the form.</p></div></div>
+      </div>
+      <div class="hubspot-form" data-look="inline">
+        <form class="hs-form" method="dialog" novalidate>
+          <div class="hs_email hs-form-field"><label for="catalog-hs-inline-email">Email<span class="hs-form-required">*</span></label><div class="input"><input id="catalog-hs-inline-email" class="hs-input invalid error" type="email" value="name@" aria-invalid="true"></div><ul class="no-list hs-error-msgs inputs-list" role="alert"><li><label class="hs-error-msg hs-main-font-element">Email must be formatted correctly.</label></li></ul></div>
+          <div class="hs_submit hs-submit"><div class="actions"><input type="submit" class="hs-button primary" value="Subscribe"></div></div>
+          <div class="hs_error_rollup"><ul class="no-list hs-error-msgs inputs-list" role="alert"><li><label class="hs-main-font-element">Please complete all required fields.</label></li></ul></div>
+        </form>
+      </div>
+      <div class="hubspot-form" data-look="inline"><div class="submitted-message hs-main-font-element"><p style="color:#33475b;font-size:16px">Thanks for submitting the form.</p></div></div>
+    </div>
+  </section>
+
   <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-code-tabs">
     {{ partial "marketing-26/lib/rails.html" (dict) }}
     <div class="section__inner catalog__stack">
