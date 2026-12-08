@@ -403,4 +403,17 @@
   .ecs .ecs-axis {
     padding-left: 40px;
   }
+
+  .ecs .ecs-name-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .ecs .ecs-name {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    line-height: 1.3;
+  }
 }
