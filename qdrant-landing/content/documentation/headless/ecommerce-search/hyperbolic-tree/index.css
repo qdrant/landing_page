@@ -1,0 +1,206 @@
+/* hyperbolic-tree island of the e-commerce search tutorial. Scoped under .ech.
+   The colors are the --im-* tokens of the immersive layout, so both themes work. */
+
+.ech {
+  display: block;
+  text-align: left;
+}
+
+.ech .ech-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  border: 1px solid var(--im-line);
+  background: color-mix(in srgb, var(--im-bg) 82%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--im-fg);
+}
+
+.ech .ech-stage {
+  padding: 24px;
+}
+
+.ech .ech-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  max-height: 560px;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, var(--im-surface-2), var(--im-surface) 70%);
+  cursor: grab;
+  touch-action: none;
+}
+
+.ech .ech-svg.is-drag {
+  cursor: grabbing;
+}
+
+.ech .ech-svg:focus-visible,
+.ech .ech-btn:focus-visible {
+  outline: 2px solid var(--im-violet);
+  outline-offset: 3px;
+}
+
+.ech .ech-rim {
+  fill: none;
+  stroke: var(--im-border-strong);
+  stroke-width: 0.01;
+}
+
+.ech .ech-edge {
+  fill: none;
+  stroke: var(--im-line-2);
+  stroke-width: 0.004;
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1px;
+}
+
+.ech .ech-edge.is-q {
+  stroke: var(--im-teal);
+  opacity: 0.8;
+}
+
+.ech .ech-node {
+  fill: var(--im-violet);
+  fill-opacity: 0.85;
+  stroke: var(--im-bg);
+  stroke-width: 0.004;
+}
+
+.ech .ech-node.is-q {
+  fill: var(--im-teal);
+}
+
+.ech .ech-node.is-selected {
+  stroke: var(--im-fg);
+  stroke-width: 0.012;
+}
+
+.ech .ech-labels {
+  pointer-events: none;
+}
+
+.ech .ech-label {
+  fill: var(--im-fg);
+  font: 500 0.052px var(--im-font);
+  paint-order: stroke;
+  stroke: var(--im-bg);
+  stroke-width: 0.012;
+  stroke-linejoin: round;
+}
+
+.ech .ech-label.is-selected {
+  font-weight: 700;
+}
+
+.ech .ech-side {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 24px;
+  border-left: 1px solid var(--im-line);
+}
+
+.ech .ech-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ech .ech-text,
+.ech .ech-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--im-muted);
+}
+
+.ech .ech-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ech .ech-btn {
+  padding: 10px 14px;
+  border: 1px solid var(--im-line-2);
+  border-radius: 8px;
+  background: var(--im-surface-2);
+  color: var(--im-fg);
+  font: 500 14px/1 var(--im-font);
+  cursor: pointer;
+}
+
+.ech .ech-btn:hover {
+  background: var(--im-surface-4);
+}
+
+.ech .ech-read {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--im-line);
+  border-radius: 8px;
+  background: var(--im-surface);
+}
+
+.ech .ech-read-path {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ech .ech-read-n,
+.ech .ech-read-d {
+  font: 400 13px/1.4 var(--im-mono);
+  color: var(--im-muted);
+}
+
+.ech .ech-read-q {
+  font-size: 14px;
+  color: var(--im-teal);
+}
+
+.ech .ech-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 14px;
+  color: var(--im-muted);
+}
+
+.ech .ech-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ech .ech-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--im-violet);
+}
+
+.ech .ech-swatch--q {
+  background: var(--im-teal);
+}
+
+@media (max-width: 900px) {
+  .ech .ech-lab {
+    grid-template-columns: 1fr;
+  }
+
+  .ech .ech-side {
+    border-top: 1px solid var(--im-line);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .ech .ech-stage,
+  .ech .ech-side {
+    padding: 16px;
+  }
+}
