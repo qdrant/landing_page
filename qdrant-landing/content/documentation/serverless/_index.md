@@ -8,25 +8,11 @@ partition: deploy
 
 <aside role="status">Qdrant Serverless is in beta. We'd love to hear your <a href="https://qdrant.to/discord">feedback</a>.</aside>
 
-# About Qdrant Serverless
+# Qdrant Serverless
 
 Qdrant Serverless is vector search with no nodes to provision, no capacity to plan, and no index parameters to tune. You choose a precision tier for each vector. Qdrant handles quantization and HNSW tuning, and scales capacity with demand.
 
 Serverless has the same retrieval features as a dedicated cluster: dense and sparse vectors, multivectors, payload filtering, and hybrid queries.
-
-Qdrant and you split the responsibilities as follows:
-
-| Area | Owner |
-|---|---|
-| Quantization and memory tiering | Qdrant |
-| HNSW index parameters | Qdrant |
-| Optimizer scheduling and segment layout | Qdrant |
-| Scaling, up and down | Qdrant |
-| Sharding and replication | Qdrant |
-| Spaces and collections | You |
-| Vector schema of each collection | You |
-| Precision tier of each vector | You |
-| Payload indexes | You |
 
 ## When to Use Serverless
 
@@ -44,6 +30,22 @@ Use a dedicated cluster instead for larger single-tenant workloads, especially w
 - Audit logging, private links, or encryption with customer-managed keys
 
 For all differences, see [Limitations and Differences](#limitations-and-differences). For a side-by-side comparison, see [Dedicated Clusters or Serverless](/documentation/managed-cloud/#dedicated-clusters-or-serverless).
+
+## Who Manages What
+
+On Serverless, Qdrant manages the index and the infrastructure. You manage your spaces, collections, and schema:
+
+| Area | Owner |
+|---|---|
+| Quantization and memory tiering | Qdrant |
+| HNSW index parameters | Qdrant |
+| Optimizer scheduling and segment layout | Qdrant |
+| Scaling, up and down | Qdrant |
+| Sharding and replication | Qdrant |
+| Spaces and collections | You |
+| Vector schema of each collection | You |
+| Precision tier of each vector | You |
+| Payload indexes | You |
 
 ## Qdrant Serverless Concepts
 
