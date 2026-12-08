@@ -4,41 +4,41 @@
 <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#656b7f"/></marker></defs>
 <rect width="560" height="446" fill="#f0f3fa"/>
 <rect x="2" y="2" width="556" height="104" rx="8" fill="#e9e6ff" stroke="#6047ff" stroke-opacity="0.45"/>
-<text x="16" y="24" font-size="14" font-weight="600" fill="#3b27b8">The system</text>
+<text x="16" y="24" font-size="15" font-weight="600" fill="#3b27b8">The system</text>
 <rect x="2" y="142" width="556" height="158" rx="8" fill="#d9f0ed" stroke="#009688" stroke-opacity="0.45"/>
-<text x="16" y="164" font-size="14" font-weight="600" fill="#00685e">The experiments</text>
+<text x="16" y="164" font-size="15" font-weight="600" fill="#00685e">The experiments</text>
 <rect x="2" y="340" width="556" height="104" rx="8" fill="#ffeed6" stroke="#ff9800" stroke-opacity="0.45"/>
-<text x="16" y="362" font-size="14" font-weight="600" fill="#8a4f00">The metrics</text>
+<text x="16" y="362" font-size="15" font-weight="600" fill="#8a4f00">The metrics</text>
 <rect x="22" y="34" width="516" height="64" rx="6" fill="#fff" stroke="#6047ff" stroke-opacity="0.55"/>
 <circle cx="54" cy="66.0" r="18" fill="#6047ff"/>
 <g transform="translate(42 54.0)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></g>
 <text x="86" y="62" font-size="15" font-weight="600" fill="#303547">Know its internals</text>
-<text x="86" y="82" font-size="13" fill="#656b7f">Docs, source, and SDK, linked from code comments</text>
+<text x="86" y="82" font-size="14" fill="#656b7f">Docs, source, and SDK, linked from code comments</text>
 <rect x="22" y="174" width="158" height="118" rx="6" fill="#fff" stroke="#009688" stroke-opacity="0.55"/>
 <circle cx="101.0" cy="204" r="18" fill="#009688"/>
 <g transform="translate(89.0 192)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6a7 3 0 1 0 14 0a7 3 0 1 0-14 0"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></g>
 <text x="101.0" y="244" font-size="15" font-weight="600" fill="#303547" text-anchor="middle">Real data</text>
-<text x="101.0" y="264" font-size="13" fill="#656b7f" text-anchor="middle">No synthetic data,</text>
-<text x="101.0" y="280" font-size="13" fill="#656b7f" text-anchor="middle">real ground truth</text>
+<text x="101.0" y="264" font-size="14" fill="#656b7f" text-anchor="middle">No synthetic data</text>
+<text x="101.0" y="280" font-size="14" fill="#656b7f" text-anchor="middle">real ground truth</text>
 <rect x="201" y="174" width="158" height="118" rx="6" fill="#fff" stroke="#009688" stroke-opacity="0.55"/>
 <circle cx="280.0" cy="204" r="18" fill="#009688"/>
 <g transform="translate(268.0 192)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M9 9h6"/><path d="M9 13h6"/><path d="M9 17h3"/></g>
 <text x="280.0" y="244" font-size="15" font-weight="600" fill="#303547" text-anchor="middle">Spec first</text>
-<text x="280.0" y="264" font-size="13" fill="#656b7f" text-anchor="middle">Targets, methods,</text>
-<text x="280.0" y="280" font-size="13" fill="#656b7f" text-anchor="middle">and metrics</text>
+<text x="280.0" y="264" font-size="14" fill="#656b7f" text-anchor="middle">Targets, methods,</text>
+<text x="280.0" y="280" font-size="14" fill="#656b7f" text-anchor="middle">and metrics</text>
 <rect x="380" y="174" width="158" height="118" rx="6" fill="#fff" stroke="#009688" stroke-opacity="0.55"/>
 <circle cx="459.0" cy="204" r="18" fill="#009688"/>
 <g transform="translate(447.0 192)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></g>
 <text x="459.0" y="244" font-size="15" font-weight="600" fill="#303547" text-anchor="middle">Run and repeat</text>
-<text x="459.0" y="264" font-size="13" fill="#656b7f" text-anchor="middle">Read the code,</text>
-<text x="459.0" y="280" font-size="13" fill="#656b7f" text-anchor="middle">run it twice</text>
+<text x="459.0" y="264" font-size="14" fill="#656b7f" text-anchor="middle">Read the code,</text>
+<text x="459.0" y="280" font-size="14" fill="#656b7f" text-anchor="middle">run it twice</text>
 <rect x="22" y="372" width="516" height="64" rx="6" fill="#fff" stroke="#ff9800" stroke-opacity="0.55"/>
 <circle cx="54" cy="404.0" r="18" fill="#ff9800"/>
 <g transform="translate(42 392.0)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20v-9"/><path d="M12 20V5"/><path d="M18 20v-6"/></g>
 <text x="86" y="400" font-size="15" font-weight="600" fill="#303547">Deterministic report</text>
-<text x="86" y="420" font-size="13" fill="#656b7f">Saved raw data in, code-generated charts out</text>
+<text x="86" y="420" font-size="14" fill="#656b7f">Saved raw data in, code-generated charts out</text>
 <path d="M 183 233 H 197" stroke="#656b7f" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
 <path d="M 362 233 H 376" stroke="#656b7f" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
 <path d="M 280 109 V 138" stroke="#656b7f" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
 <path d="M 280 303 V 336" stroke="#656b7f" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
-<text x="294" y="326" font-size="13" fill="#656b7f">raw data</text></svg>
+<text x="294" y="326" font-size="14" fill="#656b7f">raw data</text></svg>

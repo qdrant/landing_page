@@ -32,7 +32,7 @@ const ICONS = {
 
 const STEPS = [
   { id: 'internals', part: 'system', icon: 'book', x: 22, y: 34, w: 516, h: 64, wide: true, title: 'Know its internals', lines: ['Docs, source, and SDK, linked from code comments'] },
-  { id: 'data', part: 'experiments', icon: 'data', x: 22, y: 174, w: 158, h: 118, title: 'Real data', lines: ['No synthetic data,', 'real ground truth'] },
+  { id: 'data', part: 'experiments', icon: 'data', x: 22, y: 174, w: 158, h: 118, title: 'Real data', lines: ['No synthetic data', 'real ground truth'] },
   { id: 'spec', part: 'experiments', icon: 'spec', x: 201, y: 174, w: 158, h: 118, title: 'Spec first', lines: ['Targets, methods,', 'and metrics'] },
   { id: 'run', part: 'experiments', icon: 'repeat', x: 380, y: 174, w: 158, h: 118, title: 'Run and repeat', lines: ['Read the code,', 'run it twice'] },
   { id: 'report', part: 'metrics', icon: 'chart', x: 22, y: 372, w: 516, h: 64, wide: true, title: 'Deterministic report', lines: ['Saved raw data in, code-generated charts out'] },

@@ -1,8 +1,8 @@
 ---
 draft: false
-title: "Doing the Cooking by the Book: Benchmarking Tips in the Age of Agents"
-short_description: "A guide on how to keep your benchmarks rigorous while still enjoying the fast iteration pace agents can give you."
-description: "Agents have revolutionized the way we make software, including the benchmarks to measure it: as the humans who made them, though, agents tend to be lazy. In this blog post, I'll show how to keep your benchmarks rigorous and reproducible while still benefitting from the speed of your agents."
+title: "Can Your Agent Be Trusted On Benchmarks?"
+short_description: "A guide to keeping benchmarks rigorous and reproducible while still benefiting from the iteration speed agents give you."
+description: "Agents speed up benchmarking but tend to cut corners that lead to unreliable results. Learn how to keep your agent's benchmarks rigorous and reproducible by knowing the system, controlling your data, designing experiments up front, and reporting deterministically."
 preview_image: /blog/agentic-benchmarking/hero.jpg
 social_preview_image: /blog/agentic-benchmarking/preview/social_preview.jpg
 title_preview_image: /blog/agentic-benchmarking/preview/title.jpg
@@ -16,27 +16,11 @@ tags:
   - benchmark
 ---
 
-AI agents are an amazing tool for software development: they're fast, they're tireless, and they can produce an enormous quantity of code in a short period of time, often reducing the time-to-ship dramatically.
+I was recently benchmarking search throughput and latency for Qdrant Cloud and [Serverless](https://qdrant.tech/serverless/), and the results looked great: with 64 clients sending requests to the collection, both delivered essentially the same performance, at ~750 queries per second and a p99 of ~140ms. They looked too good to be true, and they were. When writing the benchmark code, my agent had made two classic mistakes that humans have been making since benchmarks were born: it used closed clients, and it reported only client latency.
 
-These same qualities make them perfect for benchmarking: where humans have a limited capacity to create experiments and tests, agents have a much higher code throughput, so they can "brute force" their way into exploring roads and running experiments that humans, for lack of physical time, would probably never get to.
+A closed client sends a request, waits for it to complete, and only then sends the next one, which causes _coordinated omission_: when the system stalls, the client waiting on it records a single bad measurement and then keeps recording good ones as soon as the system recovers, so the stall barely shows up in the results. Client latency is subtler, because it adds the network round trip and the client overhead to the time spent inside Qdrant. That is the latency a user actually experiences, so it deserves a place in the report, but without the _server_ latency you can't tell how much of the response time was Qdrant searching and how much was just travelling.
 
-On the surface, this sounds great, but there is, as always, a tradeoff: if you're not very careful, agents tend to "slack off", trading rigor for speed. This doesn't happen because agents can't be rigorous, but because they mostly mimic human behavior and examples: sometimes they're lazy, sometimes they're eager to get to the result, and so they cut corners. More rarely, the lack of rigor derives from a shallow knowledge of the internals of the system they are benchmarking.
-
-At Qdrant, I spend a lot of time with benchmarks and agents, so in this blog post I'll guide you through how to survive your agent's (and your own) laziness and ensure that your measurements are rigorous and sound.
-
-## What Is a Benchmark?
-
-Quoting the definition given by the [University of Hildesheim](https://www.uni-hildesheim.de/en/software-systems-engineering-sse/research/projects/spass-meter/benchmarking/):
-
-> Benchmarking of a software system aims at determining software product metrics to make systems comparable, to show performance improvements, etc. Akin to scientific results, benchmarking results shall be repeatable and reproducible.
-
-A benchmark is composed of three parts:
-
-- The *system*: the piece of software you want to measure
-- The *experiments*: the reproducible tests you run to measure the system
-- The *metrics*: the way you report measurements and observations, derived from the raw data the experiments produce
-
-Each of these components has hidden pitfalls that make your measurements unreliable or plainly wrong. These pitfalls multiply when you're not the one writing the code, and they can slip through review because they're generally subtle. So let's go component by component and see how to make sure that agents are "doing the cooking by the book".
+As soon as I switched to a fixed-rate client (requests leave on a schedule, independently of whether previous ones completed) and started reporting server-side latency, the picture changed completely: at 100 requests per second, Serverless had a p99 _server_ latency of 114ms, while Cloud was at 2ms. Nothing, in the previous run, pointed to errors in the code or measurements, which is _the_ danger in these situations: agents can skew your benchmarks with subtle measurement mistakes that, unlike traditional software bugs, don't show up with a loud crash and a stack trace. The good news is that a few preventive measures keep your agent rigorous, and in this post I'll walk you through them, spanning the three components of a benchmark: the *system*, the *experiments*, and the *metrics*.
 
 {{< island
     path="content/headless/blog/agentic-benchmarking/pipeline"
@@ -48,19 +32,25 @@ Each of these components has hidden pitfalls that make your measurements unrelia
 
 ## Know Thy System
 
-Whether you're handwriting your benchmarks or letting an agent YOLO them, one principle always holds: you have to know the system you are measuring, down to the internals of how it works. This lets you separate what looks suspicious from what matches your expectations, and catch experimental setup errors early.
+When I let my agents write my benchmarks, I frequently run into one specific behavior: the agent starts from a few, often implicit, assumptions about the system it is testing and embeds them directly in the code, and, once the system responds differently from what it expected, it works _around_ the issue rather than trying to understand what went wrong _inside_ the system.
 
-Agents may not know the internals well enough to tell anomalous results from known behavior, so they tend to embed assumptions about the system in the code they write. To counter this, force the agent to fetch the documentation of the system you are testing, to read its source (when available, as for Qdrant), or to explore the SDK it uses for testing. Then, when the agent produces the code, instruct it to link the source backing each piece in a comment. This gives you an external pointer to what the agent was "thinking" during review and, when the same codebase is approached later with a fresh context window, it gives the agent starting points to check the code and understand its functionality.
+This happens because the agent doesn't know how the system works down to its internals, and Qdrant Cloud offers two good examples. After an upload, it needs some time to complete its background optimizations, and until then search is slower. Vectors, by default, are kept cold on disk, so they need to be warmed up in the OS page cache before search is really fast.
 
-So, before you even start planning experiments with your agent, make sure you both have a good grasp of what is going on *inside* your system and how it can affect your measurements, so that you can write code that tackles the system's behavior directly instead of working around it once your experiments start producing nonsense.
+An agent that knows neither will embed in its code the assumption that search can start right away, which holds for a system like Serverless, where data lives in object storage and is provided on demand when traffic comes in, but penalizes every first cold run of Qdrant Cloud against the following ones. The result is nonsense numbers: in one of my runs, standalone hybrid search throughput came out at a third to half of hybrid search with formula query boosting, which cannot be right, since the second does more work.
+
+The main way to avoid this is to force the agent, even before it starts writing code, to read a source of truth about the system: the documentation, the code of an SDK used to talk to it, or even the source code of the system itself (when available, like for Qdrant). Once the agent is writing code, also instruct it to leave comments linking to the documentation where each piece of information came from. This helps you, when reviewing, to know what the agent was "thinking" and, at the same time, helps the agent understand what the code is about when it has to work on the codebase from a fresh context window.
+
+Doing this saves a lot of back and forth and a lot of pointless runs where hidden assumptions turn results into garbage, so take the time to get to know the system before benchmarking it, and to explain it to the agent (or to let it explore).
 
 ## Control Your Data
 
-Input data can drastically influence your experiments. This is especially true for vector search benchmarks, where changing the dataset or the embedding model can turn your results upside down, so you need to know exactly what is going into the system.
+When my colleagues and I were first designing the interface for [approximate sparse search](/articles/sparse-query-cutting/), I wanted to run some experiments on the performance of query cutting (shortening a sparse query to its most relevant dimensions, so that it walks fewer posting lists in the inverted index), so that I could present it as a possible solution. I delegated these experiments to my agent, which came back with very promising results in terms of retained recall and speedup.
 
-This is particularly relevant with agents, given that they *love* synthetic data. It's convenient from their standpoint for two reasons: synthetic data are cheap to produce at scale (500,000 random embeddings with NumPy or Torch take a fraction of the time an embedding model needs to process real texts) and, most importantly, they don't require waiting for long downloads of big datasets. The agent might warn you that the measurements are synthetic, but at that point the temptation to use the results is there, and sometimes the human gives in.
+As it turns out, the agent had used synthetic data that were particularly well suited to query cutting, as they followed a [Zipfian distribution](https://en.wikipedia.org/wiki/Zipf%27s_law), where a few terms hold lots of relevance and most don't hold any. In the real world, neural sparse models (which are the ones query cutting works on) don't follow this distribution, or at least not so neatly, and have other properties that made the results a little less shiny than the agent had promised.
 
-But not here: you're doing the cooking by the book, remember? If you don't want your results to fall apart in the real world, be clear from the beginning: no synthetic data, only real data. Even better, download the dataset yourself and hand it to the agent, so that all the data is readily available and there is no waiting time to tempt it. Agents know many popular benchmarking datasets and can search the literature for domain-specific ones, so if you're unsure what to download, brainstorm with them: what matters is that you know what you're using, and that you're not trusting non-real-world data on real-world problems.
+And here is the core of the data pitfall: your agent will push to use synthetic data, since they are much cheaper to generate than a real dataset is to download (which takes a long time and lots of space), and the temptation to just use them is very strong. After all, synthetic data are cheap also for us humans at the steering wheel: we can get to our destination faster, and we get the sense that we might be modeling or simulating our domain better (like with the Zipfian distribution above). But synthetic data are oftentimes a very different (and more optimistic) version of real ones, and, once your system is in production, the inputs it will receive won't be randomly generated and well-controlled.
+
+So you should grab the steering wheel back and nudge your agent toward real-world data: it helps, in this case, to have the dataset already downloaded, so the agent doesn't fall into the temptation of saving time by generating synthetic data, and, if you're unsure which dataset to use, agents have a good knowledge of widely used datasets (such as BeIR or MIRACL), and they're very effective at researching the literature to find more domain-specific ones when needed.
 
 {{< accordion >}}
 - title: Extra tip for information retrieval benchmarks
@@ -71,31 +61,32 @@ But not here: you're doing the cooking by the book, remember? If you don't want 
 
 ## Design Everything Up Front
 
-Scoping your experiments up front rather than leaving them to the agent is nothing revolutionary: spec-driven development in AI coding has been discussed for a long time, so it's familiar territory.
+As we saw at the beginning, agents are not (yet) mind readers: if you don't specify which type of latency, for example, they might do the lazy (human) thing of just using the client one. This might seem a small mistake, but it's actually a pretty big deal with benchmarks: spec misalignment translates into wasted runs (which cost compute, time, and money), since you can't make up data that you didn't record.
 
-Unlike with an application, though, where a spec mismatch can be caught through user testing and fixed with another round of iteration, benchmarks are extremely sensitive to it: experiments are often long-running, and discovering after the fact that you didn't record some important data, or that the conditions were suboptimal, means re-running them, which costs time and money.
-
-So how do you prevent spec misalignment? There are a few measures to apply *before* and *after* your agent writes the code.
+It is much better to prevent spec misalignment altogether, or at least to catch it before your benchmarks run, and there are a few measures I found effective that you can apply *before* and *after* your agent writes the code.
 
 *Before*
 
-- **Define testing targets**: specify the parts of the system to test (for Qdrant, that might be retrieval, indexing, writes, or deletions) and the scale at which to test them (how many requests per second should the client send? how many points should be uploaded? how long should the system stay idle before we measure a cold query?).
+- **Define testing targets**: specify the parts of the system to test (for Qdrant, that might be retrieval, indexing, writes, or deletions) and the scale at which to test them (how many requests per second should the client send? how many points should be uploaded? how long should the system stay idle before a cold query is measured?).
 - **Define testing methods**: specify how experiments interact with the system. In client-server settings, think about concurrent versus sequential reads and writes, or open versus closed clients (an open client sends requests on a schedule independent of the completion of previous ones, a closed client waits for completion before sending more). In search engines, you might also tune where the data lives (disk, memory, or remote object storage when supported), the indexing and search hyperparameters, or the CPU budget.
-- **Define measurements and metrics**: when testing Qdrant, I usually want throughput, latency, and retrieval quality. Be specific about *measurements*, especially latency: agents tend to measure only client latency and discard server latency, so ask for it upfront. Measurements are raw data, which you should always have your agent save so you can re-analyze it without re-running the benchmark. They are then reported through *metrics*, like recall, MRR, or nDCG for search quality, and min/p50/p95/p99/max for latency. Probably skewed by human examples, agents tend to report only a subset, like p50 for latency or the average for recall, so push them to report the full picture, percentiles for quality metrics included (an average recall@10 of 95% can hide a few terrible queries behind many good ones). In general, nudge your agents to over-report: it's easy to cut back when you have too much data, but you can't make up measurements you don't have.
+- **Define measurements**: when testing Qdrant, I usually want throughput, latency, and retrieval quality, and I am specific about how each is measured, especially latency: agents tend to measure only client latency and discard server latency, so ask for both upfront. Measurements are raw data, so always have your agent save them, to be able to re-analyze them without re-running the benchmark.
+- **Define metrics**: metrics are how raw data gets reported, like recall, MRR, or nDCG for search quality, and min/p50/p95/p99/max for latency. Probably skewed by human examples, agents tend to report only a subset, like p50 for latency or the average for recall, so push them to report the full picture.
 
 *After*
 
-- **Read the code**: you don't need to read 100% of it (some utility functions or very intuitive code can be skimmed), but you need to understand 100% of what you read, and to stop at the parts you don't understand and ask the agent to clarify them in comments. If you'd rather not go through the codebase, ask the agent for a document that walks you linearly through the experimental setup, reporting the code of each step *verbatim*: you get explanation and core code without hopping across files.
+- **Read the code**: you don't need to read 100% of it (utility functions and very intuitive code can be skimmed), but you need to understand 100% of what you read, so stop at the parts you don't understand and ask the agent to clarify them in comments. If you'd rather not go through the codebase, ask the agent for a document that walks you linearly through the experimental setup, reporting the code of each step *verbatim*, so you get explanation and core code without hopping across files.
 - **Repeat experiments**: nothing catches inconsistencies like running an experiment again and seeing conflicting results. If the second run doesn't support the conclusions of the first, most probably something is broken in your testing code (assume that before blaming the system, unless you know otherwise).
 
 ## Produce Deterministic Reports
 
-Once you have raw data, the temptation to ask your agent for a report is very strong: it's much faster than reading through the data yourself, and you often get a shareable artifact you can paste into a Slack message.
+Once I'm done with a run, I need a way to share the results with others: this is arguably the most important piece of a benchmark, because raw data without aggregation and interpretation carries very low value. What I often find myself doing is to just ask the agent for a shareable artifact: it's fast, and the agent gets back to you with a URL that already comes with sharing policies and can easily be pasted in Slack.
 
-The problem is that this approach is neither repeatable nor deterministic. The way results are presented is arguably the most important piece of a benchmark, since raw data without aggregation and interpretation tells you nothing, and after all the energy spent making the benchmark code reliable, I want the presentation to stay consistent no matter who reproduces the benchmark or when, so that differences can be caught at a glance.
+There is a big problem with this approach, though: it is not reproducible. A script that uses a visualization library to produce charts from the data is deterministic: it will always produce the same outputs given the same inputs, no matter who is running it. An agent might change the type of charts it uses or decide to focus on one thing and discard another, which inevitably changes how readers interpret the data.
 
-Visualization libraries like Plotly or Matplotlib cover most needs, so it is much better (and probably more token efficient in the long run) to ask the agent to go "code mode" and write the code that generates the charts, rather than having each person who handles the results ask the agent for charts every time, perhaps with different styles and slightly different interpretations. A deterministic report also gives a neutral framing of the data: there is no way to skew it with a prompt, because the same results always produce the same charts.
+Beyond providing a neutral framing of the data and reproducible settings, a script is also token efficient: once it is generated, you can use it for every run without having to ask your agent to update the artifact or to create a new one from scratch.
 
 ## Conclusion
 
-By now, you should have an idea of what "doing the cooking by the book" means: you don't have to be hyper-fixated on controlling every step of your agent, but you do need a strong understanding of the core steps. The more control you give up, the higher the risk that your benchmarks won't be rigorous, repeatable, or reproducible. Understanding what your agent has done won't save you from mistakes, *errare humanum est* after all, but it will tell you where a mistake might be hiding and what you can do to avoid it next time. Until then, happy benchmarking!
+The code that made my Serverless and Cloud numbers look so good didn't raise any errors or look suspicious, which is what makes agent-written benchmarks risky: they can run cleanly, look great, and still carry more or less subtle flaws that make them measure the wrong thing, or produce inaccurate results. This is not inevitable, though: as I explained in this post, you can steer your agent toward rigor and reliability by knowing the system you're dealing with, controlling the data, designing experiments up front, and using deterministic reports instead of agent-generated artifacts. It might sound tedious and time-consuming at first, but I can assure you that each of these habits costs far less than re-running a benchmark you can no longer trust.
+
+These remedies are not a panacea, and errors might still occur (_errare humanum est_, at the end of the day), but they put you in a position to understand what went wrong and correct it, which is what separates a benchmark you can trust from one that merely looks good. Happy benchmarking!
