@@ -355,17 +355,6 @@ textarea.site-form__control,
     pointer-events: none;
     translate: 0 -50%;
   }
-  & .hs-error-msgs {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    color: var(--destructive);
-    font-size: var(--text-xs);
-  }
-  & .submitted-message {
-    grid-column: 1 / -1;
-    color: var(--foreground);
-  }
 }
 
 /* A choice among options (radio, choices): a fieldset named by its legend, 4px over its options, the full row. */
