@@ -112,10 +112,10 @@ To change a schema, create a new collection with the configuration you want, upl
 
 #### Delayed Update Visibility
 
-Serverless [separates the write path from the read path](/documentation/serverless/architecture/). An update is recorded in a write-ahead log, a background updater applies it to the collection, and search workers reload changed data on their next check. With `wait=false`, a point isn't searchable the moment the update call returns.
+Serverless [separates the write path from the read path](/documentation/serverless/architecture/). An update is recorded in object storage, applied to the collection in the background, and picked up by search workers on their next check, every few seconds. With `wait=false`, a point isn't searchable the moment the update call returns.
 
 - Setting `wait=true` makes the call return only after the update is applied and the search workers have loaded it, so the point is searchable when the call returns. The client libraries don't all default to the same `wait` value. See [Updates](/documentation/interfaces/#updates) in API & SDKs.
-- Under a heavy write load, Serverless defers new points until they're indexed. Deferred points aren't searchable yet, and an updated point keeps returning its previous version until the new one is indexed. `wait=true` doesn't wait for indexing, so this can happen even with `wait=true`.
+- Under a heavy write load, Serverless defers new points until they're indexed. Deferred points aren't searchable yet, and an updated point keeps returning its previous version until the new one is indexed. With `wait=true`, a write that adds deferred points doesn't complete: the call waits, then returns the status `wait_timeout`, or a timeout error if the request doesn't set `timeout`. The write is stored either way.
 - The point count reflects the last applied write. On a new collection it's absent until the updater has written statistics; a missing or stale count is normal.
 
 Write your application so it tolerates this delay. Reading a point back immediately after writing it and treating a miss as an error will produce false failures.

@@ -13,10 +13,10 @@ This page explains how the parts work together, and what that means for your app
 
 {{< island
     path="content/documentation/headless/serverless-architecture/overview"
-    ratio="960 / 588"
-    title="Qdrant Serverless architecture"
+    ratio="960 / 520"
+    title="Pick a request type to follow it through Qdrant Serverless: a write with `wait=false` or `wait=true`, or a query on a warm or a cold collection."
 >}}
-![The application sends requests to the API. The API records writes in a write-ahead log (WAL), and the updater applies them from the WAL to the collection in object storage; the indexer builds indexes for new segments. The API routes queries to search workers, which load collection data from object storage into memory and a local disk cache.](/documentation/serverless/architecture-overview.svg)
+![Your application sends requests to the API. The API passes writes to write processing, which records them in object storage before the call returns, then applies them to the collection and builds indexes in the background. The API routes queries to search workers, which load collection data from object storage into memory and a local disk cache, and return results through the API. Every search worker checks object storage every few seconds for changes to the collections it holds.](/documentation/serverless/architecture-overview.svg)
 {{< /island >}}
 
 ## Storage
@@ -29,23 +29,17 @@ Because the data lives in object storage instead of on the disks of a set of nod
 
 Upserts and deletes take a path that's separate from search. They accept a [`wait` parameter](/documentation/manage-data/points/#awaiting-result) that decides at which step the call returns. With `wait=false`, a write goes through these steps:
 
-1. The API receives the write and records it in a write-ahead log (WAL), together with other writes to the same collection that arrive at the same moment. The API responds only after the write is recorded.
-1. The updater applies the writes from the WAL to the collection's segments in object storage.
-1. New points go into a segment without a vector index. Once enough new points have built up, the indexer builds the HNSW index and quantized vectors for them, and writes the indexed segment to object storage.
-1. Search workers that hold the collection check object storage for changes regularly, and load new and indexed data.
+1. A write is recorded in object storage, together with other writes to the same collection that arrive at the same moment. The call returns once the write is recorded.
+1. The write is applied to the collection's segments in object storage, after the call has returned.
+1. New points go into a segment without a vector index. Once enough new points have built up, they're indexed in the background: the HNSW index and quantized vectors are built, and the indexed segment is written to object storage.
+1. Every few seconds, each search worker checks object storage for changes to the collections it holds, and loads them. A collection that no worker holds isn't checked: its next query loads the latest data.
 
-{{< island
-    path="content/documentation/headless/serverless-architecture/request-flows"
-    ratio="1092 / 408"
-    title="Step through a write with `wait=false`, a write with `wait=true`, background indexing, and a query on a warm and on a cold collection."
->}}
-![A sequence diagram of a write with wait=false between the client, the API, the write-ahead log (WAL), a search worker, object storage, the updater, and the indexer. The client sends an upsert. The API records the write in the WAL, notifies the updater, and acknowledges the write to the client. The updater then applies the write from the WAL to object storage, and search workers load the change.](/documentation/serverless/architecture-request-flows.svg)
-{{< /island >}}
+With `wait=true`, the call returns after step 2, once the search workers that hold the collection have loaded the change. They don't wait for their next check.
 
 Applying writes and building indexes doesn't run on the search workers. Because writes take a separate path from search, they behave differently than on a dedicated cluster:
 
-- **A write isn't searchable the moment it's stored.** With `wait=false`, the call returns once the write is stored. The points become searchable after the updater has applied it and the search workers have loaded the change. With `wait=true`, the call returns only after both have happened.
-- **Points can wait for the indexer.** Under a heavy write load, Serverless defers new points until they're indexed, so searches don't scan large segments without an index. Deferred points become searchable once the indexer has indexed them.
+- **A write isn't searchable the moment it's stored.** With `wait=false`, the call returns once the write is stored. The points become searchable after the write has been applied and the search workers have loaded the change. With `wait=true`, the call returns only after both have happened.
+- **Points can wait for the indexer.** Under a heavy write load, Serverless defers new points until they're indexed, so searches don't scan large segments without an index. Deferred points become searchable once they're indexed. With `wait=true`, a write that adds deferred points doesn't complete: the call waits, then returns the status `wait_timeout`, or a timeout error if the request doesn't set `timeout`. The write is stored either way.
 - **Writes address points by ID.** Update by filter and delete by filter would make the write path search the collection first. Serverless rejects them, which keeps writes independent of search.
 
 For how to handle this in your application, see [Delayed Update Visibility](/documentation/serverless/#delayed-update-visibility).
@@ -58,7 +52,7 @@ Search workers run the same engine as Qdrant: the same segments, HNSW index, qua
 
 ### Warm and Cold Collections
 
-A collection can be warm or cold. A collection that a search worker has loaded is warm. Queries on it are served from the worker's memory and disk cache.
+A collection can be warm or cold. A collection that a search worker has loaded is warm. Queries on it are served mostly from the worker's memory and disk cache. Data the worker hasn't cached yet is read from object storage.
 
 A collection that hasn't been queried for a while is released from the cache and becomes cold. The next query on it loads the collection from object storage first, so it takes noticeably longer than the queries that follow. After that, the collection is warm again. Only queries keep a collection warm. Writes don't, so a collection that receives writes but no queries still becomes cold.
 
