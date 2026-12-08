@@ -1,5 +1,5 @@
 ---
-title: Qdrant Cloud Inference | Free Embeddings Inside Your Cluster for Hybrid Search
+title: Qdrant Cloud Inference | Free Hosted Embeddings for Hybrid Search
 type: marketing/cloud-inference
 description: Generate dense, sparse, and multivector embeddings inside your Qdrant Cloud cluster at no token cost, and search in the same request.
 build:
