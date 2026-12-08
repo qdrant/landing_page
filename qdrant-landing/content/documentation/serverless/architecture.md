@@ -34,7 +34,7 @@ Upserts and deletes take a path that's separate from search. They accept a [`wai
 1. New points go into a segment without a vector index. Once enough new points have built up, they're indexed in the background: the HNSW index and quantized vectors are built, and the indexed segment is written to object storage.
 1. Every few seconds, each search worker checks object storage for changes to the collections it holds, and loads them. A collection that no worker holds isn't checked: its next query loads the latest data.
 
-With `wait=true`, the call returns after step 2, once the search workers that hold the collection have loaded the change. They don't wait for their next check.
+With `wait=true`, the call waits for step 2. Then the API asks the search workers that hold the collection to load the change right away, instead of at their next check, and the call returns once they have.
 
 Applying writes and building indexes doesn't run on the search workers. Because writes take a separate path from search, they behave differently than on a dedicated cluster:
 
