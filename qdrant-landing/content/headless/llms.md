@@ -151,7 +151,7 @@ fuse them with `"query": { "rrf": {} }`.
   takes time and adds I/O load, and the data must still fit on the smaller disk.
 - Clusters in EU regions run Cloud Inference in the EU, except `all-minilm-l6-v2`,
   `multilingual-e5-small`, and `answerai-colbert-small-v1`, which always run in the US. For EU
-  data residency, use `mxbai-embed-large-v1`, `splade_pp_en_v1`, or `qdrant/bm25`, or embed in
+  data residency, use `mixedbread-ai/mxbai-embed-large-v1`, `prithivida/splade_pp_en_v1`, or `qdrant/bm25`, or embed in
   the EU yourself and send the vectors.
 - A 4xx response is about the request: fix it instead of retrying. Retry 429 and 5xx with backoff.
 
