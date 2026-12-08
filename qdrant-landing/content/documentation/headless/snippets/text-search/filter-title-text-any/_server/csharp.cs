@@ -16,8 +16,7 @@ public class Snippet
                 Model = "sentence-transformers/all-minilm-l6-v2",
             },
             usingVector: "description-dense",
-            filter: MatchTextAny("title", "space war"),
-            payloadSelector: true
+            filter: MatchTextAny("title", "space war")
         );
     }
 }

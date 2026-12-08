@@ -9,27 +9,26 @@ public class Snippet
 		var client = new QdrantClient("localhost", 6334);
 
 		await client.QueryAsync(
-		  collectionName: "{collection_name}",
-		  prefetch:
-		  [
-		    new PrefetchQuery { Query = new float[] { 0.01f, 0.45f, 0.67f }, Limit = 100 },
-		  ],
-		  query: new Formula
-		  {
-		    Expression = new SumExpression
+		    collectionName: "{collection_name}",
+		    prefetch:
+		    [
+		        new PrefetchQuery { Query = new float[] { 0.1f, 0.45f, 0.67f }, Limit = 50 },
+		    ],
+		    query: new Formula
 		    {
-		      Sum =
-		      {
-		        "$score",
-		        new MultExpression
+		        Expression = new SumExpression
 		        {
-		          Mult = { 0.5f, Match("tag", ["h1", "h2", "h3", "h4"]) },
+		            Sum =
+		            {
+		                "$score",
+		                new MultExpression
+		                {
+		                    Mult = { 0.5f, Match("tag", ["h1", "h2", "h3", "h4"]) },
+		                },
+		                new MultExpression { Mult = { 0.25f, Match("tag", ["p", "li"]) } },
+		            },
 		        },
-		        new MultExpression { Mult = { 0.25f, Match("tag", ["p", "li"]) } },
-		      },
-		    },
-		  },
-		  limit: 10
+		    }
 		);
 	}
 }

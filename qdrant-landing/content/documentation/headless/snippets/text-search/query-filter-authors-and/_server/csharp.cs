@@ -8,15 +8,6 @@ public class Snippet
     {
         var client = new QdrantClient("localhost", 6334); // @hide
 
-        var andFilter = new Filter
-        {
-            Must =
-            {
-                MatchKeyword("author", "Larry Niven"),
-                MatchKeyword("author", "Jerry Pournelle"),
-            },
-        };
-
         await client.QueryAsync(
             collectionName: "books",
             query: new Document
@@ -25,8 +16,7 @@ public class Snippet
                 Model = "sentence-transformers/all-minilm-l6-v2",
             },
             usingVector: "description-dense",
-            filter: andFilter,
-            payloadSelector: true
+            filter: MatchKeyword("author", "Larry Niven") & MatchKeyword("author", "Jerry Pournelle")
         );
     }
 }

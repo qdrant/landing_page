@@ -14,8 +14,7 @@ public class Snippet
                 Text = "time travel",
                 Model = "sentence-transformers/all-minilm-l6-v2",
             },
-            usingVector: "description-dense",
-            payloadSelector: true
+            usingVector: "description-dense"
         );
     }
 }

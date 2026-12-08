@@ -1,5 +1,4 @@
 using Qdrant.Client; // @hide
-using Qdrant.Client.Grpc; // @hide
 
 public class Snippet
 {
