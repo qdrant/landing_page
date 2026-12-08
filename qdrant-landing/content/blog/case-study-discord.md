@@ -78,6 +78,22 @@ The first migration was a deployment the ML Platform team owned itself: the one 
 
 Decommissioning the old Helm deployment showed that it had been running on node pools scaled well beyond what it needed. Removing it recovered some of that cost.
 
+## Teams Stand Up Their Own Clusters
+
+Teams now stand up Hybrid Cloud deployments without involving the ML Platform team. By the time the platform team hears about a new cluster, it is working and monitored. One applied ML engineer migrated a deployment from one type of embeddings to a new one without help from the platform team.
+
+{{< quote
+  text="Qdrant Hybrid Cloud dramatically simplified deployments. Now, we have more use cases than ever, and more coming."
+  name="August Karlstedt"
+  avatar="/img/customers/august-karlstedt.png"
+  role="Senior Software Engineer, Machine Learning"
+  company="Discord"
+  logo="/img/customers-case-studies-logo/discord.svg" >}}
+
+For the ML engineer, vector search has become a small step on the way to a feature. As August puts it, the people using those features don't need to know anything about vector search, "and that's the best part."
+
+**[Placeholder: a number from Discord goes here.]**
+
 ## One Engine for Embeddings, Game Similarity, and Shop Relevance
 
 Across applied ML, Qdrant's composable approach to vector search has met the needs of very different applications. Teams use the same engine with different data, filters, and query shapes, and Greg Tobkin, who leads the ML Platform team, puts that range down to how much a single query can express.
@@ -97,22 +113,6 @@ Discord uses Qdrant for several kinds of problems:
 - Shop relevance, with relevance models for the Discord Shop
 
 **[Placeholder video: a public feature that uses Qdrant, such as similar games on a game profile.]**
-
-## Teams Stand Up Their Own Clusters
-
-Teams now stand up Hybrid Cloud deployments without involving the ML Platform team. By the time the platform team hears about a new cluster, it is working and monitored. One applied ML engineer migrated a deployment from one type of embeddings to a new one without help from the platform team.
-
-{{< quote
-  text="Qdrant Hybrid Cloud dramatically simplified deployments. Now, we have more use cases than ever, and more coming."
-  name="August Karlstedt"
-  avatar="/img/customers/august-karlstedt.png"
-  role="Senior Software Engineer, Machine Learning"
-  company="Discord"
-  logo="/img/customers-case-studies-logo/discord.svg" >}}
-
-For the ML engineer, vector search has become a small step on the way to a feature. As August puts it, the people using those features don't need to know anything about vector search, "and that's the best part."
-
-**[Placeholder: a number from Discord goes here.]**
 
 ## From One Helm Chart to an Entire Platform
 
