@@ -1,0 +1,76 @@
+/* One line to copy (partials/marketing-26/components/copy-snippet.html), from the kit's web/lib/copy-snippet.tsx. */
+.copy-snippet {
+  display: inline-flex;
+  max-inline-size: 100%;
+  align-items: center;
+
+  /* A prompt for agents: tight, no fill, only a hairline, so it doesn't compete with the secondary buttons. */
+  &[data-variant="agents"] {
+    gap: var(--qd-spacing-8);
+    padding: 2px 2px 2px 10px;
+    border: 1px solid var(--web-line);
+    border-radius: var(--radius-lg);
+    color: var(--foreground);
+    font-size: var(--qd-font-size-14);
+    line-height: 1.25rem; /* the kit's text-sm sets it */
+  }
+  /* A line of text: on a plate, the text in mono. */
+  &[data-variant="line"] {
+    gap: var(--qd-spacing-12);
+    inline-size: 100%;
+    max-inline-size: 42rem;
+    padding: 6px 6px 6px var(--qd-spacing-16);
+    border-radius: var(--radius-lg);
+    text-align: start;
+  }
+}
+.copy-snippet[data-variant="line"] {
+  background: linear-gradient(to bottom, var(--web-plate-top), var(--card) 70%);
+  border: 1px solid var(--web-plate-edge);
+  box-shadow: inset 0 1px 0 var(--web-highlight), var(--web-plate-shadow);
+}
+.copy-snippet__agents {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.copy-snippet__divider {
+  inline-size: 1px;
+  block-size: 16px;
+  background: var(--web-line);
+}
+/* The icon sits evenly between the divider and the outline. */
+[data-variant="agents"] > .copy-snippet__button {
+  margin-inline-start: -6px;
+}
+.copy-snippet__line {
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+  flex-direction: column;
+  gap: 2px;
+
+  @media (width >= 640px) {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--qd-spacing-8);
+  }
+}
+[data-variant="line"] .copy-snippet__label {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+}
+.copy-snippet__text {
+  overflow: hidden;
+  color: var(--foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* The tokenizer's wrapper (js/code.js) adds no box, so the text truncates as it does without it. */
+.copy-snippet__code {
+  display: contents;
+}

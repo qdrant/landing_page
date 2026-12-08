@@ -1,0 +1,137 @@
+/* FAQ (partials/marketing-26/sections/faq.html). Values from the kit's web/sections/faq.tsx and the design
+   system's Accordion (design-system/components/ui/accordion.tsx). */
+.faq__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+/* split: the heading on the left, the questions on the right. */
+.faq[data-layout="split"] .faq__inner {
+  display: grid;
+  align-items: start;
+  gap: var(--qd-spacing-40);
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--qd-layout-column-gap);
+  }
+}
+
+.faq__list {
+  border-block: 1px solid var(--web-line);
+}
+.faq__item + .faq__item {
+  border-block-start: 1px solid var(--web-line);
+}
+.faq__question {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--qd-spacing-24);
+  padding: 20px var(--qd-spacing-8);
+  border: 1px solid transparent;
+  color: var(--foreground);
+  font-size: var(--qd-font-size-16);
+  line-height: var(--qd-line-height-150);
+  font-weight: var(--qd-font-weight-medium);
+  list-style: none;
+  transition: color 150ms;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+  &:is(summary):hover {
+    color: var(--web-link);
+  }
+  &:is(summary):focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+  [open] > & {
+    color: var(--foreground);
+  }
+  [aria-disabled="true"] > & {
+    opacity: 0.5;
+  }
+}
+.faq__chevron {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  transition: rotate 200ms;
+
+  [open] > .faq__question > & {
+    rotate: 180deg;
+  }
+}
+.faq__answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  padding: 0 var(--qd-spacing-8) var(--qd-spacing-24);
+
+  & a {
+    color: var(--web-link);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    .faq__item {
+      interpolate-size: allow-keywords;
+
+      &::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition: block-size 200ms var(--default-transition-timing-function), content-visibility 200ms allow-discrete;
+      }
+      &[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
+}
+
+/* categories: a row of the website's tab pills (components/tabs.css), at the start and wrapping from md, over the
+   chosen category's questions in a centered 800px column. Without JS every category shows, under its label. */
+.faq__categories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-32);
+}
+.faq__tabs {
+  align-self: flex-start;
+}
+/* Points under the answer, or in its place: 8px apart, their markers on the line color. */
+.faq__points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+  margin: 0;
+  padding-inline-start: 20px;
+  list-style: disc;
+
+  & li::marker {
+    color: var(--web-line-strong);
+  }
+}
+.faq__panel {
+  inline-size: 100%;
+  max-inline-size: var(--qd-layout-narrow-content);
+  margin-inline: auto;
+}
+.faq__panel-label {
+  margin-block-end: var(--qd-spacing-12);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  text-transform: uppercase;
+
+  qd-tabs[data-enhanced] & {
+    display: none;
+  }
+}

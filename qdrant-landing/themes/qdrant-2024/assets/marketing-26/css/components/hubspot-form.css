@@ -1,0 +1,165 @@
+/* A HubSpot form (js/hubspot-form.js) in the design system's look. HubSpot renders its own markup into the
+   element, without its default stylesheet. The inline look (the footer's newsletter) is here: the kit's Input
+   and primary Button (design-system/components/ui/input.tsx, button.tsx) in one wrapping row. The site-form look
+   (a signup form's) shares the site form's rules in site-form.css. */
+.hubspot-form[data-look="inline"] {
+  font-size: var(--qd-font-size-14);
+
+  & form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--qd-spacing-8);
+  }
+  & .hs-form-field {
+    flex: 1 1 14rem;
+    min-inline-size: 0;
+  }
+  & .hs-form-field > label {
+    display: block;
+    margin-block-end: var(--qd-spacing-4);
+    font-weight: var(--qd-ui-label-weight);
+  }
+  & .hs-form-field[class*="email"] > label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  & .hs-input:not([type="checkbox"], [type="radio"]) {
+    inline-size: 100%;
+    block-size: var(--qd-ui-input-height);
+    padding: 2px var(--qd-ui-input-padding-x);
+    border: 1px solid var(--qd-ui-input-border);
+    border-radius: var(--qd-ui-input-radius);
+    background: var(--qd-ui-input-bg);
+    color: var(--foreground);
+    font-size: var(--qd-ui-input-font-size);
+    transition: border-color 150ms, box-shadow 150ms;
+
+    &::placeholder {
+      color: var(--muted-foreground);
+    }
+    &:focus-visible {
+      outline: none;
+      border-color: var(--ring);
+      box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+    }
+  }
+  & .legal-consent-container,
+  & .hs-richtext {
+    flex-basis: 100%;
+    color: var(--muted-foreground);
+    font-size: var(--qd-font-size-12);
+    line-height: var(--qd-line-height-150);
+
+    & a {
+      color: var(--web-link);
+    }
+  }
+  & .hs-submit .hs-button {
+    block-size: var(--qd-ui-button-height);
+    padding-inline: var(--qd-ui-button-padding-x);
+    border: 0;
+    border-radius: var(--qd-ui-button-radius);
+    background-color: var(--qd-ui-button-web-fill);
+    box-shadow: var(--qd-ui-button-raised);
+    color: var(--qd-ui-button-text-color);
+    font-family: var(--qd-ui-button-font);
+    font-size: var(--qd-ui-button-font-size);
+    font-weight: var(--qd-ui-button-weight);
+    cursor: pointer;
+    transition: background-color var(--qd-ui-button-duration) var(--qd-ui-button-ease);
+
+    &:hover {
+      background-color: var(--qd-ui-button-web-fill-hover);
+    }
+    &:focus-visible {
+      outline: none;
+      box-shadow:
+        0 0 0 var(--qd-ui-button-focus-offset) var(--background),
+        0 0 0 calc(var(--qd-ui-button-focus-offset) + var(--qd-ui-focus-width)) var(--qd-ui-button-web-focus-ring);
+    }
+  }
+}
+
+/* Feedback, in both looks (the old marketing pages' _hubspot-form.scss, moved to the design system's states). */
+
+/* An invalid field after a submit: the kit's Input and NativeSelect with aria-invalid, a red border and a soft
+   red ring (design-system/components/ui/input.tsx). HubSpot marks the field with .invalid and .error. */
+.hubspot-form {
+  --hubspot-invalid-border: var(--destructive);
+  --hubspot-invalid-ring: color-mix(in srgb, var(--destructive) 20%, transparent);
+}
+[data-theme="dark"] .hubspot-form {
+  --hubspot-invalid-border: color-mix(in srgb, var(--destructive) 50%, transparent);
+  --hubspot-invalid-ring: color-mix(in srgb, var(--destructive) 40%, transparent);
+}
+.hubspot-form[data-look] .hs-input:is(.invalid, .error, [aria-invalid="true"]):not([type="checkbox"], [type="radio"]) {
+  border-color: var(--hubspot-invalid-border);
+  box-shadow: 0 0 0 2px var(--hubspot-invalid-ring);
+}
+.hubspot-form[data-look] input:is([type="checkbox"], [type="radio"]):is(.invalid, .error) {
+  border-color: var(--hubspot-invalid-border);
+}
+
+/* A field's message and the rollup by the button ("Please complete all required fields."): the kit's FieldError,
+   12px in the error color. */
+.hubspot-form .hs-error-msgs {
+  margin: var(--qd-spacing-4) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--destructive);
+  font-size: var(--text-xs);
+  line-height: 1.625;
+
+  & label {
+    margin: 0;
+    font-weight: normal;
+  }
+}
+.hubspot-form .hs_error_rollup {
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+
+  & .hs-error-msgs {
+    margin: 0;
+  }
+}
+
+/* What shows in place of the form once it is sent: the design system's Alert, success variant
+   (design-system/components/ui/alert.tsx, its colors from alert.css), at the form's 14px. js/hubspot-form.js
+   makes it a status message and moves the focus to it, since the form the visitor was in is gone. */
+.hubspot-form .submitted-message {
+  padding: var(--qd-spacing-12) var(--qd-spacing-16);
+  border: 1px solid var(--qd-ui-alert-success-border);
+  border-radius: var(--radius-lg);
+  background: var(--qd-ui-alert-success-bg);
+  color: var(--qd-ui-alert-success-fg);
+  font-size: var(--qd-font-size-14);
+  line-height: var(--qd-line-height-150);
+  outline: none;
+
+  /* HubSpot's editor writes colors and sizes into style="", which only !important outweighs. */
+  & * {
+    color: inherit !important;
+    font-size: inherit !important;
+    background-color: transparent !important;
+  }
+  & p {
+    margin: 0;
+  }
+  & p + p {
+    margin-block-start: var(--qd-spacing-8);
+  }
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+/* Shown when HubSpot's script did not load (blocked by the reader's tracker protection). */
+.hubspot-form__fallback {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+}

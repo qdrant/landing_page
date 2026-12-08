@@ -1,0 +1,198 @@
+/* The hero (partials/marketing-26/sections/hero.html). Values from the kit's web/sections/hero.tsx. */
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-48);
+
+  /* split: 96px between the text and visual and the proof row, from lg. */
+  .hero[data-layout="split"] > & {
+    @media (width >= 1024px) {
+      gap: 96px;
+    }
+  }
+}
+/* From lg, 120px above (the section maximum) and 80px below (the minimum), for more room around the hero (the kit's
+   Home hero, className "lg:py-0 lg:pt-30 lg:pb-20", 2026-12-01). */
+.hero[data-spacious] {
+  @media (width >= 1024px) {
+    padding-block: var(--qd-layout-section-padding-max) var(--qd-layout-section-padding-min);
+  }
+}
+
+/* split: text on the left, the visual on the right, from lg. */
+.hero__body {
+  display: grid;
+  /* One column that never grows past the screen. In the kit the column is auto-sized, so on phones the 440px
+     visual widens it past the viewport and the section's clip cuts off the heading (reported upstream). */
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--qd-spacing-48);
+
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--qd-layout-column-gap);
+  }
+}
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-24);
+}
+.hero__visual {
+  justify-self: center;
+  max-inline-size: 100%;
+
+  @media (width >= 1024px) {
+    justify-self: end;
+  }
+}
+/* A bare visual in a split hero takes the column's width (the Home planet, which reaches past it from lg). */
+.hero[data-layout="split"] .hero__visual[data-frame="none"] {
+  inline-size: 100%;
+}
+
+/* centered: everything on one axis, the visual under it. */
+.hero[data-layout="centered"] {
+  & .hero__inner {
+    align-items: center;
+    gap: var(--qd-spacing-40);
+  }
+  & .hero__body {
+    display: flex;
+    /* The column's width, not its content's: a centered flex item sizes to its content, and a wide visual (the
+       Home page's 1200px planet) would widen the text past a phone's screen. */
+    inline-size: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--qd-spacing-40);
+  }
+  & .hero__text {
+    align-items: center;
+    gap: var(--qd-spacing-40);
+    text-align: center;
+  }
+  & .hero__visual {
+    justify-self: auto;
+    max-inline-size: 56rem;
+  }
+  & .hero__pills,
+  & .hero__trust {
+    justify-content: center;
+  }
+}
+
+.hero__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-8);
+}
+.hero__note {
+  max-inline-size: var(--web-measure); /* the kit's type.small, 2026-12-01 */
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+}
+.hero__note-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Proof points: a plain row of an icon and a label each. */
+.hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-12) var(--qd-spacing-48);
+  /* The primary text color (the kit, 2026-11-30). */
+  color: var(--foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+
+  & > li {
+    display: flex;
+    align-items: center;
+    gap: var(--qd-spacing-8);
+  }
+}
+.hero__trust-icon {
+  color: var(--web-indigo);
+}
+
+/* The prompt for agents sits above the title and reads like an eyebrow: 16px from the title when centered. */
+.hero__snippet {
+  display: flex;
+}
+.hero[data-layout="centered"] .hero__snippet {
+  justify-content: center;
+  margin-block-end: calc(-1 * var(--qd-spacing-24));
+}
+/* A bare visual that is the page's backdrop (the Home planet): more room around it, and never in the pointer's way. */
+.hero[data-layout="centered"] .hero__visual[data-frame="none"] {
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin-block: var(--qd-spacing-24);
+  pointer-events: none;
+
+  & > * {
+    margin-inline: auto;
+  }
+}
+
+/* wide: the heading block, then the media across the whole container, then the proof points, 48px apart (64px from
+   lg). The title takes the left 60% and the text and actions the right 40%, 64px apart, from xl; below xl they
+   stack, where a 64px title would break word by word (the kit's hero.tsx, kept 2026-12-01). Pills and the note
+   follow the heading, on the right from lg. */
+.hero[data-layout="wide"] {
+  & .hero__inner,
+  & .hero__body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--qd-spacing-48);
+
+    @media (width >= 1024px) {
+      gap: var(--qd-spacing-64);
+    }
+  }
+  & .hero__text {
+    align-items: stretch;
+    gap: var(--qd-spacing-32);
+  }
+  & .hero__text > .section-header {
+    @media (width >= 1024px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    @media (width >= 1280px) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: var(--qd-spacing-64);
+    }
+  }
+  & .hero__pills,
+  & .hero__note {
+    @media (width >= 1024px) {
+      align-self: flex-end;
+    }
+  }
+  & .hero__visual,
+  & .hero__visual.media-frame {
+    justify-self: auto;
+    inline-size: 100%;
+  }
+}
+
+/* media "code": the tray fills the media slot and the code panel is its plate (the kit's CodePanel with
+   "web-plate w-full"), so the plate's light shows through the panel. */
+.hero__media[data-media="code"] {
+  justify-self: stretch;
+  inline-size: 100%;
+  border-radius: calc(var(--radius-xl) + 6px);
+}
+.hero__code {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+
+  & > .code-panel {
+    background: none;
+  }
+}

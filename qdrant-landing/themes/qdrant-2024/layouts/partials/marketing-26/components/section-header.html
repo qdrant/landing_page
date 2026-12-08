@@ -1,0 +1,63 @@
+{{- /*
+  section-header: the heading block that opens most sections (the kit's web/lib/section-header.tsx): an optional
+  kicker with its blinking node, the title, a line or two of text, and actions. A left-aligned block under an h2
+  wraps at its text's reading measure; a centered one grows wider (components/section-header.css, 2026-12-01).
+
+  Params:
+    title        string  required
+    kicker       string  optional
+    description  string  optional; may mark `code`, **bold**, and [links](href) (lib/inline.html)
+    action       map     optional { label, href }: a secondary button
+    actions      slice   optional, instead of action: maps of { label, href, variant?, size?, attrs? } for buttons
+    actionsHTML  string  optional, instead of buttons: rendered HTML for the actions' place (a search field)
+    layout       string  optional: "stacked" (default), "split", or "action"
+    align        string  optional: "left" (default) or "center" (stacked only)
+    level        string  optional: "h2" (default) or "h1" (the page's heading, in the page heading size)
+    id           string  optional, the title's id, for a section's aria-labelledby
+
+  Example:
+    {{ partial "marketing-26/components/section-header.html" (dict "title" "FAQs" "level" "h2" "id" "faq-title") }}
+*/ -}}
+{{- if not .title }}{{ errorf "marketing-26/section-header: title is required" }}{{ end -}}
+{{- $layout := .layout | default "stacked" -}}
+{{- if not (in (slice "stacked" "split" "action") $layout) }}{{ errorf "marketing-26/section-header: layout %q is not stacked, split, or action" $layout }}{{ end -}}
+{{- $align := .align | default "left" -}}
+{{- $level := .level | default "h2" -}}
+{{- $titleClass := cond (eq $level "h1") "heading-page" "heading-section" -}}
+
+{{- $buttons := slice -}}
+{{- with .action }}{{ $buttons = $buttons | append (dict "label" .label "href" .href "variant" "secondary") }}{{ end -}}
+{{- range .actions }}{{ $buttons = $buttons | append . }}{{ end -}}
+
+{{- $kicker := "" -}}
+{{- with .kicker }}
+  {{- /* Each node blinks at its own offset (0 to 1.75s), steady for the same text. */}}
+  {{- $delay := mul (mod (hash.FNV32a .) 8) 0.25 -}}
+  {{- $kicker = printf `<p class="kicker section-header__kicker"><span class="section-header__kicker-node"><svg class="node web-hex web-hex-blink" viewBox="0 0 7 8" aria-hidden="true" style="--web-node-delay: %vs"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg></span>%s</p>` $delay (htmlEscape .) -}}
+{{- end -}}
+{{- $title := printf `<%s class="%s section-header__title"%s>%s</%s>` $level $titleClass (cond (isset . "id") (printf ` id="%s"` .id) "") (htmlEscape .title) $level -}}
+{{- $description := "" -}}
+{{- with .description }}{{ $description = printf `<p class="text-lead section-header__description">%s</p>` (partial "marketing-26/lib/inline.html" .) }}{{ end -}}
+{{- $actions := "" -}}
+{{- if $buttons }}
+  {{- $html := "" }}
+  {{- range $buttons }}
+    {{- $html = printf "%s%s" $html (partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" (.variant | default "primary") "size" (.size | default "default") "attrs" .attrs)) }}
+  {{- end }}
+  {{- $actions = printf `<div class="section-header__actions">%s</div>` $html -}}
+{{- else if .actionsHTML }}
+  {{- $actions = printf `<div class="section-header__actions">%s</div>` .actionsHTML -}}
+{{- end -}}
+
+<div class="section-header" data-layout="{{ $layout }}" data-align="{{ $align }}" data-level="{{ $level }}">
+  {{- if eq $layout "split" }}
+  <div class="section-header__lead">{{ $kicker | safeHTML }}{{ $title | safeHTML }}</div>
+  <div class="section-header__aside">{{ $description | safeHTML }}{{ $actions | safeHTML }}</div>
+  {{- else if eq $layout "action" }}
+  <div class="section-header__lead">{{ $kicker | safeHTML }}{{ $title | safeHTML }}{{ $description | safeHTML }}</div>
+  {{ $actions | safeHTML }}
+  {{- else }}
+  {{ $kicker | safeHTML }}{{ $title | safeHTML }}{{ $description | safeHTML }}{{ $actions | safeHTML }}
+  {{- end }}
+</div>
+{{- /* */ -}}

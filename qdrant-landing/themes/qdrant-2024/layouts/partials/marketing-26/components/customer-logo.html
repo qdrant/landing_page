@@ -1,0 +1,48 @@
+{{- /*
+  customer-logo: a customer's logo from the kit's web/assets/logos/customers (the kit's CustomerLogo,
+  web/lib/customer-logo.tsx). Mono by default: the logo in the current text color, so it follows the theme. Each
+  logo has <id>.svg (color) and <id>-mono.svg (a mask: the logo white, cut-outs black), used here as a luminance
+  mask. The proportions come from the mono file's viewBox, read at build time, so new kit logos need no data here.
+
+  Params:
+    id       string  required, the logo's id (the file name: "hubspot", "telekom")
+    name     string  optional, the accessible name (defaults to the id, title-cased)
+    height   string  optional, a CSS length (28px by default); the width follows the proportions
+    balance  bool    optional: size by area instead of height, as the kit's logo cloud does, so a wide wordmark
+                     is shorter than a square mark and none looks louder (about 2,000px², between 16 and 40px tall)
+    class    string  optional, extra classes
+    version  string  optional: "mono" (default) or "color", the logo's own colors from <id>.svg as an image, at the
+                     same size, for light backgrounds (the kit's version "color"); renders nothing when the logo has
+                     no color file, so a caller can fall back to the mono one
+
+  Example:
+    {{ partial "marketing-26/components/customer-logo.html" (dict "id" "hubspot" "name" "HubSpot" "balance" true) }}
+*/ -}}
+{{- if not .id }}{{ errorf "marketing-26/customer-logo: id is required" }}{{ end -}}
+{{- with resources.Get (printf "brand-kit/web/assets/logos/customers/%s-mono.svg" .id) }}
+  {{- $file := . | fingerprint "sha512" -}}
+  {{- $box := findRESubmatch `viewBox="([-\d.]+)[ ,]+([-\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)"` .Content 1 -}}
+  {{- if not $box }}{{ errorf "marketing-26/customer-logo: %s-mono.svg has no viewBox" $.id }}{{ end -}}
+  {{- $w := float (index (index $box 0) 3) -}}
+  {{- $h := float (index (index $box 0) 4) -}}
+  {{- $height := $.height | default "28px" -}}
+  {{- if $.balance }}
+    {{- $px := math.Round (math.Sqrt (div 2000.0 (div $w $h))) -}}
+    {{- $height = printf "%dpx" (int (math.Min 40 (math.Max 16 $px))) -}}
+  {{- end -}}
+  {{- $name := $.name | default (title (replace $.id "-" " ")) -}}
+  {{- if eq $.version "color" }}
+    {{- with resources.Get (printf "brand-kit/web/assets/logos/customers/%s.svg" $.id) }}
+      {{- $color := . | fingerprint "sha512" -}}
+      {{- $cbox := findRESubmatch `viewBox="([-\d.]+)[ ,]+([-\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)"` .Content 1 -}}
+      {{- $cw := cond (gt (len $cbox) 0) (float (index (index $cbox 0) 3)) $w -}}
+      {{- $ch := cond (gt (len $cbox) 0) (float (index (index $cbox 0) 4)) $h -}}
+<img class="customer-logo-color{{ with $.class }} {{ . }}{{ end }}" src="{{ $color.RelPermalink }}" alt="{{ $name }}" width="{{ math.Round $cw | int }}" height="{{ math.Round $ch | int }}" loading="lazy" decoding="async" style="{{ printf "--customer-logo-height: %s" $height | safeCSS }}">
+    {{- end }}
+  {{- else }}
+  {{- $style := printf "--customer-logo: url(%s); --customer-logo-ratio: %v / %v; --customer-logo-height: %s" $file.RelPermalink $w $h $height -}}
+<span class="customer-logo{{ with $.class }} {{ . }}{{ end }}" role="img" aria-label="{{ $name }}" style="{{ $style | safeCSS }}"></span>
+  {{- end }}
+{{- else }}
+  {{- errorf "marketing-26/customer-logo: no logo %q in the kit's web/assets/logos/customers" .id }}
+{{- end -}}

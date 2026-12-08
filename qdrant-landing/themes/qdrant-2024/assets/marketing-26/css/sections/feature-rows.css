@@ -1,0 +1,70 @@
+/* Feature rows (partials/marketing-26/sections/feature-rows.html). Values from the kit's
+   web/sections/feature-rows.tsx. */
+.feature-rows__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+.feature-rows__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-64);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-spacing-96);
+  }
+}
+.feature-rows__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--qd-spacing-32);
+  scroll-margin-block-start: 96px;
+
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--qd-layout-column-gap);
+  }
+}
+.feature-rows__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-16);
+
+  @media (width >= 1024px) {
+    max-inline-size: 28rem;
+
+    [data-media="left"] > & {
+      order: 2;
+      justify-self: end;
+    }
+  }
+}
+/* A single row without a header is the whole section: 32px apart, up to 32rem wide from lg (the kit's lg:max-w-lg). */
+.feature-rows__text[data-single] {
+  gap: var(--qd-spacing-32);
+
+  @media (width >= 1024px) {
+    max-inline-size: 32rem;
+  }
+}
+/* The media hugs its visual, on the outer side of its row. */
+.feature-rows__media {
+  justify-self: center;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+
+  @media (width >= 1024px) {
+    justify-self: end;
+
+    [data-media="left"] > & {
+      order: 1;
+      justify-self: start;
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{{- /*
+  quote, on marketing-26 pages: a quote in a post's text, as the kit's Prose quote (web/sections/article.tsx): an
+  indigo rule, the quote in the large text size, then who said it in mono. The same parameters as the site's
+  quote shortcode (layouts/shortcodes/quote.html), whose card stylesheet is not loaded here: text and name carry
+  the quote; name_url links the name; role and company follow it. The kit's quote has no pictures, so avatar
+  and logo are not shown, and featured looks like any other quote.
+*/ -}}
+{{- $page := .Page -}}
+{{- $text := .Get "text" | default "" -}}
+{{- if not $text }}{{ errorf "quote shortcode in %q needs a `text` param" $page.Path }}{{ end -}}
+{{- $name := .Get "name" -}}
+{{- $nameURL := .Get "name_url" -}}
+{{- $detail := slice -}}
+{{- with .Get "role" }}{{ $detail = $detail | append . }}{{ end -}}
+{{- with .Get "company" }}{{ $detail = $detail | append . }}{{ end -}}
+<figure class="quote-block">
+  <blockquote class="quote-block__quote">
+    <p>{{ $page.RenderString (trim $text "\n ") }}</p>
+  </blockquote>
+  {{- if $name }}
+  <figcaption class="quote-block__cite">
+    {{- /* In content, so the new-tab note is the shell's (see _markup/render-link.html), not text in the link. */}}
+    {{- with $nameURL }}{{ $ext := partial "marketing-26/lib/external-link.html" . }}<a href="{{ . }}"{{ $ext.attrs }}{{ if $ext.external }} aria-describedby="new-tab-note"{{ end }}>{{ $name }}</a>{{ else }}{{ $name }}{{ end -}}
+    {{- with $detail }}, {{ delimit . ", " }}{{ end -}}
+  </figcaption>
+  {{- end }}
+</figure>
+{{- /* */ -}}

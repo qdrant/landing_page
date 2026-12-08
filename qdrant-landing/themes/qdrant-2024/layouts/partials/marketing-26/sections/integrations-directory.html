@@ -1,0 +1,107 @@
+{{- /*
+  integrations-directory: integrations by category: the website's tab pills with a count each, a search field, and
+  cards with the name, a line, and the category. Kit: web/sections/integrations-directory.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/integrations-directory.
+
+  The server renders every card, grouped by category under its name and count (the kit's All view). <qd-integrations-
+  directory> (js/integrations-directory.js) adds the behavior: a tab shows one category, a search filters by name, line,
+  and category as you type, and both show one flat grid (the category tag on each card only under All). Tab counts
+  follow the search. The tabs are the ARIA tabs pattern over one results panel; the shown tab and its count, or the
+  empty text, are announced through a polite live region. Without JS every card shows, grouped, and the tabs and search
+  stay hidden, since they would do nothing.
+
+  Each card's logo comes from the kit's brand logo library (components/brand-logo.html), in one color above its name
+  at an even optical size in a 32px row, silent to screen readers since the name follows; a company without a file
+  there shows only its name. On phones the categories stay tabs, on one line, scrolling and swiping (js/tab-row.js).
+
+  Params:
+    page               Page    required
+    categories         slice   required, the category names, in tab order
+    items              slice   required, maps of { name, category, text?, href, logo? (its id in the kit's
+                               web/content/brand-logos.ts, "integrations/n8n") }
+    allLabel           string  optional, the tab that shows everything ("All" by default, the kit's)
+    searchPlaceholder  string  optional, the search field's hint and label ("Search" by default, the kit's)
+    emptyText          string  optional, shown when nothing matches ("No results" by default, the kit's)
+    header             map     optional { kicker?, title, description? }
+    label              string  optional, the section's name when it has no header (the page header's title before it)
+    id                 string  optional, the section's id
+
+  Example:
+    {{ partial "marketing-26/sections/integrations-directory.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- if not .categories }}{{ errorf "marketing-26/integrations-directory: categories is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- if not .items }}{{ errorf "marketing-26/integrations-directory: items is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "integrations-directory") -}}
+{{- $n := add (.page.Store.Get "marketing-26-integrations-directory" | default 0) 1 -}}
+{{- .page.Store.Set "marketing-26-integrations-directory" $n -}}
+{{- $base := printf "integrations-directory-%d" $n -}}
+{{- $items := .items -}}
+{{- range $items }}{{ if not (in $.categories .category) }}{{ errorf "marketing-26/integrations-directory: %q has category %q, which is not in categories" .name .category }}{{ end }}{{ end -}}
+{{- $placeholder := .searchPlaceholder | default "Search" -}}
+{{- $cardLevel := cond (isset . "header") "h4" "h3" -}}
+
+<section class="integrations-directory section web-seam" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }}
+  {{- if .header }} aria-labelledby="{{ $base }}-title"{{ else }}{{ with .label }} aria-label="{{ . }}"{{ end }}{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner integrations-directory__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" (printf "%s-title" $base)
+          "kicker" .kicker "title" .title "description" .description) }}
+    {{- end }}
+    <qd-integrations-directory class="integrations-directory__body">
+      <div class="integrations-directory__toolbar">
+        {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "tab-row") }}
+        <div class="tab-list web-tray integrations-directory__tabs" role="tablist" aria-label="Categories">
+          <button class="tab integrations-directory__tab" type="button" role="tab" id="{{ $base }}-tab-all" aria-controls="{{ $base }}-panel" aria-selected="true" data-category="">
+            {{- .allLabel | default "All" }} <span class="integrations-directory__tab-count" data-count>{{ len $items }}</span></button>
+          {{- range $i, $c := .categories }}
+          <button class="tab integrations-directory__tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel" aria-selected="false" tabindex="-1" data-category="{{ $c }}">
+            {{- $c }} <span class="integrations-directory__tab-count" data-count>{{ len (where $items "category" $c) }}</span></button>
+          {{- end }}
+        </div>
+        <label class="integrations-directory__search">
+          <span class="visually-hidden">{{ $placeholder }}</span>
+          {{ partial "marketing-26/icon.html" (dict "name" "search" "size" 16 "class" "integrations-directory__search-icon") }}
+          <input class="integrations-directory__search-input" type="search" placeholder="{{ $placeholder }}" autocomplete="off">
+        </label>
+      </div>
+      <div class="visually-hidden" aria-live="polite" data-status></div>
+      <div class="integrations-directory__results" role="tabpanel" id="{{ $base }}-panel" aria-labelledby="{{ $base }}-tab-all" data-view="grouped">
+        {{- range $c := .categories }}
+          {{- $list := where $items "category" $c }}
+          {{- if $list }}
+        <div class="integrations-directory__group" data-group="{{ $c }}">
+          <div class="integrations-directory__group-head">
+            {{ printf `<%s class="heading-card">%s</%s>` (cond (eq $cardLevel "h4") "h3" "h2") (htmlEscape $c) (cond (eq $cardLevel "h4") "h3" "h2") | safeHTML }}
+            <span class="integrations-directory__group-count">{{ len $list }}</span>
+          </div>
+          <ul class="integrations-directory__cards">
+            {{- range $list }}
+            <li class="integrations-directory__item" data-category="{{ .category }}" data-search="{{ lower (printf "%s %s %s" .name (.text | default "") .category) }}">
+              <a class="integrations-directory__card web-plate" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
+                {{- with .logo }}
+                  {{- with partial "marketing-26/components/brand-logo.html" (dict "id" . "area" 1000 "max" 32 "decorative" true "class" "integrations-directory__logo") }}
+                <span class="integrations-directory__logo-row">{{ . }}</span>
+                  {{- end }}
+                {{- end }}
+                <span class="integrations-directory__card-head">
+                  {{ printf `<%s class="heading-card integrations-directory__name">%s</%s>` $cardLevel (htmlEscape .name) $cardLevel | safeHTML }}
+                  <span class="integrations-directory__category">{{ .category }}</span>
+                </span>
+                {{- with .text }}
+                <span class="text-small integrations-directory__text">{{ . }}</span>
+                {{- end }}
+              {{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>
+            </li>
+            {{- end }}
+          </ul>
+        </div>
+          {{- end }}
+        {{- end }}
+        <div class="integrations-directory__empty web-plate" data-empty hidden>
+          <p class="text-body">{{ .emptyText | default "No results" }}</p>
+        </div>
+      </div>
+    </qd-integrations-directory>
+  </div>
+</section>

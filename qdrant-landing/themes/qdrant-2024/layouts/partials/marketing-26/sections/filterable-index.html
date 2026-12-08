@@ -1,0 +1,122 @@
+{{- /*
+  filterable-index: a directory's body: groups of checkbox filters on the left (sticky from lg; on phones a row of
+  columns that scrolls sideways above the results), then a search field, the result count, a grid or list toggle, and
+  every card on one page (no pagination). Kit: web/sections/filterable-index.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/filterable-index.
+
+  The server renders every card. <qd-filterable-index> (js/filterable-index.js) adds the behavior: options in one group
+  widen the results (any of them), groups narrow them (all groups), the search matches name and title, and the count,
+  announced through a polite live region, follows both. Each option shows how many entries have it, over all entries.
+  The clear button shows once a filter is on and clears the filters and the search; an empty result offers it too. The
+  view toggle is two buttons with aria-pressed. Without JS every card shows and the controls stay hidden, since they
+  would do nothing.
+
+  The company's name stands in for its logo, as in the kit, until the logo files are exported.
+
+  Params:
+    page               Page    required
+    groups             slice   required, maps of { id, label, options (slice of strings) }
+    items              slice   required, maps of { name, title, meta?, href, facets (map of group id to a slice of
+                               options) }; the first `industry` facet shows on the card, as the kit's
+    layout             string  optional: "grid" (default, the kit's only variant; the reader can switch to a list)
+    filterTitle        string  optional ("Filters" by default, the kit's)
+    searchPlaceholder  string  optional, the search field's hint and label ("Search" by default, the kit's)
+    clearLabel         string  optional ("Clear" by default, the kit's)
+    countLabel         string  optional, after the count ("results" by default, the kit's placeholder)
+    emptyText          string  optional, when nothing matches ("No results" by default, the kit's placeholder)
+    label              string  optional, the section's name (the page header's title above it); without it the
+                               filter title names the section
+    id                 string  optional, the section's id
+
+  Example:
+    {{ partial "marketing-26/sections/filterable-index.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- if not .groups }}{{ errorf "marketing-26/filterable-index: groups is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- if not .items }}{{ errorf "marketing-26/filterable-index: items is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $layout := .layout | default "grid" -}}
+{{- if ne $layout "grid" }}{{ errorf "marketing-26/filterable-index: layout %q is not grid" $layout }}{{ end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "filterable-index") -}}
+{{- $n := add (.page.Store.Get "marketing-26-filterable-index" | default 0) 1 -}}
+{{- .page.Store.Set "marketing-26-filterable-index" $n -}}
+{{- $base := printf "filterable-index-%d" $n -}}
+{{- $items := .items -}}
+{{- $placeholder := .searchPlaceholder | default "Search" -}}
+{{- $clear := .clearLabel | default "Clear" -}}
+
+<section class="filterable-index section web-seam" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }}
+  {{- with .label }} aria-label="{{ . }}"{{ else }} aria-labelledby="{{ $base }}-filters"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner">
+  <qd-filterable-index class="filterable-index__inner">
+    <aside class="filterable-index__filters" aria-labelledby="{{ $base }}-filters">
+      <div class="filterable-index__filters-head">
+        <h2 class="kicker" id="{{ $base }}-filters">{{ .filterTitle | default "Filters" }}</h2>
+        {{ partial "marketing-26/components/button.html" (dict "label" $clear "variant" "ghost" "size" "xs" "attrs" (dict "data-clear" "" "hidden" "")) }}
+      </div>
+      <div class="filterable-index__groups">
+        {{- range $g := .groups }}
+        <fieldset class="filterable-index__group">
+          <legend class="text-small filterable-index__legend">{{ $g.label }}</legend>
+          <ul class="filterable-index__options">
+            {{- range $o := $g.options }}
+              {{- $count := 0 }}
+              {{- range $items }}{{ if in (index .facets $g.id | default slice) $o }}{{ $count = add $count 1 }}{{ end }}{{ end }}
+            <li>
+              <label class="text-small filterable-index__option">
+                <span class="filterable-index__check">
+                  <input type="checkbox" name="{{ $g.id }}" value="{{ $o }}">
+                  {{ partial "marketing-26/icon.html" (dict "name" "check" "size" 14) }}
+                </span>
+                <span class="filterable-index__option-label">{{ $o }}</span>
+                <span class="filterable-index__option-count">{{ $count }}</span>
+              </label>
+            </li>
+            {{- end }}
+          </ul>
+        </fieldset>
+        {{- end }}
+      </div>
+    </aside>
+
+    <div class="filterable-index__main">
+      <div class="filterable-index__toolbar">
+        <label class="filterable-index__search">
+          <span class="visually-hidden">{{ $placeholder }}</span>
+          {{ partial "marketing-26/icon.html" (dict "name" "search" "size" 16) }}
+          <input class="filterable-index__search-input" type="search" placeholder="{{ $placeholder }}" autocomplete="off">
+        </label>
+        <div class="filterable-index__summary">
+          <p class="text-small" aria-live="polite"><span class="filterable-index__count" data-count>{{ len $items }}</span> {{ .countLabel | default "results" }}</p>
+          {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "tab-row") }}
+          <div class="tab-list web-tray filterable-index__views" role="group" aria-label="View">
+            <button class="tab filterable-index__view" type="button" aria-pressed="true" aria-label="Grid" data-view="grid">
+              {{- partial "marketing-26/icon.html" (dict "name" "layout-grid" "size" 16) }}</button>
+            <button class="tab filterable-index__view" type="button" aria-pressed="false" aria-label="List" data-view="list">
+              {{- partial "marketing-26/icon.html" (dict "name" "list" "size" 16) }}</button>
+          </div>
+        </div>
+      </div>
+
+      <ul class="filterable-index__cards" data-view="grid">
+        {{- range $items }}
+          {{- if not .href }}{{ errorf "marketing-26/filterable-index: %q needs an href" .name }}{{ end }}
+        <li class="filterable-index__item" data-search="{{ lower (printf "%s %s" .name .title) }}" data-facets="{{ jsonify (.facets | default dict) }}">
+          <a class="filterable-index__card web-plate" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
+            <span class="filterable-index__name">{{ .name }}</span>
+            <h3 class="heading-card filterable-index__title">{{ .title }}</h3>
+            <span class="text-xsmall filterable-index__meta">
+              {{- with index (.facets | default dict) "industry" }}<span class="filterable-index__facet">{{ index . 0 }}</span>{{ end }}
+              {{- with .meta }}<span class="filterable-index__meta-end">{{ . }}</span>{{ end -}}
+            </span>
+          {{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>
+        </li>
+        {{- end }}
+      </ul>
+      <div class="filterable-index__empty web-plate" data-empty hidden>
+        <p class="text-body">{{ .emptyText | default "No results" }}</p>
+        {{ partial "marketing-26/components/button.html" (dict "label" $clear "variant" "secondary" "attrs" (dict "data-clear" "")) }}
+      </div>
+    </div>
+  </qd-filterable-index>
+  </div>
+</section>

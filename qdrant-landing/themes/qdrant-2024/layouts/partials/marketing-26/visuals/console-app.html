@@ -1,0 +1,89 @@
+{{- /*
+  console-app: the Qdrant Cloud Console, interactive, in a browser window, as the kit's Managed Cloud page shows it
+  (web/visuals/cloud.tsx, around the product library's ProductApp):
+    - screen "create-cluster": CloudHero, 1200 by 700, up to 1000px wide, creating a Dedicated Cluster, opened on
+      Cluster Settings (lib/console-create-cluster.html);
+    - screen "metrics": CloudConsoleTab, 1200 by 760, the cluster specific-gecko-rose on its Metrics tab
+      (lib/console-metrics.html, lib/console-chart.html);
+    - screen "hybrid": HybridHero (web/visuals/hybrid-cloud.tsx), 1200 by 800, up to 1000px wide, the Hybrid Cloud
+      environment hc-environment with the clusters running in it (lib/console-hybrid.html, lib/console-clusters.html).
+  The window has its own frame, so a section shows it bare (visualFrame: none).
+
+  A port, not the kit's React: lib/browser-window.html (js/browser-window.js) around the screen, js/console-app.js
+  for its controls, css/visuals/console-app.css, and the example data in data/marketing-26/console.yaml. The controls
+  inside a screen are live; what the kit's screen sends to another Console screen is drawn but still (each screen's
+  partial lists it). Keep them in step with the kit's product/console/ when it's bumped. The old, still screens of the
+  Resilience page are other visuals (console-*.html, css/visuals/console.css).
+
+  Params:
+    page    Page    required
+    screen  string  required: "create-cluster", "metrics", or "hybrid"
+
+  Example (front matter):
+    visual: { name: console-app, screen: create-cluster }
+    visualFrame: none
+*/ -}}
+{{- if not .page }}{{ errorf "marketing-26/console-app: page is required" }}{{ end -}}
+{{- $screen := .screen -}}
+{{- if not (in (slice "create-cluster" "metrics" "hybrid") $screen) }}
+  {{- errorf "marketing-26/console-app: screen %q is not create-cluster, metrics, or hybrid (page %s)" $screen .page.RelPermalink }}
+{{- end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "console-app") -}}
+{{- $d := index hugo.Data "marketing-26" "console" -}}
+{{- /* Ids unique in the page, as a page (the catalog) may show the same screen twice. */ -}}
+{{- $n := .page.Store.Get "consoleAppCount" | default 0 -}}
+{{- .page.Store.Set "consoleAppCount" (add $n 1) -}}
+{{- $id := printf "console-%s-%d" $screen $n -}}
+{{- $app := "" -}}
+{{- if eq $screen "create-cluster" -}}
+  {{- /* The form's rules read these (js/console-app.js). */ -}}
+  {{- $logos := dict -}}
+  {{- range slice "aws" "aws-on-light" "google-cloud" "azure" }}
+    {{- $logos = merge $logos (dict . (resources.Get (printf "brand-kit/product/assets/logos/%s.svg" .) | fingerprint "sha512").RelPermalink) }}
+  {{- end -}}
+  {{- $firstRegions := dict -}}
+  {{- range $p, $groups := $d.regions }}{{ $firstRegions = merge $firstRegions (dict $p (index (index $groups 0).options 0).code) }}{{ end -}}
+  {{- $rules := dict
+      "start" $d.createStart "plans" $d.plans "createTitles" $d.createTitles "ramSteps" $d.ramSteps
+      "vcpuOptions" $d.vcpuOptions "diskMaxGib" $d.diskMaxGib "freeCluster" $d.freeCluster
+      "serverlessRegions" $d.serverlessRegions "hybridEnvironment" $d.hybridEnvironment
+      "firstRegions" $firstRegions "logos" $logos
+  -}}
+  {{- $body := partial "marketing-26/lib/console-create-cluster.html" (dict "id" $id) -}}
+  {{- $app = printf `<qd-console-app class="console-app" data-screen="create-cluster"><script type="application/json" data-cc-rules>%s</script>%s</qd-console-app>` (jsonify $rules) $body -}}
+{{- else if eq $screen "hybrid" -}}
+  {{- $body := partial "marketing-26/lib/console-hybrid.html" (dict "id" $id) -}}
+  {{- $app = printf `<qd-console-app class="console-app console-app--menu" data-screen="hybrid">%s</qd-console-app>` $body -}}
+{{- else -}}
+  {{- $body := partial "marketing-26/lib/console-metrics.html" (dict "id" $id) -}}
+  {{- $app = printf `<qd-console-app class="console-app console-app--menu" data-screen="metrics">%s</qd-console-app>` $body -}}
+{{- end -}}
+{{- if eq $screen "create-cluster" -}}
+  {{- partial "marketing-26/lib/browser-window.html" (dict
+      "page" .page
+      "label" "Qdrant Cloud Console: creating a Dedicated Cluster, with its settings (high availability, nodes, RAM, vCPU, disk space and disk speed) and its summary"
+      "content" ($app | safeHTML)
+      "width" 1200
+      "height" 700
+      "maxWidth" 1000
+      "fade" true
+  ) -}}
+{{- else if eq $screen "hybrid" -}}
+  {{- partial "marketing-26/lib/browser-window.html" (dict
+      "page" .page
+      "label" "Qdrant Cloud Console: a Hybrid Cloud environment, its Kubernetes cluster's status and the clusters running in it"
+      "content" ($app | safeHTML)
+      "width" 1200
+      "height" 800
+      "maxWidth" 1000
+      "fade" true
+  ) -}}
+{{- else -}}
+  {{- partial "marketing-26/lib/browser-window.html" (dict
+      "page" .page
+      "label" "Qdrant Cloud Console: a cluster's Metrics tab, with its RAM and CPU over a week"
+      "content" ($app | safeHTML)
+      "width" 1200
+      "height" 760
+  ) -}}
+{{- end -}}

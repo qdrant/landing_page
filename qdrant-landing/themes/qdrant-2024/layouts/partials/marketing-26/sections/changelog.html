@@ -1,0 +1,166 @@
+{{- /*
+  changelog: releases, newest first, each with its version in mono, its date, an optional title, its changes grouped
+  as the notes group them, and links to the notes and the post; or the whole site's changelog, several products'
+  entries by month with a product and a year filter (feed). Kit: web/sections/changelog.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/changelog.
+
+  Params:
+    page       Page    required
+    layout     string  optional: "timeline" (default, down a line, a node each, the newest filled in indigo, the rest
+                       quiet; the version and date on the left from md), "compact" (one row per release: its title or
+                       first change, and its first link), or "feed" (the site's changelog, qdrant.tech's /changelog/)
+    items      slice   required for timeline and compact, maps of { version, date (ISO, "2026-11-16"), title?,
+                       changes: [{ kind, text }], links: [{ label, href }] }; a change's text may mark `code`,
+                       **bold**, and [links](href) (lib/inline.html)
+    entries    slice   required for feed, newest first, maps of { id, product (an id from products), date (ISO),
+                       title, kind? ("Release", "Patch"), highlights? (strings), text? (one line), links: [{ label,
+                       href }] }; highlights and text mark inline as items' changes do. The id is the entry's anchor
+    products   slice   required for feed, maps of { id, label, title? (the tab's tooltip), tone (its dot: indigo, teal,
+                       blue, purple, green, orange, or pink) }; the first is chosen at first
+    emptyText  string  optional, for feed: what shows when a product has nothing in a year
+    header     map     optional { kicker?, title, description?, action? { label, href } (a secondary button) }
+    surface    string  optional: "default" or "raised"
+    id         string  optional, the section's id
+
+  Feed: the newest year is chosen at first. js/product-filter.js filters in the browser; without it the filters stay
+  hidden and every entry shows, each with its product's tag. Only real versions and dates.
+*/ -}}
+{{- $layout := .layout | default "timeline" -}}
+{{- if not (in (slice "timeline" "compact" "feed") $layout) }}{{ errorf "marketing-26/changelog: layout %q is not timeline, compact, or feed" $layout }}{{ end -}}
+{{- if eq $layout "feed" }}
+  {{- if not .entries }}{{ errorf "marketing-26/changelog: feed needs entries (page %s)" .page.File.Path }}{{ end }}
+  {{- if not .products }}{{ errorf "marketing-26/changelog: feed needs products (page %s)" .page.File.Path }}{{ end }}
+{{- else if not .items }}{{ errorf "marketing-26/changelog: items is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $titleId := "" -}}
+{{- with .header }}{{ $titleId = printf "%s-title" ($.id | default (printf "changelog-%s-%s" (urlize .title) $layout)) }}{{ end -}}
+{{- if eq $layout "feed" }}{{ partial "marketing-26/require-js.html" (dict "page" .page "name" "product-filter") }}{{ partial "marketing-26/require-js.html" (dict "page" .page "name" "tab-row") }}{{ end -}}
+{{- $version := `<span class="changelog__version">%s</span>` -}}
+
+<section class="changelog section web-seam" data-spacing="default"
+  {{- with $titleId }} aria-labelledby="{{ . }}"{{ else }} aria-label="Changelog"{{ end }}
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner changelog__inner">
+    {{- with .header }}
+    {{- partial "marketing-26/components/section-header.html" (dict
+        "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
+        "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    {{- if eq $layout "feed" }}
+    {{- $byId := dict }}
+    {{- range .products }}{{ $byId = merge $byId (dict .id .) }}{{ end }}
+    {{- range .entries }}{{ if not (index $byId .product) }}{{ errorf "marketing-26/changelog: entry %q has product %q, which is not in products (page %s)" .id .product $.page.File.Path }}{{ end }}{{ end }}
+    {{- $years := slice }}
+    {{- range .entries }}{{ $y := substr .date 0 4 }}{{ if not (in $years $y) }}{{ $years = $years | append $y }}{{ end }}{{ end }}
+    {{- $years = sort $years "value" "desc" }}
+    {{- $year := index $years 0 }}
+    {{- $product := (index .products 0).id }}
+    {{- $inYear := slice }}
+    {{- range .entries }}{{ if hasPrefix .date $year }}{{ $inYear = $inYear | append . }}{{ end }}{{ end }}
+    {{- $productOptions := slice }}
+    {{- range .products }}{{ $productOptions = $productOptions | append (merge . (dict "count" (len (where $inYear "product" .id)))) }}{{ end }}
+    {{- $yearOptions := slice }}
+    {{- range $years }}{{ $y := . }}{{ $n := 0 }}{{ range $.entries }}{{ if hasPrefix .date $y }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ $yearOptions = $yearOptions | append (dict "id" $y "label" $y "count" $n) }}{{ end }}
+    {{- /* Months, newest first as the entries come. */}}
+    {{- $months := slice }}
+    {{- range .entries }}{{ $m := (time.AsTime .date).Format "January 2006" }}{{ if not (in $months $m) }}{{ $months = $months | append $m }}{{ end }}{{ end }}
+    <qd-product-filter class="changelog__feed" data-lead-node>
+      <div class="changelog__filters">
+        {{- partial "marketing-26/lib/filter-tabs.html" (dict "label" "Filter by product" "name" "product" "options" $productOptions "value" $product "countsBy" "year") }}
+        {{- partial "marketing-26/lib/filter-tabs.html" (dict "label" "Filter by year" "name" "year" "options" $yearOptions "value" $year) }}
+      </div>
+      {{- with .emptyText }}<p class="text-body" data-empty hidden>{{ . }}</p>{{ end }}
+      {{- $first := true }}
+      {{- range $month := $months }}
+      <section class="changelog__month" data-group>
+        <h2 class="heading-card">{{ $month }}</h2>
+        <ol class="changelog__timeline" data-layout="feed">
+          {{- range $.entries }}
+          {{- if eq ((time.AsTime .date).Format "January 2006") $month }}
+          {{- $p := index $byId .product }}
+          <li class="changelog__entry" id="{{ .id }}" data-item data-product="{{ .product }}" data-year="{{ substr .date 0 4 }}">
+            <svg class="node web-hex web-hex-clear{{ if not $first }} web-hex-quiet{{ end }} changelog__node" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg>
+            {{- $first = false }}
+            <time class="changelog__date changelog__day" datetime="{{ .date }}">{{ (time.AsTime .date).Format "Jan 2" }}</time>
+            <div class="changelog__body changelog__entry-body">
+              <div class="changelog__meta">
+                {{- partial "marketing-26/lib/product-tag.html" (dict "product" $p) }}
+                {{- with .kind }}<span class="text-xsmall changelog__kind">{{ . }}</span>{{ end }}
+              </div>
+              <h3 class="heading-card">{{ .title }}</h3>
+              {{- with .highlights }}
+              <ul class="text-small changelog__changes">
+                {{- range . }}<li>{{ partial "marketing-26/lib/inline.html" . }}</li>{{ end }}
+              </ul>
+              {{- end }}
+              {{- with .text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
+              {{- with .links }}
+              <div class="changelog__links">
+                {{- range . }}
+                {{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}
+                {{- end }}
+              </div>
+              {{- end }}
+            </div>
+          </li>
+          {{- end }}
+          {{- end }}
+        </ol>
+      </section>
+      {{- end }}
+    </qd-product-filter>
+    {{- else if eq $layout "compact" }}
+    <ul class="changelog__rows web-bleed">
+      {{- range .items }}
+      <li class="changelog__row web-rule">
+        {{ printf $version (htmlEscape .version) | safeHTML }}
+        <time class="changelog__date" datetime="{{ .date }}">{{ (time.AsTime .date).Format "Jan 2, 2006" }}</time>
+        <p class="text-small changelog__summary">
+          {{- with .title }}{{ . }}{{ else }}{{ with index .changes 0 }}{{ partial "marketing-26/lib/inline.html" .text }}{{ end }}{{ end -}}
+        </p>
+        {{- with index .links 0 }}
+        {{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <ol class="changelog__timeline">
+      {{- range $i, $r := .items }}
+      <li class="changelog__release">
+        <svg class="node web-hex web-hex-clear{{ if ne $i 0 }} web-hex-quiet{{ end }} changelog__node" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg>
+        <div class="changelog__when">
+          {{ printf $version (htmlEscape $r.version) | safeHTML }}
+          <time class="changelog__date" data-font="mono" datetime="{{ $r.date }}">{{ (time.AsTime $r.date).Format "Jan 2, 2006" }}</time>
+        </div>
+        <div class="changelog__body">
+          {{- with $r.title }}<h3 class="heading-card">{{ . }}</h3>{{ end }}
+          {{- /* Changes grouped by kind (Features, Improvements, Bug Fixes, Security), in the order they come. */}}
+          {{- $kinds := slice }}
+          {{- range $r.changes }}{{ if not (in $kinds .kind) }}{{ $kinds = $kinds | append .kind }}{{ end }}{{ end }}
+          {{- range $kind := $kinds }}
+          <div class="changelog__group">
+            <p class="text-xsmall changelog__kind">{{ $kind }}</p>
+            <ul class="text-small changelog__changes">
+              {{- range where $r.changes "kind" $kind }}
+              <li>{{ partial "marketing-26/lib/inline.html" .text }}</li>
+              {{- end }}
+            </ul>
+          </div>
+          {{- end }}
+          {{- with $r.links }}
+          <div class="changelog__links">
+            {{- range . }}
+            {{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}
+            {{- end }}
+          </div>
+          {{- end }}
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+    {{- end }}
+  </div>
+</section>
+{{- /* */ -}}

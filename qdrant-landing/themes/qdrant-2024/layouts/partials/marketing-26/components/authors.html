@@ -1,0 +1,28 @@
+{{- /*
+  authors: who wrote a post (the kit's Authors, web/lib/authors.tsx): each author's GitHub picture, overlapping like
+  a group, then the names as the post gives them. Logins come from the kit (lib/github-logins.html); an author
+  without one shows their initials. The pictures load from GitHub, the one image the website takes from another site.
+
+  Params:
+    authors  string  required, the names as the post's front matter gives them ("Dylan Couzon, Anush",
+                     "Sasha Denisov & Chadha Sridi")
+    size     string  optional: "sm" (24px, default) or "default" (32px)
+*/ -}}
+{{- if not .authors }}{{ errorf "marketing-26/authors: authors is required" }}{{ end -}}
+{{- $size := .size | default "sm" -}}
+{{- $px := cond (eq $size "sm") 24 32 -}}
+{{- $logins := partialCached "marketing-26/lib/github-logins.html" . "github-logins" -}}
+<span class="authors">
+  <span class="authors__group">
+    {{- range split (replaceRE `\s*(,|&)\s*` "|" .authors) "|" }}
+      {{- $name := strings.TrimSpace . }}
+      {{- if $name }}
+        {{- $src := "" }}
+        {{- with index $logins $name }}{{ $src = printf "https://avatars.githubusercontent.com/%s?s=%d" . (mul $px 3) }}{{ end }}
+        {{- partial "marketing-26/components/avatar.html" (dict "name" $name "src" $src "size" $size) }}
+      {{- end }}
+    {{- end }}
+  </span>
+  <span class="authors__names">{{ .authors }}</span>
+</span>
+{{- /* */ -}}

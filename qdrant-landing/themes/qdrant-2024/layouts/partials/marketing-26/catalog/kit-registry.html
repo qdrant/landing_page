@@ -1,0 +1,56 @@
+{{- /*
+  kit-registry: the brand kit's section library, as its canvas shows it (https://qdrant-brand-studio.netlify.app/
+  web/canvas): the categories in order, each with its sections in the library's order, each with its variants.
+  Read at build time from the pinned kit's web/registry (types.ts for the categories, index.ts for the order, one
+  file per section), so a kit bump brings new sections and variants with it. Call with partialCached.
+
+  Returns: slice of { id, label, sections: [{ id, name, variants: [{ id, name, proposal }] }] }; categories without
+  sections are left out, as on the canvas.
+*/ -}}
+{{- $root := "node_modules/qdrant-brand-kit/web/registry/" -}}
+
+{{- $types := os.ReadFile (print $root "types.ts") -}}
+{{- $catBlock := index (findRESubmatch `(?s)export const categories = \[(.*?)\] as const` $types 1) 0 1 -}}
+{{- $categories := slice -}}
+{{- range findRESubmatch `\{ id: "([^"]+)", label: "([^"]+)" \}` $catBlock }}
+  {{- $categories = $categories | append (dict "id" (index . 1) "label" (index . 2)) -}}
+{{- end -}}
+
+{{- /* index.ts: which file each section's variable comes from, and the library's order of variables. */ -}}
+{{- $index := os.ReadFile (print $root "index.ts") -}}
+{{- $files := dict -}}
+{{- range findRESubmatch `import \{ (\w+) \} from "\./([\w-]+)"` $index }}
+  {{- $files = merge $files (dict (index . 1) (index . 2)) -}}
+{{- end -}}
+{{- $orderBlock := index (findRESubmatch `(?s)export const sections = \[(.*?)\]` $index 1) 0 1 -}}
+
+{{- $sections := slice -}}
+{{- range findRE `\w+` $orderBlock }}
+  {{- $file := index $files . -}}
+  {{- if not $file }}{{ errorf "marketing-26/catalog/kit-registry: %q in the kit's registry index has no import" . }}{{ end -}}
+  {{- $src := os.ReadFile (printf "%s%s.ts" $root $file) -}}
+  {{- $id := index (findRESubmatch `(?m)^  id: "([^"]+)"` $src 1) 0 1 -}}
+  {{- $name := index (findRESubmatch `(?m)^  name: "([^"]+)"` $src 1) 0 1 -}}
+  {{- $category := index (findRESubmatch `(?m)^  category: "([^"]+)"` $src 1) 0 1 -}}
+  {{- $variants := slice -}}
+  {{- with findRESubmatch `(?s)\n  variants: \[(.*?)\n  \],` $src 1 }}
+    {{- /* One chunk per variant: each starts at four spaces, as `{` on its own line or `{ id: ...` inline. */ -}}
+    {{- range after 1 (split (index . 0 1) "\n    {") }}
+      {{- with findRESubmatch `id: "([^"]+)",\s+name: "([^"]+)"` . 1 }}
+        {{- $variants = $variants | append (dict "id" (index . 0 1) "name" (index . 0 2)) -}}
+      {{- end -}}
+      {{- if and (gt (len $variants) 0) (findRE `\bproposal:` .) }}
+        {{- $last := index $variants (sub (len $variants) 1) -}}
+        {{- $variants = (first (sub (len $variants) 1) $variants) | append (merge $last (dict "proposal" true)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $sections = $sections | append (dict "id" $id "name" $name "category" $category "variants" $variants) -}}
+{{- end -}}
+
+{{- $out := slice -}}
+{{- range $categories }}
+  {{- $in := where $sections "category" .id -}}
+  {{- if $in }}{{ $out = $out | append (merge . (dict "sections" $in)) }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

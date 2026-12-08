@@ -1,0 +1,35 @@
+{{- /* The script modules the page's components asked for with require-js.html, one <script type="module">
+       each, deferred by default. Called at the end of <body>, after everything that can ask. Then the
+       scripts of the shortcodes on this page.
+
+       The shims replace React and the kit's design-system utils with small stand-ins (js/shims/), so modules can
+       import the kit's canvas diagrams unmodified (js/diagrams.js). The kit's diagram package, @qdrant/diagrams (a
+       workspace package inside the kit, which npm doesn't link), resolves to its folder in the pinned kit, through one-line re-exports in js/shims/. */ -}}
+{{- $shims := dict
+      "react" "marketing-26/js/shims/react.js"
+      "react/jsx-runtime" "marketing-26/js/shims/jsx-runtime.js"
+      "@qdrant/design-system/lib/utils" "marketing-26/js/shims/design-system-utils.js"
+      "@qdrant/diagrams/canvas" "marketing-26/js/shims/diagrams-canvas.js"
+      "@qdrant/diagrams/kit" "marketing-26/js/shims/diagrams-kit.js"
+      "@qdrant/diagrams/lib" "marketing-26/js/shims/diagrams-lib.js"
+      "@qdrant/diagrams/rand" "marketing-26/js/shims/diagrams-rand.js"
+      "@qdrant/diagrams/brandmark" "marketing-26/js/shims/diagrams-brandmark.js"
+-}}
+{{- range .Store.Get "marketing-26-js" | default slice }}
+  {{- $opts := dict "format" "esm" "target" "es2022" "minify" (not hugo.IsServer) "sourceMap" (cond hugo.IsServer "linked" "none") "shims" $shims "JSX" "automatic" }}
+  {{- with resources.Get (printf "marketing-26/js/%s.js" .) | js.Build $opts | fingerprint "sha512" }}
+<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{- end }}
+{{- end }}
+{{ partial "common/shortcode-assets/js.html" . }}
+{{- /* The chart and island shortcodes' scripts, when the page uses them (as marketing/js.html). */}}
+{{- if .HasShortcode "chart" }}
+  {{- with resources.Get "shortcodes/chart/chart.js" | js.Build | minify | resources.Fingerprint "sha512" }}
+<script src="{{ .RelPermalink }}" defer></script>
+  {{- end }}
+{{- end }}
+{{- if .HasShortcode "island" }}
+  {{- with resources.Get "shortcodes/island/island.js" | js.Build | minify | resources.Fingerprint "sha512" }}
+<script src="{{ .RelPermalink }}"></script>
+  {{- end }}
+{{- end }}

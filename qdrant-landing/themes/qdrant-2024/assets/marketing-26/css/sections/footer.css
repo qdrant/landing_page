@@ -1,0 +1,161 @@
+/* The footer (partials/marketing-26/sections/footer.html). Values from the kit's web/sections/footer.tsx. */
+.footer {
+  padding-block-end: var(--qd-spacing-32);
+}
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-48);
+}
+
+.footer__top {
+  display: grid;
+  gap: var(--qd-spacing-48);
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-24);
+}
+.footer__tagline {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-16);
+  line-height: var(--qd-line-height-150);
+}
+.footer__social {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-16);
+  color: var(--muted-foreground);
+}
+.footer__social-link {
+  display: flex;
+  border-radius: var(--qd-radius-xs);
+
+  &:hover {
+    color: var(--foreground);
+  }
+}
+
+/* Link columns: two per row on phones, four from md. */
+.footer__nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--qd-spacing-32);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.footer__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+}
+.footer__heading {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+}
+.footer__link {
+  color: color-mix(in oklab, var(--foreground) 85%, transparent);
+  font-size: inherit;
+  text-align: start;
+  transition: color 150ms;
+
+  &:hover {
+    color: var(--foreground);
+  }
+}
+
+/* The newsletter on a plate, and the certification badges, on a line that reaches the rails. */
+.footer__middle {
+  display: grid;
+  gap: var(--qd-spacing-32);
+  padding-block-start: var(--qd-spacing-40);
+
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+}
+.footer__newsletter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+
+  & .hubspot-form {
+    max-inline-size: 28rem;
+  }
+}
+.footer__newsletter-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+}
+.footer__newsletter-title {
+  font-weight: var(--font-weight-medium);
+}
+.footer__newsletter-description {
+  max-inline-size: 28rem;
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: var(--qd-line-height-150);
+}
+.footer__badges {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-24);
+  color: var(--muted-foreground);
+
+  @media (width >= 1024px) {
+    justify-content: flex-end;
+  }
+}
+
+/* The legal bar. */
+.footer__legal-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  padding-block-start: var(--qd-spacing-32);
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+
+  @media (width >= 768px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  & .footer__link {
+    color: inherit;
+
+    &:hover {
+      color: var(--foreground);
+    }
+  }
+}
+.footer__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-8) var(--qd-spacing-24);
+}

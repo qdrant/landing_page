@@ -1,0 +1,54 @@
+{{- /*
+  browser-window: a product screen shown the way qdrant.tech shows its screenshots (the kit's BrowserWindow, chrome
+  "glass", web/visuals/browser-window.tsx): the whole app in a browser window, a glass frame with the three window dots
+  (the decided frame since 2026-12-01; the plate until then), the app at its own size inside, scaled down to fit the
+  page and fading into it at the bottom. The glass has the website tray's look: sides 6px and a rim 1px on the page at
+  any scale, in the tray's line and fill with the plate's top highlight, and no glow or hover effect. The window keeps
+  its size (the kit's "A product screen keeps its size", 2026-12-01): `height` is set once, to fit the screen it opens
+  on, and another screen shows in the same frame, cut and faded when longer. Under `minScale` (a phone) it keeps that
+  scale and runs off the screen's right edge, so a phone sees the desktop app from its top-left corner. Product UI, so
+  it sits in data-context="product" (indigo accent). The app inside is interactive: one labelled group for assistive
+  tech.
+
+  <qd-browser-window> (js/browser-window.js) scales it. Without the script, the window shows at a scale set per screen
+  width in CSS.
+
+  Params:
+    page      Page    required
+    label     string  required, the group's accessible name: what the screen shows
+    content   string  required, the app's HTML, laid out at `width` by `height` CSS px
+    width     int     required, the app's width in px
+    height    int     required, the app's height in px
+    minScale  float   optional, the smallest scale (0.5 by default)
+    maxWidth  int     optional, the window's widest, in px (the app's width and 24px, the kit's default)
+    fade      bool    optional, fade the screen into the page at the bottom (true by default)
+
+  Never inside a partialCached partial: it calls require-js.
+*/ -}}
+{{- if not .page }}{{ errorf "marketing-26/browser-window: page is required" }}{{ end -}}
+{{- range slice "label" "content" "width" "height" }}
+  {{- if not (index $ .) }}{{ errorf "marketing-26/browser-window: %s is required (page %s)" . $.page.RelPermalink }}{{ end }}
+{{- end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "browser-window") -}}
+{{- /* The kit's glass chrome: no bezel at the app's own size (its 6px sides are on the page, css/visuals/browser-window.css),
+     a 40px bar with the dots. maxWidth defaults to the app's width and the plate's two 12px bezels, as the kit's. */ -}}
+{{- $bar := 40 -}}
+{{- $frameW := int .width -}}
+{{- $maxWidth := int (.maxWidth | default (add $frameW 24)) -}}
+{{- $minScale := .minScale | default 0.5 -}}
+{{- $fade := ne .fade false -}}
+<qd-browser-window class="browser-window" data-width="{{ $frameW }}" data-height="{{ .height }}" data-bar="{{ $bar }}" data-min-scale="{{ $minScale }}" data-max-width="{{ $maxWidth }}"
+  style="--browser-window-frame-width: {{ $frameW }}px; --browser-window-height: {{ .height }}px; --browser-window-max-width: {{ $maxWidth }}px">
+  <div class="browser-window__clip" role="group" aria-label="{{ .label }}">
+    <div class="browser-window__scaler" data-context="product">
+      <div class="browser-window__frame">
+        <div class="browser-window__bar" aria-hidden="true"><span class="web-window-dot"></span><span class="web-window-dot"></span><span class="web-window-dot"></span></div>
+        <div class="browser-window__app">{{ .content | safeHTML }}</div>
+      </div>
+    </div>
+    {{- if $fade }}
+    <div class="browser-window__fade" aria-hidden="true"></div>
+    {{- end }}
+  </div>
+</qd-browser-window>
+{{- /* */ -}}

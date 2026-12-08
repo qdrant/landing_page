@@ -1,0 +1,80 @@
+{{- /*
+  bento-cards: the bento's cards layout (sections/bento.html, which documents the arrangements): 4, 5, or 6 cards on
+  six columns from lg, each an optional tag, an icon beside its title, a line of text (it may mark `code` and
+  [links](href)), and an optional arrow link; the large ones (all six with six cards) with media. The icon is bare,
+  without a tile, in its color family, at the title's 20px (the kit's bento.tsx, design lead, 2026-12-01).
+
+  Params: the bento's own (page, header?, label?, cards, media?, tones?, id?, surface?).
+*/ -}}
+{{- if not .cards }}{{ errorf "marketing-26/bento: cards is required for the cards layout (page %s)" .page.File.Path }}{{ end -}}
+{{- $n := len .cards -}}
+{{- if or (lt $n 4) (gt $n 6) }}{{ errorf "marketing-26/bento: the cards layout takes 4 to 6 cards, not %d; use the feature grid for more (page %s)" $n .page.File.Path }}{{ end -}}
+{{- $page := .page -}}
+{{- $tones := .tones | default "mixed" -}}
+{{- $placeholders := cond (isset . "media") .media true -}}
+{{- $toneList := slice "indigo" "teal" "blue" "purple" "green" "orange" "pink" -}}
+{{- /* Each card's columns of six from lg, whether it spans two rows, where its media sits (top: above its text; side:
+       beside it from lg, under it before; below: under it), and on md whether it takes the whole row ("full") or
+       pairs up ("half"), where the arrangement says so. */ -}}
+{{- $arrangements := dict
+    "4" (slice (dict "span" 4 "media" "top") (dict "span" 2) (dict "span" 2) (dict "span" 4 "media" "top"))
+    "5" (slice (dict "span" 3 "media" "top") (dict "span" 3 "media" "top") (dict "span" 2) (dict "span" 2) (dict "span" 2))
+    "6" (slice (dict "span" 2 "tall" true "media" "top" "md" "full") (dict "span" 4 "media" "side" "md" "full")
+               (dict "span" 2 "media" "below" "md" "half") (dict "span" 2 "media" "below" "md" "half")
+               (dict "span" 4 "media" "side" "md" "half") (dict "span" 2 "media" "below" "md" "half")) -}}
+{{- $places := index $arrangements (string $n) -}}
+{{- $titleId := "" -}}
+{{- with .header }}{{ $titleId = printf "%s-title" ($.id | default (urlize .title)) }}{{ end -}}
+{{- $labelId := "" -}}
+{{- if and (not .header) .label }}{{ $labelId = printf "%s-label" ($.id | default (urlize .label)) }}{{ end -}}
+
+<section class="bento section web-seam" data-spacing="default" data-layout="cards" data-count="{{ $n }}"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}{{ with or $titleId $labelId }} aria-labelledby="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner bento__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "layout" "action" "id" $titleId
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- else }}
+      {{- /* With no header, an H2 only screen readers read, so the cards' H3s don't fall under the section before. */}}
+      {{- with $.label }}<h2 class="visually-hidden" id="{{ $labelId }}">{{ . }}</h2>{{ end }}
+    {{- end }}
+    <ul class="bento__cards">
+      {{- range $i, $card := .cards }}
+        {{- $place := index $places $i }}
+        {{- $tone := $card.tone | default (cond (eq $tones "mixed") (index $toneList (mod $i (len $toneList))) $tones) }}
+        {{- /* On md, two columns: the first card, and the last when the rest don't pair up, take the whole row, unless
+               the arrangement says otherwise. */}}
+        {{- $fullOnMd := or (eq $i 0) (and (eq $i (sub $n 1)) (eq (mod (sub $n 1) 2) 1)) }}
+        {{- with $place.md }}{{ $fullOnMd = eq . "full" }}{{ end }}
+        {{- /* A card's own visual fills its media slot; with media: false, a card without one has no slot. */}}
+        {{- $media := "" }}
+        {{- with $place.media }}
+          {{- with partial "marketing-26/lib/visual.html" (dict "page" $page "visual" $card.visual) }}
+            {{- $media = printf `<div class="bento__card-media">%s</div>` . }}
+          {{- else }}
+            {{- if $placeholders }}
+              {{- $media = printf `<div class="bento__card-media bento__placeholder"><span class="bento__placeholder-label">%sImage</span></div>` (partial "marketing-26/icon.html" (dict "name" "image" "size" 16)) }}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+      <li class="bento__card web-plate web-plate-simple" data-span="{{ $place.span }}"
+        {{- with $place.media }} data-media="{{ . }}"{{ end }}
+        {{- if $place.tall }} data-tall{{ end }}{{ if $fullOnMd }} data-full-md{{ end }}>
+        {{- if and $media (in (slice "top" "side") $place.media) }}{{ $media | safeHTML }}{{ end }}
+        <div class="bento__card-text">
+          {{- with $card.tag }}<p class="text-xsmall bento__card-tag">{{ . }}</p>{{ end }}
+          <div class="bento__card-title">
+            {{- with $card.icon }}<span class="bento__card-icon web-tone-{{ $tone }}">{{ partial "marketing-26/icon.html" (dict "name" . "size" 20) }}</span>{{ end }}
+            <h3 class="heading-card">{{ $card.title }}</h3>
+          </div>
+          {{- with $card.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
+          {{- with $card.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "class" "bento__card-link") }}{{ end }}
+        </div>
+        {{- if and $media (eq $place.media "below") }}{{ $media | safeHTML }}{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>

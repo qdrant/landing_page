@@ -1,0 +1,76 @@
+/* When to use it (partials/marketing-26/sections/with-without.html). Values from the kit's
+   web/sections/with-without.tsx. */
+.with-without__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+/* Two plates 16px apart, side by side from md. */
+.with-without__columns {
+  display: grid;
+  gap: var(--web-card-gap);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.with-without__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+
+  @media (width >= 768px) {
+    padding: var(--qd-spacing-32);
+  }
+}
+.with-without__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}
+.with-without__list {
+  display: flex;
+  flex-direction: column;
+}
+/* Each case on a hairline, 20px above and below, none below the last. */
+.with-without__item {
+  display: flex;
+  gap: var(--qd-spacing-12);
+  padding-block: 20px;
+  border-block-start: 1px solid var(--web-line);
+
+  &:last-child {
+    padding-block-end: 0;
+  }
+}
+.with-without__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+/* The note and the action: stacked, side by side from md. */
+.with-without__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+
+  @media (width >= 768px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+.with-without__note {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+}
+.with-without__action {
+  flex-shrink: 0;
+}

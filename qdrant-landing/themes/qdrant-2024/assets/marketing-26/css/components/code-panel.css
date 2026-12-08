@@ -1,0 +1,69 @@
+/* A code sample in a window frame (partials/marketing-26/components/code-panel.html), from the kit's
+   web/lib/code-panel.tsx. The token colors are the kit's own web-tok-* classes (web.css), set by js/code.js. */
+.code-panel {
+  position: relative;
+  inline-size: var(--code-panel-width, auto);
+  max-inline-size: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  text-align: start;
+
+  &[data-flush] {
+    border: 0;
+    border-radius: 0;
+  }
+}
+.code-panel__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  padding: 10px var(--qd-spacing-16);
+  border-block-end: 1px solid var(--web-line);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  /* The kit's text-xs sets the line height too. */
+  line-height: 1rem;
+}
+.code-panel__dots {
+  display: flex;
+  gap: 6px;
+
+  & > span {
+    inline-size: 10px;
+    block-size: 10px;
+    border-radius: var(--qd-radius-full);
+  }
+}
+.code-panel__title {
+  margin-inline-start: var(--qd-spacing-8);
+}
+/* The copy button: at the title bar's right, or in the code's top-right corner without a title, the code keeping
+   clear of it. */
+.code-panel__bar > .code-panel__copy {
+  margin: -6px -8px -6px auto;
+}
+.code-panel > .code-panel__copy {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--qd-spacing-8);
+  inset-inline-end: var(--qd-spacing-8);
+}
+.code-panel[data-untitled] pre {
+  padding-inline-end: var(--qd-spacing-48);
+}
+.code-panel__code {
+  display: block;
+
+  & pre {
+    margin: 0;
+    padding: 20px;
+    background: none;
+    color: var(--foreground);
+    font-family: var(--qd-font-family-mono);
+    font-size: var(--qd-font-size-13);
+    line-height: 1.625;
+  }
+}

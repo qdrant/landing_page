@@ -1,0 +1,125 @@
+{{- /*
+  console-cluster-setup: the Qdrant Cloud Console's "Create a Cluster" screen in a 440x518 window, zoomed to
+  60% and cropped (its summary column falls outside), fading into the page at the bottom. Product UI, so its
+  accent is indigo (data-context="product"); an inert picture, no behavior. A visual for a hero's `visual` slot.
+  Kit: web/visuals/console-setup.tsx (ConsoleClusterSetup), copy from the Resilience page's Figma.
+  CSS: assets/marketing-26/css/visuals/console.css. Its right edge cuts cleanly, never through a control, and fades
+  into the page (<qd-clean-cut>, js/clean-cut.js: the kit's web/visuals/clean-cut.ts, 2026-12-01).
+
+  Params:
+    page  Page  required
+
+  Example:
+    {{ partial "marketing-26/visuals/console-cluster-setup.html" (dict "page" .page) }}
+*/ -}}
+{{- $logos := dict -}}
+{{- range slice "aws" "aws-on-light" "google-cloud" "azure" -}}
+  {{- $logos = merge $logos (dict . (resources.Get (printf "brand-kit/product/assets/logos/%s.svg" .) | fingerprint "sha512")) -}}
+{{- end -}}
+{{- $features := slice
+  "High Availability with Unlimited Lifetime"
+  "Standard Support & 99.5% Uptime SLA"
+  "Horizontal & Vertical Scaling"
+  "Backup and Disaster Recovery"
+  "Inference in Cloud"
+-}}
+{{- $regions := slice
+  (dict "name" "Europe" "options" (slice (dict "label" "🇩🇪 Frankfurt") (dict "label" "🇨🇭 Zurich")))
+  (dict "name" "North America" "options" (slice (dict "label" "🇺🇸 N. Virginia" "selected" true)))
+  (dict "name" "Asia Pacific" "options" (slice (dict "label" "🇦🇺 Sidney")))
+-}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "clean-cut") -}}
+<qd-clean-cut class="console-setup">
+  <div class="console-setup__window" data-cut-box data-context="product">
+    <div class="console-setup__screen" inert>
+      <div class="console-setup__bar">
+        <p class="console-setup__title">Create a Cluster</p>
+      </div>
+
+      <div class="console-setup__body">
+        {{- /* The cluster types: choice cards, the second one selected. Their radios are never shown. */}}
+        <div class="console-setup__choices">
+          {{- range $i := seq 2 }}
+          <div class="console-choice"{{ if eq $i 2 }} data-checked{{ end }}>
+            <div class="console-choice__field">
+              <div class="console-choice__content">
+                <div class="console-choice__heading">
+                  <span class="console-choice__icon">{{ partial "marketing-26/icon.html" (dict "name" "rocket" "size" 12) }}</span>
+                  <span class="console-choice__title">Dedicated Cluster</span>
+                </div>
+                <p class="console-field__description console-choice__description">A production-ready cluster with everything in free and:</p>
+                <ul class="console-choice__features">
+                  {{- range $features }}
+                  <li class="console-choice__feature">{{ partial "marketing-26/icon.html" (dict "name" "check" "size" 16) }}{{ . }}</li>
+                  {{- end }}
+                </ul>
+              </div>
+            </div>
+          </div>
+          {{- end }}
+        </div>
+
+        <div class="console-card">
+          <div class="console-card__header">
+            <div class="console-card__title">Cluster Details</div>
+          </div>
+          <div class="console-card__content console-details">
+            <div class="console-field">
+              <span class="console-label">Name</span>
+              <span class="console-input">test</span>
+            </div>
+            <div class="console-field">
+              <span class="console-label">Cluster Version</span>
+              <span class="console-select">
+                <span class="console-select__value">v1.13.6 (default)</span>
+                {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 14) }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="console-card">
+          <div class="console-card__header">
+            <div class="console-card__title">Cloud Provider</div>
+          </div>
+          <div class="console-card__content console-provider-settings">
+            <div class="console-toggle-group console-setup__providers">
+              <span class="console-toggle console-provider console-setup__provider" data-pressed>
+                <img class="console-logo" data-on="dark" src="{{ $logos.aws.RelPermalink }}" alt="AWS" width="24" height="24" />
+                <img class="console-logo" data-on="light" src="{{ (index $logos "aws-on-light").RelPermalink }}" alt="AWS" width="24" height="24" />
+              </span>
+              <span class="console-toggle console-provider console-setup__provider">
+                <img class="console-logo" src="{{ (index $logos "google-cloud").RelPermalink }}" alt="Google Cloud" width="24" height="24" />
+              </span>
+              <span class="console-toggle console-provider console-setup__provider" data-disabled>
+                <img class="console-logo" src="{{ $logos.azure.RelPermalink }}" alt="Azure" width="24" height="24" />
+              </span>
+              {{- /* The Figma's own Hybrid Cloud icon isn't Lucide, so cloud-sync stands in (as in the kit). */}}
+              <span class="console-toggle console-provider console-setup__provider" data-disabled>
+                {{- partial "marketing-26/icon.html" (dict "name" "cloud-sync" "size" 16) -}}
+              </span>
+            </div>
+
+            <div class="console-setup__regions">
+              <div class="console-card__title">Region</div>
+              <div class="console-setup__region-list">
+                {{- range $regions }}
+                <div class="console-setup__region">
+                  <span class="console-setup__region-name">{{ .name }}</span>
+                  <div class="console-setup__region-options">
+                    {{- range .options }}
+                    <span class="console-toggle" data-size="sm"{{ if .selected }} data-pressed{{ end }}>{{ .label }}</span>
+                    {{- end }}
+                  </div>
+                </div>
+                {{- end }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="console-setup__fade" aria-hidden="true"></div>
+</qd-clean-cut>
+{{- /* */ -}}

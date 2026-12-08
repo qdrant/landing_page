@@ -1,0 +1,142 @@
+/* The design system's Button (kit: design-system/components/ui/button.tsx), from its values in
+   button.css and button-web.css. Primary and secondary are raised surfaces; the primary takes the context's
+   accent (amaranth on marketing pages).
+
+   Knobs: --button-font-size overrides the size's text size (the navbar sets 14px on its small buttons). */
+.button {
+  --button-height: var(--qd-ui-button-height);
+  --button-padding-x: var(--qd-ui-button-padding-x);
+  --button-gap: var(--qd-ui-button-gap);
+  --button-icon-size: 16px;
+  --button-ring: var(--qd-ui-focus-color);
+  --button-shadow: 0 0 #0000;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--button-gap);
+  block-size: var(--button-height);
+  padding-inline: var(--button-padding-x);
+  border: 1px solid transparent;
+  border-radius: var(--qd-ui-button-radius);
+  background-clip: padding-box;
+  color: var(--foreground);
+  font-size: var(--button-font-size, var(--qd-ui-button-font-size));
+  line-height: 1.625;
+  font-weight: var(--qd-ui-button-font-weight);
+  letter-spacing: var(--qd-ui-button-tracking);
+  text-transform: var(--qd-ui-button-case);
+  white-space: nowrap;
+  text-decoration: none;
+  user-select: none;
+  box-shadow: var(--button-shadow);
+  transition-property: background-color, border-color, color, box-shadow, scale;
+  transition-duration: var(--qd-ui-button-duration);
+  transition-timing-function: var(--qd-ui-button-ease);
+
+  & svg {
+    inline-size: var(--button-icon-size);
+    block-size: var(--button-icon-size);
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+
+  /* A 2px ring with a 2px gap in the page color, kept with the raised shadow. */
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 var(--qd-ui-button-focus-offset) var(--background),
+      0 0 0 calc(var(--qd-ui-button-focus-offset) + var(--qd-ui-focus-width)) var(--button-ring),
+      var(--button-shadow);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active:not([aria-haspopup]) {
+      scale: var(--qd-ui-button-press-scale);
+    }
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  /* Sizes: sm and lg are one spacing step around the default 36px. */
+  &[data-size="sm"] {
+    --button-height: calc(var(--qd-ui-button-height) - var(--spacing));
+    --button-gap: calc(var(--qd-ui-button-gap) - var(--spacing));
+    --button-padding-x: calc(var(--qd-ui-button-padding-x) - var(--spacing));
+    --button-icon-size: 14px;
+    font-size: var(--button-font-size, var(--text-xs));
+  }
+  &[data-size="xs"] {
+    --button-height: calc(var(--qd-ui-button-height) - var(--spacing) * 2);
+    --button-gap: calc(var(--qd-ui-button-gap) - var(--spacing));
+    --button-padding-x: calc(var(--qd-ui-button-padding-x) - var(--spacing) * 2);
+    --button-icon-size: 12px;
+    border-radius: var(--radius-sm);
+    font-size: var(--button-font-size, var(--text-xs));
+  }
+  /* lg: 40px with 16px text, so its text fills it as the default's 14px fills 36px (button-web.css, design lead,
+     2026-12-01). Heroes, the closing CTA, the 404 and the contact form's submit take it. */
+  &[data-size="lg"] {
+    --button-height: calc(var(--qd-ui-button-height) + var(--spacing));
+    --button-padding-x: calc(var(--qd-ui-button-padding-x) + var(--spacing) * 0.5);
+    font-size: var(--button-font-size, var(--qd-ui-button-font-size-lg));
+  }
+  &[data-size="icon"],
+  &[data-size="icon-sm"],
+  &[data-size="icon-xs"] {
+    padding-inline: 0;
+    inline-size: var(--button-height);
+  }
+  &[data-size="icon-sm"] {
+    --button-height: calc(var(--qd-ui-button-height) - var(--spacing));
+    --button-icon-size: 12px;
+  }
+  &[data-size="icon-xs"] {
+    --button-height: calc(var(--qd-ui-button-height) - var(--spacing) * 2);
+    --button-icon-size: 10px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Variants. */
+  &[data-variant="primary"] {
+    --button-shadow: var(--qd-ui-button-raised);
+    --button-ring: var(--qd-ui-button-web-focus-ring);
+    border: 0;
+    background-color: var(--qd-ui-button-web-fill);
+    color: var(--qd-ui-button-text-color);
+    font-family: var(--qd-ui-button-font);
+    font-weight: var(--qd-ui-button-weight);
+
+    &:hover {
+      background-color: var(--qd-ui-button-web-fill-hover);
+    }
+  }
+  &[data-variant="secondary"] {
+    --button-shadow: var(--qd-ui-button-raised);
+    border: 0;
+    background-color: var(--qd-ui-button-secondary-fill);
+    color: var(--secondary-foreground);
+
+    &:hover {
+      background-color: color-mix(in oklch, var(--qd-ui-button-secondary-fill), var(--foreground) 5%);
+    }
+  }
+  &[data-variant="ghost"] {
+    &:hover,
+    &[aria-expanded="true"] {
+      background-color: var(--qd-ui-hover);
+    }
+  }
+  &[data-variant="outline"] {
+    border-color: var(--qd-ui-button-outline-border);
+
+    &:hover {
+      background-color: color-mix(in oklab, var(--input) 50%, transparent);
+    }
+  }
+}

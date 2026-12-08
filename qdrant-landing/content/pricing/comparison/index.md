@@ -1,4 +1,6 @@
 ---
+# Keeps the old design (layouts/marketing/pricing/single.html): /pricing/ itself moved to marketing-26.
+type: marketing/pricing
 title: Compare all Qdrant Cloud capabilities
 description: A complete overview of the features available in each tier. See what's included in every plan and choose the setup that fits your use case and growth stage.
 build:

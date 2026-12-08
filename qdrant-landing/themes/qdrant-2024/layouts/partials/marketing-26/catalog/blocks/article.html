@@ -1,0 +1,10 @@
+{{- /* The kit's Article: every blog post is one (content/blog/_index.md). Here, its text styles: a sample in
+       assets/marketing-26/catalog/prose.md, rendered through this design's code block hook and quote shortcode. */ -}}
+<section class="catalog section web-seam" data-spacing="compact" aria-label="Post text sample">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner catalog__stack">
+    <p class="catalog__note">Every blog post on this design is an article, for example
+      <a class="web-link" href="/blog/qdrant-1.20.x/">/blog/qdrant-1.20.x/</a>. Its text: prose, code blocks, a quote, a table.</p>
+    <div class="prose catalog__prose">{{ .page.RenderString (dict "display" "block") (resources.Get "marketing-26/catalog/prose.md").Content }}</div>
+  </div>
+</section>

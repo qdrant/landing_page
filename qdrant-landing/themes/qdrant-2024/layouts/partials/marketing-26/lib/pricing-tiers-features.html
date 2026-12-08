@@ -1,0 +1,20 @@
+{{- /*
+  pricing-tiers-features: what a tier includes (the kit's FeatureList and GroupedLists in
+  web/sections/pricing-tiers.tsx): its features, then each labeled group ("Best for:") with its items, each item after a
+  small indigo check.
+
+  Params: the tier, a map with features? [string] and featureGroups? [{ label, items [string] }]
+*/ -}}
+{{- $lists := slice -}}
+{{- with .features }}{{ $lists = $lists | append (dict "items" .) }}{{ end -}}
+{{- range .featureGroups }}{{ $lists = $lists | append (dict "label" .label "items" .items) }}{{ end -}}
+{{- range $lists }}
+<div class="pricing-tiers__feature-group">
+  {{- with .label }}<p class="text-xsmall pricing-tiers__group-label">{{ . }}</p>{{ end }}
+  <ul class="pricing-tiers__features">
+    {{- range .items }}
+    <li class="pricing-tiers__feature text-small">{{ partial "marketing-26/icon.html" (dict "name" "check" "size" 16 "class" "pricing-tiers__check") }}<span>{{ . }}</span></li>
+    {{- end }}
+  </ul>
+</div>
+{{- end -}}

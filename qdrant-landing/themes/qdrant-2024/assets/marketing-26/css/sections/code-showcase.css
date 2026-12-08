@@ -1,0 +1,115 @@
+/* Code showcase (partials/marketing-26/sections/code-showcase.html). Values from the kit's
+   web/sections/code-showcase.tsx. Without JS every language shows under its label; with it
+   (qd-tabs[data-enhanced]) one shows at a time. */
+.code-showcase__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+/* aside: the heading on the left (two parts), the code on the right (three parts). */
+.code-showcase[data-layout="aside"] .code-showcase__inner {
+  display: grid;
+  align-items: start;
+  gap: var(--qd-spacing-48);
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--qd-layout-column-gap);
+  }
+}
+
+/* The code and the response on plates 6px apart in one tray. */
+.code-showcase__tray {
+  display: grid;
+  gap: 6px;
+  min-inline-size: 0;
+  border-radius: calc(var(--radius-xl) + 6px);
+}
+.code-showcase[data-layout="split"] .code-showcase__tray[data-result] {
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.code-showcase__code,
+.code-showcase__result {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+/* The tabs scroll on their own when they don't fit; the file name and the copy button sit outside them. */
+.code-showcase__bar {
+  overflow: visible;
+}
+.code-showcase__tabs {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+.code-showcase__file {
+  flex-shrink: 0;
+  padding-inline-end: var(--qd-spacing-4);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+}
+.code-showcase__panel {
+  flex: 1;
+  min-inline-size: 0;
+
+  &:focus-visible {
+    outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+    outline-offset: calc(-1 * var(--qd-ui-focus-width));
+  }
+}
+/* Without JS, each language's name over its code. */
+.code-showcase__panel-label {
+  padding: var(--qd-spacing-16) 20px 0;
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+
+  qd-tabs[data-enhanced] & {
+    display: none;
+  }
+}
+.code-showcase__source {
+  display: block;
+  flex: 1;
+
+  & pre {
+    margin: 0;
+    padding: 20px;
+      background: none;
+    color: var(--foreground);
+    font-family: var(--qd-font-family-mono);
+    font-size: var(--qd-font-size-13);
+    line-height: 1.625; /* the kit's leading-relaxed */
+  }
+}
+.code-showcase__caption,
+.code-showcase__note {
+  padding: var(--qd-spacing-12) var(--qd-spacing-16);
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+}
+.code-showcase__caption {
+  border-block-end: 1px solid var(--web-line);
+  font-family: var(--qd-font-family-mono);
+  line-height: 1rem; /* the kit's text-xs sets it */
+}
+.code-showcase__note {
+  border-block-start: 1px solid var(--web-line);
+  line-height: var(--qd-line-height-150);
+}

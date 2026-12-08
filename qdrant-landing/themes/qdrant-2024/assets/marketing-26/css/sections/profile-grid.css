@@ -1,0 +1,93 @@
+/* The profile grid (partials/marketing-26/sections/profile-grid.html). Values from the kit's
+   web/sections/profile-grid.tsx. The photo slot is lib/team-grid-photo.html, styled in team-grid.css. */
+.profile-grid__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+
+/* Cards 16px apart: one column, two from md, three or four from lg. */
+.profile-grid__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--web-card-gap);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
+    &[data-columns="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    &[data-columns="4"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+/* The kit's Plate: p-6, its parts 20px apart. */
+.profile-grid__card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: var(--qd-spacing-24);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+.profile-grid__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--qd-spacing-16);
+}
+/* The badge may wrap in a narrow card (the kit's h-auto, shrink, whitespace-normal, text-left). */
+.profile-grid__badge {
+  flex-shrink: 1;
+  block-size: auto;
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: start;
+}
+.profile-grid__badge-icon {
+  flex-shrink: 0;
+  color: var(--web-indigo);
+}
+.profile-grid__name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+}
+/* The card's foot: the place with its pin, and the LinkedIn link at the end, under a line. */
+.profile-grid__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-16);
+  margin-block-start: auto;
+  padding-block-start: var(--qd-spacing-16);
+  border-block-start: 1px solid var(--web-line);
+}
+.profile-grid__location {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+
+  & .icon {
+    flex-shrink: 0;
+    color: var(--muted-foreground);
+  }
+}
+.profile-grid__linkedin {
+  display: inline-flex;
+  margin-inline-start: auto;
+  color: var(--muted-foreground);
+
+  &:hover {
+    color: var(--web-link);
+  }
+}

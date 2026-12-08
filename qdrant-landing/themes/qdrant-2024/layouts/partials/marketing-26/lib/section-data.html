@@ -1,0 +1,12 @@
+{{- /*
+  section-data: one section file of a marketing-26 page (content/<page>/<name>.md) as a section entry:
+  its front matter, read from the file as written. Not .Params, because Hugo lowercases front matter keys there
+  (visualFrame becomes visualframe), and a section's params are camelCase like the kit's props. The `weight` that
+  orders the file is left in; no section has a param of that name.
+
+  Params: the section file's Page
+  Returns: map
+*/ -}}
+{{- $parts := findRESubmatch `(?s)\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\z)` (os.ReadFile .File.Filename) 1 -}}
+{{- if not $parts }}{{ errorf "marketing-26: %s has no YAML front matter" .File.Path }}{{ end -}}
+{{- return (transform.Unmarshal (dict "format" "yaml") (index $parts 0 1)) -}}

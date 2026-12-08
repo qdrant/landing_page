@@ -1,0 +1,81 @@
+{{- /*
+  testimonials: what customers and the community say: real quotes only, each with its person or company as the
+  site shows them, cut to their first full sentence and never reworded. Kit: web/sections/testimonials.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/testimonials.
+
+  Params:
+    page    Page    required
+    quotes  slice   required, maps of { quote, name?, role?, company?, handle? }
+    layout  string  optional: "single" (default, one large quote, centered), "wall" (quote cards in columns), or
+                    "metric" (the first quote beside the result it led to, in a hairline grid)
+    header  map     optional { kicker?, title, description?, action? { label, href } }
+    metric  map     required for "metric" { value, label, text?, link? { label, href } }: the result
+
+  The company shows as its customer logo when the kit has one (the logo id is the company's name in kebab case,
+  or set `logo`), otherwise as its name. A person shows with their initials in a circle. Left out from the kit: the
+  "lead" layout, a proposal.
+*/ -}}
+{{- if not .quotes }}{{ errorf "marketing-26/testimonials: quotes is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "single" -}}
+{{- if not (in (slice "single" "wall" "metric") $layout) }}{{ errorf "marketing-26/testimonials: layout %q is not single, wall, or metric" $layout }}{{ end -}}
+{{- if and (eq $layout "metric") (not .metric) }}{{ errorf "marketing-26/testimonials: metric is required for the metric layout (page %s)" .page.File.Path }}{{ end -}}
+{{- $titleId := "" -}}
+{{- with .header }}{{ $titleId = printf "%s-title" (urlize .title) }}{{ end -}}
+
+<section class="testimonials section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with $titleId }} aria-labelledby="{{ . }}"{{ else }} aria-label="Testimonials"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner testimonials__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "align" (cond (eq $layout "single") "center" "left")
+          "layout" (cond (isset . "action") "action" "stacked")
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    {{- if eq $layout "single" }}
+      {{- with index .quotes 0 }}
+    <figure class="testimonials__single">
+      <span class="testimonials__mark" aria-hidden="true">“</span>
+      <blockquote class="testimonials__quote">{{ .quote }}</blockquote>
+      <figcaption class="testimonials__source">
+        {{- partial "marketing-26/lib/quote-author.html" (dict "quote" . "size" "lg") }}
+        {{- partial "marketing-26/lib/quote-company.html" . }}
+      </figcaption>
+    </figure>
+      {{- end }}
+    {{- else if eq $layout "metric" }}
+    <div class="testimonials__result web-grid">
+      {{- with index .quotes 0 }}
+      <figure class="testimonials__result-quote">
+        <blockquote class="testimonials__quote">{{ .quote }}</blockquote>
+        <figcaption class="testimonials__result-source">
+          {{- partial "marketing-26/lib/quote-author.html" (dict "quote" . "size" "lg") }}
+          {{- partial "marketing-26/lib/quote-company.html" . }}
+        </figcaption>
+      </figure>
+      {{- end }}
+      {{- with .metric }}
+      <div class="testimonials__metric">
+        <p class="testimonials__figure">
+          <span class="testimonials__value">{{ .value }}</span>
+          <span class="text-small testimonials__label">{{ .label }}</span>
+        </p>
+        <div class="testimonials__metric-body">
+          {{- with .text }}<p class="text-body">{{ . }}</p>{{ end }}
+          {{- with .link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
+        </div>
+      </div>
+      {{- end }}
+    </div>
+    {{- else }}
+    <ul class="testimonials__wall">
+      {{- range .quotes }}
+      <li class="testimonials__card web-plate">
+        <figure>
+          <blockquote class="text-body testimonials__card-quote">{{ .quote }}</blockquote>
+          <figcaption>{{ partial "marketing-26/lib/quote-author.html" (dict "quote" .) }}</figcaption>
+        </figure>
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+</section>

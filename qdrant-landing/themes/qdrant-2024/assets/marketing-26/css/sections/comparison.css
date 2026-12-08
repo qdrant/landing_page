@@ -1,0 +1,203 @@
+/* The comparison table (partials/marketing-26/sections/comparison-table.html). Values from the kit's
+   web/sections/comparison-table.tsx. */
+.comparison__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+/* The table scrolls sideways inside its own box on phones; its lines reach the rails. */
+/* Phones: one column at a time (below md; below lg for versus), the table from there. */
+.comparison__phone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+
+  @media (width >= 768px) {
+    .comparison:not([data-layout="versus"]) & {
+      display: none;
+    }
+  }
+  @media (width >= 1024px) {
+    display: none;
+  }
+}
+.comparison__phone-tabs {
+  align-self: flex-start;
+}
+.comparison__phone-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+
+  &[hidden] {
+    display: none;
+  }
+}
+/* Without the script every column shows under its name; with it, the tabs name the column. */
+qd-tabs[data-enhanced] .comparison__phone-title {
+  display: none;
+}
+.comparison__phone-group-title {
+  padding-block-end: var(--qd-spacing-8);
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.comparison__phone-rows {
+  margin: 0;
+  border-block-start: 1px solid var(--web-line);
+}
+.comparison__phone-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--qd-spacing-16);
+  padding-block: var(--qd-spacing-12);
+  border-block-end: 1px solid var(--web-line);
+
+  & dd {
+    margin: 0;
+    max-inline-size: none;
+  }
+}
+.comparison__phone-label {
+  max-inline-size: none;
+  color: var(--foreground);
+}
+.comparison__phone-action {
+  display: flex;
+}
+.comparison__scroll {
+  display: none;
+  overflow-x: auto;
+  border-block: 1px solid var(--web-line);
+
+  @media (width >= 768px) {
+    .comparison:not([data-layout="versus"]) & {
+      display: block;
+    }
+  }
+  @media (width >= 1024px) {
+    display: block;
+  }
+
+  [data-layout="plans"] & {
+    @media (width >= 1024px) {
+      overflow: visible;
+    }
+  }
+}
+/* The section clips instead of hiding its overflow, so the plans' header row can stick to the page. */
+.comparison[data-layout="plans"] {
+  overflow: clip;
+}
+.comparison__table {
+  inline-size: 100%;
+  min-inline-size: 640px;
+  border-collapse: collapse;
+  text-align: start;
+
+  [data-layout="versus"] & {
+    min-inline-size: 820px;
+  }
+}
+.comparison__head {
+  [data-layout="plans"] & {
+    @media (width >= 1024px) {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 10;
+    }
+  }
+
+  & > tr {
+    border-block-end: 1px solid var(--web-line-strong);
+    background: var(--background);
+  }
+}
+.comparison__row-header {
+  inline-size: 28%;
+  padding: var(--qd-spacing-16) var(--qd-spacing-24) var(--qd-spacing-16) 0;
+  vertical-align: bottom;
+  font-family: var(--qd-font-family-mono);
+  font-weight: var(--qd-font-weight-regular);
+  text-align: start;
+  text-transform: uppercase;
+}
+.comparison__column {
+  position: relative;
+  padding: var(--qd-spacing-16);
+  vertical-align: bottom;
+  color: var(--foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+  font-weight: var(--qd-font-weight-medium);
+  text-align: start;
+
+  &[data-highlight]::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: 2px;
+    background: var(--web-indigo);
+  }
+}
+.comparison__column-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-12);
+}
+.comparison__group {
+  padding: var(--qd-spacing-32) 0 var(--qd-spacing-12);
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-weight: var(--qd-font-weight-regular);
+  text-align: start;
+  text-transform: uppercase;
+}
+.comparison__row {
+  border-block-end: 1px solid var(--web-line);
+
+  &:last-child {
+    border-block-end: 0;
+  }
+}
+.comparison__label {
+  max-inline-size: none; /* a table cell, not running text (the kit's max-w-none, 2026-12-01) */
+  padding: var(--qd-spacing-16) var(--qd-spacing-24) var(--qd-spacing-16) 0;
+  vertical-align: top;
+  color: var(--foreground);
+  font-weight: var(--qd-font-weight-regular);
+  text-align: start;
+}
+.comparison__cell {
+  max-inline-size: none;
+  padding: var(--qd-spacing-16);
+  vertical-align: top;
+}
+:is(.comparison__column, .comparison__cell, .comparison__actions > td)[data-highlight] {
+  background: var(--web-tray);
+  color: var(--foreground);
+}
+.comparison__check {
+  color: var(--web-indigo);
+}
+.comparison__dash {
+  color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+}
+.comparison__link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.comparison__actions {
+  border-block-start: 1px solid var(--web-line-strong);
+
+  & > td {
+    padding: var(--qd-spacing-24) var(--qd-spacing-16);
+  }
+}

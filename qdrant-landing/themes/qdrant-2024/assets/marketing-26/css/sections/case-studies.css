@@ -1,0 +1,157 @@
+/* Case studies (partials/marketing-26/sections/case-studies.html). Values from the kit's
+   web/sections/case-studies.tsx. */
+.case-studies__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+.case-studies__company {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: var(--qd-font-size-18);
+  line-height: 1.75rem; /* the kit's text-lg sets it */
+  font-weight: var(--qd-font-weight-medium);
+  letter-spacing: -0.025em;
+}
+
+/* featured: one story on a plate, its logo in a tray on the left, from lg. */
+.case-studies__story {
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+  border-radius: calc(var(--radius-xl) + 6px);
+
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.case-studies__media {
+  border-radius: var(--radius-xl);
+}
+.case-studies__logo-plate {
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  min-block-size: 16rem;
+  padding: var(--qd-spacing-40);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+.case-studies__logo {
+  block-size: 40px;
+  inline-size: auto;
+}
+.case-studies__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-32);
+  padding: var(--qd-spacing-24);
+
+  @media (width >= 1024px) {
+    padding: var(--qd-spacing-40);
+  }
+
+  & .case-studies__company {
+    font-size: var(--qd-font-size-24);
+    line-height: 2rem; /* the kit's text-2xl sets it */
+  }
+}
+.case-studies__summary {
+  color: var(--foreground);
+}
+.case-studies__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.case-studies__metric {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--qd-spacing-4);
+  padding: var(--qd-spacing-24) var(--qd-spacing-16);
+
+  &:first-child {
+    padding-inline-start: 0;
+  }
+  & dt {
+    font-family: var(--qd-font-family-mono);
+    text-transform: uppercase;
+  }
+  & dd {
+    color: var(--foreground);
+    font-family: var(--qd-font-family-mono);
+    font-size: 1.875rem;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+}
+.case-studies__link {
+  margin-block-start: auto;
+}
+
+/* cards: three result cards. */
+.case-studies__cards {
+  display: grid;
+  gap: var(--web-card-gap);
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.case-studies__card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+}
+.case-studies__card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+  padding: var(--qd-spacing-24);
+}
+.case-studies__figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+}
+/* The figure in the sans, like a heading: a figure like "7x Faster" carries words (the kit's text-4xl, medium). */
+.case-studies__metric-value {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: 2.25rem;
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 2.5rem; /* the kit's text-4xl sets it */
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.case-studies__text {
+  flex: 1;
+}
+.case-studies__card-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+  padding: var(--qd-spacing-16) var(--qd-spacing-24);
+  border-block-start: 1px solid var(--web-line);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+  text-transform: uppercase;
+}
+.case-studies__category {
+  color: var(--foreground);
+}
+.case-studies__detail {
+  color: var(--muted-foreground);
+}
+
+/* A result card's customer logo, in one color, instead of the name (the kit, 2026-11-26): 28px tall, up to 144px wide. */
+.case-studies__card-logo {
+  align-self: flex-start;
+  max-inline-size: 144px;
+  color: var(--muted-foreground);
+}

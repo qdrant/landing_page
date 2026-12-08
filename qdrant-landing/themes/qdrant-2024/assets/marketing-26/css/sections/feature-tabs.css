@@ -1,0 +1,156 @@
+/* Feature tabs (partials/marketing-26/sections/feature-tabs.html). Values from the kit's web/sections/feature-tabs.tsx.
+   Without JS every panel shows; with it (qd-tabs[data-enhanced]) one panel shows and the tabs mark the active one. */
+.feature-tabs__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+.feature-tabs__body {
+  display: block;
+}
+.feature-tabs__media {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin-inline: auto;
+
+  /* A visual with its own frame (the Web UI's browser window) takes the width and centers itself. */
+  &[data-frame="none"] {
+    display: flex;
+    inline-size: 100%;
+    justify-content: center;
+  }
+}
+/* vertical: from lg the media sits at the end of its column, on the container's right edge like the header's right
+   column above it (the kit, 2026-11-30). */
+.feature-tabs__vertical .feature-tabs__media {
+  @media (width >= 1024px) {
+    margin-inline-end: 0;
+
+    &[data-frame="none"] {
+      justify-content: flex-end;
+    }
+  }
+}
+.feature-tabs__panels {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  gap: var(--qd-spacing-40);
+}
+/* Without JS, each panel says which tab it belongs to. */
+.feature-tabs__fallback-title {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  text-transform: uppercase;
+
+  qd-tabs[data-enhanced] & {
+    display: none;
+  }
+}
+/* The vertical list's tabs show focus with an underline, as the kit's; the top row's pills have their ring
+   (components/tabs.css). */
+[data-layout="vertical"] .feature-tabs__tab {
+  text-align: start;
+  transition: color 150ms, background-color 150ms;
+
+  &:focus-visible {
+    outline: none;
+    text-decoration: underline;
+  }
+}
+
+/* vertical: the list on the rail, the media beside it from lg. */
+.feature-tabs__vertical {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--qd-spacing-40);
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--qd-layout-column-gap);
+  }
+}
+[data-layout="vertical"] .feature-tabs__list {
+  display: flex;
+  flex-direction: column;
+  border-inline-start: 1px solid var(--web-line);
+}
+/* A block, as the kit's: the link after the tab sits on a line of the item's own height (the body text's), so the
+   active item is a few pixels taller than the tab and the link alone. */
+.feature-tabs__item {
+  position: relative;
+  display: block;
+
+  & > .feature-tabs__node {
+    position: absolute;
+    inset-block-start: 20px;
+    inset-inline-start: -4px;
+  }
+}
+[data-layout="vertical"] .feature-tabs__tab {
+  display: flex;
+  inline-size: 100%;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+  padding: 14px 0 14px var(--qd-spacing-24);
+}
+.feature-tabs__tab-title {
+  /* The kit's "text-lg": Tailwind's text-lg sets the line height too, to 28px. */
+  [data-layout="vertical"] & {
+    font-size: var(--qd-font-size-18);
+    line-height: 1.75rem;
+  }
+}
+.feature-tabs__link {
+  margin: 0 0 14px var(--qd-spacing-24);
+}
+/* Enhanced: the inactive items show their title only, muted; the active one its text, link, and indigo node. */
+qd-tabs[data-enhanced] {
+  & [aria-selected="false"] .feature-tabs__tab-text,
+  & .feature-tabs__item:has([aria-selected="false"]) > .feature-tabs__link {
+    display: none;
+  }
+  & [data-layout] [aria-selected="false"] .feature-tabs__tab-title {
+    color: var(--muted-foreground);
+  }
+}
+qd-tabs[data-enhanced] [aria-selected="false"] .feature-tabs__tab-title,
+qd-tabs[data-enhanced] [aria-selected="false"]:is(.feature-tabs__tab) {
+  color: var(--muted-foreground);
+}
+qd-tabs[data-enhanced] [aria-selected="false"]:hover .feature-tabs__tab-title,
+qd-tabs[data-enhanced] [aria-selected="false"]:is(.feature-tabs__tab):hover {
+  color: var(--foreground);
+}
+/* The tabs that aren't selected have quiet nodes (the kit's Node quiet): a softer indigo, still filled. */
+.feature-tabs__item:has([aria-selected="false"]) > .feature-tabs__node polygon {
+  fill: color-mix(in oklab, var(--web-indigo) 45%, var(--background));
+}
+
+/* top: the titles as a row of the website's tab pills on a tray (components/tabs.css), centered; the active one's text
+   under them, then the media. */
+[data-layout="top"] .feature-tabs__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-32);
+}
+[data-layout="top"] .feature-tabs__list {
+  align-self: center;
+}
+.feature-tabs__panel-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+  max-inline-size: 42rem;
+  margin-inline: auto;
+  margin-block-end: var(--qd-spacing-32);
+  text-align: center;
+}

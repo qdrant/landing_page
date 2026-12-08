@@ -1,0 +1,9 @@
+{{- /*
+  product-dot: a product's 8px dot in its tone (the kit's ProductDot, web/lib/product-filter.tsx).
+
+  Params: the tone (string): indigo, teal, blue, purple, green, orange, or pink
+*/ -}}
+{{- $tones := slice "indigo" "teal" "blue" "purple" "green" "orange" "pink" -}}
+{{- if not (in $tones .) }}{{ errorf "marketing-26/product-dot: tone %q is not one of %s" . (delimit $tones ", ") }}{{ end -}}
+<span class="product-dot" data-tone="{{ . }}" aria-hidden="true"></span>
+{{- /* */ -}}

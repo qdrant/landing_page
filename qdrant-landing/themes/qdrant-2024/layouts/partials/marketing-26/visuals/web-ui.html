@@ -1,0 +1,28 @@
+{{- /*
+  web-ui: the Qdrant Web UI, interactive, in a browser window, as the kit's Home page shows it in "Engineered for
+  Builders" (the kit's WebUi in web/visuals/home.tsx: BrowserWindow, 1200 by 780, minScale 0.42, around the product
+  library's Web UI started on the midjourney_images collection with point 225 open). The window has its own frame, so
+  a section shows it bare (visualFrame: none).
+
+  A port, not the kit's React: lib/browser-window.html (js/browser-window.js) and lib/web-ui-app.html (js/web-ui.js),
+  with the example data in data/marketing-26/web-ui.yaml. Keep them in step with the kit's product/web-ui/app.tsx and
+  web/visuals/browser-window.tsx when it's bumped. CSS: css/visuals/browser-window.css and css/visuals/web-ui.css.
+
+  Params:
+    page  Page  required
+
+  Example (front matter):
+    visual: { name: web-ui }
+    visualFrame: none
+*/ -}}
+{{- if not .page }}{{ errorf "marketing-26/web-ui: page is required" }}{{ end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "web-ui") -}}
+{{- $app := partial "marketing-26/lib/web-ui-app.html" (dict "page" .page) -}}
+{{- partial "marketing-26/lib/browser-window.html" (dict
+    "page" .page
+    "label" "Qdrant Web UI: the midjourney_images collection drawn as a graph of its points, with point 225 open: its image, its payload and its vector"
+    "content" $app
+    "width" 1200
+    "height" 780
+    "minScale" 0.42
+) -}}

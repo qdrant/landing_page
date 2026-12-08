@@ -1,0 +1,33 @@
+{{- /*
+  product-card: one part of a product's UI on its own, floating on the page at its own size, as the kit's ProductCard
+  (web/visuals/product-frame.tsx): 24px around it (12px on phones), the part drawn at `width` and scaled to fit a
+  narrower column, never under `minScale`, with a transform, so the box takes the scaled part's height. Product UI,
+  so it sits in data-context="product" (indigo accent), interactive, one labelled group for assistive tech. For a
+  section of a screen: a list, a dialog, a chart (the Hybrid Cloud page's cluster list, visuals/console-pick-card.html).
+
+  <qd-product-card> (js/product-card.js) scales it. Without the script the part shows at its own size, cut at the
+  column's edge.
+
+  Params:
+    page      Page    required
+    label     string  required, the group's accessible name: what the part shows
+    content   string  required, the part's HTML, laid out at `width`
+    width     int     required, the part's width in px
+    minScale  float   optional, the smallest scale (0.55 by default)
+
+  Never inside a partialCached partial: it calls require-js.
+*/ -}}
+{{- if not .page }}{{ errorf "marketing-26/product-card: page is required" }}{{ end -}}
+{{- range slice "label" "content" "width" }}
+  {{- if not (index $ .) }}{{ errorf "marketing-26/product-card: %s is required (page %s)" . $.page.RelPermalink }}{{ end }}
+{{- end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "product-card") -}}
+{{- $minScale := .minScale | default 0.55 -}}
+<qd-product-card class="product-card" data-width="{{ .width }}" data-min-scale="{{ $minScale }}" style="--product-card-width: {{ .width }}px">
+  <div class="product-card__box">
+    <div class="product-card__part" role="group" aria-label="{{ .label }}" data-context="product">
+      <div class="product-card__surface">{{ .content | safeHTML }}</div>
+    </div>
+  </div>
+</qd-product-card>
+{{- /* */ -}}

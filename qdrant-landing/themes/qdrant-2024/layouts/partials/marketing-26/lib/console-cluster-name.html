@@ -1,0 +1,13 @@
+{{- /*
+  console-cluster-name: a cluster's name in the Console port's cluster list (lib/console-clusters.html), the kit's
+  ClusterName (product/console/clusters.tsx): the name, and under it the type (Hybrid or Dedicated), Open Cluster UI
+  and the version. Open Cluster UI is still (aria-disabled): the kit's opens the cluster's collections.
+
+  Params: a cluster from data/marketing-26/console.yaml.
+*/ -}}
+<div class="console-app__cluster-cell">
+  <span class="console-app__cluster-cell-name">{{ .name }}</span>
+  <span class="console-app__cluster-cell-meta">{{ cond (eq .provider "hybrid") "Hybrid" "Dedicated" }} ·
+    <button class="console-app__open-ui" type="button" aria-disabled="true">{{ partial "marketing-26/icon.html" (dict "name" "external-link" "size" 12) }}Open Cluster UI</button>
+    · {{ .version }}</span>
+</div>

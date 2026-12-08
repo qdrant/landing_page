@@ -1,0 +1,228 @@
+# The Qdrant Cloud Console's example content, for the marketing-26 port of the kit's product library
+# (visuals/console-app.html: the create-cluster screen, a cluster's Metrics tab and a Hybrid Cloud environment;
+# visuals/console-pick-card.html: the cluster list on a card). Copied from the pinned kit's product/content/console.ts
+# (labels verbatim from the live Console, values illustrative): keep it in step when the kit is bumped, with
+# product/console/{shell,create-cluster,cluster,metrics,hybrid,clusters}.tsx for the screens' rules.
+
+account:
+  name: John Doe’s Account
+  user: John Doe
+  email: john.doe@example.com
+  initials: JD
+
+# The side menu. `screen` marks the items with a rebuilt screen in the kit; this port has none of those screens, so
+# every item is still (aria-disabled), as the kit draws items without a screen.
+consoleNav:
+  - { label: Get Started, icon: rocket }
+  - { label: Clusters, icon: server, screen: clusters }
+  - { label: Serverless Spaces, icon: database-zap, screen: serverless-spaces }
+  - { label: Hybrid Cloud, icon: cloud-sync, screen: hybrid }
+  - { label: Backups, icon: database-backup }
+  - { label: Access Management, icon: users }
+  - { label: Billing, icon: credit-card }
+  - { label: Settings, icon: settings }
+
+clusterTabs:
+  - { value: overview, label: Overview }
+  - { value: api-keys, label: API Keys }
+  - { value: metrics, label: Metrics }
+  - { value: logs, label: Logs }
+  - { value: backups, label: Backups }
+  - { value: configuration, label: Configuration }
+  - { value: inference, label: Inference }
+  - { value: alerts, label: Alerts }
+
+# The cluster the Metrics placement opens (clusterById("specific-gecko-rose")).
+cluster:
+  name: specific-gecko-rose
+  status: HEALTHY
+  labels: [cost_center:search, env:production]
+  nodes: 3
+
+metricsBanner:
+  title: Integrate Qdrant cluster metrics into your observability stack.
+  text: Qdrant Cloud exposes cluster metrics in OpenTelemetry format, making it easy to integrate with your existing Prometheus, Grafana, Datadog, or other monitoring setup.
+
+metricsDays:
+  - 23 Nov 26 5:56 PM
+  - 24 Nov 26 12:33 PM
+  - 25 Nov 26 7:11 AM
+  - 26 Nov 26 1:48 AM
+  - 26 Nov 26 8:25 PM
+  - 27 Nov 26 3:02 PM
+  - 28 Nov 26 9:40 AM
+  - 29 Nov 26 4:17 AM
+  - 29 Nov 26 10:54 PM
+metricsRange: 23 Nov 2026, 17:58:58 – 30 Nov 2026, 17:58:58
+
+# The charts: each series' points are [x (fraction of the week), y (in the axis' unit)].
+charts:
+  - axis: RAM
+    unit: " GiB"
+    max: 2
+    ticks: ["0.00 GiB", "0.50 GiB", "1.00 GiB", "1.50 GiB", "2.00 GiB"]
+    series:
+      - name: Data
+        tone: blue
+        points: [[0, 1.7], [0.22, 1.7], [0.225, 1.65], [0.265, 1.65], [0.27, 1.69], [0.276, 1.66], [0.282, 0.3], [0.29, 0.28], [0.3, 0.35], [0.33, 0.45], [0.36, 0.55], [0.37, 0.5], [0.4, 0.65], [0.42, 0.68], [0.45, 0.8], [0.48, 0.85], [0.5, 0.92], [0.52, 1.05], [0.55, 1.1], [0.58, 1.2], [0.6, 1.25], [0.625, 1.5], [1, 1.5]]
+      - name: Cache
+        tone: red
+        points: [[0, 0.62], [0.22, 0.62], [0.226, 0.85], [0.27, 0.85], [0.278, 0.27], [0.286, 0.25], [0.32, 0.35], [0.35, 0.45], [0.37, 0.4], [0.4, 0.48], [0.43, 0.46], [0.45, 0.52], [0.48, 0.58], [0.5, 0.52], [0.53, 0.58], [0.55, 0.55], [0.6, 0.62], [1, 0.62]]
+      - name: System
+        tone: orange
+        points: [[0, 0.15], [1, 0.15]]
+  - axis: CPU
+    unit: ""
+    max: 0.5
+    ticks: ["0", "0.13", "0.25", "0.38", "0.5"]
+    series:
+      - name: Usage
+        tone: blue
+        points: [[0, 0], [0.255, 0], [0.27, 0.42], [0.28, 0.46], [0.3, 0.45], [0.31, 0.47], [0.33, 0.46], [0.36, 0.46], [0.38, 0.45], [0.4, 0.47], [0.43, 0.45], [0.45, 0.46], [0.47, 0.44], [0.49, 0.46], [0.508, 0.45], [0.515, 0], [1, 0]]
+      - name: System
+        tone: orange
+        points: [[0, 0.04], [1, 0.04]]
+
+# Creating a cluster.
+plans:
+  - { value: free, title: Free Cluster, description: "Best for learning, prototyping, and small projects.", icon: box }
+  - { value: dedicated, title: Dedicated Cluster, description: "For production workloads with predictable capacity with low latency and high search or write throughput.", icon: rocket }
+  - { value: serverless, title: Serverless Space, description: "For production workloads with variable or bursty traffic, and for multi-tenant applications.", icon: database-zap }
+createTitles:
+  free: Create Free Cluster
+  dedicated: Create Dedicated Cluster
+  serverless: Create Serverless Space
+
+clusterVersions:
+  - { value: v1.20.2, label: v1.20.2 (default) }
+  - { value: v1.20.0, label: v1.20.0 }
+  - { value: v1.19.2, label: v1.19.2 }
+
+providers: [aws, google-cloud, azure, hybrid]
+providerNames:
+  aws: AWS
+  google-cloud: Google Cloud
+  azure: Azure
+  hybrid: Hybrid Cloud
+
+regions:
+  aws:
+    - name: North America
+      options:
+        - { label: 🇺🇸 N. Virginia, code: us-east-1 }
+        - { label: 🇺🇸 N. California, code: us-west-1 }
+        - { label: 🇺🇸 Oregon, code: us-west-2 }
+        - { label: 🇺🇸 Ohio, code: us-east-2 }
+        - { label: 🇨🇦 Canada, code: ca-central-1 }
+    - name: Europe
+      options:
+        - { label: 🇩🇪 Frankfurt, code: eu-central-1 }
+        - { label: 🇮🇪 Ireland, code: eu-west-1 }
+        - { label: 🇬🇧 London, code: eu-west-2 }
+    - name: Asia Pacific
+      options:
+        - { label: 🇯🇵 Tokyo, code: ap-northeast-1 }
+        - { label: 🇸🇬 Singapore, code: ap-southeast-1 }
+        - { label: 🇦🇺 Sydney, code: ap-southeast-2 }
+        - { label: 🇮🇳 Mumbai, code: ap-south-1 }
+        - { label: 🇰🇷 Seoul, code: ap-northeast-2 }
+    - name: South America
+      options:
+        - { label: 🇧🇷 São Paulo, code: sa-east-1 }
+  google-cloud:
+    - name: Europe
+      options:
+        - { label: 🇩🇪 Frankfurt, code: europe-west3 }
+        - { label: 🇨🇭 Zurich, code: europe-west6 }
+    - name: North America
+      options:
+        - { label: 🇺🇸 N. Virginia, code: us-east4 }
+        - { label: 🇺🇸 Iowa, code: us-central1 }
+    - name: Asia Pacific
+      options:
+        - { label: 🇦🇺 Sydney, code: australia-southeast1 }
+  azure:
+    - name: North America
+      options:
+        - { label: 🇺🇸 Virginia, code: eastus }
+        - { label: 🇺🇸 Washington, code: westus2 }
+    - name: Europe
+      options:
+        - { label: 🇩🇪 Frankfurt, code: germanywestcentral }
+        - { label: 🇬🇧 London, code: uksouth }
+    - name: Asia Pacific
+      options:
+        - { label: 🇸🇬 Singapore, code: southeastasia }
+        - { label: 🇯🇵 Tokyo, code: japaneast }
+
+freeCluster: { ram: 1, vcpu: 0.5, disk: 4 }
+nodeCounts: ["1", "2", "3", "4", "5", "6"]
+ramSteps:
+  aws: [2, 4, 8, 16, 32, 64, 128, 256]
+  google-cloud: [2, 4, 8, 16, 32, 64, 128]
+  azure: [4, 8, 16, 32, 64, 128]
+  hybrid: [2, 8, 32, 128, 256, 974, 3891]
+vcpuOptions:
+  base: Base write performance
+  more: Improved write performance
+  gpu: GPU-accelerated indexing with NVIDIA T4
+  moreFrom: 4
+  gpuFrom: 16
+diskMaxGib: 65536
+diskTiers:
+  - { value: Cost-Optimized, description: For test and small production clusters, speed: "3.000 IOPS, 125 MiB/s" }
+  - { value: Balanced, description: For medium sized clusters, speed: "10.000 IOPS, 600 MiB/s" }
+  - { value: Performance, description: For large clusters with a high write load, speed: "16.000 IOPS, 1.000 MiB/s" }
+serverlessRegions:
+  - { label: 🇩🇪 Frankfurt, code: eu-central }
+serverlessNote: Creating a Serverless Space is free. You will be charged per usage once you create collections.
+hybridEnvironment: hc-environment
+
+# The form's starting state (product/console/create-cluster.tsx, `start`).
+createStart:
+  plan: dedicated
+  name: calm-violet-falcon
+  version: v1.20.2
+  provider: aws
+  region: us-east-1
+  ha: true
+  nodes: "3"
+  ram: 8
+  vcpu: base
+  disk: 32
+  tier: Cost-Optimized
+  space: eu-central
+
+# The clusters (product/content/console.ts, `clusters`): the Hybrid Cloud environment lists the ones in it
+# (region == environment.name), the pick card the ones in `pickCardRows`. Disk, RAM, vCPU and GPU are per node.
+# Under a name the list shows the type: Hybrid for provider hybrid, Dedicated otherwise (`clusterType`).
+clusters:
+  - { name: ultimate-cluster-name, version: v1.19.2, status: HEALTHY, provider: aws, region: us-east-1, nodes: 1, disk: 8, ram: 2, vcpu: 0.5, gpu: 0 }
+  - { name: specific-gecko-rose, version: v1.20.0, status: HEALTHY, provider: aws, region: eu-central-1, nodes: 3, disk: 16, ram: 2, vcpu: 0.5, gpu: 0 }
+  - { name: complex-cluster, version: v1.20.0, status: UNKNOWN, provider: hybrid, region: hc-environment, nodes: 2, disk: 16, ram: 4, vcpu: 0.5, gpu: 1 }
+  - { name: test-cluster, version: v1.20.0, status: HEALTHY, provider: google-cloud, region: europe-west3, nodes: 3, disk: 16, ram: 4, vcpu: 0.5, gpu: 1 }
+  - { name: hc-testing, version: v1.20.0, status: HEALTHY, provider: hybrid, region: hc-environment, nodes: 1, disk: 16, ram: 4, vcpu: 1, gpu: 0 }
+  - { name: my-cluster, version: v1.19.2, status: UNKNOWN, provider: azure, region: eastus, nodes: 3, disk: 32, ram: 8, vcpu: 2, gpu: 0 }
+  - { name: environment-wt, version: v1.20.0, status: HEALTHY, provider: hybrid, region: hc-environment, nodes: 1, disk: 16, ram: 2, vcpu: 0.5, gpu: 0 }
+  - { name: hybrid-cloud, version: v1.19.2, status: UNKNOWN, provider: azure, region: germanywestcentral, nodes: 2, disk: 16, ram: 4, vcpu: 1, gpu: 0 }
+
+# A Hybrid Cloud environment (product/content/console.ts, `hybridEnvironment` and `hybridTabs`; product/console/hybrid.tsx).
+environment:
+  name: hc-environment
+  status: READY
+  id: 29ac2f78-54a2-4f14-80da-de4bacaf9971
+  createdBy: testing@mail.com
+  updated: 3 hours ago
+  states: [Operator State, Agent State, Cluster Manager State, Prometheus State]
+  kubernetesVersion: v1.30.6+k3s1
+  availableNodes: 4
+  capabilities: [Volume Snapshot, Volume Expansion]
+environmentTabs:
+  - { value: overview, label: Overview }
+  - { value: configuration, label: Configuration }
+  - { value: metrics, label: Metrics }
+
+# The cluster list on a card (product/console/clusters.tsx, ClusterPickCard): its rows, and the one lifted with no
+# pointer over it.
+pickCardRows: [hc-testing, my-cluster, environment-wt, hybrid-cloud]
+pickCardLifted: my-cluster

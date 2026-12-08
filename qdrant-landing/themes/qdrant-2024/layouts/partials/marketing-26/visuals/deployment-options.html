@@ -1,0 +1,60 @@
+{{- /*
+  deployment-options: where each deployment runs, the Vector Search Engine page's "Run Anywhere" row (the kit's
+  DeploymentOptions, web/visuals/diagrams/deployment-options.tsx, in its DiagramFrame: 552px wide, its height following
+  its content). HTML in the scene's colors (--web-scene-*), so it follows the theme. Three columns, Managed, Hybrid and
+  Private Cloud, over two bands, Qdrant Cloud and your infrastructure; Hybrid Cloud's outbound connection between them.
+  One image for assistive tech, with the kit's description. Qdrant itself (a band or a chip whose text starts with
+  "Qdrant") leads with the Qdrant brandmark in amaranth, and its band takes an amaranth line (the kit's isQdrant and
+  BrandMark, design lead, 2026-12-01; the mark is the kit's brand-assets/logo/qdrant-brandmark-white.svg, the file
+  its BrandMark's paths come from). Ported by hand from the pinned kit: keep it in step on a kit bump.
+
+  Params:
+    page  Page  required (unused; every visual receives it)
+*/ -}}
+{{- $description := "Where each deployment runs. Managed Cloud: the control plane and the data plane both run in Qdrant Cloud. Hybrid Cloud: the control plane runs in Qdrant Cloud and the data plane runs in your infrastructure, connected by an outbound connection only. Private Cloud: the Qdrant operator and the data plane both run in your infrastructure, with no connection to Qdrant Cloud." -}}
+{{- $columns := slice
+  (dict "name" "Managed Cloud" "cloud" (slice (dict "text" "Control plane" "kind" "control") (dict "text" "Data plane" "kind" "data")) "yours" slice)
+  (dict "name" "Hybrid Cloud" "cloud" (slice (dict "text" "Control plane" "kind" "control")) "yours" (slice (dict "text" "Data plane" "kind" "data")) "outbound" true)
+  (dict "name" "Private Cloud" "cloud" (slice (dict "text" "No connection" "kind" "none")) "yours" (slice (dict "text" "Qdrant operator" "kind" "control") (dict "text" "Data plane" "kind" "data")))
+-}}
+{{- /* The kit's BrandMark name="qdrant" size={12}: 12px tall in the mark's 70 by 80 box. */ -}}
+{{- $mark := partial "marketing-26/components/mono-image.html" (dict "src" "brand-kit/brand-assets/logo/qdrant-brandmark-white.svg" "label" "Qdrant" "width" "10.5px" "height" "12px") -}}
+{{- $isQdrant := `(?i)^qdrant\b` -}}
+<div class="diagram deployment-options" style="--diagram-width: 552px; --diagram-aspect: auto" role="img" aria-label="{{ $description }}">
+  <div class="deployment-options__inner" aria-hidden="true">
+    <div class="deployment-options__names">
+      {{- range $columns }}<span>{{ .name }}</span>{{ end }}
+    </div>
+    <div class="deployment-options__band" data-qdrant>
+      <span class="deployment-options__band-name"><span class="deployment-options__mark">{{ $mark }}</span>Qdrant Cloud</span>
+      <div class="deployment-options__grid">
+        {{- range $columns }}
+        <div class="deployment-options__column" data-align="end">
+          {{- range .cloud }}<span class="deployment-options__chip" data-kind="{{ .kind }}">{{ if findRE $isQdrant .text }}<span class="deployment-options__mark">{{ $mark }}</span>{{ end }}{{ .text }}</span>{{ end }}
+        </div>
+        {{- end }}
+      </div>
+    </div>
+    <div class="deployment-options__between">
+      {{- range $columns }}
+      <div class="deployment-options__link">
+        {{- if .outbound }}
+        <svg width="10" height="56" viewBox="0 0 10 56"><path d="M5 56 V1 M1 7 L5 1 L9 7" /></svg>
+        <span class="deployment-options__link-label">Outbound</span>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    <div class="deployment-options__band" data-yours>
+      <span class="deployment-options__band-name">Your infrastructure</span>
+      <div class="deployment-options__grid">
+        {{- range $columns }}
+        <div class="deployment-options__column">
+          {{- range .yours }}<span class="deployment-options__chip" data-kind="{{ .kind }}">{{ if findRE $isQdrant .text }}<span class="deployment-options__mark">{{ $mark }}</span>{{ end }}{{ .text }}</span>{{ end }}
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</div>
+{{- /* */ -}}

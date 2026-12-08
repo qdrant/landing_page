@@ -1,0 +1,143 @@
+/* Where each deployment runs (partials/marketing-26/visuals/deployment-options.html), from the kit's
+   web/visuals/diagrams/deployment-options.tsx: mono 12px capitals in the scene's colors, three columns over two
+   bands, with roomier gaps and bands from a 28rem container (the kit's @md). */
+.deployment-options {
+  container-type: inline-size;
+}
+.deployment-options__inner {
+  /* Over the diagram frame's grid (scene.css), which the kit means to sit behind the drawing: positioned, so the grid's
+     layer doesn't paint over the chips. */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--qd-spacing-16);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  font-weight: var(--qd-font-weight-medium);
+  line-height: var(--qd-line-height-150);
+  text-transform: uppercase;
+  /* 16px at every width: the kit asks its root for 24px from a 28rem container, but that root is the container, and
+     an element can't query itself, so the kit's diagram keeps 16px. */
+}
+.deployment-options__names,
+.deployment-options__grid,
+.deployment-options__between {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--qd-spacing-8);
+
+  @container (width >= 28rem) {
+    gap: var(--qd-spacing-16);
+  }
+}
+.deployment-options__names,
+.deployment-options__between {
+  padding-inline: var(--qd-spacing-8);
+
+  @container (width >= 28rem) {
+    padding-inline: var(--qd-spacing-12);
+  }
+}
+.deployment-options__names {
+  padding-block-end: var(--qd-spacing-12);
+  color: var(--web-scene-star);
+  text-align: center;
+}
+.deployment-options__band {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  padding: var(--qd-spacing-8);
+  border: 1px solid var(--web-scene-line);
+  /* 8px, the diagram system's zone corners (the kit's rounded-[8px], 2026-12-01; rounded-lg before). */
+  border-radius: var(--qd-radius-sm);
+
+  @container (width >= 28rem) {
+    padding: var(--qd-spacing-12);
+  }
+  /* Qdrant Cloud: Qdrant itself, an amaranth line (the kit's isQdrant, 2026-12-01). */
+  &[data-qdrant] {
+    border-color: var(--web-scene-accent);
+  }
+  /* Your infrastructure: an indigo hairline over a faint indigo wash. */
+  &[data-yours] {
+    border-color: var(--web-scene-glow);
+    background: color-mix(in oklab, var(--web-scene-glow) 5%, transparent);
+  }
+}
+.deployment-options__band-name {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  color: var(--web-scene-label);
+}
+/* The Qdrant brandmark leading a label that names Qdrant, in amaranth (the kit's BrandMark, 2026-12-01). */
+.deployment-options__mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--web-scene-accent);
+}
+.deployment-options__column {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--qd-spacing-8);
+
+  &[data-align="end"] {
+    justify-content: flex-end;
+  }
+}
+.deployment-options__chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--qd-spacing-8);
+  inline-size: 100%;
+  min-block-size: 36px;
+  padding: var(--qd-spacing-4) var(--qd-spacing-8);
+  border: 1px solid var(--web-scene-line);
+  /* 4px, the diagram system's corners (the kit's rounded-[4px], 2026-12-01; rounded-md before). */
+  border-radius: var(--qd-radius-xs);
+  text-align: center;
+  text-wrap: balance;
+
+  &[data-kind="data"] {
+    border-color: var(--web-scene-glow);
+    background: color-mix(in oklab, var(--web-scene-glow) 14%, var(--web-scene-surface));
+    color: var(--web-indigo-text);
+  }
+  &[data-kind="control"] {
+    background: var(--web-scene-surface);
+    color: var(--web-scene-star);
+  }
+  &[data-kind="none"] {
+    border-style: dashed;
+    color: var(--web-scene-label);
+  }
+}
+.deployment-options__between {
+  block-size: 56px;
+}
+.deployment-options__link {
+  position: relative;
+  display: flex;
+  justify-content: center;
+
+  & svg {
+    flex-shrink: 0;
+    overflow: visible;
+  }
+  & path {
+    fill: none;
+    stroke: var(--web-scene-glow);
+    stroke-width: 1.5;
+  }
+}
+.deployment-options__link-label {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  margin-inline-start: var(--qd-spacing-12);
+  color: var(--web-scene-label);
+  transform: translateY(-50%);
+}

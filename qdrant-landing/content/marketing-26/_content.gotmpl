@@ -1,0 +1,19 @@
+{{- /* The marketing-26 catalog, every component and section in every variant, for building and visual checks
+       (layouts/marketing-26/catalog/single.html). Built only when asked for, with the `catalog` site param:
+
+         HUGO_PARAMS_CATALOG=true hugo serve
+
+       (Hugo reads HUGO_PARAMS_* environment variables as site params.) Never in production, even with the param
+       set. Not listed anywhere, not in the sitemap, noindex; the catalog has no Markdown output. */ -}}
+{{- if and .Site.Params.catalog (not hugo.IsProduction) }}
+  {{- .AddPage (dict
+      "path" "catalog"
+      "kind" "page"
+      "title" "Hugo port of qdrant-brand-kit"
+      "type" "marketing-26/catalog"
+      "outputs" (slice "html")
+      "sitemap" (dict "disable" true)
+      "build" (dict "list" "never" "render" "always")
+      "params" (dict "noindex" true "sitemapExclude" true)
+  ) }}
+{{- end }}

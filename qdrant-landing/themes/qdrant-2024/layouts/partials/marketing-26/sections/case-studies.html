@@ -1,0 +1,88 @@
+{{- /*
+  case-studies: customer stories with their results: the company, the figure it reached, the line it comes from,
+  and a link. Only figures and lines the site states. Kit: web/sections/case-studies.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/case-studies.
+
+  Params:
+    page    Page    required
+    layout  string  optional: "cards" (default, result cards) or "featured" (one large story with a logo)
+    header  map     optional { kicker?, title, description?, action? { label, href } }
+    items   slice   cards: maps of { company, logo? (a customer logo id: the card shows the logo, not the name),
+                    metric, metricLabel?, text, link { label, href }, category?, detail? }
+    story   map     featured: { company, summary?, metrics? [{ value, label }], link { label, href },
+                    logo? { src (an SVG under assets/, e.g. brand-kit/web/assets/logos/...), alt, width, height } }
+
+  Left out from the kit for now: a featured story's quote with an avatar.
+*/ -}}
+{{- $layout := .layout | default "cards" -}}
+{{- if not (in (slice "cards" "featured") $layout) }}{{ errorf "marketing-26/case-studies: layout %q is not cards or featured" $layout }}{{ end -}}
+{{- if and (eq $layout "featured") (not .story) }}{{ errorf "marketing-26/case-studies: featured needs a story (page %s)" .page.File.Path }}{{ end -}}
+{{- if and (eq $layout "cards") (not .items) }}{{ errorf "marketing-26/case-studies: cards needs items (page %s)" .page.File.Path }}{{ end -}}
+{{- $titleId := "" -}}
+{{- with .header }}{{ $titleId = printf "%s-title" (urlize .title) }}{{ end -}}
+
+<section class="case-studies section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner case-studies__inner">
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict
+          "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+
+    {{- if eq $layout "featured" }}
+      {{- with .story }}
+    <article class="case-studies__story web-plate">
+      <div class="case-studies__media web-tray">
+        <div class="case-studies__logo-plate web-plate">
+          {{- with .logo }}
+            {{- with resources.Get .src }}
+              {{- $file := . | fingerprint "sha512" }}
+          <img class="case-studies__logo" src="{{ $file.RelPermalink }}" alt="{{ $.story.logo.alt }}" width="{{ $.story.logo.width }}" height="{{ $.story.logo.height }}" />
+            {{- else }}{{ errorf "marketing-26/case-studies: no logo asset %q" .src }}{{ end }}
+          {{- end }}
+        </div>
+      </div>
+      <div class="case-studies__body">
+        <p class="case-studies__company">{{ .company }}</p>
+        {{- with .summary }}<p class="text-xl case-studies__summary">{{ . }}</p>{{ end }}
+        {{- with .metrics }}
+        <dl class="case-studies__metrics web-cells">
+          {{- range . }}
+          <div class="case-studies__metric"><dt class="text-xsmall">{{ .label }}</dt><dd>{{ .value }}</dd></div>
+          {{- end }}
+        </dl>
+        {{- end }}
+        {{ partial "marketing-26/components/arrow-link.html" (dict "label" .link.label "href" .link.href "size" "sm" "class" "case-studies__link") }}
+      </div>
+    </article>
+      {{- end }}
+    {{- else }}
+    <ul class="case-studies__cards">
+      {{- range .items }}
+      <li class="case-studies__card web-plate">
+        <div class="case-studies__card-body">
+          {{- if .logo }}
+          {{ partial "marketing-26/components/customer-logo.html" (dict "id" .logo "name" .company "height" "28px" "class" "case-studies__card-logo") }}
+          {{- else }}
+          <p class="case-studies__company">{{ .company }}</p>
+          {{- end }}
+          <div class="case-studies__figure">
+            <span class="case-studies__metric-value">{{ .metric }}</span>
+            {{- with .metricLabel }}<h3 class="heading-card">{{ . }}</h3>{{ end }}
+          </div>
+          <p class="text-small case-studies__text">{{ .text }}</p>
+          {{ partial "marketing-26/components/arrow-link.html" (dict "label" .link.label "href" .link.href "size" "sm") }}
+        </div>
+        {{- if or .category .detail }}
+        <div class="case-studies__card-foot">
+          {{- with .category }}<span class="case-studies__category">{{ . }}</span>{{ end }}
+          {{- with .detail }}<span class="case-studies__detail">{{ . }}</span>{{ end }}
+        </div>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+</section>

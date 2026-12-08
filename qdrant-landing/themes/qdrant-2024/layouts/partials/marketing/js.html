@@ -51,11 +51,6 @@
   <script src="{{ $pageSearchScrollJs.RelPermalink }}"></script>
 {{ end }}
 
-{{ if in (slice "roadmap" "changelog") .Section }}
-  {{ $productUpdatesJs := resources.Get "marketing/js/product-updates.js" | js.Build | minify | resources.Fingerprint "sha512" }}
-  <script src="{{ $productUpdatesJs.RelPermalink }}"></script>
-{{ end }}
-
 {{ if in (slice "customers" "demo") .Section }}
   {{ $catalogFiltersJs := resources.Get "marketing/js/catalog-filters.js" | js.Build | minify | resources.Fingerprint "sha512" }}
   <script src="{{ $catalogFiltersJs.RelPermalink }}"></script>
@@ -63,7 +58,7 @@
 
 {{/* Bootstrap Popover is shared with the documentation part (assets/lib/vendor/) and is
      needed by copy-markdown.js and copy-code.js, so it loads once before either. */}}
-{{ $copyCodeSections := slice "blog" "benchmarks" "qdrant-cloud" "quantization" "edge" }}
+{{ $copyCodeSections := slice "blog" "benchmarks" "quantization" }}
 {{ if or (.Store.Get "hasCopyMarkdown") (in $copyCodeSections .Section) }}
   {{ $popoverJs := resources.Get "lib/vendor/bootstrap-popover.js" | js.Build | minify | resources.Fingerprint "sha512" }}
   <script src="{{ $popoverJs.RelPermalink }}"></script>
@@ -79,39 +74,15 @@
   <script src="{{ $customersJs.RelPermalink }}"></script>
 {{ end }}
 
-{{ if eq .Section "stars" }}
-  {{ $starsJs := resources.Get "marketing/js/stars.js" | js.Build | minify | resources.Fingerprint "sha512" }}
-  <script src="{{ $starsJs.RelPermalink }}"></script>
-{{ end }}
-
-{{ if eq .Section "edge" }}
-  {{ $customersJs := resources.Get "marketing/js/edge.js" | js.Build | minify | resources.Fingerprint "sha512" }}
-  <script src="{{ $customersJs.RelPermalink }}"></script>
-{{ end }}
-
-{{ if in (slice "security" "resilience" "quantization" "observability" "cloud-inference") .Section }}
+{{ if in (slice "quantization" "observability" "cloud-inference") .Section }}
   {{ $pricingTableJs := resources.Get "marketing/js/features-table.js" | js.Build | minify | resources.Fingerprint "sha512" }}
   <script src="{{ $pricingTableJs.RelPermalink }}"></script>
 {{ end }}
 
-{{ if in (slice "resilience" "qdrant-cloud") .Section }}
-  {{ $pricingTableJs := resources.Get "marketing/js/sticky-tabs.js" | js.Build | minify | resources.Fingerprint "sha512" }}
-  <script src="{{ $pricingTableJs.RelPermalink }}"></script>
-{{ end }}
-
-{{ if in (slice "qdrant-cloud" "security" "resilience" "quantization" "observability" "gpu-indexing" "cloud-inference" "hybrid-cloud" "edge") .Section }}
+{{/* Customer Journey Pages on this design. Those on marketing-26 set journeyTracking instead (marketing-26/baseof.html). */}}
+{{ if in (slice "quantization" "observability" "gpu-indexing" "cloud-inference") .Section }}
   {{ $cjpTrackingJs := resources.Get "marketing/js/cjp-tracking.js" | js.Build | minify | resources.Fingerprint "sha512" }}
   <script src="{{ $cjpTrackingJs.RelPermalink }}"></script>
-{{ end }}
-
-{{ if eq .Section "qdrant-cloud" }}
-  {{ $customersJs := resources.Get "marketing/js/qdrant-cloud.js" | js.Build | minify | resources.Fingerprint "sha512" }}
-  <script src="{{ $customersJs.RelPermalink }}"></script>
-{{ end }}
-          
-{{ if in (slice "qdrant-cloud" "resilience") .Section }}
-  {{ $customersJs := resources.Get "marketing/js/nested-accordion.js" | js.Build | minify | resources.Fingerprint "sha512" }}
-  <script src="{{ $customersJs.RelPermalink }}"></script>
 {{ end }}
 
 {{ if in $copyCodeSections .Section }}

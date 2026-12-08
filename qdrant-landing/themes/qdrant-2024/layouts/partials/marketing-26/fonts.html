@@ -1,0 +1,41 @@
+{{- /* The Mona Sans family for marketing-26: woff2 subsets of the brand kit's fonts
+       (automation/marketing-26/build-fonts.sh), fingerprinted, with the text face preloaded. Declared here
+       rather than in CSS so the preload and the @font-face use the same fingerprinted URL.
+
+       Family names match the kit's fonts.css, which the kit's typography.css tokens refer to: "Mona Sans" for
+       text, "Mona Sans Display" (the same file at optical size 72) for headings, "Mona Sans Mono" for labels
+       and code. ss05 and ss06 are switched on by typography.css on html and body.
+
+       Called after css.html. The kit's own @font-face rules for these families are inert (css.html), so these
+       must replace them: they repeat the kit's matching descriptors (weight, style, and stretch range) and
+       come last. With different descriptors the browser would keep both faces and could pick the kit's empty
+       one. The width axis is pinned to 100% in the subset, so the stretch range only keeps the match. */ -}}
+{{- $sans := resources.Get "marketing-26/fonts/mona-sans.woff2" | fingerprint "sha512" -}}
+{{- $mono := resources.Get "marketing-26/fonts/mona-sans-mono.woff2" | fingerprint "sha512" -}}
+<link rel="preload" href="{{ $sans.RelPermalink }}" as="font" type="font/woff2" crossorigin />
+<style>
+  @font-face {
+    font-family: "Mona Sans";
+    src: url("{{ $sans.RelPermalink }}") format("woff2");
+    font-weight: 200 900;
+    font-stretch: 75% 125%;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Mona Sans Display";
+    src: url("{{ $sans.RelPermalink }}") format("woff2");
+    font-weight: 200 900;
+    font-stretch: 75% 125%;
+    font-style: normal;
+    font-display: swap;
+    font-variation-settings: "opsz" 72;
+  }
+  @font-face {
+    font-family: "Mona Sans Mono";
+    src: url("{{ $mono.RelPermalink }}") format("woff2");
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>

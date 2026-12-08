@@ -1,0 +1,115 @@
+{{- /* The marketing-26 catalog page (content/marketing-26/_content.gotmpl), in the order and groups of the brand
+       kit's canvas (https://qdrant-brand-studio.netlify.app/web/canvas): each category, each of its sections, each
+       section's variants, read from the pinned kit (partials/marketing-26/catalog/kit-registry.html). A variant shows
+       its example from data/marketing-26/catalog.yaml, or says it is not ported yet. The shared components, which
+       are not sections, close the page. */ -}}
+{{ define "main" }}
+  {{ partial "marketing-26/require-js.html" (dict "page" . "name" "catalog") }}
+
+  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-title">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <h1 id="catalog-title" class="catalog__title">Hugo port of qdrant-brand-kit</h1>
+      <p class="catalog__note">
+        The brand kit's website components, rebuilt for qdrant.tech. Pages opt in with
+        <code>type: marketing-26/&lt;section&gt;</code>, for example
+        <a class="web-link" href="/">the home page</a>,
+        <a class="web-link" href="/resilience/">/resilience/</a>,
+        <a class="web-link" href="/blog/">/blog/</a>, and
+        <a class="web-link" href="/qdrant-vector-database/">/qdrant-vector-database/</a>;
+        the partials are in <code>layouts/partials/marketing-26/</code>, the styles and scripts in <code>assets/marketing-26/</code>.
+      </p>
+      <p class="catalog__note">
+        This port is Hugo templates, plain CSS, and a few
+        small scripts, with the kit's tokens and <code>web.css</code> used as they are. qdrant.tech is a Hugo site, so this
+        keeps pages static, with no React runtime or Tailwind build, and gives every page its Markdown output for agents.
+      </p>
+      <p class="catalog__note">
+        This page is built only with <code>HUGO_PARAMS_CATALOG=true</code>. It follows the kit's
+        <a class="web-link" href="https://qdrant-brand-studio.netlify.app/web/canvas" target="_blank" rel="noopener">canvas</a>: its categories, sections, and
+        variants, in its order. Compare each piece with the original there.
+      </p>
+      <div class="catalog__row" role="group" aria-label="Theme">
+        <button class="button" data-variant="outline" data-size="sm" type="button" data-catalog-theme="dark">Dark</button>
+        <button class="button" data-variant="outline" data-size="sm" type="button" data-catalog-theme="light">Light</button>
+        <button class="button" data-variant="outline" data-size="sm" type="button" data-catalog-theme="auto">Follow the system</button>
+      </div>
+    </div>
+  </section>
+
+  {{- $examples := (index hugo.Data "marketing-26").catalog.sections }}
+  {{- $kitURL := "https://qdrant-brand-studio.netlify.app/web" }}
+  {{- range partialCached "marketing-26/catalog/kit-registry.html" . "kit-registry" }}
+  <section class="catalog section web-seam catalog__band catalog__category" data-spacing="compact" aria-labelledby="catalog-cat-{{ .id }}">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner">
+      <h2 id="catalog-cat-{{ .id }}" class="kicker catalog__category-title">{{ .label }}</h2>
+    </div>
+  </section>
+    {{- range .sections }}
+      {{- $section := . }}
+      {{- $mine := index $examples .id | default dict }}
+      {{- $ported := slice }}
+      {{- $missing := slice }}
+      {{- range .variants }}
+        {{- if index $mine .id }}{{ $ported = $ported | append . }}{{ else }}{{ $missing = $missing | append . }}{{ end }}
+      {{- end }}
+  <section class="catalog section web-seam catalog__band catalog__kit-section" data-spacing="compact" aria-labelledby="catalog-{{ .id }}">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner catalog__stack">
+      <div class="catalog__section-head">
+        <h3 id="catalog-{{ .id }}" class="catalog__heading">{{ .name }}</h3>
+        <a class="web-link text-small" href="{{ $kitURL }}/docs/{{ .id }}" target="_blank" rel="noopener">In the brand kit</a>
+      </div>
+      {{- if not $ported }}
+      <p class="text-small catalog__unported">No ported components available, check the
+        <a class="web-link" href="{{ $kitURL }}/docs/{{ .id }}" target="_blank" rel="noopener">brand kit</a> to see available designs.</p>
+      {{- else if $missing }}
+      <p class="text-small catalog__unported">Not ported yet:
+        {{ range $i, $v := $missing }}{{ if $i }}, {{ end }}{{ $v.name }}{{ if $v.proposal }} (proposal){{ end }}{{ end }}.
+        See them in the <a class="web-link" href="{{ $kitURL }}/docs/{{ .id }}" target="_blank" rel="noopener">brand kit</a>.</p>
+      {{- end }}
+    </div>
+  </section>
+      {{- range $ported }}
+  <div class="catalog section web-seam catalog__band catalog__variant" data-spacing="compact">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <p class="section__inner catalog__variant-name"><span class="kicker">{{ $section.name }}</span> {{ .name }}{{ if .proposal }} {{ partial "marketing-26/components/badge.html" (dict "label" "Proposal" "mono" true) }}{{ end }}</p>
+  </div>
+        {{ partial "marketing-26/catalog/example.html" (dict "page" $ "example" (index $mine .id)) }}
+      {{- end }}
+      {{- range $mine.more }}
+  <div class="catalog section web-seam catalog__band catalog__variant" data-spacing="compact">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <p class="section__inner catalog__variant-name"><span class="kicker">{{ $section.name }}</span> {{ .label }} {{ partial "marketing-26/components/badge.html" (dict "label" "Not a kit variant" "mono" true) }}</p>
+  </div>
+        {{ partial "marketing-26/catalog/example.html" (dict "page" $ "example" .) }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+
+  {{- /* Examples for kit sections or variants the registry no longer has: a typo or a renamed variant. */}}
+  {{- $known := dict }}
+  {{- range partialCached "marketing-26/catalog/kit-registry.html" . "kit-registry" }}
+    {{- range .sections }}
+      {{- $s := .id }}
+      {{- range .variants }}{{ $known = merge $known (dict (printf "%s/%s" $s .id) true) }}{{ end }}
+    {{- end }}
+  {{- end }}
+  {{- range $sid, $variants := $examples }}
+    {{- range $vid, $_ := $variants }}
+      {{- if and (ne $vid "more") (not (index $known (printf "%s/%s" $sid $vid))) }}
+        {{- errorf "marketing-26 catalog: data/marketing-26/catalog.yaml has %s/%s, which the brand kit's registry does not" $sid $vid }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+
+  <section class="catalog section web-seam catalog__band catalog__category" data-spacing="compact" aria-labelledby="catalog-cat-components">
+    {{ partial "marketing-26/lib/rails.html" (dict) }}
+    <div class="section__inner">
+      <h2 id="catalog-cat-components" class="kicker catalog__category-title">Shared components</h2>
+      <p class="text-small catalog__unported">Not sections, so not on the kit's canvas: the design system's pieces and the parts sections are built from.</p>
+    </div>
+  </section>
+  {{ partial "marketing-26/catalog/components.html" . }}
+{{ end }}

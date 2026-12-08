@@ -1,0 +1,26 @@
+{{- /*
+  partner-directory-partner: one partner's content in the partner directory (the kit's PartnerBody): an optional
+  category tag, its logo in one color at an even optical size in a 40px row (components/brand-logo.html; silent to
+  screen readers, since the name follows), its name (an H4 under a category's H3, an H3 in the grid), its line, and its
+  link where the site has one.
+
+  Params:
+    partner  map     required { name, text, logo? (its id in the kit's web/content/brand-logos.ts, "partners/aws"),
+                     link? { label, href } }
+    tag      string  optional, the partner's category (the grid layout)
+    level    string  optional: "h3" (default) or "h4"
+*/ -}}
+{{- $level := .level | default "h3" -}}
+{{- with .partner -}}
+{{- with $.tag }}<p class="text-xsmall partner-directory__tag">{{ . }}</p>{{ end }}
+{{- with .logo }}
+  {{- with partial "marketing-26/components/brand-logo.html" (dict "id" . "area" 2400 "max" 40 "decorative" true "class" "partner-directory__logo") }}
+<span class="partner-directory__logo-row">{{ . }}</span>
+  {{- end }}
+{{- end }}
+{{ printf `<%s class="heading-card partner-directory__name">%s</%s>` $level (htmlEscape .name) $level | safeHTML }}
+<p class="text-small partner-directory__text">{{ .text }}</p>
+{{- with .link }}
+{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}
+{{- end }}
+{{- end -}}

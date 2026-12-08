@@ -1,0 +1,123 @@
+/* The canvas and WebGL scenes (js/lib/scene.js, ported from the kit's web/visuals/scene.tsx): the zone globe
+   (visuals/zone-globe.html) and the depth haze surface pattern (patterns/depth-haze.html). Theme colors and the
+   haze's opacity come from the kit's web.css (--web-scene-*, .web-depth-haze); nothing here depends on the theme. */
+
+/* The canvas a scene draws on fills its element, like the kit's SceneCanvas and SceneShader
+   (pointer-events-none absolute inset-0 size-full). */
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+/* The kit's ZoneGlobe: 460px square, at most its container's width, with no background of its own so it sits
+   on the card bare. The size holds before the script runs, so the layout does not shift. */
+qd-zone-globe {
+  --web-scene-bg: transparent;
+  position: relative;
+  display: block;
+  inline-size: 460px;
+  max-inline-size: 100%;
+  aspect-ratio: 1;
+}
+
+/* A surface pattern, placed as the kit's Plate places one: a layer filling the card (which provides
+   position: relative, isolation: isolate, and overflow: hidden) behind its content, then the kit's PatternLayers
+   wrapper (.web-pattern), then the pattern's own layer. */
+.pattern-layer,
+.pattern-layer > .web-pattern,
+qd-depth-haze {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.pattern-layer {
+  z-index: -10;
+}
+
+.pattern-layer > .web-pattern {
+  overflow: hidden;
+}
+
+/* A pattern that fills a parent the caller positions (patterns/pixel-drift.html), as the kit's PatternLayers. */
+.pattern-fill,
+qd-pixel-drift {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The kit's canvas diagrams (visuals/diagram.html, js/diagrams.js) in the kit's DiagramFrame: their own width and
+   shape, narrower on phones, with a see-through scene background so the plate behind them shows, over the default
+   style's field (Plated, design lead, 2026-12-01): a quiet grid of 1px squares every 16px in the scene's line color,
+   at 60% (round 2px dots until then). */
+.diagram {
+  --web-scene-bg: transparent;
+  position: relative;
+  inline-size: var(--diagram-width, 552px);
+  max-inline-size: 100%;
+  aspect-ratio: var(--diagram-aspect, 4 / 3);
+
+  @media (width < 640px) {
+    aspect-ratio: var(--diagram-aspect-phone, var(--diagram-aspect, 4 / 3));
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(at 1px 1px, transparent 75%, var(--web-scene-line) 0) 8px 8px / 16px 16px;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+qd-diagram {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* A section's background patterns (lib/section-patterns.html), behind its rails and content, as the kit's Section
+   draws them; each pattern fills the layer. */
+.section-patterns {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.section-patterns > *,
+qd-space {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* The Home hero's planet (visuals/vector-planet.html), sized as the kit's VectorPlanet: 4:3, 37rem or the column's
+   width; from lg it takes the right column, reaching into the page's right margin (up to 112px) and 48px into the
+   hero's padding above and below. The scene's background is see-through. */
+.vector-planet {
+  --web-scene-bg: transparent;
+  position: relative;
+  inline-size: 37rem;
+  max-inline-size: 100%;
+  aspect-ratio: 4 / 3;
+
+  @media (width >= 1024px) {
+    inline-size: calc(100% + clamp(0px, (100vw - 1200px) / 2 - 24px, 112px));
+    max-inline-size: none;
+    margin-block: -48px;
+  }
+
+  & > qd-diagram {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+}

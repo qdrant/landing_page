@@ -1,0 +1,26 @@
+{{- /*
+  footer-legal: the footer's legal bar, the copyright and the legal links (footer.html, both variants).
+  "Cookie Consent" is a button that opens the consent banner (js/cookie-consent.js).
+
+  Params:
+    page  Page  required
+    data  map   required, the footer data from data/marketing-26/site.yaml
+*/ -}}
+  {{- $data := .data }}
+  {{- $consent := false }}
+  <div class="footer__legal-bar">
+    <p>&copy; {{ now.Year }} {{ $data.copyright }}</p>
+    <ul class="footer__legal-links">
+      {{- range $data.legal }}
+      <li>
+        {{- if eq .action "cookie-consent" }}
+          {{- $consent = true }}
+        <button class="footer__link" type="button" data-cookie-consent>{{ .label }}</button>
+        {{- else }}
+        <a class="footer__link" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>{{ .label }}{{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- if $consent }}{{ partial "marketing-26/require-js.html" (dict "page" .page "name" "cookie-consent") }}{{ end }}

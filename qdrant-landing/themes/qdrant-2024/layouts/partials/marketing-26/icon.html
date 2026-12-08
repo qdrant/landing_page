@@ -1,0 +1,48 @@
+{{- /*
+  icon: a Lucide icon, inlined. Lucide is the only icon set of the design (web/guidelines.ts, "Lucide only");
+  the files come from the lucide-static package, mounted at assets/lucide/ (config.toml).
+
+  Params:
+    name    string  required, a Lucide name in kebab case ("shield-check"; lucide.dev/icons)
+    size    int     optional, 16 by default: 10, 12, 14, 16, 18, 20, 24, 32, 40, or 48 (10 only inside the
+                    design system's extra-small icon button, in product screens)
+    label   string  optional; without it the icon is decorative (aria-hidden), with it role="img"
+    class   string  optional, extra classes
+    stroke  number  optional, for an icon set in a line of text (class "web-icon-text"): its stroke-width
+                    on Lucide's 24-unit grid, scaled with the text
+
+  The line width follows the size, 1px up to 18px, 1.5px from 20 to 32px, 2px from 40px (web.css, "Icon
+  lines are pixel perfect"), unless the icon has class "web-icon-text".
+
+  Example:
+    {{ partial "marketing-26/icon.html" (dict "name" "arrow-right" "size" 16) }}
+
+*/ -}}
+{{- $name := .name -}}
+{{- if not $name }}{{ errorf "marketing-26/icon: name is required" }}{{ end -}}
+{{- $size := .size | default 16 | int -}}
+{{- if not (in (slice 10 12 14 16 18 20 24 32 40 48) $size) }}
+  {{- errorf "marketing-26/icon: size %d for %q is not one of 10, 12, 14, 16, 18, 20, 24, 32, 40, 48" $size $name }}
+{{- end -}}
+{{- with resources.Get (printf "lucide/%s.svg" $name) }}
+  {{- $svg := .Content -}}
+  {{- /* Drop the license comment and the file's own size; set ours. */ -}}
+  {{- $svg = replaceRE `<!--[\s\S]*?-->\s*` "" $svg -}}
+  {{- $svg = replaceRE `\s(width|height)="24"` "" $svg -}}
+  {{- $svg = replaceRE `\s+` " " $svg -}}
+  {{- $class := printf `class="lucide lucide-%s icon%s"` $name (cond (isset $ "class") (printf " %s" $.class) "") -}}
+  {{- $svg = replace $svg (printf `class="lucide lucide-%s"` $name) $class -}}
+  {{- $attrs := printf ` width="%d" height="%d" focusable="false"` $size $size -}}
+  {{- if $.label }}
+    {{- $attrs = printf `%s role="img" aria-label="%s"` $attrs (htmlEscape $.label) -}}
+  {{- else }}
+    {{- $attrs = printf `%s aria-hidden="true"` $attrs -}}
+  {{- end }}
+  {{- with $.stroke }}
+    {{- $svg = replaceRE `stroke-width="[^"]*"` (printf `stroke-width="%v"` .) $svg -}}
+  {{- end }}
+  {{- $svg = replace $svg "<svg " (printf "<svg%s " $attrs) -}}
+  {{- $svg | safeHTML -}}
+{{- else }}
+  {{- errorf "marketing-26/icon: %q is not a Lucide icon (lucide-static %s)" $name "1.72.0" }}
+{{- end -}}

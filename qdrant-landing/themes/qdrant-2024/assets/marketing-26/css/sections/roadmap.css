@@ -1,0 +1,88 @@
+/* The roadmap (partials/marketing-26/sections/roadmap.html). Values from the kit's web/sections/roadmap.tsx.
+   js/product-filter.js hides the plans, stages, and empty text that don't apply. */
+.roadmap [hidden] {
+  display: none;
+}
+.roadmap__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+  & > .filter-tabs {
+    align-self: flex-start;
+  }
+}
+.roadmap__stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-32);
+}
+.roadmap__stage-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--qd-spacing-12);
+}
+/* The node, centered on the title's first line. */
+.roadmap__stage-node {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  block-size: 1lh;
+  font-size: var(--qd-font-size-18);
+}
+.roadmap__stage-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+}
+.roadmap__stage-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--qd-spacing-12);
+}
+.roadmap__count {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-14);
+  font-weight: 400;
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+}
+.roadmap__plans {
+  display: grid;
+  gap: var(--web-card-gap);
+
+  @media (width >= 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.roadmap__plan {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  overflow: hidden;
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+}
+.roadmap__plan-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-4) var(--qd-spacing-16);
+}
+.roadmap__area {
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.roadmap__link {
+  margin-block-start: auto;
+  padding-block-start: var(--qd-spacing-4);
+}

@@ -1,0 +1,133 @@
+/* The one stylesheet of a marketing-26 page, bundled by Hugo's css.Build (partials/marketing-26/css.html).
+   The layer order is declared once, here. Every rule lives in a layer: unlayered CSS would beat them all.
+
+   - reset: a small modern reset.
+   - kit: the brand kit's own CSS, unmodified (qdrant-brand-kit, pinned in themes/qdrant-2024/package.hugo.json,
+     mounted under assets/brand-kit/ in config.toml), and kit-bridge.css, which supplies the values the kit's
+     CSS reads from its Tailwind setup.
+   - base: element defaults.
+   - layout: sections, the container, the page's lines.
+   - components: buttons, badges, icons, and the other pieces sections are made of.
+   - shortcodes: shortcode CSS, when a shortcode renders inside a marketing-26 page.
+   - sections: one file per section.
+   - utilities: a few single-purpose classes. The only layer that may use !important. */
+/* hubspot: the base stylesheet HubSpot's forms script injects with each form, which js/hubspot-form.js moves into
+   this layer, first, so that the site's rules win over it. */
+@layer hubspot, reset, kit, base, layout, components, shortcodes, sections, utilities;
+
+@import "./reset.css" layer(reset);
+
+/* The kit's tokens: palette and roles by theme, type, spacing, radius, borders, breakpoints. */
+@import "../../brand-kit/primitives/colors/colors.css" layer(kit);
+@import "../../brand-kit/primitives/typography/typography.css" layer(kit);
+@import "../../brand-kit/primitives/spacing/spacing.css" layer(kit);
+@import "../../brand-kit/primitives/radius/radius.css" layer(kit);
+@import "../../brand-kit/primitives/border-width/border-width.css" layer(kit);
+@import "../../brand-kit/primitives/breakpoints/breakpoints.css" layer(kit);
+@import "./kit-bridge.css" layer(kit);
+/* The design system's component values (plain CSS variables, no rules that style elements). */
+@import "../../brand-kit/design-system/styles/components/button.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/ui.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/button-web.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/badge.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/input.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/alert.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/menu.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/overlay.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/card.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/selection.css" layer(kit);
+@import "../../brand-kit/design-system/styles/components/tabs.css" layer(kit);
+/* The website's surfaces, lines, material, tones, links, and code colors. */
+@import "../../brand-kit/web/styles/web.css" layer(kit);
+
+@import "./base.css" layer(base);
+@import "./layout.css" layer(layout);
+
+@import "./components/button.css" layer(components);
+@import "./components/badge.css" layer(components);
+@import "./components/icon.css" layer(components);
+@import "./components/logo.css" layer(components);
+@import "./components/mono-image.css" layer(components);
+@import "./components/hubspot-form.css" layer(components);
+@import "./components/type.css" layer(components);
+@import "./components/section-header.css" layer(components);
+@import "./components/feature.css" layer(components);
+@import "./components/customer-logo.css" layer(components);
+@import "./components/copy-snippet.css" layer(components);
+@import "./components/copy-button.css" layer(components);
+@import "./components/code-panel.css" layer(components);
+@import "./components/tabs.css" layer(components);
+@import "./components/product-filter.css" layer(components);
+@import "./components/code-tabs.css" layer(components);
+@import "./components/avatar.css" layer(components);
+@import "./components/post-card.css" layer(components);
+@import "./components/pagination.css" layer(components);
+@import "./components/search-field.css" layer(components);
+@import "./components/site-form.css" layer(components);
+
+/* Visuals for sections' visual slots (product screens, diagrams, canvas scenes) and card patterns. */
+@import "./visuals/console.css" layer(sections);
+@import "./visuals/cluster-diagram.css" layer(sections);
+@import "./visuals/scene.css" layer(sections);
+@import "./visuals/browser-window.css" layer(sections);
+@import "./visuals/console-app.css" layer(sections);
+@import "./visuals/product-card.css" layer(sections);
+@import "./visuals/drawing.css" layer(sections);
+@import "./visuals/web-ui.css" layer(sections);
+@import "./visuals/deployment-options.css" layer(sections);
+@import "./visuals/logo-tiles.css" layer(sections);
+
+@import "./sections/navbar.css" layer(sections);
+@import "./sections/hero.css" layer(sections);
+@import "./sections/feature-grid.css" layer(sections);
+@import "./sections/anchor-nav.css" layer(sections);
+@import "./sections/feature-rows.css" layer(sections);
+@import "./sections/comparison.css" layer(sections);
+@import "./sections/case-studies.css" layer(sections);
+@import "./sections/faq.css" layer(sections);
+@import "./sections/cta.css" layer(sections);
+@import "./sections/logo-cloud.css" layer(sections);
+@import "./sections/stats.css" layer(sections);
+@import "./sections/bento.css" layer(sections);
+@import "./sections/testimonials.css" layer(sections);
+@import "./sections/feature-tabs.css" layer(sections);
+@import "./sections/blog-grid.css" layer(sections);
+@import "./sections/steps.css" layer(sections);
+@import "./sections/with-without.css" layer(sections);
+@import "./sections/signup-form.css" layer(sections);
+@import "./sections/article.css" layer(sections);
+@import "./sections/footer.css" layer(sections);
+@import "./sections/announcement-bar.css" layer(sections);
+@import "./sections/page-header.css" layer(sections);
+@import "./sections/not-found.css" layer(sections);
+@import "./sections/code-showcase.css" layer(sections);
+@import "./sections/install-command.css" layer(sections);
+@import "./sections/sdk-grid.css" layer(sections);
+@import "./sections/benchmark-chart.css" layer(sections);
+@import "./sections/architecture-diagram.css" layer(sections);
+@import "./sections/security-compliance.css" layer(sections);
+@import "./sections/pricing-tiers.css" layer(sections);
+@import "./sections/pricing-calculator.css" layer(sections);
+@import "./sections/promo-banner.css" layer(sections);
+@import "./sections/newsletter.css" layer(sections);
+@import "./sections/contact.css" layer(sections);
+@import "./sections/resource-cards.css" layer(sections);
+@import "./sections/filterable-index.css" layer(sections);
+@import "./sections/integrations-directory.css" layer(sections);
+@import "./sections/events-list.css" layer(sections);
+@import "./sections/legal.css" layer(sections);
+@import "./sections/changelog.css" layer(sections);
+@import "./sections/roadmap.css" layer(sections);
+@import "./sections/team-grid.css" layer(sections);
+@import "./sections/profile-grid.css" layer(sections);
+@import "./sections/partner-directory.css" layer(sections);
+@import "./sections/about-story.css" layer(sections);
+@import "./sections/values.css" layer(sections);
+@import "./sections/backers.css" layer(sections);
+@import "./sections/community-channels.css" layer(sections);
+@import "./sections/community-wall.css" layer(sections);
+@import "./sections/event-agenda.css" layer(sections);
+@import "./sections/sponsor-tiers.css" layer(sections);
+@import "./sections/catalog.css" layer(sections);
+
+@import "./utilities.css" layer(utilities);

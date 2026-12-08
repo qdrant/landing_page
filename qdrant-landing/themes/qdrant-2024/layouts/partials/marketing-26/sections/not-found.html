@@ -1,0 +1,49 @@
+{{- /*
+  not-found: the 404 page: a big code in mono, the message as the page's H1, where to look instead, and two ways out.
+  It fills most of the screen, alone between the navbar and the footer. The same layout works for other error
+  pages with their own copy.
+  Kit: web/sections/not-found.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/not-found.
+
+  Params:
+    page       Page    required
+    title      string  required, the message (the page's H1)
+    code       string  optional, "404" by default; hidden from screen readers, as the kit's, since the H1 says it
+    help       slice   optional, the help line: strings and { label, href } links, in order
+    primary    map     optional { label, href }: the primary button (home)
+    secondary  map     optional { label, href }: the secondary button (support)
+
+  Example (front matter):
+    - section: not-found
+      title: Oops! We can't find the page you were looking for.
+      help:
+        - "Looking for documentation? Start at the "
+        - { label: documentation index, href: /documentation/ }
+        - "."
+      primary: { label: Go to Home, href: / }
+*/ -}}
+{{- if not .title }}{{ errorf "marketing-26/not-found: title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $titleId := printf "%s-title" (urlize .title) -}}
+
+<section class="not-found section web-seam" data-spacing="default" aria-labelledby="{{ $titleId }}">
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner not-found__inner" data-width="narrow">
+    <p class="not-found__code" aria-hidden="true">{{ .code | default "404" }}</p>
+    <div class="not-found__message">
+      <h1 class="heading-page not-found__title" id="{{ $titleId }}">{{ .title }}</h1>
+      {{- with .help }}
+      <p class="text-lead not-found__help">
+        {{- range . }}
+          {{- if reflect.IsMap . }}<a class="web-link" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>{{ .label }}{{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>{{ else }}{{ . }}{{ end }}
+        {{- end -}}
+      </p>
+      {{- end }}
+    </div>
+    {{- if or .primary .secondary }}
+    <div class="not-found__actions">
+      {{- with .primary }}{{ partial "marketing-26/components/button.html" (dict "label" .label "href" .href "size" "lg") }}{{ end }}
+      {{- with .secondary }}{{ partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary" "size" "lg") }}{{ end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- /* */ -}}

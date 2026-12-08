@@ -1,0 +1,73 @@
+/* Backers (partials/marketing-26/sections/backers.html). Values from the kit's web/sections/backers.tsx. */
+.backers__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+.backers__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-32);
+}
+
+/* The investors in a hairline cell grid that reaches the rails (web.css .web-grid): two columns, three from md. */
+.backers__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.backers__cell {
+  display: grid;
+  place-items: center;
+  block-size: 7rem;
+  padding-inline: var(--qd-spacing-24);
+
+  @media (width >= 768px) {
+    block-size: 9rem;
+  }
+}
+/* A name standing in for a logo until the file is exported. */
+.backers__logo {
+  --brand-logo-max-width: 10rem;
+  color: var(--muted-foreground);
+}
+.backers__name {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: var(--qd-font-size-20);
+  line-height: 1.75rem; /* the kit's text-xl sets it */
+  font-weight: var(--qd-font-weight-medium);
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+.backers__filler {
+  &[data-from="md"] {
+    display: none;
+  }
+  @media (width >= 768px) {
+    &[data-until="md"] {
+      display: none;
+    }
+    &[data-from="md"] {
+      display: block;
+    }
+  }
+}
+
+/* The funding line: links in a column on phones, in a wrapping row from sm. */
+.backers__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+
+  @media (width >= 640px) {
+    flex-flow: row wrap;
+    column-gap: var(--qd-spacing-32);
+  }
+}

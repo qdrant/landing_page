@@ -52,7 +52,7 @@ holds the per-output-format variants while the theme holds the HTML ones.
 
 ## Assets are split by owner
 
-`themes/qdrant-2024/assets/` holds four directories and nothing else:
+`themes/qdrant-2024/assets/` holds five directories and nothing else:
 
 | Directory | What it holds | May import from |
 |---|---|---|
@@ -60,6 +60,7 @@ holds the per-output-format variants while the theme holds the HTML ones.
 | `shortcodes/` | One folder per shortcode with its own styles or script | `shortcodes/`, `lib/`, `node_modules` |
 | `marketing/` | The marketing part: `css/` and `js/` | `marketing/`, `lib/`, `node_modules` |
 | `docs/` | The documentation part: `css/` and `js/` | `docs/`, `lib/`, `node_modules` |
+| `marketing-26/` | The 2026 marketing design: `css/`, `js/`, `fonts/`. See `marketing-26/README.md` | `marketing-26/`, `lib/`, `node_modules`, `brand-kit/` (mounted) |
 
 Dependencies point toward `lib/`. `marketing/` and `docs/` never import from
 each other or from `shortcodes/`, so the marketing part can be rewritten without
@@ -73,7 +74,7 @@ everything else, including the blog. `layouts/partials/common/is-docs-part.html`
 decides, and `css.html`, `js.html`, and `js-head.html` dispatch to
 `partials/documentation/` or `partials/marketing/`.
 
-`themes/qdrant-2024/layouts/partials/` is split the same way, into three
+`themes/qdrant-2024/layouts/partials/` is split the same way, into four
 directories and nothing else:
 
 | Directory | What it holds |
@@ -81,6 +82,7 @@ directories and nothing else:
 | `common/` | Partials both parts use: the page head and the `css.html`, `js.html`, and `js-head.html` dispatchers, the `lib/` component partials, and shared pieces such as `logo`, `svg`, `pagination`, and `table-of-contents` |
 | `documentation/` | Partials only documentation pages use |
 | `marketing/` | Partials only marketing pages use, in their section subfolders (`home/`, `pricing/`, `industries/`, ...) |
+| `marketing-26/` | The 2026 marketing design: the head, `sections/`, `components/`, `lib/` |
 
 Call a partial by its full path, for example `partial "common/logo.html"`. A
 partial that starts serving both parts moves to `common/`. The project-level
@@ -107,6 +109,29 @@ Shortcode assets load only on pages that use the shortcode. The shortcode marks
 its root element with `data-shortcode="<name>"`, and
 `partials/common/shortcode-assets/` finds the markers in `.Content`. See
 `assets/shortcodes/README.md`.
+
+## The 2026 marketing design (marketing-26)
+
+New marketing pages use the brand kit's design, written from scratch in plain
+Hugo, CSS, and small ES modules. A section opts in with
+`type: marketing-26/<section>` in its `_index.md` (and under `cascade`), which
+gives its pages `layouts/marketing-26/baseof.html` and none of the old marketing
+CSS or partials. The kit,
+[qdrant/qdrant-brand-kit](https://github.com/qdrant/qdrant-brand-kit), is an npm
+git dependency pinned in `themes/qdrant-2024/package.hugo.json`; `config.toml`
+mounts its CSS and SVGs under `assets/brand-kit/` and Lucide icons under
+`assets/lucide/`. Defining those mounts replaced Hugo's default mounts, so the
+project's own folders are listed there too. The catalog at
+`/marketing-26/catalog/` is built only on request, with
+`HUGO_PARAMS_CATALOG=true hugo serve`, and never in production. The pages on
+the new design (home, the blog and its posts, cloud, resilience,
+qdrant-vector-database, hybrid-cloud, private-cloud, edge, serverless, pricing,
+contact-us, security, changelog, roadmap, community, events, stars,
+qdrant-for-startups, partners, services, integrations) are at their real URLs,
+each a folder in `content/` with one file per section. Pages whose folder holds
+other pages (home, blog, pricing, security, events) keep their section files in
+`content/page-sections/`.
+Read the `marketing-26-*` skills before changing anything in it.
 
 ## Every page has two outputs
 

@@ -1,35 +1,21 @@
 ---
+# The Contact Us page on the marketing-26 design, at /contact-us/. It follows the brand kit's web/pages/contact.tsx,
+# with its copy word for word from the kit's web/content (conversion.ts contact; sections.ts customers.home). The
+# page shows the site's HubSpot form (the old page's). The title, description, and aliases are the old page's.
+#
+# Its sections are the other files in this folder, in the order of their weights
+# (partials/marketing-26/lib/page-sections.html). Each one's `section` names its partial
+# (partials/marketing-26/sections/<section>.html), and the rest of its front matter is that section's params.
+
 title: Contact Qdrant
-type: marketing/contact-us
 description: Let us know how we can help by filling out the form. We will respond within 48 business hours.
-cards:
-- id: 0
-  icon: /icons/outline/comments-violet.svg
-  title: Qdrant Cloud Support
-  description: For questions or issues with Qdrant Cloud, contact
-  mailLink: 
-    text: support@qdrant.io
-    href: support@qdrant.io
-- id: 1
-  icon: /icons/outline/discord-blue.svg
-  title: Developer Support
-  description: For developer questions about Qdrant usage, join our
-  link: 
-    text: Discord Server
-    href: https://qdrant.to/discord
-form:
-  id: contact-us-form
-  title: Talk to our Team
-  hubspotFormOptions: '{
-    "region": "eu1",
-    "portalId": "139603372",
-    "formId": "814b303f-2f24-460a-8a81-367146d98786",
-    "submitButtonClass": "button button_contained",
-  }'
+type: marketing-26/contact-us
+outputs: [html, markdown]
 aliases:
   - /contact-sales/
   - /contact-hybrid-cloud/
 cascade:
-  - type: marketing/contact-us
+  # The section files: listed only here, never pages of their own.
+  - target: { kind: page }
+    build: { list: local, render: never, publishResources: false }
 ---
-

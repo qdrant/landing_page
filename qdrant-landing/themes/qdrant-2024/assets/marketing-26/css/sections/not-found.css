@@ -1,0 +1,52 @@
+/* The 404 page (partials/marketing-26/sections/not-found.html). Values from the kit's web/sections/not-found.tsx:
+   a narrow, centered column that fills most of the screen. */
+.not-found {
+  display: grid;
+  place-items: center;
+  min-block-size: 70vh;
+}
+.not-found__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-spacing-32);
+  text-align: center;
+}
+/* The code, in mono: 96px on phones, 160px from md, with no leading. */
+.not-found__code {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: calc(2 * var(--qd-font-size-48));
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.025em; /* the kit's tracking-tight */
+
+  @media (width >= 768px) {
+    font-size: var(--qd-font-size-160);
+  }
+}
+.not-found__message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-spacing-16);
+}
+.not-found__title {
+  max-inline-size: 42rem;
+  text-wrap: balance;
+}
+.not-found__help {
+  max-inline-size: 36rem;
+  text-wrap: pretty;
+
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+.not-found__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--qd-spacing-12);
+}

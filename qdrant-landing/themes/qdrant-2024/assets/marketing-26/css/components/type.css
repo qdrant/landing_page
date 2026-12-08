@@ -1,0 +1,164 @@
+/* The web type scale (the kit's web/lib/type.tsx): headings in Mona Sans Display at the website's heading
+   weight, text in Mona Sans, kickers in Mona Sans Mono. Sizes come from the kit's --qd-type-* tokens, which
+   web.css resets to the website's trial scale inside [data-web]. */
+
+/* Mono labels above headings, in capitals: 12px at every size. */
+.kicker {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: var(--qd-line-height-150);
+  letter-spacing: normal;
+  text-transform: uppercase;
+}
+
+.heading-page,
+.heading-section,
+.heading-statement,
+.heading-row,
+.heading-card {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-weight: var(--web-heading-weight, var(--qd-font-weight-semibold));
+}
+/* Balanced lines for the big headings only, as the kit's callers add text-balance; card titles wrap as they
+   come. */
+.heading-page,
+.heading-section,
+.heading-statement {
+  text-wrap: balance;
+}
+
+/* A page's H1: H4 on phones, H2 from md, H1 from lg. */
+.heading-page {
+  font-size: var(--qd-type-h4-size);
+  line-height: var(--qd-type-h4-line-height);
+  letter-spacing: var(--qd-type-h4-letter-spacing);
+
+  @media (width >= 768px) {
+    font-size: var(--qd-type-h2-size);
+    line-height: var(--qd-type-h2-line-height);
+  }
+  @media (width >= 1024px) {
+    font-size: var(--qd-type-h1-size);
+    line-height: var(--qd-type-h1-line-height);
+  }
+}
+/* A section's H2: H5 on phones, H4 from md, H3 from lg. */
+.heading-section {
+  font-size: var(--qd-type-h5-size);
+  line-height: var(--qd-type-h5-line-height);
+  letter-spacing: var(--qd-type-h5-letter-spacing);
+
+  @media (width >= 768px) {
+    font-size: var(--qd-type-h4-size);
+    line-height: var(--qd-type-h4-line-height);
+  }
+  @media (width >= 1024px) {
+    font-size: var(--qd-type-h3-size);
+    line-height: var(--qd-type-h3-line-height);
+  }
+}
+/* A large statement (a closing CTA): H5 on phones, H3 from md, H2 from lg. */
+.heading-statement {
+  font-size: var(--qd-type-h5-size);
+  line-height: var(--qd-type-h5-line-height);
+
+  @media (width >= 768px) {
+    font-size: var(--qd-type-h3-size);
+    line-height: var(--qd-type-h3-line-height);
+  }
+  @media (width >= 1024px) {
+    font-size: var(--qd-type-h2-size);
+    line-height: var(--qd-type-h2-line-height);
+  }
+}
+/* A feature row's title, one step under the section's H2 at every width (the kit's heading.row, design lead,
+   2026-12-01): H6 on phones, H5 from md, H4 from lg. */
+.heading-row {
+  font-size: var(--qd-type-h6-size);
+  line-height: var(--qd-type-h6-line-height);
+  letter-spacing: var(--qd-type-h6-letter-spacing);
+
+  @media (width >= 768px) {
+    font-size: var(--qd-type-h5-size);
+    line-height: var(--qd-type-h5-line-height);
+  }
+  @media (width >= 1024px) {
+    font-size: var(--qd-type-h4-size);
+    line-height: var(--qd-type-h4-line-height);
+  }
+}
+/* A card or column title: 20px. */
+.heading-card {
+  font-size: var(--qd-type-text-xl-size);
+  line-height: var(--qd-type-text-xl-line-height);
+}
+/* A list item's or a row's title, under a card or column title (the kit's heading.item): 16px, its line 1.3, the
+   heading face and weight. */
+.heading-item {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: var(--qd-font-size-16);
+  font-weight: var(--web-heading-weight, var(--qd-font-weight-semibold));
+  line-height: var(--qd-line-height-130);
+}
+
+/* Text sizes: 20px, 18px lead, 16px body, 14px and 12px small print, in the muted text color. Running text (20px,
+   lead, body, and small) is never wider than the reading measure, --web-measure (52ch, web.css), whatever its
+   container (the kit's type.tsx, design lead, 2026-12-01): a narrower max-inline-size still wins, and a centered
+   block or a table cell sets its own (max-inline-size: none where the kit writes max-w-none). */
+.text-xl,
+.text-lead,
+.text-body,
+.text-small,
+.text-xsmall {
+  color: var(--muted-foreground);
+  line-height: var(--qd-line-height-150);
+}
+.text-xl,
+.text-lead,
+.text-body,
+.text-small {
+  max-inline-size: var(--web-measure);
+}
+.text-xl {
+  font-size: var(--qd-type-text-xl-size);
+  line-height: var(--qd-type-text-xl-line-height);
+}
+.text-lead {
+  font-size: var(--qd-font-size-18);
+  text-wrap: pretty;
+}
+.text-body {
+  font-size: var(--qd-font-size-16);
+}
+.text-small {
+  font-size: var(--qd-font-size-14);
+}
+.text-xsmall {
+  font-size: var(--qd-font-size-12);
+}
+
+/* `code` and **bold** inside a line of text (partials/marketing-26/lib/inline.html, the kit's Inline). */
+.inline-code {
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: 0.9em;
+}
+/* A link in running text (lib/inline.html): always underlined, code inside it in the link's color. */
+.inline-link {
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+
+  & .inline-code {
+    color: inherit;
+  }
+}
+.inline-strong {
+  color: var(--foreground);
+  font-weight: var(--qd-font-weight-semibold);
+}

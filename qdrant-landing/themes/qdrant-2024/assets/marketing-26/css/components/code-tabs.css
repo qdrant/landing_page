@@ -1,0 +1,36 @@
+/* Code in more than one form, one tab each (partials/marketing-26/components/code-tabs.html), from the kit's
+   web/lib/code-tabs.tsx: the code panel's frame on the card color, the tab pills in its title bar, the code in 13px
+   mono. The frame around it (tray and plate) comes from the section. */
+.code-tabs {
+  display: flex;
+  flex-direction: column;
+  inline-size: var(--code-tabs-width, auto);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow: hidden;
+  background: var(--card);
+  text-align: start;
+}
+.code-tabs__bar {
+  overflow: visible;
+}
+.code-tabs__tabs {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+  min-inline-size: 0;
+  overflow-x: auto;
+}
+.code-tabs__code {
+  display: block;
+
+  & pre {
+    margin: 0;
+    padding: 20px;
+    color: var(--foreground);
+    font-family: var(--qd-font-family-mono);
+    font-size: var(--qd-font-size-13);
+    line-height: 1.625;
+  }
+}

@@ -1,0 +1,42 @@
+/* The contact page (partials/marketing-26/sections/contact.html), from the kit's web/sections/contact.tsx. The form's
+   own styles are components/site-form.css. */
+
+/* The intro and options, 5 parts, and the form, 7, from lg; stacked 48px apart before. */
+.contact__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--qd-spacing-48);
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--qd-layout-column-gap);
+  }
+}
+.contact__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-40);
+}
+.contact__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--web-card-gap);
+}
+.contact__option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--qd-spacing-16);
+  padding: 20px;
+  border-radius: var(--radius-xl);
+}
+.contact__option-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+}
+.contact__link {
+  font-weight: var(--qd-font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

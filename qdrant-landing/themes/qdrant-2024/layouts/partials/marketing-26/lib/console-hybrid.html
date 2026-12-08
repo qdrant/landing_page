@@ -1,0 +1,98 @@
+{{- /*
+  console-hybrid: a Hybrid Cloud environment in the Cloud Console as the kit's product library draws it
+  (product/console/hybrid.tsx, in the shell with its side menu, product/console/shell.tsx), for
+  visuals/console-app.html: the environment's name and status, its tabs, Environment Details and Kubernetes Cluster
+  Status, then Settings and the clusters running in it (lib/console-clusters.html). Example data:
+  data/marketing-26/console.yaml. <qd-console-app> (js/console-app.js) copies the ID, and runs the cluster list's
+  search, filters and grid or list switch.
+
+  Still, as the kit's screen goes elsewhere on them and this port has no other screen: the side menu
+  (lib/console-sidebar.html), Actions (no menu in the kit either), Create (the kit opens Create a Cluster on Hybrid
+  Cloud), the tabs other than Overview, and a cluster's row, card and Open Cluster UI. They're drawn as the kit draws
+  them, with aria-disabled; the tabs are plain buttons, as in the Metrics screen, with Overview the current one.
+
+  Params:
+    id  string  required, a prefix for the ids in the screen
+*/ -}}
+{{- $d := index hugo.Data "marketing-26" "console" -}}
+{{- $id := .id -}}
+{{- $env := $d.environment -}}
+{{- $inert := dict "aria-disabled" "true" "data-inert" "" -}}
+{{- $clusters := where $d.clusters "region" $env.name -}}
+
+{{ partial "marketing-26/lib/console-sidebar.html" (dict "active" "Hybrid Cloud") }}
+
+<div class="console-app__main">
+  <div class="console-app__environment" data-screen="hybrid">
+    <div class="console-app__environment-header">
+      <h1 class="console-app__heading">{{ $env.name }}</h1>
+      {{ partial "marketing-26/lib/console-status.html" (dict "label" $env.status) }}
+      {{ partial "marketing-26/components/button.html" (dict "label" "Actions" "icon" "chevron-down" "iconEnd" true "class" "console-app__push" "attrs" $inert) }}
+    </div>
+
+    <div class="console-app__tabs console-app__tabs--tight" role="group" aria-label="Environment">
+      {{- range $d.environmentTabs }}
+      {{- $on := eq .value "overview" }}
+      <button class="console-app__tab" type="button"{{ if $on }} aria-current="true"{{ else }} aria-disabled="true"{{ end }}>{{ .label }}</button>
+      {{- end }}
+    </div>
+
+    <div class="console-app__environment-details">
+      <section class="console-app__card" aria-labelledby="{{ $id }}-details">
+        <div class="console-app__card-header">
+          <h2 class="console-app__card-title console-app__card-title--base" id="{{ $id }}-details">Environment Details</h2>
+        </div>
+        <div class="console-app__card-content">
+          <dl class="console-app__details console-app__details--four">
+            <div class="console-app__detail console-app__span-4">
+              <dt>Name ID</dt>
+              <dd>
+                <span class="console-app__truncate">{{ $env.id }}</span>
+                {{ partial "marketing-26/components/button.html" (dict "label" "Copy ID" "variant" "ghost" "size" "icon-xs" "icon" "copy" "class" "console-app__copy" "attrs" (dict "data-cc-copy" $env.id)) }}
+              </dd>
+            </div>
+            <div class="console-app__detail console-app__span-2"><dt>Created by</dt><dd>{{ $env.createdBy }}</dd></div>
+            <div class="console-app__detail console-app__span-2"><dt>Last Updated at:</dt><dd>{{ $env.updated }}</dd></div>
+            {{- range $env.states }}
+            <div class="console-app__detail" data-small><dt>{{ . }}</dt><dd>{{ partial "marketing-26/lib/console-status.html" (dict "label" "HEALTHY") }}</dd></div>
+            {{- end }}
+          </dl>
+        </div>
+      </section>
+
+      <section class="console-app__card" aria-labelledby="{{ $id }}-k8s">
+        <div class="console-app__card-header">
+          <h2 class="console-app__card-title console-app__card-title--base" id="{{ $id }}-k8s">Kubernetes Cluster Status</h2>
+        </div>
+        <div class="console-app__card-content">
+          <dl class="console-app__details">
+            <div class="console-app__detail console-app__span-2">
+              <dt>Cluster Type</dt>
+              <dd>
+                {{- partial "marketing-26/lib/console-provider-mark.html" (dict "provider" "hybrid") -}}
+                <span class="console-app__tag"><span class="console-app__tag-dot" aria-hidden="true"></span>HYBRID</span>
+              </dd>
+            </div>
+            <div class="console-app__detail"><dt>Kubernetes Version</dt><dd>{{ $env.kubernetesVersion }}</dd></div>
+            <div class="console-app__detail"><dt>Available Nodes</dt><dd>{{ $env.availableNodes }}</dd></div>
+            <div class="console-app__detail console-app__span-2">
+              <dt>Capabilities</dt>
+              <dd class="console-app__capabilities">
+                {{- range $env.capabilities }}
+                <span>{{ . }} <span class="console-app__no">No</span></span>
+                {{- end }}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </div>
+
+    <div class="console-app__settings-row">
+      <p class="console-app__settings-title">Settings</p>
+      {{ partial "marketing-26/components/button.html" (dict "label" "Create" "icon" "plus" "iconEnd" true "attrs" $inert) }}
+    </div>
+
+    {{ partial "marketing-26/lib/console-clusters.html" (dict "id" $id "clusters" $clusters) }}
+  </div>
+</div>

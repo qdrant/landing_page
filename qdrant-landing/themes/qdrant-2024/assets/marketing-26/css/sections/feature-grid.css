@@ -1,0 +1,249 @@
+/* The feature grid (partials/marketing-26/sections/feature-grid.html). Values from the kit's
+   web/sections/feature-grid.tsx. */
+.feature-grid__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+
+  @media (width >= 1024px) {
+    gap: var(--qd-layout-heading-to-content-max);
+  }
+}
+
+/* cards: plates 16px apart. cells: a hairline grid (web.css .web-grid draws the lines). */
+.feature-grid__items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  &[data-appearance="cards"] {
+    gap: var(--web-card-gap);
+  }
+  @media (width >= 768px) {
+    &[data-columns="2"],
+    &[data-columns="4"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    &[data-columns="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 1024px) {
+    &[data-columns="4"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+.feature-grid__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  scroll-margin-block-start: 96px;
+
+  [data-appearance="cards"] > & {
+    padding: var(--qd-spacing-24);
+    border-radius: var(--radius-xl);
+  }
+  [data-appearance="cells"] > & {
+    padding: var(--qd-spacing-32) var(--qd-spacing-24);
+  }
+  &[data-wide] {
+    grid-column: 1 / -1;
+  }
+}
+.feature-grid__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-8);
+}
+.feature-grid__tag {
+  display: flex;
+  margin-block-end: var(--qd-spacing-8);
+}
+/* In cards and cells the number reads like a large icon: 40px mono, twice the card title, in indigo (--web-number;
+   design lead, 2026-12-01). In the index's rows it stays 14px and muted. */
+.feature-grid__number {
+  color: var(--web-number);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-40);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+
+  &[data-size="row"] {
+    color: var(--muted-foreground);
+    font-size: var(--qd-font-size-14);
+    line-height: 1.25rem; /* the kit's text-sm sets it */
+    letter-spacing: normal;
+    font-variant-numeric: normal;
+  }
+}
+.feature-grid__visual {
+  padding-block: var(--qd-spacing-16);
+}
+/* A cover: edge to edge across the card's top, 16px from its edges, in a hairline frame (kit: -mx-2 -mt-2 mb-2
+   overflow-hidden rounded-lg border border-(--web-line)). */
+.feature-grid__cover {
+  overflow: hidden;
+  margin: calc(-1 * var(--qd-spacing-8)) calc(-1 * var(--qd-spacing-8)) var(--qd-spacing-8);
+  border: 1px solid var(--web-line);
+  border-radius: var(--radius-lg);
+}
+
+/* A wide card with its visual beside the text, from lg. */
+.feature-grid__wide {
+  display: grid;
+  /* One column that never grows past the card, so a wide visual crops instead of widening it (as in the hero). */
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--qd-spacing-32);
+
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--qd-layout-column-gap);
+  }
+}
+.feature-grid__wide-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-16);
+}
+.feature-grid__wide-visual {
+  justify-self: center;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+
+  @media (width >= 1024px) {
+    justify-self: end;
+  }
+}
+
+/* A wide card about its visual (design lead, 2026-11-22): the title above, the points around the visual, half on
+   each side and facing it, the link under it. On phones: the title, the visual, then the points. */
+.feature-grid__centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-spacing-40);
+}
+.feature-grid__centered-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-spacing-16);
+  text-align: center;
+}
+.feature-grid__around {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--qd-spacing-40);
+  inline-size: 100%;
+
+  @media (width >= 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
+    grid-template-columns: 1fr auto 1fr;
+    column-gap: var(--qd-layout-column-gap);
+  }
+}
+.feature-grid__around-visual {
+  justify-self: center;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+
+  @media (width >= 640px) {
+    grid-column: 1 / -1;
+  }
+  @media (width >= 1024px) {
+    grid-column: auto;
+    order: 2;
+  }
+}
+.feature-grid__around-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-40);
+
+  @media (width >= 1024px) {
+    max-inline-size: 16rem;
+    gap: var(--qd-spacing-64);
+
+    &[data-side="start"] {
+      order: 1;
+      justify-self: end;
+    }
+    &[data-side="end"] {
+      order: 3;
+      justify-self: start;
+    }
+  }
+}
+
+/* Several links under a card's text, in a row (a demo's Live Demo, GitHub and post). */
+.feature-grid__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-8) var(--qd-spacing-24);
+}
+
+/* index: the heading held on the left, sticky from lg, the features as rows of a hairline list on the right (the
+   kit's appearance "index"). Each row: the marker and the title centered on each other; the text and link beside
+   them from sm, 48px away, all aligned to the row's top. */
+.feature-grid__inner[data-appearance="index"] {
+  display: grid;
+  gap: var(--qd-spacing-48);
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--qd-layout-column-gap);
+  }
+}
+.feature-grid__index-head {
+  @media (width >= 1024px) {
+    position: sticky;
+    inset-block-start: 96px;
+    align-self: start;
+    padding-inline-end: 40px;
+  }
+}
+.feature-grid__index {
+  display: flex;
+  flex-direction: column;
+  border-block-start: 1px solid var(--web-line);
+}
+.feature-grid__index-row {
+  display: grid;
+  row-gap: var(--qd-spacing-16);
+  padding-block: 28px;
+  border-block-end: 1px solid var(--web-line);
+  scroll-margin-block-start: 96px;
+
+  /* On phones the last row has no line under it: the next section's seam ends the list (marketing designer,
+     2026-12-01). */
+  @media (width < 768px) {
+    &:last-child {
+      border-block-end: 0;
+    }
+  }
+
+  @media (width >= 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    column-gap: var(--qd-spacing-48);
+  }
+}
+.feature-grid__index-title {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-16);
+}
+.feature-grid__index-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-12);
+}

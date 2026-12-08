@@ -1,0 +1,12 @@
+{{- /*
+  brand-logos: the kit's partner, integration, and investor logos (web/content/brand-logos.ts), read at build time,
+  so a kit bump brings new ones. Call with partialCached.
+
+  Returns: map of id ("partners/aws", "integrations/n8n", "investors/avp") to { name, width, height }
+*/ -}}
+{{- $src := os.ReadFile "node_modules/qdrant-brand-kit/web/content/brand-logos.ts" -}}
+{{- $out := dict -}}
+{{- range findRESubmatch `\{ id: "([^"]+)", name: "([^"]+)", width: ([\d.]+), height: ([\d.]+)` $src -1 }}
+  {{- $out = merge $out (dict (index . 1) (dict "name" (index . 2) "width" (float (index . 3)) "height" (float (index . 4)))) -}}
+{{- end -}}
+{{- return $out -}}

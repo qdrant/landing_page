@@ -1,0 +1,90 @@
+{{- /*
+  roadmap: what the teams are building now and next, by product: a product filter with each product's count, then each
+  stage with its count and line over a grid of plans (the product, the area in mono, the title, a line, a link). Kit:
+  web/sections/roadmap.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/roadmap.
+
+  Params:
+    page       Page    required
+    products   slice   required, maps of { id, label, title? (the tab's tooltip), tone (its dot: indigo, teal, blue,
+                       purple, green, orange, or pink) }; the first is chosen at first
+    stages     slice   required, in order, the one being built now first: maps of { id, title, description?,
+                       items: [{ product (an id from products), area?, title, description, link? { label, href } }] };
+                       a description may mark `code`, **bold**, and [links](href) (lib/inline.html)
+    emptyText  string  optional, what shows when the chosen product has no plans
+    header     map     optional { kicker?, title, description? }, for a page with no page header
+    surface    string  optional: "default" or "raised"
+    id         string  optional, the section's id
+
+  The first stage has the indigo node whatever the filter hides; the others are quiet. Only real plans, no dates. A plan
+  links out only when there's something to follow. js/product-filter.js filters in the browser; without it the filter
+  stays hidden and every plan shows, each with its product's tag.
+*/ -}}
+{{- $page := .page -}}
+{{- if not .products }}{{ errorf "marketing-26/roadmap: products is required (page %s)" $page.File.Path }}{{ end -}}
+{{- if not .stages }}{{ errorf "marketing-26/roadmap: stages is required (page %s)" $page.File.Path }}{{ end -}}
+{{- $id := .id | default "roadmap" -}}
+{{- $byId := dict -}}
+{{- range .products }}{{ $byId = merge $byId (dict .id .) }}{{ end -}}
+{{- $all := slice -}}
+{{- range .stages }}
+  {{- if not .id }}{{ errorf "marketing-26/roadmap: a stage needs an id (%q, page %s)" .title $page.File.Path }}{{ end }}
+  {{- range .items }}
+    {{- if not (index $byId .product) }}{{ errorf "marketing-26/roadmap: plan %q has product %q, which is not in products (page %s)" .title .product $page.File.Path }}{{ end }}
+    {{- $all = $all | append . }}
+  {{- end }}
+{{- end -}}
+{{- $product := (index .products 0).id -}}
+{{- $options := slice -}}
+{{- range .products }}{{ $options = $options | append (merge . (dict "count" (len (where $all "product" .id)))) }}{{ end -}}
+{{- $titleId := "" -}}
+{{- with .header }}{{ $titleId = printf "%s-title" $id }}{{ end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" $page "name" "product-filter") -}}
+{{- partial "marketing-26/require-js.html" (dict "page" $page "name" "tab-row") -}}
+
+<section class="roadmap section web-seam" data-spacing="default"
+  {{- with $titleId }} aria-labelledby="{{ . }}"{{ else }} aria-label="Roadmap"{{ end }}
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <qd-product-filter class="section__inner roadmap__inner">
+    {{- with .header }}
+    {{- partial "marketing-26/components/section-header.html" (dict
+        "layout" "stacked" "id" $titleId "kicker" .kicker "title" .title "description" .description) }}
+    {{- end }}
+    {{- partial "marketing-26/lib/filter-tabs.html" (dict "label" "Filter by product" "name" "product" "options" $options "value" $product) }}
+    {{- with .emptyText }}<p class="text-body" data-empty hidden>{{ . }}</p>{{ end }}
+    {{- range $i, $stage := .stages }}
+    {{- $stageTitle := printf "%s-%s-title" $id $stage.id }}
+    <section class="roadmap__stage" aria-labelledby="{{ $stageTitle }}" data-group>
+      <div class="roadmap__stage-header">
+        <span class="roadmap__stage-node">
+          <svg class="node web-hex{{ if ne $i 0 }} web-hex-quiet{{ end }}" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg>
+        </span>
+        <div class="roadmap__stage-text">
+          <h2 id="{{ $stageTitle }}" class="heading-card roadmap__stage-title">
+            {{- $stage.title -}}
+            <span class="roadmap__count" data-group-count>{{ len $stage.items }}</span>
+          </h2>
+          {{- with $stage.description }}<p class="text-body">{{ . }}</p>{{ end }}
+        </div>
+      </div>
+      <ul class="roadmap__plans">
+        {{- range $stage.items }}
+        <li class="roadmap__plan web-plate web-plate-simple" data-item data-product="{{ .product }}">
+          <div class="roadmap__plan-meta">
+            {{- partial "marketing-26/lib/product-tag.html" (dict "product" (index $byId .product)) }}
+            {{- with .area }}<span class="text-xsmall roadmap__area">{{ . }}</span>{{ end }}
+          </div>
+          <h3 class="heading-card">{{ .title }}</h3>
+          <p class="text-small">{{ partial "marketing-26/lib/inline.html" .description }}</p>
+          {{- with .link }}
+          {{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "class" "roadmap__link") }}
+          {{- end }}
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  </qd-product-filter>
+</section>
+{{- /* */ -}}
