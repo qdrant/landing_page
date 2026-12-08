@@ -11,6 +11,6 @@ public class Snippet {
                     new io.qdrant.client.QdrantClient(io.qdrant.client.QdrantGrpcClient.newBuilder("localhost", 6334, false).build());
                 // @hide-end
 
-                client.deleteAsync("{collection_name}", List.of(id(0), id(3), id(100)));
+                client.deleteAsync("{collection_name}", List.of(id(0), id(3), id(100))).get();
         }
 }

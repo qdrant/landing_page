@@ -21,7 +21,7 @@ public class Snippet {
         public static void run() throws Exception {
                 QdrantServerlessClient client = new QdrantServerlessClient(QdrantServerlessClient.newGrpcClientBuilder("serverless.<region>.cloud.qdrant.io").withApiKey("<your-api-key>").build()); // @hide
 
-                List<ScoredPoint> time_boosted = client.queryAsync(
+                List<ScoredPoint> timeBoosted = client.queryAsync(
                     QueryPoints.newBuilder()
                         .setCollectionName("{collection_name}")
                         .addPrefetch(

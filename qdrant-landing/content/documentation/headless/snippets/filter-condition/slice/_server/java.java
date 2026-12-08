@@ -18,7 +18,7 @@ public class Snippet {
                             .setCollectionName("{collection_name}")
                             .setFilter(
                                 Filter.newBuilder()
-                                    .addMust(slice(3, 8))
+                                    .addMust(slice(8, 3))
                                     .build())
                             .build())
                     .get();

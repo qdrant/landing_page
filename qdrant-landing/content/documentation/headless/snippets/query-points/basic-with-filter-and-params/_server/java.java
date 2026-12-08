@@ -8,7 +8,6 @@ import io.qdrant.client.QdrantGrpcClient;
 import io.qdrant.client.grpc.Common.Filter;
 import io.qdrant.client.grpc.Points.QueryPoints;
 import io.qdrant.client.grpc.Points.SearchParams;
-import java.util.List;
 
 public class Snippet {
         public static void run() throws Exception {

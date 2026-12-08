@@ -20,8 +20,8 @@ public class Snippet {
                         List.of(
                             PointStruct.newBuilder()
                                 .setId(id(UUID.fromString("5c56c793-69f3-4fbf-87e6-c4bf54c28c26")))
-                                .setVectors(vectors(0.05f, 0.61f, 0.76f, 0.74f))
-                                .putAllPayload(Map.of("color", value("Red")))
+                                .setVectors(vectors(0.9f, 0.1f, 0.1f))
+                                .putAllPayload(Map.of("color", value("red")))
                                 .build()))
                     .get();
         }
