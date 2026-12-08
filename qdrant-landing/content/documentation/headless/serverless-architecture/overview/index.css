@@ -1,9 +1,10 @@
-/* overview island. Scoped under .qi-sov. Controls, labels and status come from
+/* overview island. Scoped under .qi-saf. Controls, labels and status come from
    the shared island design system (island.scss); this file only styles the
-   parts of the diagram. The write path is neon blue and the read path cyan in
-   both themes; shared parts are neutral. */
+   parts of the diagram, the dots, and the step list. The write path is neon
+   blue and the read path cyan in both themes; shared parts are neutral. The
+   background checks are dashed cyan. */
 
-.qi-sov {
+.qi-saf {
   display: block;
   box-sizing: border-box;
   padding: 14px;
@@ -11,80 +12,236 @@
   border-radius: 8px;
 }
 
-.qi-sov .qi-status--3 {
-  min-height: calc(3 * 1.45em);
+.qi-saf__k--neutral,
+.qi-saf__k--store {
+  --saf-c: var(--qi-muted);
+}
+.qi-saf__k--write {
+  --saf-c: var(--qi-cat-1);
+}
+.qi-saf__k--read {
+  --saf-c: var(--qi-cat-3);
+}
+/* The flow's color, for the arrows it lights up. */
+.qi-saf__stage[data-kind='write'] {
+  --saf-flow: var(--qi-cat-1);
+}
+.qi-saf__stage[data-kind='read'] {
+  --saf-flow: var(--qi-cat-3);
 }
 
-.qi-sov__k--app,
-.qi-sov__k--api,
-.qi-sov__k--both,
-.qi-sov__k--store {
-  --sov-c: var(--qi-muted);
-}
-.qi-sov__k--write {
-  --sov-c: var(--qi-cat-1);
-}
-.qi-sov__k--read {
-  --sov-c: var(--qi-cat-3);
+.qi-saf .qi-chip__swatch {
+  background: var(--saf-c);
 }
 
-.qi-sov__part {
-  transition: opacity 0.2s ease;
-}
-.qi-sov__part.is-dim {
-  opacity: 0.2;
-}
-
-.qi-sov__box {
-  fill: color-mix(in srgb, var(--sov-c) 12%, var(--qi-surface));
-  stroke: var(--sov-c);
+/* Parts */
+.qi-saf__box {
+  fill: color-mix(in srgb, var(--saf-c) 12%, var(--qi-surface));
+  stroke: var(--saf-c);
   stroke-width: 1.5;
+  transition: stroke-width 0.2s ease;
 }
-.qi-sov__k--store .qi-sov__box {
+.qi-saf__k--store .qi-saf__box {
   fill: var(--qi-surface);
   stroke: var(--qi-fg);
 }
-.qi-sov__frame {
+.qi-saf__part.is-hot .qi-saf__box,
+.qi-saf__worker.is-busy .qi-saf__box {
+  stroke-width: 3;
+}
+.qi-saf__frame {
   fill: none;
   stroke: var(--qi-line);
   stroke-width: 1;
   stroke-dasharray: 5 4;
 }
-.qi-sov__frame-label {
+.qi-saf__frame-label {
   fill: var(--qi-muted);
   font-family: var(--qi-mono);
   font-size: 13px;
   font-weight: 600;
 }
-.qi-sov__strip {
-  fill: var(--qi-surface);
-  stroke: var(--sov-c);
-  stroke-width: 1;
-}
-.qi-sov__name {
+.qi-saf__name {
   fill: var(--qi-fg);
   font-family: var(--qi-mono);
   font-size: 15px;
   font-weight: 600;
 }
-.qi-sov__name--sm {
+.qi-saf__name--sm {
   font-size: 13px;
 }
-.qi-sov__edge {
+.qi-saf__name--xs {
+  font-size: 11px;
+}
+.qi-saf__label--sm {
+  font-size: 11px;
+}
+
+/* Worker strips: empty when the worker doesn't hold your collection (cold),
+   light when it holds other collections, filled when your collection is warm. */
+.qi-saf__strip {
+  fill: var(--qi-surface);
+  stroke: var(--qi-cat-3);
+  stroke-width: 1;
+  transition: fill 0.5s ease;
+}
+.qi-saf__worker.is-other .qi-saf__strip {
+  fill: color-mix(in srgb, var(--qi-cat-3) 16%, var(--qi-surface));
+}
+.qi-saf__worker.is-warm .qi-saf__strip {
+  fill: color-mix(in srgb, var(--qi-cat-3) 38%, var(--qi-surface));
+}
+.qi-saf__worker.is-busy .qi-saf__strip {
+  animation: qi-saf-pulse 0.7s ease-in-out 2;
+}
+@keyframes qi-saf-pulse {
+  50% {
+    fill: color-mix(in srgb, var(--qi-cat-3) 70%, var(--qi-surface));
+  }
+}
+.qi-saf__target-label {
+  fill: var(--qi-cat-3);
+  font-family: var(--qi-mono);
+  font-size: 11px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--qi-surface);
+  stroke-width: 4px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.qi-saf__target-label.is-shown {
+  opacity: 1;
+}
+
+/* Arrows. Unused arrows stay as they are; the ones a step uses take the
+   flow's color and get thicker. */
+.qi-saf__edge {
   fill: none;
-  stroke: var(--sov-c);
+  stroke: var(--qi-line);
   stroke-width: 2;
   stroke-linejoin: round;
+  transition:
+    stroke 0.25s ease,
+    stroke-width 0.25s ease;
 }
-.qi-sov__head {
-  fill: var(--sov-c);
+.qi-saf__edge-g.is-on .qi-saf__edge {
+  stroke: var(--saf-flow);
+  stroke-width: 3;
 }
-.qi-sov__edge-label {
+.qi-saf__edge-g.is-on .qi-saf__edge-label {
   fill: var(--qi-fg);
+}
+/* Arrowheads: grey by default; the island swaps in the flow's color for the
+   arrows a step uses. */
+.qi-saf__head--edge {
+  fill: var(--qi-line);
+}
+.qi-saf__head--write {
+  fill: var(--qi-cat-1);
+}
+.qi-saf__head--read {
+  fill: var(--qi-cat-3);
+}
+.qi-saf__head--check {
+  fill: var(--qi-cat-3);
+}
+.qi-saf__check {
+  fill: none;
+  stroke: var(--qi-cat-3);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0.7;
+}
+.qi-saf__check-label {
+  fill: var(--qi-cat-3);
+}
+
+/* Dots */
+.qi-saf__dot circle {
+  fill: var(--saf-c);
+  stroke: var(--qi-surface);
+  stroke-width: 3;
+}
+.qi-saf__dot.is-reply circle {
+  fill: var(--qi-surface);
+  stroke: var(--saf-c);
+  stroke-width: 4;
+}
+.qi-saf__dot.is-bg circle {
+  opacity: 0.55;
+}
+.qi-saf__dot text {
+  fill: var(--qi-fg);
+  font-family: var(--qi-mono);
+  font-size: 12px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--qi-surface);
+  stroke-width: 4px;
+}
+.qi-saf__bgdot circle {
+  fill: var(--qi-surface);
+  stroke: var(--qi-cat-3);
+  stroke-width: 2;
+  opacity: 0.85;
+}
+
+/* Caption, scale note, and step list */
+.qi-saf__below {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 18px;
+  align-items: start;
+}
+.qi-saf__status {
+  min-height: calc(4 * 1.45em);
+}
+.qi-saf__scale {
+  font-family: var(--qi-mono);
+  font-size: 11px;
+  color: var(--qi-muted);
+  text-align: right;
+}
+.qi-saf__steps {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-left: 1.6em;
+  font-size: 13px;
+  color: var(--qi-muted);
+}
+.qi-saf__steps li {
+  padding: 1px 0;
+  cursor: pointer;
+}
+.qi-saf__steps li.is-done {
+  color: var(--qi-fg);
+}
+.qi-saf__steps li.is-now {
+  color: var(--qi-fg);
+  font-weight: 600;
+}
+.qi-saf__steps li.is-bg {
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .qi-saf__below {
+    grid-template-columns: 1fr;
+  }
+  .qi-saf__scale {
+    text-align: left;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .qi-sov__part {
+  .qi-saf__box,
+  .qi-saf__strip,
+  .qi-saf__edge,
+  .qi-saf__target-label {
     transition: none;
+  }
+  .qi-saf__worker.is-busy .qi-saf__strip {
+    animation: none;
   }
 }
