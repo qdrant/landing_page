@@ -1,5 +1,6 @@
 ```java
 import static io.qdrant.client.QueryFactory.nearest;
+import static io.qdrant.client.WithPayloadSelectorFactory.enable;
 
 import io.qdrant.client.QdrantServerlessClient;
 import io.qdrant.client.grpc.Points.Document;

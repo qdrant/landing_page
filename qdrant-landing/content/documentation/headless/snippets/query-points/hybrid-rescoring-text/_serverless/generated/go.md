@@ -10,7 +10,7 @@ client.Query(context.Background(), &qdrant.QueryPoints{
 	CollectionName: "{collection_name}",
 	Prefetch: []*qdrant.PrefetchQuery{
 		{
-			Query: qdrant.NewQueryDense([]float32{0.01, 0.45, 0.67}),
+			Query: qdrant.NewQuery(0.01, 0.45, 0.67),
 			Using: qdrant.PtrOf("dense"),
 			Limit: qdrant.PtrOf(uint64(100)),
 		},

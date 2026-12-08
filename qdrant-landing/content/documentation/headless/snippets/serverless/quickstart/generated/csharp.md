@@ -63,14 +63,13 @@ var points = menu.Select((item, idx) => new PointStruct
     }
 }).ToList();
 
-await client.UpsertAsync("menu", points);
+await client.UpsertAsync("menu", points, wait: true);
 
 var results = await client.QueryAsync(
     collectionName: "menu",
     query: new Document { Text = "vegetarian dishes", Model = model },
     usingVector: "dense",
-    limit: 3,
-    payloadSelector: true
+    limit: 3
 );
 
 foreach (var hit in results)
@@ -82,8 +81,7 @@ results = await client.QueryAsync(
     collectionName: "menu",
     query: new TextQuery { Query = "tahini" },
     usingVector: "description",
-    limit: 3,
-    payloadSelector: true
+    limit: 3
 );
 
 foreach (var hit in results)
@@ -111,8 +109,7 @@ results = await client.QueryAsync(
         }
     },
     query: Fusion.Rrf,
-    limit: 3,
-    payloadSelector: true
+    limit: 3
 );
 
 foreach (var hit in results)

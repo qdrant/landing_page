@@ -9,7 +9,7 @@ client.Upsert(context.Background(), &qdrant.UpsertPoints{
 	CollectionName: "{collection_name}",
 	Points: []*qdrant.PointStruct{
 		{
-			Id: qdrant.NewIDNum(uint64(1)),
+			Id: qdrant.NewIDNum(1),
 			Vectors: qdrant.NewVectorsMap(map[string]*qdrant.Vector{
 				"my-bm25-vector": qdrant.NewVectorDocument(&qdrant.Document{
 					Model: "qdrant/bm25",

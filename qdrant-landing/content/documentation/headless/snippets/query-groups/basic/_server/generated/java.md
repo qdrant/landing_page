@@ -1,9 +1,8 @@
 ```java
 import static io.qdrant.client.QueryFactory.nearest;
+import static io.qdrant.client.WithPayloadSelectorFactory.enable;
 
 import io.qdrant.client.grpc.Points.QueryPointGroups;
-import io.qdrant.client.grpc.Points.SearchPointGroups;
-import java.util.List;
 
 client.queryGroupsAsync(
         QueryPointGroups.newBuilder()
@@ -12,6 +11,7 @@ client.queryGroupsAsync(
                 .setGroupBy("document_id")
                 .setLimit(4)
                 .setGroupSize(2)
+                .setWithPayload(enable(true))
                 .build())
         .get();
 ```

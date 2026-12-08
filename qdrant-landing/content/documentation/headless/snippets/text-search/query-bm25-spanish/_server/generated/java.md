@@ -1,5 +1,6 @@
 ```java
 import static io.qdrant.client.QueryFactory.nearest;
+import static io.qdrant.client.ValueFactory.value;
 import static io.qdrant.client.WithPayloadSelectorFactory.enable;
 
 import io.qdrant.client.QdrantClient;
@@ -14,7 +15,11 @@ client
             .setCollectionName("books")
             .setQuery(
                 nearest(
-                    Document.newBuilder().setText("tiempo").setModel("qdrant/bm25").build()))
+                    Document.newBuilder()
+                        .setText("tiempo")
+                        .setModel("qdrant/bm25")
+                        .putOptions("language", value("spanish"))
+                        .build()))
             .setUsing("title-bm25")
             .setLimit(10)
             .setWithPayload(enable(true))

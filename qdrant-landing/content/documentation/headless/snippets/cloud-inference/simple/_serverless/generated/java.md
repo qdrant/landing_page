@@ -41,5 +41,5 @@ List<Points.ScoredPoint> points =
                 .build())
         .get();
 
-System.out.printf(points.toString());
+System.out.println(points);
 ```

@@ -9,8 +9,8 @@ let client = Qdrant::from_url("http://localhost:6334").build()?;
 let _tag_boosted = client.query(
     QueryPointsBuilder::new("{collection_name}")
         .add_prefetch(PrefetchQueryBuilder::default()
-            .query(vec![0.01, 0.45, 0.67])
-            .limit(100u64)
+            .query(vec![0.1, 0.45, 0.67])
+            .limit(50u64)
         )
         .query(FormulaBuilder::new(Expression::sum_with([
             Expression::score(),
@@ -23,6 +23,5 @@ let _tag_boosted = client.query(
                 Expression::condition(Condition::matches("tag", ["p", "li"])),
             ]),
         ])))
-        .limit(10)
     ).await?;
 ```

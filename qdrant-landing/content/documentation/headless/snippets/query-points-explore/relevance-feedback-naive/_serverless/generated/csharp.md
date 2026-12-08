@@ -6,12 +6,12 @@ await client.QueryAsync(
     collectionName: "{collection_name}",
     query: new RelevanceFeedbackInput
     {
-        Target = new float[] { 0.2f, 0.1f, 0.9f, 0.7f },
+        Target = new float[] { 0.1f, 0.9f, 0.23f },
         Feedback =
         {
             new FeedbackItem { Example = 111, Score = 0.68f },
             new FeedbackItem { Example = 222, Score = 0.72f },
-            new FeedbackItem { Example = 33, Score = 0.61f },
+            new FeedbackItem { Example = 333, Score = 0.61f },
         },
         Strategy =
         {
@@ -19,7 +19,7 @@ await client.QueryAsync(
             {
                 A = 0.12f,
                 B = 0.43f,
-                C = 0.16f,
+                C = 0.03f,
             },
         },
     }

@@ -16,7 +16,6 @@ await client.QueryAsync(
     query: new Formula
     {
         Expression = Expression.FromNeg(Expression.FromAcosh(Expression.FromNeg("$score"))),
-    },
-    limit: 10
+    }
 );
 ```

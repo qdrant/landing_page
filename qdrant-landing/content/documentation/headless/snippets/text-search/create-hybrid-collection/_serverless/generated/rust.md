@@ -1,6 +1,7 @@
 ```rust
 use qdrant_client::serverless::{
-    CollectionConfig, DenseVectorConfig, Distance, QdrantServerless, TextIndex, Tokenizer,
+    CollectionConfig, DenseVectorConfig, Distance, KeywordIndex, QdrantServerless, TextIndex,
+    Tokenizer,
 };
 
 client
@@ -13,8 +14,12 @@ client
             )
             .payload_index(
                 "title",
-                TextIndex::new().tokenizer(Tokenizer::Word).bm25_scoring(),
-            ),
+                TextIndex::new()
+                    .tokenizer(Tokenizer::Word)
+                    .phrase_matching(true)
+                    .bm25_scoring(),
+            )
+            .payload_index("author", KeywordIndex::new()),
     )
     .await?;
 ```

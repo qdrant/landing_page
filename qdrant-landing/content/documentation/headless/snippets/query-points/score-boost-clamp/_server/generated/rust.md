@@ -11,8 +11,8 @@ let _clamped = client
         QueryPointsBuilder::new("{collection_name}")
             .add_prefetch(
                 PrefetchQueryBuilder::default()
-                    .query(vec![0.01, 0.45, 0.67])
-                    .limit(100u64),
+                    .query(vec![0.1, 0.45, 0.67])
+                    .limit(50u64),
             )
             .query(FormulaBuilder::new(Expression::sum_with([
                 Expression::score(),
@@ -24,8 +24,7 @@ let _clamped = client
                         Expression::variable("rating"),
                     ]),
                 ]),
-            ])))
-            .limit(10),
+            ]))),
     )
     .await?;
 ```

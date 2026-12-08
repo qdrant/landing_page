@@ -5,10 +5,8 @@ import static io.qdrant.client.WithPayloadSelectorFactory.enable;
 
 import io.qdrant.client.QdrantClient;
 import io.qdrant.client.QdrantGrpcClient;
-import io.qdrant.client.grpc.Collections.*;
 import io.qdrant.client.grpc.Common.Filter;
 import io.qdrant.client.grpc.Points.*;
-import java.util.*;
 
 QdrantClient client =
 

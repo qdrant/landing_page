@@ -10,7 +10,7 @@ client.Upsert(context.Background(), &qdrant.UpsertPoints{
 	CollectionName: "{collection_name}",
 	Points: []*qdrant.PointStruct{
 		{
-			Id: qdrant.NewIDNum(uint64(1)),
+			Id: qdrant.NewIDNum(1),
 			Vectors: qdrant.NewVectorsMap(map[string]*qdrant.Vector{
 				"image": qdrant.NewVectorImage(&qdrant.Image{
 					Model: "jinaai/jina-clip-v2",
@@ -24,9 +24,9 @@ client.Upsert(context.Background(), &qdrant.UpsertPoints{
 					Model: "sentence-transformers/all-minilm-l6-v2",
 					Text:  "Mars, the red planet",
 				}),
-				"my-bm25-vector": qdrant.NewVectorDocument(&qdrant.Document{
+				"bm25": qdrant.NewVectorDocument(&qdrant.Document{
 					Model: "qdrant/bm25",
-					Text:  "Recipe for baking chocolate chip cookies",
+					Text:  "Mars, the red planet",
 				}),
 			}),
 		},

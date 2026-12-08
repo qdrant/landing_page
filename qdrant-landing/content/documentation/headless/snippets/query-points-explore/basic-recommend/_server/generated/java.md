@@ -17,11 +17,11 @@ QdrantClient client =
 client.queryAsync(QueryPoints.newBuilder()
         .setCollectionName("{collection_name}")
         .setQuery(recommend(RecommendInput.newBuilder()
-                .addAllPositive(List.of(vectorInput(100), vectorInput(200), vectorInput(100.0f, 231.0f)))
+                .addAllPositive(List.of(vectorInput(100), vectorInput(231)))
                 .addAllNegative(List.of(vectorInput(718), vectorInput(0.2f, 0.3f, 0.4f, 0.5f)))
                 .setStrategy(RecommendStrategy.AverageVector)
                 .build()))
-        .setFilter(Filter.newBuilder().addMust(matchKeyword("city", "London")))
+        .setFilter(Filter.newBuilder().addMust(matchKeyword("city", "London")).build())
         .setLimit(3)
         .build()).get();
 ```

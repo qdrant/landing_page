@@ -25,8 +25,7 @@ let _best_fields = client
                     Expression::variable("$score[0]"),
                 ]),
                 Expression::variable("$score[1]"),
-            ])))
-            .limit(10),
+            ]))),
     )
     .await?;
 ```

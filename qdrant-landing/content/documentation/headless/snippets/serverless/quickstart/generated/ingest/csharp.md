@@ -31,5 +31,5 @@ var points = menu.Select((item, idx) => new PointStruct
     }
 }).ToList();
 
-await client.UpsertAsync("menu", points);
+await client.UpsertAsync("menu", points, wait: true);
 ```

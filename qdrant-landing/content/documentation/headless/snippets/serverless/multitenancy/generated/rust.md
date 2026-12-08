@@ -20,7 +20,8 @@ let results = client
                 "quarterly report",
                 "sentence-transformers/all-minilm-l6-v2",
             )))
-            .limit(10),
+            .limit(10)
+            .with_payload(true),
     )
     .await?;
 ```
