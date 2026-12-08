@@ -1,12 +1,10 @@
 ```java
-import static io.qdrant.client.ConditionFactory.*;
 import static io.qdrant.client.PointIdFactory.id;
 import static io.qdrant.client.ValueFactory.value;
 import static io.qdrant.client.VectorFactory.vector;
 import static io.qdrant.client.VectorsFactory.namedVectors;
 
 import io.qdrant.client.QdrantServerlessClient;
-import io.qdrant.client.grpc.Collections.*;
 import io.qdrant.client.grpc.Points.*;
 import java.util.*;
 

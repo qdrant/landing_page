@@ -10,7 +10,6 @@ import java.util.*;
 
 QueryPoints searchStrict =
     QueryPoints.newBuilder()
-        .setCollectionName("books")
         .setQuery(
             nearest(
                 Document.newBuilder()
@@ -24,7 +23,6 @@ QueryPoints searchStrict =
 
 QueryPoints searchRelaxed =
     QueryPoints.newBuilder()
-        .setCollectionName("books")
         .setQuery(
             nearest(
                 Document.newBuilder()
@@ -38,7 +36,6 @@ QueryPoints searchRelaxed =
 
 QueryPoints searchVectorOnly =
     QueryPoints.newBuilder()
-        .setCollectionName("books")
         .setQuery(
             nearest(
                 Document.newBuilder()

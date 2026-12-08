@@ -3,7 +3,7 @@ use qdrant_client::serverless::{
     Condition, Document, Filter, QdrantServerless, Query, QueryPointsBuilder,
 };
 
-let filter = Filter::must([Condition::matches("title", "space war".to_string())]);
+let filter = Filter::must([Condition::matches_text_any("title", "space war")]);
 
 client
     .query(

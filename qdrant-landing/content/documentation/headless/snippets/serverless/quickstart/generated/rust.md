@@ -59,7 +59,7 @@ for (idx, (name, description, price)) in menu.into_iter().enumerate() {
 }
 
 client
-    .upsert_points(UpsertPointsBuilder::new("menu", points))
+    .upsert_points(UpsertPointsBuilder::new("menu", points).wait(true))
     .await?;
 
 let results = client

@@ -12,11 +12,13 @@ client.CreateCollection(context.Background(), "books", &serverless.CollectionCon
 	},
 	PayloadIndexes: map[string]*serverless.PayloadIndexConfig{
 		"title": serverless.NewPayloadIndexConfigText(&serverless.TextIndex{
-			Tokenizer: serverless.Tokenizer_WORD.Enum(),
+			Tokenizer:      serverless.Tokenizer_WORD.Enum(),
+			PhraseMatching: qdrant.PtrOf(true),
 			Scoring: &serverless.TextScoringParams{
 				Type: serverless.TextScoringType_BM25.Enum(),
 			},
 		}),
+		"author": serverless.NewPayloadIndexConfigKeyword(nil),
 	},
 })
 ```

@@ -7,8 +7,7 @@ await client.QueryAsync(
 	query: new float[] { 0.2f, 0.1f, 0.9f, 0.7f },
 	payloadSelector: new WithPayloadSelector
 	{
-		Exclude = new PayloadExcludeSelector { Fields = { new string[] { "city" } } }
-	},
-	limit: 3
+		Exclude = new PayloadExcludeSelector { Fields = { "city" } }
+	}
 );
 ```

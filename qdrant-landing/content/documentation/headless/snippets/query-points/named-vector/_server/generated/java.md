@@ -4,7 +4,6 @@ import static io.qdrant.client.QueryFactory.nearest;
 import io.qdrant.client.QdrantClient;
 import io.qdrant.client.QdrantGrpcClient;
 import io.qdrant.client.grpc.Points.QueryPoints;
-import java.util.List;
 
 QdrantClient client =
     new QdrantClient(QdrantGrpcClient.newBuilder("localhost", 6334, false).build());

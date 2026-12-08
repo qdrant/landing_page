@@ -9,7 +9,7 @@ client.Query(context.Background(), &qdrant.QueryPoints{
 	CollectionName: "{collection_name}",
 	Query: qdrant.NewQueryRelevanceFeedback(
 		&qdrant.RelevanceFeedbackInput{
-			Target: qdrant.NewVectorInput(0.01, 0.45, 0.67),
+			Target: qdrant.NewVectorInput(0.1, 0.9, 0.23),
 			Feedback: []*qdrant.FeedbackItem{
 				{
 					Example: qdrant.NewVectorInputID(qdrant.NewIDNum(111)),
@@ -25,7 +25,7 @@ client.Query(context.Background(), &qdrant.QueryPoints{
 				},
 			},
 			Strategy: qdrant.NewFeedbackStrategyNaive(&qdrant.NaiveFeedbackStrategy{
-				A: 0.12, B: 0.43, C: 0.16,
+				A: 0.12, B: 0.43, C: 0.03,
 			}),
 		},
 	),

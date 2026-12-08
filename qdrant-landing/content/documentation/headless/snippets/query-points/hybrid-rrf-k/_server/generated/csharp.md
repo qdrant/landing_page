@@ -8,11 +8,11 @@ await client.QueryAsync(
   collectionName: "{collection_name}",
   prefetch: new List<PrefetchQuery>
   {
-	  // 2+ prefetches here
+    // 2+ prefetches here
   },
   query: new Rrf
   {
-	  K = 60,
+    K = 60,
   }
 );
 ```

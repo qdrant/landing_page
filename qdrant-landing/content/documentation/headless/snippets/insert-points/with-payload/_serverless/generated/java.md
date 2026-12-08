@@ -22,7 +22,11 @@ client
                 .setId(id(2))
                 .setVectors(vectors(0.19f, 0.81f, 0.75f, 0.11f))
                 .putAllPayload(
-                    Map.of("city", list(List.of(value("Berlin"), value("London")))))
+                    Map.of(
+                        "city",
+                        list(List.of(value("Berlin"), value("London"))),
+                        "price",
+                        value(1.99)))
                 .build(),
             PointStruct.newBuilder()
                 .setId(id(3))
@@ -30,7 +34,7 @@ client
                 .putAllPayload(
                     Map.of(
                         "city",
-                        list(List.of(value("Berlin"), value("London"))),
+                        list(List.of(value("Berlin"), value("Moscow"))),
                         "price",
                         list(List.of(value(1.99), value(2.99)))))
                 .build()))

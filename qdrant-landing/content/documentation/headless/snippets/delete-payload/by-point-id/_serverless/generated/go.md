@@ -11,6 +11,8 @@ client.DeletePayload(context.Background(), &qdrant.DeletePayloadPoints{
 	Keys:           []string{"color", "price"},
 	PointsSelector: qdrant.NewPointsSelector(
 		qdrant.NewIDNum(0),
-		qdrant.NewIDNum(3)),
+		qdrant.NewIDNum(3),
+		qdrant.NewIDNum(100),
+	),
 })
 ```

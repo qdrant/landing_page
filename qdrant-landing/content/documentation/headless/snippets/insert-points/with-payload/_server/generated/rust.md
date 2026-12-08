@@ -9,18 +9,17 @@ let points = vec![
     PointStruct::new(
         1,
         vec![0.05, 0.61, 0.76, 0.74],
-        Payload::try_from(json!({"city": "Berlin", "price": 1.99})).unwrap(),
+        Payload::try_from(json!({"city": "Berlin", "price": 1.99}))?,
     ),
     PointStruct::new(
         2,
         vec![0.19, 0.81, 0.75, 0.11],
-        Payload::try_from(json!({"city": ["Berlin", "London"]})).unwrap(),
+        Payload::try_from(json!({"city": ["Berlin", "London"], "price": 1.99}))?,
     ),
     PointStruct::new(
         3,
         vec![0.36, 0.55, 0.47, 0.94],
-        Payload::try_from(json!({"city": ["Berlin", "Moscow"], "price": [1.99, 2.99]}))
-            .unwrap(),
+        Payload::try_from(json!({"city": ["Berlin", "Moscow"], "price": [1.99, 2.99]}))?,
     ),
 ];
 

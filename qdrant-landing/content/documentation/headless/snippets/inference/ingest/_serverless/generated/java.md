@@ -1,12 +1,10 @@
 ```java
 import static io.qdrant.client.PointIdFactory.id;
-import static io.qdrant.client.ValueFactory.value;
 import static io.qdrant.client.VectorFactory.vector;
 import static io.qdrant.client.VectorsFactory.namedVectors;
 
 import io.qdrant.client.QdrantServerlessClient;
 import io.qdrant.client.grpc.Points.Document;
-import io.qdrant.client.grpc.Points.Image;
 import io.qdrant.client.grpc.Points.PointStruct;
 import java.util.List;
 import java.util.Map;

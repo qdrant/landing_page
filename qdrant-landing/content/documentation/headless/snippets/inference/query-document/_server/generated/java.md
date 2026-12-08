@@ -4,11 +4,11 @@ import static io.qdrant.client.QueryFactory.nearest;
 import io.qdrant.client.QdrantClient;
 import io.qdrant.client.QdrantGrpcClient;
 import io.qdrant.client.grpc.Points.Document;
-import io.qdrant.client.grpc.Points;
+import io.qdrant.client.grpc.Points.QueryPoints;
 
     client
         .queryAsync(
-            Points.QueryPoints.newBuilder()
+            QueryPoints.newBuilder()
                 .setCollectionName("{collection_name}")
                 .setQuery(
                     nearest(

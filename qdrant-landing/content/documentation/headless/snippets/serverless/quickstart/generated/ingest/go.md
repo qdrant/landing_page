@@ -34,8 +34,12 @@ for idx, item := range menu {
 	})
 }
 
-client.Upsert(context.Background(), &qdrant.UpsertPoints{
+_, err = client.Upsert(context.Background(), &qdrant.UpsertPoints{
 	CollectionName: "menu",
 	Points:         points,
+	Wait:           qdrant.PtrOf(true),
 })
+if err != nil {
+	panic(err)
+}
 ```

@@ -12,8 +12,7 @@ client
             Payload::try_from(json!({
                 "property1": "string",
                 "property2": "string",
-            }))
-            .unwrap(),
+            }))?,
         )
         .points_selector(PointsIdsList {
             ids: vec![0.into(), 3.into(), 10.into()],

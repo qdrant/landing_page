@@ -6,11 +6,11 @@ await client.QueryAsync(
   collectionName: "{collection_name}",
   prefetch: new List<PrefetchQuery>
   {
-	  // 2+ prefetches here
+    // 2+ prefetches here
   },
   query: new Rrf
   {
-	  Weights = {3.0f, 1.0f},
+    Weights = { 3.0f, 1.0f },
   }
 );
 ```

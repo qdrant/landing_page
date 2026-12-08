@@ -2,7 +2,7 @@
 use qdrant_client::Qdrant;
 use qdrant_client::qdrant::{Condition, Document, Filter, Query, QueryPointsBuilder};
 
-let filter = Filter::must([Condition::matches("title", "space".to_string())]);
+let filter = Filter::must([Condition::matches_text("title", "space")]);
 
 client
     .query(

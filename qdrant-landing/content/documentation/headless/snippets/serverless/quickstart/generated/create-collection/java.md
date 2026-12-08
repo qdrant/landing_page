@@ -12,8 +12,9 @@ if (!client.collectionExistsAsync("menu").get()) {
                     text(
                         TextIndex.newBuilder()
                             .setTokenizer(Tokenizer.WORD)
-                            .setStopwords(StopwordsSet.newBuilder().addLanguages("english"))
-                            .setScoring(TextScoringParams.newBuilder().setType(TextScoringType.BM25))
+                            .setStopwords(StopwordsSet.newBuilder().addLanguages("english").build())
+                            .setScoring(
+                                TextScoringParams.newBuilder().setType(TextScoringType.BM25).build())
                             .build()))
                 .build())
         .get();

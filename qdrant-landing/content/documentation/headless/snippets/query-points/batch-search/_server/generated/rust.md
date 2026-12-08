@@ -8,7 +8,7 @@ let filter = Filter::must([Condition::matches("city", "London".to_string())]);
 
 let searches = vec![
     QueryPointsBuilder::new("{collection_name}")
-        .query(vec![0.1, 0.2, 0.3, 0.4])
+        .query(vec![0.2, 0.1, 0.9, 0.7])
         .limit(3)
         .filter(filter.clone())
         .build(),

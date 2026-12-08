@@ -2,10 +2,10 @@
 use qdrant_client::Qdrant;
 use qdrant_client::qdrant::{Condition, Document, Filter, Query, QueryPointsBuilder};
 
-let filter = Filter::should([
-    Condition::matches("author", "Larry Niven".to_string()),
-    Condition::matches("author", "Jerry Pournelle".to_string()),
-]);
+let filter = Filter::must([Condition::matches(
+    "author",
+    vec!["Larry Niven".to_string(), "Jerry Pournelle".to_string()],
+)]);
 
 client
     .query(

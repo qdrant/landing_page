@@ -14,7 +14,7 @@ await client.QueryAsync(
         },
     ],
     query: new Formula
-     {
+    {
         Expression = new SumExpression
         {
             Sum = //  the final score = score + exp_decay(target_time - x_time)

@@ -1,6 +1,7 @@
 ```go
 import (
 	"context"
+	"fmt"
 
 	"github.com/qdrant/go-client/qdrant"
 )
@@ -22,11 +23,16 @@ client.Upsert(context.Background(), &qdrant.UpsertPoints{
 	},
 })
 
-client.Query(context.Background(), &qdrant.QueryPoints{
+result, err := client.Query(context.Background(), &qdrant.QueryPoints{
 	CollectionName: "<your-collection>",
 	Query: qdrant.NewQueryDocument(&qdrant.Document{
 		Text:  "How to bake cookies?",
 		Model: "<the-model-to-use>",
 	}),
 })
+if err != nil {
+	panic(err)
+}
+
+fmt.Println(result)
 ```

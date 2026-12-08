@@ -3,10 +3,10 @@ use qdrant_client::serverless::{
     Condition, Document, Filter, QdrantServerless, Query, QueryPointsBuilder,
 };
 
-let filter = Filter::should([
-    Condition::matches("author", "Larry Niven".to_string()),
-    Condition::matches("author", "Jerry Pournelle".to_string()),
-]);
+let filter = Filter::must([Condition::matches(
+    "author",
+    vec!["Larry Niven".to_string(), "Jerry Pournelle".to_string()],
+)]);
 
 client
     .query(

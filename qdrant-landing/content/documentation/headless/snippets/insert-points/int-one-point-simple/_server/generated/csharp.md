@@ -11,8 +11,8 @@ await client.UpsertAsync(
 		new()
 		{
 			Id = 1,
-			Vectors = new[] { 0.05f, 0.61f, 0.76f, 0.74f },
-			Payload = { ["color"] = "Red" }
+			Vectors = new[] { 0.9f, 0.1f, 0.1f },
+			Payload = { ["color"] = "red" }
 		}
 	}
 );

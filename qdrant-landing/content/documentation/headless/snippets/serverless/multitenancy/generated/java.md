@@ -1,5 +1,6 @@
 ```java
 import static io.qdrant.client.QueryFactory.nearest;
+import static io.qdrant.client.WithPayloadSelectorFactory.enable;
 
 import io.qdrant.client.QdrantServerlessClient;
 import io.qdrant.client.grpc.Points.Document;
@@ -29,6 +30,7 @@ List<ScoredPoint> results =
                             .setModel("sentence-transformers/all-minilm-l6-v2")
                             .build()))
                 .setLimit(10)
+                .setWithPayload(enable(true))
                 .build())
         .get();
 ```

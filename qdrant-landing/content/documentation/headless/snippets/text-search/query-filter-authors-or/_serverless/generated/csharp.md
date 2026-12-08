@@ -3,15 +3,6 @@ using Qdrant.Client;
 using Qdrant.Client.Grpc;
 using static Qdrant.Client.Grpc.Conditions;
 
-var orFilter = new Filter
-{
-    Should =
-    {
-        MatchKeyword("author", "Larry Niven"),
-        MatchKeyword("author", "Jerry Pournelle"),
-    },
-};
-
 await client.QueryAsync(
     collectionName: "books",
     query: new Document
@@ -20,7 +11,6 @@ await client.QueryAsync(
         Model = "sentence-transformers/all-minilm-l6-v2",
     },
     usingVector: "description-dense",
-    filter: orFilter,
-    payloadSelector: true
+    filter: MatchKeyword("author", "Larry Niven") | MatchKeyword("author", "Jerry Pournelle")
 );
 ```

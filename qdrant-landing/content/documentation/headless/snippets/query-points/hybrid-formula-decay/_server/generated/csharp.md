@@ -9,7 +9,7 @@ await client.QueryAsync(
         new PrefetchQuery {
             Prefetch = {
                 new PrefetchQuery {
-                    Query = new Query { Text = new TextQuery { Query = "time travel" } },
+                    Query = new TextQuery { Query = "time travel" },
                     Using = "title",
                     Limit = 100
                 },

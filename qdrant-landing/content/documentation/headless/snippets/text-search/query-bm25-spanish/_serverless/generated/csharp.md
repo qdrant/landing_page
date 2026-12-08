@@ -11,7 +11,6 @@ await client.QueryAsync(
         Options = { ["language"] = "spanish" },
     },
     usingVector: "title-bm25",
-    payloadSelector: true,
     limit: 10
 );
 ```

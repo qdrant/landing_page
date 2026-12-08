@@ -5,7 +5,8 @@ results, err := client.Query(context.Background(), &qdrant.QueryPoints{
 		Text:  "quarterly report",
 		Model: "sentence-transformers/all-minilm-l6-v2",
 	}),
-	Limit: qdrant.PtrOf(uint64(10)),
+	Limit:       qdrant.PtrOf(uint64(10)),
+	WithPayload: qdrant.NewWithPayload(true),
 })
 if err != nil {
 	panic(err)

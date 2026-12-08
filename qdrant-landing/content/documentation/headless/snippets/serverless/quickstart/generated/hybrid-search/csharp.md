@@ -19,8 +19,7 @@ results = await client.QueryAsync(
         }
     },
     query: Fusion.Rrf,
-    limit: 3,
-    payloadSelector: true
+    limit: 3
 );
 
 foreach (var hit in results)

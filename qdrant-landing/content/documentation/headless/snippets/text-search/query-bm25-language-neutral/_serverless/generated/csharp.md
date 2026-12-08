@@ -17,7 +17,6 @@ await client.QueryAsync(
         },
     },
     usingVector: "author-bm25",
-    payloadSelector: true,
     limit: 10
 );
 ```

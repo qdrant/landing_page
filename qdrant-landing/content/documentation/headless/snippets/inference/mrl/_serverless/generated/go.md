@@ -12,7 +12,7 @@ client.Upsert(ctx, &qdrant.UpsertPoints{
 	CollectionName: "{collection_name}",
 	Points: []*qdrant.PointStruct{
 		{
-			Id: qdrant.NewIDNum(uint64(1)),
+			Id: qdrant.NewIDNum(1),
 			Vectors: qdrant.NewVectorsMap(map[string]*qdrant.Vector{
 				"large": qdrant.NewVectorDocument(&qdrant.Document{
 					Model: "openai/text-embedding-3-small",
