@@ -83,7 +83,7 @@ Decommissioning the old Helm deployment showed that it had been running on node 
 Teams now stand up Hybrid Cloud deployments without involving the ML Platform team. By the time the platform team hears about a new cluster, it is working and monitored. One applied ML engineer migrated a deployment from one type of embeddings to a new one without help from the platform team.
 
 {{< quote
-  text="Qdrant Hybrid Cloud dramatically simplified deployments. Now, we have more use cases than ever, and more coming."
+  text="Qdrant Hybrid Cloud simplified deployments. Now, we have more use cases than ever, and more coming."
   name="August Karlstedt"
   avatar="/img/customers/august-karlstedt.png"
   role="Senior Software Engineer, Machine Learning"
@@ -108,16 +108,28 @@ Across applied ML, Qdrant's composable approach to vector search has met the nee
 
 Discord uses Qdrant for several kinds of problems:
 
-- DERE embeddings and user affinity
-- Game similarity, which shows similar games on a game's profile
-- Shop relevance, with relevance models for the Discord Shop
+{{< tabs >}}
+{{< tab label="DERE embeddings" >}}
+DERE embeddings and user affinity. DERE represents users, servers, and games as vectors.
 
-**[Placeholder video: a public feature that uses Qdrant, such as similar games on a game profile.]**
+**[Placeholder visual: a DERE diagram from Discord's engineering post, with Discord's permission.]**
+{{< /tab >}}
+{{< tab label="Game similarity" >}}
+Game similarity, which shows similar games on a game's profile.
+
+**[Placeholder visual: a short recording of similar games on a game profile.]**
+{{< /tab >}}
+{{< tab label="Shop relevance" >}}
+Shop relevance, with relevance models for the Discord Shop.
+
+**[Placeholder visual: a short recording of the Discord Shop.]**
+{{< /tab >}}
+{{< /tabs >}}
 
 ## From One Helm Chart to an Entire Platform
 
 Qdrant spread at Discord because any team could deploy the Helm chart on its own. The ML Platform team kept that independence and the engine those teams had chosen, and changed how new clusters get deployed: in Hybrid Cloud environments inside Discord's own Kubernetes cluster, defined in Terraform and covered by shared monitors. Vectors and payloads stay in Discord's cloud.
 
-August expects more teams to try ideas on Qdrant and more experiments to run, and he is refining how the ML Platform team handles its own node pools and clusters so the path gets easier still. The next team that needs similarity search will define its cluster in the same Terraform as the others. As August puts it, "It's all in one nice location."
+August expects more teams to try ideas on Qdrant and more experiments to run, and he is refining how the ML Platform team handles its own node pools and clusters so the path gets easier still. The next team that needs similarity search will define its cluster in the same Terraform as the others.
 
 Running open-source Qdrant across many teams? See how [Qdrant Hybrid Cloud](https://qdrant.tech/hybrid-cloud/) runs managed clusters inside your own Kubernetes environment, or [talk to us](https://qdrant.tech/contact-us/).
