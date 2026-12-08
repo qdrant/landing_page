@@ -21,7 +21,7 @@ questions:
     answer: Yes. You can point the client at an externally hosted model, or generate vectors yourself and upsert them as raw vectors. This client-side approach runs entirely in your application, for example with Qdrant's FastEmbed library, and is separate from Cloud Inference. To add a model to our hosted lineup, request it at <a href="https://support.qdrant.io/" target="_blank">support.qdrant.io</a>.
   - id: 6
     question: Is Cloud Inference available on Hybrid Cloud, Private Cloud, or open source?
-    answer: No. Cloud Inference is a Managed Cloud feature. On Hybrid Cloud, Private Cloud, and open source Qdrant, generate embeddings in your application, for example with FastEmbed, or call your embedding provider directly, and use BM25 on the full-text index for keyword search.
+    answer: Cloud Inference runs on Managed Cloud only. On Hybrid Cloud, Private Cloud, and open source Qdrant, generate embeddings in your application, for example with FastEmbed, or call your embedding provider directly, and use BM25 on the full-text index for keyword search.
   - id: 7
     question: Which regions is Cloud Inference available in?
     answer: Inference runs in the EU for clusters in EU regions and in the US for clusters in all other regions. The exceptions are all-MiniLM-L6-v2, multilingual-e5-small, and answerai-colbert-small-v1, which run in the US for every cluster. BM25 runs inside the cluster itself.
