@@ -19,11 +19,11 @@ tags:
 partition: case-studies
 ---
 
-![Discord's ML teams use Qdrant for similarity search behind recommendations and relevance. The ML Platform team built a standard path on Qdrant Hybrid Cloud, inside Discord's own cloud, and made new clusters self-serve. Discord has run Qdrant in production for more than three years. The other two metrics are placeholders.](/blog/case-study-discord/bento_box.png)
+![Discord's ML teams use Qdrant for similarity search behind recommendations and relevance. The ML Platform team built a standard path on Qdrant Hybrid Cloud, inside Discord's own cloud, and made new clusters self-serve. All vectors stay in Discord's cloud. The other two metrics are placeholders.](/blog/case-study-discord/bento_box.png)
 
 More than 90 million people use <a href="https://discord.com/company" target="_blank">Discord</a> every day to talk and hang out around the games they play. Features like the similar games on a game's profile and relevance in the Discord Shop come from machine learning (ML) teams that all need the same thing: accurate similarity search over vectors, with filters. It also has to be fast. Discord wants retrieval latency as low as possible, so vector search is not the bottleneck.
 
-Qdrant spread through Discord one team at a time. The Safety ML team deployed the open-source version with its Helm chart first, other teams copied it, and in time it was hard to see all of it in one place. The ML Platform team kept the engine and built one standard path on [Qdrant Hybrid Cloud](https://qdrant.tech/hybrid-cloud/): a new cluster is defined in Terraform, runs inside Discord's own cloud, and comes up monitored. Teams still ship features without waiting on the ML Platform team.
+Today, Discord runs [Qdrant Hybrid Cloud](https://qdrant.tech/hybrid-cloud/), a bring-your-own-cloud (BYOC) deployment inside its own infrastructure. This is the story of how Discord got there: from open-source deployments scattered across teams, where it was hard to see all of it in one place, to one standard path that takes the work of deploying Qdrant off its ML teams.
 
 {{< quote
   text="The ML engineer types a few things, gets a deployment, uploads some vectors, and then they move on. And it makes Discord better as a whole."
