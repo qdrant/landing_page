@@ -56,6 +56,8 @@ Tuning was manual, and balancing even one instance against its load took many ho
 
 The ML Platform team set out to simplify infrastructure for other ML engineers, and search had to keep running in Discord's own cloud.
 
+Qdrant Hybrid Cloud fit both goals. The Qdrant Kubernetes operator and Cloud Agent run inside Discord's cluster. And every connection to Qdrant Cloud is outbound: the agent receives management instructions, and telemetry, metrics, and status go back.
+
 {{< quote
   text="We do like to manage our own infra. Being able to run everything within our own cloud, our own managed environment, is critical."
   name="August Karlstedt"
@@ -64,15 +66,13 @@ The ML Platform team set out to simplify infrastructure for other ML engineers, 
   company="Discord"
   logo="/img/customers-case-studies-logo/discord.svg" >}}
 
-Qdrant Hybrid Cloud fit both goals. The Qdrant Kubernetes operator and Cloud Agent run inside Discord's cluster. And every connection to Qdrant Cloud is outbound: the agent receives management instructions, and telemetry, metrics, and status go back.
-
 Migrating from open source was simple. Hybrid Cloud runs the engine and the Kubernetes model that teams already used, which August describes as starting "10 steps ahead." Discord stood up its infrastructure with Terraform, and Qdrant's [Terraform provider](https://qdrant.tech/documentation/hybrid-cloud/automation/) let ML Platform manage Qdrant the same way, from one place.
 
 Discord requires low retrieval latency and low CPU and memory use, so clusters can run on smaller hardware. Reliability is also paramount.
 
 ## Terraform Puts Staging and Production on the Golden Path
 
-ML Platform built a single path for every team to follow.
+ML Platform built a single path for every team to follow. When it improves something, it applies Terraform and every cluster gets the change. The move also let the team consolidate the node pools that Qdrant deployments had been spread across.
 
 {{< quote
   text="We have a stage deployment, we have a production deployment, we set up our own monitors. Everybody's now following this path, so it helped standardize across the board."
@@ -81,8 +81,6 @@ ML Platform built a single path for every team to follow.
   role="Senior Software Engineer, Machine Learning"
   company="Discord"
   logo="/img/customers-case-studies-logo/discord.svg" >}}
-
-The move also let the team consolidate the node pools that Qdrant deployments had been spread across. When ML Platform improves something, it applies Terraform and every cluster gets the change.
 
 The first migration was a deployment ML Platform owned itself: the one behind DERE, [Discord's Entity-Relationship Embeddings](https://discord.com/blog/learning-from-structure-discords-entity-relationship-embeddings), which represent users, servers, and games as vectors.
 
