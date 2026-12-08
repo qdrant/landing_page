@@ -32,8 +32,6 @@ immersive_nav:
     href: "#idea"
   - label: Explore
     href: "#explore"
-  - label: Data
-    href: "#data"
   - label: Filter
     href: "#search"
   - label: Boost
@@ -49,12 +47,11 @@ immersive_nav:
     lead="A shopper wants a writing desk they can pick up nearby. Enforce stock and pickup radius with a geo-indexed filter, then balance relevance, free returns, and distance with explainable score boosting, on real Wayfair WANDS and Amazon ESCI products."
     primary="Try the demo|#demo"
     secondary="Open the notebook|https://colab.research.google.com/github/qdrant/examples/blob/f4593907bc8a39c3c6b3d31db4556b71b1969b6f/ecommerce-search/ecommerce-search.ipynb"
-    note="About 60 minutes · Intermediate · Python, FastEmbed, Qdrant. Work through [Semantic Search 101](/documentation/tutorials-basics/search-beginners/) first if embeddings are new to you."
 >}}
 
 {{< island
     path="content/documentation/headless/ecommerce-search/hero-map"
-    width="100%" ratio="580 / 930"
+    width="100%" ratio="580 / 874"
 >}}
 ![A schematic map of Amsterdam with a shopper pin, a 15 kilometer pickup radius, and simulated pickup offers sized by score. Three steps show a plain similarity search, the geo filter that keeps only nearby in-stock offers, and the score boost that moves nearer offers up the top five.](/articles_data/ecommerce-search/hero-map.png)
 {{< /island >}}
@@ -121,33 +118,20 @@ A formula can only rescore the candidates the prefetch retrieved. A good offer o
     id="explore"
     eyebrow="Explore the data"
     title="Know the Shape of the Data Before You Filter It"
-    intro="A filter or a boost only makes sense once you know how big the data is, how it is spread, and what it cannot tell you. Start with the two datasets this tutorial uses, then come back to the map."
+    intro="A filter or a boost only makes sense once you know how big the data is and what it cannot tell you. Here are the two datasets this tutorial uses."
     glow=true
 >}}
 
-**Wayfair WANDS** has human relevance judgments, so we can check a ranking against them. Drill into the category tree below. The teal marks show where the 1,123 products judged for “writing desk” live, and the label bars show how unusual that query is.
-
 {{< island
-    path="content/documentation/headless/ecommerce-search/wands-shape"
-    width="100%" ratio="1110 / 828"
+    path="content/documentation/headless/ecommerce-search/data-shape"
+    width="100%" ratio="1110 / 645"
 >}}
-![The Wayfair WANDS dataset in numbers: 42,994 products, 480 queries, 233,448 judgments, a category drill-down, the Exact, Partial, and Irrelevant label balance, and how much of each field is missing.](/articles_data/ecommerce-search/wands-shape.png)
+![The two datasets side by side. Wayfair WANDS has 42,994 products, 480 queries, and 233,448 human judgments, with a category drill-down that marks the products judged for the writing desk query. Amazon ESCI has 80,243 products in a scatter colored by category group, with no relevance labels.](/articles_data/ecommerce-search/data-shape.png)
 {{< /island >}}
 
-Three constraints follow from these numbers. Judgments exist only for products that a query retrieved, so the tutorial scores one judged pool and not the whole catalog. A fifth of the products have no average rating, so a rating is not a safe boost signal here. About one product in seven has no description, which is why the embedding always includes the product name.
+WANDS has human judgments, so we can score a ranking against them, but only within one judged pool. ESCI is larger and has photos, prices, and popularity, but no labels, so it can show how filters and boosts move a ranking and not whether the new order is better. Neither dataset has locations, so the tutorial simulates them.
 
-**Amazon ESCI** is the second dataset. The tutorial uses one 152 MB slice of the [esci-products-embeddings bucket](https://huggingface.co/buckets/itsclelia/esci-products-embeddings): real fashion products with titles, brands, prices, ratings, stock flags, popularity, product photos, and precomputed vectors, but no relevance judgments. Hover a dot to see the product, then switch the tabs to see how price, rating, and popularity are spread.
-
-{{< island
-    path="content/documentation/headless/ecommerce-search/esci-shape"
-    width="100%" ratio="1110 / 1005"
->}}
-![The Amazon ESCI slice in numbers: 80,243 products, a scatter of 1,000 sampled products colored by category group, a price histogram on a log axis, and four constraints of the slice.](/articles_data/ecommerce-search/esci-shape.png)
-{{< /island >}}
-
-The distributions decide how you build a boost later. Price and popularity are skewed, so a raw value would let a few products dominate, and the boost has to be normalized and capped. Ratings cluster near the top, so they separate little. Without judgments, the ESCI part of the tutorial can show how filters and boosts move a ranking, but it cannot tell you whether the new order is better.
-
-{{< im kind="end-section" note="WANDS counts are computed from the public product, query, and label files. ESCI figures describe slice-000 of the bucket. The scatter is a two-component projection of 384-dimensional vectors that keeps about 13% of the variance. Photos load from Amazon's image CDN when you hover." >}}
+{{< im kind="end-section" note="WANDS counts come from the public product, query, and label files. ESCI figures describe slice-000 of the bucket, and the scatter keeps about 13% of the variance of its 384-dimensional vectors. Photos load from Amazon's image CDN when you hover." >}}
 
 {{< im kind="section"
     id="hyperbolic"
@@ -173,79 +157,6 @@ This is a layout of the real category tree, not a learned embedding. Research on
 {{< im kind="end-section" note="Layout and counts come from the WANDS category hierarchy, keeping categories with at least 60 products and four levels. Positions are computed, not learned." >}}
 
 {{< im kind="section"
-    id="data"
-    eyebrow="Data"
-    title="Real Products and Simulated Pickup Offers"
-    intro="[WANDS](https://github.com/wayfair/WANDS) contains 42,994 products, 480 search queries, and 233,448 human relevance judgments, released under the MIT license. The labels distinguish Exact, Partial, and Irrelevant query-product matches."
-    compact=true
->}}
-
-The notebook downloads the tab-separated files from a pinned WANDS commit and selects the 1,123 unique products judged for query 418, "writing desk." This keeps CPU embedding time manageable and gives every returned product a known relevance label for that query. It is a deliberately restricted, judged candidate pool, not an evaluation of retrieval across the full catalog.
-
-WANDS does not provide the pickup locations, stock, or return policies needed for this scenario. We add those fields deterministically as **simulated offer metadata**. They do not describe Wayfair's real stores, inventory, or policies. Each product has one simulated offer; a production catalog with several offers per product needs its own offer model and product deduplication.
-
-{{< im kind="cells" cols=3 >}}
-
-{{< im kind="cell" tag="Real" title="Name, Description, ID" >}}
-
-WANDS product text supplies the embedding. Some descriptions are empty, so the embedding always includes the product name.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Real" title="Relevance Label" >}}
-
-A human judgment for the selected query. Used only to inspect results, never as a scoring input.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Simulated" title="Pickup Location" >}}
-
-Coordinates for geographic filtering and scoring. A few offers deliberately have none.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Simulated" title="In Stock" >}}
-
-A Boolean flag used as a hard eligibility requirement.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Simulated" title="Free Returns" >}}
-
-A Boolean policy flag used as an optional score bonus.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Setup" title="Payload Indexes First" >}}
-
-The notebook creates payload indexes for the geographic and Boolean fields before ingestion.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="end-cells" >}}
-
-Semantic similarity does not establish stock or pickup availability. Keep those requirements in structured [payload](/documentation/manage-data/payload/) fields. Exact vector search over this small slice removes approximate retrieval as a source of variation; it does not demonstrate production indexing performance. The ESCI section later in this tutorial uses a larger catalog and the default approximate search.
-
-{{< im kind="end-section" >}}
-
-{{< im kind="section"
-    id="start"
-    eyebrow="Setup"
-    title="Start the Notebook"
-    intro="Open the [companion notebook](https://colab.research.google.com/github/qdrant/examples/blob/f4593907bc8a39c3c6b3d31db4556b71b1969b6f/ecommerce-search/ecommerce-search.ipynb) in a CPU runtime and run its setup cells in order. The code sections on this page follow the same sequence."
-    compact=true
-    sub=true
->}}
-
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qdrant/examples/blob/f4593907bc8a39c3c6b3d31db4556b71b1969b6f/ecommerce-search/ecommerce-search.ipynb)
-
-The notebook downloads the data, starts a real Qdrant server, generates embeddings, and displays the query results. It uses Qdrant 1.20.2, `qdrant-client` 1.20.0, FastEmbed 0.8.0, and a pinned revision of BGE small English v1.5. It verifies the server download's checksum and uses a dedicated temporary collection. You do not need a Qdrant account, API key, GPU, or Docker. Colab itself requires Google sign-in.
-
-Allow time for the first data, model, and server downloads. Steps 1 to 3 use WANDS and are the core of the lesson. Steps 4 and 5 use ESCI, add a 152 MB data download and a second small embedding model, and can be skipped on a first pass. The lesson duration is an estimate. When you finish, set `CLEAN_UP=True` in the cleanup cell to stop the server and remove its temporary files.
-
-{{< im kind="end-section" >}}
-
-{{< im kind="section"
     id="search"
     eyebrow="Step 1"
     title="Search, Then Require Stock and Nearby Pickup"
@@ -253,9 +164,9 @@ Allow time for the first data, model, and server downloads. Steps 1 to 3 use WAN
     compact=true
 >}}
 
-{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="baseline" >}}
+Follow along in the [companion notebook](https://colab.research.google.com/github/qdrant/examples/blob/f4593907bc8a39c3c6b3d31db4556b71b1969b6f/ecommerce-search/ecommerce-search.ipynb). It runs on a CPU, starts a local Qdrant server, and needs no account, GPU, or Docker. It selects the 1,123 WANDS products judged for query 418, "writing desk," embeds them with BGE small English v1.5, and adds simulated stock, pickup location, and free-returns fields. Steps 4 and 5 use ESCI, add a 152 MB download, and can be skipped on a first pass.
 
-Read the product names alongside their WANDS labels. Boosting cannot recover a suitable product that candidate retrieval misses. A cosine score is a similarity measure, not a confidence percentage, and the gaps between scores determine how much a bonus can reorder the list.
+The notebook first ranks every product by similarity alone. Boosting cannot recover a suitable product that candidate retrieval misses, so read the top results before adding any rules.
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="filter" >}}
 
@@ -290,9 +201,7 @@ Combine the three signals in one formula query:
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="combined" >}}
 
-The notebook displays similarity, distance, each contribution, and the final score for every result, and checks that its own reconstruction of the contributions agrees with Qdrant's score within numerical tolerance.
-
-{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="explanation" >}}
+The notebook also displays similarity, distance, each contribution, and the final score for every result, and checks that its own reconstruction of the contributions agrees with Qdrant's score within numerical tolerance.
 
 {{< island
     path="content/documentation/headless/ecommerce-search/score-lab"
@@ -397,11 +306,7 @@ Qdrant counters this by adding extra graph links for every indexed payload field
 
 The upload sends the stored ESCI vectors directly, and the final loop waits until the collection status is green. For tuning, `payload_m` controls how many extra links the index adds per payload field, and `full_scan_threshold` sets where the query planner switches from graph search to an exact check of the matching points. Refer to [Vector Index](/documentation/manage-data/indexing/#vector-index) for both.
 
-Now run the same eligibility filter as before, requiring stock and a 15 kilometer radius, with a free-text query.
-
-{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="esci-filter" >}}
-
-The same radius can match very different numbers of products. In our run, the in-stock products inside a circle around central Warsaw numbered 4,665 at 2 kilometers, 61,519 at 15 kilometers, and 71,904 at 60 kilometers, while a 15 kilometer circle around Krakow held none because no simulated offers are there. Qdrant's query planner estimates the match count from the payload index to choose a strategy, and you write the same filter either way.
+Then run the same eligibility filter as in Step 1 against this larger collection. The same radius can match very different numbers of products. In our run, the in-stock products inside a circle around central Warsaw numbered 4,665 at 2 kilometers, 61,519 at 15 kilometers, and 71,904 at 60 kilometers, while a 15 kilometer circle around Krakow held none because no simulated offers are there. Qdrant's query planner estimates the match count from the payload index to choose a strategy, and you write the same filter either way.
 
 The notebook also runs the filtered query once with the default HNSW search and once with `exact=True` under the identical filter. In our run, the top 10 overlapped in all 10 positions for the query "waterproof hiking jacket for men". This is one query on one slice, not a recall benchmark. If a delivery zone is not a circle, replace `geo_radius` with a `geo_polygon` or `geo_bounding_box` condition on the same indexed field.
 
