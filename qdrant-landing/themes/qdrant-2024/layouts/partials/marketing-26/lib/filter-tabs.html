@@ -1,0 +1,25 @@
+{{- /*
+  filter-tabs: a row of filter tabs, one chosen at a time, each with its count in mono and, for products, its dot: the
+  website's tab pill in a tray (the kit's FilterTabs, web/lib/product-filter.tsx). js/product-filter.js runs it inside
+  a <qd-product-filter>; the row stays hidden without the script, since then every item shows.
+
+  Params:
+    label     string  required, names the group for screen readers ("Filter by product")
+    name      string  required, the item attribute it filters on: items carry data-<name>
+    options   slice   required, maps of { id, label, title?, count, tone? }
+    value     string  required, the option chosen at first
+    countsBy  string  optional, another filter's name: the counts are of the items that filter's choice keeps (the
+                      changelog's product counts are for the chosen year); all items by default
+*/ -}}
+<div class="tab-list web-tray filter-tabs" role="group" aria-label="{{ .label }}" data-filter="{{ .name }}"
+  {{- with .countsBy }} data-counts-by="{{ . }}"{{ end }} hidden>
+  {{- range .options }}
+  <button class="tab filter-tabs__tab" type="button" data-value="{{ .id }}" aria-pressed="{{ eq (string .id) (string $.value) }}"
+    {{- with .title }} title="{{ . }}"{{ end }}>
+    {{- with .tone }}{{ partial "marketing-26/lib/product-dot.html" . }}{{ end -}}
+    {{- .label -}}
+    <span class="filter-tabs__count" data-count>{{ .count }}</span>
+  </button>
+  {{- end }}
+</div>
+{{- /* */ -}}

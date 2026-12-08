@@ -1,18 +1,20 @@
 {{- /*
-  partner-directory: partners by category, each with its name as a text logo, a line, and a link where the site has
+  partner-directory: partners by category, each with its logo and name, a line, and a link where the site has
   one. Kit: web/sections/partner-directory.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/partner-directory.
 
   Params:
     page     Page    required
     header   map     required { kicker?, title, description?, action? { label, href } (a secondary button) }
     groups   slice   required, the categories in the site's order: maps of
-                       { title, text, partners: [{ name, text, link? { label, href } }] }
+                       { title, text, partners: [{ name, text, logo? (its id in the kit's brand-logos.ts,
+                       "partners/aws"), link? { label, href } }] }
     layout   string  optional: "grouped" (default, each category a row: its title and line beside its cards) or
                      "grid" (every partner in one hairline grid, tagged with its category)
     surface  string  optional: "default" or "raised"
     id       string  optional, the section's id
 
-  A partner's logo is its name set as text until its logo file is exported; never redrawn.
+  A partner's logo comes from the kit's brand logo library, in one color above its name; a partner without a file
+  there shows only its name. Never redrawn.
 */ -}}
 {{- if not .header.title }}{{ errorf "marketing-26/partner-directory: header.title is required (page %s)" .page.File.Path }}{{ end -}}
 {{- if not .groups }}{{ errorf "marketing-26/partner-directory: groups is required (page %s)" .page.File.Path }}{{ end -}}
@@ -40,7 +42,7 @@
         </div>
         <ul class="partner-directory__cards">
           {{- range $group.partners }}
-          <li class="partner-directory__card web-plate">{{ partial "marketing-26/lib/partner-directory-partner.html" (dict "partner" .) }}</li>
+          <li class="partner-directory__card web-plate">{{ partial "marketing-26/lib/partner-directory-partner.html" (dict "partner" . "level" "h4") }}</li>
           {{- end }}
         </ul>
       </div>

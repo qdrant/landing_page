@@ -149,6 +149,15 @@
   font-family: var(--qd-font-family-mono);
   font-size: 0.9em;
 }
+/* A link in running text (lib/inline.html): always underlined, code inside it in the link's color. */
+.inline-link {
+  text-decoration-line: underline;
+  text-underline-offset: 4px;
+
+  & .inline-code {
+    color: inherit;
+  }
+}
 .inline-strong {
   color: var(--foreground);
   font-weight: var(--qd-font-weight-semibold);

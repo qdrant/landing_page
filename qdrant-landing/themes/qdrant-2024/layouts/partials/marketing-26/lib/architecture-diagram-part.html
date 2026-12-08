@@ -8,7 +8,7 @@
 */ -}}
 {{- if not .part.name }}{{ errorf "marketing-26/architecture-diagram: a part needs a name" }}{{ end -}}
 <div class="architecture-diagram__part web-plate">
-  {{- with .node }}<svg class="node web-hex web-hex-solid architecture-diagram__node" data-side="{{ . }}" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0.5 6.53,2.25 6.53,5.75 3.5,7.5 0.47,5.75 0.47,2.25" /></svg>{{ end }}
+  {{- with .node }}<svg class="node web-hex architecture-diagram__node" data-side="{{ . }}" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg>{{ end }}
   <span class="architecture-diagram__part-name">{{ .part.name }}</span>
   {{- with .part.detail }}<span class="architecture-diagram__part-detail">{{ . }}</span>{{ end }}
 </div>

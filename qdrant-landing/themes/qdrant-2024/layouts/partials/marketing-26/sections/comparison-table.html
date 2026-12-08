@@ -1,6 +1,9 @@
 {{- /*
   comparison-table: a comparison in a real table: hairline rows, the first column the label, values as checks,
-  dashes, or the site's own words. On phones the table scrolls sideways inside its own box; the page never does.
+  dashes, or the site's own words. On phones (below md; below lg for versus, whose cells all hold text), one column at a
+  time instead, picked in a row of tabs over the rows (the highlighted column first), each row its label beside that
+  column's value, and its button under them (<qd-tabs>, js/tabs.js; design lead, 2026-12-02); without JS every column
+  shows, one after the other. Nothing scrolls sideways.
   Kit: web/sections/comparison-table.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/comparison-table.
 
   Params:
@@ -31,11 +34,47 @@
           "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
           "kicker" .kicker "title" .title "description" .description "action" .action) }}
     {{- end }}
+    {{- /* Phones: one column at a time. */}}
+    {{- $base := printf "comparison-%s" (substr (md5 (jsonify (dict "c" $columns "t" .header.title))) 0 8) }}
+    {{- $picked := 0 }}
+    {{- range $i, $col := $columns }}{{ if and $col.highlight (eq $picked 0) }}{{ $picked = $i }}{{ end }}{{ end }}
+    {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "tabs") }}
+    {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "tab-row") }}
+    <qd-tabs class="comparison__phone">
+      <div class="tab-list web-tray comparison__phone-tabs" role="tablist" aria-label="Columns">
+        {{- range $i, $col := $columns }}
+        <button class="tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i $picked }}"{{ if ne $i $picked }} tabindex="-1"{{ end }}>{{ $col.label }}</button>
+        {{- end }}
+      </div>
+      {{- range $ci, $col := $columns }}
+      <div class="comparison__phone-panel" role="tabpanel" id="{{ $base }}-panel-{{ $ci }}" aria-labelledby="{{ $base }}-tab-{{ $ci }}">
+        <p class="heading-card comparison__phone-title">{{ $col.label }}</p>
+        {{- range $gi, $group := $.groups }}
+        <div class="comparison__phone-group">
+          {{- with $group.title }}<p class="text-xsmall comparison__phone-group-title">{{ . }}</p>{{ end }}
+          <dl class="comparison__phone-rows">
+            {{- range $group.rows }}
+            <div class="comparison__phone-row">
+              <dt class="text-small comparison__phone-label">{{ .label }}</dt>
+              <dd class="text-small">{{ partial "marketing-26/lib/comparison-cell.html" (index .values $ci) }}</dd>
+            </div>
+            {{- end }}
+          </dl>
+        </div>
+        {{- end }}
+        {{- with $.actions }}
+          {{- with index . $ci }}
+        <div class="comparison__phone-action">{{ partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" (cond (eq $col.highlight true) "primary" "secondary")) }}</div>
+          {{- end }}
+        {{- end }}
+      </div>
+      {{- end }}
+    </qd-tabs>
     <div class="comparison__scroll web-bleed">
       <table class="comparison__table">
         <thead class="comparison__head">
           <tr>
-            <th scope="col" class="comparison__row-header text-xsmall">{{ .rowHeader }}</th>
+            <th scope="col" class="comparison__row-header text-xsmall">{{ .rowHeader | default "" }}</th>
             {{- range $i, $col := $columns }}
             <th scope="col" class="comparison__column"{{ if $col.highlight }} data-highlight{{ end }}>
               <span class="comparison__column-label">
@@ -56,17 +95,8 @@
           <tr class="comparison__row">
             <th scope="row" class="comparison__label text-small">{{ .label }}</th>
             {{- range $ci, $col := $columns }}
-              {{- $v := index $values $ci }}
             <td class="comparison__cell text-small"{{ if $col.highlight }} data-highlight{{ end }}>
-              {{- if eq $v true -}}
-                {{ partial "marketing-26/icon.html" (dict "name" "check" "size" 16 "class" "comparison__check") }}<span class="visually-hidden">Included</span>
-              {{- else if or (eq $v false) (eq $v nil) -}}
-                {{ partial "marketing-26/icon.html" (dict "name" "minus" "size" 16 "class" "comparison__dash") }}<span class="visually-hidden">Not included</span>
-              {{- else if reflect.IsMap $v -}}
-                {{ $v.text }} <a class="web-link comparison__link" href="{{ $v.link.href }}"{{ (partial "marketing-26/lib/external-link.html" $v.link.href).attrs }}>{{ $v.link.label }}{{ (partial "marketing-26/lib/external-link.html" $v.link.href).note }}</a>
-              {{- else -}}
-                {{ $v }}
-              {{- end -}}
+              {{- partial "marketing-26/lib/comparison-cell.html" (index $values $ci) -}}
             </td>
             {{- end }}
           </tr>

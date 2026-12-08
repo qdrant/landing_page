@@ -1,6 +1,7 @@
 /* A code sample in a window frame (partials/marketing-26/components/code-panel.html), from the kit's
    web/lib/code-panel.tsx. The token colors are the kit's own web-tok-* classes (web.css), set by js/code.js. */
 .code-panel {
+  position: relative;
   inline-size: var(--code-panel-width, auto);
   max-inline-size: 100%;
   overflow: hidden;
@@ -39,13 +40,26 @@
 .code-panel__title {
   margin-inline-start: var(--qd-spacing-8);
 }
+/* The copy button: at the title bar's right, or in the code's top-right corner without a title, the code keeping
+   clear of it. */
+.code-panel__bar > .code-panel__copy {
+  margin: -6px -8px -6px auto;
+}
+.code-panel > .code-panel__copy {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--qd-spacing-8);
+  inset-inline-end: var(--qd-spacing-8);
+}
+.code-panel[data-untitled] pre {
+  padding-inline-end: var(--qd-spacing-48);
+}
 .code-panel__code {
   display: block;
 
   & pre {
     margin: 0;
     padding: 20px;
-    overflow-x: auto;
     background: none;
     color: var(--foreground);
     font-family: var(--qd-font-family-mono);

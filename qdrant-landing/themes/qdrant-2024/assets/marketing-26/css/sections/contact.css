@@ -21,7 +21,7 @@
 .contact__options {
   display: flex;
   flex-direction: column;
-  gap: var(--qd-spacing-8);
+  gap: var(--web-card-gap);
 }
 .contact__option {
   display: flex;

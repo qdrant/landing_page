@@ -1,0 +1,30 @@
+{{- /*
+  events-list-events: the events list's upcoming and past events, as given and from a section's pages (the events
+  list's `from`, partials/marketing-26/sections/events-list.html, which says how they're read and split). The HTML and
+  the Markdown both read the events from here.
+
+  Params: the events list's params { page, upcoming?, past?, from? }
+  Returns: { upcoming: slice, past: slice }
+*/ -}}
+{{- $upcoming := .upcoming | default slice -}}
+{{- $past := .past | default slice -}}
+{{- $page := .page -}}
+{{- with .from }}
+  {{- $section := site.GetPage (printf "/%s" (strings.TrimPrefix "/" .)) }}
+  {{- if not $section }}{{ errorf "marketing-26/events-list: from %q is not a section (page %s)" . $page.RelPermalink }}{{ end }}
+  {{- $today := now.Format "2006-01-02" }}
+  {{- $soon := slice }}
+  {{- $gone := slice }}
+  {{- range $section.RegularPages }}
+    {{- $p := .Params }}
+    {{- if not $p.start }}{{ errorf "marketing-26/events-list: event %s has no start" .File.Path }}{{ end }}
+    {{- $start := (time.AsTime $p.start).Format "2006-01-02" }}
+    {{- $last := cond (isset $p "end") ((time.AsTime $p.end).Format "2006-01-02") $start }}
+    {{- $e := dict "date" $start "type" $p.type "title" .Title "location" ($p.place | default "") "href" ($p.link | default "#") }}
+    {{- with .Description }}{{ $e = merge $e (dict "text" .) }}{{ end }}
+    {{- if ge $last $today }}{{ $soon = $soon | append $e }}{{ else }}{{ $gone = $gone | append $e }}{{ end }}
+  {{- end }}
+  {{- $upcoming = $upcoming | append (sort $soon "date" "asc") }}
+  {{- $past = $past | append (sort $gone "date" "desc") }}
+{{- end -}}
+{{- return (dict "upcoming" $upcoming "past" $past) -}}

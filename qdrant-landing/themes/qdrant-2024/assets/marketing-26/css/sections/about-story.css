@@ -75,6 +75,21 @@
     opacity: 0.6;
   }
 }
+/* A chapter's photo: the whole frame, cropped to it, over the dotted ground. */
+.about-story__image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+
+  &[data-focus="top"] {
+    object-position: top;
+  }
+  &[data-focus="bottom"] {
+    object-position: bottom;
+  }
+}
 .about-story__label {
   position: relative;
   display: flex;

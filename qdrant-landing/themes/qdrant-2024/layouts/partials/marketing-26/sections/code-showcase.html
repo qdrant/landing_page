@@ -40,7 +40,7 @@
           "kicker" .kicker "title" .title "description" .description "action" .action) }}
     {{- end }}
     <div class="code-showcase__tray web-tray"{{ if .result }} data-result{{ end }}>
-      <qd-tabs class="code-showcase__code web-plate">
+      <qd-tabs class="code-showcase__code web-plate" data-copy-root>
         <div class="tab-bar code-showcase__bar">
           <div class="code-showcase__tabs" role="tablist" aria-label="Language">
             {{- range $i, $tab := .tabs }}
@@ -50,6 +50,8 @@
           {{- with $first.file }}
           <span class="code-showcase__file" data-tabs-title>{{ . }}</span>
           {{- end }}
+          {{- /* Copies the open tab's code, at the bar's right, outside the tabs so it stays in view. */}}
+          {{ partial "marketing-26/components/copy-button.html" (dict "page" $page) }}
         </div>
         {{- range $i, $tab := .tabs }}
           {{- if not $tab.code }}{{ errorf "marketing-26/code-showcase: tab %q has no code (page %s)" $tab.label $page.RelPermalink }}{{ end }}
@@ -58,7 +60,7 @@
           {{- if ne $lang "text" }}{{ partial "marketing-26/require-js.html" (dict "page" $page "name" "code") }}{{ end }}
         <div class="code-showcase__panel" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}"{{ with $tab.file }} data-title="{{ . }}"{{ end }}>
           <p class="code-showcase__panel-label">{{ $tab.label }}{{ with $tab.file }} · {{ . }}{{ end }}</p>
-          <qd-code class="code-showcase__source" language="{{ $lang }}"><pre><code>{{ strings.TrimSpace $tab.code }}</code></pre></qd-code>
+          <qd-code class="code-showcase__source" language="{{ $lang }}"><pre class="web-code"><code>{{ partial "marketing-26/lib/code-lines.html" (strings.TrimSpace $tab.code) }}</code></pre></qd-code>
         </div>
         {{- end }}
       </qd-tabs>
@@ -67,7 +69,7 @@
         {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "code") }}
       <figure class="code-showcase__result web-plate">
         <figcaption class="code-showcase__caption">Response</figcaption>
-        <qd-code class="code-showcase__source" language="json"><pre><code>{{ strings.TrimSpace .code }}</code></pre></qd-code>
+        <qd-code class="code-showcase__source" language="json"><pre class="web-code"><code>{{ partial "marketing-26/lib/code-lines.html" (strings.TrimSpace .code) }}</code></pre></qd-code>
         {{- with .label }}
         <p class="code-showcase__note">{{ . }}</p>
         {{- end }}

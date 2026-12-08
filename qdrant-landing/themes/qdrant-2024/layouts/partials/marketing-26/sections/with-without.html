@@ -1,6 +1,6 @@
 {{- /*
   with-without: when to use a product and when not to: two lists side by side on plates, checks in teal tiles and
-  x marks in orange tiles, so a reader can rule themselves in or out. Kit: web/sections/with-without.tsx, spec at
+  x marks in the error color, red (design lead, 2026-12-02; orange before), both 14px icons on 24px tiles, so a reader can rule themselves in or out. Kit: web/sections/with-without.tsx, spec at
   https://qdrant-brand-studio.netlify.app/web/docs/with-without. Both lists come from the product page, word for word.
 
   Params:
@@ -34,7 +34,7 @@
         <ul class="with-without__list" aria-label="{{ $column.title }}">
           {{- range $column.items }}
           <li class="with-without__item">
-            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" (cond (eq $kind "use") "check" "x") "tone" (cond (eq $kind "use") "teal" "orange") "size" "sm") }}
+            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" (cond (eq $kind "use") "check" "x") "tone" (cond (eq $kind "use") "teal" "error") "size" "xs") }}
             <div class="with-without__text">
               <h4 class="heading-item">{{ .title }}</h4>
               <p class="text-small">{{ .text }}</p>

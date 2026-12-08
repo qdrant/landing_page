@@ -89,7 +89,6 @@
   min-inline-size: 0;
   margin: 0;
   padding-block-start: var(--qd-spacing-4);
-  overflow-x: auto;
   background: none;
   color: var(--foreground);
   font-family: var(--qd-font-family-mono);
@@ -99,15 +98,6 @@
 .install-command__copy {
   flex-shrink: 0;
 }
-/* The check replaces the copy icon for two seconds after a copy (data-copied, js/copy-snippet.js). */
-.install-command__icon-done,
-.install-command__line[data-copied] .install-command__icon-copy {
-  display: none;
-}
-.install-command__line[data-copied] .install-command__icon-done {
-  display: block;
-}
-
 /* What runs once it's up: labels and values in two columns from sm. */
 .install-command__output {
   display: flex;

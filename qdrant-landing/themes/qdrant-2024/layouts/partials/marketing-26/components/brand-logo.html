@@ -1,0 +1,32 @@
+{{- /*
+  brand-logo: a partner's, an integration's, or an investor's logo (the kit's BrandLogo, web/lib/brand-logo.tsx), by
+  its id in the kit's web/content/brand-logos.ts ("partners/aman", "integrations/n8n"), in one color: the current text
+  color, so it follows the theme. CSS paints the file's shapes through a mask, as the customer logos, so the file stays
+  as its company published it. Logos share an optical size, not a height: each gets about the same area, so a wide
+  wordmark is shorter than a square mark. Renders nothing for an id the kit has no logo for, so a caller shows the
+  name instead (lib/brand-logos.html says which ids exist).
+
+  Params:
+    id          string  required
+    area        number  optional, the area in px² every logo gets (with max); without it, 28px tall
+    max         number  optional, the tallest it gets, in px (14px is the least)
+    decorative  bool    optional: the company's name is set right beside it, so a screen reader hears it once
+    class       string  optional, extra classes (a max width, a color)
+
+  Example:
+    {{ partial "marketing-26/components/brand-logo.html" (dict "id" "partners/aws" "area" 2000 "max" 40) }}
+*/ -}}
+{{- $logos := partialCached "marketing-26/lib/brand-logos.html" . "brand-logos" -}}
+{{- with index $logos (.id | default "") }}
+  {{- $file := resources.Get (printf "brand-kit/web/assets/logos/%s.svg" $.id) -}}
+  {{- if not $file }}{{ errorf "marketing-26/brand-logo: the kit lists %q but has no file for it" $.id }}{{ end -}}
+  {{- $file = $file | fingerprint "sha512" -}}
+  {{- $height := "28px" -}}
+  {{- if $.area }}
+    {{- $ratio := div .width .height -}}
+    {{- $px := math.Round (math.Sqrt (div (float $.area) $ratio)) -}}
+    {{- $height = printf "%dpx" (int (math.Min (float ($.max | default 40)) (math.Max 14 $px))) -}}
+  {{- end -}}
+  {{- $style := printf "--brand-logo: url(%s); --brand-logo-ratio: %v / %v; --brand-logo-height: %s" $file.RelPermalink .width .height $height -}}
+<span class="brand-logo{{ with $.class }} {{ . }}{{ end }}"{{ if $.decorative }} aria-hidden="true"{{ else }} role="img" aria-label="{{ .name }}"{{ end }} style="{{ $style | safeCSS }}"></span>
+{{- end -}}

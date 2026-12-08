@@ -7,11 +7,18 @@
   Not wired, as the kit's: it submits nowhere (method "dialog" outside a dialog does nothing, and the browser still
   checks required fields). A page connects it to the site's HubSpot form when it moves to its real URL.
 
+  A choice among options sits in a fieldset named by its label: one (radio) as the website's tab pills in a tray that
+  wraps, none chosen at first, so the form never sends an answer nobody picked (a required one is checked by the
+  browser); any (choices) as checkboxes, two columns from sm. A required group of checkboxes, which the browser can't
+  check, is checked on submit (js/site-form.js): with none ticked, it says "Choose at least one." and takes the focus.
+
   Params:
     id    string  required, unique on the page: the fields' ids start with it
+    page  Page    required for a form with a required "choices" field (it loads js/site-form.js)
     form  map     required { title?, fields, submit, note? }; fields are maps of
-                    { name, label, type ("text", "email", "url", "textarea", "select", or "checkbox"), required?,
-                      placeholder?, options? (select), half? (half the row from sm) }
+                    { name, label, type ("text", "email", "url", "textarea", "select", "checkbox", "radio", or
+                      "choices"), required?, placeholder?, options? (select, radio, choices), half? (half the row
+                      from sm) }
 
   Example:
     {{ partial "marketing-26/components/site-form.html" (dict "id" "waitlist" "form" .form) }}
@@ -20,13 +27,44 @@
 {{- if not .form.fields }}{{ errorf "marketing-26/site-form: form.fields is required (%s)" .id }}{{ end -}}
 {{- if not .form.submit }}{{ errorf "marketing-26/site-form: form.submit is required (%s)" .id }}{{ end -}}
 {{- $id := .id -}}
+{{- range .form.fields }}
+  {{- if and (eq .type "choices") .required }}
+    {{- if not $.page }}{{ errorf "marketing-26/site-form: %s has a required choices field, which needs page" $id }}{{ end }}
+    {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "site-form") }}
+  {{- end }}
+{{- end -}}
 <form class="site-form web-plate" method="dialog" id="{{ $id }}-form"{{ with .form.title }} aria-labelledby="{{ $id }}-form-title"{{ end }}>
   {{- with .form.title }}<h3 class="heading-card" id="{{ $id }}-form-title">{{ . }}</h3>{{ end }}
   <div class="site-form__fields">
     {{- range .form.fields }}
       {{- $fid := printf "%s-%s" $id .name }}
-      {{- if not (in (slice "text" "email" "url" "textarea" "select" "checkbox") .type) }}{{ errorf "marketing-26/site-form: field %q has type %q" .name .type }}{{ end }}
-      {{- if eq .type "checkbox" }}
+      {{- if not (in (slice "text" "email" "url" "textarea" "select" "checkbox" "radio" "choices") .type) }}{{ errorf "marketing-26/site-form: field %q has type %q" .name .type }}{{ end }}
+      {{- if in (slice "radio" "choices") .type }}
+    <fieldset class="site-form__field site-form__group" data-group="{{ .name }}"{{ if and (eq .type "choices") .required }} data-required{{ end }}>
+      <legend class="site-form__label">{{ .label }}{{ if .required }}<span class="site-form__required" aria-hidden="true">*</span>{{ end }}</legend>
+        {{- $f := . }}
+        {{- if eq .type "radio" }}
+      <div class="tab-list web-tray site-form__pills" data-wrap>
+          {{- range $i, $o := .options }}
+        <label class="tab site-form__pill"><input class="visually-hidden" type="radio" name="{{ $f.name }}" value="{{ $o }}"{{ if $f.required }} required{{ end }}>{{ $o }}</label>
+          {{- end }}
+      </div>
+        {{- else }}
+      <div class="site-form__choices">
+          {{- range $i, $o := .options }}
+        <div class="site-form__field" data-orientation="horizontal">
+          <span class="site-form__check">
+            <input type="checkbox" id="{{ $fid }}-{{ $i }}" name="{{ $f.name }}" value="{{ $o }}">
+            {{ partial "marketing-26/icon.html" (dict "name" "check" "size" 14) }}
+          </span>
+          <label class="site-form__check-label text-small" for="{{ $fid }}-{{ $i }}">{{ $o }}</label>
+        </div>
+          {{- end }}
+      </div>
+      <p class="site-form__error" id="{{ $fid }}-error" hidden>Choose at least one.</p>
+        {{- end }}
+    </fieldset>
+      {{- else if eq .type "checkbox" }}
     <div class="site-form__field" data-orientation="horizontal">
       <span class="site-form__check">
         <input type="checkbox" id="{{ $fid }}" name="{{ .name }}"{{ if .required }} required{{ end }}>

@@ -1,0 +1,12 @@
+{{- /*
+  product-tag: a product's tag on a changelog entry or a roadmap card, its dot in its tone and its name (the kit's
+  ProductTag, web/lib/product-filter.tsx). The dot is the product's tone (css/components/product-filter.css), never
+  amaranth.
+
+  Params: { product: { id, label, title?, tone } }
+*/ -}}
+<span class="product-tag">
+  {{- partial "marketing-26/lib/product-dot.html" .product.tone -}}
+  {{- .product.label -}}
+</span>
+{{- /* */ -}}

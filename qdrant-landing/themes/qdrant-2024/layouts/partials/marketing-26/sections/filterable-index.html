@@ -87,6 +87,7 @@
         </label>
         <div class="filterable-index__summary">
           <p class="text-small" aria-live="polite"><span class="filterable-index__count" data-count>{{ len $items }}</span> {{ .countLabel | default "results" }}</p>
+          {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "tab-row") }}
           <div class="tab-list web-tray filterable-index__views" role="group" aria-label="View">
             <button class="tab filterable-index__view" type="button" aria-pressed="true" aria-label="Grid" data-view="grid">
               {{- partial "marketing-26/icon.html" (dict "name" "layout-grid" "size" 16) }}</button>

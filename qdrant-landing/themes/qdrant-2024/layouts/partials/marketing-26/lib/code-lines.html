@@ -1,0 +1,35 @@
+{{- /*
+  code-lines: code as one span per line, for inside a <pre class="web-code"> (the kit's Code in `block` mode,
+  web/lib/code.tsx). A long line wraps instead of scrolling sideways, and its wrapped part hangs two characters in from
+  where the line's text starts: --indent is the line's indent in columns (a tab reaching the next stop of 4, as
+  .web-code's tab-size) plus 2. The indent and the first character stay together (web-code-lead), so a line never
+  wraps right after its indent. An empty line holds its line break, so copying the code by hand keeps it.
+
+  js/code.js colors the same lines by the kit's tokenizer; without it, this is the plain text.
+
+  Params: the code (string)
+  Returns: HTML
+
+  Example:
+    <pre class="web-code"><code>{{ partial "marketing-26/lib/code-lines.html" $code }}</code></pre>
+*/ -}}
+{{- $lines := split (strings.TrimRight "\n" (string .)) "\n" -}}
+{{- $out := slice -}}
+{{- range $lines }}
+  {{- $lead := index (findRE `^[ \t]*` .) 0 | default "" -}}
+  {{- $columns := 0 -}}
+  {{- range split $lead "" }}
+    {{- if eq . "\t" }}{{ $columns = add $columns (sub 4 (mod $columns 4)) }}{{ else }}{{ $columns = add $columns 1 }}{{ end -}}
+  {{- end -}}
+  {{- $body := "" -}}
+  {{- if eq . "" }}
+    {{- $body = "\n" -}}
+  {{- else if $lead }}
+    {{- $n := add (len $lead) 1 -}}
+    {{- $body = printf `<span class="web-code-lead">%s</span>%s` (htmlEscape (substr . 0 $n)) (htmlEscape (substr . $n)) -}}
+  {{- else }}
+    {{- $body = htmlEscape . -}}
+  {{- end -}}
+  {{- $out = $out | append (printf `<span class="web-code-line" style="--indent: %d">%s</span>` (add $columns 2) $body) -}}
+{{- end -}}
+{{- return (delimit $out "" | safeHTML) -}}

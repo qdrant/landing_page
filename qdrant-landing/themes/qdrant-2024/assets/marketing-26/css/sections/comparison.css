@@ -10,9 +10,79 @@
   }
 }
 /* The table scrolls sideways inside its own box on phones; its lines reach the rails. */
+/* Phones: one column at a time (below md; below lg for versus), the table from there. */
+.comparison__phone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+
+  @media (width >= 768px) {
+    .comparison:not([data-layout="versus"]) & {
+      display: none;
+    }
+  }
+  @media (width >= 1024px) {
+    display: none;
+  }
+}
+.comparison__phone-tabs {
+  align-self: flex-start;
+}
+.comparison__phone-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+
+  &[hidden] {
+    display: none;
+  }
+}
+/* Without the script every column shows under its name; with it, the tabs name the column. */
+qd-tabs[data-enhanced] .comparison__phone-title {
+  display: none;
+}
+.comparison__phone-group-title {
+  padding-block-end: var(--qd-spacing-8);
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.comparison__phone-rows {
+  margin: 0;
+  border-block-start: 1px solid var(--web-line);
+}
+.comparison__phone-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--qd-spacing-16);
+  padding-block: var(--qd-spacing-12);
+  border-block-end: 1px solid var(--web-line);
+
+  & dd {
+    margin: 0;
+    max-inline-size: none;
+  }
+}
+.comparison__phone-label {
+  max-inline-size: none;
+  color: var(--foreground);
+}
+.comparison__phone-action {
+  display: flex;
+}
 .comparison__scroll {
+  display: none;
   overflow-x: auto;
   border-block: 1px solid var(--web-line);
+
+  @media (width >= 768px) {
+    .comparison:not([data-layout="versus"]) & {
+      display: block;
+    }
+  }
+  @media (width >= 1024px) {
+    display: block;
+  }
 
   [data-layout="plans"] & {
     @media (width >= 1024px) {

@@ -70,15 +70,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* The check replaces the copy icon for two seconds after a copy. */
-.copy-snippet__icon-done,
-.copy-snippet[data-copied] .copy-snippet__icon-copy {
-  display: none;
-}
-.copy-snippet[data-copied] .copy-snippet__icon-done {
-  display: block;
-}
-
 /* The tokenizer's wrapper (js/code.js) adds no box, so the text truncates as it does without it. */
 .copy-snippet__code {
   display: contents;

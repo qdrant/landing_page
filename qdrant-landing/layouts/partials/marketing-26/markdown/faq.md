@@ -6,6 +6,11 @@
 {{ with .answer }}
 {{ . }}
 {{ end }}
+{{- with .list }}
+{{ range . }}
+- {{ . }}
+{{- end }}
+{{ end }}
 {{ end }}
 {{- range .categories }}
 ### {{ .label }}
@@ -13,6 +18,11 @@
 #### {{ .question }}
 {{ with .answer }}
 {{ . }}
+{{ end }}
+{{- with .list }}
+{{ range . }}
+- {{ . }}
+{{- end }}
 {{ end }}
 {{ end }}
 {{- end }}

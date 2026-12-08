@@ -11,8 +11,9 @@
     contentsTitle  string  optional, the contents' title ("Contents" by default)
     contentsDepth  int     optional: 3 (default, sections and subsections) or 2 (sections only)
     blocks         slice   optional, the text as the kit's ProseBlocks: maps of { type: "h2" | "h3", id, text },
-                           { type: "p", text }, { type: "list", items, ordered? }; text may mark `code` and **bold**
-                           (lib/inline.html). Without blocks, the page's own content is the text, its h2 and h3 the
+                           { type: "p", text, lines? }, { type: "list", items, ordered? }; text may mark `code`,
+                           **bold**, and [links](href) (lib/inline.html). A line break in text reads as a space,
+                           except in a p with lines: true (an address), where each one is a line break. Without blocks, the page's own content is the text, its h2 and h3 the
                            contents
     surface        string  optional: "default" or "raised"
     id             string  optional, the section's id
@@ -36,7 +37,13 @@
       {{- if or (eq .type "h2") (eq $depth 3) }}{{ $entries = $entries | append (dict "id" .id "label" .text "level" (strings.TrimPrefix "h" .type)) }}{{ end }}
       {{- $html = printf `%s<%s id="%s">%s</%s>` $html .type (htmlEscape .id) (partial "marketing-26/lib/inline.html" .text) .type }}
     {{- else if eq .type "p" }}
-      {{- $html = printf `%s<p>%s</p>` $html (partial "marketing-26/lib/inline.html" .text) }}
+      {{- $text := "" }}
+      {{- if .lines }}
+        {{- range $l, $line := split .text "\n" }}{{ $text = printf `%s%s%s` $text (cond (gt $l 0) "<br>" "") (partial "marketing-26/lib/inline.html" $line) }}{{ end }}
+      {{- else }}
+        {{- $text = partial "marketing-26/lib/inline.html" (replace .text "\n" " ") }}
+      {{- end }}
+      {{- $html = printf `%s<p>%s</p>` $html $text }}
     {{- else if eq .type "list" }}
       {{- $tag := cond (eq .ordered true) "ol" "ul" }}
       {{- $items := "" }}

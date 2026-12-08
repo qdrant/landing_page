@@ -29,14 +29,14 @@
 {{- $formId := .id | default (urlize .header.title) -}}
 {{- $benefits := .benefits | default slice -}}
 {{- $headingOnly := not (or $benefits .benefitsTitle .benefitsDescription .aside) -}}
-{{- $toneList := slice "indigo" "teal" "blue" "purple" "cyan" "green" "orange" "pink" -}}
+{{- $toneList := slice "indigo" "teal" "blue" "purple" "green" "orange" "pink" -}}
 {{- $header := partial "marketing-26/components/section-header.html" (dict "id" $titleId "align" "left" "layout" "stacked"
       "kicker" .header.kicker "title" .header.title "description" .header.description) -}}
 {{- $form := "" -}}
 {{- with .hubspot }}
   {{- $form = printf `<div class="site-form web-plate">%s</div>` (partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $formId) "region" .region "portalId" .portalId "formId" .formId "submit" $.form.submit "look" "site-form")) | safeHTML -}}
 {{- else }}
-  {{- $form = partial "marketing-26/components/site-form.html" (dict "id" $formId "form" .form) -}}
+  {{- $form = partial "marketing-26/components/site-form.html" (dict "id" $formId "page" .page "form" .form) -}}
 {{- end -}}
 
 <section class="signup-form section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
@@ -64,7 +64,7 @@
             {{- with $b.icon }}{{ partial "marketing-26/components/icon-tile.html" (dict "icon" . "tone" (index $toneList (mod $i (len $toneList)))) }}{{ end }}
             <div class="signup-form__benefit-text">
               <h4 class="heading-card signup-form__benefit-title">{{ $b.title }}</h4>
-              {{- with $b.text }}<p class="text-small">{{ . }}</p>{{ end }}
+              {{- with $b.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
             </div>
           </li>
           {{- end }}
@@ -76,7 +76,7 @@
             <span class="signup-form__number" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
             <div class="signup-form__benefit-text">
               <h4 class="heading-card signup-form__benefit-title">{{ $b.title }}</h4>
-              {{- with $b.text }}<p class="text-small">{{ . }}</p>{{ end }}
+              {{- with $b.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
             </div>
           </li>
           {{- end }}

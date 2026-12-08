@@ -104,13 +104,15 @@
   font-family: var(--qd-font-family-mono);
   text-transform: uppercase;
 }
-.partner-directory__wordmark {
+/* The logo, in one color at an even optical size in a 40px row, above the name. */
+.partner-directory__logo-row {
+  display: flex;
+  align-items: center;
+  block-size: 40px;
+}
+.partner-directory__logo {
+  --brand-logo-max-width: 11rem;
   color: var(--foreground);
-  font-family: var(--qd-font-family-display);
-  font-size: var(--qd-font-size-20);
-  font-weight: var(--qd-font-weight-medium);
-  line-height: 1.75rem; /* the kit's text-xl sets it */
-  letter-spacing: -0.025em;
 }
 .partner-directory__text {
   flex: 1;

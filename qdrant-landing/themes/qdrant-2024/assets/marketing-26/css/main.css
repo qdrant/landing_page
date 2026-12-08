@@ -53,8 +53,10 @@
 @import "./components/feature.css" layer(components);
 @import "./components/customer-logo.css" layer(components);
 @import "./components/copy-snippet.css" layer(components);
+@import "./components/copy-button.css" layer(components);
 @import "./components/code-panel.css" layer(components);
 @import "./components/tabs.css" layer(components);
+@import "./components/product-filter.css" layer(components);
 @import "./components/code-tabs.css" layer(components);
 @import "./components/avatar.css" layer(components);
 @import "./components/post-card.css" layer(components);
@@ -114,6 +116,7 @@
 @import "./sections/events-list.css" layer(sections);
 @import "./sections/legal.css" layer(sections);
 @import "./sections/changelog.css" layer(sections);
+@import "./sections/roadmap.css" layer(sections);
 @import "./sections/team-grid.css" layer(sections);
 @import "./sections/profile-grid.css" layer(sections);
 @import "./sections/partner-directory.css" layer(sections);

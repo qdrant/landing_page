@@ -43,14 +43,21 @@
   overflow: hidden;
   border-radius: var(--radius-xl);
 }
+/* The tabs scroll on their own when they don't fit; the file name and the copy button sit outside them. */
+.code-showcase__bar {
+  overflow: visible;
+}
 .code-showcase__tabs {
   display: flex;
+  flex: 1;
+  align-items: center;
   gap: var(--qd-spacing-4);
+  min-inline-size: 0;
+  overflow-x: auto;
 }
 .code-showcase__file {
   flex-shrink: 0;
-  margin-inline-start: auto;
-  padding-inline-end: var(--qd-spacing-8);
+  padding-inline-end: var(--qd-spacing-4);
   color: var(--muted-foreground);
   font-family: var(--qd-font-family-mono);
   font-size: var(--qd-font-size-12);
@@ -84,8 +91,7 @@
   & pre {
     margin: 0;
     padding: 20px;
-    overflow-x: auto;
-    background: none;
+      background: none;
     color: var(--foreground);
     font-family: var(--qd-font-family-mono);
     font-size: var(--qd-font-size-13);

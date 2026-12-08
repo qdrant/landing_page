@@ -1,0 +1,37 @@
+{{- /*
+  copy-button: the website's copy button (the kit's CopyButton, web/lib/copy-button.tsx): every piece of code a
+  visitor might run or paste has one, a quiet icon button that copies the text exactly and shows a check for two
+  seconds; when the browser has no clipboard or refuses it, an x in the error color for two seconds, its title
+  saying to select the code. A polite live region says "Copied" or "Couldn't copy" (js/copy-button.js).
+
+  It copies `text` when given; else the code shown in the nearest [data-copy-root] around it: the first <pre> that
+  is visible (the open tab's, in a panel with tabs), line breaks kept.
+
+  Params:
+    page   Page    required
+    text   string  optional, what it copies
+    label  string  optional, what a screen reader hears ("Copy code" by default)
+    title  string  optional, the button's tooltip (a prompt for agents shows its text)
+    attrs  map     optional, extra attributes for the button, for example the analytics' data-metric-loc
+    class  string  optional, extra classes for placement
+
+  Example:
+    <figure class="code-panel" data-copy-root>
+      <figcaption>... {{ partial "marketing-26/components/copy-button.html" (dict "page" .page) }}</figcaption>
+      <pre class="web-code">...</pre>
+    </figure>
+
+  Never inside a partialCached partial: it calls require-js.
+*/ -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "copy-button") -}}
+<qd-copy-button class="copy-button{{ with .class }} {{ . }}{{ end }}"{{ with .text }} data-text="{{ . }}"{{ end }}>
+  <button class="button" data-variant="ghost" data-size="icon-sm" type="button" aria-label="{{ .label | default "Copy code" }}"
+    {{- with .title }} title="{{ . }}"{{ end }}
+    {{- range $k, $v := .attrs }} {{ printf "%s=%q" $k (string $v) | safeHTMLAttr }}{{ end }}>
+    {{- partial "marketing-26/icon.html" (dict "name" "copy" "size" 16 "class" "copy-button__icon copy-button__icon--idle") -}}
+    {{- partial "marketing-26/icon.html" (dict "name" "check" "size" 16 "class" "copy-button__icon copy-button__icon--copied") -}}
+    {{- partial "marketing-26/icon.html" (dict "name" "x" "size" 16 "class" "copy-button__icon copy-button__icon--failed") -}}
+  </button>
+  <span class="visually-hidden" aria-live="polite"></span>
+</qd-copy-button>
+{{- /* */ -}}

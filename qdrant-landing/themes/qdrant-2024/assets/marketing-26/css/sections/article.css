@@ -61,9 +61,9 @@
   flex-direction: column;
   gap: var(--qd-spacing-40);
   min-inline-size: 0;
-  /* A post reads at 18px in a 640px column, under 80 characters a line, and its text fills the column like its code
+  /* A post reads at 18px in a 600px column, 66 characters a line on average and 76 at most, and its text fills the column like its code
      and figures instead of stopping at the reading measure (the kit, 2026-12-03). */
-  max-inline-size: 640px;
+  max-inline-size: 600px;
   --web-measure: none;
 }
 .article__aside {
@@ -314,6 +314,7 @@
    title, 13px mono. The kit's tokenizer colors it through web-tok-* (web.css); for other languages, Hugo's highlighter
    classes map onto the same roles. */
 .code-block {
+  position: relative;
   margin-block: var(--qd-spacing-8);
   overflow: hidden;
   border-radius: var(--radius-xl);
@@ -330,6 +331,24 @@
   font-family: var(--qd-font-family-mono);
   font-size: var(--qd-font-size-12);
   line-height: 1rem;
+}
+/* The copy button: at the title bar's right, or in the code's top-right corner without a title bar, the code keeping
+   clear of it. In a joined group, the bar's one button copies the open tab, so the blocks' own stay hidden. */
+.code-block__title > .code-block__copy,
+.code-group__bar > .code-block__copy {
+  margin: -6px -8px -6px auto;
+}
+.code-block > .code-block__copy {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--qd-spacing-8);
+  inset-inline-end: var(--qd-spacing-8);
+}
+.code-block[data-untitled] > .code-block__code pre {
+  padding-inline-end: var(--qd-spacing-48);
+}
+.code-group__panel .code-block__copy {
+  display: none;
 }
 /* The language's name (lib/code-language.html), in Mona Sans like the tab it becomes. */
 .code-block__lang {
@@ -349,6 +368,17 @@
    inside as its panels, without plates or title bars of their own (a fence's file title stays). */
 .code-group {
   display: block; /* a custom element is inline by default, which leaves the plate's ground and border unpainted */
+}
+.code-group__bar {
+  overflow: visible;
+}
+.code-group__tabs {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+  min-inline-size: 0;
+  overflow-x: auto;
 }
 .code-group__panel {
   margin: 0;
@@ -399,13 +429,11 @@
   & pre {
     margin: 0;
     padding: 20px;
-    overflow-x: auto;
     background: none;
     color: var(--foreground);
     font-family: var(--qd-font-family-mono);
     font-size: var(--qd-font-size-13);
     line-height: 1.625;
-    overflow-wrap: normal;
   }
 }
 .code-block__code--chroma {
@@ -415,7 +443,6 @@
   & :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss) { color: var(--web-code-string); }
   & :is(.m, .mi, .mf, .mh, .mo, .mb, .il) { color: var(--web-code-number); }
   & .kc { color: var(--web-code-constant); }
-  & :is(.nt, .na, .nv, .nl) { color: var(--web-code-property); }
   & :is(.c, .c1, .cm, .cs, .ch, .cp) { color: var(--muted-foreground); }
 }
 

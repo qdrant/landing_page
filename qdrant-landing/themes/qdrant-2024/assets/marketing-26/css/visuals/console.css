@@ -31,7 +31,7 @@
   --console-success-dot: var(--qd-color-teal-500);
   --console-success-icon: var(--qd-color-teal-400);
   --console-stat: var(--qd-color-blue-400);
-  --console-hybrid: var(--qd-color-cyan-400);
+  --console-hybrid: var(--qd-color-blue-400);
   --console-info-fill: var(--qd-color-blue-950);
   --console-info-icon: var(--qd-color-blue-400);
   --console-info-text: var(--qd-color-blue-200);
@@ -51,7 +51,7 @@
   --console-success-dot: var(--qd-color-teal-600);
   --console-success-icon: var(--qd-color-teal-600);
   --console-stat: var(--qd-color-blue-600);
-  --console-hybrid: var(--qd-color-cyan-600);
+  --console-hybrid: var(--qd-color-blue-600);
   --console-info-fill: var(--qd-color-blue-50);
   --console-info-icon: var(--qd-color-blue-600);
   --console-info-text: var(--qd-color-blue-800);

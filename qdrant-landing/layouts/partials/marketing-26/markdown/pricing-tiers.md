@@ -13,11 +13,13 @@
 {{- end }}
 {{ end }}
 {{- $many := gt (len .groups) 1 -}}
+{{- /* Without a header, the groups (or the tiers) are the section's top headings, one level under the page's H1. */ -}}
+{{- $h := cond (isset . "header") "###" "##" -}}
 {{ range .groups }}
-{{ if $many }}### {{ .label }}
+{{ if $many }}{{ $h }} {{ .label }}
 {{ end }}
 {{- range .tiers }}
-{{ if $many }}####{{ else }}###{{ end }} {{ .name }}
+{{ if $many }}{{ $h }}#{{ else }}{{ $h }}{{ end }} {{ .name }}
 {{ with .price }}
 **{{ . }}**
 {{ end }}

@@ -150,7 +150,7 @@ sections:
     href: "/documentation/cloud-account-setup/user-management/"
   appearance: index
   marker: icon
-  tones: cyan
+  tones: blue
 - section: feature-grid
   id: qdrant-cloud-capabilities-tab-4
   header:

@@ -4,18 +4,28 @@
   the same list (`name`).
 
   Params:
-    items  slice   required, maps of { question, answer? (Markdown) }
+    items  slice   required, maps of { question, answer? (Markdown), list? (points under the answer, or in its place;
+                   each may mark `code`, **bold**, and [links](href)) }; a question with neither shows but can't open
     name   string  required, the list's name for its <details>
 */ -}}
 <div class="faq__list">
   {{- range .items }}
-    {{- if .answer }}
+    {{- if or .answer .list }}
   <details class="faq__item" name="{{ $.name }}">
     <summary class="faq__question">
       <span>{{ .question }}</span>
       {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 16 "class" "faq__chevron") -}}
     </summary>
-    <div class="faq__answer text-body">{{ .answer | markdownify }}</div>
+    <div class="faq__answer text-body">
+      {{- with .answer }}<div class="faq__text">{{ . | markdownify }}</div>{{ end }}
+      {{- with .list }}
+      <ul class="faq__points">
+        {{- range . }}
+        <li>{{ partial "marketing-26/lib/inline.html" . }}</li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </div>
   </details>
     {{- else }}
   <div class="faq__item" aria-disabled="true">

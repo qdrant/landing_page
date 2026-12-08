@@ -5,7 +5,7 @@
 
   The title is the page's H1. Each option is a simple plate with its icon on a tile in the next color family (never
   amaranth), its title, a line, and the link at the end of the line. The form is the site's (components/site-form.html),
-  not wired.
+  not wired, or with `hubspot` the site's HubSpot form on the same plate.
 
   Params:
     page         Page    required
@@ -13,6 +13,11 @@
     description  string  optional, the line with the response time
     options      slice   optional, maps of { icon? (Lucide name), title, text?, link { label, href } }
     form         map     required, the form (components/site-form.html)
+    titleAs      string  optional: "h1" (default, the contact page) or "h2" (where the form closes another page:
+                         Partners, Services, Integrations); the options' titles one level under it
+    hubspot      map     optional { region, portalId, formId }: the site's HubSpot form instead of the kit's fields
+                         (components/hubspot-form.html); HubSpot draws the form's own fields, and `form` keeps its
+                         title, its submit text, and the Markdown's fields
     id           string  optional, the section's id
 
   Example:
@@ -21,12 +26,15 @@
 {{- if not .title }}{{ errorf "marketing-26/contact: title is required (page %s)" .page.RelPermalink }}{{ end -}}
 {{- if not .form }}{{ errorf "marketing-26/contact: form is required (page %s)" .page.RelPermalink }}{{ end -}}
 {{- $base := printf "contact-%s" (urlize .title) -}}
+{{- $level := .titleAs | default "h1" -}}
+{{- if not (in (slice "h1" "h2") $level) }}{{ errorf "marketing-26/contact: titleAs %q is not h1 or h2 (page %s)" $level .page.RelPermalink }}{{ end -}}
+{{- $optionLevel := cond (eq $level "h1") "h2" "h3" -}}
 
 <section class="contact section web-seam" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $base }}-title">
   {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner contact__inner">
     <div class="contact__intro">
-      {{ partial "marketing-26/components/section-header.html" (dict "id" (printf "%s-title" $base) "level" "h1"
+      {{ partial "marketing-26/components/section-header.html" (dict "id" (printf "%s-title" $base) "level" $level
           "title" .title "description" .description) }}
       {{- with .options }}
       <ul class="contact__options">
@@ -35,7 +43,7 @@
         <li class="contact__option web-plate web-plate-simple">
           {{- with $o.icon }}{{ partial "marketing-26/components/icon-tile.html" (dict "icon" . "index" $i) }}{{ end }}
           <div class="contact__option-text">
-            <h2 class="heading-card">{{ $o.title }}</h2>
+            {{ printf `<%s class="heading-card">%s</%s>` $optionLevel (htmlEscape $o.title) $optionLevel | safeHTML }}
             <p class="text-small">{{ with $o.text }}{{ . }} {{ end }}<a class="web-link contact__link" href="{{ $o.link.href }}"{{ (partial "marketing-26/lib/external-link.html" $o.link.href).attrs }}>{{ $o.link.label }}{{ (partial "marketing-26/lib/external-link.html" $o.link.href).note }}</a></p>
           </div>
         </li>
@@ -43,6 +51,13 @@
       </ul>
       {{- end }}
     </div>
-    {{ partial "marketing-26/components/site-form.html" (dict "id" $base "form" .form) }}
+    {{- with .hubspot }}
+    <div class="site-form web-plate"{{ with $.form.title }} role="group" aria-labelledby="{{ $base }}-form-title"{{ end }}>
+      {{- with $.form.title }}<h3 class="heading-card" id="{{ $base }}-form-title">{{ . }}</h3>{{ end }}
+      {{ partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $base) "region" .region "portalId" .portalId "formId" .formId "submit" $.form.submit "look" "site-form") }}
+    </div>
+    {{- else }}
+    {{ partial "marketing-26/components/site-form.html" (dict "id" $base "page" .page "form" .form) }}
+    {{- end }}
   </div>
 </section>

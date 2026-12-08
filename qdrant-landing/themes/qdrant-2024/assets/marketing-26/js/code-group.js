@@ -49,8 +49,12 @@ class QdCodeGroup extends HTMLElement {
     this.className = 'code-group code-block web-plate';
     const bar = document.createElement('div');
     bar.className = 'tab-bar code-group__bar';
-    bar.setAttribute('role', 'tablist');
-    bar.setAttribute('aria-label', 'Language');
+    // The tabs scroll on their own when they don't fit; the copy button sits outside them, on the bar.
+    const list = document.createElement('div');
+    list.className = 'code-group__tabs';
+    list.setAttribute('role', 'tablist');
+    list.setAttribute('aria-label', 'Language');
+    bar.append(list);
     this.append(bar);
 
     this.tabs = [];
@@ -65,7 +69,7 @@ class QdCodeGroup extends HTMLElement {
       tab.dataset.lang = lang;
       tab.setAttribute('aria-controls', `${id}-panel-${i}`);
       tab.textContent = block.querySelector('.code-block__lang')?.dataset.label || lang;
-      bar.append(tab);
+      list.append(tab);
 
       block.classList.add('code-group__panel');
       block.classList.remove('web-plate');
@@ -78,6 +82,14 @@ class QdCodeGroup extends HTMLElement {
       this.tabs.push(tab);
       this.panels.push(block);
     });
+
+    // One copy button on the bar, outside the tabs, copying the open tab's code: the first block's, moved there
+    // (components/copy-button.html; the blocks' own stay hidden in the group).
+    const copy = blocks[0].querySelector('qd-copy-button')?.cloneNode(true);
+    if (copy) {
+      this.setAttribute('data-copy-root', '');
+      bar.append(copy);
+    }
   }
 
   connectedCallback() {

@@ -49,6 +49,7 @@
 {{- $base := printf "benchmark-chart-%s" (substr (md5 (jsonify $data.datasets)) 0 8) -}}
 {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "tabs") -}}
 {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "benchmark-chart") -}}
+{{- partial "marketing-26/require-js.html" (dict "page" $page "name" "tab-row") -}}
 
 <section class="benchmark-chart section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
   {{ partial "marketing-26/lib/rails.html" (dict) }}

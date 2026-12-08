@@ -15,6 +15,11 @@
     page           Page    required
     upcoming       slice   optional, maps of { date (ISO, "2026-11-24"), type, title, text?, location, time?, href }
     past           slice   optional, the same
+    from           string  optional, a section's path ("events"): its pages become the events, after any given in
+                           upcoming and past. From each page's front matter: start (the date), type, title,
+                           description (the line), place (the location), and link (the href; no link, no link out).
+                           An event is upcoming until the end of its last day (end, else start) by the build date,
+                           then past; upcoming soonest first, past newest first
     upcomingTitle  string  optional
     pastTitle      string  optional
     layout         string  optional: "list" (default) or "cards"
@@ -24,15 +29,18 @@
   Example:
     {{ partial "marketing-26/sections/events-list.html" (merge . (dict "page" $.Page)) }}
 */ -}}
-{{- if not (or .upcoming .past) }}{{ errorf "marketing-26/events-list: upcoming or past is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $events := partial "marketing-26/lib/events-list-events.html" . -}}
+{{- $upcoming := $events.upcoming -}}
+{{- $past := $events.past -}}
+{{- if not (or $upcoming $past) }}{{ errorf "marketing-26/events-list: upcoming, past, or from is required (page %s)" .page.RelPermalink }}{{ end -}}
 {{- $layout := .layout | default "list" -}}
 {{- if not (in (slice "list" "cards") $layout) }}{{ errorf "marketing-26/events-list: layout %q is not list or cards" $layout }}{{ end -}}
 {{- $n := add (.page.Store.Get "marketing-26-events-list" | default 0) 1 -}}
 {{- .page.Store.Set "marketing-26-events-list" $n -}}
 {{- $base := printf "events-list-%d" $n -}}
 {{- $groups := slice -}}
-{{- with .upcoming }}{{ $groups = $groups | append (dict "key" "upcoming" "title" $.upcomingTitle "events" .) }}{{ end -}}
-{{- with .past }}{{ $groups = $groups | append (dict "key" "past" "title" $.pastTitle "events" .) }}{{ end -}}
+{{- with $upcoming }}{{ $groups = $groups | append (dict "key" "upcoming" "title" $.upcomingTitle "events" .) }}{{ end -}}
+{{- with $past }}{{ $groups = $groups | append (dict "key" "past" "title" $.pastTitle "events" .) }}{{ end -}}
 {{- /* The section's name: its heading, else the first group's title. */ -}}
 {{- $labelId := "" -}}
 {{- if .header }}{{ $labelId = printf "%s-title" $base }}{{ else }}{{ with index $groups 0 }}{{ if .title }}{{ $labelId = printf "%s-%s" $base .key }}{{ end }}{{ end }}{{ end -}}
@@ -51,7 +59,7 @@
           {{- /* Each node blinks at its own offset (0 to 1.75s), steady for the same text, as the section header's. */}}
           {{- $delay := mul (mod (hash.FNV32a .) 8) 0.25 }}
         <h2 class="kicker events-list__group-title" id="{{ $base }}-{{ $g.key }}">
-          {{- printf `<span class="events-list__node"><svg class="node web-hex web-hex-blink web-hex-filled" viewBox="0 0 7 8" aria-hidden="true" style="--web-node-delay: %vs"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg></span>` $delay | safeHTML }}
+          {{- printf `<span class="events-list__node"><svg class="node web-hex web-hex-blink" viewBox="0 0 7 8" aria-hidden="true" style="--web-node-delay: %vs"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg></span>` $delay | safeHTML }}
           {{- . }}
           <span class="events-list__count">{{ len $g.events }}</span>
         </h2>

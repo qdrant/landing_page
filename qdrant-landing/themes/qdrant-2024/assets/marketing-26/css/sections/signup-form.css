@@ -42,11 +42,6 @@
   flex-direction: column;
   gap: var(--qd-spacing-4);
 }
-/* The kit's heading.card at text-lg: 18px, its line 28px (Tailwind's text-lg sets it). */
-.signup-form__benefit-title {
-  font-size: var(--qd-font-size-18);
-  line-height: 1.75rem;
-}
 
 /* application: plates 8px apart, each an icon tile and its text. */
 .signup-form__plates {

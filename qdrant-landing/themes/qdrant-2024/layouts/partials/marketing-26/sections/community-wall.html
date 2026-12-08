@@ -7,7 +7,8 @@
     page     Page    required
     header   map     required { kicker?, title, description?, action? { label, href } }: the action is a secondary
                      button on the heading's right
-    quotes   slice   required, 6-12 maps of { name, handle, quote }, in the site's order
+    quotes   slice   required, 6-12 maps of { name, handle, quote, photo? (the person's picture: a URL or a site path,
+                     shown round, the initials until it loads or if it fails) }, in the site's order
     layout   string  optional: "masonry" (default and only: one column on phones, two from md, three from lg)
     surface  string  optional: "default" or "raised"
     id       string  optional, the section's id
@@ -43,7 +44,7 @@
           <blockquote class="text-lead community-wall__quote">{{ .quote }}</blockquote>
           <figcaption class="community-wall__member">
             {{- /* Initials in capitals, without a leading @, as the kit's. The name is written beside it. */}}
-            {{- partial "marketing-26/components/avatar.html" (dict "name" (upper (strings.TrimPrefix "@" .name)) "size" "lg") }}
+            {{- partial "marketing-26/components/avatar.html" (dict "name" (upper (strings.TrimPrefix "@" .name)) "src" .photo "size" "lg") }}
             <span class="community-wall__who">
               <span class="community-wall__name">{{ .name }}</span>
               <span class="text-xsmall community-wall__handle">{{ .handle }}</span>

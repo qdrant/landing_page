@@ -6,7 +6,7 @@
   Params:
     title        string  required
     kicker       string  optional
-    description  string  optional
+    description  string  optional; may mark `code`, **bold**, and [links](href) (lib/inline.html)
     action       map     optional { label, href }: a secondary button
     actions      slice   optional, instead of action: maps of { label, href, variant?, size?, attrs? } for buttons
     actionsHTML  string  optional, instead of buttons: rendered HTML for the actions' place (a search field)
@@ -33,11 +33,11 @@
 {{- with .kicker }}
   {{- /* Each node blinks at its own offset (0 to 1.75s), steady for the same text. */}}
   {{- $delay := mul (mod (hash.FNV32a .) 8) 0.25 -}}
-  {{- $kicker = printf `<p class="kicker section-header__kicker"><span class="section-header__kicker-node"><svg class="node web-hex web-hex-blink web-hex-filled" viewBox="0 0 7 8" aria-hidden="true" style="--web-node-delay: %vs"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg></span>%s</p>` $delay (htmlEscape .) -}}
+  {{- $kicker = printf `<p class="kicker section-header__kicker"><span class="section-header__kicker-node"><svg class="node web-hex web-hex-blink" viewBox="0 0 7 8" aria-hidden="true" style="--web-node-delay: %vs"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg></span>%s</p>` $delay (htmlEscape .) -}}
 {{- end -}}
 {{- $title := printf `<%s class="%s section-header__title"%s>%s</%s>` $level $titleClass (cond (isset . "id") (printf ` id="%s"` .id) "") (htmlEscape .title) $level -}}
 {{- $description := "" -}}
-{{- with .description }}{{ $description = printf `<p class="text-lead section-header__description">%s</p>` (htmlEscape .) }}{{ end -}}
+{{- with .description }}{{ $description = printf `<p class="text-lead section-header__description">%s</p>` (partial "marketing-26/lib/inline.html" .) }}{{ end -}}
 {{- $actions := "" -}}
 {{- if $buttons }}
   {{- $html := "" }}

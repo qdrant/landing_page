@@ -51,11 +51,6 @@
   <script src="{{ $pageSearchScrollJs.RelPermalink }}"></script>
 {{ end }}
 
-{{ if in (slice "roadmap" "changelog") .Section }}
-  {{ $productUpdatesJs := resources.Get "marketing/js/product-updates.js" | js.Build | minify | resources.Fingerprint "sha512" }}
-  <script src="{{ $productUpdatesJs.RelPermalink }}"></script>
-{{ end }}
-
 {{ if in (slice "customers" "demo") .Section }}
   {{ $catalogFiltersJs := resources.Get "marketing/js/catalog-filters.js" | js.Build | minify | resources.Fingerprint "sha512" }}
   <script src="{{ $catalogFiltersJs.RelPermalink }}"></script>
@@ -79,18 +74,13 @@
   <script src="{{ $customersJs.RelPermalink }}"></script>
 {{ end }}
 
-{{ if eq .Section "stars" }}
-  {{ $starsJs := resources.Get "marketing/js/stars.js" | js.Build | minify | resources.Fingerprint "sha512" }}
-  <script src="{{ $starsJs.RelPermalink }}"></script>
-{{ end }}
-
-{{ if in (slice "security" "quantization" "observability" "cloud-inference") .Section }}
+{{ if in (slice "quantization" "observability" "cloud-inference") .Section }}
   {{ $pricingTableJs := resources.Get "marketing/js/features-table.js" | js.Build | minify | resources.Fingerprint "sha512" }}
   <script src="{{ $pricingTableJs.RelPermalink }}"></script>
 {{ end }}
 
 {{/* Customer Journey Pages on this design. Those on marketing-26 set journeyTracking instead (marketing-26/baseof.html). */}}
-{{ if in (slice "security" "quantization" "observability" "gpu-indexing" "cloud-inference") .Section }}
+{{ if in (slice "quantization" "observability" "gpu-indexing" "cloud-inference") .Section }}
   {{ $cjpTrackingJs := resources.Get "marketing/js/cjp-tracking.js" | js.Build | minify | resources.Fingerprint "sha512" }}
   <script src="{{ $cjpTrackingJs.RelPermalink }}"></script>
 {{ end }}

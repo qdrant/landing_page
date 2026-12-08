@@ -15,17 +15,22 @@
 {{- if not .tabs }}{{ errorf "marketing-26/code-tabs: tabs is required (page %s)" .page.RelPermalink }}{{ end -}}
 {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "tabs") -}}
 {{- $base := printf "code-tabs-%s" (substr (md5 (jsonify .tabs)) 0 8) -}}
-<qd-tabs class="code-tabs"{{ with .width }} style="--code-tabs-width: {{ . | safeCSS }}"{{ end }}>
-  <div class="tab-bar code-tabs__bar" role="tablist" aria-label="{{ .label | default "Code" }}">
-    {{- range $i, $tab := .tabs }}
-    <button class="tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>{{ $tab.label }}</button>
-    {{- end }}
+<qd-tabs class="code-tabs" data-copy-root{{ with .width }} style="--code-tabs-width: {{ . | safeCSS }}"{{ end }}>
+  {{- /* The tabs scroll on their own when they don't fit; the copy button sits outside them, so it stays in view and the
+         tab group holds only tabs. It copies the open tab's code. */}}
+  <div class="tab-bar code-tabs__bar">
+    <div class="code-tabs__tabs" role="tablist" aria-label="{{ .label | default "Code" }}">
+      {{- range $i, $tab := .tabs }}
+      <button class="tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>{{ $tab.label }}</button>
+      {{- end }}
+    </div>
+    {{ partial "marketing-26/components/copy-button.html" (dict "page" .page) }}
   </div>
   {{- range $i, $tab := .tabs }}
     {{- $lang := $tab.language | default "text" }}
     {{- if ne $lang "text" }}{{ partial "marketing-26/require-js.html" (dict "page" $.page "name" "code") }}{{ end }}
   <div class="code-tabs__panel" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}">
-    <qd-code class="code-tabs__code" language="{{ $lang }}"><pre><code>{{ strings.TrimSpace $tab.code }}</code></pre></qd-code>
+    <qd-code class="code-tabs__code" language="{{ $lang }}"><pre class="web-code"><code>{{ partial "marketing-26/lib/code-lines.html" (strings.TrimSpace $tab.code) }}</code></pre></qd-code>
   </div>
   {{- end }}
 </qd-tabs>

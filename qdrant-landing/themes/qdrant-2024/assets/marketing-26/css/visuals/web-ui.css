@@ -384,10 +384,8 @@
   white-space: pre-wrap;
   word-break: break-all;
 }
-/* JSON in the products' colors: keys in cyan, strings in orange, at 300 on dark and 700 on light. */
-.web-ui__json-key {
-  color: var(--qd-color-cyan-300);
-}
+/* JSON in the products' colors: keys in the text color (cyan until the kit dropped it from the palette), strings in
+   orange, at 300 on dark and 700 on light. */
 .web-ui__json-string {
   color: var(--qd-color-orange-300);
 }
@@ -481,7 +479,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Light: the indigo, teal, orange, blue and cyan steps for a light surface. */
+/* Light: the indigo, teal, orange, and blue steps for a light surface. */
 [data-theme="light"] .web-ui {
   & .web-ui__menu-button:not([aria-disabled]):hover {
     background: var(--qd-color-neutral-25);
@@ -517,9 +515,6 @@
   }
   & .web-ui__tab[aria-current="true"] {
     color: var(--qd-color-indigo-700);
-  }
-  & .web-ui__json-key {
-    color: var(--qd-color-cyan-700);
   }
   & .web-ui__json-string {
     color: var(--qd-color-orange-700);

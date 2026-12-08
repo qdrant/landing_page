@@ -38,6 +38,7 @@
 }
 .logo-mark {
   --customer-logo-max-width: 8rem;
+  --brand-logo-max-width: 8rem;
   color: var(--muted-foreground);
   transition: color 200ms;
 }

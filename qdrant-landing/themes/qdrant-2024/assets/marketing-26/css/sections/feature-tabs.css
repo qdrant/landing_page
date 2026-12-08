@@ -129,10 +129,9 @@ qd-tabs[data-enhanced] [aria-selected="false"]:hover .feature-tabs__tab-title,
 qd-tabs[data-enhanced] [aria-selected="false"]:is(.feature-tabs__tab):hover {
   color: var(--foreground);
 }
-.feature-tabs__item:has([aria-selected="true"]) > .feature-tabs__node polygon,
-[aria-selected="true"] .feature-tabs__node polygon {
-  fill: var(--web-indigo);
-  stroke: var(--web-indigo);
+/* The tabs that aren't selected have quiet nodes (the kit's Node quiet): a softer indigo, still filled. */
+.feature-tabs__item:has([aria-selected="false"]) > .feature-tabs__node polygon {
+  fill: color-mix(in oklab, var(--web-indigo) 45%, var(--background));
 }
 
 /* top: the titles as a row of the website's tab pills on a tray (components/tabs.css), centered; the active one's text

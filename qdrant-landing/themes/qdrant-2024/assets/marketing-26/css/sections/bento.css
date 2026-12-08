@@ -115,6 +115,11 @@
   }
   @media (width >= 1024px) {
     grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    /* Six cards: the three rows the same height (design lead, 2026-12-02). */
+    [data-count="6"] & {
+      grid-auto-rows: 1fr;
+    }
   }
 }
 .bento__card {
@@ -141,6 +146,21 @@
     }
     &[data-tall] {
       grid-row: span 2;
+    }
+    /* Media beside the text: the text on the left, 40% wide, the media filling the rest, both at the bottom. */
+    &[data-media="side"] {
+      flex-direction: row;
+      align-items: flex-end;
+
+      & > .bento__card-media {
+        order: 1;
+        align-self: stretch;
+        min-block-size: 14rem;
+      }
+      & > .bento__card-text {
+        flex-shrink: 0;
+        inline-size: 40%;
+      }
     }
   }
 }
@@ -183,6 +203,14 @@
   display: flex;
   flex-direction: column;
   gap: var(--qd-spacing-12);
+}
+/* A tag in mono caps above the title. */
+.bento__card-tag {
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.bento__card-link {
+  margin-block-start: var(--qd-spacing-4);
 }
 /* The icon beside the title, centered on it: bare, in its family's color, at the title's 20px (design lead,
    2026-12-01; an icon tile 16px away before). */
