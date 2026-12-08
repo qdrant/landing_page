@@ -12,7 +12,7 @@ questions:
     answer: Qdrant-hosted models carry no token charges. You pay only for your cluster's resources. External providers bill you directly for requests made with your API key.
   - id: 3
     question: Can I build image or multimodal search with Cloud Inference?
-    answer: Yes, through an external provider. Pass an image with a multimodal model from an external provider, such as cohere/embed-v4.0, then search it with text, since both share one vector space. You can also run an image model locally with FastEmbed and upload the vectors, or embed image captions with a hosted text model.
+    answer: Yes, through an external provider. Send images to a multimodal model such as jinaai/jina-clip-v2 or cohere/embed-v4.0, and search them with text, since each model puts images and text in the same vector space. You can also run an image model locally with FastEmbed and upload the vectors, or embed image captions with a hosted text model.
   - id: 4
     question: What happened to the CLIP models?
     answer: Qdrant removed qdrant/clip-vit-b-32-text and qdrant/clip-vit-b-32-vision from Cloud Inference in December 2026. For image search, switch to a multimodal model from an external provider, such as Cohere, or run CLIP locally with FastEmbed. A different model produces incompatible vectors, so re-embed your images if you switch models.
