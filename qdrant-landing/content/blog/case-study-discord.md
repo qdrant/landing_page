@@ -32,6 +32,7 @@ The ML Platform team kept the engine and built one standard path for it on [Qdra
 {{< quote
   text="The ML engineer types a few things, gets a deployment, uploads some vectors, and then they move on. And it makes Discord better as a whole."
   name="August Karlstedt"
+  avatar="/img/customers/august-karlstedt.png"
   role="Senior Software Engineer, Machine Learning"
   company="Discord"
   logo="/img/customers-case-studies-logo/discord.svg"
@@ -58,6 +59,7 @@ The ML Platform team set out to simplify infrastructure for other ML engineers, 
 {{< quote
   text="We do like to manage our own infra. Being able to run everything within our own cloud, our own managed environment, is critical."
   name="August Karlstedt"
+  avatar="/img/customers/august-karlstedt.png"
   role="Senior Software Engineer, Machine Learning"
   company="Discord"
   logo="/img/customers-case-studies-logo/discord.svg" >}}
@@ -75,6 +77,7 @@ ML Platform built a single path for every team to follow.
 {{< quote
   text="We have a stage deployment, we have a production deployment, we set up our own monitors. Everybody's now following this path, so it helped standardize across the board."
   name="August Karlstedt"
+  avatar="/img/customers/august-karlstedt.png"
   role="Senior Software Engineer, Machine Learning"
   company="Discord"
   logo="/img/customers-case-studies-logo/discord.svg" >}}
@@ -102,6 +105,7 @@ Those teams use the same engine with different data, filters, and query shapes. 
 {{< quote
   text="The query expressiveness has been very helpful. It lets different users build different apps around the same retrieval backend. We're seeing organic deployments of new collections for similarity-based retrieval, and I don't think we've had a feature request to add more business logic on top of the underlying engine."
   name="Greg Tobkin"
+  avatar="/img/customers/greg-tobkin.png"
   role="Engineering Manager, ML & AI Platform"
   company="Discord"
   logo="/img/customers-case-studies-logo/discord.svg" >}}
@@ -113,6 +117,7 @@ Teams now stand up Hybrid Cloud deployments without involving ML Platform. By th
 {{< quote
   text="Qdrant Hybrid Cloud dramatically simplified deployments. Now, we have more use cases than ever, and more coming."
   name="August Karlstedt"
+  avatar="/img/customers/august-karlstedt.png"
   role="Senior Software Engineer, Machine Learning"
   company="Discord"
   logo="/img/customers-case-studies-logo/discord.svg" >}}
@@ -128,6 +133,7 @@ August expects more teams to try ideas on Qdrant and more experiments to run. On
 {{< quote
   text="Discord has been deploying some form of Qdrant for three-plus years now, and the different ways we've adopted Qdrant for retrieval have grown."
   name="Greg Tobkin"
+  avatar="/img/customers/greg-tobkin.png"
   role="Engineering Manager, ML & AI Platform"
   company="Discord"
   logo="/img/customers-case-studies-logo/discord.svg" >}}
