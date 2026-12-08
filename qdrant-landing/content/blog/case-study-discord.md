@@ -80,15 +80,13 @@ The ML Platform team built a single path for every team to follow. When it impro
 
 The first migration was a deployment the ML Platform team owned itself: the one behind DERE, [Discord's Entity-Relationship Embeddings](https://discord.com/blog/learning-from-structure-discords-entity-relationship-embeddings), which represent users, servers, and games as vectors. The team defined a Hybrid Cloud cluster in Terraform and let it sit empty. Then it wrote to the old deployment and the new cluster at the same time, checked that both sides looked right, scaled the new one as needed, and made a clean cutover.
 
-![The migration in four steps: define an empty cluster in Terraform, write to both deployments, check both sides, cut over.](/blog/case-study-discord/migration-steps.png)
-
 Decommissioning the old Helm deployment showed that it had been running on node pools scaled well beyond what it needed. Removing it recovered some of that cost.
 
 ## Teams Stand Up Their Own Clusters
 
 Teams now stand up Hybrid Cloud deployments without involving the ML Platform team. By the time the platform team hears about a new cluster, it is working and monitored. One applied ML engineer migrated a deployment from one type of embeddings to a new one without help from the platform team.
 
-![The self-serve flow: an ML engineer defines a cluster in Terraform, gets a Qdrant deployment, uploads vectors, and moves on.](/blog/case-study-discord/self-serve-flow.png)
+![The self-serve flow: an ML engineer defines a cluster in Terraform, gets a Qdrant deployment, uploads vectors, and builds.](/blog/case-study-discord/self-serve-flow.png)
 
 {{< quote
   text="Qdrant Hybrid Cloud simplified deployments. Now, we have more use cases than ever, and more coming."
@@ -120,17 +118,17 @@ Discord uses Qdrant for several kinds of problems:
 {{< tab label="DERE embeddings" >}}
 DERE embeddings and user affinity. DERE represents users, servers, and games as vectors.
 
-**[Placeholder visual: a DERE diagram from Discord's engineering post, with Discord's permission.]**
+![Placeholder for a DERE diagram from Discord's engineering post.](/blog/case-study-discord/placeholder-dere.png)
 {{< /tab >}}
 {{< tab label="Game similarity" >}}
 Game similarity, which shows similar games on a game's profile.
 
-**[Placeholder visual: a short recording of similar games on a game profile.]**
+![Placeholder for a short recording of similar games on a game profile.](/blog/case-study-discord/placeholder-game-similarity.png)
 {{< /tab >}}
 {{< tab label="Shop relevance" >}}
 Shop relevance, with relevance models for the Discord Shop.
 
-**[Placeholder visual: a short recording of the Discord Shop.]**
+![Placeholder for a short recording of the Discord Shop.](/blog/case-study-discord/placeholder-shop.png)
 {{< /tab >}}
 {{< /tabs >}}
 
