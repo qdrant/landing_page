@@ -86,6 +86,7 @@
   {{- if ge (len $variants) 2 }}
   <div class="code-snippet__deployments" role="group" aria-label="Deployment type" hidden>
     <span class="code-snippet__deployments-label text-small">Deployment type</span>
+    {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "tab-row") }}
     <div class="tab-list web-tray">
       {{- range $variants }}
       <button class="tab" type="button" data-deployment="{{ strings.TrimPrefix "_" .dir }}" aria-pressed="{{ eq .dir $default }}">{{ .label }}</button>

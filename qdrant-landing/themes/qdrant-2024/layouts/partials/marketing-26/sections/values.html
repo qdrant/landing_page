@@ -10,7 +10,7 @@
     layout   string  optional: "numbered" (default, cells with a node and a mono number) or "icons" (plates with
                      icon tiles)
     tones    string  optional, for "icons": "mixed" (default, each tile the next family) or one family (indigo,
-                     teal, blue, purple, cyan, green, orange, pink)
+                     teal, blue, purple, green, orange, pink)
     surface  string  optional: "default" or "raised"
     id       string  optional, the section's id (also keeps the title's id unique when one page repeats a title)
 
@@ -44,7 +44,7 @@
     <ol class="values__cells web-grid" data-columns="{{ $columns }}">
       {{- range $i, $item := .items }}
       <li class="values__cell">
-        <span class="values__number"><svg class="node web-hex" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0.5 6.53,2.25 6.53,5.75 3.5,7.5 0.47,5.75 0.47,2.25" /></svg>{{ printf "%02d" (add $i 1) }}</span>
+        <span class="values__number"><svg class="node web-hex" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg>{{ printf "%02d" (add $i 1) }}</span>
         <div class="values__text">
           <h3 class="heading-card">{{ $item.title }}</h3>
           <p class="text-small">{{ $item.text }}</p>

@@ -1,0 +1,38 @@
+/* A product's dot and tag, and the filter tabs with their counts (lib/product-dot.html, product-tag.html,
+   filter-tabs.html; the kit's web/lib/product-filter.tsx): the changelog feed's and the roadmap's. */
+.product-dot {
+  flex-shrink: 0;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--web-tone-indigo-fg);
+
+  &[data-tone="teal"] { background: var(--web-tone-teal-fg); }
+  &[data-tone="blue"] { background: var(--web-tone-blue-fg); }
+  &[data-tone="purple"] { background: var(--web-tone-purple-fg); }
+  &[data-tone="green"] { background: var(--web-tone-green-fg); }
+  &[data-tone="orange"] { background: var(--web-tone-orange-fg); }
+  &[data-tone="pink"] { background: var(--web-tone-pink-fg); }
+}
+.product-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  color: var(--foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+}
+.filter-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+}
+.filter-tabs__count {
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+}
+/* The row stays hidden without js/product-filter.js (every item shows then). */
+.filter-tabs[hidden] {
+  display: none;
+}

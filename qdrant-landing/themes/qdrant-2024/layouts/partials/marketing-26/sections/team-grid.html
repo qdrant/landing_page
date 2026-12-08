@@ -5,14 +5,15 @@
   Params:
     page    Page    required
     header  map     required { kicker?, title, description?, action? { label, href } (a secondary button) }
-    people  slice   required, maps of { name, role }, in the site's order; only people the site names
+    people  slice   required, maps of { name, role, photo? (the person's photo's URL) }, in the site's order; only
+                    people the site names
     layout  string  optional: "grid" (default, cards with a square photo slot, four columns from lg) or "compact"
                     (a hairline grid, a small round photo beside each name, two columns from md)
     surface string  optional: "default" or "raised"
     id      string  optional, the section's id
 
-  Photos are the initials until a page supplies them (lib/team-grid-photo.html); a person with a GitHub login in the
-  kit's authors list shows that picture.
+  A person without a photo shows the initials, or the GitHub picture of their login in the kit's authors list
+  (lib/team-grid-photo.html).
 */ -}}
 {{- if not .header.title }}{{ errorf "marketing-26/team-grid: header.title is required (page %s)" .page.File.Path }}{{ end -}}
 {{- if not .people }}{{ errorf "marketing-26/team-grid: people is required (page %s)" .page.File.Path }}{{ end -}}
@@ -34,7 +35,7 @@
     <ul class="team-grid__cards">
       {{- range .people }}
       <li class="team-grid__card web-plate">
-        {{ partial "marketing-26/lib/team-grid-photo.html" (dict "name" .name "shape" "square") }}
+        {{ partial "marketing-26/lib/team-grid-photo.html" (dict "name" .name "src" .photo "shape" "square") }}
         <div class="team-grid__card-text">
           <h3 class="heading-card">{{ .name }}</h3>
           <p class="text-small">{{ .role }}</p>
@@ -46,7 +47,7 @@
     <ul class="team-grid__rows web-grid">
       {{- range .people }}
       <li class="team-grid__row">
-        {{ partial "marketing-26/lib/team-grid-photo.html" (dict "name" .name) }}
+        {{ partial "marketing-26/lib/team-grid-photo.html" (dict "name" .name "src" .photo) }}
         <div class="team-grid__row-text">
           <h3 class="heading-card">{{ .name }}</h3>
           <p class="text-small">{{ .role }}</p>

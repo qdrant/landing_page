@@ -12,7 +12,7 @@
     layout   string  optional: "cards" (default, plates in three columns from lg) or "list" (rows in a hairline list
                      that reaches the rails, the link at the row's end)
     tones    string  optional: "mixed" (default, each tile the next family) or one family (indigo, teal, blue,
-                     purple, cyan, green, orange, pink)
+                     purple, green, orange, pink)
     surface  string  optional: "default" or "raised"
     id       string  optional, the section's id
 
@@ -28,7 +28,7 @@
 {{- $layout := .layout | default "cards" -}}
 {{- if not (in (slice "cards" "list") $layout) }}{{ errorf "marketing-26/community-channels: layout %q is not cards or list (page %s)" $layout .page.File.Path }}{{ end -}}
 {{- $tones := .tones | default "mixed" -}}
-{{- $toneList := slice "indigo" "teal" "blue" "purple" "cyan" "green" "orange" "pink" -}}
+{{- $toneList := slice "indigo" "teal" "blue" "purple" "green" "orange" "pink" -}}
 {{- /* The kit's social marks in their own proportions (as in its footer.tsx). */ -}}
 {{- $marks := dict
     "github" (dict "label" "GitHub" "width" "20px" "height" "19.5px")

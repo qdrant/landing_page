@@ -5,15 +5,15 @@
   Params:
     page       Page    required
     header     map     required { kicker?, title, description? }
-    investors  slice   required, maps of { name }: each name set as text in its cell
+    investors  slice   required, maps of { name, brand? (its id in the kit's web/content/brand-logos.ts,
+                       "investors/avp") }: the logo in one muted color at an even optical size, or, without one,
+                       the name set as text
     links      slice   optional, maps of { label, href }: the funding stories, after the grid
     surface    string  optional: "default" or "raised"
     id         string  optional, the section's id
 
   Two columns on phones, three from md; empty cells fill the last row so the grid's line color never shows
-  through a gap. Left out from the kit for now: an investor's logo file (`src`). The kit has no investor logos
-  yet, so its names stand in, as the kit's own example does; add a logo param when the files are exported (shown
-  as drawn, never recolored).
+  through a gap. Left out from the kit: an investor's own logo file (`src`); its logos come through `brand`.
 
   Example:
     {{ partial "marketing-26/sections/backers.html" (merge . (dict "page" $.Page)) }}
@@ -39,7 +39,9 @@
     <div class="backers__body">
       <ul class="backers__grid web-grid">
         {{- range .investors }}
-        <li class="backers__cell"><span class="backers__name">{{ .name }}</span></li>
+        {{- $mark := "" }}
+        {{- with .brand }}{{ $mark = partial "marketing-26/components/brand-logo.html" (dict "id" . "area" 2400 "max" 40 "class" "backers__logo") }}{{ end }}
+        <li class="backers__cell">{{ if $mark }}{{ $mark }}{{ else }}<span class="backers__name">{{ .name }}</span>{{ end }}</li>
         {{- end }}
         {{- /* Empty cells complete the last row: on phones (two columns), then from md (three). */}}
         {{- range $smPads }}<li class="backers__filler" data-until="md" aria-hidden="true"></li>{{ end }}

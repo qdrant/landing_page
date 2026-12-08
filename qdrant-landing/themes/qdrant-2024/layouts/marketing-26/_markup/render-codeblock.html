@@ -10,6 +10,11 @@
   The languages the kit's tokenizer knows are colored by it (<qd-code>, js/code.js), as on the kit's pages;
   others (Rust, Java, C#, Go, YAML, ...) by Hugo's highlighter, its classes mapped onto the same roles
   (css/sections/article.css). Without a language, plain text.
+
+  Long lines wrap, never scrolling sideways, each wrapped part hanging two characters in from its line's text
+  (lib/code-lines.html; for Hugo's highlighter, its own line spans take the same class). A copy button sits at the
+  title bar's right, or in the code's top-right corner without a title bar (components/copy-button.html); a joined
+  group has one on its tab bar, copying the open tab's code.
 */ -}}
 {{- $lang := lower .Type -}}
 {{- $plain := in (slice "" "text" "txt" "plaintext") $lang -}}
@@ -21,7 +26,9 @@
     "http" "http") $lang -}}
 {{- $code := strings.TrimRight "\n" .Inner -}}
 {{- partial "marketing-26/require-js.html" (dict "page" .Page "name" "code-group") }}
-<figure class="code-block web-plate"{{ if not $plain }} data-lang="{{ $lang }}"{{ end }}>
+{{- $copy := partial "marketing-26/components/copy-button.html" (dict "page" .Page "class" "code-block__copy") }}
+{{- $titled := or (not $plain) .Attributes.title }}
+<figure class="code-block web-plate" data-copy-root{{ if not $titled }} data-untitled{{ end }}{{ if not $plain }} data-lang="{{ $lang }}"{{ end }}>
   {{- if not $plain }}
     {{- $language := partial "marketing-26/lib/code-language.html" $lang }}
   <figcaption class="code-block__title">
@@ -29,19 +36,36 @@
       <span class="code-block__lang-name">{{ $language.label }}</span>
     </span>
     {{- with .Attributes.title }}<span class="code-block__file">{{ . }}</span>{{ end }}
+    {{ $copy }}
   </figcaption>
   {{- else }}
     {{- with .Attributes.title }}
-  <figcaption class="code-block__title"><span class="code-block__file">{{ . }}</span></figcaption>
+  <figcaption class="code-block__title"><span class="code-block__file">{{ . }}</span>{{ $copy }}</figcaption>
+    {{- else }}
+  {{ $copy }}
     {{- end }}
   {{- end }}
   {{- if $kit }}
   {{- partial "marketing-26/require-js.html" (dict "page" .Page "name" "code") }}
-  <qd-code class="code-block__code" language="{{ $kit }}"><pre><code>{{ $code }}</code></pre></qd-code>
+  <qd-code class="code-block__code" language="{{ $kit }}"><pre class="web-code"><code>{{ partial "marketing-26/lib/code-lines.html" $code }}</code></pre></qd-code>
   {{- else if not $plain }}
-  <div class="code-block__code code-block__code--chroma">{{ transform.Highlight $code $lang "noClasses=false" }}</div>
+    {{- /* Hugo's highlighter wraps each line in <span class="line">: those become the kit's line spans, each with its
+           indent, as lib/code-lines.html writes them. */}}
+    {{- $html := string (transform.Highlight $code $lang "noClasses=false") }}
+    {{- $html = replace $html `class="chroma"` `class="chroma web-code"` }}
+    {{- $parts := split $html `<span class="line">` }}
+    {{- $out := index $parts 0 }}
+    {{- range after 1 $parts }}
+      {{- $lead := index (findRE `^[ \t]*` (htmlUnescape (replaceRE `<[^>]+>` "" .))) 0 | default "" }}
+      {{- $columns := 0 }}
+      {{- range split $lead "" }}
+        {{- if eq . "\t" }}{{ $columns = add $columns (sub 4 (mod $columns 4)) }}{{ else }}{{ $columns = add $columns 1 }}{{ end }}
+      {{- end }}
+      {{- $out = printf `%s<span class="line web-code-line" style="--indent: %d">%s` $out (add $columns 2) . }}
+    {{- end }}
+  <div class="code-block__code code-block__code--chroma">{{ $out | safeHTML }}</div>
   {{- else }}
-  <div class="code-block__code"><pre><code>{{ $code }}</code></pre></div>
+  <div class="code-block__code"><pre class="web-code"><code>{{ partial "marketing-26/lib/code-lines.html" $code }}</code></pre></div>
   {{- end }}
 </figure>
 {{- /* */ -}}

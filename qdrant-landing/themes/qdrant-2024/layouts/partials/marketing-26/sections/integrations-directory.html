@@ -10,18 +10,20 @@
   empty text, are announced through a polite live region. Without JS every card shows, grouped, and the tabs and search
   stay hidden, since they would do nothing.
 
-  The integration's name stands in for its logo, as in the kit, until the logo files are exported.
+  Each card's logo comes from the kit's brand logo library (components/brand-logo.html), in one color above its name
+  at an even optical size in a 32px row, silent to screen readers since the name follows; a company without a file
+  there shows only its name. On phones the categories stay tabs, on one line, scrolling and swiping (js/tab-row.js).
 
   Params:
     page               Page    required
     categories         slice   required, the category names, in tab order
-    items              slice   required, maps of { name, category, text?, href }
+    items              slice   required, maps of { name, category, text?, href, logo? (its id in the kit's
+                               web/content/brand-logos.ts, "integrations/n8n") }
     allLabel           string  optional, the tab that shows everything ("All" by default, the kit's)
     searchPlaceholder  string  optional, the search field's hint and label ("Search" by default, the kit's)
     emptyText          string  optional, shown when nothing matches ("No results" by default, the kit's)
     header             map     optional { kicker?, title, description? }
-    label              string  optional, the section's name when it has no header (the page header's title above it);
-                               one of header or label is required
+    label              string  optional, the section's name when it has no header (the page header's title before it)
     id                 string  optional, the section's id
 
   Example:
@@ -29,7 +31,6 @@
 */ -}}
 {{- if not .categories }}{{ errorf "marketing-26/integrations-directory: categories is required (page %s)" .page.RelPermalink }}{{ end -}}
 {{- if not .items }}{{ errorf "marketing-26/integrations-directory: items is required (page %s)" .page.RelPermalink }}{{ end -}}
-{{- if not (or .header .label) }}{{ errorf "marketing-26/integrations-directory: header or label is required, to name the section (page %s)" .page.RelPermalink }}{{ end -}}
 {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "integrations-directory") -}}
 {{- $n := add (.page.Store.Get "marketing-26-integrations-directory" | default 0) 1 -}}
 {{- .page.Store.Set "marketing-26-integrations-directory" $n -}}
@@ -40,7 +41,7 @@
 {{- $cardLevel := cond (isset . "header") "h4" "h3" -}}
 
 <section class="integrations-directory section web-seam" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }}
-  {{- if .header }} aria-labelledby="{{ $base }}-title"{{ else }} aria-label="{{ .label }}"{{ end }}>
+  {{- if .header }} aria-labelledby="{{ $base }}-title"{{ else }}{{ with .label }} aria-label="{{ . }}"{{ end }}{{ end }}>
   {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner integrations-directory__inner">
     {{- with .header }}
@@ -49,6 +50,7 @@
     {{- end }}
     <qd-integrations-directory class="integrations-directory__body">
       <div class="integrations-directory__toolbar">
+        {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "tab-row") }}
         <div class="tab-list web-tray integrations-directory__tabs" role="tablist" aria-label="Categories">
           <button class="tab integrations-directory__tab" type="button" role="tab" id="{{ $base }}-tab-all" aria-controls="{{ $base }}-panel" aria-selected="true" data-category="">
             {{- .allLabel | default "All" }} <span class="integrations-directory__tab-count" data-count>{{ len $items }}</span></button>
@@ -77,6 +79,11 @@
             {{- range $list }}
             <li class="integrations-directory__item" data-category="{{ .category }}" data-search="{{ lower (printf "%s %s %s" .name (.text | default "") .category) }}">
               <a class="integrations-directory__card web-plate" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
+                {{- with .logo }}
+                  {{- with partial "marketing-26/components/brand-logo.html" (dict "id" . "area" 1000 "max" 32 "decorative" true "class" "integrations-directory__logo") }}
+                <span class="integrations-directory__logo-row">{{ . }}</span>
+                  {{- end }}
+                {{- end }}
                 <span class="integrations-directory__card-head">
                   {{ printf `<%s class="heading-card integrations-directory__name">%s</%s>` $cardLevel (htmlEscape .name) $cardLevel | safeHTML }}
                   <span class="integrations-directory__category">{{ .category }}</span>

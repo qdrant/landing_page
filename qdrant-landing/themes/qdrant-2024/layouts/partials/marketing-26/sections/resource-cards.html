@@ -12,7 +12,8 @@
 
   Params:
     page    Page    required
-    items   slice   required, maps of { type, topic?, title, text?, meta (slice of { label?, value }), href }
+    items   slice   required, maps of { type, icon? (a Lucide icon for the tag, when its type isn't one the section
+                    knows), topic?, title, text?, meta (slice of { label?, value }), href }
     layout  string  optional: "grid" (default) or "list"
     header  map     optional { kicker?, title, description?, action? { label, href } }; with an action, the
                     header's action layout (the button to the right from md)
@@ -47,6 +48,7 @@
       {{- range .items }}
         {{- if not .href }}{{ errorf "marketing-26/resource-cards: %q needs an href" .title }}{{ end }}
         {{- $kind := index $kinds .type | default (dict "icon" "file" "tone" "indigo") }}
+        {{- with .icon }}{{ $kind = dict "icon" . "tone" $kind.tone }}{{ end }}
       <li class="resource-cards__item">
         <a class="resource-cards__card web-plate" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
           {{- if eq $layout "grid" }}

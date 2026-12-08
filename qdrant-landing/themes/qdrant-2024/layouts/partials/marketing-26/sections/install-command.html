@@ -14,8 +14,8 @@
     layout  string  optional: "terminal" (default, the heading centered over a terminal window) or "inline" (the
                     heading and links on the left, each command on its own plate on the right, from lg)
 
-  Each copy button copies its command and says "Copied" through a polite live region (<qd-copy-snippet>,
-  js/copy-snippet.js); without JS the commands stay selectable.
+  Each copy button copies its command and says "Copied" through a polite live region (components/copy-button.html);
+  without JS the commands stay selectable. Long commands wrap, never scrolling sideways.
 
   Example:
     {{ partial "marketing-26/sections/install-command.html" (merge . (dict "page" $.Page)) }}
@@ -28,18 +28,16 @@
 {{- $page := .page -}}
 {{- $titleId := printf "%s-title" (urlize .header.title) -}}
 {{- $links := .links | default slice -}}
-{{- partial "marketing-26/require-js.html" (dict "page" $page "name" "copy-snippet") -}}
 {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "code") -}}
 
-{{- /* One command: the comment, then a prompt sign, the command in mono (scrolling sideways in its own box when it's
-       long), and a copy button. */ -}}
+{{- /* One command: the comment, then a prompt sign, the command in mono (wrapping when it's long, never scrolling
+       sideways), and a copy button (components/copy-button.html). */ -}}
 {{- $commands := slice -}}
 {{- range .lines }}
   {{- if not .command }}{{ errorf "marketing-26/install-command: a line has no command (page %s)" $page.RelPermalink }}{{ end }}
-  {{- $html := printf `<qd-copy-snippet class="install-command__line" data-text="%s">` (htmlEscape .command) }}
+  {{- $html := `<div class="install-command__line">` }}
   {{- with .comment }}{{ $html = printf `%s<p class="install-command__comment"># %s</p>` $html (htmlEscape .) }}{{ end }}
-  {{- $html = printf `%s<div class="install-command__row"><span class="install-command__prompt" aria-hidden="true">$</span><pre class="install-command__command"><qd-code language="shell"><code>%s</code></qd-code></pre>` $html (htmlEscape .command) }}
-  {{- $html = printf `%s<button class="button install-command__copy" data-variant="ghost" data-size="icon-sm" type="button" aria-label="Copy">%s%s</button></div><span class="visually-hidden" role="status" aria-live="polite"></span></qd-copy-snippet>` $html (partial "marketing-26/icon.html" (dict "name" "copy" "size" 16 "class" "install-command__icon-copy")) (partial "marketing-26/icon.html" (dict "name" "check" "size" 16 "class" "install-command__icon-done")) }}
+  {{- $html = printf `%s<div class="install-command__row"><span class="install-command__prompt" aria-hidden="true">$</span><pre class="install-command__command web-code"><qd-code language="shell"><code>%s</code></qd-code></pre>%s</div></div>` $html (partial "marketing-26/lib/code-lines.html" .command) (partial "marketing-26/components/copy-button.html" (dict "page" $page "text" .command "label" "Copy command" "class" "install-command__copy")) }}
   {{- $commands = $commands | append $html }}
 {{- end -}}
 

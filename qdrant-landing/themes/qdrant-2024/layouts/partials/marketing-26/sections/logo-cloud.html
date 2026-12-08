@@ -4,9 +4,10 @@
 
   Params:
     page    Page    required
-    logos   slice   required, maps of { name, logo? (an id in the kit's web/assets/logos/customers), href? (the
-                    customer's case study: in the grid its cell becomes a link, marked with an arrow) }; without a
-                    logo the name stands in, set as text
+    logos   slice   required, maps of { name, logo? (an id in the kit's web/assets/logos/customers), brand? (a
+                    partner's or an integration's id in the kit's web/content/brand-logos.ts, "partners/aws"), href?
+                    (the customer's case study: in the grid its cell becomes a link, marked with an arrow) }; without
+                    a logo the name stands in, set as text
     layout  string  optional: "row" (default, one row with an optional label), "grid" (a hairline cell grid that
                     reaches the rails, only logos in its cells), "wall" (a denser hairline grid, six across, whose
                     logos turn to their own colors on hover), or "marquee" (one row that drifts slowly sideways,

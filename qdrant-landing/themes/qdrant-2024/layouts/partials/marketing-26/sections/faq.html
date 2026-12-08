@@ -34,6 +34,7 @@
       {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "tabs") }}
       {{- $base := printf "faq-%s" (urlize .header.title) }}
     <qd-tabs class="faq__categories">
+      {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "tab-row") }}
       <div class="tab-list web-tray faq__tabs" role="tablist" aria-label="Categories">
         {{- range $i, $c := .categories }}
         <button class="tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>{{ $c.label }}</button>

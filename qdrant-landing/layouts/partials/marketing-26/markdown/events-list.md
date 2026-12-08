@@ -1,7 +1,8 @@
 {{- /* events-list as Markdown: each group under its title, each event with its date, type, place, time, link, and
        line. An event without a page (href "#") has no link. */ -}}
 {{ with .header }}{{ partial "marketing-26/markdown/_header.md" . }}{{ end }}
-{{- range $g := slice (dict "title" .upcomingTitle "events" .upcoming) (dict "title" .pastTitle "events" .past) }}
+{{- $events := partial "marketing-26/lib/events-list-events.html" . }}
+{{- range $g := slice (dict "title" .upcomingTitle "events" $events.upcoming) (dict "title" .pastTitle "events" $events.past) }}
 {{- with $g.events }}
 {{ with $g.title }}### {{ . }}{{ end }}
 {{ range . }}

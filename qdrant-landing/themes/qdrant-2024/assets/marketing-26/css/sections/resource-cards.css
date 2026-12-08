@@ -23,7 +23,7 @@
     }
   }
   [data-layout="list"] & {
-    gap: var(--qd-spacing-12);
+    gap: var(--web-card-gap);
   }
 }
 .resource-cards__item {

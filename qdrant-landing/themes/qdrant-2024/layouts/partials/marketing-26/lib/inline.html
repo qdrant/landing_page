@@ -1,11 +1,18 @@
 {{- /*
-  inline: text with `code` and **bold** marked, as content keeps it, as HTML (the kit's Inline,
-  web/sections/blog-grid.tsx). The text is escaped first, so nothing else in it becomes markup.
+  inline: text with `code`, **bold**, and [links](href) marked, as content keeps it, as HTML (the kit's Inline,
+  web/lib/inline.tsx). The text is escaped first, so nothing else in it becomes markup. A link is a text link
+  (web-link), always underlined since it sits in running text, code inside it in the link's color; a link off the site
+  opens in a new tab. A link's text may hold code, bold, and one level of brackets; its address may hold one level of
+  parentheses, so ".../Foo_(bar)" stays whole.
 
   Params: the text (string)
   Returns: template.HTML
 */ -}}
 {{- $html := htmlEscape . -}}
+{{- $label := `((?:[^\[\]]|\[[^\[\]]*\])+)` -}}
+{{- $href := `(?:[^()\s]|\([^()\s]*\))+` -}}
+{{- $html = replaceRE (printf `\[%s\]\((https?://%s)\)` $label $href) `<a class="web-link inline-link" href="$2" target="_blank" rel="noreferrer">$1</a>` $html -}}
+{{- $html = replaceRE (printf `\[%s\]\((%s)\)` $label $href) `<a class="web-link inline-link" href="$2">$1</a>` $html -}}
 {{- $html = replaceRE "`([^`]+)`" `<code class="inline-code">$1</code>` $html -}}
-{{- $html = replaceRE `\*\*([^*]+)\*\*` `<strong class="inline-strong">$1</strong>` $html -}}
+{{- $html = replaceRE `\*\*(.+?)\*\*` `<strong class="inline-strong">$1</strong>` $html -}}
 {{- return ($html | safeHTML) -}}

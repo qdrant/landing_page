@@ -18,11 +18,12 @@
   &:hover {
     color: var(--foreground);
   }
-  &:focus-visible {
+  &:is(:focus-visible, :has(> input:focus-visible)) {
     outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
     outline-offset: 0;
   }
-  &:is([aria-selected="true"], [aria-pressed="true"]) {
+  /* A radio pill (a label holding its radio, the site form's one choice) is selected when its radio is checked. */
+  &:is([aria-selected="true"], [aria-pressed="true"], :has(> input:checked)) {
     --muted-foreground: var(--web-selected-muted);
     background: var(--web-selected);
     box-shadow: var(--web-selected-edge);
@@ -32,12 +33,32 @@
 /* A row of tabs on its own: a tray that hugs them (with the kit's .web-tray in the markup), scrolling sideways on
    phones when they don't fit. Its corners are 16px, the tab's 8px plus the 7px between them rounded up, so the two
    curves run parallel (the kit's tabListClass, 2026-12-01; 8px before). */
+/* On one line: where the tabs don't fit (on phones), the row scrolls sideways and swipes, snapping to a tab, with no
+   scrollbar, fading on the side with more tabs (web.css, data-more), and keeps the selected tab in view
+   (js/tab-row.js, the kit's useTabRow; design lead, 2026-12-03). A row of options in a form (radio pills) wraps
+   instead: data-wrap. */
 .tab-list {
   display: inline-flex;
   gap: var(--qd-spacing-4);
   max-inline-size: 100%;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 36px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
   border-radius: var(--qd-radius-md);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > * {
+    scroll-snap-align: start;
+  }
+  &[data-wrap] {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
 }
 /* A row of tabs in a panel's header: the header's bar, with a hairline under it. */
 .tab-bar {

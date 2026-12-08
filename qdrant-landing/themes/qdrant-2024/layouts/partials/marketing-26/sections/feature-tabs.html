@@ -54,6 +54,7 @@
 
     <qd-tabs class="feature-tabs__body">
       {{- if eq $layout "top" }}
+      {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "tab-row") }}
       <ul class="feature-tabs__list tab-list web-tray" role="tablist" aria-labelledby="{{ $titleId }}">
         {{- range $i, $item := .items }}
         <li>
@@ -81,7 +82,7 @@
         <ul class="feature-tabs__list" role="tablist" aria-orientation="vertical" aria-labelledby="{{ $titleId }}">
           {{- range $i, $item := .items }}
           <li class="feature-tabs__item">
-            <svg class="node web-hex web-hex-solid web-hex-clear feature-tabs__node" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0.5 6.53,2.25 6.53,5.75 3.5,7.5 0.47,5.75 0.47,2.25" /></svg>
+            <svg class="node web-hex web-hex-clear feature-tabs__node" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg>
             <button class="feature-tabs__tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>
               <span class="heading-card feature-tabs__tab-title">{{ $item.title }}</span>
               {{- with $item.text }}<span class="text-small feature-tabs__tab-text">{{ . }}</span>{{ end }}

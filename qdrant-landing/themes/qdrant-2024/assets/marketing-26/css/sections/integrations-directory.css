@@ -195,10 +195,18 @@
   justify-content: space-between;
   gap: var(--qd-spacing-12);
 }
-/* The kit's heading.card at 18px, leading-snug. */
+/* The logo in one color, at an even optical size in a 32px row, above the name. */
+.integrations-directory__logo-row {
+  display: flex;
+  align-items: center;
+  block-size: 32px;
+}
+.integrations-directory__logo {
+  --brand-logo-max-width: 9rem;
+  color: var(--foreground);
+}
+/* The name at the card heading's size (the kit's heading.card). */
 .integrations-directory__name {
-  font-size: var(--qd-font-size-18);
-  line-height: 1.375;
   transition: color 150ms;
 
   a:hover & {

@@ -14,6 +14,11 @@
   block-size: var(--icon-tile-size, 40px);
   border-radius: var(--qd-radius-sm);
 
+  /* xs: 24px, a little taller than a list item's 16px title line, for a mark beside each item. */
+  &[data-size="xs"] {
+    --icon-tile-size: 24px;
+    border-radius: var(--radius-md);
+  }
   &[data-size="sm"] {
     --icon-tile-size: 32px;
     border-radius: var(--radius-md);

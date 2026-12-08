@@ -4,7 +4,8 @@
 
   The colors come from the kit's own tokenizer (web/lib/code.tsx), run by <qd-code> (js/code.js), since Hugo
   can't run it at build time. The code is plain text in the HTML, so without the script it reads the same in the
-  text color only.
+  text color only. Long lines wrap, hanging two characters in (lib/code-lines.html). A copy button sits at the title
+  bar's right, or in the code's top-right corner without a title (components/copy-button.html).
 
   Params:
     page      Page    required
@@ -37,13 +38,16 @@
 {{- end -}}
 {{- if not (in $languages $lang) }}{{ errorf "marketing-26/code-panel: language %q is not one of %s (page %s)" $lang (delimit $languages ", ") .page.RelPermalink }}{{ end -}}
 {{- if ne $lang "text" }}{{ partial "marketing-26/require-js.html" (dict "page" .page "name" "code") }}{{ end -}}
-<figure class="code-panel"{{ if .flush }} data-flush{{ end }}{{ with .width }} style="--code-panel-width: {{ . | safeCSS }}"{{ end }}>
+<figure class="code-panel" data-copy-root{{ if .flush }} data-flush{{ end }}{{ if not .title }} data-untitled{{ end }}{{ with .width }} style="--code-panel-width: {{ . | safeCSS }}"{{ end }}>
   {{- with .title }}
   <figcaption class="code-panel__bar">
     <span class="code-panel__dots" aria-hidden="true"><span class="web-window-dot"></span><span class="web-window-dot"></span><span class="web-window-dot"></span></span>
     <span class="code-panel__title">{{ . }}</span>
+    {{ partial "marketing-26/components/copy-button.html" (dict "page" $.page "class" "code-panel__copy") }}
   </figcaption>
+  {{- else }}
+  {{ partial "marketing-26/components/copy-button.html" (dict "page" $.page "class" "code-panel__copy") }}
   {{- end }}
-  <qd-code class="code-panel__code" language="{{ $lang }}"><pre><code>{{ strings.TrimSpace .code }}</code></pre></qd-code>
+  <qd-code class="code-panel__code" language="{{ $lang }}"><pre class="web-code"><code>{{ partial "marketing-26/lib/code-lines.html" .code }}</code></pre></qd-code>
 </figure>
 {{- /* */ -}}

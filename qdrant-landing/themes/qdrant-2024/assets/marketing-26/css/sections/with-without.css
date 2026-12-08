@@ -41,7 +41,7 @@
 /* Each case on a hairline, 20px above and below, none below the last. */
 .with-without__item {
   display: flex;
-  gap: var(--qd-spacing-16);
+  gap: var(--qd-spacing-12);
   padding-block: 20px;
   border-block-start: 1px solid var(--web-line);
 

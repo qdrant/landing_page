@@ -68,6 +68,7 @@
       {{- if $toggle }}{{ partial "marketing-26/require-js.html" (dict "page" .page "name" "tabs") }}{{ end }}
     <qd-tabs class="pricing-tiers__groups">
       {{- if $toggle }}
+      {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "tab-row") }}
       <div class="tab-list web-tray pricing-tiers__toggle" role="tablist" aria-label="Deployment">
         {{- range $i, $g := .groups }}
         <button class="tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>{{ $g.label }}</button>

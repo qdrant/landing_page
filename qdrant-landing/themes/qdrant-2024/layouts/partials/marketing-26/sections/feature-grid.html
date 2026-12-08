@@ -34,7 +34,7 @@
 {{- if not (in (slice "cards" "cells" "index") $appearance) }}{{ errorf "marketing-26/feature-grid: appearance %q is not cards, cells, or index" $appearance }}{{ end -}}
 {{- $marker := .marker | default "icon" -}}
 {{- $tones := .tones | default "indigo" -}}
-{{- $toneList := slice "indigo" "teal" "blue" "purple" "cyan" "green" "orange" "pink" -}}
+{{- $toneList := slice "indigo" "teal" "blue" "purple" "green" "orange" "pink" -}}
 {{- $titleId := "" -}}
 {{- with .header }}{{ $titleId = printf "%s-title" (urlize .title) }}{{ end -}}
 
@@ -66,7 +66,7 @@
           <h3 class="heading-card">{{ $title | safeHTML }}</h3>
         </div>
         <div class="feature-grid__index-body">
-          {{- with $item.text }}<p class="text-small">{{ . }}</p>{{ end }}
+          {{- with $item.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
           {{- with $item.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
         </div>
       </li>
@@ -112,7 +112,7 @@
           <div class="feature-grid__centered-head">
             {{ $markerHTML }}{{ with $tag }}{{ . }}{{ end }}
             <h3 class="heading-card">{{ $title | safeHTML }}</h3>
-            {{- with $item.text }}<p class="text-small">{{ . }}</p>{{ end }}
+            {{- with $item.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
           </div>
           <div class="feature-grid__around">
             <div class="feature-grid__around-visual">{{ $visual }}</div>
@@ -132,7 +132,7 @@
             <div class="feature-grid__text">
               {{- with $tag }}<span class="feature-grid__tag">{{ . }}</span>{{ end }}
               <h3 class="heading-card">{{ $title | safeHTML }}</h3>
-              {{- with $item.text }}<p class="text-small">{{ . }}</p>{{ end }}
+              {{- with $item.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
             </div>
             {{ partial "marketing-26/components/feature-points.html" (dict "points" $item.points) }}
             {{ $link | safeHTML }}
@@ -147,7 +147,7 @@
         <div class="feature-grid__text">
           {{- with $tag }}<span class="feature-grid__tag">{{ . }}</span>{{ end }}
           <h3 class="heading-card">{{ $title | safeHTML }}</h3>
-          {{- with $item.text }}<p class="text-small">{{ . }}</p>{{ end }}
+          {{- with $item.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
         </div>
         {{- with $visual }}<div class="feature-grid__visual">{{ . }}</div>{{ end }}
         {{ partial "marketing-26/components/feature-points.html" (dict "points" $item.points) }}

@@ -33,6 +33,10 @@
   }
 }
 /* A name standing in for a logo until the file is exported. */
+.backers__logo {
+  --brand-logo-max-width: 10rem;
+  color: var(--muted-foreground);
+}
 .backers__name {
   color: var(--muted-foreground);
   font-family: var(--qd-font-family-display);

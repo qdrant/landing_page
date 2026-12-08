@@ -1,0 +1,17 @@
+{{- /*
+  comparison-cell: one value of the comparison table (sections/comparison-table.html): true a check, false or null a
+  dash (each with its words for screen readers), a map { text, link: { label, href } } its text and link, else the
+  site's own words.
+
+  Params: the value
+*/ -}}
+{{- $v := . -}}
+{{- if eq $v true -}}
+  {{ partial "marketing-26/icon.html" (dict "name" "check" "size" 16 "class" "comparison__check") }}<span class="visually-hidden">Included</span>
+{{- else if or (eq $v false) (eq $v nil) -}}
+  {{ partial "marketing-26/icon.html" (dict "name" "minus" "size" 16 "class" "comparison__dash") }}<span class="visually-hidden">Not included</span>
+{{- else if reflect.IsMap $v -}}
+  {{ $v.text }} <a class="web-link comparison__link" href="{{ $v.link.href }}"{{ (partial "marketing-26/lib/external-link.html" $v.link.href).attrs }}>{{ $v.link.label }}{{ (partial "marketing-26/lib/external-link.html" $v.link.href).note }}</a>
+{{- else -}}
+  {{ $v }}
+{{- end -}}

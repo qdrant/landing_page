@@ -146,3 +146,68 @@
   min-inline-size: 0;
   color: var(--foreground);
 }
+
+/* feed: the site's changelog. The filters on one row (each scrolls sideways on phones, js/tab-row.js), then a month
+   heading over each month's entries down the line; from md the line and nodes sit right of an 8rem column for the
+   day. js/product-filter.js hides the entries, months, and empty text that don't apply. */
+.changelog [hidden] {
+  display: none;
+}
+.changelog__feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-48);
+}
+.changelog__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+}
+.changelog__month {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-32);
+}
+.changelog__timeline[data-layout="feed"]::before {
+  @media (width >= 768px) {
+    inset-inline-start: calc(8rem + 3px);
+  }
+}
+.changelog__entry {
+  position: relative;
+  display: grid;
+  gap: var(--qd-spacing-12);
+  padding-block-end: var(--qd-spacing-48);
+  padding-inline-start: var(--qd-spacing-32);
+
+  /* The last one shown: the script hides the ones after it. */
+  &:not(:has(~ :not([hidden]))) {
+    padding-block-end: 0;
+  }
+  @media (width >= 768px) {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 0;
+    padding-inline-start: 0;
+  }
+  & > .changelog__node {
+    @media (width >= 768px) {
+      inset-inline-start: 8rem;
+    }
+  }
+}
+.changelog__day {
+  @media (width >= 768px) {
+    padding-block-start: 2px;
+    padding-inline-end: var(--qd-spacing-32);
+  }
+}
+.changelog__entry-body {
+  gap: var(--qd-spacing-16);
+}
+.changelog__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-4) var(--qd-spacing-16);
+}

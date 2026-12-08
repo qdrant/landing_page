@@ -19,3 +19,16 @@
   max-inline-size: var(--customer-logo-max-width, none);
   object-fit: contain;
 }
+
+/* A partner's, an integration's, or an investor's logo (partials/marketing-26/components/brand-logo.html, the kit's
+   BrandLogo): the company's own file as an alpha mask, painted in the current text color. --brand-logo-height sets the
+   size; the width follows the proportions, up to --brand-logo-max-width. */
+.brand-logo {
+  display: inline-block;
+  flex-shrink: 0;
+  block-size: var(--brand-logo-height, 28px);
+  aspect-ratio: var(--brand-logo-ratio, 4 / 1);
+  max-inline-size: var(--brand-logo-max-width, none);
+  background-color: currentColor;
+  mask: var(--brand-logo) center / contain no-repeat;
+}

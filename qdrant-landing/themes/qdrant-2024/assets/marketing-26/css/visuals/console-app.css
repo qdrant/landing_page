@@ -479,7 +479,7 @@
   }
 }
 .console-app__hybrid-icon {
-  color: var(--qd-color-cyan-400);
+  color: var(--qd-color-blue-400);
 }
 .console-app__logo {
   inline-size: 24px;
@@ -1459,7 +1459,7 @@
   min-inline-size: 0;
 }
 
-/* Light: the indigo, teal, cyan and chart steps for a light surface. Written out, as the theme attribute is on <html>. */
+/* Light: the indigo, teal, blue and chart steps for a light surface. Written out, as the theme attribute is on <html>. */
 [data-theme="light"] .console-app {
   --console-tint: color-mix(in oklab, var(--qd-color-indigo-600) 10%, transparent);
   --console-accent-border: var(--qd-color-indigo-600);
@@ -1473,7 +1473,7 @@
   display: block;
 }
 [data-theme="light"] .console-app__hybrid-icon {
-  color: var(--qd-color-cyan-600);
+  color: var(--qd-color-blue-600);
 }
 [data-theme="light"] .console-app__k8s {
   background: var(--qd-color-orange-500);

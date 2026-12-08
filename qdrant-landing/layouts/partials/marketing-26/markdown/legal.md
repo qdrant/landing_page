@@ -11,7 +11,7 @@
 {{ else if eq .type "h3" }}
 ### {{ .text }}
 {{ else if eq .type "p" }}
-{{ .text }}
+{{ if .lines }}{{ replace .text "\n" "\\\n" }}{{ else }}{{ replace .text "\n" " " }}{{ end }}
 {{ else if eq .type "list" }}
 {{ $ordered := eq .ordered true }}
 {{- range $i, $item := .items }}

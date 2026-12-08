@@ -7,7 +7,8 @@
     header     map     required { kicker?, title, description? }: the title on the left, the story's first line on
                        the right
     chapters   slice   optional (rows), maps of { text: [paragraphs], media? (the photo slot's label, "Photo" by
-                       default) }
+                       default), image? { src, srcLarge? (the same photo at twice the size), alt, focus? ("top" keeps the photo's top
+                       edge when the slot crops it, "bottom" its bottom; centered by default) } }
     statement  string  optional, the closing line, set large
     vision     map     optional { title, text }
     mission    map     optional { title, text }
@@ -16,8 +17,8 @@
     surface    string  optional: "default" or "raised"
     id         string  optional, the section's id
 
-  The photo slots are the kit's placeholder (MediaFrame: a dotted ground and its label) until the team's own
-  photos can be shown; the website has no raster images yet (marketing-26-assets).
+  A chapter's photo fills its slot, cropped to the slot's 16:10. Without one, the slot is the kit's placeholder
+  (MediaFrame: a dotted ground and its label).
 */ -}}
 {{- if not .header.title }}{{ errorf "marketing-26/about-story: header.title is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $layout := .layout | default "rows" -}}
@@ -62,12 +63,18 @@
           <p class="text-body">{{ . }}</p>
           {{- end }}
         </div>
-        <div class="about-story__media web-tray" aria-hidden="true">
+        <div class="about-story__media web-tray"{{ if not $chapter.image }} aria-hidden="true"{{ end }}>
           <div class="about-story__frame web-plate">
+            {{- with $chapter.image }}
+              {{- if not .src }}{{ errorf "marketing-26/about-story: a chapter's image needs a src (page %s)" $.page.File.Path }}{{ end }}
+              {{- with .focus }}{{ if not (in (slice "top" "bottom") .) }}{{ errorf "marketing-26/about-story: image focus %q is not top or bottom (page %s)" . $.page.File.Path }}{{ end }}{{ end }}
+            <img class="about-story__image"{{ with .focus }} data-focus="{{ . }}"{{ end }} src="{{ .src }}"{{ with .srcLarge }} srcset="{{ $chapter.image.src }} 1x, {{ . }} 2x"{{ end }} alt="{{ .alt }}" loading="lazy" decoding="async">
+            {{- else }}
             <span class="about-story__label">
               {{- partial "marketing-26/icon.html" (dict "name" "image" "size" 16) -}}
               {{ $chapter.media | default "Photo" -}}
             </span>
+            {{- end }}
           </div>
         </div>
       </div>

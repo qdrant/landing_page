@@ -62,3 +62,32 @@
   flex-direction: column;
   gap: var(--qd-spacing-4);
 }
+/* The card's foot: the place with its pin, and the LinkedIn link at the end, under a line. */
+.profile-grid__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-16);
+  margin-block-start: auto;
+  padding-block-start: var(--qd-spacing-16);
+  border-block-start: 1px solid var(--web-line);
+}
+.profile-grid__location {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+
+  & .icon {
+    flex-shrink: 0;
+    color: var(--muted-foreground);
+  }
+}
+.profile-grid__linkedin {
+  display: inline-flex;
+  margin-inline-start: auto;
+  color: var(--muted-foreground);
+
+  &:hover {
+    color: var(--web-link);
+  }
+}

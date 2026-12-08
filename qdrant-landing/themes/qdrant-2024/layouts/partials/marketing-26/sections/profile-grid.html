@@ -6,14 +6,17 @@
   Params:
     page      Page    required
     header    map     required { kicker?, title, description?, action? { label, href } (a text link) }
-    profiles  slice   required, maps of { name, role, bio, distinguished? bool }, in the site's order
+    profiles  slice   required, maps of { name, role, bio?, distinguished? bool, photo? (the person's photo: a URL or
+                      a site path, shown round, the initials until it loads or if it fails), location? (with a pin),
+                      linkedin? (a URL, opens in a new tab) }, in the site's order; the location and LinkedIn link sit
+                      under a line at the card's foot
     badge     string  optional, the words on a distinguished profile's badge ("Distinguished" by default, as the kit)
     columns   int     optional: 3 (default) or 4, from lg; two at md, one on phones
     surface   string  optional: "default" or "raised"
     id        string  optional, the section's id
 
-  Photos are the initials until a page supplies them (lib/team-grid-photo.html); a person with a GitHub login in the
-  kit's authors list shows that picture.
+  A person without a photo shows the initials, or the GitHub picture of their login in the kit's authors list
+  (lib/team-grid-photo.html).
 */ -}}
 {{- if not .header.title }}{{ errorf "marketing-26/profile-grid: header.title is required (page %s)" .page.File.Path }}{{ end -}}
 {{- if not .profiles }}{{ errorf "marketing-26/profile-grid: profiles is required (page %s)" .page.File.Path }}{{ end -}}
@@ -38,7 +41,7 @@
       {{- range .profiles }}
       <li class="profile-grid__card web-plate">
         <div class="profile-grid__top">
-          {{ partial "marketing-26/lib/team-grid-photo.html" (dict "name" .name "size" "64") }}
+          {{ partial "marketing-26/lib/team-grid-photo.html" (dict "name" .name "src" .photo "size" "64") }}
           {{- if .distinguished }}
           {{- /* The design system's outline Badge with an icon (badge.css), which components/badge.html has no slot for. */}}
           <span class="badge profile-grid__badge" data-variant="outline">
@@ -51,7 +54,22 @@
           <h3 class="heading-card">{{ .name }}</h3>
           <p class="text-small">{{ .role }}</p>
         </div>
-        <p class="text-small">{{ .bio }}</p>
+        {{- with .bio }}
+        <p class="text-small">{{ . }}</p>
+        {{- end }}
+        {{- if or .location .linkedin }}
+        <div class="profile-grid__foot">
+          {{- with .location }}
+          <span class="text-small profile-grid__location">{{ partial "marketing-26/icon.html" (dict "name" "map-pin" "size" 16) }}{{ . }}</span>
+          {{- end }}
+          {{- $name := .name }}
+          {{- with .linkedin }}
+          <a class="profile-grid__linkedin" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $name }} on LinkedIn (opens in a new tab)">
+            {{- partial "marketing-26/components/mono-image.html" (dict "src" "brand-kit/web/assets/social/linkedin.svg" "label" "LinkedIn" "width" "16px" "height" "16px") -}}
+          </a>
+          {{- end }}
+        </div>
+        {{- end }}
       </li>
       {{- end }}
     </ul>

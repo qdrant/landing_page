@@ -1,7 +1,7 @@
 {{- /* comparison-table as Markdown: a table, checks as "Yes" and dashes as "No". */ -}}
 {{ partial "marketing-26/markdown/_header.md" .header }}
 {{ $cols := .columns -}}
-| {{ .rowHeader }} |{{ range $cols }} {{ .label }} |{{ end }}
+| {{ .rowHeader | default "" }} |{{ range $cols }} {{ .label }} |{{ end }}
 |---|{{ range $cols }}---|{{ end }}
 {{ range .groups -}}
 {{ with .title }}| **{{ . }}** |{{ range $cols }} |{{ end }}

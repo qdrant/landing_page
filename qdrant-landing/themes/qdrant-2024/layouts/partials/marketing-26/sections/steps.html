@@ -11,9 +11,9 @@
                       "row" (default) side by side on a line, a node on each step;
                       "list"     down a line beside the heading, which sticks from lg;
                       "cells"    each step a cell of a hairline grid led by a large mono number in --web-number
-                                 (a proposal in the kit, used by its Hybrid Cloud page);
+                                 (used by the kit's Hybrid Cloud page);
                       "pipeline" each step on a plate with its label, the plates joined by a line through a filled
-                                 node (the kit's LinkNode; a proposal).
+                                 node (the kit's LinkNode). Both kept by the design lead, 2026-12-02.
   Three steps per row from md, four when there are four. The labels are mono and indigo (--web-indigo-text), and a
   node on a line stands 8px clear of it (Node clear, web.css .web-hex-clear; design lead, 2026-12-01).
 */ -}}
@@ -23,7 +23,7 @@
 {{- if not (in (slice "row" "list" "cells" "pipeline") $layout) }}{{ errorf "marketing-26/steps: layout %q is not row, list, cells, or pipeline" $layout }}{{ end -}}
 {{- $titleId := printf "%s-title" (urlize .header.title) -}}
 {{- $count := len .steps -}}
-{{- $node := `<svg class="node web-hex web-hex-solid web-hex-clear steps__node" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0.5 6.53,2.25 6.53,5.75 3.5,7.5 0.47,5.75 0.47,2.25" /></svg>` -}}
+{{- $node := `<svg class="node web-hex web-hex-clear steps__node" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg>` -}}
 
 <section class="steps section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
   {{ partial "marketing-26/lib/rails.html" (dict) }}
@@ -45,7 +45,7 @@
         {{- with $s.label }}<span class="steps__label" data-own>{{ . }}</span>{{ end }}
         {{- else if eq $layout "pipeline" }}
           {{- if lt $i (sub $count 1) }}
-        <span class="steps__joint" aria-hidden="true"><span></span><svg class="node web-hex web-hex-solid web-hex-active" viewBox="0 0 7 8"><polygon points="3.5,0.5 6.53,2.25 6.53,5.75 3.5,7.5 0.47,5.75 0.47,2.25" /></svg><span></span></span>
+        <span class="steps__joint" aria-hidden="true"><span></span><svg class="node web-hex" viewBox="0 0 7 8"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg><span></span></span>
           {{- end }}
         <div class="steps__plate web-plate">
           <span class="steps__label">{{ $label }}</span>

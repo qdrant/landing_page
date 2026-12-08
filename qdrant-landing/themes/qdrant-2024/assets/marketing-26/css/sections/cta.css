@@ -59,11 +59,11 @@
     justify-content: center;
   }
 }
-/* Centered, so the statement and its line grow wider than the reading measure for balance: up to 1024px and 768px
-   (the kit's cta.tsx, max-w-5xl and max-w-3xl, design lead, 2026-12-01). */
+/* Centered, so the statement and its line grow wider than the reading measure for balance, in characters (web.css):
+   the statement up to 34ch of its own size, the line up to 56ch (the kit's cta.tsx, design lead, 2026-12-02). */
 .cta__statement {
-  max-inline-size: 64rem;
+  max-inline-size: var(--web-measure-title);
 }
 .cta__description {
-  max-inline-size: 48rem;
+  max-inline-size: var(--web-measure-centered);
 }

@@ -6,7 +6,8 @@
    A left-aligned block (stacked or action, under an h2) is one box as wide as its text's reading measure, so the
    kicker, title, and description wrap at the same edge; the box sets the lead's 18px, so its 52ch is the
    description's own measure. A page's H1 keeps its layout's width. A centered block grows wider for balance
-   instead: the title up to 1024px, the text up to 768px (the kit's section-header.tsx, design lead, 2026-12-01). */
+   instead, still counted in characters (web.css): the title up to 34ch of its own size (about 45 characters), the
+   text up to 56ch (about 77) (the kit's section-header.tsx, design lead, 2026-12-02). */
 .section-header {
   display: flex;
   flex-direction: column;
@@ -63,12 +64,12 @@
 }
 .section-header__title {
   [data-align="center"] & {
-    max-inline-size: 64rem;
+    max-inline-size: var(--web-measure-title);
   }
 }
 .section-header__description {
   [data-align="center"] & {
-    max-inline-size: 48rem;
+    max-inline-size: var(--web-measure-centered);
     margin-inline: auto;
   }
 }
