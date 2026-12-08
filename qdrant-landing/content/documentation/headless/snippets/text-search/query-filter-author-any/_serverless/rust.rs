@@ -5,10 +5,10 @@ use qdrant_client::serverless::{
 pub async fn main() -> anyhow::Result<()> {
     let client = QdrantServerless::from_url("https://serverless.<region>.cloud.qdrant.io").api_key("<your-api-key>").build()?; // @hide
 
-    let filter = Filter::should([
-        Condition::matches("author", "Larry Niven".to_string()),
-        Condition::matches("author", "Jerry Pournelle".to_string()),
-    ]);
+    let filter = Filter::must([Condition::matches(
+        "author",
+        vec!["Larry Niven".to_string(), "Jerry Pournelle".to_string()],
+    )]);
 
     client
         .query(
