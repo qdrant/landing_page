@@ -79,7 +79,7 @@ By default, each query is assigned an equal weight. In reality, one retriever is
 
 The `rrf` query allows you to configure relative weights for each of the prefetches. For example, if you have two prefetches and assign a weight of 3.0 to the first and 1.0 to the second, a document ranked third in the first query scores the same as a document ranked first in the second query. In the case of non-overlapping result sets, these weights return three results from the first set for every one result from the second set.
 
-Weights should be provided as an array of numbers, where each weight is applied to the corresponding prefetch in the order they are defined. The number of weights must match the number of prefetches, and each weight must be a finite number greater than or equal to 0. As of 1.21.0, Qdrant rejects negative, NaN, and infinite weights with a 400 error.
+Weights should be provided as an array of numbers, where each weight is applied to the corresponding prefetch in the order they are defined. The number of weights must match the number of prefetches, and each weight must be a finite number. As of 1.21.0, Qdrant rejects NaN and infinite weights with a 400 error. Negative weights are allowed, and they demote the points of a prefetch.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-rrf-weights/" >}}
 
