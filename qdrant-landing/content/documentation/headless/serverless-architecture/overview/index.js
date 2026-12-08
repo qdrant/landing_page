@@ -5,14 +5,14 @@
  * Five parts: the application, the API, write processing, search workers, and
  * object storage. Four buttons pick a request type (a write with wait=false, a
  * write with wait=true, a read on a warm collection, a read on a cold one), and
- * a dot travels along the arrows, one step at a time, with a caption per step.
- * Arrows are one-way and dots move with them. The step list under the caption
- * tells the same story without the animation.
+ * a dot travels along the arrows, one step at a time. One caption per request
+ * type summarizes the whole request and doesn't change between steps. Arrows
+ * are one-way and dots move with them.
  *
  * In the background, whatever request type is selected, every search worker
  * checks object storage for changes to the collections it holds, every few
  * seconds and on its own timer (the dashed, double-ended arrows). The worker
- * that holds "your collection" only checks while the collection is warm. A
+ * that holds your collection only checks while the collection is warm. A
  * write with wait=false becomes searchable on that worker's next check; with
  * wait=true, the API asks the workers that hold the collection to load the
  * change right away, and answers once they have.
@@ -39,32 +39,25 @@ const LABEL =
 // ---------------------------------------------------------------------------
 // Drawing
 
-function box(id, x, y, w, h, name, sub, kind, small) {
-  const cx = x + w / 2;
+// The name sits in the vertical middle of the box: its baseline is the
+// center plus half the cap height (about 0.35em).
+function box(id, x, y, w, h, name, kind, small) {
+  const size = small ? 13 : 15;
   return (
     `<g class="qi-saf__part qi-saf__k--${kind}" data-box="${id}">` +
     `<rect class="qi-saf__box" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>` +
-    `<text class="qi-saf__name${small ? ' qi-saf__name--sm' : ''}" x="${cx}" y="${y + h / 2 - 3}" text-anchor="middle">${name}</text>` +
-    `<text class="qi-label${small ? ' qi-saf__label--sm' : ''}" x="${cx}" y="${y + h / 2 + 15}" text-anchor="middle">${sub}</text>` +
+    `<text class="qi-saf__name${small ? ' qi-saf__name--sm' : ''}" x="${x + w / 2}" y="${Math.round(y + h / 2 + size * 0.35)}" text-anchor="middle">${name}</text>` +
     '</g>'
   );
 }
 
-// A search worker: its name, then a memory and a disk-cache strip. Worker 2
-// holds "your collection" and starts warm; workers 1 and 3 hold other
-// collections. `labels` is false in the narrow drawing, where strips are bare.
-function worker(i, x, y, w, h, labels) {
+// A search worker: a plain box, filled by state. Worker 2 holds your
+// collection and starts warm; workers 1 and 3 hold other collections.
+function worker(i, x, y, w, h) {
   const state = i === 2 ? 'is-warm' : 'is-other';
-  const sh = labels ? 30 : 28;
-  const strip = (sy, text) =>
-    `<rect class="qi-saf__strip" x="${x + 6}" y="${sy}" width="${w - 12}" height="${sh}" rx="4"/>` +
-    (labels ? `<text class="qi-label" x="${x + w / 2}" y="${sy + 19}" text-anchor="middle">${text}</text>` : '');
   return (
     `<g class="qi-saf__part qi-saf__worker qi-saf__k--read ${state}" data-box="worker${i}">` +
     `<rect class="qi-saf__box" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>` +
-    `<text class="qi-saf__name ${labels ? 'qi-saf__name--sm' : 'qi-saf__name--xs'}" x="${x + w / 2}" y="${y + 19}" text-anchor="middle">worker</text>` +
-    strip(y + 28, 'memory') +
-    strip(y + 34 + sh, 'disk') +
     '</g>'
   );
 }
@@ -84,283 +77,282 @@ const pathD = (pts) => 'M' + pts.map((p) => p.join(' ')).join(' L');
 // layout gives the same ids, so the flows work on both.
 // [id, points, label x, label y, label, anchor]
 const WIDE = {
-  size: [960, 520],
+  // The drawing spans x 100-840 and y 12-384; the view crops to it with a
+  // 12-unit margin, so it fills the island's width.
+  view: [88, 0, 764, 396],
   edges: [
     [
       'request',
       [
-        [468, 68],
-        [468, 118],
+        [468, 52],
+        [468, 102],
       ],
       460,
-      98,
+      82,
       'request',
       'end',
     ],
     [
       'response',
       [
-        [492, 120],
-        [492, 70],
+        [492, 104],
+        [492, 54],
       ],
       500,
-      98,
+      82,
       'response',
       'start',
     ],
     [
       'route',
       [
-        [410, 140],
-        [259, 140],
-        [259, 260],
+        [410, 116],
+        [259, 116],
+        [259, 228],
       ],
       335,
-      132,
+      108,
       'route',
       'middle',
     ],
     [
       'results',
       [
-        [271, 262],
-        [271, 156],
-        [408, 156],
+        [271, 230],
+        [271, 132],
+        [408, 132],
       ],
       340,
-      172,
+      148,
       'results',
       'middle',
     ],
     [
       'write',
       [
-        [550, 140],
-        [698, 140],
-        [698, 248],
+        [550, 116],
+        [698, 116],
+        [698, 228],
       ],
       620,
-      132,
+      108,
       'write',
       'middle',
     ],
     [
       'ack',
       [
-        [672, 250],
-        [672, 156],
-        [552, 156],
+        [672, 230],
+        [672, 132],
+        [552, 132],
       ],
       612,
-      172,
+      148,
       'reply',
       'middle',
     ],
     [
       'load',
       [
-        [265, 440],
-        [265, 368],
+        [265, 344],
+        [265, 272],
       ],
       255,
-      422,
+      326,
       'load',
       'end',
     ],
     [
       'record',
       [
-        [610, 366],
-        [610, 438],
+        [610, 270],
+        [610, 342],
       ],
       616,
-      408,
+      312,
       'record',
       'start',
     ],
     [
       'apply',
       [
-        [700, 366],
-        [700, 438],
+        [700, 270],
+        [700, 342],
       ],
       706,
-      408,
+      312,
       'apply',
       'start',
     ],
     [
       'index',
       [
-        [780, 366],
-        [780, 438],
+        [780, 270],
+        [780, 342],
       ],
       786,
-      408,
+      312,
       'index',
       'start',
     ],
   ],
-  // Worker 1's arrow sits on its outer side, clear of the "your collection" label.
   checks: [
     [
-      [131, 439],
-      [131, 367],
+      [195, 343],
+      [195, 271],
     ],
     [
-      [297, 439],
-      [297, 367],
+      [297, 343],
+      [297, 271],
     ],
     [
-      [399, 439],
-      [399, 367],
+      [399, 343],
+      [399, 271],
     ],
   ],
-  checkLabel: [405, 422, 'start'],
-  target: [255, 383, 'end'],
+  checkLabel: [405, 326, 'start'],
   speed: 1,
   draw: () =>
-    `<rect class="qi-saf__frame" x="100" y="226" width="330" height="168" rx="10"/>` +
-    `<text class="qi-saf__frame-label" x="112" y="248">Search workers</text>` +
-    box('app', 410, 12, 140, 56, 'Application', 'your client', 'neutral') +
-    box('api', 410, 120, 140, 56, 'API', 'one endpoint', 'neutral') +
-    worker(1, 117, 262, 92, 104, true) +
-    worker(2, 219, 262, 92, 104, true) +
-    worker(3, 321, 262, 92, 104, true) +
-    box('write', 530, 250, 310, 116, 'Write processing', 'records, applies, indexes', 'write') +
-    box('store', 100, 440, 740, 64, 'Object storage', 'all collections', 'store'),
+    `<rect class="qi-saf__frame" x="100" y="194" width="330" height="104" rx="10"/>` +
+    `<text class="qi-saf__frame-label" x="112" y="216">Search workers</text>` +
+    box('app', 410, 12, 140, 40, 'Application', 'neutral') +
+    box('api', 410, 104, 140, 40, 'API', 'neutral') +
+    worker(1, 117, 230, 92, 40) +
+    worker(2, 219, 230, 92, 40) +
+    worker(3, 321, 230, 92, 40) +
+    box('write', 530, 230, 310, 40, 'Write processing', 'write') +
+    box('store', 100, 344, 740, 40, 'Object storage', 'store'),
 };
 
 const NARROW = {
-  size: [400, 520],
+  view: [0, 0, 400, 372],
   edges: [
     [
       'request',
       [
-        [192, 60],
-        [192, 102],
+        [192, 44],
+        [192, 86],
       ],
       184,
-      86,
+      70,
       'request',
       'end',
     ],
     [
       'response',
       [
-        [208, 104],
-        [208, 62],
+        [208, 88],
+        [208, 46],
       ],
       216,
-      86,
+      70,
       'response',
       'start',
     ],
     [
       'route',
       [
-        [130, 126],
-        [91, 126],
-        [91, 230],
+        [130, 100],
+        [91, 100],
+        [91, 198],
       ],
       null,
     ],
     [
       'results',
       [
-        [103, 232],
-        [103, 140],
-        [128, 140],
+        [103, 200],
+        [103, 114],
+        [128, 114],
       ],
       null,
     ],
     [
       'write',
       [
-        [270, 126],
-        [304, 126],
-        [304, 220],
+        [270, 100],
+        [304, 100],
+        [304, 198],
       ],
       null,
     ],
     [
       'ack',
       [
-        [290, 222],
-        [290, 140],
-        [272, 140],
+        [290, 200],
+        [290, 114],
+        [272, 114],
       ],
       null,
     ],
     [
       'load',
       [
-        [97, 440],
-        [97, 330],
+        [97, 312],
+        [97, 238],
       ],
       null,
     ],
     [
       'record',
       [
-        [240, 328],
-        [240, 438],
+        [240, 236],
+        [240, 310],
       ],
       245,
-      392,
+      282,
       'record',
       'start',
     ],
     [
       'apply',
       [
-        [297, 328],
-        [297, 438],
+        [297, 236],
+        [297, 310],
       ],
       302,
-      392,
+      282,
       'apply',
       'start',
     ],
     [
       'index',
       [
-        [354, 328],
-        [354, 438],
+        [354, 236],
+        [354, 310],
       ],
       359,
-      392,
+      282,
       'index',
       'start',
     ],
   ],
   checks: [
     [
-      [30, 439],
-      [30, 331],
+      [56, 311],
+      [56, 237],
     ],
     [
-      [110, 439],
-      [110, 331],
+      [110, 311],
+      [110, 237],
     ],
     [
-      [164, 439],
-      [164, 331],
+      [164, 311],
+      [164, 237],
     ],
   ],
   checkLabel: null,
-  target: [97, 350, 'middle'],
   speed: 400 / 960,
   draw: () =>
-    `<rect class="qi-saf__frame" x="10" y="190" width="185" height="176" rx="10"/>` +
-    `<text class="qi-saf__frame-label" x="20" y="210">Search workers</text>` +
-    box('app', 130, 8, 140, 52, 'Application', 'your client', 'neutral', true) +
-    box('api', 130, 104, 140, 52, 'API', 'one endpoint', 'neutral', true) +
-    worker(1, 18, 232, 50, 96, false) +
-    worker(2, 72, 232, 50, 96, false) +
-    worker(3, 126, 232, 50, 96, false) +
-    box('write', 205, 222, 185, 106, 'Write processing', 'record, apply, index', 'write', true) +
-    box('store', 10, 440, 380, 56, 'Object storage', 'all collections', 'store', true),
+    `<rect class="qi-saf__frame" x="10" y="158" width="185" height="102" rx="10"/>` +
+    `<text class="qi-saf__frame-label" x="20" y="178">Search workers</text>` +
+    box('app', 130, 8, 140, 36, 'Application', 'neutral', true) +
+    box('api', 130, 88, 140, 36, 'API', 'neutral', true) +
+    worker(1, 18, 200, 50, 36) +
+    worker(2, 72, 200, 50, 36) +
+    worker(3, 126, 200, 50, 36) +
+    box('write', 205, 200, 185, 36, 'Write processing', 'write', true) +
+    box('store', 10, 312, 380, 36, 'Object storage', 'store', true),
 };
 
 function edgeSvg([id, pts, lx, ly, text, anchor]) {
@@ -377,7 +369,6 @@ function edgeSvg([id, pts, lx, ly, text, anchor]) {
 /** SVG markup for one composition: 'wide' or 'narrow'. No DOM needed. */
 export function figure(layout = 'wide', attrs = '') {
   const L = layout === 'narrow' ? NARROW : WIDE;
-  const [w, h] = L.size;
   const checks =
     '<g class="qi-saf__checks">' +
     L.checks
@@ -391,7 +382,7 @@ export function figure(layout = 'wide', attrs = '') {
       : '') +
     '</g>';
   return (
-    `<svg ${attrs} viewBox="0 0 ${w} ${h}" role="img" aria-label="${LABEL}">` +
+    `<svg ${attrs} viewBox="${L.view.join(' ')}" role="img" aria-label="${LABEL}">` +
     '<g class="qi-saf__drawing">' +
     '<defs>' +
     marker('qi-saf-head', 'qi-saf__head--edge') +
@@ -402,7 +393,6 @@ export function figure(layout = 'wide', attrs = '') {
     L.draw() +
     L.edges.map(edgeSvg).join('') +
     checks +
-    `<text class="qi-saf__target-label" x="${L.target[0]}" y="${L.target[1]}" text-anchor="${L.target[2]}">your collection</text>` +
     '<g class="qi-saf__bgdots"></g><g class="qi-saf__dots"></g>' +
     '</g></svg>'
   );
@@ -411,19 +401,19 @@ export function figure(layout = 'wide', attrs = '') {
 // ---------------------------------------------------------------------------
 // Flows
 //
-// A step: caption (text), entry in the step list (list), arrows to light up
+// A flow: button label, summary (its one caption), kind, warm (whether worker 2
+// starts warm), and steps.
+// A step: arrows to light up
 // (edges), dots that travel at once (moves), and optional effects: hot (boxes
 // to emphasize), busy (worker 2 pulses), wait (ms to hold), warmAfter
 // (worker 2 becomes warm), awaitCheck (wait for worker 2's next check), bg
 // (a background step, drawn fainter).
-// A move: segs (arrow ids, followed in order), tag next to the dot, reply
-// (hollow dot), bg (faint dot), slow (duration factor).
+// A move: segs (arrow ids, followed in order), reply (hollow dot), bg (faint
+// dot), slow (duration factor).
 
 const BG_INDEX = {
-  text: 'Later, in the background, the new points are indexed: the HNSW index and quantized vectors are built, and the indexed segment is written to object storage. Search workers pick those up on a later check too.',
-  list: 'Later: the new points are indexed in the background',
   edges: ['index'],
-  moves: [{ segs: ['index'], tag: 'index', bg: true }],
+  moves: [{ segs: ['index'], bg: true }],
   hot: ['write'],
   bg: true,
 };
@@ -431,41 +421,33 @@ const BG_INDEX = {
 const FLOWS = {
   writeFalse: {
     label: 'Write, wait=false',
+    summary:
+      'Once a write is recorded in object storage, the call immediately returns. The write is then applied to the collection’s segments, and on their next check, a few seconds later, search workers load the change and the points become searchable. Indexing follows in the background.',
     kind: 'write',
     warm: true,
     steps: [
       {
-        text: 'Your application sends an upsert with <code>wait=false</code>.',
-        list: 'Send an upsert',
         edges: ['request'],
-        moves: [{ segs: ['request'], tag: 'upsert' }],
+        moves: [{ segs: ['request'] }],
       },
       {
-        text: 'The API passes the write to write processing.',
-        list: 'Pass the write to write processing',
         edges: ['write'],
-        moves: [{ segs: ['write'], tag: 'upsert' }],
+        moves: [{ segs: ['write'] }],
       },
       {
-        text: 'The write is recorded in object storage, together with other writes to the same collection that arrive at the same moment.',
-        list: 'Record the write in object storage',
         edges: ['record'],
         hot: ['write'],
-        moves: [{ segs: ['record'], tag: 'record' }],
+        moves: [{ segs: ['record'] }],
       },
       {
-        text: 'Once the write is recorded, the call returns. The write isn’t applied yet: after the call has returned, it’s applied to the collection’s segments in object storage.',
-        list: 'The call returns; the write is applied',
         edges: ['ack', 'response', 'apply'],
         hot: ['write'],
         moves: [
-          { segs: ['ack', 'response'], tag: 'acknowledged', reply: true },
-          { segs: ['apply'], tag: 'apply' },
+          { segs: ['ack', 'response'], reply: true },
+          { segs: ['apply'] },
         ],
       },
       {
-        text: 'Search workers check object storage every few seconds for changes to the collections they hold. On its next check, the worker that holds the collection finds the change and loads it. From now on, the points are searchable.',
-        list: 'On the next check, the change is loaded: searchable',
         edges: [],
         moves: [],
         awaitCheck: true,
@@ -475,139 +457,103 @@ const FLOWS = {
   },
   waitTrue: {
     label: 'Write, wait=true',
+    summary:
+      'After a write is recorded and applied to the collection’s segments in object storage, the API asks the search workers that hold the collection to load the change. Once they report back, the call returns with the points searchable. Indexing follows in the background.',
     kind: 'write',
     warm: true,
     steps: [
       {
-        text: 'Your application sends an upsert with <code>wait=true</code>.',
-        list: 'Send an upsert',
         edges: ['request'],
-        moves: [{ segs: ['request'], tag: 'upsert' }],
+        moves: [{ segs: ['request'] }],
       },
       {
-        text: 'The API passes the write to write processing.',
-        list: 'Pass the write to write processing',
         edges: ['write'],
-        moves: [{ segs: ['write'], tag: 'upsert' }],
+        moves: [{ segs: ['write'] }],
       },
       {
-        text: 'The write is recorded in object storage. The call keeps waiting.',
-        list: 'Record the write in object storage',
         edges: ['record'],
         hot: ['write'],
-        moves: [{ segs: ['record'], tag: 'record' }],
+        moves: [{ segs: ['record'] }],
       },
       {
-        text: 'The write is applied to the collection’s segments in object storage. The call is still waiting.',
-        list: 'Apply the write',
         edges: ['apply'],
         hot: ['write'],
-        moves: [{ segs: ['apply'], tag: 'apply' }],
+        moves: [{ segs: ['apply'] }],
       },
       {
-        text: 'Write processing confirms to the API that the write is applied. The call is still waiting.',
-        list: 'Confirm that the write is applied',
         edges: ['ack'],
-        moves: [{ segs: ['ack'], tag: 'applied' }],
+        moves: [{ segs: ['ack'] }],
       },
       {
-        text: 'The API asks the search workers that hold the collection to load the change now, instead of at their next check.',
-        list: 'Ask the search workers to load the change now',
         edges: ['route'],
-        moves: [{ segs: ['route'], tag: 'reload' }],
+        moves: [{ segs: ['route'] }],
       },
       {
-        text: 'The search workers load the change from object storage.',
-        list: 'Search workers load the change',
         edges: ['load'],
-        moves: [{ segs: ['load'], tag: 'change' }],
+        moves: [{ segs: ['load'] }],
         busy: true,
       },
       {
-        text: 'The search workers report back to the API that they have loaded the change.',
-        list: 'Search workers report back',
         edges: ['results'],
-        moves: [{ segs: ['results'], tag: 'loaded' }],
+        moves: [{ segs: ['results'] }],
       },
       {
-        text: 'Only now does the call return, and the points are searchable. The exception: when new points have to wait for indexing under a heavy write load, the call doesn’t complete. It waits, then returns <code>wait_timeout</code> or a timeout error, even though the write is stored.',
-        list: 'The call returns: searchable',
         edges: ['response'],
-        moves: [{ segs: ['response'], tag: 'completed', reply: true }],
+        moves: [{ segs: ['response'], reply: true }],
       },
       BG_INDEX,
     ],
   },
   readWarm: {
     label: 'Read, warm collection',
+    summary:
+      'Your application sends a query, and the API routes it to a search worker that has the collection loaded. The worker runs it mostly from its memory and local disk cache, and the results return through the API.',
     kind: 'read',
     warm: true,
     steps: [
       {
-        text: 'Your application sends a query.',
-        list: 'Send a query',
         edges: ['request'],
-        moves: [{ segs: ['request'], tag: 'query' }],
+        moves: [{ segs: ['request'] }],
       },
       {
-        text: 'The API routes the query to a search worker that has the collection loaded.',
-        list: 'Route to a worker that has it loaded',
         edges: ['route'],
-        moves: [{ segs: ['route'], tag: 'query' }],
+        moves: [{ segs: ['route'] }],
       },
       {
-        text: 'The worker runs the query, mostly from its memory and local disk cache. Data it hasn’t cached yet is read from object storage.',
-        list: 'Run the query, mostly from memory and disk cache',
-        edges: [],
-        moves: [],
-        busy: true,
-        wait: 1400,
-      },
-      {
-        text: 'The results return to your application.',
-        list: 'Return the results',
         edges: ['results', 'response'],
-        moves: [{ segs: ['results', 'response'], tag: 'results', reply: true }],
+        moves: [{ segs: ['results', 'response'], reply: true }],
       },
     ],
   },
   readCold: {
     label: 'Read, cold collection',
+    summary:
+      'Your application queries a collection that no search worker has loaded. The API routes the query to a worker, which first loads what it needs from object storage: the extra time a cold query takes. Then it runs the query, the results return, and the collection is warm again.',
     kind: 'read',
     warm: false,
     steps: [
       {
-        text: 'Your application queries a collection that hasn’t been queried for a while. No search worker has it loaded.',
-        list: 'Send a query to an idle collection',
         edges: ['request'],
-        moves: [{ segs: ['request'], tag: 'query' }],
+        moves: [{ segs: ['request'] }],
       },
       {
-        text: 'The API routes the query to a search worker.',
-        list: 'Route to a search worker',
         edges: ['route'],
-        moves: [{ segs: ['route'], tag: 'query' }],
+        moves: [{ segs: ['route'] }],
       },
       {
-        text: 'The worker first loads what the query needs from object storage into its memory and local disk cache. This is the extra time a cold query takes.',
-        list: 'Load the collection from object storage (slower)',
         edges: ['load'],
-        moves: [{ segs: ['load'], tag: 'collection data', slow: 6 }],
+        moves: [{ segs: ['load'], slow: 6 }],
         warmAfter: true,
       },
       {
-        text: 'The worker runs the query. The collection is warm again.',
-        list: 'Run the query',
         edges: [],
         moves: [],
         busy: true,
         wait: 1000,
       },
       {
-        text: 'The results return to your application. Later queries find the collection warm, until it goes unqueried for a while again.',
-        list: 'Return the results',
         edges: ['results', 'response'],
-        moves: [{ segs: ['results', 'response'], tag: 'results', reply: true }],
+        moves: [{ segs: ['results', 'response'], reply: true }],
       },
     ],
   },
@@ -621,11 +567,20 @@ export function mount(node) {
   node.classList.add('qi-saf');
   node.innerHTML = [
     '<div class="qi-fig">',
-    '  <div class="qi-controls">',
-    '    <div class="qi-group" role="group" aria-label="Request type">',
-    ...Object.entries(FLOWS).map(
-      ([k, f]) =>
-        `      <button type="button" class="qi-chip" data-flow="${k}" aria-pressed="false"><span class="qi-chip__swatch qi-saf__k--${f.kind}"></span>${f.label}</button>`,
+    '  <div class="qi-controls qi-controls--split qi-saf__controls">',
+    // Writes on one row, reads on the next.
+    '    <div class="qi-group qi-saf__types" role="group" aria-label="Request type">',
+    ...['write', 'read'].map(
+      (kind) =>
+        '      <div class="qi-group">' +
+        Object.entries(FLOWS)
+          .filter(([, f]) => f.kind === kind)
+          .map(
+            ([k, f]) =>
+              `<button type="button" class="qi-chip" data-flow="${k}" aria-pressed="false"><span class="qi-chip__swatch qi-saf__k--${f.kind}"></span>${f.label}</button>`,
+          )
+          .join('') +
+        '</div>',
     ),
     '    </div>',
     '    <div class="qi-group" role="group" aria-label="Playback">',
@@ -635,18 +590,13 @@ export function mount(node) {
     '    </div>',
     '  </div>',
     '  <div class="qi-saf__stage"></div>',
-    '  <div class="qi-saf__below">',
-    '    <p class="qi-status qi-saf__status" role="status" aria-live="polite"></p>',
-    '    <div class="qi-saf__scale">not to scale</div>',
-    '    <ol class="qi-saf__steps"></ol>',
-    '  </div>',
+    '  <p class="qi-status qi-saf__status" role="status" aria-live="polite"></p>',
     '</div>',
   ].join('');
 
   const $ = (s) => node.querySelector(s);
   const stage = $('.qi-saf__stage');
   const statusEl = $('.qi-saf__status');
-  const listEl = $('.qi-saf__steps');
   const playBtn = $('[data-act="play"]');
   const stepBtn = $('[data-act="step"]');
 
@@ -667,7 +617,6 @@ export function mount(node) {
 
   function setWarm(on) {
     target().classList.toggle('is-warm', on);
-    stage.querySelector('.qi-saf__target-label').classList.toggle('is-shown', on);
   }
 
   function flashTarget() {
@@ -687,16 +636,6 @@ export function mount(node) {
     });
     stage.querySelectorAll('[data-box]').forEach((b) => b.classList.remove('is-hot', 'is-busy'));
     ((s && s.hot) || []).forEach((b) => stage.querySelector(`[data-box="${b}"]`).classList.add('is-hot'));
-  }
-
-  function renderList() {
-    const f = FLOWS[flowKey];
-    listEl.innerHTML = f.steps
-      .map((s, i) => {
-        const cls = [i === stepIdx ? 'is-now' : i < stepIdx ? 'is-done' : '', s.bg ? 'is-bg' : ''].join(' ').trim();
-        return `<li data-i="${i}"${cls ? ` class="${cls}"` : ''}>${s.list}</li>`;
-      })
-      .join('');
   }
 
   // Resolves after `ms` of unpaused time, or as soon as the run changes.
@@ -733,10 +672,10 @@ export function mount(node) {
     });
   }
 
-  function makeDot(parent, cls, r, tag) {
+  function makeDot(parent, cls, r) {
     const g = document.createElementNS(NS, 'g');
     g.setAttribute('class', cls);
-    g.innerHTML = `<circle r="${r}"/>` + (tag ? `<text x="14" y="-12">${tag}</text>` : '');
+    g.innerHTML = `<circle r="${r}"/>`;
     parent.appendChild(g);
     return g;
   }
@@ -744,7 +683,7 @@ export function mount(node) {
   async function animateMove(move, token, instant) {
     const f = FLOWS[flowKey];
     const cls = `qi-saf__dot qi-saf__k--${f.kind}${move.reply ? ' is-reply' : ''}${move.bg ? ' is-bg' : ''}`;
-    const g = makeDot(dotsEl(), cls, 9, move.tag);
+    const g = makeDot(dotsEl(), cls, 9);
     for (const id of move.segs) {
       const path = pathOf(id);
       const L = path.getTotalLength();
@@ -762,9 +701,7 @@ export function mount(node) {
     const s = f.steps[i];
     stepIdx = i;
     dotsEl().innerHTML = '';
-    statusEl.innerHTML = s.text;
     setStepView(s);
-    renderList();
     syncButtons();
     await Promise.all(s.moves.map((m) => animateMove(m, token, instant)));
     if (token !== run) return;
@@ -773,7 +710,7 @@ export function mount(node) {
         // Step or reduced motion: show the outcome of the next check at once.
         const path = pathOf('check2');
         place(
-          makeDot(dotsEl(), 'qi-saf__dot qi-saf__k--read', 9, 'change'),
+          makeDot(dotsEl(), 'qi-saf__dot qi-saf__k--read', 9),
           path.getPointAtLength(path.getTotalLength()),
         );
         flashTarget();
@@ -831,17 +768,13 @@ export function mount(node) {
     setStepView(null);
     setWarm(FLOWS[key].warm);
     stage.dataset.kind = FLOWS[key].kind;
-    statusEl.innerHTML = reduced
-      ? 'Use <b>Step</b> to follow the request one step at a time.'
-      : 'Pick a request type to follow it through the diagram.';
-    renderList();
+    statusEl.innerHTML = FLOWS[key].summary;
     playing = (autoplayIt || playing) && !reduced;
     syncButtons();
     if (playing) autoplay(run);
   }
 
-  // Shows step i at once, holding there (Step, a click in the step list, or a
-  // re-rendered drawing).
+  // Shows step i at once, holding there (Step, or a re-rendered drawing).
   async function jumpTo(i) {
     run++;
     releasePending();
@@ -876,7 +809,7 @@ export function mount(node) {
     }
     pendingChange = null;
     g.remove();
-    const c = makeDot(dotsEl(), 'qi-saf__dot qi-saf__k--read', 9, 'change');
+    const c = makeDot(dotsEl(), 'qi-saf__dot qi-saf__k--read', 9);
     await travel(c, path, 0, L, L / speed, alive);
     flashTarget();
     change();
@@ -915,10 +848,6 @@ export function mount(node) {
     if (stepIdx < FLOWS[flowKey].steps.length - 1) jumpTo(stepIdx + 1);
   });
   $('[data-act="replay"]').addEventListener('click', () => start(flowKey, true));
-  listEl.addEventListener('click', (ev) => {
-    const li = ev.target.closest('li');
-    if (li) jumpTo(Number(li.dataset.i));
-  });
 
   function layout() {
     const n = node.clientWidth > 0 && node.clientWidth < NARROW_PX;
