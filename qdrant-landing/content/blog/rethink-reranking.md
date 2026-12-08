@@ -149,7 +149,7 @@ Every pattern trades something. Each cost has a unit you can price from your own
 | Rescoring in the query | A sharper order from a stored vector, with inference optional | Storage for the extra vector. Cut RAM use with [TurboQuant quantization](/documentation/manage-data/quantization/#turboquant-quantization), which keeps the original vectors. Price it as the monthly figure from the [Cloud calculator](https://cloud.qdrant.io/calculator?provider=aws&region=us-east-1&vectors=15000000&dimension=1024&replicas=2&quantization=Scalar&storageOptimized=false&sparseVectors=0&sparseElements=0). |
 | External reranker | A model you pick | Inference on every query: latency and GPU. Price it as searches × candidates × cost per candidate. |
 
-Lead with rescoring when storage allows it. Use fusion when the budget is leanest. [Reranking in Qdrant](/articles/reranking-in-qdrant/) measures what late interaction rescoring, MUVERA, and cross-encoders add in quality, latency, and storage on five public datasets.
+Lead with rescoring when storage allows it. Use fusion when the budget is leanest.
 
 You save when you move any of these patterns into the query, because extra engines and merge code leave the query path. Price the saving as each engine's monthly license and hosting bill, plus engineer hours per month × loaded hourly rate.
 
