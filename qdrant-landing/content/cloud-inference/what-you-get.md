@@ -1,6 +1,6 @@
 ---
 label: What You Get
-title: Embed and Search in One Request
+title: Send Raw Text and Get Ranked Results Back
 description: Qdrant Cloud Inference ships a set of hosted models you call through the same API you search with, plus a proxy to external providers such as OpenAI, Cohere, and OpenRouter.
 image:
   src: /img/cloud-inference/inference-flow.png
