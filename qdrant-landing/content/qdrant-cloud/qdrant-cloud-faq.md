@@ -15,7 +15,7 @@ list:
         answer: Official SDKs for Python, TypeScript, Rust, Go, Java, and .NET. The REST and gRPC APIs are documented and identical to open-source Qdrant, so any community client built against the OSS engine works against Cloud.
       - id: 3
         question: Can I bring my own embedding model?
-        answer: Yes. Qdrant Cloud is model-agnostic, so you can bring vectors from OpenAI, Cohere, Voyage, or your own fine-tunes. If you want one less vendor, Qdrant Cloud Inference generates text embeddings in the same request as your search, using models like MiniLM, mxbai-embed-large-v1, SPLADE, and BM25, at no token cost.
+        answer: Yes. Qdrant Cloud is model-agnostic, so you can bring vectors from OpenAI, Cohere, Voyage, or your own fine-tunes. If you want one less vendor, Qdrant Cloud Inference generates text embeddings when you upsert or search, using models like MiniLM, mxbai-embed-large-v1, SPLADE, and BM25, at no token cost.
   - id: 1
     title: Pricing and Billing
     questions:
