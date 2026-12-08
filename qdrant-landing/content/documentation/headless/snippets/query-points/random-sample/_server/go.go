@@ -12,9 +12,13 @@ func Main() {
 		Port: 6334,
 	})
 
-	if err != nil { panic(err) } // @hide
+	// @hide-start
+	if err != nil {
+		panic(err)
+	}
+	// @hide-end
 
-	client.QueryGroups(context.Background(), &qdrant.QueryPointGroups{
+	client.Query(context.Background(), &qdrant.QueryPoints{
 		CollectionName: "{collection_name}",
 		Query:          qdrant.NewQuerySample(qdrant.Sample_Random),
 	})

@@ -32,5 +32,4 @@ func Main() {
 			Must: []*qdrant.Condition{qdrant.NewMatchText("title", "space")},
 		},
 	})
-
 }

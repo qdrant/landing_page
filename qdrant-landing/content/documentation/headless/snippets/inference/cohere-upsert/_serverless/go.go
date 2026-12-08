@@ -24,7 +24,7 @@ func Main() {
 		CollectionName: "{collection_name}",
 		Points: []*qdrant.PointStruct{
 			{
-				Id: qdrant.NewIDNum(uint64(1)),
+				Id: qdrant.NewIDNum(1),
 				Vectors: qdrant.NewVectorsImage(&qdrant.Image{
 					Model: "cohere/embed-v4.0",
 					Image: qdrant.NewValueString("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mNk+M9Qz0AEYBxVSF+FAAhKDveksOjmAAAAAElFTkSuQmCC"),

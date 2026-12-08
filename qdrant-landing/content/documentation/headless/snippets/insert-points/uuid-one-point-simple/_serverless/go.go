@@ -23,8 +23,8 @@ func Main() {
 		Points: []*qdrant.PointStruct{
 			{
 				Id:      qdrant.NewID("5c56c793-69f3-4fbf-87e6-c4bf54c28c26"),
-				Vectors: qdrant.NewVectors(0.05, 0.61, 0.76, 0.74),
-				Payload: qdrant.NewValueMap(map[string]any{"color": "Red"}),
+				Vectors: qdrant.NewVectors(0.9, 0.1, 0.1),
+				Payload: qdrant.NewValueMap(map[string]any{"color": "red"}),
 			},
 		},
 	})

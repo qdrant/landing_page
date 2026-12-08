@@ -19,11 +19,12 @@ func Main() {
 	// @hide-end
 
 	client.Count(context.Background(), &qdrant.CountPoints{
-		CollectionName: "midlib",
+		CollectionName: "{collection_name}",
 		Filter: &qdrant.Filter{
 			Must: []*qdrant.Condition{
 				qdrant.NewMatch("color", "red"),
 			},
 		},
+		Exact: qdrant.PtrOf(true),
 	})
 }

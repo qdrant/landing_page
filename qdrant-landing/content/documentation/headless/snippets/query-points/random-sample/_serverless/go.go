@@ -18,7 +18,7 @@ func Main() {
 	}
 	// @hide-end
 
-	client.QueryGroups(context.Background(), &qdrant.QueryPointGroups{
+	client.Query(context.Background(), &qdrant.QueryPoints{
 		CollectionName: "{collection_name}",
 		Query:          qdrant.NewQuerySample(qdrant.Sample_Random),
 	})

@@ -14,9 +14,11 @@ func Main() {
 		APIKey: "<paste-your-openrouter-key-here>",
 		UseTLS: true,
 	})
-	// @hide-end
 
-	if err != nil { panic(err) } // @hide
+	if err != nil {
+		panic(err)
+	}
+	// @hide-end
 
 	ctx := qdrant.WithHeader(context.Background(), "openrouter-api-key", "<YOUR_OPENROUTER_API_KEY>")
 
@@ -24,7 +26,7 @@ func Main() {
 		CollectionName: "{collection_name}",
 		Points: []*qdrant.PointStruct{
 			{
-				Id: qdrant.NewIDNum(uint64(1)),
+				Id: qdrant.NewIDNum(1),
 				Vectors: qdrant.NewVectorsDocument(&qdrant.Document{
 					Model: "openrouter/mistralai/mistral-embed-2312",
 					Text:  "Recipe for baking chocolate chip cookies",

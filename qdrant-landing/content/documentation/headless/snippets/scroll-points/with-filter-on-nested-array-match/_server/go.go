@@ -12,13 +12,17 @@ func Main() {
 		Port: 6334,
 	})
 
-	if err != nil { panic(err) } // @hide
+	// @hide-start
+	if err != nil {
+		panic(err)
+	}
+	// @hide-end
 
 	client.Scroll(context.Background(), &qdrant.ScrollPoints{
 		CollectionName: "{collection_name}",
 		Filter: &qdrant.Filter{
 			Should: []*qdrant.Condition{
-				qdrant.NewMatch("country.cities[].sightseeing", "Germany"),
+				qdrant.NewMatch("country.cities[].sightseeing", "Osaka Castle"),
 			},
 		},
 	})

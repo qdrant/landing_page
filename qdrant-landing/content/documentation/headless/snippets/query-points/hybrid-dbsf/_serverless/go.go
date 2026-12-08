@@ -27,7 +27,7 @@ func Main() {
 				Limit: qdrant.PtrOf(uint64(20)),
 			},
 			{
-				Query: qdrant.NewQueryDense([]float32{0.01, 0.45, 0.67}),
+				Query: qdrant.NewQuery(0.01, 0.45, 0.67),
 				Using: qdrant.PtrOf("dense"),
 				Limit: qdrant.PtrOf(uint64(20)),
 			},

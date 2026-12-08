@@ -22,9 +22,7 @@ func Main() {
 		CollectionName: "{collection_name}",
 		Filter: &qdrant.Filter{
 			Must: []*qdrant.Condition{
-				qdrant.NewSlice(
-	        3, 8,
-				),
+				qdrant.NewSlice(8, 3),
 			},
 		},
 	})
