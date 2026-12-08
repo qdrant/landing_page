@@ -17,6 +17,14 @@ If you've [decided](/documentation/deployment-options/) that dedicated clusters 
 
 ## Choose a Deployment Model
 
+{{< island
+    path="content/documentation/headless/deployment-options/responsibilities"
+    ratio="740 / 478"
+    title="Who runs each layer of a dedicated cluster, and where it runs, in each deployment model."
+>}}
+![Hybrid Cloud: your infrastructure holds your Kubernetes, which holds the Qdrant Operator and Agent, run by Qdrant, and the cluster they run, which holds your collections. Your application sends requests to your collections. The Cloud Console in Qdrant Cloud, run by Qdrant, manages the Operator. You choose the cluster settings in it. You run the infrastructure and Kubernetes.](/documentation/deployment-options/responsibilities.svg)
+{{< /island >}}
+
 | | Managed | Hybrid | Private | OSS |
 | --- | --- | --- | --- | --- |
 | Where clusters run | Qdrant-owned infrastructure on AWS, GCP, or Azure | Your Kubernetes clusters, in any environment | Your Kubernetes clusters, in any environment | Any infrastructure you run, such as Docker or Kubernetes |
