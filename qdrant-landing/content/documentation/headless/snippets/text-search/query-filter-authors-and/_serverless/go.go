@@ -35,5 +35,4 @@ func Main() {
 		WithPayload: qdrant.NewWithPayload(true),
 		Filter:      &andFilter,
 	})
-
 }

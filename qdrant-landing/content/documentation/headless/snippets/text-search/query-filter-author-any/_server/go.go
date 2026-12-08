@@ -21,9 +21,8 @@ func Main() {
 	// @hide-end
 
 	anyFilter := qdrant.Filter{
-		Should: []*qdrant.Condition{
-			qdrant.NewMatch("author", "Larry Niven"),
-			qdrant.NewMatch("author", "Jerry Pournelle"),
+		Must: []*qdrant.Condition{
+			qdrant.NewMatchKeywords("author", "Larry Niven", "Jerry Pournelle"),
 		},
 	}
 
@@ -37,5 +36,4 @@ func Main() {
 		WithPayload: qdrant.NewWithPayload(true),
 		Filter:      &anyFilter,
 	})
-
 }

@@ -24,7 +24,7 @@ func Main() {
 		CollectionName: "{collection_name}",
 		Points: []*qdrant.PointStruct{
 			{
-				Id: qdrant.NewIDNum(uint64(1)),
+				Id: qdrant.NewIDNum(1),
 				Vectors: qdrant.NewVectorsImage(&qdrant.Image{
 					Model: "jinaai/jina-clip-v2",
 					Image: qdrant.NewValueString("https://qdrant.tech/example.png"),

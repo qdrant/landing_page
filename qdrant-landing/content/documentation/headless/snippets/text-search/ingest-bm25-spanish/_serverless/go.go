@@ -22,11 +22,12 @@ func Main() {
 		CollectionName: "books",
 		Points: []*qdrant.PointStruct{
 			{
-				Id: qdrant.NewIDNum(uint64(1)),
+				Id: qdrant.NewIDNum(1),
 				Vectors: qdrant.NewVectorsMap(map[string]*qdrant.Vector{
 					"title-bm25": qdrant.NewVectorDocument(&qdrant.Document{
-						Model: "qdrant/bm25",
-						Text:  "La Máquina del Tiempo",
+						Model:   "qdrant/bm25",
+						Text:    "La Máquina del Tiempo",
+						Options: qdrant.NewValueMap(map[string]any{"language": "spanish"}),
 					}),
 				}),
 				Payload: qdrant.NewValueMap(map[string]any{
@@ -37,5 +38,4 @@ func Main() {
 			},
 		},
 	})
-
 }

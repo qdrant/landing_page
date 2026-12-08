@@ -27,5 +27,4 @@ func Main() {
 		Using:       qdrant.PtrOf("description-dense"),
 		WithPayload: qdrant.NewWithPayload(true),
 	})
-
 }

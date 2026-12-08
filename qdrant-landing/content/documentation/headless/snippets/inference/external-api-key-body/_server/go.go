@@ -14,15 +14,17 @@ func Main() {
 		APIKey: "<paste-your-api-key-here>",
 		UseTLS: true,
 	})
-	// @hide-end
 
-	if err != nil { panic(err) } // @hide
+	if err != nil {
+		panic(err)
+	}
+	// @hide-end
 
 	client.Upsert(context.Background(), &qdrant.UpsertPoints{
 		CollectionName: "{collection_name}",
 		Points: []*qdrant.PointStruct{
 			{
-				Id: qdrant.NewIDNum(uint64(1)),
+				Id: qdrant.NewIDNum(1),
 				Vectors: qdrant.NewVectorsDocument(&qdrant.Document{
 					Model: "openai/text-embedding-3-large",
 					Text:  "Recipe for baking chocolate chip cookies",

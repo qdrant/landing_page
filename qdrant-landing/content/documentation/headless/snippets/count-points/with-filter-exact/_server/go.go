@@ -12,14 +12,19 @@ func Main() {
 		Port: 6334,
 	})
 
-	if err != nil { panic(err) } // @hide
+	// @hide-start
+	if err != nil {
+		panic(err)
+	}
+	// @hide-end
 
 	client.Count(context.Background(), &qdrant.CountPoints{
-		CollectionName: "midlib",
+		CollectionName: "{collection_name}",
 		Filter: &qdrant.Filter{
 			Must: []*qdrant.Condition{
 				qdrant.NewMatch("color", "red"),
 			},
 		},
+		Exact: qdrant.PtrOf(true),
 	})
 }
