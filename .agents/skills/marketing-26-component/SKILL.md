@@ -54,18 +54,23 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 |---|---|
 | `components/button.html` | The design system's Button: `primary`, `secondary`, `ghost`, `outline`; sizes `default`, `sm`, `lg`, `icon`, `icon-sm`; a link with `href`, else a `<button>` |
 | `components/badge.html` | The outline Badge, optionally mono |
-| `components/icon-tile.html` | A Lucide icon on a tinted tile, by tone or index |
+| `components/icon-tile.html` | A Lucide icon on a tinted tile, by tone (seven families; `error`, red, only for what's wrong or against) or index; sizes `xs`, `sm`, `md`, `lg` |
 | `components/logo.html` | The logo for the current theme |
 | `components/mono-image.html` | A one-color SVG in the text color |
 | `components/hubspot-form.html` | A HubSpot form in the design system's look |
 | `components/customer-logo.html` | A customer logo from the kit, mono by default, `balance` to size by area, `version: color` for its color file (nothing when it has none) |
-| `components/copy-snippet.html` | One line to copy: a command (`language` colors it) or a prompt for `agents` |
-| `components/code-panel.html` | Code in a window frame, colored by the kit's tokenizer (`<qd-code>`) |
+| `components/copy-snippet.html` | One line to copy: a command (`language` colors it) or a prompt for `agents`; its button is the copy button |
+| `components/copy-button.html` | The website's copy button (the kit's CopyButton): every piece of code a visitor might run or paste has one. Copies `text`, else the visible `<pre>` in the nearest `[data-copy-root]`; a check for two seconds, an x in the error color when the copy fails, announced politely (`js/copy-button.js`). Never inside a `partialCached` partial. `js/copy-snippet.js` is no longer used |
+| `components/code-panel.html` | Code in a window frame, colored by the kit's tokenizer (`<qd-code>`), with the copy button |
+| `lib/code-lines.html` | Code as one span per line for a `<pre class="web-code">` (the kit's Code `block` mode): long lines wrap instead of scrolling, the wrapped part hanging two characters in. Every code plate uses it |
+| `components/brand-logo.html`, `lib/brand-logos.html` | A partner's, an integration's, or an investor's logo by its id in the kit's `web/content/brand-logos.ts` (`partners/aws`, `integrations/n8n`, `investors/avp`), in the text color, at an even optical size (`area`, `max`). Renders nothing for an unknown id, so the caller shows the name; `lib/brand-logos.html` (partialCached) lists the ids |
+| `lib/filter-tabs.html`, `lib/product-dot.html`, `lib/product-tag.html` | The kit's product filter (`web/lib/product-filter.tsx`): a row of filter tabs with counts and product dots, run by `<qd-product-filter>` (`js/product-filter.js`; hidden without JS, every item shows); a product's dot in its tone; a product's tag on an entry or a card. Used by the changelog feed and the roadmap |
+| `js/tab-row.js` | Keeps a row of tabs on one line on phones, scrolling and swiping (the integrations directory, the changelog feed, the benchmark chart, code snippets) |
 | `components/search-field.html` | The kit's search field; opens the site's qdrant-page-search dialog, restyled as the design system's Command dialog (`js/search-field.js`); 40px tall |
 | `components/post-card.html` | A blog post (a Hugo page) as a card: `md`, `lg`, `row`; its old preview image (`lib/post-image.html`) |
 | `components/authors.html`, `components/avatar.html` | A post's authors with GitHub pictures (logins read from the kit's `web/content/authors.ts` by `lib/github-logins.html`); the design system's Avatar |
 | `components/pagination.html` | The design system's Pagination, for Hugo's `page/N/` URLs |
-| `lib/inline.html` | `code` and **bold** in a line of content, as the kit's `Inline` |
+| `lib/inline.html` | `code`, **bold**, and [links](href) in a line of content, as the kit's `Inline` |
 | `icon.html` | A Lucide icon (`marketing-26-assets`) |
 | `lib/rails.html` | A section's rails and junctions |
 | `require-js.html` | Asks for a script module on this page |
@@ -87,16 +92,16 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `sections/feature-grid.html` | `cards`, `cells`, `index` (heading held on the left, rows on the right); markers (numbers 40px in `--web-number` in cards and cells); wide cards with a side or centered visual; title links, several links; a `cover` across a card's top (a demo's diagram or a drawing) |
 | `sections/feature-rows.html` | Alternating rows with framed visuals and an optional card pattern; titles in `heading-row` (one step under the H2), no numbers |
 | `sections/anchor-nav.html` | Sticky in-page tabs with scroll-spy (`js/anchor-nav.js`) |
-| `sections/comparison-table.html` | `plans`, `versus`, `matrix` |
+| `sections/comparison-table.html`, `lib/comparison-cell.html` | `plans`, `versus`, `matrix`; a cell is a check, a dash, `{ text, link }`, or words |
 | `sections/with-without.html` | When to use a product and when not to: two plates of checks (teal) and x marks (orange), a note and an action under them. The kit's `diff` layout is a proposal, not ported |
 | `sections/signup-form.html` | `application` (benefits on plates with icon tiles), `waitlist` (numbered reasons on hairlines), or, with no benefits, the heading beside the form, sticky from lg |
-| `components/site-form.html` | The site's forms on a plate (the kit's `SiteForm`): the design system's Input, Textarea, NativeSelect, and Checkbox drawn natively. Not wired, as the kit's (`method="dialog"` submits nowhere, required fields still checked); a page connects it to the site's HubSpot form when it moves to its real URL |
+| `components/site-form.html` | The site's forms on a plate (the kit's `SiteForm`): the design system's Input, Textarea, NativeSelect, and Checkbox drawn natively; `radio` (tab pills in a tray, none chosen at first) and `choices` (checkboxes; a required group is checked on submit by `js/site-form.js`, so pass `page`). Not wired, as the kit's (`method="dialog"` submits nowhere, required fields still checked); a page connects it to the site's HubSpot form through its section's `hubspot` |
 | `sections/case-studies.html` | `cards` (a customer logo instead of the name with `logo`), `featured` |
 | `sections/faq.html` | `narrow`, `split`, `categories` (tab pills per category, `js/tabs.js`), on `<details>` (`lib/faq-questions.html`) |
 | `sections/cta.html` | `centered`, `panel`, `band` |
-| `sections/logo-cloud.html` | `row`, `grid` (columns from the logo count, the last cell spans), `wall` (six across, own colors on hover), `marquee`; `label`, `intro` (an h2 in the h6 style), `action` above the logos |
+| `sections/logo-cloud.html` | `row`, `grid` (columns from the logo count, the last cell spans), `wall` (six across, own colors on hover), `marquee`; `label`, `intro` (an h2 in the h6 style), `action` above the logos; a customer `logo` or a partner's or integration's `brand` |
 | `sections/stats.html` | `cells`, `cards` |
-| `sections/bento.html`, `lib/bento-cards.html` | `checklist` (the checklist tile beside captioned visual tiles); `cards`: 4 to 6 cards arranged by count on six columns, media on the large ones, a bare 20px icon beside each title |
+| `sections/bento.html`, `lib/bento-cards.html` | `checklist` (the checklist tile beside captioned visual tiles); `cards`: 4 to 6 cards arranged by count on six columns, media on the large ones, a bare 20px icon beside each title; a card's `tag`, `link`, and own `visual`; the header optional for cards (`label` names the section instead), `media: false` for no placeholder |
 | `sections/testimonials.html` | `single`, `wall`, `metric` (quote beside its result in a hairline grid); `lead` is a kit proposal, not ported |
 | `sections/feature-tabs.html` | `vertical`, `top` (`js/tabs.js`); the kit dropped `window` (2026-11-30) |
 | `sections/article.html` | A blog post (the kit's Article): header, hero, the page's own content as Prose, sticky "On this page" (`js/contents.js`), share links, the author's bio |
@@ -119,20 +124,21 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `sections/pricing-tiers.html`, `lib/pricing-tiers-features.html` | `grid` (tiers in a hairline grid, the highlighted one marked, group tab pills, `js/tabs.js`), `enterprise` (wide cards with labeled lists); the calculator line. `rows` is a kit proposal, not ported |
 | `sections/pricing-calculator.html`, `lib/pricing-calculator-estimate.html` | `aside`, `stacked`: the RAM and disk estimate (the kit's formula, ported line for line); the server renders the default estimate, `<qd-pricing-calculator>` (`js/pricing-calculator.js`) updates it and announces it politely |
 | `sections/promo-banner.html` | `split` (text and a button beside a cover in a tray; the kit's placeholder outside production only, a production build fails without a visual), `slim` (one line in a plate) |
-| `sections/newsletter.html` | One email field and a Subscribe button: `band` (a hairline grid reaching the rails) or `card` (a centered plate); not wired |
-| `sections/contact.html` | The contact page: the H1 intro and option plates with icon tiles beside the site form (`components/site-form.html`) |
+| `sections/newsletter.html` | One email field and a Subscribe button: `band` (a hairline grid reaching the rails) or `card` (a centered plate); not wired, or the site's HubSpot form with `hubspot` |
+| `sections/contact.html` | The contact page: the H1 intro and option plates with icon tiles beside the site form (`components/site-form.html`), or the site's HubSpot form with `hubspot`; `titleAs: h2` where the form closes another page (Partners, Services, Integrations) |
 | `sections/resource-cards.html`, `lib/resource-cards-*.html` | Articles, courses, guides, videos as whole-card links, each kind with its own icon and tone: `grid`, `list` |
 | `sections/filterable-index.html` | A directory: sticky checkbox facets, search, live count, grid or list toggle (`<qd-filterable-index>`, `js/filterable-index.js`); everything shows without JS |
-| `sections/integrations-directory.html` | Category tab pills with counts, a search, and cards grouped or flat (`<qd-integrations-directory>`, `js/integrations-directory.js`); everything shows without JS |
-| `sections/events-list.html`, `lib/events-list-event.html` | Upcoming and past events with a mono date block: `list` (rows reaching the rails), `cards` |
+| `sections/integrations-directory.html` | Category tab pills with counts (one scrolling line on phones), a search, and cards grouped or flat, each with its `logo` from the brand logos (`<qd-integrations-directory>`, `js/integrations-directory.js`); everything shows without JS |
+| `sections/events-list.html`, `lib/events-list-event.html`, `lib/events-list-events.html` | Upcoming and past events with a mono date block: `list` (rows reaching the rails), `cards`. `from: events` reads a section's pages as events (front matter `start`, `end`, `type`, `title`, `description`, `place`, `link`), split into upcoming and past by the build date; `/events/` uses it |
 | `sections/legal.html` | `policy`: the H1, a hairline, the kit's blocks (or the page's content) as Prose, with a sticky Contents from lg (`js/contents.js`; reuses `.prose` and `.contents` from `article.css`) |
-| `sections/changelog.html` | `timeline` (releases on a line, a node each, the newest in indigo, changes grouped by kind), `compact` (a row per release on hairlines) |
+| `sections/changelog.html` | `timeline` (releases on a line, a node each, the newest in indigo, changes grouped by kind), `compact` (a row per release on hairlines), `feed` (the site's changelog: `entries` of several `products` by month, with a product and a year filter, `js/product-filter.js`; `/changelog/`, entries in `content/changelog/feed.md`) |
+| `sections/roadmap.html` | What the teams build now and next: a product filter with counts, then `stages` in order (the first with the indigo node), each a grid of plans (product, area, title, line, link); `products` with tones, `emptyText` (`js/product-filter.js`; without JS every plan shows). `/roadmap/`, plans in `content/roadmap/plans.md` |
 | `sections/team-grid.html`, `lib/team-grid-photo.html` | `grid` (cards with a square photo slot), `compact` (hairline grid, round photo); initials, or a GitHub picture for logins in the kit's `authors.ts` |
-| `sections/profile-grid.html` | `grid`: community profiles on plates, a badge for distinguished profiles, 3 or 4 columns (photo slot styles from `team-grid.css`) |
-| `sections/partner-directory.html`, `lib/partner-directory-partner.html` | `grouped` (a row per category), `grid` (one hairline grid, a mono category tag per cell); names as text in place of logos |
+| `sections/profile-grid.html` | `grid`: community profiles on plates, a badge for distinguished profiles, 3 or 4 columns (photo slot styles from `team-grid.css`); `photo`, `location`, `linkedin`, bio optional |
+| `sections/partner-directory.html`, `lib/partner-directory-partner.html` | `grouped` (a row per category), `grid` (one hairline grid, a mono category tag per cell); a partner's `logo` from the brand logos above its name, the name alone without one |
 | `sections/about-story.html` | `rows` (numbered chapters beside placeholder photo frames, then the statement, vision, and mission), `mission` (the statement and the two plates) |
 | `sections/values.html` | `numbered` (hairline cells, a node and a mono number), `icons` (plates with icon tiles) |
-| `sections/backers.html` | Investors in a hairline grid reaching the rails, funding links after it; names stand in until logos are exported |
+| `sections/backers.html` | Investors in a hairline grid reaching the rails, funding links after it; an investor's `brand` logo, or its name as text |
 | `sections/community-channels.html` | `cards`, `list` (hairline rows); a Lucide icon or a social mark on the tile |
 | `sections/community-wall.html` | `masonry`: members' posts on plates in uneven columns, initials avatar, handle in mono |
 | `sections/event-agenda.html` | The event's facts in a cell row, then `tracks` (numbered plates) or `schedule` (time, company, talk, speakers, track) |

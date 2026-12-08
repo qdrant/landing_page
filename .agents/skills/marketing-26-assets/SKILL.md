@@ -52,9 +52,11 @@ A feature's icon sits on a tile tinted with a color family:
 {{ partial "marketing-26/components/icon-tile.html" (dict "icon" .icon "index" $i "size" "lg") }}
 ```
 
-`tone` is `indigo` (default), `teal`, `blue`, `purple`, `cyan`, `green`, or
-`orange`, never amaranth. `index` cycles through them in the kit's order, for a
-set of features of equal weight.
+`tone` is `indigo` (default), `teal`, `blue`, `purple`, `green`, `orange`, or
+`pink`, never amaranth (the kit dropped cyan). `error`, red, is only for what's
+wrong or against (an X), never a family to cycle through. `index` cycles
+through the families in the kit's order, for a set of features of equal weight.
+`size` is `xs` (24px, beside a list item), `sm`, `md` (default), or `lg`.
 
 ## Images
 
@@ -66,7 +68,10 @@ is SVG, HTML, or a canvas drawing:
 - Product screens are rebuilt in HTML from our components, inside
   `data-context="product"`. Illustrations become diagrams. Both go in a
   section's `visual` slot, in a frame that hugs them.
-- The exceptions are blog post thumbnails (JPG) and authors' GitHub avatars.
+- The exceptions are blog post thumbnails (JPG), authors' GitHub avatars,
+  and people's photos on community pages (the profile grid's, the community
+  wall's, and the team grid's `photo`; the Stars members' are local files in
+  the theme's `static/img/stars/`).
   An image partial with a CDN and `srcset` will be added when the first of
   those is needed; do not add raster images before then.
 
@@ -74,6 +79,8 @@ is SVG, HTML, or a canvas drawing:
 |---|---|
 | The Qdrant logo, following the theme | `marketing-26/components/logo.html` (`height`) |
 | A one-color SVG in the text color (social marks, certification badges) | `marketing-26/components/mono-image.html` (`src` under `assets/`, `label`, `width`, `height`) |
+| A customer's logo | `marketing-26/components/customer-logo.html` (an id in the kit's `web/assets/logos/customers`) |
+| A partner's, an integration's, or an investor's logo | `marketing-26/components/brand-logo.html` (`id` from the kit's `web/content/brand-logos.ts`, such as `partners/aws`, `integrations/n8n`, `investors/avp`; `area`, `max`). Renders nothing for an id the kit lacks, so show the name. Sections take it as `logo` or `brand` |
 
 ## Fonts
 

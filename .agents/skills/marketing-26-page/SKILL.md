@@ -45,7 +45,7 @@ Under `qdrant-landing/themes/qdrant-2024/` unless the path says otherwise:
 | Markdown output | `qdrant-landing/layouts/marketing-26/single.markdown.md` and `list.markdown.md`, through `qdrant-landing/layouts/partials/markdown-page/marketing-26.md`, with one partial per section in `qdrant-landing/layouts/partials/marketing-26/markdown/<name>.md` |
 | Navbar and footer data | `qdrant-landing/data/marketing-26/site.yaml` |
 | Catalog | `layouts/marketing-26/catalog/single.html`, at `/marketing-26/catalog/`, built only with `HUGO_PARAMS_CATALOG=true hugo serve`, never in production (`qdrant-landing/content/marketing-26/_content.gotmpl`) |
-| Pages | The pages on this design are at their real URLs, each a folder `qdrant-landing/content/<name>/`: an `_index.md` and one front-matter-only file per section (see step 3). So far the home page (`content/_index.md`), `/blog/` and every post (the blog's cascade gives each post the `article` section, type `marketing-26/blog-post`; their Markdown output stays the old blog's, `layouts/marketing-26/blog-post/single.markdown.md`), `/cloud/`, `/resilience/`, `/qdrant-vector-database/`, `/hybrid-cloud/`, `/private-cloud/`, `/edge/`, and `/serverless/`. A page whose folder holds other pages (the home page, at the site's root, and the blog, with its posts) keeps its section files in `content/page-sections/<page>/`, named by its `sectionsFrom` |
+| Pages | The pages on this design are at their real URLs, each a folder `qdrant-landing/content/<name>/`: an `_index.md` and one front-matter-only file per section (see step 3). So far the home page (`content/_index.md`), `/blog/` and every post (the blog's cascade gives each post the `article` section, type `marketing-26/blog-post`; their Markdown output stays the old blog's, `layouts/marketing-26/blog-post/single.markdown.md`), `/cloud/`, `/resilience/`, `/qdrant-vector-database/`, `/hybrid-cloud/`, `/private-cloud/`, `/edge/`, `/serverless/`, `/pricing/`, `/contact-us/`, `/security/` (and `/security/bug-bounty-program/`, one `legal` section in its own `sections`), `/changelog/`, `/roadmap/`, `/community/`, `/events/`, `/stars/`, `/qdrant-for-startups/`, `/partners/`, `/services/`, and `/integrations/`. The kit's `contact` and `startups` pages are `/contact-us/` and `/qdrant-for-startups/`. `/pricing/comparison/` keeps the old design (its own `type: marketing/pricing`). A page whose folder holds other pages (the home page, at the site's root, the blog, with its posts, pricing, security, and events) keeps its section files in `content/page-sections/<page>/`, named by its `sectionsFrom` |
 
 ## Steps
 
@@ -114,9 +114,12 @@ Under `qdrant-landing/themes/qdrant-2024/` unless the path says otherwise:
      `surface: raised`.
 4. **Check the Markdown output.** Open `public/<url>/index.md` after a build.
    It must read well without the visuals: headings, copy, links, no HTML.
-5. **Moving an old page?** Keep the URL. If it changes, add `aliases`. Delete
-   the old page's templates and styles in the same change when nothing else
-   uses them.
+5. **Moving an old page?** Keep the URL. If it changes, add `aliases`. Keep
+   the old page's titles, descriptions, and keywords. Wire its forms to the
+   same HubSpot forms (region, portal, form id from the old page) through the
+   section's `hubspot` (`contact`, `newsletter`, `signup-form`). Take the
+   page's entries out of `partials/marketing/css.html` and `js.html`, but ask
+   before deleting its old templates and styles: the user keeps them for now.
 
 ## How the shell works
 

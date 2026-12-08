@@ -125,9 +125,12 @@ project's own folders are listed there too. The catalog at
 `/marketing-26/catalog/` is built only on request, with
 `HUGO_PARAMS_CATALOG=true hugo serve`, and never in production. The pages on
 the new design (home, the blog and its posts, cloud, resilience,
-qdrant-vector-database, hybrid-cloud, private-cloud, edge, serverless) are at
-their real URLs, each a folder in `content/` with one file per section; the
-home page's and the blog's section files are in `content/page-sections/`.
+qdrant-vector-database, hybrid-cloud, private-cloud, edge, serverless, pricing,
+contact-us, security, changelog, roadmap, community, events, stars,
+qdrant-for-startups, partners, services, integrations) are at their real URLs,
+each a folder in `content/` with one file per section. Pages whose folder holds
+other pages (home, blog, pricing, security, events) keep their section files in
+`content/page-sections/`.
 Read the `marketing-26-*` skills before changing anything in it.
 
 ## Every page has two outputs
