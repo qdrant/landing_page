@@ -13,7 +13,9 @@
  * checks object storage for changes to the collections it holds, every few
  * seconds and on its own timer (the dashed, double-ended arrows). The worker
  * that holds "your collection" only checks while the collection is warm. A
- * write with wait=false becomes searchable on that worker's next check.
+ * write with wait=false becomes searchable on that worker's next check; with
+ * wait=true, the API asks the workers that hold the collection to load the
+ * change right away, and answers once they have.
  *
  * The drawing deliberately leaves out how write processing is split into
  * services. Pause stops all motion, the background checks included; with
@@ -503,10 +505,35 @@ const FLOWS = {
         moves: [{ segs: ['apply'], tag: 'apply' }],
       },
       {
-        text: 'The call returns once the write is applied and the search workers that hold the collection have loaded it, without waiting for their next check. The points are searchable. The exception: when new points have to wait for indexing under a heavy write load, the call doesn’t complete. It waits, then returns <code>wait_timeout</code> or a timeout error, even though the write is stored.',
+        text: 'Write processing confirms to the API that the write is applied. The call is still waiting.',
+        list: 'Confirm that the write is applied',
+        edges: ['ack'],
+        moves: [{ segs: ['ack'], tag: 'applied' }],
+      },
+      {
+        text: 'The API asks the search workers that hold the collection to load the change now, instead of at their next check.',
+        list: 'Ask the search workers to load the change now',
+        edges: ['route'],
+        moves: [{ segs: ['route'], tag: 'reload' }],
+      },
+      {
+        text: 'The search workers load the change from object storage.',
+        list: 'Search workers load the change',
+        edges: ['load'],
+        moves: [{ segs: ['load'], tag: 'change' }],
+        busy: true,
+      },
+      {
+        text: 'The search workers report back to the API that they have loaded the change.',
+        list: 'Search workers report back',
+        edges: ['results'],
+        moves: [{ segs: ['results'], tag: 'loaded' }],
+      },
+      {
+        text: 'Only now does the call return, and the points are searchable. The exception: when new points have to wait for indexing under a heavy write load, the call doesn’t complete. It waits, then returns <code>wait_timeout</code> or a timeout error, even though the write is stored.',
         list: 'The call returns: searchable',
-        edges: ['ack', 'response'],
-        moves: [{ segs: ['ack', 'response'], tag: 'completed', reply: true }],
+        edges: ['response'],
+        moves: [{ segs: ['response'], tag: 'completed', reply: true }],
       },
       BG_INDEX,
     ],
