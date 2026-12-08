@@ -50,10 +50,6 @@ Hybrid Cloud sends telemetry and metadata about your cluster to Qdrant Cloud and
 
 Management instructions travel the other way: the Cloud Agent polls Qdrant Cloud for them on a timer. It creates, updates, and deletes your Qdrant clusters in the Qdrant namespace, and its built-in Helm controller keeps the Operator and Agent on the versions Qdrant ships. The Operator works inside that namespace with least-privilege permissions ([Shared Responsibility](/documentation/shared-responsibility/)). To list the Operator's current permissions, run `kubectl get role -n <your-qdrant-namespace>`. The Agent installs and upgrades Qdrant's components, so it also holds cluster-wide permissions.
 
-<aside role="status">
-If Qdrant's control plane were ever compromised, an attacker could make the changes those permissions allow.
-</aside>
-
 Every change the Agent and Operator make lands in your cluster, where your team can see it. To track each one, turn on Kubernetes audit logging and filter by the Agent's and Operator's service accounts. When your review calls for full isolation, Private Cloud runs the same Operator ([Hybrid and Private Cloud](/documentation/hybrid-private-cloud/)).
 
 When a poll fails, your clusters keep serving traffic. Configuration changes wait for the next successful poll, as do telemetry and status updates. A change to the secret that holds a cluster's API key waits too. To catch a run of failed polls, alert on the Agent's metrics when its failed calls to Qdrant Cloud keep rising or its successful calls stop ([Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/)).
