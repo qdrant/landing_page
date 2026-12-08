@@ -17,8 +17,7 @@ pub async fn main() -> anyhow::Result<()> {
                 )
                 .query(FormulaBuilder::new(Expression::neg(Expression::acosh(
                     Expression::neg(Expression::score()),
-                ))))
-                .limit(10),
+                )))),
         )
         .await?;
 

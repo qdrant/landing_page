@@ -6,8 +6,8 @@ use qdrant_client::serverless::{
 pub async fn main() -> anyhow::Result<()> {
     let client = QdrantServerless::from_url("https://serverless.<region>.cloud.qdrant.io").api_key("<your-api-key>").build()?; // @hide
 
-    let strict_filter = Filter::must([Condition::matches("title", "time travel".to_string())]);
-    let relaxed_filter = Filter::must([Condition::matches("title", "time travel".to_string())]);
+    let strict_filter = Filter::must([Condition::matches_text("title", "time travel")]);
+    let relaxed_filter = Filter::must([Condition::matches_text_any("title", "time travel")]);
 
     let searches = vec![
         QueryPointsBuilder::new("books")

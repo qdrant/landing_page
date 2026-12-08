@@ -5,7 +5,7 @@ use qdrant_client::serverless::{
 pub async fn main() -> anyhow::Result<()> {
     let client = QdrantServerless::from_url("https://serverless.<region>.cloud.qdrant.io").api_key("<your-api-key>").build()?; // @hide
 
-    let filter = Filter::must([Condition::matches("title", "space war".to_string())]);
+    let filter = Filter::must([Condition::matches_text_any("title", "space war")]);
 
     client
         .query(
