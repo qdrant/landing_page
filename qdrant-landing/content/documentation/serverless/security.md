@@ -112,5 +112,6 @@ Serverless has its own permission families in Cloud role-based access control, s
 - `serverless_spaces`
 - `serverless_data`
 - `serverless_api_keys`
+- `serverless_sample_datasets`
 
 Each can be scoped account-wide or to a single space.
