@@ -48,7 +48,7 @@ Hybrid Cloud sends telemetry and metadata about your cluster to Qdrant Cloud and
 | API keys, as Kubernetes secrets | Database details: collection names and configuration, and counts of vectors, queries, and indexing operations |
 | Database logs | Kubernetes operations and scheduling events for the databases and Qdrant's components |
 
-Management instructions travel the other way: the Cloud Agent polls Qdrant Cloud for them on a timer. It creates, updates, and deletes your Qdrant clusters in the Qdrant namespace, and its built-in Helm controller keeps the Operator and Agent on the versions Qdrant ships. The Operator works inside that namespace with least-privilege permissions ([Shared Responsibility](/documentation/shared-responsibility/)). To list the Operator's current permissions, run `kubectl get role -n <your-qdrant-namespace>`. The Agent installs and upgrades Qdrant's components, so it also holds cluster-wide permissions.
+Management instructions travel the other way: the Cloud Agent polls Qdrant Cloud for them on a timer. It creates, updates, and deletes your Qdrant clusters in the Qdrant namespace, and its built-in Helm controller keeps the Operator and Agent on the versions Qdrant ships. Change a cluster in the Qdrant Cloud Console or with the qcloud CLI: the Operator reconciles each cluster continuously and reverts most edits made directly with `kubectl`. The Operator works inside that namespace with least-privilege permissions ([Shared Responsibility](/documentation/shared-responsibility/)). To list the Operator's current permissions, run `kubectl get role -n <your-qdrant-namespace>`. The Agent installs and upgrades Qdrant's components, so it also holds cluster-wide permissions.
 
 Every change the Agent and Operator make lands in your cluster, where your team can see it. To track each one, turn on Kubernetes audit logging and filter by the Agent's and Operator's service accounts. When your review calls for full isolation, Private Cloud runs the same Operator ([Hybrid and Private Cloud](/documentation/hybrid-private-cloud/)).
 
@@ -72,7 +72,7 @@ Every database job Qdrant runs depends on something your team keeps running ([Co
 | Availability | Sets the availability target and meets it | Provides 24x7 support on [Premium](/documentation/cloud-premium/); its uptime SLA covers Managed Cloud |
 | Support tickets | Attaches the support bundle, which collects the environment's metadata and leaves user data and API keys in the cluster ([Troubleshooting](/documentation/hybrid-cloud/troubleshooting/)) | Asks for the bundle on every Hybrid Cloud ticket |
 
-Put a name in your team's column for every row before the first cluster goes live, because any row still waiting for a name is a job that Managed Cloud runs for you.
+Name an owner on your team for every row before the first cluster goes live. If a row stays open, that job fits Managed Cloud, where Qdrant runs it for you.
 
 ## Clear the Security Review with Answers in Writing
 
@@ -100,7 +100,7 @@ While it runs, and at teardown:
 
 - **Monitoring:** scrape the Operator, the Cloud Agent, the cluster exporter for every database pod, and kube-state-metrics for the namespace's pods and volumes, on the endpoints listed in [Networking, Logging and Monitoring](/documentation/hybrid-cloud/networking-logging-monitoring/#monitoring).
 - **Node maintenance:** drain nodes one at a time and let replicas recover before you drain the next, whether Karpenter, EKS Auto Mode, or a node pool upgrade drives it. The Operator sets a PodDisruptionBudget for each cluster that lets one pod go down at a time. You can change it per cluster ([Operator Configuration](/documentation/hybrid-cloud/operator-configuration/)). A cluster with a single replica goes offline while its node drains, so replicate the collections that need to keep serving traffic.
-- **Teardown:** delete the clusters first, then the environment, then run the cleanup script.
+- **Teardown:** delete the clusters first, then the environment, then run [the cleanup script](/documentation/hybrid-cloud/hybrid-cloud-setup/#deleting-a-hybrid-cloud-environment).
 
 After the checklist, size the first cluster with [Capacity Planning](/documentation/capacity-planning/) and run the [setup](/documentation/hybrid-cloud/hybrid-cloud-setup/).
 
