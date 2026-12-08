@@ -212,12 +212,16 @@ export async function mount(node) {
   }
   const meaningDots = el('g', {}, meaningSvg);
   const dotsMeaning = new Array(n);
+  const mx = new Float32Array(n);
+  const my = new Float32Array(n);
   const topRings = el('g', {}, meaningSvg);
   for (let i = 0; i < n; i++) {
     const r = ((1 - data.sim[i]) / (SIM_MAX - SIM_MIN)) * R_MAX;
     const a = (data.angle[i] * Math.PI) / 180;
     const x = 50 + r * Math.cos(a);
     const y = 50 - r * Math.sin(a);
+    mx[i] = x;
+    my[i] = y;
     dotsMeaning[i] = el('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: 0.9, class: 'ecm-pt' }, meaningDots);
     if (topAll.has(i)) el('circle', { cx: x.toFixed(2), cy: y.toFixed(2), r: 2.1, class: 'ecm-top' }, topRings);
   }
@@ -225,6 +229,11 @@ export async function mount(node) {
   el('circle', { cx: 50, cy: 50, r: 1.8, class: 'ecm-query-core' }, queryMark);
   const qt = el('text', { x: 50, y: 56, class: 'ecm-query-text', 'text-anchor': 'middle' }, queryMark);
   qt.textContent = `“${data.query}”`;
+  const hoverRing = el('circle', { r: 2.6, class: 'ecm-hover', visibility: 'hidden' }, meaningSvg);
+  const card = html('div', { class: 'ecm-card', role: 'tooltip', hidden: '' });
+  meaningPane.append(card);
+  let ok = new Uint8Array(n);
+  let shopper = { lat: lat0, lon: lon0 };
 
   /* ---- render --------------------------------------------------------------- */
   const fmt = (v) => v.toLocaleString('en-US');
@@ -238,8 +247,10 @@ export async function mount(node) {
       if (state.stockOnly && !inStock(i)) continue;
       if (haversine(lat, lon, data.lat[i], data.lon[i]) <= maxR) eligible.push(i);
     }
-    const ok = new Uint8Array(n);
+    ok = new Uint8Array(n);
     for (const i of eligible) ok[i] = 1;
+    shopper = { lat, lon };
+    if (hovered !== null) showCard(hovered);
 
     for (let i = 0; i < n; i++) {
       dotsMeaning[i].setAttribute('class', ok[i] ? `ecm-pt is-on l${data.label[i]}` : 'ecm-pt');
@@ -288,6 +299,76 @@ export async function mount(node) {
     });
     status.textContent = `${eligible.length} of ${n} products eligible within ${state.radius} kilometers. ${topReach} of the ${TOP} best matches overall are eligible.`;
   }
+
+  /* ---- hover card ------------------------------------------------------------ */
+  // The card says what the dot is, in the shop's own terms: name, WANDS label,
+  // class and category path, rating, similarity to the query, and whether the
+  // product is inside the shopper's circle right now. WANDS ships no images, so the
+  // card is text only.
+  let hovered = null;
+  const lastTwo = (path) => path.split(' / ').slice(-2).join(' / ');
+  function showCard(i) {
+    hovered = i;
+    const d = hasLocation[i] ? haversine(shopper.lat, shopper.lon, data.lat[i], data.lon[i]) / 1000 : null;
+    const status = !hasLocation[i] ? 'No pickup location' : ok[i] ? 'Eligible now' : state.stockOnly && !inStock(i) ? 'Out of stock' : 'Outside the circle';
+    const rating = data.rating[i] === null ? 'No rating' : `${data.rating[i].toFixed(1)} stars, ${fmt(data.ratings[i])} ratings`;
+    card.replaceChildren(
+      html('div', { class: 'ecm-card-top' }, html('span', { class: `ecm-badge l${data.label[i]}`, text: LABELS[data.label[i]] }), html('span', { class: `ecm-card-status${ok[i] ? ' is-ok' : ''}`, text: status })),
+      html('div', { class: 'ecm-card-name', text: data.name[i] }),
+      html('div', { class: 'ecm-card-meta', text: data.cls[i] || 'No class in WANDS' }),
+      html('div', { class: 'ecm-card-meta', text: data.cats[data.cat[i]] ? lastTwo(data.cats[data.cat[i]]) : 'No category in WANDS' }),
+      html('div', { class: 'ecm-card-meta', text: rating }),
+      html('div', { class: 'ecm-card-nums' }, html('span', { text: `similarity ${data.sim[i].toFixed(3)}` }), html('span', { text: d === null ? 'no distance' : `${d.toFixed(1)} km away` }))
+    );
+    card.hidden = false;
+    hoverRing.setAttribute('cx', mx[i].toFixed(2));
+    hoverRing.setAttribute('cy', my[i].toFixed(2));
+    hoverRing.setAttribute('visibility', 'visible');
+    const box = meaningSvg.getBoundingClientRect();
+    const paneBox = meaningPane.getBoundingClientRect();
+    const scale = Math.min(box.width, box.height) / 100;
+    const cx = box.left - paneBox.left + box.width / 2 + (mx[i] - 50) * scale;
+    const cy = box.top - paneBox.top + box.height / 2 + (my[i] - 50) * scale;
+    const w = card.offsetWidth;
+    const h = card.offsetHeight;
+    const left = Math.max(8, Math.min(paneBox.width - w - 8, cx - w / 2));
+    const top = cy + 14 + h > paneBox.height ? cy - h - 14 : cy + 14;
+    card.style.left = `${left}px`;
+    card.style.top = `${Math.max(8, top)}px`;
+  }
+  function hideCard() {
+    hovered = null;
+    card.hidden = true;
+    hoverRing.setAttribute('visibility', 'hidden');
+  }
+  const nearest = (event) => {
+    const box = meaningSvg.getBoundingClientRect();
+    const scale = Math.min(box.width, box.height) / 100;
+    const x = 50 + (event.clientX - (box.left + box.width / 2)) / scale;
+    const y = 50 + (event.clientY - (box.top + box.height / 2)) / scale;
+    let best = null;
+    let bestD = 2.4 * 2.4;
+    for (let i = 0; i < n; i++) {
+      const d = (mx[i] - x) ** 2 + (my[i] - y) ** 2;
+      // Prefer eligible products when dots overlap.
+      if (d < bestD || (best !== null && d < bestD + 0.4 && ok[i] && !ok[best])) {
+        best = i;
+        bestD = d;
+      }
+    }
+    return best;
+  };
+  meaningSvg.addEventListener('pointermove', (event) => {
+    const i = nearest(event);
+    if (i === null) hideCard();
+    else if (i !== hovered) showCard(i);
+  });
+  meaningSvg.addEventListener('pointerdown', (event) => {
+    const i = nearest(event);
+    if (i === null) hideCard();
+    else showCard(i);
+  });
+  meaningSvg.addEventListener('pointerleave', hideCard);
 
   /* ---- interaction ----------------------------------------------------------- */
   let drag = null;

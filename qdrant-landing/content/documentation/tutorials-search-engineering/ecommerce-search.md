@@ -30,6 +30,8 @@ immersive_nav:
     href: "#demo"
   - label: The idea
     href: "#idea"
+  - label: Explore
+    href: "#explore"
   - label: Data
     href: "#data"
   - label: Filter
@@ -113,6 +115,61 @@ A formula can only rescore the candidates the prefetch retrieved. A good offer o
 {{< im kind="end-cells" >}}
 
 {{< im kind="end-section" >}}
+
+{{< im kind="section"
+    id="explore"
+    eyebrow="Explore the data"
+    title="Know the Shape of the Data Before You Filter It"
+    intro="A filter or a boost only makes sense once you know how big the data is, how it is spread, and what it cannot tell you. Start with the two datasets this tutorial uses, then come back to the map."
+    glow=true
+>}}
+
+**Wayfair WANDS** has human relevance judgments, so we can check a ranking against them. Drill into the category tree below. The teal marks show where the 1,123 products judged for “writing desk” live, and the label bars show how unusual that query is.
+
+{{< island
+    path="content/documentation/headless/ecommerce-search/wands-shape"
+    width="100%" ratio="1110 / 828"
+>}}
+![The Wayfair WANDS dataset in numbers: 42,994 products, 480 queries, 233,448 judgments, a category drill-down, the Exact, Partial, and Irrelevant label balance, and how much of each field is missing.](/articles_data/ecommerce-search/wands-shape.png)
+{{< /island >}}
+
+Three constraints follow from these numbers. Judgments exist only for products that a query retrieved, so the tutorial scores one judged pool and not the whole catalog. A fifth of the products have no average rating, so a rating is not a safe boost signal here. About one product in seven has no description, which is why the embedding always includes the product name.
+
+**Amazon ESCI** is the second dataset. The tutorial uses one 152 MB slice of the [esci-products-embeddings bucket](https://huggingface.co/buckets/itsclelia/esci-products-embeddings): real fashion products with titles, brands, prices, ratings, stock flags, popularity, product photos, and precomputed vectors, but no relevance judgments. Hover a dot to see the product, then switch the tabs to see how price, rating, and popularity are spread.
+
+{{< island
+    path="content/documentation/headless/ecommerce-search/esci-shape"
+    width="100%" ratio="1110 / 1005"
+>}}
+![The Amazon ESCI slice in numbers: 80,243 products, a scatter of 1,000 sampled products colored by category group, a price histogram on a log axis, and four constraints of the slice.](/articles_data/ecommerce-search/esci-shape.png)
+{{< /island >}}
+
+The distributions decide how you build a boost later. Price and popularity are skewed, so a raw value would let a few products dominate, and the boost has to be normalized and capped. Ratings cluster near the top, so they separate little. Without judgments, the ESCI part of the tutorial can show how filters and boosts move a ranking, but it cannot tell you whether the new order is better.
+
+{{< im kind="end-section" note="WANDS counts are computed from the public product, query, and label files. ESCI figures describe slice-000 of the bucket. The scatter is a two-component projection of 384-dimensional vectors that keeps about 13% of the variance. Photos load from Amazon's image CDN when you hover." >}}
+
+{{< im kind="section"
+    id="hyperbolic"
+    eyebrow="Beyond flat space"
+    title="A Category Tree Wants Hyperbolic Room"
+    intro="Product catalogs are hierarchies. WANDS has 55 top-level categories and 860 product classes, and every product sits at the end of a path such as Furniture / Office Furniture / Desks. Drag the disk to walk through that tree."
+    compact=true
+>}}
+
+A tree multiplies at every level, so the deepest levels hold most of the nodes. In a flat plane the room around a point grows only with the square of the distance, so those levels get squeezed together. In hyperbolic space the room grows exponentially toward the edge, which matches how a tree grows. The Poincaré disk shows all of it in a finite picture: the rim is infinitely far away, and every step toward it makes things look smaller.
+
+{{< island
+    path="content/documentation/headless/ecommerce-search/hyperbolic-tree"
+    width="100%" ratio="1110 / 582"
+>}}
+![The WANDS category tree drawn on a Poincaré disk, with the categories that hold the writing desk products highlighted in teal.](/articles_data/ecommerce-search/hyperbolic-tree.png)
+{{< /island >}}
+
+This is a layout of the real category tree, not a learned embedding. Research on [Poincaré embeddings](https://arxiv.org/abs/1705.08039) by Nickel and Kiela reported that hierarchies such as WordNet fit in far fewer dimensions in hyperbolic space than in Euclidean space. For an interactive walk through the geometry itself, see [Walk in Hyperbolic Space](https://walk-in-hyperbolic.space/).
+
+**What it means for this tutorial.** Qdrant collections use the `Dot`, `Cosine`, `Euclid`, or `Manhattan` distance, so the tutorial does not use hyperbolic vectors. You can still use the hierarchy today. Store the category path as a keyword array in the payload, then filter on a category or add a term for it to a formula. If you want hyperbolic embeddings, one option is to retrieve candidates with a standard metric and rerank them on the client with the hyperbolic distance. We have not tested that here, so measure it on your own queries before relying on it.
+
+{{< im kind="end-section" note="Layout and counts come from the WANDS category hierarchy, keeping categories with at least 60 products and four levels. Positions are computed, not learned." >}}
 
 {{< im kind="section"
     id="data"

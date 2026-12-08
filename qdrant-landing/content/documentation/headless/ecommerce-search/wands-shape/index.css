@@ -1,0 +1,370 @@
+/* wands-shape island of the e-commerce search tutorial. Scoped under .ecw.
+   The colors are the --im-* tokens of the immersive layout, so both themes work. */
+
+.ecw {
+  display: block;
+  text-align: left;
+}
+
+.ecw .ecw-lab {
+  border: 1px solid var(--im-line);
+  background: color-mix(in srgb, var(--im-bg) 82%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--im-fg);
+}
+
+.ecw .ecw-facts,
+.ecw .ecw-cover {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.ecw .ecw-facts {
+  border-bottom: 1px solid var(--im-line);
+}
+
+.ecw .ecw-cover {
+  border-top: 1px solid var(--im-line);
+}
+
+.ecw .ecw-fact,
+.ecw .ecw-cov {
+  padding: 20px 24px;
+}
+
+.ecw .ecw-fact + .ecw-fact,
+.ecw .ecw-cov + .ecw-cov {
+  border-left: 1px solid var(--im-line);
+}
+
+.ecw .ecw-fact-v {
+  font: 500 28px/1.1 var(--im-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.ecw .ecw-fact-k,
+.ecw .ecw-cov-n {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--im-muted);
+}
+
+.ecw .ecw-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.ecw .ecw-pane {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+  padding: 24px;
+}
+
+.ecw .ecw-pane + .ecw-pane {
+  border-left: 1px solid var(--im-line);
+}
+
+.ecw .ecw-pane-head,
+.ecw .ecw-stack-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.ecw .ecw-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.ecw .ecw-sub,
+.ecw .ecw-stack-note {
+  font-size: 14px;
+  color: var(--im-muted);
+}
+
+.ecw .ecw-stack-title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ecw .ecw-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 2em;
+}
+
+.ecw .ecw-crumb {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--im-muted);
+  font: 500 14px/1.2 var(--im-font);
+  cursor: pointer;
+}
+
+.ecw .ecw-crumb:hover {
+  color: var(--im-fg);
+}
+
+.ecw .ecw-crumb[aria-current='true'] {
+  background: var(--im-surface-4);
+  color: var(--im-fg);
+}
+
+.ecw .ecw-sep {
+  color: var(--im-dim);
+}
+
+.ecw .ecw-rows {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ecw .ecw-row-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--im-fg);
+  font: 500 14px/1.3 var(--im-font);
+  text-align: left;
+}
+
+button.ecw-row-head {
+  cursor: pointer;
+}
+
+button.ecw-row-head:hover .ecw-row-name {
+  text-decoration: underline;
+}
+
+.ecw .ecw-row-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.ecw .ecw-row-n {
+  font: 400 12px/1 var(--im-mono);
+  color: var(--im-muted);
+}
+
+.ecw .ecw-chev {
+  width: 1em;
+  color: var(--im-dim);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.ecw .ecw-track {
+  position: relative;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--im-surface-2);
+  overflow: hidden;
+}
+
+.ecw .ecw-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: block;
+  background: var(--im-violet);
+  opacity: 0.8;
+}
+
+.ecw .ecw-fill--q {
+  background: var(--im-teal);
+  opacity: 1;
+  min-width: 3px;
+}
+
+.ecw .ecw-more {
+  font-size: 14px;
+  color: var(--im-dim);
+}
+
+.ecw .ecw-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 14px;
+  color: var(--im-muted);
+}
+
+.ecw .ecw-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ecw .ecw-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--im-violet);
+}
+
+.ecw .ecw-swatch--q {
+  background: var(--im-teal);
+}
+
+.ecw .ecw-bar {
+  display: flex;
+  height: 34px;
+  margin-top: 8px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ecw .ecw-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font: 600 13px/1 var(--im-mono);
+}
+
+.ecw .ecw-seg--exact {
+  background: var(--im-teal);
+}
+
+.ecw .ecw-seg--partial {
+  background: var(--im-orange);
+}
+
+.ecw .ecw-seg--irr {
+  background: var(--im-red);
+}
+
+.ecw .ecw-stack {
+  display: grid;
+}
+
+.ecw .ecw-strip {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 460px;
+}
+
+.ecw .ecw-axis {
+  stroke: var(--im-line-2);
+  stroke-width: 1;
+}
+
+.ecw .ecw-tick {
+  fill: var(--im-muted);
+  font: 400 12px var(--im-mono);
+}
+
+.ecw .ecw-iqr {
+  fill: var(--im-violet);
+  opacity: 0.6;
+}
+
+.ecw .ecw-median {
+  stroke: var(--im-fg);
+  stroke-width: 2;
+}
+
+.ecw .ecw-end {
+  fill: var(--im-dim);
+}
+
+.ecw .ecw-q {
+  fill: var(--im-teal);
+  stroke: var(--im-bg);
+  stroke-width: 2;
+}
+
+.ecw .ecw-leader {
+  stroke: var(--im-teal);
+  stroke-width: 1;
+}
+
+.ecw .ecw-mark-text {
+  fill: var(--im-fg);
+  font: 500 12px var(--im-mono);
+}
+
+.ecw .ecw-mark-text--q {
+  fill: var(--im-teal);
+}
+
+.ecw .ecw-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--im-muted);
+}
+
+.ecw .ecw-cov-k {
+  font: 400 12px/1 var(--im-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--im-orange);
+}
+
+.ecw .ecw-cov-v {
+  margin-top: 8px;
+  font: 500 20px/1.1 var(--im-mono);
+}
+
+.ecw button:focus-visible {
+  outline: 2px solid var(--im-violet);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .ecw .ecw-facts,
+  .ecw .ecw-cover {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ecw .ecw-fact:nth-child(3),
+  .ecw .ecw-cov:nth-child(3) {
+    border-left: 0;
+  }
+
+  .ecw .ecw-fact:nth-child(n + 3),
+  .ecw .ecw-cov:nth-child(n + 3) {
+    border-top: 1px solid var(--im-line);
+  }
+
+  .ecw .ecw-main {
+    grid-template-columns: 1fr;
+  }
+
+  .ecw .ecw-pane + .ecw-pane {
+    border-top: 1px solid var(--im-line);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .ecw .ecw-pane,
+  .ecw .ecw-fact,
+  .ecw .ecw-cov {
+    padding: 16px;
+  }
+
+  .ecw .ecw-fact-v {
+    font-size: 22px;
+  }
+}
