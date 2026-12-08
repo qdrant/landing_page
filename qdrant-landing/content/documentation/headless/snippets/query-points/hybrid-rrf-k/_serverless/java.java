@@ -1,0 +1,23 @@
+package com.example.snippets_amalgamation;
+
+import static io.qdrant.client.QueryFactory.rrf;
+
+import io.qdrant.client.QdrantServerlessClient;
+import io.qdrant.client.grpc.Points.QueryPoints;
+import io.qdrant.client.grpc.Points.Rrf;
+
+public class Snippet {
+        public static void run() throws Exception {
+                QdrantServerlessClient client = new QdrantServerlessClient(QdrantServerlessClient.newGrpcClientBuilder("serverless.<region>.cloud.qdrant.io").withApiKey("<your-api-key>").build()); // @hide
+
+                client
+                    .queryAsync(
+                        QueryPoints.newBuilder()
+                            .setCollectionName("{collection_name}")
+                            // .addPrefetch(...) <┐
+                            // .addPrefetch(...) <┴─ 2+ prefetches here
+                            .setQuery(rrf(Rrf.newBuilder().setK(60).build()))
+                            .build())
+                    .get();
+        }
+}

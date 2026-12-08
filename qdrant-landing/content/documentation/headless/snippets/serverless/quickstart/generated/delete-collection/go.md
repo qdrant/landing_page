@@ -1,3 +1,6 @@
 ```go
-client.DeleteCollection(context.Background(), "menu")
+_, err = client.DeleteCollection(context.Background(), "menu")
+if err != nil {
+	panic(err)
+}
 ```

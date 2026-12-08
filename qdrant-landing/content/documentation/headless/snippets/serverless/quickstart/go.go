@@ -26,7 +26,7 @@ func Main() {
 	}
 
 	if !exists {
-		client.CreateCollection(context.Background(), "menu", &serverless.CollectionConfig{
+		_, err = client.CreateCollection(context.Background(), "menu", &serverless.CollectionConfig{
 			DenseVectors: map[string]*serverless.DenseVectorConfig{
 				"dense": {Size: 384, Distance: serverless.Distance_COSINE},
 			},
@@ -38,6 +38,9 @@ func Main() {
 				}),
 			},
 		})
+		if err != nil {
+			panic(err)
+		}
 	}
 	// @block-end create-collection
 
@@ -77,10 +80,14 @@ func Main() {
 		})
 	}
 
-	client.Upsert(context.Background(), &qdrant.UpsertPoints{
+	_, err = client.Upsert(context.Background(), &qdrant.UpsertPoints{
 		CollectionName: "menu",
 		Points:         points,
+		Wait:           qdrant.PtrOf(true),
 	})
+	if err != nil {
+		panic(err)
+	}
 	// @block-end ingest
 
 	// @block-start semantic-search
@@ -148,6 +155,9 @@ func Main() {
 	// @block-end hybrid-search
 
 	// @block-start delete-collection
-	client.DeleteCollection(context.Background(), "menu")
+	_, err = client.DeleteCollection(context.Background(), "menu")
+	if err != nil {
+		panic(err)
+	}
 	// @block-end delete-collection
 }

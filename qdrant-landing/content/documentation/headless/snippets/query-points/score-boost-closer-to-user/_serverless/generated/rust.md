@@ -1,0 +1,31 @@
+```rust
+use qdrant_client::serverless::{
+    DecayParamsExpressionBuilder, Expression, FormulaBuilder, GeoPoint, PrefetchQueryBuilder,
+    QdrantServerless, QueryPointsBuilder,
+};
+
+let _geo_boosted = client.query(
+    QueryPointsBuilder::new("{collection_name}")
+            .add_prefetch(
+                PrefetchQueryBuilder::default()
+                    .query(vec![0.1, 0.45, 0.67])
+                    .limit(50u64),
+            )
+            .query(
+                FormulaBuilder::new(Expression::sum_with([
+                    Expression::score(),
+                    Expression::gauss_decay(
+                        DecayParamsExpressionBuilder::new(Expression::geo_distance_with(
+                            // Berlin
+                            GeoPoint { lat: 52.504043, lon: 13.393236 },
+                            "geo.location",
+                        ))
+                        .scale(5_000.0),
+                    ),
+                ]))
+                // Munich
+                .add_default("geo.location", GeoPoint { lat: 48.137154, lon: 11.576124 }),
+            ),
+    )
+    .await?;
+```

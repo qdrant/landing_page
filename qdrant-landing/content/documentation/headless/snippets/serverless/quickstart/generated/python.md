@@ -56,6 +56,7 @@ client.upsert(
         )
         for idx, item in enumerate(menu)
     ],
+    wait=True,
 )
 
 results = client.query_points(

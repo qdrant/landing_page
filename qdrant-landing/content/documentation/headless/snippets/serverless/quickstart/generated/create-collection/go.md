@@ -5,7 +5,7 @@ if err != nil {
 }
 
 if !exists {
-	client.CreateCollection(context.Background(), "menu", &serverless.CollectionConfig{
+	_, err = client.CreateCollection(context.Background(), "menu", &serverless.CollectionConfig{
 		DenseVectors: map[string]*serverless.DenseVectorConfig{
 			"dense": {Size: 384, Distance: serverless.Distance_COSINE},
 		},
@@ -17,5 +17,8 @@ if !exists {
 			}),
 		},
 	})
+	if err != nil {
+		panic(err)
+	}
 }
 ```
