@@ -219,7 +219,7 @@ Append-only files can also grow, and reopening one would mean fetching everythin
 
 {{< chart id="universal-io/frontier" caption="One dot per concurrency level, 4 KiB random reads on a 16-core server with 128 GiB of RAM and a locally attached NVMe drive, page cache dropped before each run. Up and left is better." caption2="The same reads in order. Readahead lifts mmap 24.1 times and io_uring 2.1 times onto one shared ceiling. Object storage gains nothing, because it has no readahead to lift it." >}}
 
-Every figure here is reads in flight, measured rather than requested. Each backend caps concurrency at its own pipeline depth, so asking for more than it holds changes nothing.
+The concurrency shown for each point is the number of reads kept in flight, which can be lower than requested when a backend's pipeline fills.
 
 We fixed the read size at 4 KiB so that only concurrency changes. Qdrant's own reads vary in size.
 
