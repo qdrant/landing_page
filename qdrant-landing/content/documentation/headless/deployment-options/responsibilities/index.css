@@ -1,0 +1,97 @@
+/* responsibilities island. Scoped under .qi-rsp. Controls, labels and status
+   come from the shared island design system (island.scss); this file only
+   styles the parts of the diagram and the legend. Parts Qdrant runs are neon
+   blue, as Qdrant's compute is on the Deployment Options island; parts you
+   run are neutral. Zones (where things run) are a light neutral tint. */
+
+.qi-rsp {
+  display: block;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--qi-border);
+  border-radius: 8px;
+}
+
+/* Owner colors, shared by the boxes and the legend swatches. */
+.qi-rsp__o--q {
+  --rsp-fill: color-mix(in srgb, var(--qi-cat-1) 14%, var(--qi-surface));
+  --rsp-stroke: var(--qi-cat-1);
+}
+.qi-rsp__o--y {
+  --rsp-fill: var(--qi-surface);
+  --rsp-stroke: var(--qi-muted);
+}
+
+/* Legend */
+.qi-rsp__legend {
+  gap: 12px;
+}
+.qi-rsp__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.qi-rsp__swatch {
+  width: 22px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--rsp-fill);
+  border: 1.5px solid var(--rsp-stroke);
+  box-sizing: border-box;
+}
+
+/* Zones: where things run. */
+.qi-rsp__zone {
+  fill: color-mix(in srgb, var(--qi-line) 10%, transparent);
+  stroke: var(--qi-line);
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+}
+.qi-rsp__zone-label {
+  fill: var(--qi-muted);
+  font-family: var(--qi-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Parts */
+.qi-rsp__box {
+  fill: var(--rsp-fill);
+  stroke: var(--rsp-stroke);
+  stroke-width: 1.5;
+}
+.qi-rsp__name {
+  fill: var(--qi-fg);
+  font-family: var(--qi-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+.qi-rsp__detail {
+  fill: var(--qi-muted);
+  font-family: var(--qi-mono);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* Connections. Requests and "runs" are solid; "manages" is dashed. */
+.qi-rsp__arrow {
+  stroke: var(--qi-muted);
+  stroke-width: 2;
+}
+.qi-rsp__arrow--manage {
+  stroke-dasharray: 5 4;
+}
+.qi-rsp__arrowhead {
+  fill: var(--qi-muted);
+}
+.qi-rsp__arrow-label {
+  fill: var(--qi-muted);
+}
+
+/* Caption: reserved so switching views never reflows. */
+.qi-rsp__status {
+  min-height: calc(3 * 1.45em);
+}
+.qi-rsp.is-narrow .qi-rsp__status {
+  min-height: calc(7 * 1.45em);
+}
