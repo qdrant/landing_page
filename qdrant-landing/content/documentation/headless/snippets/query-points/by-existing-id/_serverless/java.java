@@ -11,8 +11,8 @@ public class Snippet {
                 QdrantServerlessClient client = new QdrantServerlessClient(QdrantServerlessClient.newGrpcClientBuilder("serverless.<region>.cloud.qdrant.io").withApiKey("<your-api-key>").build()); // @hide
 
                 client.queryAsync(QueryPoints.newBuilder()
-                  .setCollectionName("{collectionName}")
-                  .setQuery(nearest(UUID.fromString("43cf51e2-8777-4f52-bc74-c2cbde0c8b04")))
-                  .build()).get();
+                        .setCollectionName("{collection_name}")
+                        .setQuery(nearest(UUID.fromString("43cf51e2-8777-4f52-bc74-c2cbde0c8b04")))
+                        .build()).get();
         }
 }

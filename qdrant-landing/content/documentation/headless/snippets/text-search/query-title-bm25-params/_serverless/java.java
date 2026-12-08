@@ -1,10 +1,10 @@
 package com.example.snippets_amalgamation;
 
+import static io.qdrant.client.QueryFactory.text;
 import static io.qdrant.client.WithPayloadSelectorFactory.enable;
 
 import io.qdrant.client.QdrantServerlessClient;
 import io.qdrant.client.grpc.Points.Bm25Params;
-import io.qdrant.client.grpc.Points.Query;
 import io.qdrant.client.grpc.Points.QueryPoints;
 import io.qdrant.client.grpc.Points.TextQuery;
 
@@ -17,13 +17,11 @@ public class Snippet {
             QueryPoints.newBuilder()
                 .setCollectionName("books")
                 .setQuery(
-                    Query.newBuilder()
-                        .setText(
-                            TextQuery.newBuilder()
-                                .setQuery("time travel")
-                                .setBm25(Bm25Params.newBuilder().setK(1.5f).setB(0.5f).build())
-                                .build())
-                        .build())
+                    text(
+                        TextQuery.newBuilder()
+                            .setQuery("time travel")
+                            .setBm25(Bm25Params.newBuilder().setK(1.5f).setB(0.5f).build())
+                            .build()))
                 .setUsing("title")
                 .setLimit(10)
                 .setWithPayload(enable(true))

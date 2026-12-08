@@ -26,8 +26,8 @@ public class Snippet {
                       .setCollectionName("{collection_name}")
                       .addPrefetch(
                         PrefetchQuery.newBuilder()
-                          .setQuery(nearest(0.01f, 0.45f, 0.67f))
-                          .setLimit(100)
+                          .setQuery(nearest(0.1f, 0.45f, 0.67f))
+                          .setLimit(50)
                           .build())
                       .setQuery(
                         formula(

@@ -1,10 +1,9 @@
 package com.example.snippets_amalgamation;
 
-import static io.qdrant.client.ExpressionFactory.expDecay;
+import static io.qdrant.client.ExpressionFactory.gaussDecay;
 import static io.qdrant.client.ExpressionFactory.geoDistance;
 import static io.qdrant.client.ExpressionFactory.sum;
 import static io.qdrant.client.ExpressionFactory.variable;
-import static io.qdrant.client.PointIdFactory.id;
 import static io.qdrant.client.QueryFactory.formula;
 import static io.qdrant.client.QueryFactory.nearest;
 import static io.qdrant.client.ValueFactory.value;
@@ -31,8 +30,8 @@ public class Snippet {
                       .setCollectionName("{collection_name}")
                       .addPrefetch(
                         PrefetchQuery.newBuilder()
-                          .setQuery(nearest(0.01f, 0.45f, 0.67f))
-                          .setLimit(100)
+                          .setQuery(nearest(0.1f, 0.45f, 0.67f))
+                          .setLimit(50)
                           .build())
                       .setQuery(
                         formula(
@@ -42,7 +41,7 @@ public class Snippet {
                                 SumExpression.newBuilder()
                                   .addSum(variable("$score"))
                                   .addSum(
-                                    expDecay(
+                                    gaussDecay(
                                       DecayParamsExpression.newBuilder()
                                         .setX(
                                           geoDistance(
