@@ -1,0 +1,59 @@
+/* hero-map island of the e-commerce search tutorial. Scoped under .ecg.
+   Colors are the --im-* tokens of the immersive layout, so both themes work. */
+
+.ecg { display: block; text-align: left; }
+.ecg .ecg-frame { border: 1px solid var(--im-line); border-radius: 12px; background: color-mix(in srgb, var(--im-bg) 82%, transparent); backdrop-filter: blur(6px); color: var(--im-fg); overflow: hidden; }
+.ecg .ecg-head { display: grid; gap: 12px; padding: 16px 16px 12px; }
+.ecg .ecg-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--im-line-2); border-radius: 8px; background: var(--im-surface-2); width: fit-content; }
+.ecg .ecg-tab { padding: 10px 14px; border: 0; border-radius: 6px; background: transparent; color: var(--im-muted); font: 500 14px/1 var(--im-font); white-space: pre; cursor: pointer; }
+.ecg .ecg-tab:hover { color: var(--im-fg); }
+.ecg .ecg-tab[aria-pressed='true'] { background: var(--im-surface-4); color: var(--im-fg); }
+.ecg .ecg-tab:focus-visible, .ecg .ecg-svg:focus-visible { outline: 2px solid var(--im-violet); outline-offset: 2px; }
+.ecg .ecg-caption { margin: 0; min-height: 3em; font-size: 14px; line-height: 1.5; color: var(--im-muted); }
+
+.ecg .ecg-map { position: relative; border-block: 1px solid var(--im-line); }
+.ecg .ecg-svg { display: block; width: 100%; touch-action: none; cursor: crosshair; }
+.ecg .ecg-land { fill: var(--im-surface); }
+.ecg .ecg-water { fill: color-mix(in srgb, var(--im-sky) 16%, var(--im-surface-2)); stroke: none; }
+.ecg .ecg-river { fill: none; stroke: color-mix(in srgb, var(--im-sky) 30%, var(--im-surface-2)); stroke-width: 2.5px; stroke-linecap: round; stroke-linejoin: round; }
+.ecg .ecg-park { fill: color-mix(in srgb, var(--im-teal) 14%, var(--im-surface)); }
+.ecg .ecg-ring { fill: none; stroke: var(--im-border-strong); stroke-width: 1.5; stroke-dasharray: 4 5; opacity: 0.7; }
+.ecg .ecg-place { font: 500 12px var(--im-font); fill: var(--im-muted); paint-order: stroke; stroke: var(--im-surface); stroke-width: 3px; pointer-events: none; }
+.ecg .ecg-dim { fill: var(--im-dim); }
+.ecg .ecg-zone { fill: color-mix(in srgb, var(--im-teal) 7%, transparent); stroke: var(--im-teal); stroke-width: 2; stroke-dasharray: 6 5; transition: opacity 0.35s; pointer-events: none; }
+.ecg .ecg-heat { transition: opacity 0.35s; pointer-events: none; }
+.ecg .ecg-dot { fill: var(--im-teal); stroke: var(--im-bg); stroke-width: 1.5; transition: transform 0.45s ease, r 0.45s ease, opacity 0.35s; pointer-events: none; }
+.ecg .ecg-dot.is-ret { fill: var(--im-violet); }
+.ecg .ecg-dot.is-off { fill: var(--im-dim); opacity: 0.35; }
+.ecg .ecg-rank { transition: transform 0.45s ease, opacity 0.3s; pointer-events: none; }
+.ecg .ecg-rank circle { fill: var(--im-bg); stroke: var(--im-fg); stroke-width: 2; }
+.ecg .ecg-rank text { font: 600 12px var(--im-mono); fill: var(--im-fg); }
+.ecg .ecg-pin { pointer-events: none; }
+.ecg .ecg-pin-ring { fill: color-mix(in srgb, var(--im-orange) 25%, transparent); stroke: var(--im-orange); stroke-width: 2.5; }
+.ecg .ecg-pin-dot { fill: var(--im-orange); }
+.ecg .ecg-you { font: 600 12px var(--im-font); fill: var(--im-fg); paint-order: stroke; stroke: var(--im-surface); stroke-width: 3px; }
+
+.ecg .ecg-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 10px 16px; font-size: 13px; color: var(--im-muted); border-top: 1px solid var(--im-line); }
+.ecg .ecg-key { display: inline-flex; align-items: center; gap: 6px; }
+.ecg .ecg-sw { width: 10px; height: 10px; border-radius: 50%; }
+.ecg .ecg-sw-on { background: var(--im-teal); }
+.ecg .ecg-sw-ret { background: var(--im-violet); }
+.ecg .ecg-sw-off { background: var(--im-dim); opacity: 0.5; }
+
+.ecg .ecg-list { display: grid; margin: 0; padding: 4px 16px; list-style: none; }
+.ecg .ecg-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 8px 0; font-size: 14px; }
+.ecg .ecg-row + .ecg-row { border-top: 1px solid var(--im-line); }
+.ecg .ecg-n { font: 500 13px var(--im-mono); color: var(--im-dim); }
+.ecg .ecg-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ecg .ecg-km, .ecg .ecg-score { font: 400 13px var(--im-mono); color: var(--im-muted); font-variant-numeric: tabular-nums; text-align: right; }
+.ecg .ecg-foot { margin: 0; padding: 4px 16px 14px; font-size: 13px; line-height: 1.45; color: var(--im-dim); }
+.ecg .ecg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ecg .ecg-dot, .ecg .ecg-rank, .ecg .ecg-zone, .ecg .ecg-heat { transition: none; }
+}
+@media (max-width: 575px) {
+  .ecg .ecg-head, .ecg .ecg-list, .ecg .ecg-foot, .ecg .ecg-legend { padding-inline: 12px; }
+  .ecg .ecg-tab { padding: 10px 12px; }
+  .ecg .ecg-row { gap: 8px; }
+}
