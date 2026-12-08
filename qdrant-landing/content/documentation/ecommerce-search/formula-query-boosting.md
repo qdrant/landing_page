@@ -20,10 +20,10 @@ guide_series: true
 
 A shopper types "white sofa" into your marketplace, and vector search returns the sofas that best match the query. Your merchandising team also wants in-stock sofas first, well-reviewed sofas ahead of unreviewed ones, and sofas in the shopper's budget above the rest.
 
-Qdrant's [formula queries](/documentation/search/search-relevance/#score-boosting) do that sorting inside the query, from the payload fields you already store: a formula rescores each candidate in a pool by adding payload fields, such as review counts or stock, to the candidate's similarity score. Writing a formula takes a few minutes, while choosing its weights takes measurement, so this first part of the series shows how to start a boost, measure it, and dial it back, with results from seven experiments on a real product search dataset.
+Qdrant's [formula queries](/documentation/search/search-relevance/#score-boosting) do that sorting inside the query, from the payload fields you already store. Your application sets the ranking rules per request, so each page, shopper, or experiment can use different weights, and Qdrant applies them before it returns the results. The application does not have to fetch a large pool of candidates, read their business data from another system, and reorder them itself: a formula rescores each candidate in a pool by adding payload fields, such as review counts or stock, to the candidate's similarity score. Writing a formula takes a few minutes, while choosing its weights takes measurement, so this first part of the series shows how to start a boost, measure it, and dial it back, with results from seven experiments on a real product search dataset.
 
-{{< island path="content/documentation/headless/search-reranking/formula-query" ratio="1200 / 420" title="A formula query rescores the candidates of a prefetch by adding boosts from payload fields to each similarity score, so a popular, in-stock product can move ahead of a closer match that is out of stock. The scores are illustrative." >}}
-![A prefetch returns 100 candidates with similarity scores, and a formula that reads payload fields for popularity and stock adds a boost to each score. In the ranked list, the Leather sofa scores 1.00 and moves to first, the Velvet loveseat scores 0.98, the out-of-stock Linen 3-seater falls from first to third at 0.88, and the Sectional scores 0.86.](/docs/search-reranking/formula-query.svg)
+{{< island path="content/documentation/headless/ecommerce-search/formula-query" ratio="1200 / 420" title="A formula query rescores the candidates of a prefetch by adding boosts from payload fields to each similarity score, so a popular, in-stock product can move ahead of a closer match that is out of stock. The scores are illustrative." >}}
+![A prefetch returns 100 candidates with similarity scores, and a formula that reads payload fields for popularity and stock adds a boost to each score. In the ranked list, the Leather sofa scores 1.00 and moves to first, the Velvet loveseat scores 0.98, the out-of-stock Linen 3-seater falls from first to third at 0.88, and the Sectional scores 0.86.](/docs/ecommerce-search/formula-query.svg)
 {{< /island >}}
 
 The path from the first query to a boost on your own catalog has three steps:
@@ -42,7 +42,7 @@ The path from the first query to a boost on your own catalog has three steps:
 
 ## Rescore a Hybrid Query with a Formula
 
-Every query in this guide has the same shape: dense and sparse retrieval each fetch 100 candidates, RRF merges the two lists, and a formula rescores the merged pool before Qdrant returns the top 10:
+A boost can only reorder products that retrieval has already found, so every query in this guide first builds a pool of good candidates and then lets the formula decide their order. Dense and sparse retrieval each fetch 100 candidates, RRF merges the two lists, and a formula rescores the merged pool before Qdrant returns the top 10:
 
 ```python
 from qdrant_client import QdrantClient, models
@@ -85,7 +85,7 @@ points = client.query_points(
 
 The final score of each candidate is its similarity score plus a popularity term, which reads the payload field `pop_norm`, a popularity value between 0 and 1. The [documentation](/documentation/search/search-relevance/#score-boosting) lists every expression that a formula can use, including conditions, decay functions, and geo distance.
 
-The formula reads each of these payload fields for every candidate, and Qdrant reads indexed fields faster, so create an index on every field that a formula reads: a float index for `pop_norm` and the other numeric fields, a datetime index for `created_at`, and a keyword index for `attrs`.
+The formula reads payload fields for every candidate in the pool on every query, and reading an unindexed field might be adding some extra latency to the search, so create an index on every field that a formula reads: a float index for `pop_norm` and the other numeric fields, a datetime index for `created_at`, and a keyword index for `attrs`.
 
 ```python
 for field_name, field_schema in [
@@ -102,11 +102,11 @@ for field_name, field_schema in [
 
 ## Scale Each Weight to Your Score Spread
 
-A formula adds numbers to `$score`, so a boost only has an effect when it is comparable to the gaps between scores, and those gaps depend on the retrieval method. Across our 480 queries, the spread between the first and the hundredth candidate was about 0.12 for dense-only search and about 0.64 for hybrid search with RRF (`k=2`, Qdrant's default). A raw weight of 0.2 therefore exceeds the entire dense-only spread and lets a popular product jump past every other candidate, while the same weight barely moves the hybrid results.
+A boost that is too small changes nothing, and a boost that is too large ignores the similarity score and returns the most popular products whatever the query. A formula adds numbers to `$score`, so a boost only has an effect when it is comparable to the gaps between scores, and those gaps depend on the retrieval method. Across our 480 queries, the spread between the first and the hundredth candidate was about 0.12 for dense-only search and about 0.64 for hybrid search with RRF (`k=2`, Qdrant's default). A raw weight of 0.2 therefore exceeds the entire dense-only spread and lets a popular product jump past every other candidate, while the same weight barely moves the hybrid results.
 
 {{< chart id="formula-boosting/weight-scale" caption="nDCG@10 as the boost weight grows, for dense-only and hybrid search. A raw weight breaks dense-only search at a weight where hybrid search still works, and multiplying the weight by the spread of the candidate scores gives both searches the same behavior up to a multiplier of 0.5." >}}
 
-To scale a weight, measure the spread of your own scores once and write every weight as a multiplier times that spread. The following function measures the spread on a sample of real queries:
+A multiplier of 0.2 means the boost can move a product up by about a fifth of the gap between the best and the worst candidate, whatever scores your retriever produces. To get there, measure the spread of your own scores once and write every weight as a multiplier times that spread. The following function measures the spread on a sample of real queries:
 
 ```python
 from typing import NamedTuple
@@ -137,9 +137,9 @@ A multiplier between 0.1 and 0.2 is a safe starting point, and the same multipli
 
 ## Normalize the Signal, Then Cap It
 
-Review counts have a long tail, so a formula that uses raw counts lets a few products dominate every query. We normalized popularity at indexing time with `ln(1 + reviews) / ln(1 + max_reviews)`, which places it between 0 and 1 and makes the gap between 10 and 1,000 reviews count for more than the gap between 1,000 and 2,000.
+Review counts have a long tail, so a formula that uses raw counts lets a few products dominate every query, and shoppers then see the same bestsellers whatever they search for. We normalized popularity at indexing time with `ln(1 + reviews) / ln(1 + max_reviews)`, which places it between 0 and 1 and makes the gap between 10 and 1,000 reviews count for more than the gap between 1,000 and 2,000.
 
-A cap limits the gain that any single product can receive from a signal. The following example caps the popularity boost at one full spread:
+Normalizing compresses the long tail, but a signal that spikes can still push one product far ahead of the rest, so a cap sets the most that any single product can gain from a signal. The following example caps the popularity boost at one full spread:
 
 ```python
 capped_popularity: models.MinExpression = models.MinExpression(
@@ -156,7 +156,7 @@ In our runs, the cap changed nothing at normal weights and helped only at a mult
 
 ## Filter Hard Rules and Boost Shopper Preferences
 
-A constraint can work as a filter, which removes non-matching products from the results, or as a boost, which keeps every product and ranks matching products higher. A filter fits constraints where showing a violating product is a mistake, and a boost fits constraints where a violating product is merely less welcome.
+The choice between a filter and a boost decides whether a shopper can still find a product that breaks a rule. As a matter of fact, a constraint can work as a filter, which removes non-matching products from the results, or as a boost, which keeps every product and ranks matching products higher. A filter fits constraints where showing a violating product is a mistake, and a boost fits constraints where a violating product is merely less welcome.
 
 The following table assigns common marketplace constraints to a filter or a boost:
 
@@ -170,7 +170,7 @@ The following table assigns common marketplace constraints to a filter or a boos
 | In stock | Boost | A shopper who searches for an out-of-stock product still needs to find it |
 | Recently added | Boost | An older product can still match the query |
 
-A boost for a price range multiplies a range condition by a weight, so products inside the range receive the boost and products outside it do not:
+A boost keeps out-of-range products in the results and only ranks them lower, which is what a soft preference needs. A boost for a price range multiplies a range condition by a weight, so products inside the range receive the boost and products outside it do not:
 
 ```python
 price_boost: models.MultExpression = models.MultExpression(
@@ -195,7 +195,7 @@ A range that the shopper selects in the interface differs from our inferred rang
 
 A narrow filter can also leave fewer candidates than a results page needs: our price filter returned fewer than 10 products for 52 of 379 queries. Run your most selective filter on real queries and count the results, and use a boost instead when too few remain and the constraint allows some slack.
 
-Put each filter in the prefetches, so that the 100 candidates already satisfy it. The following function builds a dense prefetch that keeps only products that ship to a country, and the sparse prefetch needs the same filter:
+A filter applied after retrieval can leave a short page, because it removes products from a pool that was already cut to 100, so you should put each filter in the prefetches, so that the 100 candidates already satisfy it. The following function builds a dense prefetch that keeps only products that ship to a country, and the sparse prefetch needs the same filter:
 
 ```python
 def shippable_prefetch(dense_vector: list[float], country: str) -> models.Prefetch:
@@ -215,9 +215,7 @@ def shippable_prefetch(dense_vector: list[float], country: str) -> models.Prefet
 
 ### Personalization
 
-Price and stock are facts about a product, while personalization and freshness are bets that the shopper wants the boosted products.
-
-We boosted products that share the shopper's favorite attribute, such as color or material, with shopper profiles at three strengths: unrelated to the relevant products, half related, and all related. The boost multiplies a condition on the product's attributes by a weight:
+Price and stock are facts about a product, while personalization and freshness are bets that the shopper wants the boosted products, so these two boosts can lower relevance when the bet is wrong. To see how much a wrong bet costs, we boosted products that share the shopper's favorite attribute, such as color or material, with shopper profiles at three strengths: unrelated to the relevant products, half related, and all related. The boost multiplies a condition on the product's attributes by a weight:
 
 ```python
 def favorite_attribute_boost(
@@ -235,7 +233,7 @@ The unrelated signal lowered relevance and still doubled the share of top-10 pro
 
 ### Freshness
 
-A freshness boost gives the largest bonus to products added today and shrinks it as products age. We used an exponential decay on `created_at`, and its `scale` sets the fade length: the age at which the bonus drops to half (`midpoint` of 0.5). A short `scale` rewards only the newest products, while a long `scale` spreads the bonus over several months. For datetime fields `scale` is given in seconds, so the following function converts the fade length from days:
+A freshness boost lets new arrivals compete with established products that have collected reviews. It gives the largest bonus to products added today and shrinks it as products age. We used an exponential decay on `created_at`, and its `scale` sets the fade length: the age at which the bonus drops to half (`midpoint` of 0.5). A short `scale` rewards only the newest products, while a long `scale` spreads the bonus over several months. For datetime fields `scale` is given in seconds, so the following function converts the fade length from days:
 
 ```python
 from datetime import datetime, timezone
@@ -263,7 +261,7 @@ Keep personalization and freshness boosts at a multiplier of 0.2 or lower until 
 
 ## A Pool of 100 Candidates Is Enough for the Top 10
 
-A formula reorders only the candidates that the prefetch returns, but at modest weights a boost reorders products that were already close in score. Pools from 50 to 500 candidates gave the same top 10 in our runs, so a pool of 100 is enough, and a bigger pool does not repair a boost that performs badly.
+It is tempting to fetch more candidates so that a boost has more to choose from, and this section shows that it does not help. A formula reorders only the candidates that the prefetch returns, but at modest weights a boost reorders products that were already close in score. Pools from 50 to 500 candidates gave the same top 10 in our runs, so a pool of 100 is enough, and a bigger pool does not repair a boost that performs badly.
 
 {{< chart id="formula-boosting/candidate-pool" caption="nDCG@10 and the share of the top 10 that matches the shopper, for pools of 50 to 500 candidates at a multiplier of 0.2. Both lines stay flat as the pool grows, for an unrelated and for a closely related profile signal." >}}
 
