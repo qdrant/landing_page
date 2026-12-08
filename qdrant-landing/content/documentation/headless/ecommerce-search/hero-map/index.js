@@ -1,7 +1,7 @@
 /*
  * hero-map island for the e-commerce search tutorial.
  *
- * A schematic map of Amsterdam and its surroundings that shows, in three steps,
+ * A grey map of Amsterdam and its surroundings that shows, in three steps,
  * what the tutorial builds: (1) search ranks products by similarity alone,
  * wherever they are; (2) a geo filter keeps only in-stock offers within 15 km of
  * the shopper; (3) a proximity decay and a free-returns bonus re-order what is
@@ -11,9 +11,10 @@
  * (BGE small English v1.5), from static/articles_data/ecommerce-search/wands-418.json,
  * limited to the 60 most similar in-stock products. Simulated, as in the tutorial:
  * stock, free returns, and, here, the pickup locations, which are placed around
- * Amsterdam deterministically. The map is a schematic sketch (coastline, the IJ,
- * the IJmeer, the Amstel, the A10 ring road), not survey data, and not to scale
- * in detail.
+ * Amsterdam deterministically. The basemap is OpenStreetMap data (water, parks,
+ * built-up areas, motorways, trunk and primary roads, place names), simplified and
+ * bundled as static/articles_data/ecommerce-search/amsterdam-basemap.json from
+ * OpenFreeMap vector tiles. (c) OpenStreetMap contributors, ODbL.
  *
  * score = similarity + 0.08 * free_returns + 0.15 * decay(distance), with the
  * Gaussian decay of the tutorial (scale 5 km, midpoint 0.5).
@@ -22,11 +23,8 @@
  */
 
 const DATA_URL = '/articles_data/ecommerce-search/wands-418.json';
+const MAP_URL = '/articles_data/ecommerce-search/amsterdam-basemap.json';
 const NS = 'http://www.w3.org/2000/svg';
-const LAT0 = 52.3731;
-const LON0 = 4.8926;
-const KX = 111.32 * Math.cos((LAT0 * Math.PI) / 180);
-const KY = 111.0;
 const XR = 24; // half width of the map in km
 const YR = 21; // half height in km
 const RADIUS = 15;
@@ -44,7 +42,6 @@ const CAPTIONS = {
   boost: 'The boost adds a free-returns bonus and a proximity bonus, so nearer offers move up. Nothing is removed.',
 };
 
-const project = (lat, lon) => [(lon - LON0) * KX, (lat - LAT0) * KY];
 const decay = (km) => Math.exp(Math.log(0.5) * (km / 5) ** 2);
 
 function html(tag, props = {}, ...children) {
@@ -86,32 +83,37 @@ function inside(poly, x, y) {
   return c;
 }
 
-// Schematic geography as [lat, lon] lists, projected to kilometers from central Amsterdam.
-const SEA = [[52.65, 4.6], [52.55, 4.58], [52.463, 4.56], [52.4, 4.55], [52.37, 4.53], [52.3, 4.48], [52.24, 4.42], [52.15, 4.37], [52.15, 4.0], [52.65, 4.0]].map((p) => project(...p));
-const IJMEER = [[52.38, 4.995], [52.355, 5.01], [52.335, 5.06], [52.33, 5.12], [52.34, 5.16], [52.39, 5.17], [52.55, 5.17], [52.55, 5.06], [52.47, 5.03], [52.43, 4.99]].map((p) => project(...p));
-const IJ = [[52.463, 4.57], [52.43, 4.7], [52.41, 4.78], [52.395, 4.84], [52.384, 4.89], [52.382, 4.94], [52.378, 4.99]].map((p) => project(...p));
-const AMSTEL = [[52.372, 4.896], [52.33, 4.9], [52.29, 4.89], [52.23, 4.86]].map((p) => project(...p));
-const PLACES = [
-  ['Amsterdam', 52.3731, 4.8926, 'end', -1.6, 2.4],
-  ['Haarlem', 52.381, 4.637, 'middle', 0, -1.2],
-  ['Zaandam', 52.438, 4.826, 'middle', 0, -1.2],
-  ['Amstelveen', 52.296, 4.862, 'middle', 0, 1.2],
-  ['Hoofddorp', 52.303, 4.69, 'middle', 0, 1.8],
-  ['Almere', 52.375, 5.2, 'middle', 0, -1.2],
-  ['IJmeer', 52.43, 5.1, 'middle', 0, 0],
-].map(([name, lat, lon, anchor, dx, dy]) => ({ name, p: project(lat, lon), anchor, dx, dy }));
-
 export async function mount(node) {
   let data;
+  let base;
   try {
-    const response = await fetch(DATA_URL);
-    if (!response.ok) throw new Error(`Data request failed: ${response.status}`);
-    data = await response.json();
+    const [r1, r2] = await Promise.all([fetch(DATA_URL), fetch(MAP_URL)]);
+    if (!r1.ok || !r2.ok) throw new Error(`Data request failed: ${r1.status}, ${r2.status}`);
+    [data, base] = await Promise.all([r1.json(), r2.json()]);
   } catch (error) {
     node.dispatchEvent(new CustomEvent('island:error', { bubbles: true }));
     console.error('hero-map:', error);
     return;
   }
+
+  // Water polygons (outer rings, kilometers) keep simulated offers on land.
+  const rings = base.water.map((poly) => {
+    const r = poly[0];
+    const pts = [];
+    for (let i = 0; i < r.length; i += 2) pts.push([r[i] / 100, r[i + 1] / 100]);
+    return pts;
+  });
+  const onLand = (x, y) => !rings.some((ring) => inside(ring, x, y));
+  const nearestLand = (x, y) => {
+    if (onLand(x, y)) return [x, y];
+    for (let rad = 0.5; rad < 12; rad += 0.5)
+      for (let a = 0; a < 12; a++) {
+        const nx = x + Math.cos((a * Math.PI) / 6) * rad;
+        const ny = y + Math.sin((a * Math.PI) / 6) * rad;
+        if (onLand(nx, ny)) return [nx, ny];
+      }
+    return [x, y];
+  };
 
   // The most similar in-stock products, placed at simulated pickup points around Amsterdam.
   const pool = [];
@@ -124,16 +126,16 @@ export async function mount(node) {
     let y = 0;
     if (k === 0) {
       // The best match sits far out, so the filter has something to drop.
-      [x, y] = [-17.5, -6.5];
+      [x, y] = nearestLand(-17.5, -6.5);
     } else if (k === 1) {
-      [x, y] = [6.2, 5.2];
+      [x, y] = nearestLand(6.2, 5.2);
     } else {
       for (let tries = 0; tries < 60; tries++) {
         const a = r() * 2 * Math.PI;
         const d = 24 * r() ** 0.9;
         x = Math.cos(a) * d;
         y = Math.sin(a) * d * 0.86;
-        if (Math.abs(x) < XR - 1 && Math.abs(y) < YR - 1 && !inside(SEA, x, y) && !inside(IJMEER, x, y)) break;
+        if (Math.abs(x) < XR - 1 && Math.abs(y) < YR - 1 && onLand(x, y)) break;
       }
     }
     p.x = x;
@@ -166,10 +168,9 @@ export async function mount(node) {
   const caption = html('p', { class: 'ecg-caption' });
   const mapBox = html('div', { class: 'ecg-map' });
   const list = html('ol', { class: 'ecg-list' });
-  const foot = html('p', { class: 'ecg-foot', text: 'Schematic map. Products and similarities are real WANDS data. Pickup locations, stock, and free returns are simulated.' });
-  frame.append(html('div', { class: 'ecg-head' }, tabs, caption), mapBox, list, foot);
+  frame.append(html('div', { class: 'ecg-head' }, tabs, caption), mapBox, list);
 
-  const svg = el('svg', { class: 'ecg-svg', role: 'application', tabindex: '0', 'aria-label': 'Map of Amsterdam with simulated pickup offers. Drag the shopper pin, or use the arrow keys, to move it.' }, null);
+  const svg = el('svg', { class: 'ecg-svg', role: 'application', tabindex: '0', 'aria-label': 'Map of Amsterdam and its surroundings with simulated pickup offers. Drag the shopper pin, or use the arrow keys, to move it.' }, null);
   mapBox.append(svg);
   const defs = el('defs', {}, svg);
   const grad = el('radialGradient', { id: 'ecg-decay' }, defs);
@@ -178,20 +179,25 @@ export async function mount(node) {
     el('stop', { offset: `${k * 10}%`, 'stop-color': 'var(--im-sky)', 'stop-opacity': (decay(d) * 0.42).toFixed(3) }, grad);
   }
   const land = el('rect', { class: 'ecg-land' }, svg);
-  const geo = el('g', {}, svg);
-  const sea = el('path', { class: 'ecg-water' }, geo);
-  const meer = el('path', { class: 'ecg-water' }, geo);
-  const ij = el('path', { class: 'ecg-river ecg-river-wide' }, geo);
-  const amstel = el('path', { class: 'ecg-river' }, geo);
-  const bos = el('ellipse', { class: 'ecg-park' }, geo);
-  const ring = el('ellipse', { class: 'ecg-ring' }, geo);
-  const ringLabel = el('text', { class: 'ecg-place ecg-dim', 'text-anchor': 'middle' }, geo);
-  ringLabel.textContent = 'A10';
-  const placeNodes = PLACES.map((pl) => {
-    const t = el('text', { class: 'ecg-place', 'text-anchor': pl.anchor }, geo);
-    t.textContent = pl.name;
-    return t;
-  });
+  const geo = el('g', { class: 'ecg-geo' }, svg);
+  const geoScale = el('g', {}, geo);
+  const km = (v) => (v / 100).toFixed(2);
+  const polyPath = (polys) => polys.map((rs) => rs.map((r) => 'M' + r.map((v, i) => (i % 2 ? ',' : i ? 'L' : '') + km(v)).join('') + 'Z').join('')).join('');
+  const linePath = (lines) => lines.map((r) => 'M' + r.map((v, i) => (i % 2 ? ',' : i ? 'L' : '') + km(v)).join('')).join('');
+  el('path', { class: 'ecg-urban', 'fill-rule': 'evenodd', d: polyPath(base.urban) }, geoScale);
+  el('path', { class: 'ecg-park', 'fill-rule': 'evenodd', d: polyPath(base.park) }, geoScale);
+  el('path', { class: 'ecg-water', 'fill-rule': 'evenodd', d: polyPath(base.water) }, geoScale);
+  el('path', { class: 'ecg-river', d: linePath(base.river) }, geoScale);
+  el('path', { class: 'ecg-road ecg-road-2', d: linePath(base.road.secondary) }, geoScale);
+  el('path', { class: 'ecg-road ecg-road-1', d: linePath(base.road.primary.concat(base.road.trunk)) }, geoScale);
+  el('path', { class: 'ecg-road ecg-road-0', d: linePath(base.road.motorway) }, geoScale);
+  const labelLayer = el('g', {}, geo);
+  const credit = el('text', { class: 'ecg-credit', 'text-anchor': 'end' }, svg);
+  credit.textContent = '© OpenStreetMap contributors';
+  // Place labels: cities first, then towns, skipping any that would overlap one already placed.
+  const places = base.places
+    .filter((p) => p[1] === 'city' || p[1] === 'town')
+    .sort((a, b) => (a[1] === 'city' ? 0 : 1) - (b[1] === 'city' ? 0 : 1) || a[4] - b[4]);
   const zone = el('circle', { class: 'ecg-zone' }, svg);
   const heat = el('circle', { class: 'ecg-heat', fill: 'url(#ecg-decay)' }, svg);
   const dotLayer = el('g', {}, svg);
@@ -218,8 +224,7 @@ export async function mount(node) {
   legend.append(
     html('span', { class: 'ecg-key' }, html('i', { class: 'ecg-sw ecg-sw-on' }), document.createTextNode('Eligible offer')),
     html('span', { class: 'ecg-key' }, html('i', { class: 'ecg-sw ecg-sw-ret' }), document.createTextNode('Free returns')),
-    html('span', { class: 'ecg-key' }, html('i', { class: 'ecg-sw ecg-sw-off' }), document.createTextNode('Filtered out')),
-    html('span', { class: 'ecg-key ecg-key-size' }, document.createTextNode('Bigger = higher score'))
+    html('span', { class: 'ecg-key' }, html('i', { class: 'ecg-sw ecg-sw-off' }), document.createTextNode('Filtered out'))
   );
   mapBox.append(legend);
 
@@ -228,7 +233,6 @@ export async function mount(node) {
   let ppk = W / (2 * XR);
   const px = (x) => W / 2 + x * ppk;
   const py = (y) => H / 2 - y * ppk;
-  const pathOf = (pts, close) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${px(x).toFixed(1)} ${py(y).toFixed(1)}`).join('') + (close ? 'Z' : '');
 
   function layout() {
     W = Math.max(300, Math.round(svg.getBoundingClientRect().width) || 540);
@@ -238,28 +242,22 @@ export async function mount(node) {
     svg.style.height = `${H}px`;
     land.setAttribute('width', W);
     land.setAttribute('height', H);
-    sea.setAttribute('d', pathOf(SEA, true));
-    meer.setAttribute('d', pathOf(IJMEER, true));
-    ij.setAttribute('d', pathOf(IJ));
-    ij.style.strokeWidth = `${Math.max(5, ppk * 1.1)}px`;
-    amstel.setAttribute('d', pathOf(AMSTEL));
-    const [bx, by] = project(52.322, 4.832);
-    bos.setAttribute('cx', px(bx));
-    bos.setAttribute('cy', py(by));
-    bos.setAttribute('rx', 2.3 * ppk);
-    bos.setAttribute('ry', 1.6 * ppk);
-    const [rx0, ry0] = project(52.36, 4.89);
-    ring.setAttribute('cx', px(rx0));
-    ring.setAttribute('cy', py(ry0));
-    ring.setAttribute('rx', 7.5 * ppk);
-    ring.setAttribute('ry', 5.2 * ppk);
-    ringLabel.setAttribute('x', px(rx0) + 7.5 * ppk + 6);
-    ringLabel.setAttribute('y', py(ry0) + 4);
-    ringLabel.setAttribute('text-anchor', 'start');
-    PLACES.forEach((pl, k) => {
-      placeNodes[k].setAttribute('x', px(pl.p[0] + pl.dx));
-      placeNodes[k].setAttribute('y', py(pl.p[1] + pl.dy));
-    });
+    geoScale.setAttribute('transform', `translate(${W / 2} ${H / 2}) scale(${ppk} ${-ppk})`);
+    credit.setAttribute('x', W - 8);
+    credit.setAttribute('y', H - 8);
+    labelLayer.replaceChildren();
+    const boxes = [];
+    for (const [name, , x, y] of places) {
+      const cx = px(x);
+      const cy = py(y) - (name === 'Amsterdam' ? 24 : 0);
+      const w = name.length * 6.8 + 10;
+      const box = [cx - w / 2, cy - 12, cx + w / 2, cy + 6];
+      if (box[0] < 4 || box[2] > W - 4 || box[1] < 4 || box[3] > H - 4) continue;
+      if (boxes.some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) continue;
+      boxes.push(box);
+      const t = el('text', { class: 'ecg-place', x: cx, y: cy, 'text-anchor': 'middle' }, labelLayer);
+      t.textContent = name;
+    }
     zone.setAttribute('r', RADIUS * ppk);
     heat.setAttribute('r', RADIUS * ppk);
   }

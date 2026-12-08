@@ -13,13 +13,17 @@
 
 .ecg .ecg-map { position: relative; border-block: 1px solid var(--im-line); }
 .ecg .ecg-svg { display: block; width: 100%; touch-action: none; cursor: crosshair; }
-.ecg .ecg-land { fill: var(--im-surface); }
-.ecg .ecg-water { fill: color-mix(in srgb, var(--im-sky) 16%, var(--im-surface-2)); stroke: none; }
-.ecg .ecg-river { fill: none; stroke: color-mix(in srgb, var(--im-sky) 30%, var(--im-surface-2)); stroke-width: 2.5px; stroke-linecap: round; stroke-linejoin: round; }
-.ecg .ecg-park { fill: color-mix(in srgb, var(--im-teal) 14%, var(--im-surface)); }
-.ecg .ecg-ring { fill: none; stroke: var(--im-border-strong); stroke-width: 1.5; stroke-dasharray: 4 5; opacity: 0.7; }
-.ecg .ecg-place { font: 500 12px var(--im-font); fill: var(--im-muted); paint-order: stroke; stroke: var(--im-surface); stroke-width: 3px; pointer-events: none; }
-.ecg .ecg-dim { fill: var(--im-dim); }
+.ecg .ecg-land { fill: color-mix(in srgb, var(--im-fg) 13%, var(--im-bg)); }
+.ecg .ecg-urban { fill: color-mix(in srgb, var(--im-fg) 7%, transparent); stroke: none; }
+.ecg .ecg-park { fill: color-mix(in srgb, var(--im-bg) 14%, transparent); stroke: none; }
+.ecg .ecg-water { fill: var(--im-bg); stroke: var(--im-bg); stroke-width: 0.5px; vector-effect: non-scaling-stroke; }
+.ecg .ecg-river { fill: none; stroke: var(--im-bg); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.ecg .ecg-road { fill: none; stroke: color-mix(in srgb, var(--im-fg) 30%, var(--im-bg)); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ecg .ecg-road-0 { stroke-width: 2.2px; }
+.ecg .ecg-road-1 { stroke-width: 1.4px; }
+.ecg .ecg-road-2 { stroke-width: 0.8px; stroke: color-mix(in srgb, var(--im-fg) 22%, var(--im-bg)); }
+.ecg .ecg-place { font: 500 12px var(--im-font); fill: var(--im-fg); paint-order: stroke; stroke: color-mix(in srgb, var(--im-fg) 13%, var(--im-bg)); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+.ecg .ecg-credit { font: 400 11px var(--im-font); fill: var(--im-dim); paint-order: stroke; stroke: var(--im-bg); stroke-width: 3px; pointer-events: none; }
 .ecg .ecg-zone { fill: color-mix(in srgb, var(--im-teal) 7%, transparent); stroke: var(--im-teal); stroke-width: 2; stroke-dasharray: 6 5; transition: opacity 0.35s; pointer-events: none; }
 .ecg .ecg-heat { transition: opacity 0.35s; pointer-events: none; }
 .ecg .ecg-dot { fill: var(--im-teal); stroke: var(--im-bg); stroke-width: 1.5; transition: transform 0.45s ease, r 0.45s ease, opacity 0.35s; pointer-events: none; }
@@ -46,7 +50,6 @@
 .ecg .ecg-n { font: 500 13px var(--im-mono); color: var(--im-dim); }
 .ecg .ecg-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ecg .ecg-km, .ecg .ecg-score { font: 400 13px var(--im-mono); color: var(--im-muted); font-variant-numeric: tabular-nums; text-align: right; }
-.ecg .ecg-foot { margin: 0; padding: 4px 16px 14px; font-size: 13px; line-height: 1.45; color: var(--im-dim); }
 .ecg .ecg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
