@@ -1,0 +1,63 @@
+/* boost-tuner island of the e-commerce search tutorial. Scoped under .ect.
+   Colors are the --im-* tokens of the immersive layout, so both themes work. */
+
+.ect { display: block; text-align: left; }
+.ect .ect-lab { border: 1px solid var(--im-line); background: color-mix(in srgb, var(--im-bg) 82%, transparent); backdrop-filter: blur(6px); color: var(--im-fg); }
+.ect .ect-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 20px 24px; border-bottom: 1px solid var(--im-line); }
+.ect .ect-grp { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; min-width: 0; }
+.ect .ect-label { font: 400 12px/1 var(--im-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--im-dim); }
+.ect .ect-chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--im-line-2); border-radius: 8px; background: var(--im-surface-2); }
+.ect .ect-chip { padding: 10px 14px; border: 0; border-radius: 6px; background: transparent; color: var(--im-muted); font: 500 14px/1 var(--im-font); cursor: pointer; }
+.ect .ect-chip:hover { color: var(--im-fg); }
+.ect .ect-chip[aria-pressed='true'] { background: var(--im-surface-4); color: var(--im-fg); }
+.ect .ect-chip:focus-visible, .ect .ect-svg:focus-visible { outline: 2px solid var(--im-violet); outline-offset: 2px; }
+
+.ect .ect-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.ect .ect-pane { display: grid; gap: 16px; align-content: start; min-width: 0; padding: 24px; }
+.ect .ect-body .ect-pane + .ect-pane { border-left: 1px solid var(--im-line); }
+.ect .ect-pane-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
+.ect .ect-title { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.ect .ect-sub { font-size: 14px; color: var(--im-muted); }
+
+.ect .ect-svg { display: block; width: 100%; height: auto; border: 1px solid var(--im-line); border-radius: 8px; background: var(--im-surface); }
+.ect .ect-svg[role='application'] { cursor: crosshair; touch-action: none; }
+.ect .ect-cell { stroke: none; }
+.ect .ect-tick { font: 400 12px var(--im-mono); fill: var(--im-dim); }
+.ect .ect-mark { fill: none; stroke: var(--im-fg); stroke-width: 2.5; pointer-events: none; }
+.ect .ect-star { fill: var(--im-fg); stroke: var(--im-surface); stroke-width: 1; pointer-events: none; }
+
+.ect .ect-scale { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font: 400 12px var(--im-mono); color: var(--im-muted); }
+.ect .ect-ramp { flex: 0 1 140px; min-width: 80px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, color-mix(in srgb, var(--im-violet) 8%, var(--im-surface-2)), var(--im-violet)); }
+.ect .ect-scale-note { margin-left: auto; font: 500 13px var(--im-font); }
+.ect .ect-star-key { font-style: normal; }
+
+.ect .ect-colhead { font: 500 12px var(--im-mono); letter-spacing: 0.04em; text-transform: uppercase; fill: var(--im-dim); }
+.ect .ect-name { font: 400 13px var(--im-font); fill: var(--im-fg); }
+.ect .ect-dim { fill: var(--im-dim); }
+.ect .ect-sep { stroke: var(--im-line-2); stroke-dasharray: 3 3; }
+.ect .ect-line { fill: none; stroke-width: 2.5; opacity: 0.85; }
+.ect .ect-line.is-still { opacity: 0.35; stroke-width: 1.5; }
+.ect .ect-line.l0 { stroke: var(--im-red); }
+.ect .ect-line.l1 { stroke: var(--im-orange); }
+.ect .ect-line.l2 { stroke: var(--im-teal); }
+.ect .ect-end.l0 { fill: var(--im-red); }
+.ect .ect-end.l1 { fill: var(--im-orange); }
+.ect .ect-end.l2 { fill: var(--im-teal); }
+.ect .ect-end { stroke: var(--im-surface); stroke-width: 1.5; }
+
+.ect .ect-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ect .ect-metric-v { font: 500 22px/1.1 var(--im-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.ect .ect-metric-k { margin-top: 4px; font-size: 13px; line-height: 1.35; color: var(--im-muted); }
+.ect .ect-caption { margin: 0; font-size: 14px; line-height: 1.5; color: var(--im-muted); }
+.ect .ect-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .ect .ect-body { grid-template-columns: 1fr; }
+  .ect .ect-body .ect-pane + .ect-pane { border-top: 1px solid var(--im-line); border-left: 0; }
+}
+
+@media (max-width: 575px) {
+  .ect .ect-bar, .ect .ect-pane { padding: 16px; }
+  .ect .ect-metrics { grid-template-columns: 1fr; gap: 12px; }
+  .ect .ect-scale-note { margin-left: 0; }
+}

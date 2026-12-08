@@ -308,6 +308,17 @@ The formula's `$score` is the prefetch score. Keeping it in the sum preserves th
 
 `GEO_WEIGHT` limits the proximity contribution. An offer at the origin receives the full bonus. At a scale of 5,000 meters and a midpoint of 0.5, an offer five kilometers away receives half that bonus. Farther offers receive progressively less. This is geographic distance, not driving distance, travel time, or a delivery promise.
 
+The radius filter and the decay answer different questions. The filter decides whether an offer is eligible at all, so it behaves like a cliff: an offer at 14.9 kilometers keeps its full score and one at 15.1 kilometers disappears. The decay never removes anything. It slopes, so each extra kilometer costs a little. Switch between the two below and watch the same 933 in-stock desks. They stack in columns because the simulated pickup locations are a handful of fixed points.
+
+{{< island
+    path="content/documentation/headless/ecommerce-search/filter-vs-boost"
+    width="100%" ratio="1110 / 774"
+>}}
+![A scatter of in-stock writing desks by pickup distance and similarity. A red radius line cuts off every product beyond it, and the best dropped product is circled. A second view shows the decay lowering the score of farther products instead of removing them.](/articles_data/ecommerce-search/filter-vs-boost.png)
+{{< /island >}}
+
+Keep the radius as the requirement and use the decay for the preference. If the radius is the only geographic tool, the shopper's choice is between a long list with no sense of distance and a short list that hides good products just past the line.
+
 {{< im kind="end-section" >}}
 
 {{< im kind="section"
@@ -418,6 +429,20 @@ These results come from the notebook run on November 25, 2026. The free-returns 
 Product 2075 led the eligible semantic ranking with a similarity of 0.9497. Its simulated offer has no free returns and is 6.52 kilometers away. Dells has lower similarity, but its returns and proximity bonuses move it into first place. All five combined results have an Exact WANDS label for "writing desk."
 
 Compare the original and final ranks alongside the product descriptions and labels. A rank change demonstrates that the preference affected ordering. It does not, by itself, demonstrate better product relevance.
+
+Next, tune the weights. They decide how much a preference can overrule similarity. The map below evaluates every pair of weights on this one query. Each cell is a pair, and its color shows one measure of the top five: the similarity given up, the median pickup distance, the number of free-returns offers, or how many products are new compared with the similarity-only top five. Click or drag to pick a pair, or use the arrow keys, and the rank-flow chart shows where every product moves.
+
+{{< island
+    path="content/documentation/headless/ecommerce-search/boost-tuner"
+    width="100%" ratio="1110 / 741"
+>}}
+![A heat map of free-returns weight against proximity weight colored by the similarity given up in the top five for the writing desk query, next to a rank-flow chart that connects each product's similarity-only rank to its rank after boosting.](/articles_data/ecommerce-search/boost-tuner.png)
+{{< /island >}}
+
+On this query, NDCG@5 is 1.00 for every pair of weights, because 445 of the 812 eligible products are Exact matches and any five of them score perfectly. The labels cannot tell you where to stop, but the similarity given up can. The similarity-only top five has a mean similarity of 0.896, a median pickup distance of 9.4 kilometers, and two offers with free returns. With the tutorial weights, the median pickup distance drops to 0.6 kilometers and all five offers have free returns, at a cost of 0.056 in mean similarity.
+
+Past that point, a larger proximity weight buys nothing more on those two measures. With the tutorial returns weight of 0.08 and a proximity weight from 0.15 upward, the top five keep the same distance and returns while the similarity given up grows from 0.056 to 0.093, and beyond a weight of about 2 the top five stop changing at all. Look for the corner of the map where the preference is already satisfied and the cost has not yet started to climb, then confirm it on more queries before you trust it.
+
 
 The example weights are starting points for this query and score distribution. A bonus that is large relative to the similarity differences can reverse many relevance decisions. Recalibrate the weights when changing the embedding model or introducing a different score scale, such as hybrid fusion.
 
