@@ -22,9 +22,7 @@ func Main() {
 		CollectionName: "{collection_name}",
 		Filter: &qdrant.Filter{
 			Must: []*qdrant.Condition{
-				qdrant.NewHasVector(
-	        "image",
-				),
+				qdrant.NewHasVector("image"),
 			},
 		},
 	})

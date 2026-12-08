@@ -29,5 +29,4 @@ func Main() {
 		WithPayload: qdrant.NewWithPayload(true),
 		Limit:       qdrant.PtrOf(uint64(10)),
 	})
-
 }

@@ -12,7 +12,11 @@ func Main() {
 		Port: 6334,
 	})
 
-	if err != nil { panic(err) } // @hide
+	// @hide-start
+	if err != nil {
+		panic(err)
+	}
+	// @hide-end
 
 	filter := qdrant.Filter{
 		Must: []*qdrant.Condition{
@@ -27,11 +31,13 @@ func Main() {
 				CollectionName: "{collection_name}",
 				Query:          qdrant.NewQuery(0.2, 0.1, 0.9, 0.7),
 				Filter:         &filter,
+				Limit:          qdrant.PtrOf(uint64(3)),
 			},
 			{
 				CollectionName: "{collection_name}",
 				Query:          qdrant.NewQuery(0.5, 0.3, 0.2, 0.3),
 				Filter:         &filter,
+				Limit:          qdrant.PtrOf(uint64(3)),
 			},
 		},
 	})

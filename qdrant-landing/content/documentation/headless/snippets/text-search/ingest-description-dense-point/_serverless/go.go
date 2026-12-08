@@ -7,7 +7,6 @@ import (
 	"github.com/qdrant/go-client/qdrant/serverless"
 )
 
-
 func Main() {
 	// @hide-start
 	client, err := serverless.NewClient(&qdrant.Config{
@@ -23,7 +22,7 @@ func Main() {
 		CollectionName: "books",
 		Points: []*qdrant.PointStruct{
 			{
-				Id: qdrant.NewIDNum(uint64(1)),
+				Id: qdrant.NewIDNum(1),
 				Vectors: qdrant.NewVectorsMap(map[string]*qdrant.Vector{
 					"description-dense": qdrant.NewVectorDocument(&qdrant.Document{
 						Model: "sentence-transformers/all-minilm-l6-v2",
@@ -38,5 +37,4 @@ func Main() {
 			},
 		},
 	})
-
 }

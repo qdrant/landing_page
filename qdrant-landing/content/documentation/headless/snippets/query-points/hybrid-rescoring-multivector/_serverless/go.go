@@ -22,15 +22,16 @@ func Main() {
 		CollectionName: "{collection_name}",
 		Prefetch: []*qdrant.PrefetchQuery{
 			{
-				Query: qdrant.NewQueryDense([]float32{0.01, 0.45, 0.67}),
+				Query: qdrant.NewQuery(0.01, 0.45, 0.67, 0.53),
 				Limit: qdrant.PtrOf(uint64(100)),
 			},
 		},
 		Query: qdrant.NewQueryMulti([][]float32{
-			{0.1, 0.2},
-			{0.2, 0.1},
-			{0.8, 0.9},
+			{0.1, 0.2, 0.32},
+			{0.2, 0.1, 0.52},
+			{0.8, 0.9, 0.93},
 		}),
 		Using: qdrant.PtrOf("colbert"),
+		Limit: qdrant.PtrOf(uint64(10)),
 	})
 }

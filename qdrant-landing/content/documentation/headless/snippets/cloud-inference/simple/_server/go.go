@@ -2,6 +2,7 @@ package snippet
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/qdrant/go-client/qdrant"
 )
@@ -14,10 +15,12 @@ func Main() {
 		APIKey: "<paste-your-api-key-here>",
 		UseTLS: true,
 	})
-	// @hide-end
 
-	if err != nil { panic(err) } // @hide
-	defer client.Close()         // @hide
+	if err != nil {
+		panic(err)
+	}
+	// @hide-end
+	defer client.Close() // @hide
 
 	client.Upsert(context.Background(), &qdrant.UpsertPoints{
 		CollectionName: "<your-collection>",
@@ -36,11 +39,16 @@ func Main() {
 		},
 	})
 
-	client.Query(context.Background(), &qdrant.QueryPoints{
+	result, err := client.Query(context.Background(), &qdrant.QueryPoints{
 		CollectionName: "<your-collection>",
 		Query: qdrant.NewQueryDocument(&qdrant.Document{
 			Text:  "How to bake cookies?",
 			Model: "<the-model-to-use>",
 		}),
 	})
+	if err != nil {
+		panic(err)
+	}
+
+	fmt.Println(result)
 }

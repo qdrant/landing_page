@@ -18,5 +18,5 @@ func Main() {
 	}
 	// @hide-end
 
-	client.ListCollections(context.Background(), &serverless.ListCollectionsRequest{})
+	client.ListCollections(context.Background(), nil)
 }

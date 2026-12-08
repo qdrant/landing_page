@@ -14,9 +14,11 @@ func Main() {
 		APIKey: "<paste-your-api-key-here>",
 		UseTLS: true,
 	})
-	// @hide-end
 
-	if err != nil { panic(err) } // @hide
+	if err != nil {
+		panic(err)
+	}
+	// @hide-end
 
 	ctx := qdrant.WithHeader(context.Background(), "openai-api-key", "<YOUR_OPENAI_API_KEY>")
 
@@ -24,7 +26,7 @@ func Main() {
 		CollectionName: "{collection_name}",
 		Points: []*qdrant.PointStruct{
 			{
-				Id: qdrant.NewIDNum(uint64(1)),
+				Id: qdrant.NewIDNum(1),
 				Vectors: qdrant.NewVectorsMap(map[string]*qdrant.Vector{
 					"large": qdrant.NewVectorDocument(&qdrant.Document{
 						Model: "openai/text-embedding-3-small",

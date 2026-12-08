@@ -13,14 +13,16 @@ func Main() {
 		Port: 6334,
 	})
 
-	if err != nil { panic(err) }
+	if err != nil {
+		panic(err)
+	}
 	// @hide-end
 
-	seenIds := []uint64{83461, 19284, 57392, 44017, 91825} // IDs returned on previous pages
+	seenIDs := []uint64{83461, 19284, 57392, 44017, 91825} // IDs returned on previous pages
 
-	pointIds := make([]*qdrant.PointId, len(seenIds))
-	for i, id := range seenIds {
-		pointIds[i] = qdrant.NewIDNum(id)
+	pointIDs := make([]*qdrant.PointId, len(seenIDs))
+	for i, id := range seenIDs {
+		pointIDs[i] = qdrant.NewIDNum(id)
 	}
 
 	client.Query(context.Background(), &qdrant.QueryPoints{
@@ -28,7 +30,7 @@ func Main() {
 		Query:          qdrant.NewQuery(0.2, 0.1, 0.9, 0.7),
 		Filter: &qdrant.Filter{
 			MustNot: []*qdrant.Condition{
-				qdrant.NewHasID(pointIds...),
+				qdrant.NewHasID(pointIDs...),
 			},
 		},
 		Limit: qdrant.PtrOf(uint64(5)),

@@ -24,7 +24,7 @@ func Main() {
 		CollectionName: "{collection_name}",
 		Points: []*qdrant.PointStruct{
 			{
-				Id: qdrant.NewIDNum(uint64(1)),
+				Id: qdrant.NewIDNum(1),
 				Vectors: qdrant.NewVectorsDocument(&qdrant.Document{
 					Model: "openrouter/mistralai/mistral-embed-2312",
 					Text:  "Recipe for baking chocolate chip cookies",
