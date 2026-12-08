@@ -21,8 +21,8 @@ cards:
       alt: Shield
     title: Embed without a separate service
     description: >-
-      Qdrant embeds and searches in the same request, so there's no embedding service to
-      run, scale, or call from your application.
+      Qdrant embeds and searches in the same request, and runs and scales the embedding models
+      for your application.
   - id: 1
     icon:
       src: /icons/outline/layers-blue.svg
