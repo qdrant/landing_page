@@ -7,36 +7,37 @@ weight: 20
 
 # Remote Indexing {version="1.21.0"}
 
-Building an HNSW graph is CPU-bound work, while search is mostly IO-bound. When one node does both, you have to overcommit one of them. With remote indexing, a node hands the construction of large HNSW graphs to an external indexing service instead of building them locally. This lets you size search nodes for search and indexers for indexing.
+HNSW graph construction is CPU-bound, while search is mostly I/O-bound. Remote indexing offloads the construction of large HNSW graphs to an external indexing service, letting you size search and indexing nodes independently for their respective workloads.
 
 <aside role="status">Remote indexing targets Qdrant Cloud. The indexing service is a separate component, not part of the Qdrant binary. Qdrant Edge doesn't include remote indexing. Without an <code>indexing_service</code> configuration, Qdrant builds every graph locally.</aside>
 
 ## How It Works
 
-A node sends a graph build to the indexing service when all of the following conditions hold:
+A node builds an HNSW graph remotely when all of the following conditions are met:
 
 - Remote indexing is [enabled](#enable-or-disable-shared-indexing).
-- The vector data of the vector name is at least `min_index_size_bytes`, 128 MB by default.
+- The vector data meets `min_index_size_bytes` (128 MB by default).
 - The vectors are not multivectors.
-- Qdrant is not healing an existing graph. Qdrant heals a graph locally when the old graph holds at least `min_healing_coverage` of the points of the new segment, 50% by default.
+- The existing graph covers less than `min_healing_coverage` of the new segment's points (50% by default). Otherwise, Qdrant heals the graph locally.
 
-For each build, the node submits a task to the indexing service and prepares the payload blocks. The indexer fetches the vectors from the node over the internal gRPC API, builds the graph, and uploads it. The node validates the uploaded graph before it uses it.
+The node submits a build task and prepares the payload blocks. The indexer fetches the vectors over the internal gRPC API, builds the graph, and uploads it. The node validates the graph before using it.
 
-Each replica builds its own segments remotely, so with a replication factor above 1, the indexing service builds the same graph once for each replica.
+Each replica builds its segments independently, so the indexing service builds the same graph once per replica.
 
-## Requirements
+# Requirements
 
-Remote indexing requires these settings:
+Remote indexing requires:
 
-- `cluster.enabled` set to `true`.
-- `service.api_key` set.
-- `service.enforce_internal_auth` set to `true`.
+- `cluster.enabled: true`
+- `service.api_key` set
+- `service.enforce_internal_auth: true`
+- `cluster.p2p.enable_tls: false`
 
-Remote indexing doesn't work with `cluster.p2p.enable_tls`. If a requirement isn't met, Qdrant logs an error and remote indexing stays off.
+If any requirement isn't met, Qdrant logs an error and remote indexing remains disabled.
 
 ## Configure Remote Indexing
 
-Add an `indexing_service` section to the configuration of every node:
+Add an `indexing_service` section to each node's configuration:
 
 ```yaml
 cluster:
@@ -68,7 +69,7 @@ Refer to the [configuration reference](/documentation/ops-configuration/configur
 
 ## Enable or Disable Shared Indexing
 
-Configuring `indexing_service` isn't enough to send builds to the indexing service. A node keeps building locally until you enable shared indexing, either by setting `enabled_by_default` to `true`, or at runtime with the cluster settings API:
+Nodes build graphs locally until you enable shared indexing by setting `enabled_by_default` to `true` or using the cluster settings API:
 
 ```http
 PUT /cluster/settings/shared_indexing?wait=true
@@ -77,14 +78,16 @@ PUT /cluster/settings/shared_indexing?wait=true
 }
 ```
 
-After the first `PUT`, Qdrant persists the switch, and it takes precedence over `enabled_by_default`. To read the current state, use `GET /cluster/settings/shared_indexing`. The response has two fields:
+The API persists the setting, overriding `enabled_by_default`.
 
-- `configured`: whether the node that serves the request has a usable `indexing_service` configuration.
-- `enabled`: whether new index builds on that node go to the indexing service. This is always `false` where the indexing service isn't configured.
+To check the current state, use `GET /cluster/settings/shared_indexing`. The response contains two fields:
 
-The `PUT` request accepts only the `enabled` field, and returns a 400 error on a node where `indexing_service` isn't configured. `GET` requires global read access, and `PUT` requires global manage access.
+- `configured`: whether the responding node has a usable `indexing_service` configuration.
+- `enabled`: whether remote indexing is enabled on that node. Always `false` if `configured` is `false`.
 
-The switch applies to new builds only. A build that was already handed to an indexer keeps using it, and finishes or retries with it.
+`PUT` accepts only the `enabled` field and returns a 400 error if the responding node has no usable indexing service configuration. `GET` requires global read access, while `PUT` requires global manage access.
+
+Changes apply only to new builds. In-progress remote builds continue or retry remotely.
 
 ## Monitoring
 
@@ -92,9 +95,14 @@ When remote indexing is configured, Qdrant exports `remote_indexing_*` metrics. 
 
 ## Failures and Fallback
 
-If a remote build fails, `on_failure` decides what happens:
+The `on_failure` setting controls how Qdrant handles failed remote builds:
 
-- `local` (default) builds the graph locally right away.
-- `retry` submits the task again with a new token, up to `max_retries` times (3 by default), and then builds locally.
+- `local` (default): falls back to local indexing immediately.
+- `retry`: resubmits the task with a new token up to `max_retries` times (3 by default) before falling back to local indexing.
 
-If the indexing service permanently refuses a task, for example because the task is above its size limit, Qdrant builds locally without retrying. Qdrant also gives up on a task if no indexer fetches it within `queue_timeout_sec` (300 seconds by default), or if the indexer stops sending heartbeats for `heartbeat_timeout_sec` (60 seconds by default).
+Permanently rejected tasks, such as those exceeding the indexing service's size limit, fall back to local indexing without retries.
+
+A task also fails if:
+
+- No indexer fetches it within `queue_timeout_sec` (300 seconds by default).
+- The indexer stops sending heartbeats for `heartbeat_timeout_sec` (60 seconds by default).
