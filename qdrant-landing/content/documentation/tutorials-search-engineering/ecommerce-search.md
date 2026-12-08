@@ -35,7 +35,7 @@ immersive_nav:
   - label: Data
     href: "#data"
   - label: Filter
-    href: "#filter"
+    href: "#search"
   - label: Boost
     href: "#boost"
   - label: Check
@@ -49,14 +49,15 @@ immersive_nav:
     lead="A shopper wants a writing desk they can pick up nearby. Enforce stock and pickup radius with a geo-indexed filter, then balance relevance, free returns, and distance with explainable score boosting, on real Wayfair WANDS and Amazon ESCI products."
     primary="Try the demo|#demo"
     secondary="Open the notebook|https://colab.research.google.com/github/qdrant/examples/blob/f4593907bc8a39c3c6b3d31db4556b71b1969b6f/ecommerce-search/ecommerce-search.ipynb"
-    note="About 65 minutes · Intermediate · Python, FastEmbed, Qdrant. Work through [Semantic Search 101](/documentation/tutorials-basics/search-beginners/) first if embeddings are new to you."
+    note="About 60 minutes · Intermediate · Python, FastEmbed, Qdrant. Work through [Semantic Search 101](/documentation/tutorials-basics/search-beginners/) first if embeddings are new to you."
 >}}
 
-{{< im kind="card" title="Filter, then boost" meaning="“writing desk”" location="15 km around central Warsaw" >}}
-
-{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="combined" >}}
-
-{{< im kind="end-card" >}}
+{{< island
+    path="content/documentation/headless/ecommerce-search/hero-map"
+    width="100%" ratio="580 / 930"
+>}}
+![A schematic map of Amsterdam with a shopper pin, a 15 kilometer pickup radius, and simulated pickup offers sized by score. Three steps show a plain similarity search, the geo filter that keeps only nearby in-stock offers, and the score boost that moves nearer offers up the top five.](/articles_data/ecommerce-search/hero-map.png)
+{{< /island >}}
 
 {{< im kind="end-hero" >}}
 
@@ -240,73 +241,39 @@ Semantic similarity does not establish stock or pickup availability. Keep those 
 
 The notebook downloads the data, starts a real Qdrant server, generates embeddings, and displays the query results. It uses Qdrant 1.20.2, `qdrant-client` 1.20.0, FastEmbed 0.8.0, and a pinned revision of BGE small English v1.5. It verifies the server download's checksum and uses a dedicated temporary collection. You do not need a Qdrant account, API key, GPU, or Docker. Colab itself requires Google sign-in.
 
-Allow time for the first data, model, and server downloads. The ESCI section later adds a 152 MB data download and a second small embedding model. The lesson duration is an estimate. When you finish, set `CLEAN_UP=True` in the cleanup cell to stop the server and remove its temporary files.
+Allow time for the first data, model, and server downloads. Steps 1 to 3 use WANDS and are the core of the lesson. Steps 4 and 5 use ESCI, add a 152 MB data download and a second small embedding model, and can be skipped on a first pass. The lesson duration is an estimate. When you finish, set `CLEAN_UP=True` in the cleanup cell to stop the server and remove its temporary files.
 
 {{< im kind="end-section" >}}
 
 {{< im kind="section"
     id="search"
     eyebrow="Step 1"
-    title="Retrieve Products by the Shopper's Query"
-    intro="Use the same embedding model for the product text and the search query. The initial search orders products only by vector similarity."
+    title="Search, Then Require Stock and Nearby Pickup"
+    intro="Use the same embedding model for the product text and the query, and rank by similarity alone. Then require that an offer is in stock and within 15 kilometers of the shopper."
     compact=true
 >}}
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="baseline" >}}
 
-Read the product names and descriptions alongside their WANDS labels. Does the baseline retrieve the type of product the shopper requested? Boosting cannot recover a suitable product that candidate retrieval misses.
-
-A cosine score is a similarity measure, not a confidence percentage. The differences between scores help determine how much an added bonus can change the ranking.
-
-{{< im kind="end-section" >}}
-
-{{< im kind="section"
-    id="filter"
-    eyebrow="Step 2"
-    title="Require Stock and Nearby Pickup"
-    intro="For this exercise, an offer must be in stock and within 15 kilometers of the shopper. Put both requirements in a filter."
-    compact=true
->}}
+Read the product names alongside their WANDS labels. Boosting cannot recover a suitable product that candidate retrieval misses. A cosine score is a similarity measure, not a confidence percentage, and the gaps between scores determine how much a bonus can reorder the list.
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="filter" >}}
 
-Compare this list with the unfiltered baseline. An out-of-stock or distant offer disappears regardless of how well its product matches. A score bonus cannot bring an excluded offer back.
-
-Apply the same filter during every formula query's prefetch. This ensures that candidate retrieval spends its budget on eligible offers. The geographic condition also excludes offers without coordinates before distance scoring runs; missing coordinates should not silently become the shopper's location and earn the maximum bonus.
+An out-of-stock or distant offer now disappears however well its product matches, and no score bonus can bring it back. Apply the same filter in every formula query's prefetch, so candidate retrieval spends its budget on eligible offers. The geographic condition also excludes offers without coordinates, so a missing location cannot silently earn the maximum proximity bonus.
 
 {{< im kind="end-section" >}}
 
 {{< im kind="section"
-    id="returns"
-    eyebrow="Step 3"
-    title="Prefer Free Returns"
-    intro="The shopper can buy a product without free returns, but would prefer that policy. Add a fixed bonus when `free_returns` is true."
+    id="boost"
+    eyebrow="Step 2"
+    title="Boost With Free Returns and Proximity"
+    intro="Add a free-returns bonus and a proximity decay to the similarity score in one formula query. Then move the weights to see how each part changes the order."
     compact=true
 >}}
 
-A formula query has two stages. The `prefetch` retrieves candidates using the search vector and eligibility filter. The formula calculates a new score for each candidate, and Qdrant returns the highest-scoring results.
+A formula query has two stages. The `prefetch` retrieves candidates using the search vector and the eligibility filter. The formula then calculates a new score for each candidate, and Qdrant returns the highest. The formula's `$score` is the prefetch score, and keeping it in the sum preserves the relevance signal.
 
-{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="returns" >}}
-
-A payload condition inside a formula evaluates to one when it matches and zero otherwise. Multiplying it by a weight makes the maximum policy bonus explicit. An offer without free returns stays eligible and receives no policy bonus.
-
-The formula's `$score` is the prefetch score. Keeping it in the sum preserves the product relevance signal. The free-returns flag is simulated business metadata, independent of the human relevance labels.
-
-{{< im kind="end-section" >}}
-
-{{< im kind="section"
-    id="proximity"
-    eyebrow="Step 4"
-    title="Prefer Shorter Pickup Distances"
-    intro="The radius filter defines a hard boundary. Within it, a geographic decay function expresses a gradual preference for a closer pickup location."
-    compact=true
->}}
-
-{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="proximity" >}}
-
-`GeoDistance` measures geographic distance in meters. Gaussian decay converts that distance to a value between zero and one. With a target of zero, the decay is highest at the shopper's location. The `scale` is the distance where it reaches `midpoint`; it is not another cutoff.
-
-`GEO_WEIGHT` limits the proximity contribution. An offer at the origin receives the full bonus. At a scale of 5,000 meters and a midpoint of 0.5, an offer five kilometers away receives half that bonus. Farther offers receive progressively less. This is geographic distance, not driving distance, travel time, or a delivery promise.
+A payload condition such as `free_returns` evaluates to one when it matches and zero otherwise, so multiplying it by a weight sets the maximum bonus. An offer without free returns stays eligible and receives no bonus. For proximity, `GeoDistance` measures meters, and a Gaussian decay converts that distance to a value between zero and one. The `scale` is the distance where the decay reaches `midpoint`; it is not another cutoff. At a scale of 5,000 meters and a midpoint of 0.5, an offer five kilometers away receives half the bonus. This is geographic distance, not driving distance or a delivery promise. The free-returns flag is simulated metadata, independent of the human relevance labels.
 
 The radius filter and the decay answer different questions. The filter decides whether an offer is eligible at all, so it behaves like a cliff: an offer at 14.9 kilometers keeps its full score and one at 15.1 kilometers disappears. The decay never removes anything. It slopes, so each extra kilometer costs a little. Switch between the two below and watch the same 933 in-stock desks. They stack in columns because the simulated pickup locations are a handful of fixed points.
 
@@ -319,19 +286,11 @@ The radius filter and the decay answer different questions. The filter decides w
 
 Keep the radius as the requirement and use the decay for the preference. If the radius is the only geographic tool, the shopper's choice is between a long list with no sense of distance and a short list that hides good products just past the line.
 
-{{< im kind="end-section" >}}
-
-{{< im kind="section"
-    id="boost"
-    eyebrow="Step 5"
-    title="Combine and Explain the Scores"
-    intro="Combine product similarity, the free-returns bonus, and proximity in one formula query. Then move the weights below to see how each part of the score changes the order."
-    compact=true
->}}
+Combine the three signals in one formula query:
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="combined" >}}
 
-The notebook displays similarity, distance, the returns contribution, the proximity contribution, and the final score for each result. It independently reconstructs those contributions and checks that their sum agrees with Qdrant's score within numerical tolerance.
+The notebook displays similarity, distance, each contribution, and the final score for every result, and checks that its own reconstruction of the contributions agrees with Qdrant's score within numerical tolerance.
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="explanation" >}}
 
@@ -342,95 +301,10 @@ The notebook displays similarity, distance, the returns contribution, the proxim
 ![Eight ranked writing desks with stacked score bars for similarity, free-returns bonus, and proximity bonus, next to the Gaussian proximity decay curve and an NDCG@5 readout.](/articles_data/ecommerce-search/score-lab.png)
 {{< /island >}}
 
-These results come from the notebook run on November 25, 2026. The free-returns weight is 0.08, the proximity weight is 0.15, and the distance scale is 5,000 meters with a midpoint of 0.5. The prefetch limit is 1,123; 812 products meet the eligibility filter. Product names are shortened, and each score component is independently rounded to four decimal places.
-
-{{< im kind="cells" cols=3 >}}
-
-{{< im kind="cell" tag="Rank 1" title="Dells (18777)" pairs=true >}}
-
-**Similarity** 0.8799
-
-**Distance** 1.8063 km
-
-**Returns bonus** 0.0800
-
-**Proximity bonus** 0.1370
-
-**Final score** 1.0969
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Rank 2" title="Mcdonough (24264)" pairs=true >}}
-
-**Similarity** 0.8342
-
-**Distance** 0.6456 km
-
-**Returns bonus** 0.0800
-
-**Proximity bonus** 0.1483
-
-**Final score** 1.0624
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Rank 3" title="Sunnyvale (12456)" pairs=true >}}
-
-**Similarity** 0.8337
-
-**Distance** 0.6456 km
-
-**Returns bonus** 0.0800
-
-**Proximity bonus** 0.1483
-
-**Final score** 1.0620
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Rank 4" title="Balido (32394)" pairs=true >}}
-
-**Similarity** 0.8472
-
-**Distance** 2.6704 km
-
-**Returns bonus** 0.0800
-
-**Proximity bonus** 0.1231
-
-**Final score** 1.0502
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Rank 5" title="Genowefa (9000)" pairs=true >}}
-
-**Similarity** 0.8079
-
-**Distance** 0.6456 km
-
-**Returns bonus** 0.0800
-
-**Proximity bonus** 0.1483
-
-**Final score** 1.0362
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="How to read" title="Score Components" pairs=true >}}
-
-**Final score** is the similarity plus the returns bonus plus the proximity bonus.
-
-**Rank** is the position after boosting. All five are Exact matches in the notebook run.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="end-cells" >}}
-
-Product 2075 led the eligible semantic ranking with a similarity of 0.9497. Its simulated offer has no free returns and is 6.52 kilometers away. Dells has lower similarity, but its returns and proximity bonuses move it into first place. All five combined results have an Exact WANDS label for "writing desk."
-
-Compare the original and final ranks alongside the product descriptions and labels. A rank change demonstrates that the preference affected ordering. It does not, by itself, demonstrate better product relevance.
+These results come from the notebook run on November 25, 2026, with a free-returns weight of 0.08, a proximity weight of 0.15, a scale of 5,000 meters, and a midpoint of 0.5. The prefetch limit is 1,123, and 812 products meet the eligibility filter. Product 2075 led the eligible semantic ranking with a similarity of 0.9497, but its simulated offer has no free returns and is 6.52 kilometers away. Dells (18777) has a similarity of 0.8799, a returns bonus of 0.0800, and a proximity bonus of 0.1370, for a final score of 1.0969, so it moves into first place. All five combined results have an Exact WANDS label for "writing desk." A rank change shows that the preference affected the ordering. It does not, by itself, show better product relevance.
 
 Next, tune the weights. They decide how much a preference can overrule similarity. The map below evaluates every pair of weights on this one query. Each cell is a pair, and its color shows one measure of the top five: the similarity given up, the median pickup distance, the number of free-returns offers, or how many products are new compared with the similarity-only top five. Click or drag to pick a pair, or use the arrow keys, and the rank-flow chart shows where every product moves.
+
 
 {{< island
     path="content/documentation/headless/ecommerce-search/boost-tuner"
@@ -450,63 +324,23 @@ The example weights are starting points for this query and score distribution. A
 
 {{< im kind="section"
     id="check"
-    eyebrow="Check"
-    title="Relevance and Candidate Coverage"
-    intro="The notebook compares the eligible semantic ranking, the combined ranking, and an intentionally excessive proximity boost. Its small relevance audit uses the WANDS labels for the selected query. The same eligible judged pool supplies the reference ordering, so changing the formula does not change the evaluation universe."
+    eyebrow="Step 3"
+    title="Check Relevance and Candidate Coverage"
+    intro="A small audit uses the WANDS labels for query 418. The same eligible judged pool supplies the reference ordering, so changing the formula does not change the evaluation universe."
     compact=true
 >}}
 
-First, increase the proximity weight while keeping the query, filter, and candidates fixed. Inspect the promoted product's description and label. A nearby weak match can win when proximity dominates. Set both bonuses to zero to recover similarity ordering over the same eligible pool; the order of tied scores is not significant. The lab above has a stress-test preset for this experiment.
+First, stress the formula. Increase the proximity weight while the query, filter, and candidates stay fixed, and inspect the promoted product's description and label. The lab above has a stress-test preset for this, and setting both bonuses to zero recovers the similarity order. The notebook runs the same experiment in code.
 
-{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="overweight" >}}
+The audit uses NDCG@5, which rewards placing more relevant products earlier in the first five results. Exact maps to grade 2, Partial to 1, and Irrelevant to 0, normalized against the ideal ordering within the eligible pool. In this run, the similarity-only, combined, and stress-test policies all score 1.0 because every top-five result is Exact. A proximity weight of 5 moves product 24264 into first place without a measured relevance loss under these labels. The labels judge whether a product matches the query, not pickup convenience, stock, or free returns, so treat the audit as a way to detect relevance tradeoffs. Choose weights on development queries and evaluate on held-out queries before making a broader quality claim.
 
-The diagnostic uses NDCG@5, which rewards placing more relevant products earlier in the first five results. We map Exact to grade 2, Partial to 1, and Irrelevant to 0, then normalize against the ideal ordering within the eligible pool. A value of 1 means the top five achieve that ideal score under this grading rule.
-
-{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="relevance" >}}
-
-In this run, all three policies have NDCG@5 of 1.0: every top-five result is labeled Exact. Increasing the proximity weight to 5 moves product 24264 into first place and makes the geographic bonus dominate the score, but it does not produce a measured relevance loss under these labels. The stress test exposes the weight's influence; it does not establish that the new ordering is worse for this shopper.
-
-The labels describe whether the product matches the query. They do not judge pickup convenience, stock, or free returns. Treat the audit as a way to detect relevance tradeoffs, not as evidence that the simulated offer preferences improve shopping outcomes. Choose weights on separate development queries and evaluate on held-out queries before making a broader quality claim.
-
-Next, reduce the prefetch limit and compare the results with a run that considers every eligible product in the slice. A formula can only rescore prefetched points. An offer outside that candidate set cannot enter the final results, even if its combined score would be high.
+Next, reduce the prefetch limit and compare the results with a run that considers every eligible product. A formula can only rescore prefetched points, so an offer outside that candidate set cannot enter the final results, even if its combined score would be high.
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="candidate-budget" >}}
 
-In the notebook run, prefetching only three semantic matches misses all three products that lead the wider combined ranking: 18777, 24264, and 12456. Expanding the candidate pool lets the formula consider those offers.
+Prefetching only three semantic matches misses all three products that lead the wider combined ranking: 18777, 24264, and 12456. For a larger catalog, compare candidate limits on representative queries, because a larger prefetch gives the formula more candidates and more work. This exhaustive comparison is a small diagnostic, not a latency or full-catalog relevance benchmark.
 
-For a larger catalog, compare candidate limits on representative queries and judged results. Larger prefetches give the formula more candidates and more work. This exhaustive comparison is a small diagnostic example, not a production latency or full-catalog relevance benchmark.
-
-{{< im kind="end-section" >}}
-
-{{< im kind="section"
-    id="try"
-    eyebrow="Practice"
-    title="Try Another Shopping Decision"
-    compact=true
-    sub=true
->}}
-
-{{< im kind="cells" cols=3 >}}
-
-{{< im kind="cell" tag="Move" title="Move the Shopper" >}}
-
-Move the shopper's origin in the notebook exercise. Predict which offers will benefit, then inspect their score components. Moving the origin changes both the eligible set and the proximity contribution; it does not require new product embeddings.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Require" title="Make Free Returns Mandatory" >}}
-
-Add the flag to the eligibility filter and remove its bonus. Compare which offers remain with the earlier soft preference. Requirements determine the candidate set; preferences determine how eligible matches are ordered.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Query" title="Try Another WANDS Query" >}}
-
-Use query ID 34, 124, or 425 and rerun the data-selection and embedding cells. This reloads the corresponding judged products and labels. Changing only the query text would leave you evaluating against judgments for a different request. The comparison tables expect at least five eligible products.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="end-cells" >}}
+To keep experimenting, move the shopper's origin in the notebook and predict which offers benefit, or make free returns mandatory in the filter and compare the result with the soft preference. Requirements decide the candidate set, and preferences order what remains.
 
 {{< im kind="end-section" >}}
 
@@ -551,165 +385,41 @@ The bucket's 2,000 held-out "queries" are product titles. This section measures 
 
 {{< im kind="section"
     id="index"
-    eyebrow="Step 6"
-    title="Create the Geo Index Before You Upload"
-    intro="A geo filter is not just a filter applied after vector search. Location and meaning are unrelated spaces, so searching first and filtering afterward discards most results. HNSW also walks a graph, and a restrictive filter can cut that graph into disconnected pieces."
+    eyebrow="Step 4"
+    title="Index and Filter a Larger Catalog"
+    intro="A geo filter is not just a filter applied after vector search. Location and meaning are unrelated spaces, so searching first and filtering afterward discards most results, and a restrictive filter can cut the HNSW graph into disconnected pieces."
     compact=true
 >}}
 
-Qdrant counters this by adding extra graph links for every indexed payload field while it builds the vector index. That only works if the payload indexes exist before ingestion. Create the `geo` index on `pickup_location` and the Boolean index on `in_stock` right after you create the collection, then upload.
+Qdrant counters this by adding extra graph links for every indexed payload field while it builds the vector index. That only works if the payload indexes exist before ingestion, so create the `geo` index on `pickup_location` and the Boolean index on `in_stock` right after you create the collection, then upload.
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="esci-index" >}}
 
-The upload sends the stored ESCI vectors directly, so no embedding step is needed. The final loop waits until the collection status is green, which means indexing has finished. For tuning, `payload_m` controls how many extra links the index adds per payload field, and `full_scan_threshold` sets where the query planner switches from graph search to an exact check of the matching points. Refer to [Vector Index](/documentation/manage-data/indexing/#vector-index) for both.
+The upload sends the stored ESCI vectors directly, and the final loop waits until the collection status is green. For tuning, `payload_m` controls how many extra links the index adds per payload field, and `full_scan_threshold` sets where the query planner switches from graph search to an exact check of the matching points. Refer to [Vector Index](/documentation/manage-data/indexing/#vector-index) for both.
 
-{{< im kind="end-section" >}}
-
-{{< im kind="section"
-    id="radius"
-    eyebrow="Step 7"
-    title="Filter a Larger Catalog by Pickup Radius"
-    intro="Run the same eligibility filter as before, requiring stock and a 15 kilometer radius, with a free-text query. The same radius can match very different numbers of products, so the notebook first counts the eligible products for several circles."
-    compact=true
->}}
+Now run the same eligibility filter as before, requiring stock and a 15 kilometer radius, with a free-text query.
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="esci-filter" >}}
 
-In our run, the in-stock products inside each circle were:
+The same radius can match very different numbers of products. In our run, the in-stock products inside a circle around central Warsaw numbered 4,665 at 2 kilometers, 61,519 at 15 kilometers, and 71,904 at 60 kilometers, while a 15 kilometer circle around Krakow held none because no simulated offers are there. Qdrant's query planner estimates the match count from the payload index to choose a strategy, and you write the same filter either way.
 
-{{< im kind="cells" cols=2 >}}
-
-{{< im kind="cell" tag="Warsaw center" title="2 km: 4,665" >}}
-
-Eligible in-stock products.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Warsaw center" title="15 km: 61,519" >}}
-
-The tutorial's radius.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Warsaw center" title="60 km: 71,904" >}}
-
-Nearly the whole slice.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Krakow" title="15 km: 0" >}}
-
-No simulated offers there.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="end-cells" >}}
-
-One filter shape can match a handful of products or most of the collection, and Qdrant's query planner estimates the match count from the payload index to choose a strategy. You write the same filter either way. A circle with no simulated offers returns nothing, whatever the query.
-
-The notebook then runs the filtered query twice, once with the default HNSW search and once with `exact=True` under the identical filter. In our run, the top 10 overlapped in all 10 positions, so the filtered approximate search matched the exhaustive result for the query "waterproof hiking jacket for men". This is one query on one slice, not a recall benchmark.
-
-If a delivery zone is not a circle, replace the `geo_radius` condition with a `geo_polygon` or `geo_bounding_box` condition on the same indexed field.
+The notebook also runs the filtered query once with the default HNSW search and once with `exact=True` under the identical filter. In our run, the top 10 overlapped in all 10 positions for the query "waterproof hiking jacket for men". This is one query on one slice, not a recall benchmark. If a delivery zone is not a circle, replace `geo_radius` with a `geo_polygon` or `geo_bounding_box` condition on the same indexed field.
 
 {{< im kind="end-section" >}}
 
 {{< im kind="section"
     id="popularity"
-    eyebrow="Step 8"
+    eyebrow="Step 5"
     title="Boost With Real Popularity and Proximity"
-    intro="Apply the two-stage pattern from the WANDS section. The prefetch retrieves eligible candidates through the geo-indexed graph. The formula adds a bonus from the real `pop_norm` field, using the payload key directly as a variable, and the Gaussian proximity bonus."
+    intro="Apply the two-stage pattern from Step 2. The prefetch retrieves eligible candidates through the geo-indexed graph, and the formula adds a bonus from the real `pop_norm` field and the Gaussian proximity decay."
     compact=true
 >}}
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="esci-boost" >}}
 
-The notebook reconstructs each bonus in Python and asserts that the sum matches Qdrant's score. The popularity weight is 0.10, the proximity weight is 0.05, and the prefetch limit is 500. Here is the run on the same query, with titles shortened:
+The notebook reconstructs each bonus in Python and asserts that the sum matches Qdrant's score. The popularity weight is 0.10, the proximity weight is 0.05, and the prefetch limit is 500. The top result is "Mountain Hardwear Mens Finder Waterproof Rain..." with a similarity of 0.7822, a popularity bonus of 0.0352, a proximity bonus of 0.0066, and a final score of 0.8240. The bonuses also promote items that started at similarity ranks 5, 9, and 7 into the top five, because the similarity differences among the leading results are small.
 
-{{< im kind="cells" cols=3 >}}
-
-{{< im kind="cell" tag="Rank 1" title="Mountain Hardwear Mens Finder Waterproof Rain..." pairs=true >}}
-
-**Similarity** 0.7822
-
-**Popularity bonus** 0.0352
-
-**Proximity bonus** 0.0066
-
-**Final score** 0.8240
-
-**Rank before** 1
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Rank 2" title="RAINS Long Jacket - Waterproof Jacket for Men..." pairs=true >}}
-
-**Similarity** 0.7665
-
-**Popularity bonus** 0.0186
-
-**Proximity bonus** 0.0295
-
-**Final score** 0.8146
-
-**Rank before** 2
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Rank 3" title="Amazon Essentials Men's Waterproof Rain Jacket" pairs=true >}}
-
-**Similarity** 0.7386
-
-**Popularity bonus** 0.0474
-
-**Proximity bonus** 0.0282
-
-**Final score** 0.8142
-
-**Rank before** 5
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Rank 4" title="COOFANDY Men's Waterproof Rain Jacket with Hoo..." pairs=true >}}
-
-**Similarity** 0.7220
-
-**Popularity bonus** 0.0479
-
-**Proximity bonus** 0.0432
-
-**Final score** 0.8131
-
-**Rank before** 9
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Rank 5" title="Quicksilk Men's Mountain Waterproof Fleece Ski..." pairs=true >}}
-
-**Similarity** 0.7270
-
-**Popularity bonus** 0.0377
-
-**Proximity bonus** 0.0405
-
-**Final score** 0.8052
-
-**Rank before** 7
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="How to read" title="Score Components" pairs=true >}}
-
-**Final score** is the similarity plus the popularity bonus plus the proximity bonus.
-
-**Rank before** is the position by similarity alone among the 500 eligible candidates.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="end-cells" >}}
-
-The bonuses promote items that started at similarity ranks 5, 9, and 7 into the top five, because the similarity differences among the leading results are small. These weights are starting points for this query and slice. Different embedding models produce cosine scores with different spreads, so do not copy the WANDS weights, and calibrate them for each model. Some ESCI products share a title across distinct product IDs, so you may see near-identical rows. Deduplicate before showing results to shoppers.
-
-Without human judgments, you cannot tell from this table whether the reordering improves relevance. Treat it as a demonstration of mechanism, as in the WANDS audit.
+These weights are starting points for this query and slice. Different embedding models produce cosine scores with different spreads, so do not copy the WANDS weights, and calibrate them for each model. Some ESCI products share a title across distinct product IDs, so deduplicate before showing results to shoppers. Without human judgments, you cannot tell from the scores whether the reordering improves relevance, so treat it as a demonstration of mechanism.
 
 {{< im kind="end-section" >}}
 
