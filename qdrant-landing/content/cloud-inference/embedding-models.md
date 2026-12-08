@@ -19,7 +19,7 @@ cards:
     icon:
       src: /icons/outline/shield-check-blue.svg
       alt: Shield
-    title: Embed without a separate service
+    title: Embed through the API you search with
     description: >-
       Qdrant embeds and searches in the same request, and runs and scales the embedding models
       for your application.
