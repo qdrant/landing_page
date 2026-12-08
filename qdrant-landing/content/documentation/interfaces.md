@@ -128,7 +128,7 @@ Write requests to dedicated clusters and Serverless support a [`wait` parameter]
 
 On a dedicated cluster, `wait=true` returns once the update is visible in searches. With `wait=false`, the request returns as soon as the update is in the write-ahead log. If [`prevent_unoptimized`](/documentation/ops-optimization/optimizer/#prevent-reads-from-large-unindexed-segments) is enabled, `wait=true` returns only after the optimizer has indexed all deferred points in the shard, which can take a long time under a heavy write load.
 
-On Serverless, `wait=true` returns once the update is applied and visible in searches. Under a heavy write load, Serverless defers new points until they're indexed. `wait=true` doesn't wait for that, so a deferred point can be missing from searches, or still show its previous version, after the request returns. With `wait=false`, the request returns as soon as the update is stored. See [Delayed Update Visibility](/documentation/serverless/#delayed-update-visibility).
+On Serverless, `wait=true` returns once the update is applied and visible in searches. Under a heavy write load, Serverless defers new points until they're indexed. A write with `wait=true` that adds deferred points doesn't complete: the request waits, then returns the status `wait_timeout`, or a timeout error if the request doesn't set `timeout`. The write is stored either way, and the points become searchable once they're indexed. With `wait=false`, the request returns as soon as the update is stored. See [Delayed Update Visibility](/documentation/serverless/#delayed-update-visibility).
 
 Edge has no `wait` parameter: an update returns once Edge has applied it. If `prevent_unoptimized` is enabled, deferred points stay hidden until you call `optimize()`.
 
