@@ -9,6 +9,6 @@ public class Snippet {
         public static void run() throws Exception {
                 QdrantServerlessClient client = new QdrantServerlessClient(QdrantServerlessClient.newGrpcClientBuilder("serverless.<region>.cloud.qdrant.io").withApiKey("<your-api-key>").build()); // @hide
 
-                client.deleteAsync("{collection_name}", List.of(id(0), id(3), id(100)));
+                client.deleteAsync("{collection_name}", List.of(id(0), id(3), id(100))).get();
         }
 }

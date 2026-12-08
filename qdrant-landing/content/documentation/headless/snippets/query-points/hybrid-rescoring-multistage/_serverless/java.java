@@ -18,8 +18,8 @@ public class Snippet {
                                 PrefetchQuery.newBuilder()
                                     .addPrefetch(
                                         PrefetchQuery.newBuilder()
-                                            .setQuery(nearest(1, 23, 45, 67))	// <------------- small byte vector
-                                            .setUsing("mrl_byte")
+                                            .setQuery(nearest(1, 23, 45, 67)) // <------------- small MRL vector
+                                            .setUsing("mrl_small")
                                             .setLimit(1000)
                                             .build())
                                     .setQuery(nearest(0.01f, 0.45f, 0.67f)) // <-- dense vector
@@ -29,9 +29,9 @@ public class Snippet {
                             .setQuery(
                                 nearest(
                                     new float[][] {
-                                      {0.1f, 0.2f},	// <─┐
-                                      {0.2f, 0.1f},	// < ├─ multi-vector
-                                      {0.8f, 0.9f}	// < ┘
+                                        {0.17f, 0.23f, 0.52f}, // <─┐
+                                        {0.22f, 0.11f, 0.63f}, // < ├─ multi-vector
+                                        {0.86f, 0.93f, 0.12f}  // < ┘
                                     }))
                             .setUsing("colbert")
                             .setLimit(10)

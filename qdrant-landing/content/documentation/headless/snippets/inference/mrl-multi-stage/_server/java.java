@@ -7,9 +7,9 @@ import io.grpc.Context;
 import io.qdrant.client.QdrantClient;
 import io.qdrant.client.QdrantGrpcClient;
 import io.qdrant.client.RequestHeaders;
-import io.qdrant.client.grpc.Points;
 import io.qdrant.client.grpc.Points.Document;
 import io.qdrant.client.grpc.Points.PrefetchQuery;
+import io.qdrant.client.grpc.Points.QueryPoints;
 import java.util.Map;
 
 public class Snippet {
@@ -27,7 +27,7 @@ public class Snippet {
 
                 ctx.call(() -> client
                     .queryAsync(
-                        Points.QueryPoints.newBuilder()
+                        QueryPoints.newBuilder()
                             .setCollectionName("{collection_name}")
                             .addPrefetch(
                                 PrefetchQuery.newBuilder()
@@ -48,6 +48,7 @@ public class Snippet {
                                         .setText("How to bake cookies?")
                                         .build()))
                             .setUsing("large")
+                            .setLimit(10)
                             .build())
                     .get());
         }

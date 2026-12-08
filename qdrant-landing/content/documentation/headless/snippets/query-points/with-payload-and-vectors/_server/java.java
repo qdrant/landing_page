@@ -19,7 +19,6 @@ public class Snippet {
                                 .setQuery(nearest(0.2f, 0.1f, 0.9f, 0.7f))
                                 .setWithPayload(enable(true))
                                 .setWithVectors(WithVectorsSelectorFactory.enable(true))
-                                .setLimit(3)
                                 .build())
                         .get();
         }

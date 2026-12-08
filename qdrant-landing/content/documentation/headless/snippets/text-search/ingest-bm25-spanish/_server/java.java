@@ -26,6 +26,7 @@ public class Snippet {
                             Document.newBuilder()
                                 .setText("La Máquina del Tiempo")
                                 .setModel("qdrant/bm25")
+                                .putOptions("language", value("spanish"))
                                 .build()))))
             .putAllPayload(
                 Map.of(

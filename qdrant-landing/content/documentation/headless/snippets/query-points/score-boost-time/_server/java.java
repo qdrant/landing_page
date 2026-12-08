@@ -23,7 +23,7 @@ public class Snippet {
                 QdrantClient client =
                   new QdrantClient(QdrantGrpcClient.newBuilder("localhost", 6334, false).build());
 
-                List<ScoredPoint> time_boosted = client.queryAsync(
+                List<ScoredPoint> timeBoosted = client.queryAsync(
                     QueryPoints.newBuilder()
                         .setCollectionName("{collection_name}")
                         .addPrefetch(

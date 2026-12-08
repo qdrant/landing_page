@@ -1,5 +1,6 @@
 package com.example.snippets_amalgamation;
 
+import static io.qdrant.client.ServerlessPayloadIndexFactory.keyword;
 import static io.qdrant.client.ServerlessPayloadIndexFactory.text;
 
 import io.qdrant.client.QdrantServerlessClient;
@@ -30,9 +31,11 @@ public class Snippet {
                     text(
                         TextIndex.newBuilder()
                             .setTokenizer(Tokenizer.WORD)
+                            .setPhraseMatching(true)
                             .setScoring(
                                 TextScoringParams.newBuilder().setType(TextScoringType.BM25).build())
                             .build()))
+                .putPayloadIndexes("author", keyword())
                 .build())
         .get();
   }

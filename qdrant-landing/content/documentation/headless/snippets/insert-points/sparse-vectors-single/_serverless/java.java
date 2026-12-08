@@ -14,16 +14,17 @@ public class Snippet {
                 QdrantServerlessClient client = new QdrantServerlessClient(QdrantServerlessClient.newGrpcClientBuilder("serverless.<region>.cloud.qdrant.io").withApiKey("<your-api-key>").build()); // @hide
 
                 client
-                  .upsertAsync(
-                    "{collection_name}",
-                    List.of(
-                      PointStruct.newBuilder()
-                      .setId(id(1))
-                      .setVectors(
-                        namedVectors(Map.of(
-                          "text", vector(List.of(1.0f, 2.0f), List.of(6, 7))))
-                      )
-                      .build()))
-                  .get();
+                    .upsertAsync(
+                        "{collection_name}",
+                        List.of(
+                            PointStruct.newBuilder()
+                                .setId(id(1))
+                                .setVectors(
+                                    namedVectors(
+                                        Map.of(
+                                            "text",
+                                            vector(List.of(0.1f, 0.2f, 0.3f, 0.4f), List.of(1, 3, 5, 7)))))
+                                .build()))
+                    .get();
         }
 }

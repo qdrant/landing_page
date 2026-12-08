@@ -10,8 +10,6 @@ import io.qdrant.client.grpc.Points.NaiveFeedbackStrategy;
 import io.qdrant.client.grpc.Points.QueryPoints;
 import io.qdrant.client.grpc.Points.RelevanceFeedbackInput;
 
-import java.util.List;
-
 public class Snippet {
     public static void run() throws Exception {
         QdrantServerlessClient client = new QdrantServerlessClient(QdrantServerlessClient.newGrpcClientBuilder("serverless.<region>.cloud.qdrant.io").withApiKey("<your-api-key>").build()); // @hide
@@ -23,7 +21,7 @@ public class Snippet {
                     .setQuery(
                         relevanceFeedback(
                             RelevanceFeedbackInput.newBuilder()
-                                .setTarget(vectorInput(0.01f, 0.45f, 0.67f))
+                                .setTarget(vectorInput(0.1f, 0.9f, 0.23f))
                                 .addFeedback(
                                     FeedbackItem.newBuilder()
                                         .setExample(vectorInput(111))
@@ -45,7 +43,7 @@ public class Snippet {
                                             NaiveFeedbackStrategy.newBuilder()
                                                 .setA(0.12f)
                                                 .setB(0.43f)
-                                                .setC(0.16f)
+                                                .setC(0.03f)
                                                 .build())
                                         .build())
                                 .build()))

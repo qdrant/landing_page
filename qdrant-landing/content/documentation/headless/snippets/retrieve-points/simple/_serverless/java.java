@@ -10,7 +10,7 @@ public class Snippet {
                 QdrantServerlessClient client = new QdrantServerlessClient(QdrantServerlessClient.newGrpcClientBuilder("serverless.<region>.cloud.qdrant.io").withApiKey("<your-api-key>").build()); // @hide
 
                 client
-                    .retrieveAsync("{collection_name}", List.of(id(0), id(30), id(100)), false, false, null)
+                    .retrieveAsync("{collection_name}", List.of(id(0), id(3), id(100)), null)
                     .get();
         }
 }

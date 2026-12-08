@@ -46,6 +46,6 @@ public class Snippet {
                         .build())
                 .get();
 
-        System.out.printf(points.toString());
+        System.out.println(points);
     }
 }

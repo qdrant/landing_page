@@ -5,6 +5,7 @@ import static io.qdrant.client.ExpressionFactory.max;
 import static io.qdrant.client.ExpressionFactory.mult;
 import static io.qdrant.client.ExpressionFactory.variable;
 import static io.qdrant.client.QueryFactory.formula;
+import static io.qdrant.client.QueryFactory.text;
 
 import io.qdrant.client.QdrantClient;
 import io.qdrant.client.QdrantGrpcClient;
@@ -12,9 +13,7 @@ import io.qdrant.client.grpc.Points.Formula;
 import io.qdrant.client.grpc.Points.MaxExpression;
 import io.qdrant.client.grpc.Points.MultExpression;
 import io.qdrant.client.grpc.Points.PrefetchQuery;
-import io.qdrant.client.grpc.Points.Query;
 import io.qdrant.client.grpc.Points.QueryPoints;
-import io.qdrant.client.grpc.Points.TextQuery;
 
 public class Snippet {
         public static void run() throws Exception {
@@ -29,19 +28,13 @@ public class Snippet {
                       .setCollectionName("{collection_name}")
                       .addPrefetch(
                         PrefetchQuery.newBuilder()
-                          .setQuery(
-                            Query.newBuilder()
-                              .setText(TextQuery.newBuilder().setQuery("vector database"))
-                              .build())
+                          .setQuery(text("vector database"))
                           .setUsing("title")
                           .setLimit(50)
                           .build())
                       .addPrefetch(
                         PrefetchQuery.newBuilder()
-                          .setQuery(
-                            Query.newBuilder()
-                              .setText(TextQuery.newBuilder().setQuery("vector database"))
-                              .build())
+                          .setQuery(text("vector database"))
                           .setUsing("body")
                           .setLimit(50)
                           .build())

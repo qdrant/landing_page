@@ -1,6 +1,7 @@
 package com.example.snippets_amalgamation;
 
 import static io.qdrant.client.QueryFactory.nearest;
+import static io.qdrant.client.ValueFactory.value;
 import static io.qdrant.client.WithPayloadSelectorFactory.enable;
 
 import io.qdrant.client.QdrantClient;
@@ -17,7 +18,12 @@ public class Snippet {
             QueryPoints.newBuilder()
                 .setCollectionName("books")
                 .setQuery(
-                    nearest(Document.newBuilder().setText("村上春樹").setModel("qdrant/bm25").build()))
+                    nearest(
+                        Document.newBuilder()
+                            .setText("村上春樹")
+                            .setModel("qdrant/bm25")
+                            .putOptions("tokenizer", value("multilingual"))
+                            .build()))
                 .setUsing("author-bm25")
                 .setLimit(10)
                 .setWithPayload(enable(true))

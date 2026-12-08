@@ -17,7 +17,6 @@ public class Snippet {
 
     QueryPoints searchStrict =
         QueryPoints.newBuilder()
-            .setCollectionName("books")
             .setQuery(
                 nearest(
                     Document.newBuilder()
@@ -31,7 +30,6 @@ public class Snippet {
 
     QueryPoints searchRelaxed =
         QueryPoints.newBuilder()
-            .setCollectionName("books")
             .setQuery(
                 nearest(
                     Document.newBuilder()
@@ -45,7 +43,6 @@ public class Snippet {
 
     QueryPoints searchVectorOnly =
         QueryPoints.newBuilder()
-            .setCollectionName("books")
             .setQuery(
                 nearest(
                     Document.newBuilder()

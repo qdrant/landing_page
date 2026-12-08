@@ -7,6 +7,7 @@ import static io.qdrant.client.WithPayloadSelectorFactory.enable;
 import io.qdrant.client.QdrantServerlessClient;
 import io.qdrant.client.grpc.Common.Filter;
 import io.qdrant.client.grpc.Points.*;
+import java.util.List;
 
 public class Snippet {
   public static void run() throws Exception {
@@ -14,8 +15,7 @@ public class Snippet {
 
     Filter filter =
         Filter.newBuilder()
-            .addShould(matchKeyword("author", "Larry Niven"))
-            .addShould(matchKeyword("author", "Jerry Pournelle"))
+            .addMust(matchKeywords("author", List.of("Larry Niven", "Jerry Pournelle")))
             .build();
 
     client

@@ -18,7 +18,7 @@ public class Snippet {
                             .setCollectionName("{collection_name}")
                             .setFilter(
                                 Filter.newBuilder()
-                                    .addShould(matchKeyword("country.cities[].sightseeing", "Germany"))
+                                    .addShould(matchKeyword("country.cities[].sightseeing", "Osaka Castle"))
                                     .build())
                             .build())
                     .get();

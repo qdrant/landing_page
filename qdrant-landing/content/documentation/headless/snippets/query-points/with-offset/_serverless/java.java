@@ -6,7 +6,6 @@ import static io.qdrant.client.WithPayloadSelectorFactory.enable;
 import io.qdrant.client.QdrantServerlessClient;
 import io.qdrant.client.WithVectorsSelectorFactory;
 import io.qdrant.client.grpc.Points.QueryPoints;
-import java.util.List;
 
 public class Snippet {
         public static void run() throws Exception {

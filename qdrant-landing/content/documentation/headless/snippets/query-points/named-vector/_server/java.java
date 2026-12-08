@@ -5,7 +5,6 @@ import static io.qdrant.client.QueryFactory.nearest;
 import io.qdrant.client.QdrantClient;
 import io.qdrant.client.QdrantGrpcClient;
 import io.qdrant.client.grpc.Points.QueryPoints;
-import java.util.List;
 
 public class Snippet {
         public static void run() throws Exception {

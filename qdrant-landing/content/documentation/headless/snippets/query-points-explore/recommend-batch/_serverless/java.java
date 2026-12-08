@@ -18,17 +18,15 @@ public class Snippet {
 
                 List<QueryPoints> recommendQueries = List.of(
                         QueryPoints.newBuilder()
-                                .setCollectionName("{collection_name}")
                                 .setQuery(recommend(
                                         RecommendInput.newBuilder()
                                                 .addAllPositive(List.of(vectorInput(100), vectorInput(231)))
-                                                .addAllNegative(List.of(vectorInput(731)))
+                                                .addAllNegative(List.of(vectorInput(718)))
                                                 .build()))
                                 .setFilter(filter)
                                 .setLimit(3)
                                 .build(),
                         QueryPoints.newBuilder()
-                                .setCollectionName("{collection_name}")
                                 .setQuery(recommend(
                                         RecommendInput.newBuilder()
                                                 .addAllPositive(List.of(vectorInput(200), vectorInput(67)))
@@ -37,7 +35,7 @@ public class Snippet {
                                 .setFilter(filter)
                                 .setLimit(3)
                                 .build());
-                
+
                 client.queryBatchAsync("{collection_name}", recommendQueries).get();
         }
 }

@@ -27,8 +27,8 @@ public class Snippet {
                       .setCollectionName("{collection_name}")
                       .addPrefetch(
                         PrefetchQuery.newBuilder()
-                          .setQuery(nearest(0.01f, 0.45f, 0.67f))
-                          .setLimit(100)
+                          .setQuery(nearest(0.1f, 0.45f, 0.67f))
+                          .setLimit(50)
                           .build())
                       .setQuery(
                         formula(
@@ -47,14 +47,16 @@ public class Snippet {
                                               "tag",
                                               List.of("h1", "h2", "h3", "h4"))))
                                         .build()))
-                                  .addSum(mult(MultExpression.newBuilder()
-                                  .addMult(constant(0.25f))
-                                  .addMult(
-                                    condition(
-                                      matchKeywords(
-                                        "tag",
-                                        List.of("p", "li"))))
-                                  .build()))
+                                  .addSum(
+                                    mult(
+                                      MultExpression.newBuilder()
+                                        .addMult(constant(0.25f))
+                                        .addMult(
+                                          condition(
+                                            matchKeywords(
+                                              "tag",
+                                              List.of("p", "li"))))
+                                        .build()))
                                   .build()))
                             .build()))
                       .build())
