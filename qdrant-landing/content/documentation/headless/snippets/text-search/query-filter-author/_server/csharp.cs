@@ -16,8 +16,7 @@ public class Snippet
                 Model = "sentence-transformers/all-minilm-l6-v2",
             },
             usingVector: "description-dense",
-            filter: MatchKeyword("author", "H.G. Wells"),
-            payloadSelector: true
+            filter: MatchKeyword("author", "H.G. Wells")
         );
     }
 }

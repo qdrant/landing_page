@@ -18,7 +18,7 @@ public class Snippet
                     Limit = 100,
                 },
             },
-            query: new Query { Text = new TextQuery { Query = "time travel" } },
+            query: new TextQuery { Query = "time travel" },
             usingVector: "title",
             limit: 10
         );

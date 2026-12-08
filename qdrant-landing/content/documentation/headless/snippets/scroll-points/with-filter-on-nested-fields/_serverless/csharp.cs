@@ -1,5 +1,4 @@
 using Qdrant.Client;
-using Qdrant.Client.Grpc;
 using static Qdrant.Client.Grpc.Conditions;
 
 public class Snippet

@@ -21,6 +21,7 @@ public class Snippet
                         {
                             Text = "La Máquina del Tiempo",
                             Model = "qdrant/bm25",
+                            Options = { ["language"] = "spanish" },
                         },
                     },
                     Payload =

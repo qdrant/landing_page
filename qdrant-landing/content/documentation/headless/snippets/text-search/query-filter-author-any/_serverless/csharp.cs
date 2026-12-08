@@ -8,15 +8,6 @@ public class Snippet
     {
         var client = new QdrantServerlessClient(host: "serverless.<region>.cloud.qdrant.io", apiKey: "<your-api-key>"); // @hide
 
-        var anyFilter = new Filter
-        {
-            Should =
-            {
-                MatchKeyword("author", "Larry Niven"),
-                MatchKeyword("author", "Jerry Pournelle"),
-            },
-        };
-
         await client.QueryAsync(
             collectionName: "books",
             query: new Document
@@ -25,8 +16,7 @@ public class Snippet
                 Model = "sentence-transformers/all-minilm-l6-v2",
             },
             usingVector: "description-dense",
-            filter: anyFilter,
-            payloadSelector: true
+            filter: Match("author", new[] { "Larry Niven", "Jerry Pournelle" })
         );
     }
 }

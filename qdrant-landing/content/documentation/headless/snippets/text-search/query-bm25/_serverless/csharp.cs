@@ -11,7 +11,6 @@ public class Snippet
             collectionName: "books",
             query: new Document { Text = "time travel", Model = "qdrant/bm25" },
             usingVector: "title-bm25",
-            payloadSelector: true,
             limit: 10
         );
     }
