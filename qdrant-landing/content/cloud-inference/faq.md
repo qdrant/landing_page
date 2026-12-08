@@ -15,7 +15,7 @@ questions:
     answer: Yes, through an external provider. Send images to a multimodal model such as jinaai/jina-clip-v2 or cohere/embed-v4.0, and search them with text, since each model puts images and text in the same vector space. You can also run an image model locally with FastEmbed and upload the vectors, or embed image captions with a hosted text model.
   - id: 4
     question: What happened to the CLIP models?
-    answer: Qdrant removed qdrant/clip-vit-b-32-text and qdrant/clip-vit-b-32-vision from Cloud Inference in December 2026. For image search, switch to a multimodal model from an external provider, such as Cohere, or run CLIP locally with FastEmbed. A different model produces incompatible vectors, so re-embed your images if you switch models.
+    answer: Qdrant removed qdrant/clip-vit-b-32-text and qdrant/clip-vit-b-32-vision from Cloud Inference in December 2026. For image search, switch to a multimodal model from an external provider, such as Cohere, or run CLIP locally with FastEmbed. Each model has its own vector space, so re-embed your images when you switch.
   - id: 5
     question: Can I use my own fine-tuned embedding model with Managed Cloud?
     answer: Yes. You can point the client at an externally hosted model, or generate vectors yourself and upsert them as raw vectors. This client-side approach runs entirely in your application, for example with Qdrant's FastEmbed library, and is separate from Cloud Inference. To add a model to our hosted lineup, request it at <a href="https://support.qdrant.io/" target="_blank">support.qdrant.io</a>.
