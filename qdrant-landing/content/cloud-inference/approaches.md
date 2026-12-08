@@ -1,6 +1,6 @@
 ---
 label: Cloud Inference Approaches
-title: Pick the Model that Fits Your Quality and Speed Needs
+title: Pick the Model That Matches the Quality and Speed You Need
 description: >-
   <strong>Inference speeds vary by model size and type.</strong> Hosted models carry no
   token charges, so choose on quality and speed. Larger models, such as
