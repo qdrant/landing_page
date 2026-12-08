@@ -1,5 +1,6 @@
 use qdrant_client::serverless::{
-    CollectionConfig, DenseVectorConfig, Distance, QdrantServerless, TextIndex, Tokenizer,
+    CollectionConfig, DenseVectorConfig, Distance, KeywordIndex, QdrantServerless, TextIndex,
+    Tokenizer,
 };
 
 pub async fn main() -> anyhow::Result<()> {
@@ -15,8 +16,12 @@ pub async fn main() -> anyhow::Result<()> {
                 )
                 .payload_index(
                     "title",
-                    TextIndex::new().tokenizer(Tokenizer::Word).bm25_scoring(),
-                ),
+                    TextIndex::new()
+                        .tokenizer(Tokenizer::Word)
+                        .phrase_matching(true)
+                        .bm25_scoring(),
+                )
+                .payload_index("author", KeywordIndex::new()),
         )
         .await?;
 
