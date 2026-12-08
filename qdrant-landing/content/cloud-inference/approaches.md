@@ -3,8 +3,8 @@ label: Cloud Inference Approaches
 title: Pick the Model That Matches the Quality and Speed You Need
 description: >-
   <strong>Inference speeds vary by model size and type.</strong> Hosted models carry no
-  token charges, so choose on quality and speed. Larger models, such as
-  mxbai-embed-large-v1, embed more slowly. You can read more about
+  token charges, so choose for quality and speed. Larger models, such as
+  mxbai-embed-large-v1, embed more slowly than all-MiniLM-L6-v2. You can read more about
   <a href="/documentation/search-design/choose-embedding-model/">choosing an embedding model</a>,
   or contact us to talk through sizing.
 button:
