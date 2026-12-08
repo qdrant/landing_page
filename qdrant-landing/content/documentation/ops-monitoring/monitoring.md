@@ -144,30 +144,19 @@ when distributed mode is enabled.
 
 Exposed only when [remote indexing](/documentation/ops-optimization/remote-indexing/) is configured.
 
-| Name                                             | Type    | Meaning |
-| ------------------------------------------------ | ------- | ------- |
-| remote_indexing_tasks_registered_total           | counter | Number of remote indexing tasks registered, one per attempt <sup>(v1.21+)</sup> |
-| remote_indexing_submit_failures_total            | counter | Number of task submissions that failed <sup>(v1.21+)</sup> |
-| remote_indexing_submit_refused_permanently_total | counter | Number of task submissions refused for good, which Qdrant builds locally <sup>(v1.21+)</sup> |
-| remote_indexing_tasks_succeeded_total            | counter | Number of graphs built remotely and used <sup>(v1.21+)</sup> |
-| remote_indexing_tasks_failed_total               | counter | Number of failures reported by the indexer <sup>(v1.21+)</sup> |
-| remote_indexing_heartbeats_missed_total          | counter | Number of task leases that expired without a heartbeat <sup>(v1.21+)</sup> |
-| remote_indexing_queue_timeouts_total             | counter | Number of tasks that no indexer fetched within the queue lease <sup>(v1.21+)</sup> |
-| remote_indexing_heartbeats_total                 | counter | Number of heartbeats received <sup>(v1.21+)</sup> |
-| remote_indexing_validation_failures_total        | counter | Number of uploaded graphs rejected by validation <sup>(v1.21+)</sup> |
-| remote_indexing_retries_total                    | counter | Number of resubmissions with a new token <sup>(v1.21+)</sup> |
-| remote_indexing_fallbacks_total                  | counter | Number of remote builds that fell back to the local builder <sup>(v1.21+)</sup> |
-| remote_indexing_cancelled_total                  | counter | Number of tasks cancelled by Qdrant <sup>(v1.21+)</sup> |
-| remote_indexing_local_for_healing_total          | counter | Number of builds large enough for remote indexing that stayed local to heal an old graph <sup>(v1.21+)</sup> |
-| remote_indexing_remote_over_healing_total        | counter | Number of builds sent to remote indexing instead of healing an old graph that covers too few points <sup>(v1.21+)</sup> |
-| remote_indexing_local_for_multivector_total      | counter | Number of builds large enough for remote indexing that stayed local because the vectors are multivectors <sup>(v1.21+)</sup> |
-| remote_indexing_bytes_served_total               | counter | Number of vector bytes served to indexers <sup>(v1.21+)</sup> |
-| remote_indexing_graph_bytes_received_total       | counter | Number of graph bytes received from indexers <sup>(v1.21+)</sup> |
-| remote_indexing_queued_time_ms_total             | counter | Time from submission to fetch by an indexer, summed, in milliseconds <sup>(v1.21+)</sup> |
-| remote_indexing_running_time_ms_total            | counter | Time from fetch by an indexer to the outcome, summed, in milliseconds <sup>(v1.21+)</sup> |
-| remote_indexing_accept_time_ms_total             | counter | Time spent converting uploaded graphs, summed, in milliseconds <sup>(v1.21+)</sup> |
-| remote_indexing_tasks_active                     | gauge   | Number of remote indexing tasks waiting for an indexer <sup>(v1.21+)</sup> |
-| remote_indexing_enabled                          | gauge   | If new index builds may go to the indexing service (`1`) or stay local (`0`) <sup>(v1.21+)</sup> |
+| Name                                      | Type    | Meaning |
+| ----------------------------------------- | ------- | ------- |
+| remote_indexing_tasks_succeeded_total     | counter | Number of graphs built remotely and used <sup>(v1.21+)</sup> |
+| remote_indexing_tasks_failed_total        | counter | Number of failures reported by the indexer <sup>(v1.21+)</sup> |
+| remote_indexing_fallbacks_total           | counter | Number of remote builds that fell back to the local builder <sup>(v1.21+)</sup> |
+| remote_indexing_retries_total             | counter | Number of resubmissions with a new token <sup>(v1.21+)</sup> |
+| remote_indexing_queue_timeouts_total      | counter | Number of tasks that no indexer fetched within the queue lease <sup>(v1.21+)</sup> |
+| remote_indexing_heartbeats_missed_total   | counter | Number of task leases that expired without a heartbeat <sup>(v1.21+)</sup> |
+| remote_indexing_validation_failures_total | counter | Number of uploaded graphs rejected by validation <sup>(v1.21+)</sup> |
+| remote_indexing_tasks_active              | gauge   | Number of remote indexing tasks waiting for an indexer <sup>(v1.21+)</sup> |
+| remote_indexing_enabled                   | gauge   | If new index builds may go to the indexing service (`1`) or stay local (`0`) <sup>(v1.21+)</sup> |
+
+Qdrant also exports other `remote_indexing_*` counters, for tasks, heartbeats, timings, and transfer sizes. They are mainly useful when you debug the indexing service.
 
 ### Metrics Configuration {version="1.16.0"}
 
