@@ -6,7 +6,7 @@ use qdrant_client::serverless::{
 pub async fn main() -> anyhow::Result<()> {
     let client = QdrantServerless::from_url("https://serverless.<region>.cloud.qdrant.io").api_key("<your-api-key>").build()?; // @hide
 
-    let _geo_boosted = client.query(
+    let _time_boosted = client.query(
         QueryPointsBuilder::new("{collection_name}")
                 .add_prefetch(
                     PrefetchQueryBuilder::default()

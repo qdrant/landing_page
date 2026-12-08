@@ -20,8 +20,7 @@ pub async fn main() -> anyhow::Result<()> {
             "title": "The Time Machine",
             "author": "H.G. Wells",
             "isbn": "9780553213515",
-        }))
-        .unwrap(),
+        }))?,
     );
 
     client

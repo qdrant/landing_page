@@ -9,7 +9,7 @@ pub async fn main() -> anyhow::Result<()> {
         .delete_vectors(
             DeletePointVectorsBuilder::new("{collection_name}")
                 .points_selector(PointsIdsList {
-                    ids: vec![0.into(), 3.into(), 10.into()],
+                    ids: vec![0.into(), 3.into(), 100.into()],
                 })
                 .vectors(vec!["text".into(), "image".into()])
                 .wait(true),

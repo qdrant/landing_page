@@ -11,13 +11,13 @@ pub async fn main() -> anyhow::Result<()> {
             QueryPointsBuilder::new("{collection_name}")
                 .add_prefetch(
                     PrefetchQueryBuilder::default()
-                        .query(vec![0.01, 0.45, 0.67])
+                        .query(vec![0.1, 0.45, 0.67])
                         .using("title")
                         .limit(50u64),
                 )
                 .add_prefetch(
                     PrefetchQueryBuilder::default()
-                        .query(vec![0.01, 0.45, 0.67])
+                        .query(vec![0.1, 0.45, 0.67])
                         .using("summary")
                         .limit(50u64),
                 )
@@ -28,8 +28,7 @@ pub async fn main() -> anyhow::Result<()> {
                     ]))
                     // used when a point is missing from the second prefetch
                     .add_default("$score[1]", -1e30),
-                )
-                .limit(10),
+                ),
         )
         .await?;
 

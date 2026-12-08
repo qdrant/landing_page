@@ -22,8 +22,7 @@ pub async fn main() -> anyhow::Result<()> {
             "title": "La Máquina del Tiempo",
             "author": "H.G. Wells",
             "isbn": "9788411486880",
-        }))
-        .unwrap(),
+        }))?,
     );
 
     client

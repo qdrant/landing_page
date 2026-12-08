@@ -28,8 +28,7 @@ pub async fn main() -> anyhow::Result<()> {
                         Expression::variable("$score[0]"),
                     ]),
                     Expression::variable("$score[1]"),
-                ])))
-                .limit(10),
+                ]))),
         )
         .await?;
 

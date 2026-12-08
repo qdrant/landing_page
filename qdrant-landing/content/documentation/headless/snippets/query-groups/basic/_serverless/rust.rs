@@ -9,7 +9,6 @@ pub async fn main() -> anyhow::Result<()> {
                 .query(vec![0.2, 0.1, 0.9, 0.7])
                 .group_size(2u64)
                 .with_payload(true)
-                .with_vectors(true)
                 .limit(4u64),
         )
         .await?;

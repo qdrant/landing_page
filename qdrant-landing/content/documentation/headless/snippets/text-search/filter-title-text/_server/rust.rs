@@ -4,7 +4,7 @@ use qdrant_client::qdrant::{Condition, Document, Filter, Query, QueryPointsBuild
 pub async fn main() -> anyhow::Result<()> {
     let client = Qdrant::from_url("http://localhost:6334").build()?; // @hide
 
-    let filter = Filter::must([Condition::matches("title", "space".to_string())]);
+    let filter = Filter::must([Condition::matches_text("title", "space")]);
 
     client
         .query(

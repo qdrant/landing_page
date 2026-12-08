@@ -18,6 +18,7 @@ pub async fn main() -> anyhow::Result<()> {
                     .build(),
             )
             .filter(filter.clone())
+            .limit(3)
             .build(),
         QueryPointsBuilder::new("{collection_name}")
             .query(
@@ -28,6 +29,7 @@ pub async fn main() -> anyhow::Result<()> {
                     .build(),
             )
             .filter(filter)
+            .limit(3)
             .build(),
     ];
 

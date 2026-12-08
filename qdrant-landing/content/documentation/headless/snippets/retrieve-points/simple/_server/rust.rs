@@ -6,7 +6,7 @@ pub async fn main() -> anyhow::Result<()> {
     client
         .get_points(GetPointsBuilder::new(
             "{collection_name}",
-            vec![0.into(), 30.into(), 100.into()],
+            vec![0.into(), 3.into(), 100.into()],
         ))
         .await?;
 

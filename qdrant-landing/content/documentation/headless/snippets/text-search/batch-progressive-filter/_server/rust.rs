@@ -6,8 +6,8 @@ use qdrant_client::qdrant::{
 pub async fn main() -> anyhow::Result<()> {
     let client = Qdrant::from_url("http://localhost:6334").build()?; // @hide
 
-    let strict_filter = Filter::must([Condition::matches("title", "time travel".to_string())]);
-    let relaxed_filter = Filter::must([Condition::matches("title", "time travel".to_string())]);
+    let strict_filter = Filter::must([Condition::matches_text("title", "time travel")]);
+    let relaxed_filter = Filter::must([Condition::matches_text_any("title", "time travel")]);
 
     let searches = vec![
         QueryPointsBuilder::new("books")

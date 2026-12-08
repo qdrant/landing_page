@@ -7,7 +7,7 @@ pub async fn main() -> anyhow::Result<()> {
         .clear_payload(
             ClearPayloadPointsBuilder::new("{collection_name}")
                 .points(PointsIdsList {
-                    ids: vec![0.into(), 3.into(), 10.into()],
+                    ids: vec![0.into(), 3.into(), 100.into()],
                 })
                 .wait(true),
         )
