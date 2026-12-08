@@ -8,8 +8,8 @@ client.query_points(
     collection_name="{collection_name}",
     prefetch=models.Prefetch(
         prefetch=models.Prefetch(
-            query=[1, 23, 45, 67],  # <------ small byte vector
-            using="mrl_byte",
+            query=[1, 23, 45, 67],  # <------ small MRL vector
+            using="mrl_small",
             limit=1000,
         ),
         query=[0.01, 0.45, 0.67],  # <-- full dense vector

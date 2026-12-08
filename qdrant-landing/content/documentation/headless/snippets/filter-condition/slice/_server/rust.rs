@@ -7,7 +7,7 @@ pub async fn main() -> anyhow::Result<()> {
     client
         .scroll(
             ScrollPointsBuilder::new("{collection_name}")
-                .filter(Filter::must([Condition::slice(3, 8)])),
+                .filter(Filter::must([Condition::slice(8, 3)])),
         )
         .await?;
 

@@ -16,7 +16,7 @@ time_boosted = client.query_points(
                 models.ExpDecayExpression(
                     exp_decay=models.DecayParamsExpression(
                         x=models.DatetimeKeyExpression(
-                            datetime_key="upload_time" # payload key 
+                            datetime_key="update_time" # payload key 
                         ),
                         target=models.DatetimeExpression(
                             datetime="YYYY-MM-DDT00:00:00Z" # current datetime
