@@ -34,6 +34,17 @@
   background: var(--saf-c);
 }
 
+/* Request types on the left, playback in the top right corner. */
+.qi-saf__controls {
+  align-items: flex-start;
+}
+
+/* Request types: writes on one row, reads on the next. */
+.qi-saf__types {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 /* Parts */
 .qi-saf__box {
   fill: color-mix(in srgb, var(--saf-c) 12%, var(--qi-surface));
@@ -70,28 +81,22 @@
 .qi-saf__name--sm {
   font-size: 13px;
 }
-.qi-saf__name--xs {
-  font-size: 11px;
-}
-.qi-saf__label--sm {
-  font-size: 11px;
-}
 
-/* Worker strips: empty when the worker doesn't hold your collection (cold),
+/* Workers: empty when the worker doesn't hold your collection (cold),
    light when it holds other collections, filled when your collection is warm. */
-.qi-saf__strip {
+.qi-saf__worker .qi-saf__box {
   fill: var(--qi-surface);
-  stroke: var(--qi-cat-3);
-  stroke-width: 1;
-  transition: fill 0.5s ease;
+  transition:
+    fill 0.5s ease,
+    stroke-width 0.2s ease;
 }
-.qi-saf__worker.is-other .qi-saf__strip {
+.qi-saf__worker.is-other .qi-saf__box {
   fill: color-mix(in srgb, var(--qi-cat-3) 16%, var(--qi-surface));
 }
-.qi-saf__worker.is-warm .qi-saf__strip {
+.qi-saf__worker.is-warm .qi-saf__box {
   fill: color-mix(in srgb, var(--qi-cat-3) 38%, var(--qi-surface));
 }
-.qi-saf__worker.is-busy .qi-saf__strip {
+.qi-saf__worker.is-busy .qi-saf__box {
   animation: qi-saf-pulse 0.7s ease-in-out 2;
 }
 @keyframes qi-saf-pulse {
@@ -99,21 +104,6 @@
     fill: color-mix(in srgb, var(--qi-cat-3) 70%, var(--qi-surface));
   }
 }
-.qi-saf__target-label {
-  fill: var(--qi-cat-3);
-  font-family: var(--qi-mono);
-  font-size: 11px;
-  font-weight: 600;
-  paint-order: stroke;
-  stroke: var(--qi-surface);
-  stroke-width: 4px;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-.qi-saf__target-label.is-shown {
-  opacity: 1;
-}
-
 /* Arrows. Unused arrows stay as they are; the ones a step uses take the
    flow's color and get thicker. */
 .qi-saf__edge {
@@ -171,15 +161,6 @@
 .qi-saf__dot.is-bg circle {
   opacity: 0.55;
 }
-.qi-saf__dot text {
-  fill: var(--qi-fg);
-  font-family: var(--qi-mono);
-  font-size: 12px;
-  font-weight: 600;
-  paint-order: stroke;
-  stroke: var(--qi-surface);
-  stroke-width: 4px;
-}
 .qi-saf__bgdot circle {
   fill: var(--qi-surface);
   stroke: var(--qi-cat-3);
@@ -187,61 +168,18 @@
   opacity: 0.85;
 }
 
-/* Caption, scale note, and step list */
-.qi-saf__below {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px 18px;
-  align-items: start;
-}
+/* Caption: a summary of the whole request, at most three lines. */
 .qi-saf__status {
-  min-height: calc(4 * 1.45em);
-}
-.qi-saf__scale {
-  font-family: var(--qi-mono);
-  font-size: 11px;
-  color: var(--qi-muted);
-  text-align: right;
-}
-.qi-saf__steps {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding-left: 1.6em;
-  font-size: 13px;
-  color: var(--qi-muted);
-}
-.qi-saf__steps li {
-  padding: 1px 0;
-  cursor: pointer;
-}
-.qi-saf__steps li.is-done {
-  color: var(--qi-fg);
-}
-.qi-saf__steps li.is-now {
-  color: var(--qi-fg);
-  font-weight: 600;
-}
-.qi-saf__steps li.is-bg {
-  font-style: italic;
-}
-
-@media (max-width: 600px) {
-  .qi-saf__below {
-    grid-template-columns: 1fr;
-  }
-  .qi-saf__scale {
-    text-align: left;
-  }
+  min-height: calc(3 * 1.45em);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .qi-saf__box,
-  .qi-saf__strip,
-  .qi-saf__edge,
-  .qi-saf__target-label {
+  .qi-saf__worker .qi-saf__box,
+  .qi-saf__edge {
     transition: none;
   }
-  .qi-saf__worker.is-busy .qi-saf__strip {
+  .qi-saf__worker.is-busy .qi-saf__box {
     animation: none;
   }
 }

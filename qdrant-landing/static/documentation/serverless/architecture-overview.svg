@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520"  viewBox="0 0 960 520" role="img" aria-label="Qdrant Serverless architecture. Your application sends requests to the API. The API passes writes to write processing, which records them in object storage before the call returns, then applies them to the collection and builds indexes in the background. The API routes queries to search workers, which load collection data from object storage into memory and a local disk cache, and return results through the API. Every search worker checks object storage every few seconds for changes to the collections it holds, and loads them."><style>svg{--qi-fg:#303547;--qi-muted:#656b7f;--qi-surface:#f0f3fa;--qi-border:#d3d9eb;--qi-line:#abb1c7;--qi-accent-ink:#ffffff;--qi-cat-1:#6047ff;--qi-cat-2:#9c27b0;--qi-cat-3:#00838f;--qi-cat-4:#dc244c;--qi-mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--qi-radius:6px;}@media (prefers-color-scheme: dark){svg{--qi-fg:#e2e7f5;--qi-muted:#898ea3;--qi-surface:#111824;--qi-border:#303547;--qi-line:#4e5366;}}.qi-label{fill:var(--qi-muted);font-family:var(--qi-mono);font-size:12px}
+<svg xmlns="http://www.w3.org/2000/svg" width="764" height="396"  viewBox="88 0 764 396" role="img" aria-label="Qdrant Serverless architecture. Your application sends requests to the API. The API passes writes to write processing, which records them in object storage before the call returns, then applies them to the collection and builds indexes in the background. The API routes queries to search workers, which load collection data from object storage into memory and a local disk cache, and return results through the API. Every search worker checks object storage every few seconds for changes to the collections it holds, and loads them."><style>svg{--qi-fg:#303547;--qi-muted:#656b7f;--qi-surface:#f0f3fa;--qi-border:#d3d9eb;--qi-line:#abb1c7;--qi-accent-ink:#ffffff;--qi-cat-1:#6047ff;--qi-cat-2:#9c27b0;--qi-cat-3:#00838f;--qi-cat-4:#dc244c;--qi-mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--qi-radius:6px;}@media (prefers-color-scheme: dark){svg{--qi-fg:#e2e7f5;--qi-muted:#898ea3;--qi-surface:#111824;--qi-border:#303547;--qi-line:#4e5366;}}.qi-label{fill:var(--qi-muted);font-family:var(--qi-mono);font-size:12px}
 
 
 /* overview island. Scoped under .qi-saf. Controls, labels and status come from
@@ -37,6 +37,17 @@
   background: var(--saf-c);
 }
 
+/* Request types on the left, playback in the top right corner. */
+.qi-saf__controls {
+  align-items: flex-start;
+}
+
+/* Request types: writes on one row, reads on the next. */
+.qi-saf__types {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 /* Parts */
 .qi-saf__box {
   fill: color-mix(in srgb, var(--saf-c) 12%, var(--qi-surface));
@@ -73,28 +84,22 @@
 .qi-saf__name--sm {
   font-size: 13px;
 }
-.qi-saf__name--xs {
-  font-size: 11px;
-}
-.qi-saf__label--sm {
-  font-size: 11px;
-}
 
-/* Worker strips: empty when the worker doesn't hold your collection (cold),
+/* Workers: empty when the worker doesn't hold your collection (cold),
    light when it holds other collections, filled when your collection is warm. */
-.qi-saf__strip {
+.qi-saf__worker .qi-saf__box {
   fill: var(--qi-surface);
-  stroke: var(--qi-cat-3);
-  stroke-width: 1;
-  transition: fill 0.5s ease;
+  transition:
+    fill 0.5s ease,
+    stroke-width 0.2s ease;
 }
-.qi-saf__worker.is-other .qi-saf__strip {
+.qi-saf__worker.is-other .qi-saf__box {
   fill: color-mix(in srgb, var(--qi-cat-3) 16%, var(--qi-surface));
 }
-.qi-saf__worker.is-warm .qi-saf__strip {
+.qi-saf__worker.is-warm .qi-saf__box {
   fill: color-mix(in srgb, var(--qi-cat-3) 38%, var(--qi-surface));
 }
-.qi-saf__worker.is-busy .qi-saf__strip {
+.qi-saf__worker.is-busy .qi-saf__box {
   animation: qi-saf-pulse 0.7s ease-in-out 2;
 }
 @keyframes qi-saf-pulse {
@@ -102,21 +107,6 @@
     fill: color-mix(in srgb, var(--qi-cat-3) 70%, var(--qi-surface));
   }
 }
-.qi-saf__target-label {
-  fill: var(--qi-cat-3);
-  font-family: var(--qi-mono);
-  font-size: 11px;
-  font-weight: 600;
-  paint-order: stroke;
-  stroke: var(--qi-surface);
-  stroke-width: 4px;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-.qi-saf__target-label.is-shown {
-  opacity: 1;
-}
-
 /* Arrows. Unused arrows stay as they are; the ones a step uses take the
    flow's color and get thicker. */
 .qi-saf__edge {
@@ -174,15 +164,6 @@
 .qi-saf__dot.is-bg circle {
   opacity: 0.55;
 }
-.qi-saf__dot text {
-  fill: var(--qi-fg);
-  font-family: var(--qi-mono);
-  font-size: 12px;
-  font-weight: 600;
-  paint-order: stroke;
-  stroke: var(--qi-surface);
-  stroke-width: 4px;
-}
 .qi-saf__bgdot circle {
   fill: var(--qi-surface);
   stroke: var(--qi-cat-3);
@@ -190,62 +171,19 @@
   opacity: 0.85;
 }
 
-/* Caption, scale note, and step list */
-.qi-saf__below {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px 18px;
-  align-items: start;
-}
+/* Caption: a summary of the whole request, at most three lines. */
 .qi-saf__status {
-  min-height: calc(4 * 1.45em);
-}
-.qi-saf__scale {
-  font-family: var(--qi-mono);
-  font-size: 11px;
-  color: var(--qi-muted);
-  text-align: right;
-}
-.qi-saf__steps {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding-left: 1.6em;
-  font-size: 13px;
-  color: var(--qi-muted);
-}
-.qi-saf__steps li {
-  padding: 1px 0;
-  cursor: pointer;
-}
-.qi-saf__steps li.is-done {
-  color: var(--qi-fg);
-}
-.qi-saf__steps li.is-now {
-  color: var(--qi-fg);
-  font-weight: 600;
-}
-.qi-saf__steps li.is-bg {
-  font-style: italic;
-}
-
-@media (max-width: 600px) {
-  .qi-saf__below {
-    grid-template-columns: 1fr;
-  }
-  .qi-saf__scale {
-    text-align: left;
-  }
+  min-height: calc(3 * 1.45em);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .qi-saf__box,
-  .qi-saf__strip,
-  .qi-saf__edge,
-  .qi-saf__target-label {
+  .qi-saf__worker .qi-saf__box,
+  .qi-saf__edge {
     transition: none;
   }
-  .qi-saf__worker.is-busy .qi-saf__strip {
+  .qi-saf__worker.is-busy .qi-saf__box {
     animation: none;
   }
 }
-</style><g class="qi-saf__drawing"><defs><marker id="qi-saf-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="qi-saf__head qi-saf__head--edge" d="M0 0 L10 5 L0 10 z"/></marker><marker id="qi-saf-head-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="qi-saf__head qi-saf__head--write" d="M0 0 L10 5 L0 10 z"/></marker><marker id="qi-saf-head-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="qi-saf__head qi-saf__head--read" d="M0 0 L10 5 L0 10 z"/></marker><marker id="qi-saf-check" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="qi-saf__head qi-saf__head--check" d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="qi-saf__frame" x="100" y="226" width="330" height="168" rx="10"/><text class="qi-saf__frame-label" x="112" y="248">Search workers</text><g class="qi-saf__part qi-saf__k--neutral" data-box="app"><rect class="qi-saf__box" x="410" y="12" width="140" height="56" rx="8"/><text class="qi-saf__name" x="480" y="37" text-anchor="middle">Application</text><text class="qi-label" x="480" y="55" text-anchor="middle">your client</text></g><g class="qi-saf__part qi-saf__k--neutral" data-box="api"><rect class="qi-saf__box" x="410" y="120" width="140" height="56" rx="8"/><text class="qi-saf__name" x="480" y="145" text-anchor="middle">API</text><text class="qi-label" x="480" y="163" text-anchor="middle">one endpoint</text></g><g class="qi-saf__part qi-saf__worker qi-saf__k--read is-other" data-box="worker1"><rect class="qi-saf__box" x="117" y="262" width="92" height="104" rx="8"/><text class="qi-saf__name qi-saf__name--sm" x="163" y="281" text-anchor="middle">worker</text><rect class="qi-saf__strip" x="123" y="290" width="80" height="30" rx="4"/><text class="qi-label" x="163" y="309" text-anchor="middle">memory</text><rect class="qi-saf__strip" x="123" y="326" width="80" height="30" rx="4"/><text class="qi-label" x="163" y="345" text-anchor="middle">disk</text></g><g class="qi-saf__part qi-saf__worker qi-saf__k--read is-warm" data-box="worker2"><rect class="qi-saf__box" x="219" y="262" width="92" height="104" rx="8"/><text class="qi-saf__name qi-saf__name--sm" x="265" y="281" text-anchor="middle">worker</text><rect class="qi-saf__strip" x="225" y="290" width="80" height="30" rx="4"/><text class="qi-label" x="265" y="309" text-anchor="middle">memory</text><rect class="qi-saf__strip" x="225" y="326" width="80" height="30" rx="4"/><text class="qi-label" x="265" y="345" text-anchor="middle">disk</text></g><g class="qi-saf__part qi-saf__worker qi-saf__k--read is-other" data-box="worker3"><rect class="qi-saf__box" x="321" y="262" width="92" height="104" rx="8"/><text class="qi-saf__name qi-saf__name--sm" x="367" y="281" text-anchor="middle">worker</text><rect class="qi-saf__strip" x="327" y="290" width="80" height="30" rx="4"/><text class="qi-label" x="367" y="309" text-anchor="middle">memory</text><rect class="qi-saf__strip" x="327" y="326" width="80" height="30" rx="4"/><text class="qi-label" x="367" y="345" text-anchor="middle">disk</text></g><g class="qi-saf__part qi-saf__k--write" data-box="write"><rect class="qi-saf__box" x="530" y="250" width="310" height="116" rx="8"/><text class="qi-saf__name" x="685" y="305" text-anchor="middle">Write processing</text><text class="qi-label" x="685" y="323" text-anchor="middle">records, applies, indexes</text></g><g class="qi-saf__part qi-saf__k--store" data-box="store"><rect class="qi-saf__box" x="100" y="440" width="740" height="64" rx="8"/><text class="qi-saf__name" x="470" y="469" text-anchor="middle">Object storage</text><text class="qi-label" x="470" y="487" text-anchor="middle">all collections</text></g><g class="qi-saf__edge-g" data-edge="request"><path class="qi-saf__edge" data-path="request" d="M468 68 L468 118" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="460" y="98" text-anchor="end">request</text></g><g class="qi-saf__edge-g" data-edge="response"><path class="qi-saf__edge" data-path="response" d="M492 120 L492 70" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="500" y="98" text-anchor="start">response</text></g><g class="qi-saf__edge-g" data-edge="route"><path class="qi-saf__edge" data-path="route" d="M410 140 L259 140 L259 260" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="335" y="132" text-anchor="middle">route</text></g><g class="qi-saf__edge-g" data-edge="results"><path class="qi-saf__edge" data-path="results" d="M271 262 L271 156 L408 156" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="340" y="172" text-anchor="middle">results</text></g><g class="qi-saf__edge-g" data-edge="write"><path class="qi-saf__edge" data-path="write" d="M550 140 L698 140 L698 248" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="620" y="132" text-anchor="middle">write</text></g><g class="qi-saf__edge-g" data-edge="ack"><path class="qi-saf__edge" data-path="ack" d="M672 250 L672 156 L552 156" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="612" y="172" text-anchor="middle">reply</text></g><g class="qi-saf__edge-g" data-edge="load"><path class="qi-saf__edge" data-path="load" d="M265 440 L265 368" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="255" y="422" text-anchor="end">load</text></g><g class="qi-saf__edge-g" data-edge="record"><path class="qi-saf__edge" data-path="record" d="M610 366 L610 438" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="616" y="408" text-anchor="start">record</text></g><g class="qi-saf__edge-g" data-edge="apply"><path class="qi-saf__edge" data-path="apply" d="M700 366 L700 438" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="706" y="408" text-anchor="start">apply</text></g><g class="qi-saf__edge-g" data-edge="index"><path class="qi-saf__edge" data-path="index" d="M780 366 L780 438" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="786" y="408" text-anchor="start">index</text></g><g class="qi-saf__checks"><path class="qi-saf__check" data-path="check1" d="M131 439 L131 367" marker-start="url(#qi-saf-check)" marker-end="url(#qi-saf-check)"/><path class="qi-saf__check" data-path="check2" d="M297 439 L297 367" marker-start="url(#qi-saf-check)" marker-end="url(#qi-saf-check)"/><path class="qi-saf__check" data-path="check3" d="M399 439 L399 367" marker-start="url(#qi-saf-check)" marker-end="url(#qi-saf-check)"/><text class="qi-label qi-saf__check-label" x="405" y="422" text-anchor="start">checks for changes</text></g><text class="qi-saf__target-label is-shown" x="255" y="383" text-anchor="end">your collection</text><g class="qi-saf__bgdots"></g><g class="qi-saf__dots"></g></g></svg>
+</style><g class="qi-saf__drawing"><defs><marker id="qi-saf-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="qi-saf__head qi-saf__head--edge" d="M0 0 L10 5 L0 10 z"/></marker><marker id="qi-saf-head-write" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="qi-saf__head qi-saf__head--write" d="M0 0 L10 5 L0 10 z"/></marker><marker id="qi-saf-head-read" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="qi-saf__head qi-saf__head--read" d="M0 0 L10 5 L0 10 z"/></marker><marker id="qi-saf-check" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="qi-saf__head qi-saf__head--check" d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="qi-saf__frame" x="100" y="194" width="330" height="104" rx="10"/><text class="qi-saf__frame-label" x="112" y="216">Search workers</text><g class="qi-saf__part qi-saf__k--neutral" data-box="app"><rect class="qi-saf__box" x="410" y="12" width="140" height="40" rx="8"/><text class="qi-saf__name" x="480" y="37" text-anchor="middle">Application</text></g><g class="qi-saf__part qi-saf__k--neutral" data-box="api"><rect class="qi-saf__box" x="410" y="104" width="140" height="40" rx="8"/><text class="qi-saf__name" x="480" y="129" text-anchor="middle">API</text></g><g class="qi-saf__part qi-saf__worker qi-saf__k--read is-other" data-box="worker1"><rect class="qi-saf__box" x="117" y="230" width="92" height="40" rx="8"/></g><g class="qi-saf__part qi-saf__worker qi-saf__k--read is-warm" data-box="worker2"><rect class="qi-saf__box" x="219" y="230" width="92" height="40" rx="8"/></g><g class="qi-saf__part qi-saf__worker qi-saf__k--read is-other" data-box="worker3"><rect class="qi-saf__box" x="321" y="230" width="92" height="40" rx="8"/></g><g class="qi-saf__part qi-saf__k--write" data-box="write"><rect class="qi-saf__box" x="530" y="230" width="310" height="40" rx="8"/><text class="qi-saf__name" x="685" y="255" text-anchor="middle">Write processing</text></g><g class="qi-saf__part qi-saf__k--store" data-box="store"><rect class="qi-saf__box" x="100" y="344" width="740" height="40" rx="8"/><text class="qi-saf__name" x="470" y="369" text-anchor="middle">Object storage</text></g><g class="qi-saf__edge-g" data-edge="request"><path class="qi-saf__edge" data-path="request" d="M468 52 L468 102" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="460" y="82" text-anchor="end">request</text></g><g class="qi-saf__edge-g" data-edge="response"><path class="qi-saf__edge" data-path="response" d="M492 104 L492 54" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="500" y="82" text-anchor="start">response</text></g><g class="qi-saf__edge-g" data-edge="route"><path class="qi-saf__edge" data-path="route" d="M410 116 L259 116 L259 228" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="335" y="108" text-anchor="middle">route</text></g><g class="qi-saf__edge-g" data-edge="results"><path class="qi-saf__edge" data-path="results" d="M271 230 L271 132 L408 132" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="340" y="148" text-anchor="middle">results</text></g><g class="qi-saf__edge-g" data-edge="write"><path class="qi-saf__edge" data-path="write" d="M550 116 L698 116 L698 228" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="620" y="108" text-anchor="middle">write</text></g><g class="qi-saf__edge-g" data-edge="ack"><path class="qi-saf__edge" data-path="ack" d="M672 230 L672 132 L552 132" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="612" y="148" text-anchor="middle">reply</text></g><g class="qi-saf__edge-g" data-edge="load"><path class="qi-saf__edge" data-path="load" d="M265 344 L265 272" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="255" y="326" text-anchor="end">load</text></g><g class="qi-saf__edge-g" data-edge="record"><path class="qi-saf__edge" data-path="record" d="M610 270 L610 342" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="616" y="312" text-anchor="start">record</text></g><g class="qi-saf__edge-g" data-edge="apply"><path class="qi-saf__edge" data-path="apply" d="M700 270 L700 342" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="706" y="312" text-anchor="start">apply</text></g><g class="qi-saf__edge-g" data-edge="index"><path class="qi-saf__edge" data-path="index" d="M780 270 L780 342" marker-end="url(#qi-saf-head)"/><text class="qi-label qi-saf__edge-label" x="786" y="312" text-anchor="start">index</text></g><g class="qi-saf__checks"><path class="qi-saf__check" data-path="check1" d="M195 343 L195 271" marker-start="url(#qi-saf-check)" marker-end="url(#qi-saf-check)"/><path class="qi-saf__check" data-path="check2" d="M297 343 L297 271" marker-start="url(#qi-saf-check)" marker-end="url(#qi-saf-check)"/><path class="qi-saf__check" data-path="check3" d="M399 343 L399 271" marker-start="url(#qi-saf-check)" marker-end="url(#qi-saf-check)"/><text class="qi-label qi-saf__check-label" x="405" y="326" text-anchor="start">checks for changes</text></g><g class="qi-saf__bgdots"></g><g class="qi-saf__dots"></g></g></svg>

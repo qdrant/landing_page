@@ -7,14 +7,14 @@ weight: 5
 
 # Serverless Architecture
 
-Qdrant Serverless is built on an architecture that separates storage from compute. Your collections live in object storage. Writes, indexing, and search run as separate services that read from and write to that storage, and each one scales on its own. No node holds your data permanently, so there's no cluster to size.
+Qdrant Serverless is built on an architecture that separates storage from compute. Your collections live in object storage. Writes, indexing, and search run as separate services that read from and write to that storage, and each one scales on its own.
 
 This page explains how the parts work together, and what that means for your application: when a write becomes searchable, why the first query on an idle collection is slower, what a precision tier changes, and what you pay for.
 
 {{< island
     path="content/documentation/headless/serverless-architecture/overview"
-    ratio="960 / 520"
-    title="Pick a request type to follow it through Qdrant Serverless: a write with `wait=false` or `wait=true`, or a query on a warm or a cold collection."
+    ratio="764 / 396"
+    title="Qdrant Serverless separates storage from compute. Collections live in object storage, where write processing records and applies writes, and search workers load collections to run queries."
 >}}
 ![Your application sends requests to the API. The API passes writes to write processing, which records them in object storage before the call returns, then applies them to the collection and builds indexes in the background. The API routes queries to search workers, which load collection data from object storage into memory and a local disk cache, and return results through the API. Every search worker checks object storage every few seconds for changes to the collections it holds.](/documentation/serverless/architecture-overview.svg)
 {{< /island >}}
@@ -23,7 +23,7 @@ This page explains how the parts work together, and what that means for your app
 
 Serverless persists each collection's segments and their indexes in object storage. The object storage is in the same region as the space.
 
-Because the data lives in object storage instead of on the disks of a set of nodes, compute doesn't have to be sized for the data you store, and object storage is cheaper than the dedicated disks of a cluster. Search workers load a collection only while it's in use, and a collection that isn't being searched takes no search capacity.
+Because the data lives in object storage, not on the disks of a set of nodes, compute doesn't have to be sized for the data you store, and object storage is cheaper than the dedicated disks of a cluster. Instead, search workers load a collection only while it's in use, and a collection that isn't being searched takes no search capacity.
 
 ## Writes
 
