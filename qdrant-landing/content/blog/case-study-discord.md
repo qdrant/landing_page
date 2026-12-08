@@ -54,6 +54,8 @@ The ML Platform team set out to take that work off ML engineers, and search had 
 
 Qdrant Hybrid Cloud fit both goals. The Qdrant Kubernetes operator and Cloud Agent run inside Discord's cluster, and the agent makes outbound connections only: it receives management instructions from Qdrant Cloud and sends back telemetry, metrics, and status. Qdrant Cloud cannot see the data stored in the clusters and holds no Kubernetes or cloud provider credentials.
 
+![Qdrant clusters, the operator, and the Cloud Agent run inside Discord's cloud. The agent makes one outbound-only connection to Qdrant Cloud. Vectors and payloads stay in Discord's cloud.](/blog/case-study-discord/hybrid-boundary.png)
+
 {{< quote
   text="We do like to manage our own infra. Being able to run everything within our own cloud, our own managed environment, is critical."
   name="August Karlstedt"
@@ -77,6 +79,8 @@ The ML Platform team built a single path for every team to follow. When it impro
   logo="/img/customers-case-studies-logo/discord.svg" >}}
 
 The first migration was a deployment the ML Platform team owned itself: the one behind DERE, [Discord's Entity-Relationship Embeddings](https://discord.com/blog/learning-from-structure-discords-entity-relationship-embeddings), which represent users, servers, and games as vectors. The team defined a Hybrid Cloud cluster in Terraform and let it sit empty. Then it wrote to the old deployment and the new cluster at the same time, checked that both sides looked right, scaled the new one as needed, and made a clean cutover.
+
+![The migration in four steps: define an empty cluster in Terraform, write to both deployments, check both sides, cut over.](/blog/case-study-discord/migration-steps.png)
 
 Decommissioning the old Helm deployment showed that it had been running on node pools scaled well beyond what it needed. Removing it recovered some of that cost.
 
