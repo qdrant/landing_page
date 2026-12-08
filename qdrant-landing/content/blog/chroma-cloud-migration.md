@@ -16,7 +16,7 @@ tags:
   - wordpress
 ---
 
-Copy your Chroma Cloud collections into [Qdrant Cloud](https://cloud.qdrant.io/signup?utm_source=qdrant-blog&utm_medium=blog&utm_campaign=chroma-cloud-migration) with the Qdrant Migration Tool, or re-embed the text your app already stores, the route the AI Engine WordPress plugin built into its settings.
+Copy your Chroma Cloud collections into [Qdrant Cloud](https://cloud.qdrant.io/signup) with the Qdrant Migration Tool, or re-embed the text your app already stores, the route the AI Engine WordPress plugin built into its settings.
 
 ## Moving Day for Chroma Cloud
 
@@ -72,7 +72,7 @@ Re-embedding has a cost you can estimate up front: one embedding call per docume
 [AI Engine](https://wordpress.org/plugins/ai-engine/) is the WordPress AI plugin by Jordy Meow, used on more than 100,000 WordPress sites across its free and Pro versions. It builds the re-embed route into its own settings, so a site owner switches their knowledge base to Qdrant from the plugin. AI Engine stores each knowledge entry's text in WordPress, so it re-embeds that text into Qdrant with the embedding model your site already uses. When you create a new knowledge environment, AI Engine marks Qdrant as its **Recommended cloud**.
 
 1. Update AI Engine to version 3.9.8 or later, so that when you move the environment, it also switches its automatic sync to Qdrant. Chroma Cloud environments show a closing notice with a **Move this environment** button.
-2. [Create a free Qdrant Cloud cluster](https://cloud.qdrant.io/signup?utm_source=qdrant-blog&utm_medium=blog&utm_campaign=chroma-cloud-migration) and copy its Cluster URL and an API key. AI Engine creates the collection on its first write.
+2. [Create a free Qdrant Cloud cluster](https://cloud.qdrant.io/signup) and copy its Cluster URL and an API key. AI Engine creates the collection on its first write.
 3. In AI Engine, open **Settings → Knowledge**, select the Chroma Cloud environment, and click **Move this environment**.
 4. Choose Qdrant as the destination, paste the API key and Cluster URL, and keep **Then use it everywhere** selected so your chatbots, sync, and search switch to Qdrant when the move finishes.
 5. Click **Start**. AI Engine shows a progress bar as it counts the entries. You can stop and restart, and AI Engine picks up where it left off.
@@ -94,6 +94,6 @@ Then point your app's client at the Qdrant Cluster URL and API key; AI Engine do
 
 ## Start Free on Qdrant Cloud Before December 22
 
-A free Qdrant Cloud cluster takes no credit card and is enough to run your migration and test it against real queries. [Create your Qdrant Cloud cluster](https://cloud.qdrant.io/signup?utm_source=qdrant-blog&utm_medium=blog&utm_campaign=chroma-cloud-migration) and take the route that fits your app.
+A free Qdrant Cloud cluster takes no credit card and is enough to run your migration and test it against real queries. [Create your Qdrant Cloud cluster](https://cloud.qdrant.io/signup) and take the route that fits your app.
 
 The [Migrate to Qdrant guides](/documentation/migrate-to-qdrant/) cover every source the migration tool supports, with the same verification steps at the end.
