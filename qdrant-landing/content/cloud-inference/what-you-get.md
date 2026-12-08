@@ -9,9 +9,9 @@ items:
   - id: 0
     title: One call from query to result.
     description: >-
-      Send text, or send images to a multimodal model from an external provider, such as
-      Cohere, and get ranked results back. Your application code handles one request type,
-      covering both vectorization and retrieval in a single operation.
+      Send text and get ranked results back. For images, call a multimodal model from an
+      external provider, such as Cohere, in the same request. Your application code handles one
+      request type, covering both vectorization and retrieval in a single operation.
   - id: 1
     title: Run hybrid search at no inference cost.
     description: >-
