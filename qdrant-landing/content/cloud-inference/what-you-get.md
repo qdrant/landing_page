@@ -4,7 +4,7 @@ title: Embed and Search in One Request
 description: Qdrant Cloud Inference ships a set of hosted models you call through the same API you search with, plus a proxy to external providers such as OpenAI, Cohere, and OpenRouter.
 image:
   src: /img/cloud-inference/inference-flow.png
-  alt: Your application sending text and images to an embedding model inside a Qdrant Cloud cluster, writing to collections A, B, and C
+  alt: Your application sending text to Qdrant Cloud Inference, which embeds it and writes to collections A, B, and C
 items:
   - id: 0
     title: One call from query to result.
