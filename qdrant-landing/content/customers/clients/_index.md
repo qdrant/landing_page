@@ -577,6 +577,18 @@ clients:
     logo:
       src: /img/customers-case-studies-logo/voiceflow.svg
       alt: Voiceflow logo
+  - id: webdox
+    name: Webdox
+    industry: Legal tech
+    product: Qdrant Cloud
+    company_size: 51-200
+    location: Latin America
+    use_cases: ["RAG", "Patent and legal research", "Semantic search"]
+    title: "How Webdox Scaled Its Contract AI with Qdrant Cloud"
+    blog_path: /blog/case-study-webdox
+    logo:
+      src: /img/customers-case-studies-logo/webdox.svg
+      alt: Webdox logo
   - id: xaver
     name: Xaver
     industry: Financial services
