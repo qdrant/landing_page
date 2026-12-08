@@ -24,11 +24,13 @@ public class Snippet
                     ["title"] = new Serverless.TextIndex
                     {
                         Tokenizer = Serverless.Tokenizer.Word,
+                        PhraseMatching = true,
                         Scoring = new Serverless.TextScoringParams
                         {
                             Type = Serverless.TextScoringType.Bm25,
                         },
                     },
+                    ["author"] = new Serverless.KeywordIndex(),
                 },
             }
         );

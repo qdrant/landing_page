@@ -21,7 +21,7 @@ public class Snippet
 		        {
 		            Id = 2,
 		            Vectors = new[] { 0.19f, 0.81f, 0.75f, 0.11f },
-		            Payload = { ["city"] = new[] { "Berlin", "London" } }
+		            Payload = { ["city"] = new[] { "Berlin", "London" }, ["price"] = 1.99 }
 		        },
 		        new PointStruct
 		        {

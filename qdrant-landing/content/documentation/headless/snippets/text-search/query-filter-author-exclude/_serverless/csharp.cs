@@ -8,8 +8,6 @@ public class Snippet
     {
         var client = new QdrantServerlessClient(host: "serverless.<region>.cloud.qdrant.io", apiKey: "<your-api-key>"); // @hide
 
-        var excludeFilter = new Filter { MustNot = { MatchKeyword("author", "H.G. Wells") } };
-
         await client.QueryAsync(
             collectionName: "books",
             query: new Document
@@ -18,8 +16,7 @@ public class Snippet
                 Model = "sentence-transformers/all-minilm-l6-v2",
             },
             usingVector: "description-dense",
-            filter: excludeFilter,
-            payloadSelector: true
+            filter: !MatchKeyword("author", "H.G. Wells")
         );
     }
 }

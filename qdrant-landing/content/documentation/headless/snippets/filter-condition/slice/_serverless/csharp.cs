@@ -7,6 +7,6 @@ public class Snippet
 	{
 		var client = new QdrantServerlessClient(host: "serverless.<region>.cloud.qdrant.io", apiKey: "<your-api-key>"); // @hide
 
-		await client.ScrollAsync(collectionName: "{collection_name}", filter: Slice(3, 8));
+		await client.ScrollAsync(collectionName: "{collection_name}", filter: Slice(8, 3));
 	}
 }

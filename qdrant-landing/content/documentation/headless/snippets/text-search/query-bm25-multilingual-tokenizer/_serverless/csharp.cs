@@ -16,7 +16,6 @@ public class Snippet
                 Options = { ["tokenizer"] = "multilingual" },
             },
             usingVector: "author-bm25",
-            payloadSelector: true,
             limit: 10
         );
     }

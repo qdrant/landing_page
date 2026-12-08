@@ -16,7 +16,6 @@ public class Snippet
                 Options = { ["language"] = "spanish" },
             },
             usingVector: "title-bm25",
-            payloadSelector: true,
             limit: 10
         );
     }

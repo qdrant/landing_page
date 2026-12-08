@@ -8,7 +8,7 @@ public class Snippet
 	{
 		var client = new QdrantServerlessClient(host: "serverless.<region>.cloud.qdrant.io", apiKey: "<your-api-key>"); // @hide
 
-		var filter = MatchKeyword("city", "london");
+		var filter = MatchKeyword("city", "London");
 
 		await client.QueryBatchAsync(
 		    collectionName: "{collection_name}",
@@ -16,7 +16,6 @@ public class Snippet
 		    [
 		        new QueryPoints()
 		        {
-		            CollectionName = "{collection_name}",
 		            Query = new RecommendInput {
 		                Positive = { 100, 231 },
 		                Negative = { 718 },
@@ -24,9 +23,8 @@ public class Snippet
 		            Limit = 3,
 		            Filter = filter,
 		        },
-		                new QueryPoints()
+		        new QueryPoints()
 		        {
-		            CollectionName = "{collection_name}",
 		            Query = new RecommendInput {
 		                Positive = { 200, 67 },
 		                Negative = { 300 },

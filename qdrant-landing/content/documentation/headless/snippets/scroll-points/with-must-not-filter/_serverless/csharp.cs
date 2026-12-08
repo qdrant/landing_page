@@ -7,10 +7,10 @@ public class Snippet
 	{
 		var client = new QdrantServerlessClient(host: "serverless.<region>.cloud.qdrant.io", apiKey: "<your-api-key>"); // @hide
 
-		// The ! operator negates the condition(must not)
+		// The ! operator negates a condition (must not)
 		await client.ScrollAsync(
 			collectionName: "{collection_name}",
-			filter: !(MatchKeyword("city", "London") & MatchKeyword("color", "red"))
+			filter: !MatchKeyword("city", "London") & !MatchKeyword("color", "red")
 		);
 	}
 }

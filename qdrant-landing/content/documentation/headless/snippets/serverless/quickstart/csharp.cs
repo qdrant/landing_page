@@ -71,7 +71,7 @@ public class Snippet
             }
         }).ToList();
 
-        await client.UpsertAsync("menu", points);
+        await client.UpsertAsync("menu", points, wait: true);
         // @block-end ingest
 
         // @block-start semantic-search
@@ -79,8 +79,7 @@ public class Snippet
             collectionName: "menu",
             query: new Document { Text = "vegetarian dishes", Model = model },
             usingVector: "dense",
-            limit: 3,
-            payloadSelector: true
+            limit: 3
         );
 
         foreach (var hit in results)
@@ -94,8 +93,7 @@ public class Snippet
             collectionName: "menu",
             query: new TextQuery { Query = "tahini" },
             usingVector: "description",
-            limit: 3,
-            payloadSelector: true
+            limit: 3
         );
 
         foreach (var hit in results)
@@ -125,8 +123,7 @@ public class Snippet
                 }
             },
             query: Fusion.Rrf,
-            limit: 3,
-            payloadSelector: true
+            limit: 3
         );
 
         foreach (var hit in results)

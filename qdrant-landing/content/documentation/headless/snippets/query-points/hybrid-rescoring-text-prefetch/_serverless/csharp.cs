@@ -13,7 +13,7 @@ public class Snippet
             {
                 new()
                 {
-                    Query = new Query { Text = new TextQuery { Query = "time travel" } },
+                    Query = new TextQuery { Query = "time travel" },
                     Using = "title",
                     Limit = 100,
                 },

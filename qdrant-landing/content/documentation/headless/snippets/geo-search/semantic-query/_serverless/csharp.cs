@@ -15,15 +15,7 @@ public class Snippet
 				Text = "quiet café to work from",
 				Model = "sentence-transformers/all-minilm-l6-v2",
 			},
-			filter: new Filter
-			{
-				Must =
-				{
-					GeoRadius(
-						"location", 52.520711, 13.403683, 1500.0f
-					),
-				},
-			},
+			filter: GeoRadius("location", 52.520711, 13.403683, 1500.0f),
 			limit: 5
 		);
 	}
