@@ -27,7 +27,7 @@ cards:
     icon:
       src: /icons/outline/layers-blue.svg
       alt: Layers
-    title: Dense, sparse, and multivector models included
+    title: Dense, sparse, and multivector models ready for hybrid search
     description: >-
       Managed Cloud hosts dense, sparse, and multivector text models, including SPLADE and
       BM25 for keyword-precise retrieval, all callable through the same API you search
