@@ -18,7 +18,7 @@ public class Snippet {
                 QdrantClient client =
                     new QdrantClient(
                         QdrantGrpcClient.newBuilder("xyz-example.qdrant.io", 6334, true)
-                            .withApiKey("<your-api-key")
+                            .withApiKey("<your-api-key>")
                             .build());
                 // @hide-end
 

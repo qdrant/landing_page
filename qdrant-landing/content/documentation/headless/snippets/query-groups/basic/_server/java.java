@@ -1,6 +1,7 @@
 package com.example.snippets_amalgamation;
 
 import static io.qdrant.client.QueryFactory.nearest;
+import static io.qdrant.client.WithPayloadSelectorFactory.enable;
 
 import io.qdrant.client.grpc.Points.QueryPointGroups;
 
@@ -18,6 +19,7 @@ public class Snippet {
                                 .setGroupBy("document_id")
                                 .setLimit(4)
                                 .setGroupSize(2)
+                                .setWithPayload(enable(true))
                                 .build())
                         .get();
         }

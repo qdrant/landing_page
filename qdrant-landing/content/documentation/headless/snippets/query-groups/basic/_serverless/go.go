@@ -24,5 +24,6 @@ func Main() {
 		GroupBy:        "document_id",
 		Limit:          qdrant.PtrOf(uint64(4)),
 		GroupSize:      qdrant.PtrOf(uint64(2)),
+		WithPayload:    qdrant.NewWithPayload(true),
 	})
 }
