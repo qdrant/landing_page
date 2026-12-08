@@ -24,15 +24,6 @@ For each build, the node submits a task to the indexing service and prepares the
 
 Each replica builds its own segments remotely, so with a replication factor above 1, the indexing service builds the same graph once for each replica.
 
-### Failures and Fallback
-
-If a remote build fails, `on_failure` decides what happens:
-
-- `local` (default) builds the graph locally right away.
-- `retry` submits the task again with a new token, up to `max_retries` times (3 by default), and then builds locally.
-
-If the indexing service permanently refuses a task, for example because the task is above its size limit, Qdrant builds locally without retrying. Qdrant also gives up on a task if no indexer fetches it within `queue_timeout_sec` (300 seconds by default), or if the indexer stops sending heartbeats for `heartbeat_timeout_sec` (60 seconds by default).
-
 ## Requirements
 
 Remote indexing requires these settings:
@@ -95,10 +86,15 @@ The `PUT` request accepts only the `enabled` field, and returns a 400 error on a
 
 The switch applies to new builds only. A build that was already handed to an indexer keeps using it, and finishes or retries with it.
 
-## Security
-
-The indexing service reads vectors and payload blocks from the node over the internal gRPC API. For this, the internal API accepts calls to `/qdrant.IndexingTask/*` without an API key, and checks them against one-time, per-task tokens instead. Each token is scoped to one vector of one segment under construction, and Qdrant revokes it when the task ends. All other internal calls still need the API key. Refer to [Enforce Authentication on Internal Communication](/documentation/security/#enforce-authentication-on-internal-communication).
-
 ## Monitoring
 
 When remote indexing is configured, Qdrant exports `remote_indexing_*` metrics. Refer to [Node Metrics](/documentation/ops-monitoring/monitoring/).
+
+## Failures and Fallback
+
+If a remote build fails, `on_failure` decides what happens:
+
+- `local` (default) builds the graph locally right away.
+- `retry` submits the task again with a new token, up to `max_retries` times (3 by default), and then builds locally.
+
+If the indexing service permanently refuses a task, for example because the task is above its size limit, Qdrant builds locally without retrying. Qdrant also gives up on a task if no indexer fetches it within `queue_timeout_sec` (300 seconds by default), or if the indexer stops sending heartbeats for `heartbeat_timeout_sec` (60 seconds by default).
