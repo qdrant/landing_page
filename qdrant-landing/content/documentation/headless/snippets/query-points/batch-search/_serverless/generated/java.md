@@ -16,7 +16,7 @@ List<QueryPoints> searches = List.of(
                 .setLimit(3)
                 .build(),
         QueryPoints.newBuilder()
-                .setQuery(nearest(0.2f, 0.1f, 0.9f, 0.7f))
+                .setQuery(nearest(0.5f, 0.3f, 0.2f, 0.3f))
                 .setFilter(filter)
                 .setLimit(3)
                 .build());

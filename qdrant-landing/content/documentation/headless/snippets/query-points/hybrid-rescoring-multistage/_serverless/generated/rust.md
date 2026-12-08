@@ -6,7 +6,7 @@ client.query(
         .add_prefetch(PrefetchQueryBuilder::default()
             .add_prefetch(PrefetchQueryBuilder::default()
                 .query(Query::new_nearest(vec![1.0, 23.0, 45.0, 67.0]))
-                .using("mlr_byte")
+                .using("mrl_small")
                 .limit(1000u64)
             )
             .query(Query::new_nearest(vec![0.01, 0.45, 0.67]))
@@ -14,9 +14,9 @@ client.query(
             .limit(100u64)
         )
         .query(Query::new_nearest(vec![
-            vec![0.1, 0.2],
-            vec![0.2, 0.1],
-            vec![0.8, 0.9],
+            vec![0.17, 0.23, 0.52],
+            vec![0.22, 0.11, 0.63],
+            vec![0.86, 0.93, 0.12],
         ]))
         .using("colbert")
         .limit(10u64)

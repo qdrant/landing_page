@@ -6,5 +6,5 @@ import (
 	"github.com/qdrant/go-client/qdrant/serverless"
 )
 
-client.ListCollections(context.Background(), &serverless.ListCollectionsRequest{})
+client.ListCollections(context.Background(), nil)
 ```

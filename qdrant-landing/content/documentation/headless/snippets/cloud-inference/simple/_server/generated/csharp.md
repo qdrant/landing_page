@@ -1,7 +1,6 @@
 ```csharp
 using Qdrant.Client;
 using Qdrant.Client.Grpc;
-using Value = Qdrant.Client.Grpc.Value;
 
 var client = new QdrantClient(
   host: "xyz-example.qdrant.io",
@@ -11,31 +10,37 @@ var client = new QdrantClient(
 );
 
 await client.UpsertAsync(
-  collectionName: "<your-collection>",
-  points: new List <PointStruct> {
-    new() {
-      Id = 1,
-        Vectors = new Document() {
-          Text = "Recipe for baking chocolate chip cookies",
-          Model = "<the-model-to-use>",
+    collectionName: "<your-collection>",
+    points: new List<PointStruct>
+    {
+        new()
+        {
+            Id = 1,
+            Vectors = new Document
+            {
+                Text = "Recipe for baking chocolate chip cookies",
+                Model = "<the-model-to-use>",
+            },
+            Payload =
+            {
+                ["topic"] = "cooking",
+                ["type"] = "dessert",
+            },
         },
-        Payload = {
-          ["topic"] = "cooking",
-          ["type"] = "dessert"
-        },
-    },
-  }
+    }
 );
 
 var points = await client.QueryAsync(
-  collectionName: "<your-collection>",
-  query: new Document() {
-    Text = "How to bake cookies?",
-    Model = "<the-model-to-use>"
-  }
+    collectionName: "<your-collection>",
+    query: new Document
+    {
+        Text = "How to bake cookies?",
+        Model = "<the-model-to-use>",
+    }
 );
 
-foreach(var point in points) {
-  Console.WriteLine(point);
+foreach (var point in points)
+{
+	Console.WriteLine(point);
 }
 ```

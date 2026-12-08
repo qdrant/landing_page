@@ -18,8 +18,8 @@ client
         List.of(
             PointStruct.newBuilder()
                 .setId(id(1))
-                .setVectors(vectors(0.05f, 0.61f, 0.76f, 0.74f))
-                .putAllPayload(Map.of("color", value("Red")))
+                .setVectors(vectors(0.9f, 0.1f, 0.1f))
+                .putAllPayload(Map.of("color", value("red")))
                 .build()))
     .get();
 ```

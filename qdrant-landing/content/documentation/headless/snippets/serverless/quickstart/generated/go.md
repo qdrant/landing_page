@@ -21,7 +21,7 @@ if err != nil {
 }
 
 if !exists {
-	client.CreateCollection(context.Background(), "menu", &serverless.CollectionConfig{
+	_, err = client.CreateCollection(context.Background(), "menu", &serverless.CollectionConfig{
 		DenseVectors: map[string]*serverless.DenseVectorConfig{
 			"dense": {Size: 384, Distance: serverless.Distance_COSINE},
 		},
@@ -33,6 +33,9 @@ if !exists {
 			}),
 		},
 	})
+	if err != nil {
+		panic(err)
+	}
 }
 
 const model = "sentence-transformers/all-minilm-l6-v2"
@@ -70,10 +73,14 @@ for idx, item := range menu {
 	})
 }
 
-client.Upsert(context.Background(), &qdrant.UpsertPoints{
+_, err = client.Upsert(context.Background(), &qdrant.UpsertPoints{
 	CollectionName: "menu",
 	Points:         points,
+	Wait:           qdrant.PtrOf(true),
 })
+if err != nil {
+	panic(err)
+}
 
 results, err := client.Query(context.Background(), &qdrant.QueryPoints{
 	CollectionName: "menu",
@@ -133,5 +140,8 @@ for _, hit := range results {
 	fmt.Println(hit.Payload["name"].GetStringValue(), hit.Score)
 }
 
-client.DeleteCollection(context.Background(), "menu")
+_, err = client.DeleteCollection(context.Background(), "menu")
+if err != nil {
+	panic(err)
+}
 ```

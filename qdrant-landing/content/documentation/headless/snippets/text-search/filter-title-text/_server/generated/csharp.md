@@ -11,7 +11,6 @@ await client.QueryAsync(
         Model = "sentence-transformers/all-minilm-l6-v2",
     },
     usingVector: "description-dense",
-    filter: MatchText("title", "space"),
-    payloadSelector: true
+    filter: MatchText("title", "space")
 );
 ```

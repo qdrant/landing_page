@@ -9,7 +9,7 @@ import (
 client.Query(context.Background(), &qdrant.QueryPoints{
 	CollectionName: "{collection_name}",
 	Prefetch:       []*qdrant.PrefetchQuery{
-		// Prefetches here
+		// 2+ prefetches here
 	},
 	Query: qdrant.NewQueryRRF(
 		&qdrant.Rrf{

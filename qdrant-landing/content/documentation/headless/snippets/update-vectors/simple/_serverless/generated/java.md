@@ -14,14 +14,14 @@ client
         List.of(
             PointVectors.newBuilder()
                 .setId(id(1))
-                .setVectors(namedVectors(Map.of("image", vector(List.of(0.1f, 0.2f, 0.3f, 0.4f)))))
+                .setVectors(namedVectors(Map.of("image", vector(0.1f, 0.2f, 0.3f, 0.4f))))
                 .build(),
             PointVectors.newBuilder()
                 .setId(id(2))
                 .setVectors(
                     namedVectors(
                         Map.of(
-                            "text", vector(List.of(0.9f, 0.8f, 0.7f, 0.6f, 0.5f, 0.4f, 0.3f, 0.2f)))))
+                            "text", vector(0.9f, 0.8f, 0.7f, 0.6f, 0.5f, 0.4f, 0.3f, 0.2f))))
                 .build()))
     .get();
 ```

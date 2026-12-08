@@ -8,7 +8,7 @@ await client.QueryAsync(
     collectionName: "{collection_name}",
     prefetch:
     [
-        new PrefetchQuery { Query = new float[] { 0.01f, 0.45f, 0.67f }, Limit = 100 },
+        new PrefetchQuery { Query = new float[] { 0.1f, 0.45f, 0.67f }, Limit = 50 },
     ],
     query: new Formula
     {
@@ -24,7 +24,6 @@ await client.QueryAsync(
                 },
             },
         },
-    },
-    limit: 10
+    }
 );
 ```

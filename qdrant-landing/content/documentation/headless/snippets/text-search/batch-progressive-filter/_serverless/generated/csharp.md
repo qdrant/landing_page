@@ -5,37 +5,37 @@ using static Qdrant.Client.Grpc.Conditions;
 
 var searchStrict = new QueryPoints
 {
-    CollectionName = "books",
     Query = new Document
     {
         Text = "time travel",
         Model = "sentence-transformers/all-minilm-l6-v2",
     },
     Using = "description-dense",
-    Filter = new Filter { Must = { MatchText("title", "time travel") } },
+    WithPayload = true,
+    Filter = MatchText("title", "time travel"),
 };
 
 var searchRelaxed = new QueryPoints
 {
-    CollectionName = "books",
     Query = new Document
     {
         Text = "time travel",
         Model = "sentence-transformers/all-minilm-l6-v2",
     },
     Using = "description-dense",
-    Filter = new Filter { Must = { MatchTextAny("title", "time travel") } },
+    WithPayload = true,
+    Filter = MatchTextAny("title", "time travel"),
 };
 
 var searchVectorOnly = new QueryPoints
 {
-    CollectionName = "books",
     Query = new Document
     {
         Text = "time travel",
         Model = "sentence-transformers/all-minilm-l6-v2",
     },
     Using = "description-dense",
+    WithPayload = true,
 };
 
 await client.QueryBatchAsync(

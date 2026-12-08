@@ -10,7 +10,7 @@ client.upsert("{collection_name}", {
                     image: 'https://qdrant.tech/example.png',
                     model: 'jinaai/jina-clip-v2',
                     options: {
-                        'jina-api-key': '<your_jinaai_api_key>',
+                        'jina-api-key': '<YOUR_JINAAI_API_KEY>',
                         dimensions: 512,
                     },
                 },

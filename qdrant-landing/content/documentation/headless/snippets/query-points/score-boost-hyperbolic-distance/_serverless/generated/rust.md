@@ -14,8 +14,7 @@ let _geodesic = client
             )
             .query(FormulaBuilder::new(Expression::neg(Expression::acosh(
                 Expression::neg(Expression::score()),
-            ))))
-            .limit(10),
+            )))),
     )
     .await?;
 ```

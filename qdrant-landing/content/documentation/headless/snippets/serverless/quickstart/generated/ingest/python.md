@@ -25,5 +25,6 @@ client.upsert(
         )
         for idx, item in enumerate(menu)
     ],
+    wait=True,
 )
 ```

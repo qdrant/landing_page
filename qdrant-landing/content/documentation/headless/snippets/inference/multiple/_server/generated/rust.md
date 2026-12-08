@@ -35,7 +35,7 @@ client
                     .add_vector(
                         "bm25",
                         Document {
-                            text: "How to bake cookies?".into(),
+                            text: "Mars, the red planet".into(),
                             model: "qdrant/bm25".into(),
                             ..Default::default()
                         },

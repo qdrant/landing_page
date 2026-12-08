@@ -4,7 +4,7 @@ use qdrant_client::serverless::{
     QdrantServerless, QueryPointsBuilder,
 };
 
-let _geo_boosted = client.query(
+let _time_boosted = client.query(
     QueryPointsBuilder::new("{collection_name}")
             .add_prefetch(
                 PrefetchQueryBuilder::default()

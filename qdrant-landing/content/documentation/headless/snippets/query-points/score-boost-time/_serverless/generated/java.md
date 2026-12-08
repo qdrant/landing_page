@@ -16,7 +16,7 @@ import io.qdrant.client.grpc.Points.ScoredPoint;
 import io.qdrant.client.grpc.Points.SumExpression;
 import java.util.List;
 
-List<ScoredPoint> time_boosted = client.queryAsync(
+List<ScoredPoint> timeBoosted = client.queryAsync(
     QueryPoints.newBuilder()
         .setCollectionName("{collection_name}")
         .addPrefetch(

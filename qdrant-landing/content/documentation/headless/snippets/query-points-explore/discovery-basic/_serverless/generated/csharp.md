@@ -16,7 +16,7 @@ await client.QueryAsync(
                     Positive = 200,
                     Negative = 300
                 },
-            }   
+            }
         },
     },
     limit: 10

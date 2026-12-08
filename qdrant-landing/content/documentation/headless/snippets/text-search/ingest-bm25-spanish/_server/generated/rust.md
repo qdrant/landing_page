@@ -20,8 +20,7 @@ let point = PointStruct::new(
         "title": "La Máquina del Tiempo",
         "author": "H.G. Wells",
         "isbn": "9788411486880",
-    }))
-    .unwrap(),
+    }))?,
 );
 
 client

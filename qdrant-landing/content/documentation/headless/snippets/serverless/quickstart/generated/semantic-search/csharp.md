@@ -3,8 +3,7 @@ var results = await client.QueryAsync(
     collectionName: "menu",
     query: new Document { Text = "vegetarian dishes", Model = model },
     usingVector: "dense",
-    limit: 3,
-    payloadSelector: true
+    limit: 3
 );
 
 foreach (var hit in results)

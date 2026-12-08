@@ -15,7 +15,6 @@ client.queryAsync(
                 .setCollectionName("{collection_name}")
                 .setQuery(nearest(0.2f, 0.1f, 0.9f, 0.7f))
                 .setWithPayload(exclude(List.of("city")))
-                .setLimit(3)
                 .build())
         .get();
 ```

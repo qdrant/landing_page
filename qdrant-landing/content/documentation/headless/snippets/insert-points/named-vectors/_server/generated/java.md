@@ -17,9 +17,9 @@ client
                     namedVectors(
                         Map.of(
                             "image",
-                            vector(List.of(0.9f, 0.1f, 0.1f, 0.2f)),
+                            vector(0.9f, 0.1f, 0.1f, 0.2f),
                             "text",
-                            vector(List.of(0.4f, 0.7f, 0.1f, 0.8f, 0.1f)),
+                            vector(0.4f, 0.7f, 0.1f, 0.8f, 0.1f),
                             "text-sparse",
                             vector(List.of(0.1f, 0.2f, 0.3f, 0.4f), List.of(1, 3, 5, 7)))))
                 .build()))

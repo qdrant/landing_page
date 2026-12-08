@@ -8,7 +8,7 @@ client
             vec![PointStruct::new(
                 1,
                 vec![0.9, 0.1, 0.1],
-                [("color", "Red".into())],
+                [("color", "red".into())],
             )],
         )
         .wait(true),

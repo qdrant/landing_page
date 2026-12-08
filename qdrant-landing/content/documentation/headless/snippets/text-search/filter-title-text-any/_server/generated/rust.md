@@ -2,7 +2,7 @@
 use qdrant_client::Qdrant;
 use qdrant_client::qdrant::{Condition, Document, Filter, Query, QueryPointsBuilder};
 
-let filter = Filter::must([Condition::matches("title", "space war".to_string())]);
+let filter = Filter::must([Condition::matches_text_any("title", "space war")]);
 
 client
     .query(

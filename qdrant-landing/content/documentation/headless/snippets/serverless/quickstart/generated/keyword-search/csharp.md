@@ -3,8 +3,7 @@ results = await client.QueryAsync(
     collectionName: "menu",
     query: new TextQuery { Query = "tahini" },
     usingVector: "description",
-    limit: 3,
-    payloadSelector: true
+    limit: 3
 );
 
 foreach (var hit in results)

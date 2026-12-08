@@ -8,13 +8,13 @@ await client.QueryAsync(
     [
         new PrefetchQuery
         {
-            Query = new Query { Text = new TextQuery { Query = "vector database" } },
+            Query = new TextQuery { Query = "vector database" },
             Using = "title",
             Limit = 50,
         },
         new PrefetchQuery
         {
-            Query = new Query { Text = new TextQuery { Query = "vector database" } },
+            Query = new TextQuery { Query = "vector database" },
             Using = "body",
             Limit = 50,
         },
@@ -29,7 +29,6 @@ await client.QueryAsync(
                 "$score[1]",
             },
         },
-    },
-    limit: 10
+    }
 );
 ```
