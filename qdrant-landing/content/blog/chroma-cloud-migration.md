@@ -1,11 +1,11 @@
 ---
 draft: false
 title: "Move from Chroma Cloud to Qdrant with the Qdrant Migration Tool"
-short_description: "Chroma Cloud goes read-only on December 7. Copy your collections with the Qdrant Migration Tool, or re-embed the text your app stores."
-description: "Chroma Cloud goes read-only on December 7. Copy your collections with the Qdrant Migration Tool, or re-embed your text, the route the AI Engine WordPress plugin takes."
+short_description: "Chroma Cloud is read-only and stops serving reads on December 22. Copy your collections with the Qdrant Migration Tool, or re-embed the text your app stores."
+description: "Chroma Cloud is read-only and stops serving reads on December 22. Copy your collections with the Qdrant Migration Tool, or re-embed your text, the route the AI Engine WordPress plugin takes."
 preview_image: /blog/chroma-cloud-migration/preview/social_preview.jpg
 social_preview_image: /blog/chroma-cloud-migration/preview/social_preview.jpg
-date: 2026-12-04T00:00:00.000Z
+date: 2026-12-08T00:00:00.000Z
 author: Meina Ghafouri
 featured: false
 tags:
@@ -20,9 +20,9 @@ Copy your Chroma Cloud collections into [Qdrant Cloud](https://cloud.qdrant.io/s
 
 ## Moving Day for Chroma Cloud
 
-Chroma Cloud goes read-only on December 7, 2026. On October 23, 2026, Chroma told every Chroma Cloud team to "move active workloads to another Chroma deployment or database" and to "begin exporting and validating any data you need to retain."
+Chroma Cloud went read-only on December 7, 2026. On October 23, 2026, Chroma told every Chroma Cloud team to "move active workloads to another Chroma deployment or database" and to "begin exporting and validating any data you need to retain."
 
-Chroma's [wind-down notice](https://www.trychroma.com/cloud-wind-down) sets the schedule for the hosted service; open-source Chroma remains available under Apache 2.0. From December 7, 2026, your app keeps reading its data, and every create, update, and delete stops. On December 22, 2026, Chroma Cloud stops serving reads. That's a short window for a team that also ships a product, and your users will expect search to find what it found last week.
+Chroma's [wind-down notice](https://www.trychroma.com/cloud-wind-down) sets the schedule for the hosted service; open-source Chroma remains available under Apache 2.0. Since December 7, 2026, your app can still read its data, and every create, update, and delete has stopped. On December 22, 2026, Chroma Cloud stops serving reads. That's a short window for a team that also ships a product, and your users will expect search to find what it found last week.
 
 ## Choose a Qdrant Route That Fits Your App's Data
 
@@ -59,7 +59,7 @@ Set these for Chroma Cloud:
 - **Batch size.** Chroma Cloud returns at most 300 records per request, so keep `--migration.batch-size` at 300 or lower.
 - **Distance metric.** Set `--qdrant.distance-metric` to match your collection: `euclid` for Chroma's default `l2`, `cosine` for `cosine`, and `dot` for `ip`. The example command assumes a cosine collection.
 
-This route reads from Chroma, so plan to finish before December 22. The read-only window that opens on December 7 helps here, because your Chroma data holds its final state. Run the migration after December 7 and you capture every collection as it stands: your Qdrant copy matches what your users saw on Chroma Cloud's last day of writes.
+This route reads from Chroma, so plan to finish before December 22. The read-only window that opened on December 7 helps here, because your Chroma data holds its final state. Run the migration now and you capture every collection as it stands: your Qdrant copy matches what your users saw on Chroma Cloud's last day of writes.
 
 ## Rebuild Your Index on Qdrant from the Text You Already Store
 
@@ -90,9 +90,9 @@ Before you switch traffic, check the new cluster:
 1. **Counts.** The number of points in each Qdrant collection matches the number of records you moved. AI Engine prints this count for you; for the migration tool, compare collection sizes on both sides.
 2. **Rankings.** A handful of your real queries return the same top results from both databases. The [migration verification guide](/documentation/migration-guidance/) lists the checks in full.
 
-Then point your app's client at the Qdrant Cluster URL and API key; AI Engine does this itself when **Then use it everywhere** is selected. Send new writes to Qdrant before December 7, so every entry your users add in the final days lands in Qdrant. As Chroma's notice recommends, remove or rotate your Chroma Cloud credentials once Qdrant serves every request. From then on, your users get the answers they got last week, plus every entry they added during the switch, served from your own Qdrant cluster.
+Then point your app's client at the Qdrant Cluster URL and API key; AI Engine does this itself when **Then use it everywhere** is selected. Send new writes to Qdrant as soon as the checks pass, so every entry your users add from now on lands in Qdrant. As Chroma's notice recommends, remove or rotate your Chroma Cloud credentials once Qdrant serves every request. From then on, your users get the answers they got last week, plus every entry they added during the switch, served from your own Qdrant cluster.
 
-## Start Free on Qdrant Cloud Before December 7
+## Start Free on Qdrant Cloud Before December 22
 
 A free Qdrant Cloud cluster takes no credit card and is enough to run your migration and test it against real queries. [Create your Qdrant Cloud cluster](https://cloud.qdrant.io/signup?utm_source=qdrant-blog&utm_medium=blog&utm_campaign=chroma-cloud-migration) and take the route that fits your app.
 
