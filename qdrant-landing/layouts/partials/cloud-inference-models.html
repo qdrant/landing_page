@@ -20,10 +20,10 @@
 {{- if and $hasDimensions (ne (len $withDimensions) (len $models)) -}}
   {{- errorf "cloud-inference-models: every %s model in data/cloud_inference_models.json needs `dimensions`, or none may have it" $type -}}
 {{- end -}}
-{{- $rows := slice (printf "| Model | Modality |%s Cost |" (cond $hasDimensions " Dimensions |" "")) (printf "|---|---|%s---|" (cond $hasDimensions "---|" "")) -}}
+{{- $rows := slice (printf "| Model | Modality |%s" (cond $hasDimensions " Dimensions |" "")) (printf "|---|---|%s" (cond $hasDimensions "---|" "")) -}}
 {{- range $models -}}
   {{- $dimensions := "" -}}
   {{- if $hasDimensions -}}{{- $dimensions = printf " %v |" .dimensions -}}{{- end -}}
-  {{- $rows = $rows | append (printf "| `%s` | %s |%s %s |" .model .modality $dimensions .cost) -}}
+  {{- $rows = $rows | append (printf "| `%s` | %s |%s" .model .modality $dimensions) -}}
 {{- end -}}
 {{- return delimit $rows "\n" -}}

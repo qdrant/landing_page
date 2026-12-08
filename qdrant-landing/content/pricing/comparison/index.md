@@ -70,7 +70,7 @@ sections:
     premium: true
   - name: Cloud Inference
     oss: false
-    free: Only free models
+    free: true
     standard: true
     premium: true
 - name: Data Modeling & Storage
