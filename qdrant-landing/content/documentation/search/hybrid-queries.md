@@ -79,7 +79,7 @@ By default, each query is assigned an equal weight. In reality, one retriever is
 
 The `rrf` query allows you to configure relative weights for each of the prefetches. For example, if you have two prefetches and assign a weight of 3.0 to the first and 1.0 to the second, a document ranked third in the first query scores the same as a document ranked first in the second query. In the case of non-overlapping result sets, these weights return three results from the first set for every one result from the second set.
 
-Weights should be provided as an array of numbers, where each weight is applied to the corresponding prefetch in the order they are defined. The number of weights must match the number of prefetches.
+Weights should be provided as an array of numbers, where each weight is applied to the corresponding prefetch in the order they are defined. The number of weights must match the number of prefetches, and each weight must be a finite number greater than or equal to 0. As of 1.21.0, Qdrant rejects negative, NaN, and infinite weights with a 400 error.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-rrf-weights/" >}}
 
@@ -106,11 +106,11 @@ DBSF is a reasonable choice when you trust your retrievers' raw scores to carry 
 
 #### Weighted DBSF {version="1.21.0"}
 
-By default, DBSF gives each prefetch the same weight. To change that, pass `weights` in a `dbsf` query, one weight per prefetch, in the order the prefetches are defined. The score of a point is the sum of its normalized scores, each multiplied by the weight of its prefetch.
+To weight prefetches differently, pass `weights` in a `dbsf` query, one non-negative number per prefetch, in prefetch order. Each point's score is the weighted sum of its normalized scores. Weights don't need to sum to 1.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-dbsf-weights/" >}}
 
-A `dbsf` query without `weights`, or with every weight set to `1.0`, behaves like `"fusion": "dbsf"`. A weight of `0` removes the influence of a prefetch, although its points can still be returned with a score of 0. The number of weights must match the number of prefetches, and each weight must be a finite number greater than or equal to 0, otherwise the request fails with a 400 error. In a distributed cluster, every node must run 1.21.0 or later.
+Without `weights`, or with all weights set to `1.0`, this is the same as `"fusion": "dbsf"`. A weight of `0` removes a prefetch's influence, though its points can still be returned with score 0. A weight count that doesn't match the prefetch count, or a negative or non-finite weight, returns a 400 error. In a distributed cluster, every node must run 1.21.0 or later.
 
 ### Choosing a Fusion Method
 

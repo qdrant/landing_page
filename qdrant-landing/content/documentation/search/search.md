@@ -259,11 +259,11 @@ The result of this API contains one array per search requests.
 
 ### Handle Errors Per Query {version="1.21.0"}
 
-By default, if one query in a batch fails, for example because it references a point that doesn't exist, the whole batch fails. To get the results of the other queries anyway, set `on_error` to `fail_query`:
+By default (`"on_error": "fail_batch"`), one failing query fails the whole batch. With `"on_error": "fail_query"`, only that query fails and the others still return results:
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/batch-search-fail-query/" >}}
 
-The item of the failed query has an empty `points` array and an `error` object with a `code` (`point_not_found`, `not_found`, `bad_request`, or `other`), a `message`, and, when relevant, a `point_id`:
+A failed query returns an empty `points` array and an `error` with a `code` (`point_not_found`, `not_found`, `bad_request`, or `other`), a `message`, and, for `point_not_found`, the `point_id`:
 
 ```json
 {
@@ -283,7 +283,7 @@ The item of the failed query has an empty `points` array and an `error` object w
 }
 ```
 
-Only errors caused by a single query fail just that query: a referenced point that is not found in the query or in its prefetches, an invalid text query, and errors converting the query into a shard request. Other errors still fail the whole batch, such as authorization and strict mode errors, a missing collection or `lookup_from` collection, inference errors, and timeouts. `on_error` is available only on the `query/batch` endpoint.
+Only errors specific to one query fail just that query: a referenced point that doesn't exist (in the query or its prefetches), an invalid text query, or a query that can't be converted into a shard request. Authorization, strict mode, missing collections (including `lookup_from`), inference, vector resolution, shard, and transport errors, and timeouts still fail the whole batch. `on_error` is supported only by the `query/batch` endpoint.
 
 ## Query by ID
 
