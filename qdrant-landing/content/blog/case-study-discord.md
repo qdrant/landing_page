@@ -46,6 +46,8 @@ August Karlstedt, an engineer on the ML Platform team, had deployed and tuned Qd
 
 Every team ran its own Helm chart, with its own configuration somewhere in the repository, which made it hard to apply the same best practices everywhere. Qdrant ran in many Kubernetes clusters, so it was hard to track every instance and tell production from staging. Each team set up its own monitors. Tuning was manual, and balancing even one instance against its load took many hours.
 
+![Before: each team runs its own Helm chart, configuration, and monitors in its own Kubernetes cluster. After: every team defines clusters in one Terraform path on Qdrant Hybrid Cloud, inside Discord's cloud.](/blog/case-study-discord/before-after.png)
+
 ## Managed Qdrant Inside Discord's Own Cloud
 
 The ML Platform team set out to take that work off ML engineers, and search had to keep running in Discord's own cloud.
