@@ -10,7 +10,7 @@ pub async fn main() -> anyhow::Result<()> {
                 vec!["color".to_string(), "price".to_string()],
             )
             .points_selector(PointsIdsList {
-                ids: vec![0.into(), 3.into(), 10.into()],
+                ids: vec![0.into(), 3.into(), 100.into()],
             })
             .wait(true),
         )
