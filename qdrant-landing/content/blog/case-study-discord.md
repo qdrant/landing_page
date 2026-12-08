@@ -88,6 +88,8 @@ Decommissioning the old Helm deployment showed that it had been running on node 
 
 Teams now stand up Hybrid Cloud deployments without involving the ML Platform team. By the time the platform team hears about a new cluster, it is working and monitored. One applied ML engineer migrated a deployment from one type of embeddings to a new one without help from the platform team.
 
+![The self-serve flow: an ML engineer defines a cluster in Terraform, gets a Qdrant deployment, uploads vectors, and moves on.](/blog/case-study-discord/self-serve-flow.png)
+
 {{< quote
   text="Qdrant Hybrid Cloud simplified deployments. Now, we have more use cases than ever, and more coming."
   name="August Karlstedt"
