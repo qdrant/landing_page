@@ -16,6 +16,14 @@ You can deploy Qdrant in three ways:
 
 <aside role="status">Qdrant Serverless and Edge are in beta.</aside>
 
+{{< island
+    path="content/documentation/headless/deployment-options/where-it-runs"
+    ratio="740 / 411"
+    title="Where each deployment option runs, and how your application communicates with it."
+>}}
+![Dedicated clusters: your application sends requests over the network to a cluster of three nodes. Each node has its own CPU, RAM, and disk. The cluster runs in Qdrant Cloud or on your own infrastructure.](/documentation/deployment-options/where-it-runs.svg)
+{{< /island >}}
+
 ## Compare Deployment Options
 
 | | Dedicated clusters | Serverless | Qdrant Edge |
