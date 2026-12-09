@@ -1,6 +1,6 @@
 ```python
-ESCI_QUERY = "waterproof hiking jacket for men"
-esci_query_vector = next(iter(esci_encoder.query_embed(ESCI_QUERY))).tolist()
+AMAZON_QUERY = "waterproof hiking jacket for men"
+amazon_query_vector = next(iter(amazon_encoder.query_embed(AMAZON_QUERY))).tolist()
 
 FAR_AWAY = models.GeoPoint(lat=50.0647, lon=19.9450)
 rows = []
@@ -22,26 +22,26 @@ for label, origin, radius in [
         ]
     )
     count = (
-        await client.count(ESCI_COLLECTION, count_filter=in_circle, exact=True)
+        await client.count(AMAZON_COLLECTION, count_filter=in_circle, exact=True)
     ).count
     rows.append({"filter": label, "eligible_products": count})
 print(pd.DataFrame(rows))
 
-esci_filter = make_eligibility_filter(SHOPPER_LOCATION)
+amazon_filter = make_eligibility_filter(SHOPPER_LOCATION)
 approximate = (
     await client.query_points(
-        collection_name=ESCI_COLLECTION,
-        query=esci_query_vector,
-        query_filter=esci_filter,
+        collection_name=AMAZON_COLLECTION,
+        query=amazon_query_vector,
+        query_filter=amazon_filter,
         limit=10,
         with_payload=True,
     )
 ).points
 exact = (
     await client.query_points(
-        collection_name=ESCI_COLLECTION,
-        query=esci_query_vector,
-        query_filter=esci_filter,
+        collection_name=AMAZON_COLLECTION,
+        query=amazon_query_vector,
+        query_filter=amazon_filter,
         search_params=EXACT,
         limit=10,
     )

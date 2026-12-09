@@ -1,4 +1,7 @@
 ```python
+# Assumes the earlier cells defined: client, COLLECTION, query_vector, EXACT,
+# make_eligibility_filter(), make_proximity(), returns_condition, the weight
+# constants, TOP_K, and show_hits().
 async def rank_products(
     origin: models.GeoPoint = SHOPPER_LOCATION,
     returns_weight: float = RETURNS_WEIGHT,
