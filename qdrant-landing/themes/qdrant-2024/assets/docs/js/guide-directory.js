@@ -31,4 +31,9 @@ if (directory) {
 
   count.hidden = false;
   bindFilterForm(form, [query], filter);
+
+  jumps?.querySelectorAll('a').forEach(link => {
+    const heading = document.getElementById(link.hash.slice(1))?.querySelector('h2');
+    link.addEventListener('click', () => heading?.focus({ preventScroll: true }));
+  });
 }

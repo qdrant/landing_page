@@ -18,7 +18,7 @@
   <p data-guide-empty hidden>No guides match your search. Try a broader term or clear the search.</p>
   {{ range $groups }}
     <section id="{{ .id }}" class="guide-directory__group" aria-labelledby="{{ .id }}-title" data-guide-group>
-      <h2 id="{{ .id }}-title">{{ .title }}</h2>
+      <h2 id="{{ .id }}-title" tabindex="-1">{{ .title }}</h2>
       <div class="row g-4 g-lg-3">
         {{ range .sections }}
           <div class="col-12 col-lg-6" data-guide-topic>
