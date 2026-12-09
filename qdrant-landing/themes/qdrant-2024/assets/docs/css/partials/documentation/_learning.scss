@@ -72,6 +72,12 @@
 }
 
 .guide-directory {
+  &__group {
+    scroll-margin-top: $spacer * 7;
+
+    &:not([hidden]) + & { margin-top: $spacer * 2; }
+  }
+
   .docs-card__title a { color: inherit; }
   p.docs-card__description { flex-grow: 0; }
 
@@ -187,6 +193,13 @@
   [data-theme='light'] & dl.integration-directory__facets dt {
     color: $neutral-50;
   }
+}
+
+.docs-menu__guide-heading {
+  margin: $spacer * 0.75 0 0;
+  padding: 0 $spacer * 0.5;
+  font-size: pxToRem(13);
+  font-weight: 600;
 }
 
 // Leave room for the disclosure arrow when a guide topic wraps.
