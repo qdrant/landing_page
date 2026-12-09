@@ -12,9 +12,6 @@
 .ecd a.ecd-name:focus-visible { outline: 2px solid var(--im-violet); outline-offset: 3px; border-radius: 2px; }
 .ecd .ecd-kind { font: 400 12px/1 var(--im-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--im-dim); }
 
-.ecd .ecd-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.ecd .ecd-stat-v { font: 500 24px/1.1 var(--im-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-.ecd .ecd-stat-k { margin-top: 4px; font-size: 13px; color: var(--im-muted); }
 
 .ecd .ecd-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-height: 28px; }
 .ecd .ecd-crumb { padding: 4px 6px; border: 0; border-radius: 4px; background: transparent; color: var(--im-muted); font: 500 14px/1.2 var(--im-font); cursor: pointer; }
@@ -68,5 +65,4 @@ button.ecd-row-head:hover .ecd-row-name { text-decoration: underline; }
 }
 @media (max-width: 575px) {
   .ecd .ecd-col { padding: 16px; }
-  .ecd .ecd-stat-v { font-size: 20px; }
 }
