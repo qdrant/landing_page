@@ -73,7 +73,7 @@ Qdrant uses the merge optimizer to manage the number of segments in its storage 
 
 Qdrant requires at least one small segment to handle frequently updated data efficiently. However, having too many small segments can harm search performance. To address this, the merge optimizer reduces the number of segments when there are more than optimal.
 
-The `default_segment_number` parameter specifies the target number of segments. Its default depends on the number of available CPUs. When there are more segments than this target, the optimizer merges the smallest segments into larger ones, without exceeding the maximum segment size.
+The `default_segment_number` parameter specifies the target number of segments. Its default depends on the number of available CPUs. When there are more segments than this target, the optimizer merges the smallest segments into larger ones, without exceeding the maximum segment size. As of 1.21.0, it only merges segments of similar size: it doesn't rewrite a large segment just to absorb a few small ones, and a small segment may wait until there are enough segments to merge it with.
 
 {{< island
     path="content/documentation/headless/optimizer/merge"
