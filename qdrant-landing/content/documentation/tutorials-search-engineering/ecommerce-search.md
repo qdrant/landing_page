@@ -64,20 +64,18 @@ cta: "Try pickup-aware product search on a free Cloud cluster."
     id="explore"
     eyebrow="Explore the data"
     title="E-commerce Datasets"
-    intro="A filter or a boost only makes sense once you know how big the data is and what each dataset can measure. Here are the two datasets this tutorial uses."
+    intro="We use two public e-commerce datasets. Wayfair WANDS describes 42,994 home furnishing products with names, categories, ratings, and 233,448 human relevance judgments, so we can measure how good a ranking is. The Amazon Reviews 2023 slice has 80,243 clothing, shoes, and jewelry products with titles, prices, photos, and review counts, so we can see how filters and boosts behave on a larger catalog. Neither has pickup locations, so the tutorial simulates them."
     glow=true
 >}}
 
 {{< island
     path="content/documentation/headless/ecommerce-search/data-shape"
-    width="100%" ratio="1110 / 645"
+    width="100%" ratio="1110 / 599"
 >}}
-![The two datasets side by side. Wayfair WANDS has 42,994 products, 480 queries, and 233,448 human judgments, with a category drill-down that marks the products judged for the writing desk query. Amazon Reviews 2023 (Clothing, Shoes, and Jewelry) has 80,243 products in a scatter colored by category group, with no relevance labels.](/articles_data/ecommerce-search/data-shape.png)
+![The two datasets side by side. Wayfair WANDS has 42,994 products, 480 queries, and 233,448 human judgments, with a category drill-down that marks the products judged for the writing desk query. Amazon Reviews 2023 (Clothing, Shoes, and Jewelry) has 80,243 products in a scatter colored by category group.](/articles_data/ecommerce-search/data-shape.png)
 {{< /island >}}
 
-WANDS has human judgments, so we can score a ranking against them, although only within one judged pool. The Amazon Reviews 2023 slice is larger and has photos, prices, and popularity but no relevance labels, so it shows how filters and boosts move a ranking while leaving open whether shoppers would prefer the new order. Neither dataset has locations, which is why the tutorial simulates them.
-
-{{< im kind="end-section" note="WANDS counts come from the public product, query, and label files. Amazon figures describe slice-000 of the `amzn` folder, and the scatter keeps about 13% of the variance of its 384-dimensional vectors. Photos load from Amazon's image CDN when you hover." >}}
+{{< im kind="end-section" >}}
 
 {{< im kind="section"
     id="search"

@@ -55,8 +55,6 @@ button.ecd-row-head:hover .ecd-row-name { text-decoration: underline; }
 .ecd .ecd-card-meta { font-size: 12px; color: var(--im-muted); }
 .ecd .ecd-card-nums { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 400 12px var(--im-mono); color: var(--im-muted); }
 
-.ecd .ecd-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.ecd .ecd-tag { padding: 6px 10px; border: 1px solid var(--im-line-2); border-radius: 6px; background: var(--im-surface-2); font-size: 13px; line-height: 1.2; color: var(--im-muted); }
 
 .ecd .ecd-crumb:focus-visible, .ecd .ecd-chip:focus-visible, .ecd button.ecd-row-head:focus-visible { outline: 2px solid var(--im-violet); outline-offset: 2px; }
 
