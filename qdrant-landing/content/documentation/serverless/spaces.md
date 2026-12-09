@@ -112,9 +112,9 @@ The section shows the spend so far this month and the date it resets.
 
 ### Max Storage per Collection
 
-This limit caps the storage of each collection in the space. A new space starts with a limit of 2 GiB. A collection that reaches the limit rejects writes. Searches and deletes keep working, so you can free up space.
+This limit caps the storage of each collection in the space. A new space starts with a limit of 2 GiB, and you can raise it to 10 GiB. A collection that reaches the limit rejects writes. Searches and deletes keep working, so you can free up space.
 
-**Max Indexed Storage per Collection** caps the part of each collection that's kept in indexes. It stays at or below the storage limit per collection. A new space starts with a limit of 1 GiB.
+**Max Indexed Storage per Collection** caps the part of each collection that's kept in indexes. It stays at or below the storage limit per collection. A new space starts with a limit of 1 GiB, which is also the maximum. Reaching the limit triggers an alert.
 
 When a collection's storage or indexed storage reaches the **Alert Threshold**, 80% of its limit by default, you get an alert. One threshold applies to both limits.
 
@@ -122,7 +122,7 @@ With the `qcloud` CLI, set both limits and the alert threshold with `space updat
 
 ```sh
 qcloud serverless space update <SPACE_ID> \
-  --max-collection-size 10GiB --max-collection-indexed-size 5GiB \
+  --max-collection-size 10GiB --max-collection-indexed-size 512MiB \
   --collection-size-warning-percent 90
 ```
 

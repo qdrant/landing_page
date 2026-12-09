@@ -89,8 +89,8 @@ To change a schema, create a new collection with the configuration you want, upl
 
 - **No cluster management.** There are no nodes, shards, or replicas to operate, and no version to pin or upgrade.
 - **Updates by ID only.** Upserts and deletes take point IDs. Update by filter and delete by filter are rejected, which keeps writes cheap and independent of search.
-- **Read consistency and shard selection are ignored.** The query API accepts both parameters and ignores them, so existing query code ports over unchanged.
-- **Stricter quotas.** Serverless limits spaces per account, vectors per collection, storage per collection, and request sizes. See [Quotas and Limits](/documentation/serverless/quotas-and-limits/).
+- **No exact search or unindexed filters.** Searches with `exact` set and filters on fields without a payload index are rejected, which keeps searches fast. Declare a payload index for each field you filter by when you create the collection. See [Exact Search and Unindexed Filters](/documentation/interfaces/#exact-search-and-unindexed-filters).
+- **Stricter quotas.** Serverless limits spaces per account, collections per space, storage per collection, and request sizes. See [Quotas and Limits](/documentation/serverless/quotas-and-limits/).
 
 #### Delayed Update Visibility
 
