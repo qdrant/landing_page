@@ -65,7 +65,6 @@ export async function mount(node) {
   node.append(lab);
 
   const stat = (v, k) => html('div', { class: 'ecd-stat' }, html('div', { class: 'ecd-stat-v', text: v }), html('div', { class: 'ecd-stat-k', text: k }));
-  const tags = (list) => html('ul', { class: 'ecd-tags' }, ...list.map(([text, tip]) => html('li', { class: 'ecd-tag', text, title: tip })));
   const head = (name, tag) => html('div', { class: 'ecd-head' }, html('span', { class: 'ecd-name', text: name }), html('span', { class: 'ecd-kind', text: tag }));
 
   /* ---- WANDS ----------------------------------------------------------------- */
@@ -79,11 +78,6 @@ export async function mount(node) {
     crumbs,
     rows,
     html('div', { class: 'ecd-legend' }, html('span', { class: 'ecd-key' }, html('i', { class: 'ecd-sw' }), document.createTextNode('All products')), html('span', { class: 'ecd-key' }, html('i', { class: 'ecd-sw ecd-sw--q' }), document.createTextNode(`Judged for “${q.text}”`))),
-    tags([
-      [`${pct(wands.missing.rating / wands.products)} have no rating`, `${fmt(wands.missing.rating)} of ${fmt(wands.products)} products have no average rating.`],
-      [`${pct(wands.missing.description / wands.products)} have no description`, `${fmt(wands.missing.description)} products have an empty description, so the embedding text always includes the name.`],
-      [`Query labels: ${pct(q.exact / q.products)} Exact vs ${pct(wands.labels.Exact / wands.judgments)} overall`, 'The tutorial query is unusually rich in Exact matches, which makes it a clean test of whether a ranking surfaces them.'],
-    ])
   );
 
   let path = [wands.tree];
@@ -145,12 +139,7 @@ export async function mount(node) {
     head('Amazon Reviews 2023', 'Clothing, Shoes, Jewelry'),
     html('div', { class: 'ecd-stats' }, stat(fmt(esci.products), 'products'), stat(pct(esci.in_stock), 'in stock'), stat('384', 'dimensions')),
     plot,
-    legend,
-    tags([
-      ['No relevance labels', 'The bucket has no judgments, so the tutorial can show how filters and boosts change a ranking but cannot score it.'],
-      [`${pct(esci.price_estimated)} of prices estimated`, 'Prices carry an estimated flag, so the tutorial does not boost on price.'],
-      [`${pct((esci.groups[0][1] + esci.groups[1][1]) / esci.products)} clothing and shoes`, `${pct(esci.departments[0][1] / esci.products)} are listed for women. This is one slice of the bucket, not the full catalog.`],
-    ])
+    legend
   );
 
   function showCard(i) {
