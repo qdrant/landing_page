@@ -25,25 +25,6 @@ keywords:
   - Amazon Reviews 2023
   - geo payload index
 cta: "Try pickup-aware product search on a free Cloud cluster."
-immersive_nav:
-  - label: The idea
-    href: "#idea"
-  - label: Explore
-    href: "#explore"
-  - label: Filter
-    href: "#search"
-  - label: Boost
-    href: "#boost"
-  - label: Check
-    href: "#check"
-  - label: Scale up
-    href: "#catalog"
-  - label: Index
-    href: "#index"
-  - label: Popularity
-    href: "#popularity"
-  - label: Next steps
-    href: "#next"
 ---
 
 {{< im kind="hero"
