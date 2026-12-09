@@ -72,7 +72,7 @@ immersive_nav:
 
 {{< island
     path="content/documentation/headless/ecommerce-search/idea-maps"
-    width="100%" ratio="1110 / 617"
+    width="100%" ratio="1110 / 570"
 >}}
 ![Three maps of Amsterdam with simulated pickup offers. The first shows a geo filter with an adjustable radius that removes offers outside it. The second shows score boosting, where free-returns and proximity weights reorder the offers inside the radius and the top three are numbered. The third shows a decay function with an adjustable scale that fades a bonus with distance.](/articles_data/ecommerce-search/idea-maps.png)
 {{< /island >}}
