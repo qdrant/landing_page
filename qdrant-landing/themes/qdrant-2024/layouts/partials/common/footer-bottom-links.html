@@ -5,5 +5,7 @@
   {{ range $p.Params.bottomLinks }}
     <a href="{{ .url }}">{{ .text }}</a>
   {{ end }}
-  <a href="#" onClick="OneTrust.ToggleInfoDisplay();return false;">Cookie Consent</a>
+  {{ if and hugo.IsProduction $p.Site.Params.onetrustScriptID }}
+    <a href="#" onClick="OneTrust.ToggleInfoDisplay();return false;">Cookie Consent</a>
+  {{ end }}
 </div>
