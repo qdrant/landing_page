@@ -15,7 +15,7 @@ stack:
   - FastEmbed
 example_resources:
   - label: Open Notebook
-    url: https://colab.research.google.com/github/qdrant/examples/blob/16769f3585c35477197c6d00c1b4f8692734544a/ecommerce-search/ecommerce-search.ipynb
+    url: https://colab.research.google.com/github/qdrant/examples/blob/eb9feff378024bd959923c5a25740c2e0fd9bbc4/ecommerce-search/ecommerce-search.ipynb
 keywords:
   - e-commerce search
   - score boosting
@@ -26,8 +26,6 @@ keywords:
   - geo payload index
 cta: "Try pickup-aware product search on a free Cloud cluster."
 immersive_nav:
-  - label: Live demo
-    href: "#demo"
   - label: The idea
     href: "#idea"
   - label: Explore
@@ -51,35 +49,18 @@ immersive_nav:
 {{< im kind="hero"
     eyebrow="Tutorial · E-commerce search"
     lead="A shopper wants a writing desk they can pick up nearby. Require stock and a pickup radius with a geo filter. Then rank by relevance, free returns, and distance with a score formula you can inspect, on real Wayfair WANDS and Amazon Reviews 2023 products."
-    primary="Try the demo|#demo"
-    secondary="Open the notebook|https://colab.research.google.com/github/qdrant/examples/blob/16769f3585c35477197c6d00c1b4f8692734544a/ecommerce-search/ecommerce-search.ipynb"
+    primary="Start the tutorial|#search"
+    secondary="Open the notebook|https://colab.research.google.com/github/qdrant/examples/blob/eb9feff378024bd959923c5a25740c2e0fd9bbc4/ecommerce-search/ecommerce-search.ipynb"
 >}}
 
 {{< island
     path="content/documentation/headless/ecommerce-search/hero-map"
-    width="100%" ratio="580 / 874"
+    width="100%" ratio="580 / 817"
 >}}
 ![A schematic map of Amsterdam with a shopper pin, a 15-kilometer pickup radius, and simulated pickup offers sized by score. Three steps show a plain similarity search, the geo filter that keeps only nearby in-stock offers, and the score boost that moves nearer offers up the top five.](/articles_data/ecommerce-search/hero-map.png)
 {{< /island >}}
 
 {{< im kind="end-hero" >}}
-
-{{< im kind="section"
-    id="demo"
-    eyebrow="Live demo"
-    title="See Each Desk on the Map and by Meaning"
-    intro="Every product has a place on the map and a place in meaning, and the two are unrelated. Drag the circle, change the radius, or toggle the stock requirement. The same 1,123 real WANDS products judged for the writing desk query stay in both views, so you can see what a hard requirement removes and what ranking still has to decide."
-    glow=true
->}}
-
-{{< island
-    path="content/documentation/headless/ecommerce-search/map-and-meaning"
-    width="100%" ratio="1110 / 994"
->}}
-![A map of simulated pickup offers with a circular search area next to the same products placed by similarity to the query "writing desk", colored by their WANDS relevance labels.](/articles_data/ecommerce-search/map-and-meaning.png)
-{{< /island >}}
-
-{{< im kind="end-section" note="Product names, relevance labels, and similarities are real WANDS data and BGE small English v1.5 vectors. Pickup locations, stock, and free returns are simulated for this tutorial, so they do not describe Wayfair's stores or inventory." >}}
 
 {{< im kind="section"
     id="idea"
@@ -109,12 +90,6 @@ Free returns and a closer pickup point add a bonus to the vector similarity, whi
 The prefetch is the first stage of a formula query, a search that retrieves the candidates the formula then rescores. A formula can rescore only those candidates, so a good offer outside the candidate set cannot enter the final results, and the prefetch limit matters.
 
 {{< im kind="end-cell" >}}
-
-{{< im kind="strip" >}}
-
-**Requirements decide who is eligible and preferences decide the order,** so keep each one in the place where you can see and tune it.
-
-{{< im kind="end-strip" >}}
 
 {{< im kind="end-cells" >}}
 
@@ -147,7 +122,7 @@ WANDS has human judgments, so we can score a ranking against them, although only
     compact=true
 >}}
 
-Follow along in the [companion notebook](https://colab.research.google.com/github/qdrant/examples/blob/16769f3585c35477197c6d00c1b4f8692734544a/ecommerce-search/ecommerce-search.ipynb), which runs on a CPU, starts a local Qdrant server, and needs no account, GPU, or Docker. It selects the WANDS products judged for the query "writing desk," embeds them with BGE small English v1.5, and adds simulated stock, pickup location, and free-returns fields. The steps and the notebook place the simulated pickup hubs in Warsaw, while the hero map shows the same idea in Amsterdam. Steps 4 and 5 use Amazon Reviews 2023 with a 152 MB download, so you can skip them on a first pass.
+Follow along in the [companion notebook](https://colab.research.google.com/github/qdrant/examples/blob/eb9feff378024bd959923c5a25740c2e0fd9bbc4/ecommerce-search/ecommerce-search.ipynb), which runs on a CPU, starts a local Qdrant server, and needs no account, GPU, or Docker. It selects the WANDS products judged for the query "writing desk," embeds them with BGE small English v1.5, and adds simulated stock, pickup location, and free-returns fields. The steps and the notebook place the simulated pickup hubs in Warsaw, while the hero map shows the same idea in Amsterdam. Steps 4 and 5 use Amazon Reviews 2023 with a 152 MB download, so you can skip them on a first pass.
 
 The notebook first ranks every product by similarity alone, because boosting cannot recover a suitable product that candidate retrieval missed, and reading the top results before adding any rules shows what the boost has to work with. The next snippet then applies the eligibility filter.
 

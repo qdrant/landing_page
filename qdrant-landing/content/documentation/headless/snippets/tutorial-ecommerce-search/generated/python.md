@@ -116,21 +116,18 @@ async def main() -> None:
     GEO_WEIGHT = 0.15
     DISTANCE_SCALE_M = 5_000.0
 
-    def make_proximity(origin: models.GeoPoint) -> models.GaussDecayExpression:
-        return models.GaussDecayExpression(
-            gauss_decay=models.DecayParamsExpression(
-                x=models.GeoDistance(
-                    geo_distance=models.GeoDistanceParams(
-                        origin=origin, to="pickup_location"
-                    )
-                ),
-                target=0.0,
-                scale=DISTANCE_SCALE_M,
-                midpoint=0.5,
-            )
+    proximity = models.GaussDecayExpression(
+        gauss_decay=models.DecayParamsExpression(
+            x=models.GeoDistance(
+                geo_distance=models.GeoDistanceParams(
+                    origin=SHOPPER_LOCATION, to="pickup_location"
+                )
+            ),
+            target=0.0,
+            scale=DISTANCE_SCALE_M,
+            midpoint=0.5,
         )
-
-    proximity = make_proximity(SHOPPER_LOCATION)
+    )
     proximity_boost = (
         await client.query_points(
             collection_name=COLLECTION,
