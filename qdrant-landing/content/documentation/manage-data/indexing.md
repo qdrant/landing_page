@@ -408,7 +408,7 @@ The `indexing_algorithm` parameter of the HNSW configuration selects how Qdrant 
 
 The alternative to HNSW insertion is PiPNN (Pick-in-Partitions Nearest Neighbors), a graph construction method that builds the links of the graph without searching it. HNSW insertion searches the partly built graph for every point it inserts. PiPNN instead splits the points into small overlapping groups, finds the nearest neighbors of each point inside its groups, and prunes the candidate links to the degree limit. Refer to the [PiPNN paper](https://arxiv.org/abs/2602.21247) for details.
 
-With `auto`, Qdrant builds the graph with PiPNN where it applies, and with HNSW insertion everywhere else. PiPNN applies to segments of 30,000 or more points that are built from scratch, for vectors that support it, when the build doesn't use a GPU. Healing an existing graph always uses HNSW insertion. Set `indexing_algorithm` to `hnsw` to always build with HNSW insertion, on a collection or on a named vector.
+With `auto`, Qdrant builds the graph with PiPNN where it applies, and with HNSW insertion everywhere else. PiPNN applies to segments of 30,000 or more points that are built from scratch, for vectors that support it. For large segments, PiPNN builds the graph faster than HNSW insertion with comparable search quality, which is why `auto` uses it by default. Healing an existing graph always uses HNSW insertion. Set `indexing_algorithm` to `hnsw` to always build with HNSW insertion, on a collection or on a named vector.
 
 PiPNN ignores `ef_construct` and follows `indexing_effort` and `m`. Operators can turn PiPNN off for a whole node with the `pipnn_graph_building` feature flag, in which case both algorithms build with HNSW insertion.
 
