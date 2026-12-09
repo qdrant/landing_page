@@ -9,9 +9,14 @@ weight: 60
 author: George Panchuk
 author_link: https://medium.com/@george.panchuk
 date: 2022-06-28T08:57:07.604Z
-category: demos-and-tutorials
+category: rag-and-agents
 # aliases: [ /articles/faq-question-answering/ ]
+retired: true
 hideFromList: true
+sitemapExclude: true
+build:
+  list: never
+  render: always
 ---
 
 # Question-answering system with Similarity Learning and Quaterion
@@ -116,7 +121,7 @@ This class makes model's building process fast and convenient.
 
 `TrainableModel` is a wrapper around [pytorch_lightning.LightningModule](https://pytorch-lightning.readthedocs.io/en/latest/common/lightning_module.html). 
 
-[Lightning](https://www.pytorchlightning.ai/) handles all the training process complexities, like training loop, device managing, etc. and saves user from a necessity to implement all this routine manually.
+[Lightning](https://lightning.ai/docs/pytorch/stable/) handles all the training process complexities, like training loop, device managing, etc. and saves user from a necessity to implement all this routine manually.
 Also Lightning's modularity is worth to be mentioned. 
 It improves separation of responsibilities, makes code more readable, robust and easy to write.
 All these features make Pytorch Lightning a perfect training backend for Quaterion.

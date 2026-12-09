@@ -2,7 +2,7 @@
 title: Configuration
 short_description: "Configure the Qdrant Private Cloud Helm chart for the Operator, networking, scheduling, ingress, and backup management."
 description: "Configure the Qdrant Private Cloud Helm chart with Operator settings, networking, scheduling, ingress, and backup management options for Kubernetes."
-weight: 10
+weight: 15
 ---
 
 # Private Cloud Configuration
@@ -11,7 +11,41 @@ The Qdrant Private Cloud Helm chart has several configuration options. These con
 
 Settings that differ per cluster are not set here. API keys, TLS and [audit logging](/documentation/private-cloud/qdrant-cluster-management/#audit-logging) (`spec.config.audit`) belong on the `QdrantCluster` resource; see [Managing a Cluster](/documentation/private-cloud/qdrant-cluster-management/) and the [Qdrant Private Cloud API Reference](/documentation/private-cloud/api-reference/#auditconfig). Audit logging has no Helm-level default and must be enabled on each cluster.
 
-The following YAML shows all Helm chart configuration options with their default values:
+## Settings by Topic
+
+Most installations change only a few values. These are the settings that most often matter, and where each one is explained. Paths are relative to the Helm values file.
+
+| Topic | Values | Details |
+|---|---|---|
+| Images, pull secrets, and a registry mirror | `operator.image`, `qdrant-cluster-manager.image`, `qdrant-cluster-exporter.image`, `operator.settings.features.clusterManagement.qdrant.image` | [Mirroring Images and Charts](/documentation/private-cloud/private-cloud-setup/#mirroring-images-and-charts) |
+| Namespaces the Operator watches | `operator.watch.onlyReleaseNamespace`, `operator.watch.namespaces` | [Scope of the Operator](/documentation/private-cloud/private-cloud-setup/#scope-of-the-operator) |
+| Storage classes and snapshot classes | `operator.settings.features.clusterManagement.storageClass`, `operator.settings.features.backupManagement.snapshots.volumeSnapshotClass` | [Configuring Private Cloud](/documentation/private-cloud/private-cloud-setup/#configuring-private-cloud) |
+| Volume expansion and disk scale-down | `operator.settings.features.clusterManagement.volumeExpansionMode`, `...diskScaleDown.enable` | [Settings That Affect Scaling](#settings-that-affect-scaling) |
+| Network policies | `operator.settings.features.clusterManagement.qdrant.networkPolicies` | [Network Policies](/documentation/private-cloud/security-exposure/#network-policies) |
+| Ingress provider | `operator.settings.features.clusterManagement.ingress` | [Ingress](/documentation/private-cloud/security-exposure/#ingress) |
+| Backups | `operator.settings.features.backupManagement` | [Backups](/documentation/private-cloud/backups/) |
+| Moving snapshots to object storage | `operator.settings.features.clusterManagement.snapshotMigration` | [Move Existing Snapshots](/documentation/private-cloud/qdrant-cluster-management/#move-existing-snapshots) |
+| Log levels and Prometheus scraping | `operator.settings.logLevel`, `qdrant-cluster-exporter.config.logLevel`, and the `serviceMonitor` values of both | [Logging & Monitoring](/documentation/private-cloud/logging-monitoring/) |
+| Shard rebalancing and the cluster manager | `operator.settings.features.clusterManagement.clusterManager`, `qdrant-cluster-manager` | [Automatic Shard Rebalancing](/documentation/private-cloud/qdrant-cluster-management/#automatic-shard-rebalancing) |
+
+The chart sets no `resources` for the Operator, the cluster manager, or the exporter. Set requests and limits for them yourself.
+
+## Settings That Affect Scaling
+
+Two operator settings change how cluster resources are scaled. See [Scaling a Cluster](/documentation/private-cloud/qdrant-cluster-management/#scaling-a-cluster).
+
+| Setting | Default | Effect |
+|---|---|---|
+| `operator.settings.features.clusterManagement.volumeExpansionMode` | `Online` | `Online` expands volumes without a restart. Set it to `Offline` if your storage provider needs a restart to resize a volume, as some Azure disks do. |
+| `operator.settings.features.clusterManagement.diskScaleDown.enable` | `false` | Lets the Operator reduce the disk size of a cluster by replacing its nodes. See [Scaling Down Disk Space](/documentation/private-cloud/qdrant-cluster-management/#scaling-down-disk-space). |
+
+## All Settings
+
+The following YAML shows all Helm chart configuration options with their default values. It has one block for each component that the chart installs.
+
+### Operator
+
+The `operator` block configures the Operator. Its `settings.features` section turns the Operator features on and off, and holds the defaults that it applies to every database cluster: `clusterManagement` for the databases, and `backupManagement` for snapshots and restores.
 
 ```yaml
 operator:
@@ -171,6 +205,10 @@ operator:
               # Only supported on Linux, must be enabled in your kernel.
               # See: <https://qdrant.tech/articles/io_uring/#and-what-about-qdrant>
               asyncScorer: false
+              # Async I/O mode, overrides asyncScorer. Available options: auto, disabled
+              # Supported from Qdrant v1.19.0. Clusters on Qdrant v1.20.0 or later default to auto when not set.
+              # Default is not set
+              #ioUring: auto
           # Qdrant DB log level
           # Available options: DEBUG | INFO | WARN | ERROR
           # Default is "INFO"
@@ -294,6 +332,43 @@ operator:
         # Available options: Online, Offline
         # Default is Online
         volumeExpansionMode: Online
+        # Disk scale-down shrinks storage by replacing a node with a smaller volume.
+        # Requires the cluster manager (enabled by default) and Qdrant v1.19.2 or later.
+        diskScaleDown:
+          # Whether the operator may start a disk scale-down when the desired storage is smaller than an existing database volume.
+          # Default is false.
+          enable: false
+        snapshotMigration:
+          # Whether or not snapshot migration is enabled. It also turns on the carry-over of a
+          # replaced peer's snapshots when either peer keeps them in object storage.
+          # Default is false.
+          enable: false
+          # How long to keep an old snapshot PVC after every snapshot on it is copied and verified.
+          # Default is no retention: the PVC is deleted as soon as the copy is verified.
+          #pvcRetention: 0s
+          # The migration Jobs run the operator's own image.
+          # The pull secret for it, in the namespace of the cluster.
+          # Default is the pull secret of the Qdrant image.
+          #imagePullSecretName:
+          # Whether the copy and carry-over Jobs serve the Go profiles at
+          # 127.0.0.1:6060/debug/pprof/.
+          # Reach them with kubectl port-forward to profile a slow copy.
+          # Default is false.
+          pprof: false
+          # Requests and limits of the copy and carry-over Jobs, merged one resource at a time
+          # over the defaults. Set a CPU limit where a ResourceQuota requires one, and keep the
+          # limit-to-request ratio within the namespace's LimitRange.
+          # Default: the copy Jobs request 100m CPU and 128Mi memory, the carry-over Jobs 50m and
+          # 64Mi, with no CPU limit. The memory limit is a quarter of a Qdrant node's memory,
+          # between 128Mi and 512Mi. An upload splits files into chunks of an eighth of the memory
+          # limit, so a configured limit also sets the chunk size.
+          #resources:
+          #  requests:
+          #    cpu: 100m
+          #    memory: 512Mi
+          #  limits:
+          #    cpu: "1"
+          #    memory: 1Gi
       # BackupManagementConfig contains the settings for backup management
       backupManagement:
         # Whether or not the backup features are enabled.
@@ -327,7 +402,13 @@ operator:
           enable:  true
           # MaxConcurrentReconciles is the maximum number of concurrent Reconciles which can be run. Defaults to 1.
           maxConcurrentReconciles: 1
+```
 
+### Cluster Manager
+
+The `qdrant-cluster-manager` block configures the cluster manager, which moves shards between nodes.
+
+```yaml
 qdrant-cluster-manager:
   replicaCount: 1
 
@@ -397,7 +478,13 @@ qdrant-cluster-manager:
   tolerations: []
 
   affinity: {}
+```
 
+### Cluster Exporter
+
+The `qdrant-cluster-exporter` block configures the exporter, which exposes metrics about your Qdrant clusters in Prometheus format.
+
+```yaml
 qdrant-cluster-exporter:
   image:
     repository: registry.cloud.qdrant.io/qdrant/qdrant-cluster-exporter

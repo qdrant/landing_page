@@ -20,6 +20,8 @@ This means concurrent updates on one point can result in an inconsistent state. 
 
 In some cases, it is necessary to ensure additional guarantees during possible hardware instabilities, mass concurrent updates of same documents, etc.
 
+These options are part of the Qdrant API, so they work the same on Qdrant Cloud clusters. On Qdrant Cloud, you can also set the default `write_consistency_factor` for new collections in the cluster's [Collection Defaults](/documentation/cloud/configure-cluster/#collection-defaults).
+
 Qdrant provides a few options to control consistency guarantees:
 
 - `write_consistency_factor` - defines the number of replicas that must acknowledge a write operation before responding to the client. Increasing this value will make write operations tolerant to network partitions in the cluster, but will require a higher number of replicas to be active to perform write operations.
@@ -37,9 +39,14 @@ This value can range from 1 to the number of replicas you have for each shard.
 
 {{< code-snippet path="/documentation/headless/snippets/create-collection/with-write-consistency-factor/" >}}
 
-Write operations will fail if the number of active replicas is less than the
-`write_consistency_factor`. In this case, the client is expected to send the
-operation again to ensure a consistent state is reached.
+Write operations will fail if fewer than `write_consistency_factor` replicas
+acknowledge them. In this case, send the operation again to ensure a 
+consistent state is reached.
+
+Replicas that are already marked as dead don't receive writes and aren't
+counted. Writes can then succeed on fewer replicas than the
+`write_consistency_factor`. Dead replicas are recovered before they serve
+requests again.
 
 Setting the `write_consistency_factor` to a lower value may allow accepting
 writes even if there are unresponsive nodes. Unresponsive nodes are marked as
@@ -84,9 +91,7 @@ A read with `consistency=majority` returns the value most replicas hold.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/with-consistency-majority/" >}}
 
-### Read Affinity
-
-*Available as of v1.19.0*
+### Read Affinity {version="1.19.0"}
 
 Read `consistency` resolves inconsistencies by querying multiple replicas and comparing their results, at the cost of extra load. When you only need repeated reads to stay stable for a given client, read affinity is a lighter-weight alternative.
 

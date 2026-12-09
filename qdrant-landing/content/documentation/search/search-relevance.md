@@ -12,9 +12,7 @@ aliases:
 
 By default, Qdrant ranks search results based on vector similarity scores. However, you may wish to consider additional factors when ranking results. Qdrant offers several tools to help you accomplish this.
 
-## Score Boosting
-
-_Available as of v1.14.0_
+## Score Boosting {version="1.14.0"}
 
 When introducing vector search to specific applications, sometimes business logic needs to be considered for ranking the final list of results.
 
@@ -51,20 +49,26 @@ There are multiple expressions available. Check the [API docs for specific detai
 - **condition** - A filtering condition. If the condition is met, it becomes `1.0`, otherwise `0.0`.
 - **mult** - Multiply an array of expressions.
 - **sum** - Sum an array of expressions.
+- **max** - Largest of an array of expressions. Available as of v1.19.1. [See more](#max-and-min).
+- **min** - Smallest of an array of expressions. Available as of v1.19.1. [See more](#max-and-min).
 - **div** - Divide an expression by another expression.
 - **abs** - Absolute value of an expression.
 - **pow** - Raise an expression to the power of another expression.
 - **sqrt** - Square root of an expression.
 - **log10** - Base 10 logarithm of an expression.
 - **ln** - Natural logarithm of an expression.
+- **acosh** - Inverse hyperbolic cosine of an expression. The input must be 1 or greater. Available as of v1.19.1. [See more](#hyperbolic-distance).
 - **exp** - Exponential function of an expression (`e^x`).
 - **geo distance** - Haversine distance between two geographic points. Values need to be `{ "lat": 0.0, "lon": 0.0 }` objects.
 - **decay** - Apply a decay function to an expression, which clamps the output between 0 and 1. Available decay functions are **linear**, **exponential**, and **gaussian**. [See more](#decay-functions).
 - **datetime** - Parse a datetime string (see formats [here](/documentation/manage-data/payload/#datetime)), and use it as a POSIX timestamp in seconds.
 - **datetime key** - Specify that a payload key contains a datetime string to be parsed into POSIX seconds.
 
-It is possible to define a default for when the variable (either from payload or prefetch score) is not found. This is given in the form of a mapping from variable to value.
-If there is no variable and no defined default, a default value of `0.0` is used.
+It is possible to define a default for when a variable (either from payload or prefetch score) is not found. This is given in the form of a mapping from variable to value.
+If no default is defined, the two kinds of variable behave differently:
+
+- A prefetch score that is missing for a point, for example because the point is not in the results of that prefetch, falls back to `0.0`.
+- A payload field that is missing for a point returns an error, so define a default for every payload field that some points might not have.
 
 <aside role="status">
 
@@ -72,12 +76,63 @@ If there is no variable and no defined default, a default value of `0.0` is used
 
 - Formula queries can only be used as a rescoring step.
 - Formula results are always sorted in descending order (bigger is better). **For Euclidean scores, make sure to negate them** to sort closest to farthest.
-- If a score or variable is not available and there is no default value, it will return an error.
+- If a payload field is not available for a point and there is no default value, the query returns an error.
 - If a value is not a number (or the expected type), it will return an error.
 - To leverage payload indices, single-value arrays are considered the same as the inner value. For example, `[0.2]` is the same as `0.2`, but `[0.2, 0.7]` will be interpreted as `[0.2, 0.7]`
 - Multiplication and division are lazily evaluated, meaning that if a 0 is encountered, the rest of the operations don't execute (for example, `0.0 * condition` won't check the condition).
 - Payload variables used within the formula also benefit from having payload indices. Please try to always have a payload index set up for the variables used in the formula for better performance.
 </aside>
+
+A payload key can also serve as the whole score. For example, `{"mult": [-1, "price"]}` ranks the cheapest candidates first, because formula results sort in descending order. This works on a field with or without a payload index, although an index is faster. To sort by a payload field with `order_by` instead, see [Sort Results by a Payload Field](/documentation/search/hybrid-queries/#sort-results-by-a-payload-field).
+
+### Max and Min {version="1.19.1"}
+
+`max` and `min` take an array of expressions and return the largest or the smallest value. An empty array returns an error.
+
+Use `max` to search across several fields and keep each point's best score. Run one prefetch per field. In this example, `$score[0]` and `$score[1]` refer to the scores from the first and second prefetch. It runs a [BM25 text query](/documentation/search/text-search/full-text-search/) against the `title` and `body` payload fields, and multiplies the title score by 3 to boost title matches:
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/score-boost-best-of-variants/" >}}
+
+Use `min` to limit how much a boost affects the ranking. This example adds a popularity boost of at most `2.0` to the score:
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/score-boost-capped-popularity/" >}}
+
+Combine `max` and `min` to keep a value (`x`) within a range: `max(lo, min(hi, x))`. This example clamps the payload value `rating` between 0 and 1:
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/score-boost-clamp/" >}}
+
+#### Points Missing from a Prefetch
+
+If a point is missing from a prefetch's results, its score for that prefetch is `0.0`. This can affect the result of `max` or `min`:
+
+- With `max`, the missing score wins over negative scores, such as negative dot product scores or negated Euclidean or Manhattan distances.
+- With `min`, the missing score wins over positive scores, including positive cosine scores.
+
+Set a default for the missing prefetch score to keep it from winning the comparison. Use a value below the expected score range for `max`, such as `-1e30`, or above it for `min`, such as `1e30`.
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/score-boost-max-defaults/" >}}
+
+<aside role="status">
+
+Place `defaults` alongside `formula`, and include the `$` in each score key. Qdrant silently ignores `defaults` inside formula or a key without the `$`.
+
+</aside>
+
+### Hyperbolic Distance {version="1.19.1"}
+
+The `acosh` expression returns the inverse hyperbolic cosine of a single expression, like `sqrt`, `ln`, and `exp`. Use it to rescore hyperbolic embeddings, which place hierarchical data in the Poincaré ball or on the Lorentz hyperboloid, by their exact geodesic distance.
+
+The input must be at least 1, and `acosh(1)` returns `0`. A smaller input returns a non-finite number error. Qdrant doesn't clamp values that are only slightly below 1. If rounding could push the input below 1, add a small epsilon.
+
+The formula you need depends on how you ingest and query the vectors. This example uses the Lorentz model with a curvature of 1:
+
+1. Create the collection with the `Dot` distance metric.
+2. Store the points as Lorentz-model vectors.
+3. Query with a vector of the same kind, but flip the sign of its first element.
+
+The dot product, which is the `$score`, is then the Lorentzian inner product of the query and the point, and the geodesic distance is `acosh(-$score)`. Formula results are sorted in descending order, so the example negates the distance to rank the closest points first:
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/score-boost-hyperbolic-distance/" >}}
 
 ### Decay Functions
 
@@ -136,9 +191,7 @@ That's how it will look for an application where, after 1 day, results start bei
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/score-boost-time/" >}}
 
-## Maximal Marginal Relevance (MMR)
-
-_Available as of v1.15.0_
+## Maximal Marginal Relevance (MMR) {version="1.15.0"}
 
 [Maximal Marginal Relevance (MMR)](https://www.cs.cmu.edu/~jgc/publication/The_Use_MMR_Diversity_Based_LTMIR_1998.pdf) is an algorithm to improve the diversity of the results. It excels when the dataset has many redundant or very similar points for a query.
 
@@ -158,9 +211,7 @@ This is implemented in Qdrant as a parameter of a nearest neighbors query. You d
 
 **Caveat:** Since MMR ranks one point at a time, the scores produced by MMR in Qdrant refer to the similarity to the query vector. This means that the response will not be ordered by score, but rather by the order of selection of MMR.
 
-## Relevance Feedback
-
-*Available as of 1.17*
+## Relevance Feedback {version="1.17"}
 
 Relevance feedback distills signals from current search results into the next retrieval iteration to surface more relevant documents.
 
@@ -206,7 +257,7 @@ Internally, Qdrant combines the feedback list into pairs, based on the relevance
 
 The `a`, `b`, and `c` parameters of the [`naive` strategy](#naive-strategy) need to be customized for each triplet of retriever, feedback model, and collection. To get these 3 weights adapted to your setup, use [our open source Python package](https://pypi.org/project/qdrant-relevance-feedback/).
 
-<aside role="alert">When using point IDs for <code>target</code> or <code>example</code>, these points are excluded from the search results. To include them, convert them to raw vectors first and use the raw vectors in the query.</aside>
+<aside role="status">When using point IDs for <code>target</code> or <code>example</code>, these points are excluded from the search results. To include them, convert them to raw vectors first and use the raw vectors in the query.</aside>
 
 For a hands-on tutorial on determining the parameters, using them with the Relevance Feedback Query, and evaluating the results, check out [Relevance Feedback in Qdrant](/documentation/tutorials-search-engineering/using-relevance-feedback/).
 

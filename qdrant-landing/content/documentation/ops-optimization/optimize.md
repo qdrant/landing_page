@@ -11,7 +11,9 @@ aliases:
 
 # Optimizing Qdrant Performance: Three Scenarios
 
-Different use cases require different balances between memory usage, search speed, and precision. Qdrant is designed to be flexible and customizable so you can tune it to your specific needs. 
+Different use cases require different balances between memory usage, search speed, and precision. Qdrant is designed to be flexible and customizable so you can tune it to your specific needs.
+
+The collection settings in this guide, such as quantization, the `memory` parameter, and HNSW options, are set per collection through the API; they work the same on every deployment type. For the node-level settings that Qdrant Cloud exposes, refer to [Configure Qdrant Cloud Clusters](/documentation/cloud/configure-cluster/#advanced-optimizations). To change CPU, memory, or disk, refer to [Scaling Qdrant Cloud Clusters](/documentation/cloud/cluster-scaling/).
 
 This guide will walk you three main optimization strategies:
 
@@ -42,7 +44,7 @@ To configure in-memory quantization, with on-disk original vectors, you need to 
 
 {{< code-snippet path="/documentation/headless/snippets/create-collection/turbo-quantization-in-ram/" >}}
 
-**Note**: These examples use the `turbo4` datatype. `turbo4` stores each vector dimension as a 4-bit value instead of the full 32-bit value, which improves storage efficiency but can reduce recall and search quality. Weigh these trade-offs before you use `turbo4` in your vector search setup.
+**Note**: These examples use the `turbo4` datatype. `turbo4` stores each vector dimension as a 4-bit value instead of the full 32-bit value, which improves storage efficiency but can reduce recall and search quality. Weigh these trade-offs before you use `turbo4` in your vector search setup. For higher recall at twice the size, use [`turbo8`](/documentation/manage-data/vectors/#turbo8) instead.
 
 ### Disable Rescoring for Faster Search (optional)
 
@@ -75,18 +77,19 @@ Increase the `ef` and `m` parameters of the HNSW index to improve precision, eve
 **Note:** The speed of this setup depends on the disk’s IOPS (Input/Output Operations Per Second).</br>
 You can use [fio](https://gist.github.com/superboum/aaa45d305700a7873a8ebbab1abddf2b) to measure disk IOPS.
 
-### Inline Storage in HNSW Index
-
-*Available as of v1.16.0*
+### Inline Storage in HNSW Index {version="1.16.0"}
 
 <aside role="alert">
 Inline storage can increase the HNSW index size significantly. Only use it when the HNSW index is in the <a href="/documentation/ops-configuration/memory-tiers/"><code>cold</code> memory tier</a>. To keep the index size to roughly 3–6 times the original float32 vectors, apply a quantization method <a href="/documentation/manage-data/quantization/#how-to-choose-the-right-quantization-method">that compresses to at most 4 bits per dimension</a>, such as TurboQuant.
 </aside>
 
 When vectors and the HNSW index are in the `cold` memory tier, you can improve search performance by enabling the `inline_storage` option in the `hnsw_config`.
-With inline storage, Qdrant stores copies of vectors directly within the HNSW index file.
+With inline storage, Qdrant stores vectors directly within the HNSW index file.
 It makes searches faster by reducing the number of IO operations, at the cost of increased storage usage.
-To enable inline storage, quantization must be enabled.
+As of v1.20.0, the HNSW index file holds the only copy of the original vectors.
+Refer to [Inline Storage](/documentation/ops-configuration/memory-tiers/#inline-storage) in the memory tiers documentation.
+Inline storage requires quantization and doesn't support multivectors.
+Otherwise, Qdrant ignores the option and reports a warning in the log and in the collection info.
 
 {{< code-snippet path="/documentation/headless/snippets/create-collection/with-inline-storage/" >}}
 

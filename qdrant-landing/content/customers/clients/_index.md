@@ -385,6 +385,18 @@ clients:
     logo:
       src: /img/customers-case-studies-logo/mixpeek.svg
       alt: Mixpeek logo
+  - id: moonsift
+    name: Moonsift
+    industry: E-commerce
+    product: Qdrant Cloud
+    company_size: 1-50
+    location: Europe
+    use_cases: ["Multimodal search", "Semantic search", "Recommendations"]
+    title: "How Moonsift Shipped AI Shopping Search Over a Catalog It Rewrites Every Day"
+    blog_path: /blog/case-study-moonsift
+    logo:
+      src: /img/customers-case-studies-logo/moonsift.svg
+      alt: Moonsift logo
   - id: my-askai
     name: My AskAI
     industry: Customer support
@@ -469,6 +481,18 @@ clients:
     logo:
       src: /img/customers-case-studies-logo/pienso.svg
       alt: Pienso logo
+  - id: poliscope
+    name: Poliscope
+    industry: GovTech
+    product: Self-managed
+    company_size: 1-50
+    location: Europe
+    use_cases: ["Semantic search", "Hybrid search", "RAG"]
+    title: "How Poliscope Made All of Germany's Local Politics Searchable on One Server with Qdrant"
+    blog_path: /blog/case-study-poliscope
+    logo:
+      src: /img/customers-case-studies-logo/poliscope.svg
+      alt: Poliscope logo
   - id: portfolio-mind
     name: PortfolioMind
     industry: Financial services

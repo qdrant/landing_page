@@ -26,11 +26,11 @@ Creating an index requires additional computational resources and memory, so cho
 
 The following field types support payload indexing:
 
-* `keyword` - for [keyword](/documentation/manage-data/payload/#keyword) payload, affects [Match](/documentation/search/filtering/#match) filtering conditions. Can optionally enable [prefix matching](#keyword-index).
+* `keyword` - for [keyword](/documentation/manage-data/payload/#keyword) payload, affects [Match](/documentation/search/filtering/#match) and [Substring Match](/documentation/search/filtering/#substring-match) filtering conditions. Can optionally enable [prefix matching](#prefix-matching-in-keyword-indices).
 * `integer` - for [integer](/documentation/manage-data/payload/#integer) payload, affects [Match](/documentation/search/filtering/#match) and [Range](/documentation/search/filtering/#range) filtering conditions.
 * `float` - for [float](/documentation/manage-data/payload/#float) payload, affects [Range](/documentation/search/filtering/#range) filtering conditions.
 * `bool` - for [bool](/documentation/manage-data/payload/#bool) payload, affects [Match](/documentation/search/filtering/#match) filtering conditions (available as of v1.4.0).
-* `geo` - for [geo](/documentation/manage-data/payload/#geo) payload, affects [Geo Bounding Box](/documentation/search/filtering/#geo-bounding-box) and [Geo Radius](/documentation/search/filtering/#geo-radius) filtering conditions.
+* `geo` - for [geo](/documentation/manage-data/payload/#geo) payload, affects [Geo Bounding Box](/documentation/search/geo-search/#bounding-box), [Geo Radius](/documentation/search/geo-search/#radius), and [Geo Polygon](/documentation/search/geo-search/#polygon) filtering conditions.
 * `datetime` - for [datetime](/documentation/manage-data/payload/#datetime) payload, affects [Range](/documentation/search/filtering/#range) filtering conditions (available as of v1.8.0).
 * `text` - a special kind of index, available for [keyword](/documentation/manage-data/payload/#keyword) / string payloads, affects [Full Text search](/documentation/search/filtering/#full-text-match) filtering conditions. Read more about [text index configuration](#full-text-index)
 * `uuid` - a special type of index, similar to `keyword`, but optimized for [UUID values](/documentation/manage-data/payload/#uuid).
@@ -69,9 +69,7 @@ For more information, refer to [Disable Retrieving via Non Indexed Payload](/doc
 
 Beyond selecting the field type, you can set parameters on a payload index to fine-tune how it is stored and which filtering conditions it can serve. The available parameters depend on the field type, and are described in the subsections below.
 
-#### Using `lookup` and `range` in Integer Indices
-
-*Available as of v1.8.0*
+#### Using `lookup` and `range` in Integer Indices {version="1.8.0"}
 
 The parameterized variant of the `integer` index allows you to fine-tune indexing and search performance.
 
@@ -106,11 +104,9 @@ supports only range filters:
 
 {{< code-snippet path="/documentation/headless/snippets/create-payload-index/integer-with-params/" >}}
 
-#### Prefix Matching in Keyword Indices
+#### Prefix Matching in Keyword Indices {version="1.19.0"}
 
-*Available as of v1.19.0*
-
-By default, a `keyword` index only supports exact matching. Set the `prefix` flag to `true` to additionally enable prefix matching, so that you can filter for keyword values that start with a given string using the [Prefix Match](/documentation/search/filtering/#prefix-match) condition.
+By default, a `keyword` index only supports exact matching. Set the `prefix` flag to `true` to additionally enable prefix matching, so that you can filter for keyword values that start with a given string using the [Prefix Match](/documentation/search/filtering/#prefix-match) condition. The `prefix` flag also speeds up [Substring Match](/documentation/search/filtering/#substring-match) conditions.
 
 This is useful for prefix filtering over identifier-like values such as URLs, paths, or SKUs, and for building filter-value autocompletion (for example, combining a facet request with a prefix filter on the same field). A `text` index is not a good fit for these cases: tokenization breaks identifiers apart, and a `text` schema loses exact keyword matching.
 
@@ -128,9 +124,7 @@ The `prefix` flag can be enabled on a new index. Enabling it on an existing keyw
 
 When [strict mode](/documentation/ops-configuration/administration/#strict-mode) is enabled with `unindexed_filtering_retrieve` or `unindexed_filtering_update` set to `false`, a prefix condition on a field that does not have a prefix-enabled keyword index is rejected.
 
-#### On-Disk Payload Index
-
-*Available as of v1.11.0*
+#### On-Disk Payload Index {version="1.11.0"}
 
 Payload indexes are always persisted to disk. By default, they are also loaded into the `pinned` [memory tier](/documentation/ops-configuration/memory-tiers/). This keeps the index on the heap, so payload values can be accessed during search without extra disk I/O.
 
@@ -144,9 +138,7 @@ To configure a payload index's memory tier, use the `memory` parameter:
 
 {{< code-snippet path="/documentation/headless/snippets/create-payload-index/keyword-on-disk/" >}}
 
-#### Tenant Index
-
-*Available as of v1.11.0*
+#### Tenant Index {version="1.11.0"}
 
 Many vector search use-cases require multitenancy. In a multi-tenant scenario the collection is expected to contain multiple subsets of data, where each subset belongs to a different tenant.
 
@@ -171,9 +163,7 @@ Tenant optimization is supported for the following datatypes:
 * `keyword`
 * `uuid`
 
-#### Principal Index
-
-*Available as of v1.11.0*
+#### Principal Index {version="1.11.0"}
 
 Similar to the tenant index, the principal index is used to optimize storage for faster search, assuming that the search request is primarily filtered by the principal field.
 
@@ -187,21 +177,67 @@ Principal optimization is supported for following types:
 * `float`
 * `datetime`
 
+#### Per-Element Index for Arrays of Objects {version="1.20.0"}
+
+Payloads often contain arrays of objects. For example, an e-commerce platform might store each product with several offers, each with its own shop and price. A [nested object filter](/documentation/search/filtering/#nested-object-filter) finds points where a single element matches all conditions, such as an offer from a specific shop below a certain price.
+
+Regular payload indexes can't answer these filters on their own. An index on `offers[].shop` maps each shop to the points that have it in any of their offers, and an index on `offers[].price` does the same for prices. Because neither index records which offer a value belongs to, together they can only narrow down the candidates. Qdrant then has to read the payload of each remaining candidate to check the conditions per offer, which is slow when many candidates remain.
+
+Per-element indexes solve this by indexing each array element separately, so they record which offer each value belongs to. When every condition in a nested filter uses a field with a per-element index on the same array, Qdrant answers the filter from the indexes alone, without reading any payloads. See [Nested Object Filter](/documentation/search/filtering/#nested-object-filter) for the conditions that can be answered from per-element indexes.
+
+To create a per-element index, set the `nested` parameter to the key of the array. The parameter uses the same key as the nested filter, and `offers` and `offers[]` are both accepted. Every index type supports it:
+
+{{< code-snippet path="/documentation/headless/snippets/create-payload-index/per-element-nested/" >}}
+
+Per-element indexes have the following constraints:
+
+* The field must be inside the elements of the array, such as `offers[].price` for the array `offers`.
+* Only one array level is supported. `nested` can't point to an array inside another array, such as `a[].b[]`.
+* A per-element index can't also be a [tenant index](#tenant-index) or a [principal index](#principal-index).
+* Changing `nested` on an existing index rebuilds the index.
+
+##### Differences from Regular Indexes
+
+Outside nested filters, a per-element index answers most queries like a regular index of the field. Two kinds of conditions behave differently, because a per-element index evaluates them per element, for every query on the field.
+
+An [`is_empty`](/documentation/search/filtering/#is-empty) condition matches a point if any of its elements lacks the field, and never matches a point without elements. With a regular index, it matches a point only if none of its elements has the field.
+
+A per-element [full-text index](#full-text-index) treats each element as a separate document. This is useful when elements are independent texts, such as reviews or passages of a long document.
+
+A full-text condition matches a point only if a single element matches it. For example, `match: { text: "red shoes" }` doesn't match a point with "red" in one element and "shoes" in another.
+
+With BM25 scoring enabled, each element is scored separately, and a point gets the score of its best-matching element. Corpus statistics count each element as a separate document, so the average document length is the average length of an element.
+
 ## Full-Text Index
 
-Qdrant supports [full-text filtering](/documentation/search/text-search/text-filtering/#full-text-filtering) on string payload fields, enabling word- and phrase-level matches.
+A full-text index makes the words in string payload fields searchable. You can use it to:
 
-For efficient full-text filtering, first create a full-text index on the fields you want to filter on. The index configuration controls how text is processed before matching: how it's tokenized (split into searchable _tokens_), whether matching is case-insensitive, and whether stemming or stopwords are applied.
+- [Filter](/documentation/search/text-search/text-filtering/#full-text-filtering) points on the words and phrases their text contains. See [Full Text Match](/documentation/search/filtering/#full-text-match) for examples.
+- [Rank](#bm25-scoring) points by the relevance of their text to a query, using BM25.
 
-See [Full Text match](/documentation/search/filtering/#full-text-match) for examples of filtering with a full-text index.
+The index configuration controls how text is processed: how it's tokenized (split into searchable _tokens_), whether matching is case-insensitive, and whether stemming or stopwords are applied.
 
 To create a full-text index for a field, create a payload index of type `text`. For example:
 
 {{< code-snippet path="/documentation/headless/snippets/create-payload-index/simple-full-text/" >}}
 
-<aside role="status">
-A full-text index does not affect BM25 queries. To configure text processing for BM25, see <a href="/documentation/search/text-search/full-text-search/#bm25-text-processing">BM25 Text Processing</a>.
-</aside>
+Every full-text index supports filtering on words. Filtering on phrases requires [phrase matching](#phrase-matching), and ranking with BM25 requires [BM25 scoring](#bm25-scoring). The two are independent, so you can enable either or both.
+
+### BM25 Scoring {version="1.20.0"}
+
+With scoring enabled, a full-text index can rank points by how relevant their text is to a query, using the [BM25](/documentation/search/text-search/full-text-search/#bm25) ranking function. To enable scoring, set the `scoring` type to `bm25` when you create the index:
+
+{{< code-snippet path="/documentation/headless/snippets/create-payload-index/scoring-full-text/" >}}
+
+With the REST API and some clients, you can set `scoring` to `true` as a shorthand for the `bm25` scoring type:
+
+{{< code-snippet path="/documentation/headless/snippets/create-payload-index/scoring-full-text-shorthand/" >}}
+
+The index's text processing settings, such as the [tokenizer](#tokenizers), [lowercasing](#lowercasing), [stemming](#stemmer), and [stopwords](#stopwords), apply to both the indexed text and the text of BM25 queries on the field. The BM25 parameters `k` and `b` are set per query, not on the index.
+
+When scoring is enabled, the index records the length of each document and how often each term appears in it, so Qdrant computes BM25 statistics, such as the average document length, from your data. As a result, a full-text index with scoring uses more memory and disk space than one without.
+
+To enable scoring on an existing full-text index, create the index again with `scoring` set. To disable it, create the index again without `scoring`. Qdrant then rebuilds the index from the stored payload, so you don't need to upload your data again. On large collections, rebuilding the index can take a while.
 
 ### Tokenizers
 
@@ -209,12 +245,49 @@ Tokenizers are algorithms used to split text into smaller units called tokens, w
 In the context of Qdrant, tokenizers determine how string payloads are broken down for efficient filtering.
 The choice of tokenizer affects how queries match the indexed text, supporting different languages, word boundaries, and search behaviours such as prefix or phrase matching.
 
-Available tokenizers are:
+#### Word
 
-* `word` (default) - splits the string into words, separated by spaces, punctuation marks, and special characters.
-* `whitespace` - splits the string into words, separated by spaces.
-* `prefix` - splits the string into words, separated by spaces, punctuation marks, and special characters, and then creates a prefix index for each word. For example: `hello` will be indexed as `h`, `he`, `hel`, `hell`, `hello`.
-* `multilingual` - a special type of tokenizer based on multiple packages like [charabia](https://github.com/meilisearch/charabia) and [vaporetto](https://github.com/daac-tools/vaporetto) to deliver fast and accurate tokenization for a large variety of languages. It allows proper tokenization for multiple languages, including those with non-Latin alphabets and non-space delimiters. See the [charabia documentation](https://github.com/meilisearch/charabia) for a full list of supported languages and normalization options. Note: For the Japanese language, Qdrant relies on the `vaporetto` project, which has much less overhead compared to `charabia`, while maintaining comparable performance.
+The `word` tokenizer is the default. It splits the string into words, separated by spaces, punctuation marks, and special characters.
+
+#### Whitespace
+
+The `whitespace` tokenizer splits the string on whitespace, such as spaces, tabs, and newlines. Punctuation and special characters stay part of the tokens. For example, `hello, world!` is tokenized as `hello,` and `world!`.
+
+#### Prefix
+
+The `prefix` tokenizer splits the string into words, separated by spaces, punctuation marks, and special characters, and then creates a prefix index for each word. For example, `hello` is indexed as `h`, `he`, `hel`, `hell`, and `hello`.
+
+#### Multilingual
+
+The `multilingual` tokenizer is based on multiple packages like [charabia](https://github.com/meilisearch/charabia) and [vaporetto](https://github.com/daac-tools/vaporetto) to deliver fast and accurate tokenization for a large variety of languages. It allows proper tokenization for multiple languages, including those with non-Latin alphabets and non-space delimiters.
+
+See the [charabia documentation](https://github.com/meilisearch/charabia) for a full list of supported languages and normalization options. For the Japanese language, Qdrant relies on the `vaporetto` project, which has much less overhead compared to `charabia`, while maintaining comparable performance.
+
+#### Code {version="1.20.0"}
+
+The `code` tokenizer is designed for source code. It splits identifiers into their parts, so a name matches regardless of its naming convention. For example, filtering on `getUserName`, `get_user_name`, or `user name` finds text that contains any of these spellings.
+
+The `code` tokenizer splits text as follows:
+
+* First, the text is split into identifiers on any character that isn't a letter, digit, or underscore. For example, `config.max_size` becomes `config` and `max_size`.
+* Identifiers are then split on underscores and case changes, including acronyms. For example, `get_user_name` and `getUserName` both become `get`, `user`, and `name`, and `XMLHttpRequest` becomes `xml`, `http`, and `request`.
+* Digits stay with their letters, so `utf8`, `k8s`, and `sha256` are not split. A word that starts with a digit is a number and is not split. Its underscores are removed, so `1_000_000` becomes `1000000`.
+
+When indexing text, the tokenizer also adds each camelCase word as a single token. For example, `HashMap::new` is indexed as `hash`, `map`, `new`, and `hashmap`. This lets a lowercase query like `hashmap` or `getusername` find `HashMap` or `getUserName`. Only camelCase words are joined, because snake_case words like `get_user_name` are usually typed with their underscores. Joined tokens are not added when [lowercasing](#lowercasing) is disabled.
+
+With [phrase matching](#phrase-matching), a joined token only matches a phrase that consists of that token alone. For example, the phrase `hashmap new` doesn't match `HashMap::new`, but `hash map new` does.
+
+##### Try the Code Tokenizer
+
+Enter a query to see which code snippets a text or phrase match finds with the `code` tokenizer. You can also edit the snippets.
+
+{{< island
+    path="content/documentation/headless/text-filtering/code-tokenizer"
+    width="90%" ratio="7 / 6"
+    title="The `code` tokenizer with lowercasing on and no other text processing."
+>}}
+![The text query "get user name" is tokenized as get, user, and name. It matches 3 of 7 snippets: getUserName(id), get_user_name(id), and GET_USER_NAME, which all have the tokens get, user, and name. getUserName(id) also has the joined token getusername. The other snippets don't match: xhr = new XMLHttpRequest(), let map = HashMap::new();, MAX_BUFFER_SIZE = 1_000_000, and sha256(utf8Bytes).](/docs/code-tokenizer.svg)
+{{< /island >}}
 
 ### Lowercasing
 
@@ -224,9 +297,7 @@ Lowercasing is enabled by default. To use case-sensitive full-text search, confi
 
 {{< code-snippet path="/documentation/headless/snippets/create-payload-index/lowercase-full-text/" >}}
 
-### ASCII Folding
-
-*Available as of v1.16.0*
+### ASCII Folding {version="1.16.0"}
 
 When enabled, ASCII folding converts Unicode characters into their corresponding ASCII equivalents, for example, by removing diacritics. For instance, the character `ã` is changed into `a`, `ç` becomes `c`, and `é` is converted to `e`.
 
@@ -337,9 +408,7 @@ You can find more information on this approach in our [article](/articles/filter
 
 <aside role="status">For the HNSW graph to be optimized for filtered search, it's highly recommended to create all payload indices immediately after collection creation, before ingesting data. Extra edges for the HNSW graph can only be generated after payload index creation.</aside>
 
-### The ACORN Search Algorithm
-
-*Available as of v1.16.0*
+### The ACORN Search Algorithm {version="1.16.0"}
 
 In some cases, the additional edges built for Qdrant's filterable HNSW may not be sufficient.
 These extra edges are added for each payload index separately, but not for every possible combination of payload indices.
@@ -348,9 +417,7 @@ The same can happen when there are a large number of soft-deleted points in the 
 In such cases, use the [ACORN Search Algorithm](/documentation/search/search/#acorn-search-algorithm).
 When using ACORN, during graph traversal, it explores not just direct neighbors (first hop), but also neighbors of neighbors (second hop) when direct neighbors are filtered out. This improves search accuracy at the cost of performance.
 
-### Disable the Creation of Extra Edges for Payload Fields
-
-*Available as of v1.17.0*
+### Disable the Creation of Extra Edges for Payload Fields {version="1.17.0"}
 
 Not all payload indices may be intended for use with dense vector search. For example, when a collection contains both dense and sparse vectors, some payload fields may only be used to filter sparse vector searches. Since sparse vector search does not use the HNSW index, it is unnecessary to build extra edges in the HNSW graph for these fields. Creating extra edges adds indexing latency and increases the size of the HNSW graph, which consumes memory as well as disk space, so you may want to disable it for fields that do not require it. 
 
@@ -364,7 +431,7 @@ You can disable the creation of extra edges for an indexed payload field by sett
 Rebuilding the HNSW index is resource-intensive and can take a long time. Avoid it when possible.
 </aside>
 
-There may be cases when you need to rebuild the HNSW index, for example, when you create a new payload index and want to take advantage of filter-aware edges in the HNSW graph. To rebuild an HNSW index, make a small change to its HNSW configuration, for example by bumping `ef_construct` by `1`. This forces the optimizer to re-index all segments.
+There may be cases when you need to rebuild the HNSW index, for example, when you create a new payload index and want to take advantage of filter-aware edges in the HNSW graph. To rebuild an HNSW index, make a small change to its HNSW configuration, for example by bumping `ef_construct` by `1`. This forces the [optimizer](/documentation/ops-optimization/optimizer/#config-mismatch-optimizer) to re-index all segments.
 
 First, retrieve the current value of `ef_construct`:
 
@@ -376,9 +443,7 @@ Next, update the collection with the value of `ef_construct` incremented by `1`:
 
 Don’t immediately revert the value of `ef_construct` to its original value. Keep it set to the new value.
 
-## Sparse Vector Index
-
-*Available as of v1.7.0*
+## Sparse Vector Index {version="1.7.0"}
 
 Sparse vectors in Qdrant are indexed with a special data structure, which is optimized for vectors that have a high proportion of zeroes. In some ways, this indexing method is similar to the inverted index, which is used in text search engines.
 
@@ -407,9 +472,7 @@ Unlike a dense vector index, a sparse vector index does not require a predefined
 
 **Note:** A sparse vector index only supports dot-product similarity searches. It does not support other distance metrics.
 
-### IDF Modifier
-
-*Available as of v1.10.0*
+### IDF Modifier {version="1.10.0"}
 
 For many search algorithms, it is important to consider how often an item occurs in a collection.
 Intuitively speaking, the less frequently an item appears in a collection, the more important it is in a search.
@@ -434,4 +497,4 @@ Where:
 - `N` is the total number of documents in the shard.
 - `n` is the number of documents containing non-zero values for the given vector element.
 
-By default, `N` and `n` are computed across the entire shard. To scope these statistics to a subset of points instead (for example, per tenant when using multi-tenancy), use the `idf` search parameter. See [Per-Tenant IDF Statistics](/documentation/manage-data/multitenancy/#per-tenant-idf-statistics).
+By default, `N` and `n` are computed across the entire shard. To scope these statistics to a subset of points instead (for example, per tenant when using multi-tenancy), use the `idf` search parameter. See [Per-Tenant Scoring Statistics](/documentation/manage-data/multitenancy/#per-tenant-scoring-statistics).

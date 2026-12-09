@@ -5,9 +5,9 @@ description: "Use the Slow Request Log REST endpoint to find which queries are r
 weight: 9
 ---
 
-# Slow Request Log
+# Slow Request Log {version="1.16.0"}
 
-*Available as of v1.16.0 (beta). Behavior may change in future releases.*
+*This feature is in beta. Behavior may change in future releases.*
 
 The slow request log records the slowest unique operations on a node since startup. Use it to identify which queries are responsible for high latency.
 
@@ -18,6 +18,8 @@ The log is in-memory only and it resets when the server restarts. The only way t
 The log is per-node. Each node tracks operations on its own local shards. Querying the log on one node returns only that node's data. To get a complete picture of slow requests across a cluster, query each node separately and aggregate the results.
 
 The Slow Request Log is enabled by default and cannot be disabled.
+
+On Qdrant Cloud, accessing the log requires a [Database API key](/documentation/cloud/authentication/) that has `manage` permissions.
 
 ## What Gets Captured
 

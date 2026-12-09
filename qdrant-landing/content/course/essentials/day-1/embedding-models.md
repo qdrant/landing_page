@@ -317,7 +317,7 @@ For the complete, most up-to-date list of all available filtering conditions, pl
 | **Match Except** | NOT IN condition | `"match": {"except": ["banned"]}` |
 | **Range** | Numerical ranges | `"range": {"gte": 50, "lte": 200}` |
 | **Datetime Range** | Time-based filtering | `"range": {"gt": "2023-01-01T00:00:00Z"}` |
-| **Full Text** | Substring matching | `"match": {"text": "amazing service"}` |
+| **Full Text** | Word matching | `"match": {"text": "amazing service"}` |
 | **Geospatial** | Location-based | `"geo_radius": {"center": {...}, "radius": 10000}` |
 | **Nested** | Array object filtering | `"nested": {"key": "reviews", "filter": {...}}` |
 | **Has ID** | Specific IDs | `"has_id": [1, 5, 10]` |
@@ -383,7 +383,7 @@ client.create_payload_index(
 
 When filters are highly selective, Qdrant's query planner may bypass vector indexing entirely and use payload indexes for faster results.
 
-For comprehensive filtering examples and advanced usage patterns, see the [Filtering Documentation](/documentation/search/filtering/) and [Complete Guide to Filtering in Vector Search](/documentation/search-patterns/vector-search-filtering/).
+For comprehensive filtering examples and advanced usage patterns, see the [Filtering Documentation](/documentation/search/filtering/) and [Complete Guide to Filtering in Vector Search](/documentation/search-design/vector-search-filtering/).
 
 ## Key Takeaways
 

@@ -77,21 +77,31 @@ content:
         link:
           url: /documentation/search-evaluation/
           text: Explore Search Evaluation
-      - title: Prepare for Production
-        description: Plan tenant growth and large imports around the workload you need to serve.
+      - title: Deploy and Scale
+        description: Plan tenant isolation, access control, and production growth around your workload.
         link:
-          url: /documentation/production-operations/
-          text: Explore Production & Operations
-      - title: Choose Search Patterns
-        description: Choose embedding models, plan query decomposition, and filter results for your application.
+          url: /documentation/deploy-and-scale/
+          text: Explore Deploy and Scale
+      - title: Operate and Maintain
+        description: Plan bulk imports, memory placement, and predictable search latency.
         link:
-          url: /documentation/search-patterns/
-          text: Explore Search Patterns
+          url: /documentation/operate-and-maintain/
+          text: Explore Operate and Maintain
+      - title: Search Design
+        description: Choose embedding models and filter results for your application.
+        link:
+          url: /documentation/search-design/
+          text: Explore Search Design
       - title: Tune Search Results
         description: Follow the retrieval tuning series to test candidate depth, fusion, reranking, and memory choices.
         link:
           url: /documentation/search-tuning/
           text: Explore Search Tuning
+      - title: Glossary
+        description: Look up search terms such as cosine similarity, BM25, and embeddings.
+        link:
+          url: /learn/glossary/
+          text: Browse the Glossary
       - title: Watch Talks & Tutorials
         description: Learn from video walkthroughs, technical talks, and conversations with the Qdrant team.
         link:
@@ -109,6 +119,7 @@ Choose Guides for practical decisions, Tutorials & Examples for an implementatio
 - [Tutorials & Examples](/learn/examples/)
 - [Courses](/course/)
 - [Technical Articles](/articles/)
+- [Glossary](/learn/glossary/)
 - [Videos on YouTube](https://www.youtube.com/channel/UC6ftm8PwH1RU_LM1jwG0LQA)
 
 Start with the resource that answers your current question.

@@ -1,7 +1,7 @@
 ---
 title: Inference
-short_description: "Generate dense, sparse, and multimodal embeddings inside Qdrant Cloud, or proxy to OpenAI, Cohere, Jina, and OpenRouter without external infrastructure."
-description: "Generate dense, sparse, and multimodal embeddings inside Qdrant Cloud, or proxy requests to OpenAI, Cohere, Jina, and OpenRouter without managing inference servers."
+short_description: "Generate dense, sparse, and multivector embeddings inside Qdrant Cloud at no token cost, or proxy to external providers such as OpenAI, Cohere, and OpenRouter without external infrastructure."
+description: "Generate dense, sparse, and multivector embeddings inside Qdrant Cloud at no token cost, or proxy requests to external providers such as OpenAI, Cohere, and OpenRouter without managing inference servers."
 weight: 45
 ---
 
@@ -12,12 +12,12 @@ weight: 45
 Qdrant Managed Cloud allows you to use inference directly in the cloud, without the need to set up and maintain your own inference infrastructure. You can use [embedding models hosted on Qdrant Cloud](#qdrant-hosted-models), or use [externally hosted models](#external-models).
 
 <aside role="status">
-    Inference is executed within the EU for Qdrant clusters in EU regions and in the US for Qdrant clusters in all other regions. Free models are hosted in the US region only, but can be called from any region.
+    Inference is executed within the EU for Qdrant clusters in EU regions and in the US for Qdrant clusters in all other regions. The exceptions are `sentence-transformers/all-minilm-l6-v2`, `intfloat/multilingual-e5-small`, and `answerdotai/answerai-colbert-small-v1`, which run in the US for every cluster. The `qdrant/bm25` model runs inside the cluster itself.
 </aside>
 
 ## Enabling/Disabling Inference
 
-Inference is enabled by default for all new clusters created after July 7, 2025. You can enable it for existing clusters directly from the Inference tab of the Cluster Detail page in the Qdrant Cloud Console. Activating inference triggers a restart of your cluster to apply the new configuration.
+Inference is enabled by default for all new clusters created after July 7, 2025. You can enable it for existing clusters directly from the Inference tab of the Cluster Details page in the Qdrant Cloud Console. Activating inference triggers a restart of your cluster to apply the new configuration.
 
 ## Using Inference
 
@@ -27,40 +27,56 @@ Use inference through the Qdrant SDKs and the REST or gRPC APIs when upserting p
 
 Clusters on Qdrant Managed Cloud can access embedding models that are hosted on Qdrant Cloud and models that are hosted externally by other providers.
 
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+The Inference tab of the Cluster Details page in the Qdrant Cloud Console lists the models that are available to the cluster.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. Find the ID of the cluster.
+
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Get the cloud provider and region of the cluster.
+
+   ```sh
+   qcloud cluster describe <CLUSTER_ID>
+   ```
+
+1. List the models that Qdrant Cloud offers in that region, with the vector type, the output dimensions, and the token limit. The listing is the same for every account.
+
+   ```sh
+   qcloud inference models list --cloud-provider <CLOUD_PROVIDER> --cloud-region <CLOUD_REGION>
+   ```
+
+{{< /tab >}}
+{{< /tabs >}}
+
 ### Qdrant-Hosted Models
 
 The following models are available:
 
 #### Dense Models
 
-| Model | Modality | Dimensions | Cost |
-|---|---|---|---|
-| `sentence-transformers/all-minilm-l6-v2` | Text | 384 | Free |
-| `intfloat/multilingual-e5-small` | Text | 384 | Free |
-| `mixedbread-ai/mxbai-embed-large-v1` | Text | 1024 | Paid |
-| `qdrant/clip-vit-b-32-text` | Text | 512 | Paid |
-| `qdrant/clip-vit-b-32-vision` | Image | 512 | Paid |
+{{< cloud-inference-models type="dense" >}}
 
-The `qdrant/clip-vit-b-32-text` and `qdrant/clip-vit-b-32-vision` models share a vector space, so you can embed images with the vision model and search them with text queries embedded by the text model.
+Qdrant-hosted models embed text. For image embeddings, use a multimodal model from an [external provider](#external-models), such as Jina AI or Cohere, or run an image model locally with [FastEmbed](/documentation/fastembed/).
 
 #### Sparse Models
 
-| Model | Modality | Cost |
-|---|---|---|
-| `qdrant/bm25` | Text | Free |
-| `prithivida/splade_pp_en_v1` | Text | Paid |
+{{< cloud-inference-models type="sparse" >}}
 
 #### Multivector Models
 
-| Model | Modality | Dimensions | Cost |
-|---|---|---|---|
-| `answerdotai/answerai-colbert-small-v1` | Text | 96 | Free |
+{{< cloud-inference-models type="multivector" >}}
 
 #### Billing for Qdrant-Hosted Models
 
-Usage of paid embedding models is billed based on the number of tokens processed by the model. The cost is calculated per 1,000,000 tokens. The price depends on the model and is displayed on the Inference tab of the Cluster Detail page. You can also see the current usage of each model there.
-
-Free models are also available on free-tier clusters.
+Qdrant-hosted models are free to use on every Managed Cloud cluster. Free-tier clusters can only use a subset of the models. Qdrant still records usage per model, which you can see on the Inference tab of the Cluster Details page.
 
 ### External Models
 

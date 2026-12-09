@@ -70,7 +70,7 @@ sections:
     premium: true
   - name: Cloud Inference
     oss: false
-    free: Only free models
+    free: true
     standard: true
     premium: true
 - name: Data Modeling & Storage
@@ -229,7 +229,7 @@ sections:
     oss: Depends on chosen infrastructure
     free: false
     standard: false
-    premium: (AWS and GCP only)
+    premium: true
   - name: Audit Logging
     oss: true
     free: false

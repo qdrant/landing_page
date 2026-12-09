@@ -71,7 +71,7 @@ Qdrant's p95 query time was 43.2 milliseconds, less than 0.3% of the 20.8-second
 
 ## How Minima Accelerated Every Model Call
 
-Minima stored Qwen3.6-27B weights in NVFP4 W4A4 and ran them with native Blackwell kernels. Recent and anchor KV stayed in FP8. Stale pages moved to the 3-bit TQ3 tier. Minima disabled Qdrant vector [quantization](https://qdrant.tech/documentation/guides/quantization/) so the retrieval and LLM inference effects stayed separate.
+Minima stored Qwen3.6-27B weights in NVFP4 W4A4 and ran them with native Blackwell kernels. Recent and anchor KV stayed in FP8. Stale pages moved to the 3-bit TQ3 tier. Minima disabled Qdrant vector [quantization](/documentation/manage-data/quantization/) so the retrieval and LLM inference effects stayed separate.
 
 | Metric | BF16 Reference | Minima | Result |
 |---|:---:|:---:|:---:|
@@ -111,7 +111,7 @@ If you run agentic RAG on Qdrant, Qdrant and Minima would like to reproduce this
 
 ## Technical References
 
-The [Qdrant guide to agentic vector search](https://qdrant.tech/articles/agentic-builders-guide/) explains why retrieval latency, memory, filtering, and reranking matter inside multi-step agent workflows.
+The [Qdrant article on agentic RAG](https://qdrant.tech/articles/agentic-rag/) explains what agents need from the retrieval layer: low latency, real-time memory, filtering, and reranking across multi-step workflows.
 
 The [agentic RAG with LangGraph and Qdrant tutorial](https://qdrant.tech/documentation/tutorials-build-essentials/agentic-rag-langgraph/) covers tool selection, repeated retrieval, and stateful agent control flow.
 

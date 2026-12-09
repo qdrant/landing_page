@@ -1,12 +1,11 @@
 ---
 label: Cloud Inference Approaches
-title: Pick the Model that Fits Your Budget and Speed Needs
+title: Pick the Model That Matches the Quality and Speed You Need
 description: >-
-  <strong>Inference speeds vary by model size and type.</strong> You're billed per token
-  on the text or images you embed, and the rate depends on the model: several are free,
-  others are metered. Inference speed varies by model too, so a cheaper model isn't
-  always the faster one. You can read more about
-  <a href="/documentation/search-patterns/choose-embedding-model/">choosing an embedding model</a>,
+  <strong>Inference speeds vary by model size and type.</strong> Hosted models carry no
+  token charges, so choose for quality and speed. Larger models, such as
+  mxbai-embed-large-v1, embed more slowly than all-MiniLM-L6-v2. You can read more about
+  <a href="/documentation/search-design/choose-embedding-model/">choosing an embedding model</a>,
   or contact us to talk through sizing.
 button:
   text: Talk Through Sizing With Our Team

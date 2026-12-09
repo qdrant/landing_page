@@ -11,11 +11,13 @@ aliases:
 
 # Monitoring & Telemetry
 
+On Qdrant Cloud, you can watch a cluster in the Cloud Console, receive email alerts, and scrape metrics into your own monitoring system. Refer to [Monitoring Qdrant Cloud Clusters](/documentation/cloud/cluster-monitoring/) for the Console views and alerts, and [Scrape Metrics with Prometheus and Grafana](/documentation/cloud/cluster-monitoring-prometheus/) for a step-by-step setup. To send metrics to a tool you already run, such as Datadog or New Relic, refer to the [Observability integrations](/documentation/observability/). This page describes the metrics and telemetry endpoints that Qdrant itself provides, on Qdrant Cloud and when self-hosting.
+
 Qdrant exposes its metrics in [Prometheus](https://prometheus.io/docs/instrumenting/exposition_formats/#text-based-format)/[OpenMetrics](https://github.com/OpenObservability/OpenMetrics) format, so you can integrate them easily
 with the compatible tools and monitor Qdrant with your own monitoring system. You can
 use the `/metrics` endpoint and configure it as a scrape target.
 
-Metrics endpoint: <http://localhost:6333/metrics>
+Metrics endpoint: on Qdrant Cloud, the `/metrics` path of each [node endpoint](/documentation/cloud/cluster-access/#node-specific-endpoints), called with a Database API key. When self-hosting, <http://localhost:6333/metrics>.
 
 The integration with Qdrant is easy to
 [configure](https://prometheus.io/docs/prometheus/latest/getting_started/#configure-prometheus-to-monitor-the-sample-targets)
@@ -31,9 +33,9 @@ Qdrant exposes various metrics in Prometheus/OpenMetrics format, commonly used t
 
 Two endpoints are available:
 
-- `/metrics` for metrics of a Qdrant node/peer, see [all metrics](#node-metrics-metrics).
-
 - `/sys_metrics` (Qdrant Cloud only) for metrics about your cluster, like CPU, memory, disk utilisation, collection metrics and load balancer telemetry. For more information, see [Qdrant Cloud Monitoring](/documentation/cloud/cluster-monitoring/).
+
+- `/metrics` for metrics of a Qdrant node/peer, refer to [all metrics](#node-metrics-metrics).
 
 Note that `/metrics` only reports metrics for the peer connected to. It is therefore important to scrape from each peer individually, even if a load balancer is involved.
 
@@ -138,9 +140,7 @@ when distributed mode is enabled.
 
 [^metrics-distributed]: Only reported if distributed mode (cluster mode) is enabled. Enabled by default in all Qdrant Cloud environments. See `cluster.enabled` in the [configuration](/documentation/ops-configuration/configuration/).
 
-### Metrics Configuration
-
-*Available as of v1.16.0*
+### Metrics Configuration {version="1.16.0"}
 
 In self-hosted environments you have further configuration options for metrics.
 
@@ -154,9 +154,7 @@ To achieve this you may use the following environment variable for example:
 QDRANT__SERVICE__METRICS_PREFIX="qdrant_"
 ```
 
-### Per-Collection API Metrics
-
-*Available as of v1.18.0*
+### Per-Collection API Metrics {version="1.18.0"}
 
 By default, the API response metrics (`rest_responses_*`, `grpc_responses_*`) are global — they don't distinguish between collections. To request per-collection breakdowns, add `?per_collection=true` to the `/metrics` endpoint:
 
@@ -186,11 +184,9 @@ As of v1.19.0, telemetry includes a top-level `quota` field. See [Monitoring Quo
 The `/telemetry` endpoint reports from the point of view of the peer being queried. Qdrant also provides a `/cluster/telemetry` endpoint, which aggregates telemetry from all peers.
 
 This includes less information than `/telemetry`, but provides information like shard transfer progress more reliably.
-You can find the full documentation for this endpoint in the [API reference](https://api.qdrant.tech/api-reference/service/cluster-telemetry).
+You can find the full documentation for this endpoint in the [API reference](https://api.qdrant.tech/api-reference/distributed/cluster-telemetry).
 
-## Kubernetes Health Endpoints
-
-*Available as of v1.5.0*
+## Kubernetes Health Endpoints {version="1.5.0"}
 
 Qdrant exposes three endpoints, namely
 [`/healthz`](http://localhost:6333/healthz),

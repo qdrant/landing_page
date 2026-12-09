@@ -8,7 +8,7 @@ import (
 client.CreateCollection(context.Background(), &qdrant.CreateCollection{
 	CollectionName: NEW_COLLECTION,
 	VectorsConfig: qdrant.NewVectorsConfig(&qdrant.VectorParams{
-		Size:     512, // Size of the new embedding vectors
+		Size:     1024, // Size of the new embedding vectors
 		Distance: qdrant.Distance_Cosine,
 	}),
 })
@@ -95,14 +95,8 @@ for !reachedEnd {
 }
 
 err = client.UpdateAliases(context.Background(), []*qdrant.AliasOperations{
-	{Action: &qdrant.AliasOperations_DeleteAlias{
-		DeleteAlias: &qdrant.DeleteAlias{AliasName: "prod"},
-	}},
-	{Action: &qdrant.AliasOperations_CreateAlias{
-		CreateAlias: &qdrant.CreateAlias{
-			AliasName: "prod", CollectionName: NEW_COLLECTION,
-		},
-	}},
+	qdrant.NewAliasDelete("prod"),
+	qdrant.NewAliasCreate("prod", NEW_COLLECTION),
 })
 
 results, err := client.Query(context.Background(), &qdrant.QueryPoints{
@@ -128,7 +122,7 @@ client.CreateVectorName(context.Background(), &qdrant.CreateVectorNameRequest{
 	VectorName:     NEW_VECTOR,
 	VectorConfig: &qdrant.CreateVectorNameRequest_DenseConfig{
 		DenseConfig: &qdrant.DenseVectorCreationConfig{
-			Size:     512, // Size of the new embedding vectors
+			Size:     1024, // Size of the new embedding vectors
 			Distance: qdrant.Distance_Cosine,
 		},
 	},

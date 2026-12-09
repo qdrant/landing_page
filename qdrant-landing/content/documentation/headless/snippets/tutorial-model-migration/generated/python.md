@@ -5,7 +5,7 @@ client.create_collection(
     collection_name=NEW_COLLECTION,
     vectors_config=(
         models.VectorParams(
-            size=512,  # Size of the new embedding vectors
+            size=1024,  # Size of the new embedding vectors
             distance=models.Distance.COSINE  # Similarity function for the new model
         )
     )
@@ -114,7 +114,7 @@ client.create_vector_name(
     vector_name=NEW_VECTOR,
     vector_name_config=models.DenseVectorNameConfig(
         dense=models.DenseVectorConfig(
-            size=512,  # Size of the new embedding vectors
+            size=1024,  # Size of the new embedding vectors
             distance=models.Distance.COSINE  # Similarity function for the new model
         )
     ),

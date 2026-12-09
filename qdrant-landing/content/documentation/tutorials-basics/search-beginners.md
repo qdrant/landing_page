@@ -23,7 +23,7 @@ example_resources:
 
 > There are two versions of this tutorial:
 >
-> - The version on this page uses Qdrant Cloud. You'll deploy a cluster and generate vector embedding in the cloud using Qdrant Cloud's **forever free** tier (no credit card required). 
+> - The version on this page uses Qdrant Cloud. You'll deploy a cluster and generate vector embedding in the cloud using Qdrant Cloud's **forever free** tier. 
 > - Alternatively, you can run Qdrant on your own machine. This requires you to manage your own cluster and vector embedding infrastructure. If you prefer this option, check out the [local deployment version of this tutorial](/documentation/tutorials-basics/search-beginners-local/).
 
 ## Overview
@@ -76,7 +76,7 @@ Store each book as a [point](/documentation/manage-data/points/) in the `my_book
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-semantic-search-101/" block="upload-points" >}}
 
-This code tells Qdrant Cloud to use the `sentence-transformers/all-minilm-l6-v2` embedding model to generate vector embeddings from the book descriptions. This is one of the free models available on Qdrant Cloud. For a list of the available free and paid models, refer to the Inference tab of the Cluster Detail page in the Qdrant Cloud Console.
+This code tells Qdrant Cloud to use the `sentence-transformers/all-minilm-l6-v2` embedding model to generate vector embeddings from the book descriptions. This model is available on every Qdrant Cloud cluster, including free-tier clusters. For a list of the available models, refer to the Inference tab of the Cluster Detail page in the Qdrant Cloud Console.
 
 ## 5. Query the Engine
 

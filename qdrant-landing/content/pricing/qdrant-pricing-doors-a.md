@@ -4,7 +4,7 @@ cards:
   popular: true
   title: Qdrant Cloud
   price: $0
-  description: Starts with 1GB free cluster, no credit card required.
+  description: Starts with 1GB free cluster.
   button:
     text: Start Free
     url: https://cloud.qdrant.io/signup
@@ -15,7 +15,7 @@ cards:
     url: https://cloud.qdrant.io/calculator
   features:
   - id: 0
-    content: 1GB free forever cluster. No credit card required.
+    content: 1GB free forever cluster.
   - id: 1
     content: Fully managed with central cluster management
   - id: 2

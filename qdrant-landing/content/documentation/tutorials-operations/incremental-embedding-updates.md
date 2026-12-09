@@ -1,5 +1,6 @@
 ---
 title: Incremental Embedding Updates
+nav_title: "Incremental Updates"
 short_description: "Sync embeddings with raw text data that changes over time."
 description: "Keep embeddings in the Qdrant search engine in sync with documentation that changes over time, for up-to-date vector search."
 weight: 32
@@ -7,6 +8,11 @@ date: 2026-07-21T20:27:01+02:00
 goal: Operations
 stack:
   - Python
+  - TypeScript
+  - Rust
+  - Java
+  - C#
+  - Go
 example_resources:
   - label: Open Notebook
     url: https://githubtocolab.com/qdrant/examples/blob/master/temporal-data-drift/sync_raw_data_to_embeddings.ipynb
@@ -45,6 +51,10 @@ The tutorial has an accompanying [notebook](https://github.com/qdrant/examples/b
 <p>At around 100,000 points, this stays cheap. By around 1 million points, each run moves hundreds of MB and hits Qdrant's 32 MB request cap (<a href="/documentation/ops-configuration/configuration/"><code>max_request_size_mb</code></a>). Batching doesn't help — it just splits the same full scan into more round trips. The result: a full corpus scan to update a handful of chunks.</p>
 <p>A follow-up post will cover a version that groups chunks into hash buckets and checks only the buckets that changed, so cost stays flat as the corpus grows.</p>
 </aside>
+
+Whether this pattern suits your corpus is the first question, not the last. The Sync embeddings with changing source prompt has an agent check that, then design the chunk ID and fingerprint around your source rather than this one.
+
+{{< prompt "sync-embeddings-with-source" >}}
 
 ## Prerequisites
 
@@ -258,7 +268,7 @@ step_6 = {
 
 # the migration page moved: same texts, new addresses
 moved = [
-    {**c, "url": "https://qdrant.tech/documentation/tutorials-operations/migration-guide/"}
+    {**c, "url": "https://qdrant.tech/documentation/tutorials-operations/embedding-model-migration/"}
     for c in CHUNKS
     if c["url"] == "https://qdrant.tech/documentation/tutorials-operations/migration/"
 ]

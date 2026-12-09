@@ -22,7 +22,7 @@ func Main() {
 	OLD_COLLECTION := "old_collection"
 
 	OLD_MODEL := "sentence-transformers/all-minilm-l6-v2"
-	NEW_MODEL := "qdrant/clip-vit-b-32-text"
+	NEW_MODEL := "mixedbread-ai/mxbai-embed-large-v1"
 
 	COLLECTION := "my_collection"
 	OLD_VECTOR := "old-model"
@@ -33,7 +33,7 @@ func Main() {
 	client.CreateCollection(context.Background(), &qdrant.CreateCollection{
 		CollectionName: NEW_COLLECTION,
 		VectorsConfig: qdrant.NewVectorsConfig(&qdrant.VectorParams{
-			Size:     512, // Size of the new embedding vectors
+			Size:     1024, // Size of the new embedding vectors
 			Distance: qdrant.Distance_Cosine,
 		}),
 	})
@@ -135,14 +135,8 @@ func Main() {
 
 	// @block-start alias-update
 	err = client.UpdateAliases(context.Background(), []*qdrant.AliasOperations{
-		{Action: &qdrant.AliasOperations_DeleteAlias{
-			DeleteAlias: &qdrant.DeleteAlias{AliasName: "prod"},
-		}},
-		{Action: &qdrant.AliasOperations_CreateAlias{
-			CreateAlias: &qdrant.CreateAlias{
-				AliasName: "prod", CollectionName: NEW_COLLECTION,
-			},
-		}},
+		qdrant.NewAliasDelete("prod"),
+		qdrant.NewAliasCreate("prod", NEW_COLLECTION),
 	})
 	// @hide-start
 	if err != nil {
@@ -193,7 +187,7 @@ func Main() {
 		VectorName:     NEW_VECTOR,
 		VectorConfig: &qdrant.CreateVectorNameRequest_DenseConfig{
 			DenseConfig: &qdrant.DenseVectorCreationConfig{
-				Size:     512, // Size of the new embedding vectors
+				Size:     1024, // Size of the new embedding vectors
 				Distance: qdrant.Distance_Cosine,
 			},
 		},

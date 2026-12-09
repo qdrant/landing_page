@@ -1,7 +1,7 @@
 ---
 title: Hybrid Queries
-short_description: "Combine dense, sparse, and multivector queries in Qdrant with hybrid search, weighted RRF tuning, DBSF, and multi-stage rescoring with Formula Query."
-description: "Run hybrid queries in Qdrant: fuse dense, sparse, and multivector results with RRF or DBSF, layer custom scoring with Formula Query, and pick the right method for your data."
+short_description: "Combine dense, sparse, multivector, and BM25 queries in Qdrant with hybrid search, weighted RRF tuning, DBSF, and multi-stage rescoring with Formula Query."
+description: "Run hybrid queries in Qdrant: fuse dense, sparse, multivector, and BM25 results with RRF or DBSF, layer custom scoring with Formula Query, and pick the right method for your data."
 weight: 15
 cta: "Run hybrid queries on a free Cloud cluster."
 aliases:
@@ -9,21 +9,14 @@ aliases:
 hideInSidebar: false
 ---
 
-# Hybrid and Multi-Stage Queries
+# Hybrid and Multi-Stage Queries {version="1.10.0"}
 
-_Available as of v1.10.0_
+You can search the same data in several ways: with dense vectors for semantic search, with sparse vectors from learned models like SPLADE++, and with [BM25 full-text search](/documentation/search/text-search/full-text-search/) on text payload fields that have a [full-text index](/documentation/manage-data/indexing/#full-text-index). Often, the best results come from combining these queries, or from searching in more than one stage, for example, fetching candidates with a fast query and re-scoring them with a more accurate one.
 
-With the introduction of [multiple named vectors per point](/documentation/manage-data/vectors/#named-vectors), there are use-cases when the best search is obtained by combining multiple queries,
-or by performing the search in more than one stage.
+Qdrant supports this through the Query API ([API reference](https://api.qdrant.tech/api-reference/search/query-points)). Its main building block is the `prefetch` parameter, which lets a query run sub-requests. Whenever a query has at least one prefetch, Qdrant:
 
-Qdrant has a flexible and universal interface to make this possible, called `Query API` ([API reference](https://api.qdrant.tech/api-reference/search/query-points)).
-
-The main component for making the combinations of queries possible is the `prefetch` parameter, which enables making sub-requests.
-
-Specifically, whenever a query has at least one prefetch, Qdrant will:
-
-1. Perform the prefetch query (or queries),
-2. Apply the main query over the results of its prefetch(es).
+1. Runs the prefetch queries.
+2. Applies the main query to the results of the prefetches.
 
 Additionally, prefetches can have prefetches themselves, so you can have nested prefetches.
 
@@ -33,11 +26,17 @@ Additionally, prefetches can have prefetches themselves, so you can have nested 
 
 One of the most common problems when you have different representations of the same data is to combine the queried points for each representation into a single result.
 
-{{< figure  src="/docs/fusion-idea.png" caption="Fusing results from multiple queries" width="80%" >}}
-
-For example, in text search, it is often useful to combine dense and sparse vectors to get the best of both worlds: semantic understanding from dense vectors and precise word matching from sparse vectors.
+For example, in text search, it is often useful to combine dense vectors with [BM25 full-text search](/documentation/search/text-search/full-text-search/) to get the best of both worlds: semantic understanding from dense vectors and precise word matching from BM25.
 
 Qdrant has a few ways of fusing the results from different queries: `rrf` and `dbsf`
+
+{{< island
+    path="content/documentation/headless/search/fusion"
+    ratio="760 / 566"
+    title="Fusing dense and sparse results into a single ranked list with RRF or DBSF."
+>}}
+![Dense and sparse results for documents A to F, fused into a single list. With RRF, document A ranks first.](/docs/hybrid-fusion.svg)
+{{< /island >}}
 
 ### Reciprocal Rank Fusion (RRF)
 
@@ -60,19 +59,21 @@ Because $w_r$ defaults to 1, without setting explicit weights, the formula can b
 
 $$ score(d\in D) = \sum_{r_d\in R(d)} \frac{1}{k + r_d} $$
 
-Here is an example of RRF for a query containing two prefetches against different named vectors configured to hold sparse and dense vectors, respectively.
+Here is an example of RRF for a query containing two prefetches: a BM25 text query on the `title` payload field and a dense vector query.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-rrf/" >}}
 
-#### Setting RRF Constant k
-_Available as of v1.16.0_
+You can fuse any combination of queries as prefetches. For example, this query fuses a sparse vector query with a dense vector query:
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-rrf-sparse/" >}}
+
+#### Setting RRF Constant k {version="1.16.0"}
 
 To set the constant $k$ in the formula:
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-rrf-k/" >}}
 
-#### Weighted RRF
-_Available as of v1.17.0_
+#### Weighted RRF {version="1.17.0"}
 
 By default, each query is assigned an equal weight. In reality, one retriever is often stronger than the other for a given workload. For example, a dense retriever may dominate on natural-language queries, while BM25 may win on identifier-heavy ones. Assigning equal weight to both can let the weaker retriever drag down results. To address this, you can assign greater weight to rankers that perform well on your evaluation set.
 
@@ -89,9 +90,7 @@ Weights are a configuration choice, not something you can tune arbitrarily. The 
 
 Retune when your retrievers change (new embedding model, new chunking), when your corpus drifts substantially, or on a fixed cadence with a fresh eval sample.
 
-### Distribution-Based Score Fusion (DBSF)
-
-_Available as of v1.11.0_
+### Distribution-Based Score Fusion (DBSF) {version="1.11.0"}
 
 <a href=https://medium.com/plain-simple-software/distribution-based-score-fusion-dbsf-a-new-approach-to-vector-search-ranking-f87c37488b18 target="_blank">DBSF</a> keeps the raw scores from each query but normalizes their distributions before combining. For each retriever's returned set, it computes the mean $\mu$ and sample standard deviation $\sigma$, then normalizes every score using the 3-sigma extremes as endpoints:
 
@@ -115,7 +114,7 @@ DBSF is a reasonable choice when you trust your retrievers' raw scores to carry 
 
 For a deeper breakdown of when to prefer each, see the [FAQ on RRF vs. DBSF](/documentation/faq/qdrant-fundamentals/#when-should-i-use-reciprocal-rank-fusion-rrf-vs-distribution-based-score-fusion-dbsf-for-hybrid-search). To layer business logic (recency, popularity, geo) on top of a fused result, see [Custom scoring with a formula query](#custom-scoring-with-a-formula-query).
 
-<aside role="status">A common request is "alpha-weighted linear combination of dense and sparse scores." This is unreliable without first normalizing the scores: dense (cosine, bounded) and sparse (BM25, unbounded) scores live on different scales that also shift per query, so a fixed alpha over raw scores tends to be dominated by whichever retriever has larger raw magnitudes on a given query. RRF sidesteps this by using ranks. DBSF sidesteps it by normalizing distributions.</aside>
+<aside role="status">A common request is "alpha-weighted linear combination of dense and BM25 scores." This is unreliable without first normalizing the scores: dense (cosine, bounded) and BM25 (unbounded) scores live on different scales that also shift per query, so a fixed alpha over raw scores tends to be dominated by whichever retriever has larger raw magnitudes on a given query. RRF sidesteps this by using ranks. DBSF sidesteps it by normalizing distributions.</aside>
 
 
 ## Multi-Stage Queries
@@ -140,21 +139,37 @@ such that the coarse results are fetched first, and then they are refined later 
 
 ### Re-Scoring Examples
 
+#### Re-Score with the Full Vector
+
 Fetch 1000 results using a shorter MRL byte vector, then re-score them using the full vector and get the top 10.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-rescoring/" >}}
+
+#### Re-Score with a Multi-Vector
 
 Fetch 100 results using the default vector, then re-score them using a multi-vector to get the top 10.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-rescoring-multivector/" >}}
 
-You can combine all of these techniques in a single query:
+#### Combine Re-Scoring Stages
+
+You can combine the previous techniques in a single query:
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-rescoring-multistage/" >}}
 
-### Custom Scoring with a Formula Query
+#### Re-Score BM25 Results with a Dense Vector
 
-_Available as of v1.14.0_
+Fetch 100 results with a [BM25 text query](/documentation/search/text-search/full-text-search/) on the `title` payload field, then re-score them using a dense vector to get the top 10.
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-rescoring-text-prefetch/" >}}
+
+#### Re-Score with BM25
+
+Fetch 100 results using a dense vector, then re-score them with a BM25 text query on the `title` payload field to get the top 10. Candidates that contain none of the query terms are dropped, so the result can contain fewer points than the `limit`.
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-rescoring-text/" >}}
+
+### Custom Scoring with a Formula Query {version="1.14.0"}
 
 A formula query lets you compose a final score from prefetch scores (`$score`), payload fields, and built-in helpers like exponential or Gaussian decay. The typical pattern is to fuse retrievers with RRF or DBSF in a prefetch, then wrap that prefetch in a formula query that layers ranking logic on top: recency decay, popularity boosts, geo decay, or category-conditional multipliers.
 
@@ -164,15 +179,26 @@ A formula query lets you compose a final score from prefetch scores (`$score`), 
 
 The [Choosing a Fusion Method notebook](https://githubtocolab.com/qdrant/examples/blob/master/fusion-methods/Choosing_a_Fusion_Method.ipynb) shows this pattern end-to-end with exponential decay on a `published_at` payload field. For full formula query and decay function syntax, see the [Search Relevance reference](/documentation/search/search-relevance/).
 
+### Sort Results by a Payload Field
+
+The Query API accepts `order_by` as the main query. Each query runs on the results of its prefetches, so you can rank by relevance first and then sort the candidates by a payload field, for example price. Run the vector search with a filter in the prefetch, then order the candidates by price in the main query.
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-order-by/" >}}
+
+Two details shape the result:
+
+- `order_by` sorts only the prefetched candidates. The prefetch `limit` sets how many points compete for the top spots, so the main query returns the cheapest 10 of the 100 candidates, not the cheapest 10 in the collection.
+- The field needs a payload index that supports range conditions, such as `float` or `integer`. Without one, the request fails with `No range index for 'order_by' key`. See [Order Points by Payload Key](/documentation/manage-data/points/#order-points-by-payload-key).
+
+A [formula query](#custom-scoring-with-a-formula-query) gives the same order. A formula reads a payload key as a number and ranks the highest score first, so `{"mult": [-1, "price"]}` puts the cheapest candidates first. Unlike `order_by`, a formula also runs on a field with no payload index, so you can sort by a numeric field before you add an index.
+
 ### Fusion in Distributed Collections
 
 The previous example puts the fusion inside a prefetch. In a multi-shard collection, a fusion merges results across all shards only when it is the main query, held in the top-level `query` field with the retrievers as its prefetches, as in the [RRF](#reciprocal-rank-fusion-rrf) and [DBSF](#distribution-based-score-fusion-dbsf) examples. When it instead sits inside a prefetch, each shard computes the fusion on its local results, so the fused ranking is per shard rather than global.
 
 To fuse across shards, make the fusion the main query. A main query is a single operation, so it cannot be both a fusion and a formula. To keep a formula rescore over fused results, use a single shard.
 
-## Grouping
-
-_Available as of v1.11.0_
+## Grouping {version="1.11.0"}
 
 It is possible to group results by a certain field. This is useful when you have multiple points for the same item, and you want to avoid redundancy of the same item in the results.
 

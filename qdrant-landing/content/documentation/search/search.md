@@ -17,9 +17,7 @@ It could be, for example, texts with similar meanings, visually similar pictures
 
 {{< figure src="/docs/encoders.png" caption="This is how vector similarity works" width="70%" >}}
 
-## Query API
-
-*Available as of v1.10.0*
+## Query API {version="1.10.0"}
 
 Qdrant provides a single interface for all kinds of search and exploration requests - the `Query API`.
 Here is a reference list of what kind of queries you can perform with the `Query API` in Qdrant:
@@ -30,6 +28,7 @@ Depending on the `query` parameter, Qdrant might prefer different strategies for
 | --- | --- |
 | Nearest Neighbors Search | Vector Similarity Search, also known as k-NN |
 | Search By Id | Search by an already stored vector - skip embedding model inference |
+| [Full-Text Search](/documentation/search/text-search/full-text-search/) | Rank points by BM25 relevance of a text field to a query |
 | [Recommendations](/documentation/search/explore/#recommendation-api) | Provide positive and negative examples |
 | [Discovery Search](/documentation/search/explore/#discovery-api) | Guide the search using context as a one-shot training set |
 | [Scroll](/documentation/manage-data/points/#scroll-points) | Get all points with optional filtering |
@@ -37,6 +36,9 @@ Depending on the `query` parameter, Qdrant might prefer different strategies for
 | [Order By](/documentation/manage-data/points/#order-points-by-payload-key) | Order points by payload key |
 | [Hybrid Search](/documentation/search/hybrid-queries/#hybrid-search) | Combine multiple queries to get better results |
 | [Multi-Stage Search](/documentation/search/hybrid-queries/#multi-stage-queries) | Optimize performance for large embeddings |
+| [Score Boosting](/documentation/search/search-relevance/#score-boosting) | Rescore results with a custom formula based on scores and payload values |
+| [Maximal Marginal Relevance](/documentation/search/search-relevance/#maximal-marginal-relevance-mmr) | Improve the diversity of results |
+| [Relevance Feedback](/documentation/search/search-relevance/#relevance-feedback) | Rescore results using feedback from a model on their relevance to the query |
 | [Random Sampling](#random-sampling) | Get random points from the collection |
 
 **Nearest Neighbors Search**
@@ -46,6 +48,10 @@ Depending on the `query` parameter, Qdrant might prefer different strategies for
 **Search By Id**
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/by-existing-id/" >}}
+
+**Full-Text Search**
+
+{{< code-snippet path="/documentation/headless/snippets/text-search/query-title-bm25/" >}}
 
 ## Metrics
 
@@ -93,7 +99,7 @@ Currently, it could be:
 * `indexed_only` - With this option you can disable the search in those segments where vector index is not built yet. This may be useful if you want to minimize the impact to the search performance whilst the collection is also being updated. Using this option may lead to a partial result if the collection is not fully indexed yet, consider using it only if eventual consistency is acceptable for your use case.
 * `quantization` - parameters related to quantization. See [Searching with Quantization](/documentation/manage-data/quantization/#searching-with-quantization) guide.
 * `acorn` - parameters related to the [ACORN search algorithm](#acorn-search-algorithm).
-* `idf` - which population sparse vector IDF statistics are computed over. See [Per-Tenant IDF Statistics](/documentation/manage-data/multitenancy/#per-tenant-idf-statistics).
+* `idf` - which population the statistics for BM25 text queries and sparse vector IDF are computed over. See [Per-Tenant Scoring Statistics](/documentation/manage-data/multitenancy/#per-tenant-scoring-statistics).
 
 Since the `filter` parameter is specified, the search is performed only among those points that satisfy the filter condition.
 See details of possible filters and their work in the [filtering](/documentation/search/filtering/) section.
@@ -179,9 +185,7 @@ It is possible to target nested fields using a dot notation:
 
 Accessing array elements by index is currently not supported.
 
-### ACORN Search Algorithm
-
-*Available as of v1.16.0*
+### ACORN Search Algorithm {version="1.16.0"}
 
 For filtered vector search, you are recommended to create a [payload index](/documentation/manage-data/indexing/#payload-index) for the fields you want to filter by.
 During the search, Qdrant will use a combined [filterable index](/documentation/manage-data/indexing/#filterable-hnsw-index).
@@ -430,6 +434,14 @@ The groups are ordered by the score of the top point in the group. Inside each g
 
 If the `group_by` field of a point is an array (e.g. `"document_id": ["a", "b"]`), the point can be included in multiple groups (e.g. `"document_id": "a"` and `document_id: "b"`).
 
+{{< island
+    path="content/documentation/headless/search/grouping"
+    ratio="760 / 387"
+    title="Grouping the example points by `document_id`, with a `group_size` of 2."
+>}}
+![Points grouped by document ID. Group a holds points 0 and 1, group b holds point 1, group 123 holds points 3 and 4, and group -10 holds point 5.](/docs/search-groups.svg)
+{{< /island >}}
+
 <aside role="status">This feature relies heavily on the `group_by` key provided. To improve performance, make sure to create a dedicated index for it.</aside>
 
 **Limitations**:
@@ -443,7 +455,13 @@ When the points in a group share large fields like titles, abstracts, or full do
 
 `with_lookup` solves this. Store the shared data once in a separate collection, then attach it to each group at query time using the [groups API](#grouping-api).
 
-![Group id matches point id](/docs/lookup_id_linking.png)
+{{< island
+    path="content/documentation/headless/search/lookup"
+    ratio="760 / 320"
+    title="With `with_lookup`, each group gets the point from the lookup collection whose ID equals the group ID."
+>}}
+![Groups 200 and 201 each get the point with the same ID from the documents collection as their lookup. Document 202 matches no group.](/docs/search-groups-lookup.svg)
+{{< /island >}}
 
 <aside role="status">Store only document-level metadata (e.g., titles, abstracts) in the lookup collection, not chunks or duplicated data.</aside>
 
@@ -509,9 +527,7 @@ The looked-up result appears under `lookup` in each group. Below, chunk id 1 sho
 
 For a collection of 20 000 documents with around 24 chunks each, duplicating ~3 KB of document-level data on every chunk adds up to ~1.4 GB. Storing those fields once per document in the `documents` collection brings that down to ~60 MB. The split pays off when the shared fields are large or change often, since updating one point in `documents` shows up under every chunk's group at query time.
 
-## Random Sampling
-
-*Available as of v1.11.0*
+## Random Sampling {version="1.11.0"}
 
 In some cases it might be useful to retrieve a random sample of points from the collection. This can be useful for debugging, testing, or for providing entry points for exploration.
 

@@ -10,12 +10,12 @@ icon: <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
   7.86204 15.74L14.5287 7.07333C14.6834 6.87199 14.71 6.59999 14.598 6.37199Z"
   fill="#8547FF"/></g><defs><clipPath id="clip0_770_2716"><rect width="16"
   height="16" fill="white"/></clipPath></defs></svg>
-text: "Vector Space Stream: a research-first broadcast for engineers. Eight talks on compression, edge, hybrid search, and more. Sept 17."
+text: "Livestream: Product Search for Agentic Shoppers | Vector Retrieval with UCP"
 link:
-  text: Tune in
-  url: https://luma.com/vector-space-stream
-start: 2026-09-02T12:00:00.000Z
+  text: RSVP
+  url: https://luma.com/agentic-product-search
+start: 2026-11-23T10:00:00.000Z
 sitemapExclude: true
-end: 2026-09-16T12:00:00.000Z
+end: 2026-12-15T05:00:00.000Z
 
 ---

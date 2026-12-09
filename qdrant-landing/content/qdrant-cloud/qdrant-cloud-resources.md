@@ -7,7 +7,7 @@ cards:
       src: /icons/outline/rocket-blue-small.svg
       alt: Rocket
     title: Try Cloud Free
-    description: Spin up a permanently free cluster in under 90 seconds. No credit card, no minimum spend, around one million 768-dimension vectors.
+    description: Spin up a permanently free cluster in under 90 seconds. No minimum spend, around one million 768-dimension vectors.
     link:
       text: Start Free
       url: https://cloud.qdrant.io/signup
@@ -18,7 +18,7 @@ cards:
     title: Talk to a Solutions Engineer
     description: For SOC 2 evidence, HIPAA BAA, sizing help, or enterprise procurement.
     link:
-      text: Talk to Engineering
+      text: Talk to the Team
       url: /contact-us/
   - id: 2
     icon:

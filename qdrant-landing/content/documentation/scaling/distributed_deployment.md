@@ -9,12 +9,12 @@ aliases:
   - /documentation/operations/distributed_deployment
 ---
 
-# Distributed Deployment
-
-*Available since Qdrant v0.8.0*
+# Distributed Deployment {version="0.8.0"}
 
 Qdrant supports a distributed deployment mode.
 In this mode, multiple Qdrant services communicate with each other to distribute the data across the peers to extend the storage capabilities and increase stability.
+
+On Qdrant Cloud (managed, Hybrid, and Private Cloud), you don't need to enable distributed mode. You choose the number of nodes, and Qdrant Cloud rebalances shards across them and replicates shards to match your replication factor. You can also [reshard](/documentation/cloud/cluster-scaling/#resharding) your collections. Refer to [Scaling Qdrant Cloud Clusters](/documentation/cloud/cluster-scaling/) and [Shard Rebalancing](/documentation/cloud/configure-cluster/#shard-rebalancing). The sections on self-hosted Qdrant describe how to do these things yourself.
 
 ## Enabling Distributed Mode in Self-Hosted Qdrant
 
@@ -28,6 +28,8 @@ cluster:
   p2p:
     # Port for internal communication between peers
     port: 6335
+    # Optional: IP address to bind the internal port to. Defaults to `service.host`.
+    # host: <internal IP of this node>
 
   # Configuration related to distributed consensus algorithm
   consensus:
@@ -41,6 +43,7 @@ cluster:
 
 By default, Qdrant will use port `6335` for its internal communication.
 All peers should be accessible on this port from within the cluster, but make sure to isolate this port from outside access, as it might be used to perform write operations.
+If you configure an API key, peers authenticate to each other on this port. As of v1.20.0, this is enforced by default. For details, including how to opt out, refer to [Enforce Authentication on Internal Communication](/documentation/security/#enforce-authentication-on-internal-communication).
 
 Additionally, you must provide the `--uri` flag to the first peer so it can tell other nodes how it should be reached:
 
@@ -115,22 +118,13 @@ Example result:
 
 Note that enabling distributed mode does not automatically replicate your data. See the section on [making use of a new distributed Qdrant cluster](#making-use-of-a-new-distributed-qdrant-cluster) for the next steps.
 
-## Enabling Distributed Mode in Qdrant Cloud
-
-For best results, first ensure your cluster is running Qdrant v1.7.4 or higher. Older versions of Qdrant do support distributed mode, but improvements in v1.7.4 make distributed clusters more resilient during outages.
-
-To enable distributed mode, in the [Qdrant Cloud console](https://cloud.qdrant.io/), click "Scale Cluster" and select the desired node count.
-
-Additionally, Qdrant Cloud also offers the ability to automatically rebalance and to reshard your collections, which is not available in self-hosted Qdrant.  See the [Resharding](/documentation/cloud/cluster-scaling/#resharding) and [Shard Rebalancing](/documentation/cloud/configure-cluster/#shard-rebalancing) sections in for more details.
-
 ## Making Use of a New Distributed Qdrant Cluster
 
-When you enable distributed mode and scale up to two or more nodes, your data does not move to the new node automatically; it starts out empty. To make use of your new empty node, do one of the following:
+On Qdrant Cloud, when you scale up to two or more nodes, shards are [rebalanced](#rebalancing) onto the new nodes automatically. When you self-host, a new node starts out empty, and you need to [move shards](#moving-shards) onto it yourself.
 
-* Create a new replicated collection by setting the [replication_factor](#replication-factor) to 2 or more and setting the [number of shards](#choosing-the-right-number-of-shards) to a multiple of your number of nodes.
-* If you have an existing collection which does not contain enough shards for each node, you must create a new collection as described in the previous bullet point.
-* If you already have enough shards for each node, and you merely need to replicate your data, follow the directions for [creating new shard replicas](#creating-new-shard-replicas).
-* If you already have enough shards for each node, and your data is already replicated, you can move data (without replicating it) onto the new node(s) by [moving shards](#moving-shards).
+To keep your data available when a node fails, set the [replication_factor](#replication-factor) of your collections to 2 or more. On Qdrant Cloud, shards are replicated automatically to match the replication factor. When you self-host, you need to [create the shard replicas](#creating-new-shard-replicas) yourself.
+
+A collection can only use as many nodes as it has shards, so create your collections with enough shards for every node. Refer to [Choosing the Right Number of Shards](#choosing-the-right-number-of-shards). If an existing collection doesn't have enough shards, [reshard](#resharding) it on Qdrant Cloud, or create a new collection when you self-host.
 
 Qdrant uses the [Raft](https://raft.github.io/) consensus protocol to keep the cluster topology and collection structure consistent across nodes. For how consensus works and what it means for availability, see [Raft consensus](/documentation/scaling/horizontal-scaling/#raft-consensus) in Horizontal Scaling.
 
@@ -146,7 +140,7 @@ When you create a collection, Qdrant splits the collection into `shard_number` s
 
 To ensure all nodes in your cluster are evenly utilized, the number of shards must be a multiple of the number of nodes you are currently running in your cluster.
 
-> Aside: Advanced use cases such as multitenancy may require an uneven distribution of shards. See [Multitenancy](/documentation/production-operations/multitenant-search/).
+> Aside: Advanced use cases such as multitenancy may require an uneven distribution of shards. See [Multitenancy](/documentation/deploy-and-scale/multitenant-search/).
 
 We recommend creating at least 2 shards per node to allow future expansion without having to re-shard. [Resharding](/documentation/cloud/cluster-scaling/#resharding) is possible on Qdrant Cloud, but should be avoided if hosting elsewhere as it would require creating a new collection.
 
@@ -158,12 +152,10 @@ Shards are evenly distributed across all existing nodes when a collection is fir
 
 How existing shards get rebalanced across nodes depends on how you've deployed the cluster:
 
-- In Qdrant Cloud, shards are [rebalanced across the nodes automatically](/documentation/cloud/configure-cluster/#shard-rebalancing) on an ongoing basis to keep total shard count and size even per node across all of your collections.
+- In Qdrant Cloud, shards are [rebalanced across the nodes automatically](/documentation/cloud/configure-cluster/#shard-rebalancing) on an ongoing basis to keep total shard count and size even per node across all of your collections. You can choose to balance by count, by size, or by both (the default), or disable automatic rebalancing.
 - If your cluster is not running in Qdrant Cloud, you need to [manually balance shards](#moving-shards).
 
-### Resharding
-
-*Available as of v1.13.0 in Cloud*
+### Resharding {products="cloud[1.13.0]"}
 
 <aside role="alert">Resharding a large collection can take a long time. It's better to set the desired shard count when <a href="#choosing-the-right-number-of-shards">creating a collection</a>.</aside>
 
@@ -173,9 +165,7 @@ Resharding can change the number of shards both up and down, without having to r
 
 Please refer to the [Resharding](/documentation/cloud/cluster-scaling/#resharding) section in our cloud documentation for more details.
 
-### Moving Shards
-
-*Available as of v0.9.0*
+### Moving Shards {version="0.9.0"}
 
 Qdrant allows moving shards between nodes in the cluster and removing nodes from the cluster. This functionality unlocks the ability to dynamically scale the cluster size without downtime. It also allows you to upgrade or migrate nodes without downtime.
 
@@ -212,9 +202,7 @@ After that, Qdrant will exclude the node from the consensus, and the instance wi
 
 <aside role="status">On Qdrant Cloud, if <a href="/documentation/cloud/configure-cluster/#shard-rebalancing">automatic shard rebalancing</a> is active, a manual move that leaves a node's shard count or size outside the cluster's balance target can be corrected by automatic rebalancing. Disable automatic rebalancing first to manually control shard distribution across nodes.</aside>
 
-### User-Defined Sharding
-
-*Available as of v1.7.0*
+### User-Defined Sharding {version="1.7.0"}
 
 Qdrant allows you to specify the shard for each point individually. This feature is useful if you want to control the shard placement of your data, so that operations can hit only the subset of shards they actually need. In big clusters, this can significantly improve the performance of operations that do not require the whole collection to be scanned.
 
@@ -274,9 +262,7 @@ Another use case for user-defined sharding is time-based sharding, where you rou
 ![Time-based sharding across daily shards](/documentation/tutorials/time-based-sharding/time-based-sharding.png)
 {{< /island >}}
 
-### Shard Transfer Method
-
-*Available as of v1.7.0*
+### Shard Transfer Method {version="1.7.0"}
 
 There are different methods for transferring a shard, such as moving or
 replicating, to another node. Depending on what performance and guarantees you'd
@@ -377,7 +363,7 @@ Shards can be [replicated](/documentation/scaling/horizontal-scaling/#replicatio
 
 ### Replication Factor
 
-When you create a collection, you can control how many shard replicas you'd like to store by changing the `replication_factor`. By default, `replication_factor` is set to `1`, meaning no additional copy is maintained automatically. The default can be changed in the [Qdrant configuration](/documentation/ops-configuration/configuration/#configuration-options). You can change the default per-collection by setting the `replication_factor` when you create a collection.
+When you create a collection, you can control how many shard replicas you'd like to store by changing the `replication_factor`. By default, `replication_factor` is set to `1`, meaning no additional copy is maintained automatically. The default can be changed in the [Qdrant configuration](/documentation/ops-configuration/configuration/#configuration-options), or on Qdrant Cloud in the cluster's [Collection Defaults](/documentation/cloud/configure-cluster/#collection-defaults). You can change the default per-collection by setting the `replication_factor` when you create a collection.
 
 The `replication_factor` can be updated for an existing collection, but the effect of this depends on how you're running Qdrant. If you're hosting the open source version of Qdrant yourself, changing the replication factor after collection creation doesn't do anything. You can manually [create](#creating-new-shard-replicas) or drop shard replicas to achieve your desired replication factor. In Qdrant Cloud (including Hybrid Cloud, Private Cloud) your shards will automatically be replicated or dropped to match your configured replication factor.
 
@@ -387,9 +373,9 @@ This code sample creates a collection with a total of 6 logical shards backed by
 
 Since a replication factor of "2" would require twice as much storage space, it is advised to make sure the hardware can host the additional shard replicas beforehand.
 
-### Creating New Shard Replicas
+### Creating New Shard Replicas {products="!cloud"}
 
-It is possible to create or delete replicas manually on an existing collection using the [Update collection cluster setup API](https://api.qdrant.tech/master/api-reference/distributed/update-collection-cluster). This is usually only necessary if you run Qdrant open-source. In Qdrant Cloud shard replication is handled and updated automatically, matching the configured `replication_factor`.
+It is possible to create or delete replicas manually on an existing collection using the [Update collection cluster setup API](https://api.qdrant.tech/master/api-reference/distributed/update-collection-cluster). This is only necessary if you run Qdrant open-source. In Qdrant Cloud shard replication is handled and updated automatically, matching the configured `replication_factor`.
 
 A replica can be added on a specific peer by specifying the peer from which to replicate.
 
@@ -435,7 +421,7 @@ Qdrant's clients don't distribute requests across nodes on their own. To take fu
 - Ensures replicas on all nodes serve reads.
 - Distributes the coordinator role across nodes. Each node that receives a request fans out the query to the relevant shards, merges the partial results, and returns the final response so the CPU and memory cost of aggregation is shared rather than concentrated on one node.
 
-On Qdrant Cloud, clusters are already behind a load balancer. Send all requests to the endpoint provided for each cluster, and Qdrant Cloud handles the load balancing. If you're self-hosting, you need to set up a load balancer yourself.
+On managed Qdrant Cloud, clusters are already behind a load balancer. Send all requests to the endpoint provided for each cluster, and Qdrant Cloud handles the load balancing. On Hybrid Cloud and Private Cloud, the cluster runs in your own Kubernetes environment, so you configure how it is exposed. Refer to [Exposing Qdrant clusters to your client applications](/documentation/hybrid-cloud/hybrid-cloud-cluster-creation/#exposing-qdrant-clusters-to-your-client-applications) for Hybrid Cloud and [Exposing a Cluster](/documentation/private-cloud/qdrant-cluster-management/#exposing-a-cluster) for Private Cloud. If you're self-hosting, you need to set up a load balancer yourself.
 
 ## Listener Mode
 
