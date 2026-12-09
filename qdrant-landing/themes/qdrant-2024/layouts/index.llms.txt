@@ -21,7 +21,7 @@
 {{ $docs := site.GetPage "/documentation" -}}
 {{- range slice
   (dict "name" "Develop" "key" "develop" "landing" "/documentation" "hint" "a specific data, indexing, or search feature, the Inference API, Qdrant Edge, or FastEmbed")
-  (dict "name" "Deploy" "key" "deploy" "landing" "/documentation/deploy-tab" "hint" "self-hosted configuration, scaling, optimization, and monitoring, or a specific Managed, Hybrid, or Private Cloud task such as authentication, backups, or Terraform")
+  (dict "name" "Deploy" "key" "deploy" "landing" "/documentation/deploy-tab" "hint" "self-hosted configuration, scaling, optimization, and monitoring, or a specific Managed Cloud (dedicated cluster or Serverless), Hybrid, or Private Cloud task such as authentication, backups, or Terraform")
   (dict "name" "Ecosystem" "key" "ecosystem" "landing" "/documentation/ecosystem-tab" "hint" "a specific migration source, or an integration with a framework, embedding provider, platform, or data tool") }}
 {{- $top := "" -}}
 {{- $full := "" -}}
