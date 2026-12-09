@@ -1,8 +1,8 @@
 ---
 draft: false
 title: "Sparse Search in Qdrant: What's Now and What's Next"
-short_description: "A deep dive into the current state and future of sparse search in Qdrant"
-description: "We go through the internals of sparse search in Qdrant, the optimizations we have in place to make inverted indexes faster, and some interesting research we are keeping an eye on to make our sparse retrieval more performant and scalable."
+short_description: "How sparse search works in Qdrant today, and why a paper claims that exact search can beat the approximate kind"
+description: "We go through the internals of sparse search in Qdrant, the optimizations we have in place to make inverted indexes faster, and a recent paper that claims exact sparse search can be up to 84x faster than ours."
 social_preview_image: /articles_data/sparse-search-now-and-next/preview/social_preview.jpg
 preview_dir: /articles_data/sparse-search-now-and-next/preview
 weight: 1
@@ -16,29 +16,34 @@ keywords:
 category: qdrant-internals
 ---
 
-Over the past few months, we at Qdrant have researched how to make sparse search faster at scale. This article walks through how sparse search works in Qdrant today, and through some innovations in the field that we are watching.
+On a gloomy November Monday, a couple weeks ago, I came across a very interesting paper that claimed we could make exact sparse search 6 to 84 times faster than what it is today in Qdrant: since, in the past few months, I've been deep in research to improve the performance of sparse retrieval using approximate search, I was really curious to explore the tricks in the paper, and, in this article, I am going to guide you through them, after taking you on a tour of how Qdrant does sparse search today.
 
-## Sparse Vectors and Inverted Indices
+<aside status="info">
+    This article is the second of a two-parts series on sparse search. Here, we'll take a detailed look at search internals, so if you need a refresher of the basics I'd recommend reading the <a href="/articles/sparse-query-cutting/">first part</a>.
+</aside>
 
-This article assumes you know what sparse vectors and inverted indices are. If you need a refresher, start with the [Back to Basics](https://qdrant.tech/articles/sparse-query-cutting/#back-to-basics) section of our article on sparse query cutting. In short: an inverted index keeps, for each term, a *posting list* with the IDs of the vectors that contain it and their weights, sorted by ID. Here, we focus on how Qdrant implements them.
+This article is intended for engineers who run or build search infrastructure and who like performance and optimizations: Rust code, deep technical explanations and numbers should be expected (_viewer discretion is advised_). 
 
-Qdrant represents sparse vectors not as a `HashMap`, but as two separate lists of dimension IDs and weights:
+## How Qdrant Stores Sparse Vectors
+
+Before we talk about speed, let's agree on what is being searched: Qdrant keeps, for every term (also called *dimension*), a *posting list* that holds the IDs of the points containing that term together with their weights, sorted by ID. A query is then answered by walking the posting lists of its terms and summing up the products of query weights and point weights.
+
+A sparse vector itself is stored as two parallel lists, one with the dimension IDs and one with the weights:
 
 ```rust
 pub struct SparseVector {
-    // Indices must be unique
+    /// Indices must be unique
     pub indices: Vec<u32>,
     /// Values and indices must be the same length
     pub values: Vec<f32>,
 }
-
 ```
 
-Inside a segment, the dimension IDs are also not the ones of the original vectors. They are remapped to small consecutive numbers: the first dimension the segment sees gets ID 0, the second gets 1, and so on. 
+Points live in *segments*, the units Qdrant uses to split a collection so that searching, indexing, and optimizing can happen independently of each other (see [the optimizer docs](/documentation/ops-optimization/optimizer/) for how they are created and merged), and each segment has its own inverted index. 
 
-So the inverted index is just an array of posting lists. The `IndicesTracker` keeps the mapping `model_dimension_id -> segment_dimension_id`, and, at search time, it remaps the query the same way, and drops the query dimensions that the segment does not have, since they cannot contribute to the score.
+Inside a segment the dimension IDs of the original model are remapped to small consecutive numbers, so that the first dimension the segment sees gets ID 0, the second gets 1, and so on, which means that the whole inverted index can be a plain array of posting lists indexed by these numbers instead of a map, and that fetching a posting list is a single array access. An `IndicesTracker` keeps the mapping from model dimension to segment dimension, and, at search time, it remaps the query in the same way and drops the query dimensions that the segment has never seen, since they cannot contribute to the score.
 
-Here’s how that looks in practice:
+Here is how that looks in source code:
 
 ```rust
 pub struct InvertedIndexRam {
@@ -57,31 +62,34 @@ pub struct PostingList {
 }
 ```
 
-This is a RAM index: Qdrant has three variants of inverted index, which differ in where their data lives, and this post focuses on the mutable, in-memory one (`InvertedIndexRam`), because it is the one that accepts writes, and only briefly touches upon the immutable structures.
+This is the mutable, in-memory index (`InvertedIndexRam`), the one that accepts writes and the one we will focus on, because it is where most of the interesting tricks live.
 
-## The Mutable, In-Memory Index
+## Where the Time Goes
 
-`InvertedIndexRam` lives fully in memory, on the heap (it is one of the non-evictable data structures by default), and is never saved to disk. Qdrant rebuilds it from the vector storage each time the segment loads. This keeps search fast, and writes (upserts and deletions) need no round trip to disk to update the index. 
+The mutable index lives fully in memory, on the heap, and is what we call a _pinned_ data structure, meaning it can never be evicted from memory. The direct consequence of this is that sparse search stays fast, even at scale, and the index accepts upserts and deletions without doing a full round-trip to disk, but this index is of course volatile and has to be reconstructed from disk for each segment at startup or reload. Also, if your index were to outgrow your RAM (which could happen in particularly memory-constrained environments), you would either have to move it to the _cached_ or _cold_ [memory tier](/documentation/ops-configuration/memory-tiers/), or your server would keep getting OOM-killed.
 
-On top of a classic inverted index, a sparse search in Qdrant uses three tricks: plain search for filters that match few points, batch scoring for indexed search, and “look-ahead” pruning that skips low-value regions of posting lists. The first two work on every index type, while pruning is specific to the mutable index. Let’s look at each of them.
+Keeping everything in RAM still does not make a naive search fast _enough_, because a query has to touch a lot of postings. Luckily, Qdrant uses three tricks to touch fewer of them or to touch them more cheaply: plain search for filters that match very few points, batch scoring for everything else, and look-ahead pruning for the longest posting lists. 
 
-### Plain Search For “Just a Few Points”
 
-With a filter, Qdrant first estimates how many points will survive it (the *query cardinality*). If the estimate is below `full_scan_threshold` (5,000 by default), it uses plain search: scoring only those points is cheaper than walking posting lists whose elements would be mostly rejected by the filter. 
+### When the Filter Leaves Only a Few Points
 
-Plain search collects the IDs of the surviving points in sorted order. For each ID, it asks every posting list whether it holds that ID, then scores the query against the weights it found:
+Queries often require filtering, for example to find products that can be shipped to a given region or the documents that belong to a specific costumer, and filters that are highly selective might keep only a few hundred points out of millions. At that point, walking the posting lists of the query terms would mean reading a huge number of elements just to throw most of them away (because they don't match the filter), so Qdrant first estimates how many points will survive the filter (the *query cardinality*) and, if the estimate is below `full_scan_threshold` (5,000 vectors by default), it switches to plain search, which scores only the surviving points directly.
+
+Plain search collects the IDs of the surviving points in sorted order, and for each ID it asks every posting list of the query whether it holds that ID, then scores the query against the weights it found, as in this example where the filter keeps four points:
 
 {{< island path="content/articles/headless/sparse-search-now-and-next/plain-search" width="900" ratio="900 / 440" title="Plain search: for each point the filter keeps, ask every posting list whether it holds that ID, then score the query against the weights found." >}}
 Animated diagram. A filter keeps four points, d3, d5, d9, and d11. For each one, in ID order, both posting lists are asked whether they hold it, and the score is the sum of query weight times point weight.
 {{< /island >}}
 
-### Indexed Search In Batches
+<!-- Diagram idea (Dylan): start paused, "Step" as the main control, larger labels, and the same numbered-panel format as the batch scoring diagram. A styled table (one row per kept point, with its matches and final score) is the alternative. -->
 
-Plain search is only good for “just a few points”. Without a filter, or with a filter that is not particularly selective, the inverted index does the work. The most naive approach would be to keep a `point ID -> score` map and go query term by query term through the posting lists, adding `query_weight x point_weight`  to `scores[point_id]` , then sort the scores and return the top-K candidates.
+### When the Filter Does Not Help
 
-This works for a small collection, but, with millions of documents, every update to the map is a random memory access, and memory is much slower than the CPU: we need a layout that fits in the CPU cache.
+Without a filter, or with one that keeps most of the collection, we are back to walking posting lists: the most naive way to do it is to keep a map from point ID to score, go through the query terms one by one, add `query_weight x point_weight` to the entry of each point that appears in the list, and finally sort the map to extract the top-K candidates, meaning the K points with the highest scores.
 
-So we do not score all points at once: we work on one *batch* at a time, iterating over ranges of up to 10,000 consecutive IDs. Each posting list keeps a cursor that points at its next unscored element, and the batch starts at the smallest ID under any cursor. Inside the batch, each list scores only the elements it holds. The scores go into a dense array with one slot per ID of the batch, so the scoring is just:
+This works for a small collection, but with millions of documents every update to the map is a random memory access, and memory is much slower than the CPU, so what we need is a layout in which the scores being updated fit in the CPU cache, which is why Qdrant does not score all points at once but works on one *batch* at a time, iterating over ranges of up to 10,000 consecutive IDs.
+
+Each posting list keeps a cursor that points at its next unscored element, and a batch starts at the smallest ID under any cursor. Inside the batch every list scores only the elements it holds, and the scores go into a dense array with one slot per ID of the batch, so the core of the scoring is just:
 
 ```rust
 for posting in self.postings_iterators.iter_mut() {
@@ -94,110 +102,97 @@ for posting in self.postings_iterators.iter_mut() {
 }
 ```
 
-After all lists are scored, we read the array once: a slot goes to the top-K pool only if its score beats the pool’s current worst score (the *threshold*), while slots that no list touched stay at zero and are never returned.
-
-Scoring a batch moves every cursor past the end of that batch: then we compute `next_min_id`, the smallest ID under any cursor, and start the next batch there. This works because each list is sorted by ID, so a cursor only moves forward. It is also efficient: empty stretches of the ID space are skipped, and the score array is small enough to stay in the CPU cache.
-
-After every batch, we drop the lists whose cursor reached the end (no more elements to score). In the mutable index, we can also skip some of the remaining work: the next section shows how.
+After all the lists are scored, we read the array once, and a slot enters the *top-K pool* (the running set of the K best-scoring points found so far) only if its score beats the pool's current worst score, which we call the *threshold*, while untouched slots stay at zero and are never returned. Scoring a batch moves every cursor past the end of that batch, so the next batch starts at the smallest ID across all the lists, which works because each list is sorted by ID and a cursor only ever moves forward, and which also means that empty stretches of the ID space are skipped and cost nothing.
 
 {{< island path="content/articles/headless/sparse-search-now-and-next/batch-scoring" width="900" ratio="900 / 430" title="Indexed search in batches: a window of IDs, a dense score array, the top-K pool, and the jump to `next_min_id`. A window is 5 IDs here and up to 10,000 in Qdrant." >}}
 Animated diagram. Posting lists are scored one window of IDs at a time into a dense array, the array is read once to update the top-K pool, and the next window starts at the smallest ID under any cursor.
 {{< /island >}}
 
-### The `max_next_weight` Trick for Pruning
+### Don't Read What Cannot Win
 
-Batch scoring is cheap for each element, but it still reads every element of every list. This is wasteful for the longest lists, the ones of the “hot” terms: once the top-K pool is full, a point that appears only in such a list often cannot score high enough to enter the pool, so reading it is wasted work.
+Batch scoring is cheap per element, but it still reads every element of every list, and that might not be optimal for the longest lists (which correspond to very "popular" terms of the sparse vocabulary). Many of the elements in these lists only share one term with the query, so their score only comes from that posting. When the top-K pool is full, it's very unlikely that documents carried only by one list will make it, so reading all of them can be wasteful. 
 
-So, after each batch, we can ask: can the rest of this list still change the top-K? To answer without reading the list, each element in the mutable index carries one extra value, next to its ID and weight:
+To know when that is the case without reading the list, each element in the mutable index carries one extra value next to its ID and weight:
 
 ```rust
 pub struct PostingElementEx {
     pub record_id: u32,
-    pub weight: f32,            
+    pub weight: f32,
     pub max_next_weight: f32,
 }
 ```
 
-The `max_next_weight` field holds the largest weight among the elements *after* this one in the list. It is a look-ahead: it tells us the best that the rest of the list can offer, without reading it.
-
-[3-look-ahead-value.html](Sparse%20Search%20In%20Qdrant%20What%E2%80%99s%20Now%20and%20What%E2%80%99s%20Next/3-look-ahead-value.html)
-
-When we are done scoring a batch, have dropped the empty lists and the top-K pool is full, we try to skip a part of one list:
+The `max_next_weight` field holds the largest weight among the elements that come *after* this one in the list, so it is a look-ahead that tells us the best the rest of the list can offer. When we are done scoring a batch, have dropped the exhausted lists, and the pool is full, we try to skip a stretch of the longest remaining list:
 
 1. We move the longest remaining list to the front, since it has the most to gain.
-2. We compute `next_min_id` over all the *other* lists: the smallest ID under their cursors.
+2. We compute `next_min_id` over all the *other* lists, meaning the smallest point ID under their cursors (remember that every list is sorted by ID in ascending order).
 3. If the current ID of the longest list is smaller than that, there is a stretch of IDs that only the longest list covers.
-4. We compute the best score that any element in the stretch can reach: `max(weight, max_next_weight) × query weight`. 
-5. If this bound is not higher than the worst score in the top-K pool, no point in the stretch can make it to the top-K. We move the cursor ahead to `next_min_id`, and start the next batch there.
+4. We compute the best score that any element in the stretch can reach, which is `max(weight, max_next_weight) × query weight`.
+5. If this bound is not higher than the worst score in the top-K pool, no point in the stretch can make it into the top-K, so we move the cursor ahead to `next_min_id` and start the next batch there.
 
-This works because the points in the skipped stretch are present only in the longest list, so their whole score comes from it. At `next_min_id`, another list holds a point too, its weight adds to the sum, and the bound no longer holds: the search stops skipping there and scores normally.
+<!-- Diagram idea (mrscoopers): a visual to follow these five steps, together with a small one for what max_next_weight holds. This is the missing look-ahead diagram. -->
 
-This trick has two limits:
+This is safe because the points in the skipped stretch are present only in the longest list, so their whole score comes from it, while at `next_min_id` another list holds a point too, its weight adds to the sum, and the bound no longer holds, so the search stops skipping there and scores normally. 
 
-- It only works with the mutable index: the immutable structures do not store `max_next_weight`, to save space, so the bound is not available there.
-- It needs non-negative query weights: a negative weight turns the largest weight into the smallest product, so the bound would be wrong.
+The trick has two limits: it needs non-negative query weights, because a negative weight turns the largest weight into the smallest product and the bound would be wrong, and it works only on the mutable index, because the read-only structures that we are about to meet do not store `max_next_weight` (the reason, however disappointing that might be, is just to save space).
 
-### Persisting Changes
+### What Happens When Qdrant Restarts
 
-Since the mutable index is never saved, you might wonder whether your changes are volatile: they are not.
+Since the mutable index is never saved, you might wonder whether your changes are volatile and, of course, they are not: every write goes to the WAL (write-ahead log) and to the vector storage on disk, and both are persistent, so the mutable index is only a structure derived from them and kept in memory to keep updates fast, and after a restart Qdrant replays the WAL and rebuilds the index from the vector storage.
 
-Every write goes to the WAL (write-ahead log) and to the vector storage on disk, and both are persistent: the mutable index is only a structure derived from them, kept in memory so that updates stay fast. If Qdrant restarts, it replays the WAL and rebuilds the index from the vector storage: no point is lost.
+Having the whole index in RAM is the price of accepting writes, so once a segment grows big enough and stops changing, the optimizer replaces its mutable index with an immutable one (compressed and saved to disk), which comes in two flavors that differ in where the data lives while Qdrant is running.
 
-Later, when a segment grows big enough, the optimizer turns it into a compressed, read-only index. This one is saved to disk, and loaded as it is at the next start.
+The immutable in-RAM index is loaded into memory at startup, so it searches as fast as the mutable one and takes less space, while the immutable on-disk index stays on disk and is read when needed, so it is slower but lets a sparse collection grow beyond the memory of the machine (as said above, you can control this with memory tiers). Both leave out the look-ahead values to save space, so the pruning from the previous section works only on the mutable index.
 
-This read-only index has no look-ahead, so it cannot skip parts of a list. This is where the approximate options come in.
+## What's Next for Qdrant: Approximate Sparse Search
 
-## What’s Next: Approximate Search and Performance Optimizations
+If you look at what we have just seen, every trick tries to make a query read fewer postings, and the most direct way to read fewer postings is to read fewer posting lists, which is the idea behind `max_sparse_dims`, coming in Qdrant 1.21 and described in [part one](/articles/sparse-query-cutting/) of this series: it limits a query to its top-N dimensions, selected by largest absolute weight, and thus limits the number of posting lists the query has to visit. It speeds up the long tail of queries (documents used as queries, p95 and p99) by 1.4 to 2.6 times while retaining 95% of recall, and it was inspired by [SEISMIC](https://dl.acm.org/doi/10.1145/3626772.3657769), an approximate sparse index from the [TuskANNy group](https://tuskanny.com), whose research we keep studying as a source of ideas for scaling approximate sparse search in Qdrant even further.
 
-One of our main research threads around sparse retrieval has been to find a way to bring approximate search, which is what we’re already using for dense vectors. The first step in this direction has been [the introduction of `max_sparse_dims`](https://qdrant.tech/articles/sparse-query-cutting/) in Qdrant 1.21, which limits a query to its top-N dimensions, selected by largest absolute weight, thus limiting the number of posting lists the query visit. The introduction of this trick allows us to speed up the long tail of queries (documents-as-queries, p95/p99) by 1.4-2.6x, while still retaining 95% of recall.
+## The Exact Alternative: The `abc` Index
 
-We introduced `max_sparse_dims` inspired by [SEISMIC](https://dl.acm.org/doi/10.1145/3626772.3657769), an approximate sparse index introduced by the [TuskANNy group](https://tuskanny.com), whose research we’ve been studying to bring even more scalable approximate search in Qdrant (stay tuned!).
+Approximate search is not the only way to go faster, though, and the paper that started this article comes from the same research group: [*The abc index: Exact Retrieval for Learned Sparse Representations*](https://arxiv.org/pdf/2611.28555) argues that the belief that approximate indexes are always faster than exact ones is simply wrong. The author builds an exact index, with no parameters to tune and no recall to give up, entirely out of well-known information retrieval optimization techniques, and on MS MARCO, encoded with four learned sparse models, they report it being 6.5 to 84 times faster than the exact search of Qdrant, 13 to 55 times faster than that of Lucene, and, at a high number of results (k=1000), even faster than the approximate indexes they compare against, with an index that is 1.5 to 3.6 times smaller than theirs. These are the authors' measurements and we have not reproduced them yet, but the gap is big enough that the interesting question is where it comes from, and the answer is that none of the ingredients is new while the way they are combined is.
 
-Also from the TuskANNy group comes another interesting idea on which we’re keeping an eye on, which involves exact search, and tries to make it more performant by going back to “old” performance tricks that, compounded, have a strong effect on speed while not losing quality. They call this the [`abc` Index](https://arxiv.org/pdf/2611.28555). 
-
-### `abc` Index
-
-The `abc` index uses three core optimizations to improve performance of standard inverted indexes:
-
-| **Optimization** | **Meaning** |
+| **Ingredient** | **What it does** |
 | --- | --- |
-| Term-At-A-Time (TAAT) | Read one posting list in full, then the next one and so on. Add scores into one dense array |
-| Block-Max MaxScore (BMMS) | Skip work when a block cannot reach the top-K pool |
-| Doc-ID reordering | Reorder similar documents so that they are close in the ID space, to make posting lists more compact |
+| Term-At-A-Time (TAAT) | Reads one posting list in full, then the next one, adding scores into one dense array |
+| Block-Max MaxScore (BMMS) | Skips work when a block cannot reach the top-K pool |
+| Doc-ID reordering | Places similar documents close together in the ID space, so that posting lists become more compact |
 
-These optimizations make sense in the context of the core trick that the `abc` index uses to organize documents and posting lists (and the main difference from Qdrant): hard blocks.
+What makes these ingredients work together, and the main difference from what Qdrant does today, is the layout that the whole index is built on: *hard blocks*.
 
-Document IDs are numbers, and they are grouped by hard blocks of 8192 elements each: this means each ID falls in block `num_id // 8192` (e.g. `20_000 // 8192 = 2` ) and can be represented, within the block, with its offset (`num_id % 8192` , which, for our example, is `20_000 % 8192 = 3616`): since `8192 = 2^13`, we can represent the offsets of each block with `u16` numbers instead of `u32` or `u64` global IDs. 
+### Cutting the ID Space Into Hard Blocks
 
-At this point, we organize the posting list according to the same blocks we divided the ID space into: 
+Document IDs are numbers, and the `abc` index groups them in fixed blocks of 8,192 IDs: an ID falls in block `id // 8192` (for example `20_000 // 8192 = 2`) and is represented inside the block by its offset (`id % 8192`, which for our example is `20_000 % 8192 = 3616`), and since `8192 = 2^13` every offset fits in a `u16` instead of a `u32` or `u64` global ID. The posting list is then organized along the same blocks:
 
 ```rust
 struct PostingList {
-    used_blocks: Vec<bool>,
-    block_ranges: Vec<u32>,
-    offsets: Vec<u16>,
-    weights: Vec<u8>
+	used_blocks: Vec<bool>,
+	block_ranges: Vec<u32>,
+	offsets: Vec<u16>,
+	weights: Vec<u8>
 }
 ```
 
-So, imagine our posting list for the term “Qdrant” has documents with ID 20,000 and 3,616, which fall in block 0 and 2, both with offset 3,616, and imagine we have five total blocks (approx. 40,000 points). Our posting list will only have two used block (set to `true`), each with one element in it:
+To see how this looks, imagine that the term "Qdrant" appears in the documents with IDs 3,616 and 20,000, which fall in block 0 and block 2 with the same offset, 3,616, and imagine that we have five blocks in total (about 40,000 points): the posting list marks only blocks 0 and 2 as used, and it stores one offset and one weight for each of them.
 
 ```rust
 let posting_qdrant = PostingList {
-    used_blocks: vec![true, false, true, false, false], // only using blocks 0 and 2
-    offsets: vec![3616, 3616],
-    block_ranges: vec![0, 1, 2], // block 0: [0, 1), block 2: [1, 2)
-    weights: vec![82, 194]
-} 
+	used_blocks: vec![true, false, true, false, false], // only blocks 0 and 2 are used
+	offsets: vec![3616, 3616],
+	block_ranges: vec![0, 1, 2], // block 0: [0, 1), block 2: [1, 2)
+	weights: vec![82, 194]
+}
 ```
 
 {{< island path="content/articles/headless/sparse-search-now-and-next/abc-layout" width="900" ratio="900 / 390" title="How the `abc` index stores one term: IDs cut into blocks, one flag per block, and a slice of offsets and weights per used block." >}}
 Diagram. The posting list for one term stores a used-blocks flag per block, then offsets and weights only for the blocks in use.
 {{< /island >}}
 
-Now let’s imagine a second term, “we”, that instead has documents only in block 1, and “love”, that has documents in block 0 and 4. To decide which blocks a query containing “we love Qdrant” should visit, we do a OR between the `used_blocks` fields of all terms in the query (the `abc` index paper uses bitvectors instead of booleans, but the concept is the same):
+### Deciding Which Blocks to Visit
 
-```text
+The reward for this layout comes at query time: if "we" appears only in block 1 and "love" in blocks 0 and 4, then for a query like "we love Qdrant" we can find the blocks that are worth visiting with a plain OR of the `used_blocks` of its terms (the paper uses bit vectors instead of booleans, but the idea is the same), and every block outside that result is skipped without being looked at.
+
+```
               b0       b1        b2       b3       b4
 "we"         false    true     false    false    false
 "love"       true     false    false    false    true
@@ -206,42 +201,44 @@ Now let’s imagine a second term, “we”, that instead has documents only in 
 OR           true     true     true     false    true
 ```
 
-Now, for each block that the query touches, we go through each query term and, if the query term happens to have offsets in that block, we score them and put the score inside the dense array (similarly to how we do batch scoring in Qdrant):
+### Scoring a Block
+
+For every block that survives, we go through the query terms, skip those that have nothing in the block, and add the score of each of their offsets into a dense array that has one slot per offset of the block:
 
 ```rust
 for block in blocks_to_visit {
-    let scores = vec![0.0; 8192] // block-sized scores
-    for (term, q_weight) in query.vector {
-        // ignore if the term does not use the block
-        if !postings[term].used_blocks[block] { continue; }
-        // fold the query weight into the term's quantization parameters, once per term
-        let a = q_weight * quant_offsets[term];
-        let b = q_weight * quant_scales[term];
-        for (offset, weight) in postings[term].offsets.iter().zip(postings[term].weights) {
-            scores[offset] += a + b * (weight as f32)
-        }
-    }
+	let scores = vec![0.0; 8192]; // block-sized scores
+	for (term, q_weight) in query.vector {
+		// ignore if the term does not use the block
+		if !postings[term].used_blocks[block] { continue; }
+		for (offset, weight) in postings[term].offsets.iter().zip(postings[term].weights) {
+			// weights are stored as u8 and rescaled to f32 here, a detail we skip
+			scores[offset] += q_weight * weight as f32
+		}
+	}
 }
 ```
 
-When all terms are done, one pass over the array pushes the scores that beat the top-K threshold to the heap, and resets each slot to zero. It works very similar to Qdrant, but here the slot is simply the offset inside the block, so we don’t have to find the start of the next block and we don’t have to subtract anything from the ID. The 8192 slots stay in the fastest CPU cache. (The `a` and `b`  in the code above come from the `u8` quantization of each term: folding the query weight in once per term leaves one multiply-add for each posting.)
+When all terms are done, one pass over the array pushes the scores that beat the top-K threshold into the heap and resets each slot to zero. If this sounds familiar it is because it is the same idea as Qdrant's batch scoring, with one difference that we can feel in the code: the slot is simply the offset inside the block, so we never have to find where the next batch starts and we never subtract anything from the ID, in contrast to the `local_id = id - batch_start_id` line of the batch scoring code, and the 8,192 slots stay in the fastest CPU cache. For a term that fills most of a block the index even drops the offsets and stores one weight for every ID that could fall in the block, with a weight of 0.0 meaning "absent", which is rare for such a term and turns scoring into a sequential loop that the CPU can vectorize.
 
-When a term fills most of a block, we don’t store offsets: we just keep one weight for every ID that would fall in the block, with 0 meaning “absent” (which is rare in this case, that’s why it’s efficient): scoring becomes a sequential loop that the CPU can vectorize.
+### Skipping Blocks That Cannot Win
 
-As we saw for pruning in Qdrant, exact search does not have to score everything: the pruned variant of `abc`, `abc-bmms`, stores for each term the largest weight in each sub-block of 1,024 IDs, computed at build time. Unlike `max_next_weight`, this also works on the compressed index. At query time:
+Like the look-ahead trick in Qdrant, `abc` knows that exact search does not have to score everything, and its pruned variant, `abc-bmms`, stores for each term the largest weight in each sub-block of 1,024 IDs, computed at build time, with the nice property that, unlike `max_next_weight`, this works on the compressed index as well. At query time it proceeds like this:
 
-1. Summing `query weight × maximum` over the terms gives an upper bound for each block. Blocks are visited from the highest upper bound down.
-2. When the next upper bound is not higher than the top-K threshold, the search stops.
-3. Inside a block, terms too weak to put a document inside the top-K, even together, are not read in full: only the other terms are scored, and the surviving documents get the missing weights by lookup.
+1. Summing `query weight × maximum` over the terms gives an upper bound for each block, and blocks are visited from the highest upper bound down.
+2. When the next upper bound is not higher than the top-K threshold, the search stops, because no remaining block can change the result.
+3. Inside a block, terms that are too weak to put any document into the top-K, even together, are not read in full: only the other terms are scored, and the surviving documents get the missing weights by lookup.
 
 {{< island path="content/articles/headless/sparse-search-now-and-next/abc-search" width="900" ratio="900 / 340" title="Side by side: `abc` reads every block in ID order, while `abc-bmms` reads blocks by upper bound and stops early." >}}
 Animated diagram comparing abc, which reads every block in ID order, with abc-bmms, which visits blocks by upper bound and stops once the next bound cannot beat the top-K threshold.
 {{< /island >}}
 
-The last piece is doc-ID reordering: documents that share terms get close IDs, so postings can use fewer, denser blocks and the index shrinks. The paper makes the standard method about 20x faster, so the whole build takes seconds.
+### Making Blocks Dense With Doc-ID Reordering
 
-## Conclusion
+The last ingredient is what makes all the others pay off: if documents that share terms get close IDs, then posting lists need fewer blocks and fill them more densely, which shrinks the index, makes the dense-block case more common, and gives the upper bounds more chances to prune. The paper makes the standard reordering method about 20 times faster, so that the whole build takes seconds, which removes the usual objection that reordering is too expensive to be practical.
 
-Sparse search in Qdrant today uses inverted indexes with a few performance tricks on top: it works well, but, as for everything, we want to make it even faster and more scalable.
+## What We Take From It
 
-In  this sense, we are now exploring two directions: approximate search, starting with `max_sparse_dims`, and faster exact search, where ideas like the `abc` index (hard blocks, block-level bounds, and doc-ID reordering) show how much room is left. Stay tuned!
+The part that I find most interesting is that `abc` does not rely on a single clever trick, but on the way a few old ones compound once they share a layout, and that is a useful lesson for anyone who maintains an inverted index, because the ideas can be tried one at a time: if your posting lists are already blocked, a dense score array per block and block-level upper bounds are cheap to add, and if they are not, a block layout with `u16` offsets is the change that makes everything else possible, while ID reordering is worth testing on its own, since it helps whatever you do afterwards.
+
+For Qdrant this gives us two directions to work on at the same time: approximate search, starting with `max_sparse_dims` and with the ideas of SEISMIC, for the workloads that can trade a little recall for a lot of speed, and a faster exact search, for the ones that cannot, where `abc` is now the baseline that we want to measure ourselves against. Part of the fun of working on this is that nobody knows yet where the two meet, and we will keep sharing what we find along the way.
