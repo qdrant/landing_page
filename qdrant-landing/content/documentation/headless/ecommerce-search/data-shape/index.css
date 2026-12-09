@@ -7,6 +7,9 @@
 .ecd .ecd-col + .ecd-col { border-left: 1px solid var(--im-line); }
 .ecd .ecd-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
 .ecd .ecd-name { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+.ecd a.ecd-name { color: inherit; text-decoration: underline; text-decoration-color: var(--im-line-2); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.ecd a.ecd-name:hover { text-decoration-color: currentColor; }
+.ecd a.ecd-name:focus-visible { outline: 2px solid var(--im-violet); outline-offset: 3px; border-radius: 2px; }
 .ecd .ecd-kind { font: 400 12px/1 var(--im-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--im-dim); }
 
 .ecd .ecd-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
