@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" role="img" aria-labelledby="description">
+  <desc id="description">Product titles pass through an embedding model. The database stores their vectors and stock status. The query passes through an embedding model and retrieves ranked in-stock matches from the database.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#656b7f"/>
+    </marker>
+  </defs>
+  <g font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">
+    <g fill="#656b7f" font-size="15">
+      <text x="107" y="21">Ingestion</text>
+      <text x="333" y="21">Search</text>
+    </g>
+    <g fill="#f0f3fa" stroke="#abb1c7">
+      <rect x="9" y="33" width="196" height="34" rx="6"/>
+      <rect x="235" y="33" width="196" height="34" rx="6"/>
+      <rect x="9" y="89" width="196" height="34" rx="6"/>
+      <rect x="235" y="89" width="196" height="34" rx="6"/>
+      <rect x="9" y="145" width="196" height="56" rx="6"/>
+      <rect x="235" y="145" width="196" height="56" rx="6"/>
+      <rect x="235" y="221" width="196" height="26" rx="6"/>
+    </g>
+    <g fill="none" stroke="#656b7f" stroke-width="1.5" marker-end="url(#arrow)">
+      <path d="M107 69 V87"/>
+      <path d="M333 69 V87"/>
+      <path d="M107 125 V143"/>
+      <path d="M333 125 V143"/>
+      <path d="M207 173 H233"/>
+      <path d="M333 203 V219"/>
+    </g>
+    <g fill="#303547" font-size="18">
+      <text x="107" y="56">Product titles</text>
+      <text x="333" y="56">Shopper's query</text>
+      <text x="107" y="112">Embed titles</text>
+      <text x="333" y="112">Embed query</text>
+      <text x="107" y="169">Store vectors</text>
+      <text x="333" y="169">Find neighbors</text>
+      <text x="333" y="240">Ranked matches</text>
+    </g>
+    <g fill="#656b7f" font-size="15">
+      <text x="107" y="189">with stock status</text>
+      <text x="333" y="189">in stock only</text>
+    </g>
+  </g>
+</svg>

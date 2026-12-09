@@ -1,12 +1,13 @@
 ---
-title: "What is a Vector Database?"
+title: "What Is a Vector Database? How It Works"
 draft: false
-short_description:  What Is a Vector Database? Concepts, Architecture & Use Cases | Qdrant
-description: Discover how vector databases power semantic search by understanding the meaning behind your data. This guide breaks down how they work and why they've become the backbone of modern AI search.
+short_description: See how a vector database finds similar items and when to use one.
+description: Learn what a vector database stores, how similarity search works, and when to use a dedicated system or keep vectors in Postgres.
 preview_dir: /articles_data/what-is-a-vector-database/preview
 weight: 30
 social_preview_image: /articles_data/what-is-a-vector-database/preview/social_preview.png
 date: 2024-10-09T09:29:33-03:00
+lastmod: 2026-12-08
 aliases: [ /blog/what-is-a-vector-database/ ]
 author: Sabrina Aquino & Chadha Sridi
 featured: true 
@@ -17,86 +18,63 @@ tags:
 category: vector-search-fundamentals
 ---
 
-## An Introduction to Vector Databases
+<a id="an-introduction-to-vector-databases"></a>
 
-Most of the millions of terabytes of data we generate each day is **unstructured**. Think of the meal photos you snap, the PDFs shared at work, or the podcasts you save but may never listen to. None of it fits neatly into rows and columns.
+A **vector database** stores embeddings, which are lists of numbers that represent text, images, or other data. It indexes those embeddings and finds items closest to a query vector. This lets AI applications retrieve related items, such as product recommendations or relevant passages for a chatbot, even when the words differ.
 
-Unstructured data lacks a strict format or schema, making it challenging for conventional databases to manage. Yet, this unstructured data holds immense potential for **AI**, **machine learning**, and **modern search engines**.
+## How Does a Vector Database Work? {#the-vector-search-workflow}
 
-### The Challenge with Traditional Databases
+Say you're shopping for "boots for hiking in the rain." The catalog calls one pair "waterproof trail footwear." A search that matches individual words can miss that title. An embedding model can place the query and title close together because they describe similar things.
 
-Traditional [OLTP](https://www.ibm.com/topics/oltp) and [OLAP](https://www.ibm.com/topics/olap) databases have been the backbone of data storage for decades. They are great at managing structured data with well-defined schemas, like `name`, `address`, `phone number`, and `purchase history`.
+### What Is a Vector?
 
-{{< island path="content/headless/what-is-a-vector-database/figure" ratio="640 / 212" title="OLTP databases store data by row; OLAP databases store it by column. Both expect structured data with a fixed schema." >}}
-![Two tables with the same columns and rows: the OLTP table groups cells by row, the OLAP table groups cells by column](/articles_data/what-is-a-vector-database/oltp-vs-olap.svg)
+A **vector** is a list of numbers. An [embedding](/articles/what-are-embeddings/) is a vector that represents a piece of data, such as a product title or a photo. An embedding model learns which inputs are related and tends to place their vectors near one another.
+
+{{< island path="content/headless/what-is-a-vector-database/figure" ratio="440 / 250" title="At ingestion, the database stores product embeddings and metadata. At query time, it ranks the closest matches that meet the filter." >}}
+![One path embeds product titles and stores the vectors with stock status. The other embeds the query, finds similar vectors among in-stock products, and returns ranked matches.](/articles_data/what-is-a-vector-database/search-workflow.svg)
 {{< /island >}}
-
-But when data can't be easily categorized, like the content inside a PDF file, things start to get complicated. 
-
-You can always store the PDF file as raw data, perhaps with some metadata attached. However, the database still wouldn’t be able to understand what's inside the document, categorize it, or even search for the information that it contains.
-
-Also, this applies to more than just PDF documents. Think about the vast amounts of text, audio, and image data you generate every day. If a database can’t grasp the **meaning** of this data, how can you search for or find relationships within the data?
-
-{{< island path="content/headless/what-is-a-vector-database/figure" ratio="640 / 224" title="A vector database stores points: each has an ID, a vector, and a payload." >}}
-![Rows of points, each with an id, a vector of many dimensions, and a payload](/articles_data/what-is-a-vector-database/vector-database-structure.svg)
-{{< /island >}}
-
-This is where vector databases come in. They index and query unstructured data as **vectors** that capture patterns and relationships, enabling applications to search and retrieve information based on meaning rather than exact matches.
-
-> A [Vector Database](https://qdrant.tech/qdrant-vector-database/) is a specialized system designed to efficiently handle high-dimensional vector data. It excels at indexing, querying, and retrieving this data, enabling advanced analysis and similarity searches that traditional databases cannot easily perform.
-
-## Traditional Databases vs Vector Databases
-
-Traditional and vector databases aren't rivals; they solve different problems. The table below shows how they compare across data structure, query method, and typical use cases.
-
-| **Feature**         | **OLTP Database**       | **OLAP Database**             | **Vector Database**                        |
-|---------------------|--------------------------------------|--------------------------------------------|--------------------------------------------|
-| **Data Structure**   | Rows and columns                    | Rows and columns                           | Vectors                                    |
-| **Type of Data**     | Structured                          | Structured/Partially Unstructured          | Unstructured                               |
-| **Query Method**     | SQL-based (Transactional Queries)   | SQL-based (Aggregations, Analytical Queries) | Vector Search (Similarity-Based)           |
-| **Storage Focus**    | Schema-based, optimized for updates | Schema-based, optimized for reads          | Context and Semantics                      |
-| **Performance**      | Optimized for high-volume transactions | Optimized for complex analytical queries   | Optimized for unstructured data retrieval  |
-| **Use Cases**        | Inventory, order processing, CRM    | Business intelligence, data warehousing    | Similarity search, recommendations, RAG, anomaly detection. |
-
-## What Is a Vector?
-
-When a machine needs to process unstructured data - an image, a piece of text, or an audio file, it first has to translate that data into a format it can work with: **vectors**.
-
-> A **vector** is a numerical representation of data in a **multi-dimensional space** that captures the **context** and **semantics** of data.
-
-These numbers are generated by **embedding models**, such as deep learning algorithms, and capture the essential patterns or relationships within the data. That's why the term **embedding** is often used interchangeably with vector when referring to the output of these models.
-
-To represent textual data, for example, an embedding will encapsulate the nuances of language, such as semantics and context within its dimensions. 
-
-For that reason, when comparing two similar sentences, their embeddings will turn out to be very similar, because they have similar **linguistic elements**.
-
-{{< island path="content/headless/what-is-a-vector-database/figure" ratio="640 / 230" title="An embedding model turns text into a vector, and similar sentences get similar vectors. Values are illustrative." >}}
-![Two similar sentences pass through one embedding model and produce vectors with nearly identical values](/articles_data/what-is-a-vector-database/embedding-similarity.svg)
-{{< /island >}}
-
-That’s the beauty of embeddings. The complexity of the data is distilled into something that can be compared across a multi-dimensional space.
-
-## The Vector Search Workflow
-
-Before diving into the individual concepts, it helps to see the full picture. Regardless of the use case, the underlying vector search workflow consists of two complementary paths: the **ingestion path**, where data is processed and stored as vectors, and the **query path**, where user queries are matched against the stored vectors.
 
 ### Ingestion Path
 
-1. **Generate embeddings:** An embedding model converts raw data into vectors that capture its semantic meaning.
-
-2. **Store and index the vectors:** The vectors, along with any associated metadata, are stored in the vector database, which builds an index for efficient similarity search.
+An embedding model turns each product title into a vector. The database stores the vector with an ID and metadata, such as the title and stock status. It can build an index to make searches faster.
 
 ### Query Path
 
-3. **Embed the query:** When a user submits a search query, the same embedding model converts it into a vector.
+The application embeds the shopper's query in the same vector space. The database uses a measure such as **cosine similarity** to score candidate vectors. You can also filter by metadata, for example, to return only items in stock.
 
-4. **Search for similar vectors:** The vector database compares the query vector against the indexed vectors and returns the closest matches, ranked by similarity.
+### How a Vector Index Speeds Up Search
 
-5. **Power your application:** The retrieved results can then be used in applications such as semantic search, recommendation systems, anomaly detection, and Retrieval-Augmented Generation (RAG).
+One way to find the nearest vectors is to score every candidate. An approximate nearest neighbor (ANN) index can inspect fewer candidates. [HNSW](/course/essentials/day-2/what-is-hnsw/) is a common graph-based index. It follows links between vectors to find nearby matches, trading some certainty about which items are closest for faster search.
 
-{{< island path="content/headless/what-is-a-vector-database/figure" ratio="768 / 536" title="Source data is embedded and sent to Qdrant, which stores, indexes, and retrieves it for your application. At query time, the query vector is matched against its nearest neighbors with a distance metric to return the top-k results." >}}
-![Top band: source data such as documents, images, video, and audio goes through an embedding model into dense embeddings, which are sent to Qdrant for storage, indexing, and retrieval, and results return to an application. Bottom band: the query vector for red shoes is placed in the vector space, its nearest neighbors are found with a distance metric such as cosine or Euclidean, and the top-k results are returned](/articles_data/what-is-a-vector-database/workflow.svg)
-{{< /island >}}
+## A Vector Database Example
+
+We tried the hiking query against [six sample product titles](/articles_data/what-is-a-vector-database/sample-catalog.csv). We ran a keyword search with SQLite FTS5 using the terms "boots OR hiking OR rain." For vector search, we embedded the titles and query with [BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) through FastEmbed 0.8.0. We used exact cosine search in Qdrant's local Python client, version 1.20.0.
+
+| Search | First result | Second result | Third result |
+| --- | --- | --- | --- |
+| Keyword search | Fleece hiking socks | Leather Chelsea boots | Rain shell jacket |
+| Vector search | Waterproof trail footwear | All-weather trekking shoes | Rain shell jacket |
+| Vector search, in stock only | All-weather trekking shoes | Rain shell jacket | Fleece hiking socks |
+
+"Waterproof trail footwear" came first in vector search, even though it shares none of the search terms. It was out of stock, so the filter moved "All-weather trekking shoes" to the top. A rain jacket still came second after filtering. If the shop tracks product type, a footwear filter could narrow the results further.
+
+<a id="the-challenge-with-traditional-databases"></a>
+
+## Vector Databases vs. Relational Databases {#traditional-databases-vs-vector-databases}
+
+Looking up an order by ID and finding similar products are different queries. They can run in the same database or in separate systems.
+
+| Option | Example query | Where the data lives |
+| --- | --- | --- |
+| Relational database | Find order 123 or total this month's sales. | Orders, products, and inventory live in tables. |
+| Postgres with [pgvector](https://github.com/pgvector/pgvector) | Find similar products and join them with live inventory. | Vectors and business data live in Postgres. |
+| Dedicated vector database | Rank similar products with stock and category filters. | A separate service stores searchable vectors and metadata, often linked by ID to the main database. |
+
+## When Do You Need a Vector Database?
+
+Use vector search when someone might describe an item differently from the way you stored it. It helps shoppers find products and lets a [RAG system](/articles/what-is-rag-in-ai/) retrieve relevant passages before a language model answers. IDs, product codes, and transaction records still call for exact lookups. Many applications need both kinds of search.
+
+If you already use Postgres, try pgvector first when you want to keep embeddings close to the data you query with SQL. Consider a dedicated vector database when you need to scale search separately or need retrieval features your current setup lacks. Test both with your real queries and filters. Compare how many relevant results they recover, how quickly they respond under load, and what your team would have to operate.
 
 ## Common Applications of Vector Search
 
@@ -112,11 +90,32 @@ Vector search enables a wide range of applications by allowing systems to retrie
 | **Voice & Audio Recognition**     | Uses vector representations to recognize and retrieve audio content                                 | Speech-to-text transcription, voice-controlled smart devices, identify and categorize sounds |
 | **Knowledge Graph Augmentation**  | Links unstructured data to concepts in knowledge graphs using vectors                        | Link research papers to related studies, connect customer reviews to product features, organize patents by innovation trends|
 
+## Frequently Asked Questions
+
+### What is an example of a vector database?
+
+Milvus and Pinecone are examples of dedicated vector databases. Qdrant is a vector search engine you can use to store embeddings, find similar items, and filter results by metadata.
+
+### How is a vector database different from a vector index?
+
+A vector index is the data structure that helps a search find nearby vectors quickly. A vector database manages the records around the index. It stores vectors and metadata, handles updates, and processes queries and filters.
+
+### Can Postgres work as a vector database?
+
+Yes. The pgvector extension adds vector storage, similarity search, and indexing to Postgres. You can query embeddings alongside your existing tables and use SQL joins and filters.
+
+### What does a vector database do in RAG?
+
+It retrieves relevant source passages for the user's question. The application passes those passages to a language model as context for its answer.
+
+### Do I need a dedicated vector database?
+
+Start with the options you already operate and test them against your search requirements. A dedicated system makes sense when you need to scale retrieval independently or need search capabilities your current database lacks.
+
 ## The Architecture of a Vector Database
 
-> A quick note on naming. You'll almost always hear these systems called vector databases, but the term is a little misleading. Traditional databases like Postgres or MySQL are built on ACID principles: transactions, strong consistency, and atomicity. Most "vector databases" aren't databases in that sense. They're really **vector search engines**, designed for horizontal scalability, low-latency queries, and high availability. Those priorities lead to different architectural decisions that are not reproducible in general-purpose databases. The label vector database stuck for marketing reasons, so we use it throughout this article, but vector search engine is the more accurate description.
+[Qdrant](/qdrant-vector-database/) is a vector search engine built for similarity search and filtering. If you're building a search system, here's how Qdrant organizes the data and what changes when the system grows.
 
-A vector database is made of multiple different entities and relations. Let's understand a bit of what's happening here:
 {{< island path="content/headless/what-is-a-vector-database/figure" ratio="768 / 638" title="Programmers reach Qdrant through client libraries. Storage holds collections, each with a distance metric, made of points with an ID, a vector, and a payload. ML engineers train the models that produce those vectors." >}}
 ![Programmers use Python, Rust, Go, and TypeScript clients to reach Qdrant. In storage, three collections each use a distance metric such as Euclidean distance, dot product, or cosine similarity; a collection holds points made of an idx, a vector, and a payload with fields such as species, URL, color, and fluffiness. ML engineers use data and Python files to train a deep learning model that classifies images as husky, cat, or hairy coo](/articles_data/what-is-a-vector-database/architecture.svg)
 {{< /island >}}
@@ -249,7 +248,7 @@ Similarity search allows you to search by **meaning**. This way you can do searc
 
 The way it works is, when the user queries the database, this query is also converted into a vector. The algorithm quickly identifies the area of the graph likely to contain vectors closest to the **query vector**.
 
-The search then moves down progressively narrowing down to more closely related and relevant vectors. Once the closest vectors are identified at the bottom layer, these points translate back to actual data, representing your **top-scored documents**.
+The database ranks the candidates it finds and returns the matching records. In the catalog example, each result includes the product title and its stock status.
 
 ### 3. Updating Points: Real-Time and Bulk Adjustments
 
@@ -573,9 +572,7 @@ By default, self-hosted Qdrant instances are **unsecure**, so it's important to 
 
 ## Time to Experiment
 
-As we've seen in this article, a vector database is definitely not **just** a database as we traditionally know it. It opens up a world of possibilities, from advanced similarity search to hybrid search that allows content retrieval with both context and precision. 
-
-But there’s no better way to learn than by doing. Try building a [semantic search engine](https://qdrant.tech/documentation/tutorials/search-beginners/) or experiment deploying a [hybrid search service](https://qdrant.tech/documentation/tutorials/hybrid-search-fastembed/) from zero. You'll realize there are endless ways you can take advantage of vectors.
+Try the same idea on your own data. Build a [semantic search engine](/documentation/tutorials-basics/search-beginners/) to find matches by meaning. Then try [hybrid search with FastEmbed](/documentation/tutorials-develop/hybrid-search-fastembed/) to keep exact terms in the mix.
 
 Phew! I hope you found some of the concepts here useful. If you have any questions feel free to send them in our [Discord Community](https://discord.com/invite/qdrant) where our team will be more than happy to help you out! 
 
