@@ -46,7 +46,7 @@ cta: "Try pickup-aware product search on a free Cloud cluster."
 {{< im kind="section"
     id="idea"
     eyebrow="The idea"
-    title="Filter on What Shoppers Require, Then Boost What They Prefer"
+    title="Filter by Distance, Then Boost by Preference"
     intro="A shopper can pick up a product only if it is in stock and close enough, and among the products that qualify, free returns and a shorter trip make a good match better."
     compact=true
 >}}
