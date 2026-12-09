@@ -50,7 +50,7 @@ You have a broad choice of regions on AWS, Azure, and Google Cloud. For payment 
 
 ## Create a Cluster
 
-> **Prerequisite:** Provide billing information before creating a standard cluster.
+> **Prerequisite:** Provide billing information before creating a cluster.
 
 {{< tabs >}}
 {{< tab label="Cloud Console" >}}
