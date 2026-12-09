@@ -64,7 +64,7 @@ cta: "Try pickup-aware product search on a free Cloud cluster."
     id="explore"
     eyebrow="Explore the data"
     title="E-commerce Datasets"
-    intro="We use two public e-commerce datasets. Wayfair WANDS describes 42,994 home furnishing products with names, categories, ratings, and 233,448 human relevance judgments, so we can measure how good a ranking is. The Amazon Reviews 2023 slice has 80,243 clothing, shoes, and jewelry products with titles, prices, photos, and review counts, so we can see how filters and boosts behave on a larger catalog. Neither has pickup locations, so the tutorial simulates them."
+    intro="We use two public e-commerce datasets. Wayfair WANDS describes 42,994 home furnishing products with names, categories, ratings, and 233,448 human relevance judgments, so we can measure how good a ranking is. The Amazon Reviews 2023 slice has 80,243 clothing, shoes, and jewelry products with titles, prices, ratings, photos, and a popularity score, so we can see how filters and boosts behave on a larger catalog. Neither has pickup locations, so the tutorial simulates them."
     glow=true
 >}}
 
