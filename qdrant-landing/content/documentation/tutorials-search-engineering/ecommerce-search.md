@@ -63,7 +63,7 @@ cta: "Try pickup-aware product search on a free Cloud cluster."
 {{< im kind="section"
     id="explore"
     eyebrow="Explore the data"
-    title="Know the Shape of the Data Before You Filter It"
+    title="E-commerce Datasets"
     intro="A filter or a boost only makes sense once you know how big the data is and what each dataset can measure. Here are the two datasets this tutorial uses."
     glow=true
 >}}
