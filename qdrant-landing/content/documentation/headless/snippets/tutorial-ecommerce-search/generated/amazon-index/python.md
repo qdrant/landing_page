@@ -1,5 +1,9 @@
 ```python
-# Assumes the notebook loaded the Amazon slice: client, amazon_vectors, and amazon_payloads.
+# Inputs: client, amazon_vectors (a NumPy array of 384-dimensional vectors), and
+# amazon_payloads (one dict per vector).
+import asyncio
+from qdrant_client import models
+
 AMAZON_COLLECTION = "amazon_pickup"
 if await client.collection_exists(AMAZON_COLLECTION):
     await client.delete_collection(AMAZON_COLLECTION)

@@ -1,7 +1,13 @@
 ```python
-# Assumes the notebook's earlier cells defined: client, COLLECTION, query_vector,
-# SHOPPER_LOCATION, EXACT, CANDIDATE_LIMIT, TOP_K, products, and show_hits().
+from qdrant_client import models
+
+# Inputs: client (an AsyncQdrantClient) and query_vector (the embedded query).
+COLLECTION = "wands_pickup"
+SHOPPER_LOCATION = models.GeoPoint(lat=52.2297, lon=21.0122)
 MAX_DISTANCE_M = 15_000.0
+TOP_K = 5
+EXACT = models.SearchParams(exact=True)
+CANDIDATE_LIMIT = (await client.count(COLLECTION)).count
 
 def make_eligibility_filter(origin: models.GeoPoint) -> models.Filter:
     return models.Filter(
@@ -27,7 +33,7 @@ filtered = (
         with_payload=True,
     )
 ).points
-print(show_hits(filtered[:TOP_K]))
-print(f"Eligible candidates: {len(filtered)} / {len(products)}")
-assert all(isinstance(point.id, int) and point.id % 37 != 0 for point in filtered)
+for point in filtered[:TOP_K]:
+    print(f"{point.score:.3f}  {(point.payload or {})['product_name']}")
+print(f"Eligible candidates: {len(filtered)} of {CANDIDATE_LIMIT}")
 ```

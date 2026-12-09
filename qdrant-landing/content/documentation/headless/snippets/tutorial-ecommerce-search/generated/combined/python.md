@@ -1,7 +1,30 @@
 ```python
-# Assumes the earlier cells defined: client, COLLECTION, query_vector, EXACT,
-# make_eligibility_filter(), make_proximity(), returns_condition, the weight
-# constants, TOP_K, and show_hits().
+from qdrant_client import models
+
+# Inputs: client and query_vector, plus COLLECTION, SHOPPER_LOCATION, TOP_K, EXACT,
+# CANDIDATE_LIMIT, and make_eligibility_filter() from the Step 1 snippet.
+RETURNS_WEIGHT = 0.08
+GEO_WEIGHT = 0.15
+DISTANCE_SCALE_M = 5_000.0
+
+returns_condition = models.FieldCondition(
+    key="free_returns", match=models.MatchValue(value=True)
+)
+
+def make_proximity(origin: models.GeoPoint) -> models.GaussDecayExpression:
+    return models.GaussDecayExpression(
+        gauss_decay=models.DecayParamsExpression(
+            x=models.GeoDistance(
+                geo_distance=models.GeoDistanceParams(
+                    origin=origin, to="pickup_location"
+                )
+            ),
+            target=0.0,
+            scale=DISTANCE_SCALE_M,
+            midpoint=0.5,
+        )
+    )
+
 async def rank_products(
     origin: models.GeoPoint = SHOPPER_LOCATION,
     returns_weight: float = RETURNS_WEIGHT,
@@ -34,5 +57,6 @@ async def rank_products(
     return response.points
 
 combined = await rank_products()
-print(show_hits(combined))
+for point in combined:
+    print(f"{point.score:.3f}  {(point.payload or {})['product_name']}")
 ```
