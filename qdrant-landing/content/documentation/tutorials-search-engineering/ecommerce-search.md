@@ -67,33 +67,19 @@ immersive_nav:
     eyebrow="The idea"
     title="Filter on What Shoppers Require, Then Boost What They Prefer"
     intro="A shopper can pick up a product only if it is in stock and close enough, and among the products that qualify, free returns and a shorter trip make a good match better. Qdrant expresses these two kinds of rule with different tools."
-    align="split"
     compact=true
 >}}
 
-{{< im kind="cells" cols=3 >}}
+{{< island
+    path="content/documentation/headless/ecommerce-search/idea-maps"
+    width="100%" ratio="1110 / 596"
+>}}
+![Three maps of Amsterdam with simulated pickup offers. The first shows a 15-kilometer radius that removes every offer outside it, including the best text match. The second shows the offers inside the radius sized by their boosted score, with the top three numbered. The third shows an adjustable radius and the number of eligible offers.](/articles_data/ecommerce-search/idea-maps.png)
+{{< /island >}}
 
-{{< im kind="cell" tag="Filter" title="Require Stock and Radius in the Filter" >}}
+Both ideas run in one formula query. The prefetch is its first stage, a search that retrieves the candidates that pass the filter, and the formula then rescores only those candidates, so a good offer outside the candidate set cannot enter the results and the prefetch limit matters.
 
-Stock and a pickup radius are conditions in a filter, so an offer that fails them disappears however well its product matches, and no score bonus can bring it back.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Formula" title="Add Preferences as Score Bonuses" >}}
-
-Free returns and a closer pickup point add a bonus to the vector similarity, which leaves the offer eligible and only moves it up the ranking, and you cap each bonus with a weight you choose.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="cell" tag="Prefetch" title="Prefetch Enough Candidates" >}}
-
-The prefetch is the first stage of a formula query, a search that retrieves the candidates the formula then rescores. A formula can rescore only those candidates, so a good offer outside the candidate set cannot enter the final results, and the prefetch limit matters.
-
-{{< im kind="end-cell" >}}
-
-{{< im kind="end-cells" >}}
-
-{{< im kind="end-section" >}}
+{{< im kind="end-section" note="The maps use real WANDS product names and similarities for the writing desk query, placed at simulated pickup points around Amsterdam. The tutorial uses the same formula, with a free-returns weight of 0.08 and a proximity weight of 0.15." >}}
 
 {{< im kind="section"
     id="explore"
