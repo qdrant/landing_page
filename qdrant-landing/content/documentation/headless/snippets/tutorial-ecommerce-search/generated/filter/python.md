@@ -1,4 +1,6 @@
 ```python
+# Assumes the notebook's earlier cells defined: client, COLLECTION, query_vector,
+# SHOPPER_LOCATION, EXACT, CANDIDATE_LIMIT, TOP_K, products, and show_hits().
 MAX_DISTANCE_M = 15_000.0
 
 def make_eligibility_filter(origin: models.GeoPoint) -> models.Filter:

@@ -4,12 +4,12 @@
  * One card that shows the size and shape of both datasets before any geo filter
  * touches them. Left: Wayfair WANDS, with its headline numbers, a category
  * drill-down that marks where the tutorial's 1,123 judged "writing desk" products
- * sit, and its main constraints. Right: Amazon ESCI, with its headline numbers, a
+ * sit, and its main constraints. Right: Amazon Reviews 2023, with its headline numbers, a
  * scatter of 1,000 sampled products (hover for the photo, click a group to
  * filter), and its main constraints.
  *
  * Real data: static/articles_data/ecommerce-search/wands-shape.json and
- * esci-shape.json. The ESCI scatter is a two-component projection of the
+ * amazon-shape.json. The Amazon scatter is a two-component projection of the
  * 384-dimensional vectors that keeps about 13 percent of the variance, so it
  * shows rough neighborhoods. Hovering a product loads its photo from Amazon's
  * image CDN, only on hover.
@@ -18,7 +18,7 @@
  */
 
 const WANDS_URL = '/articles_data/ecommerce-search/wands-shape.json';
-const ESCI_URL = '/articles_data/ecommerce-search/esci-shape.json';
+const AMAZON_URL = '/articles_data/ecommerce-search/amazon-shape.json';
 const NS = 'http://www.w3.org/2000/svg';
 const GROUP_VAR = ['--im-violet', '--im-teal', '--im-orange', '--im-sky', '--im-red', '--im-blue', '--im-dim'];
 const VB_W = 140;
@@ -50,7 +50,7 @@ export async function mount(node) {
   let wands;
   let esci;
   try {
-    const [a, b] = await Promise.all([fetch(WANDS_URL), fetch(ESCI_URL)]);
+    const [a, b] = await Promise.all([fetch(WANDS_URL), fetch(AMAZON_URL)]);
     if (!a.ok || !b.ok) throw new Error(`Data request failed: ${a.status}, ${b.status}`);
     [wands, esci] = await Promise.all([a.json(), b.json()]);
   } catch (error) {
@@ -119,13 +119,13 @@ export async function mount(node) {
     }
   }
 
-  /* ---- ESCI ------------------------------------------------------------------ */
-  const right = html('section', { class: 'ecd-col', 'aria-label': 'Amazon ESCI' });
+  /* ---- Amazon ------------------------------------------------------------------ */
+  const right = html('section', { class: 'ecd-col', 'aria-label': 'Amazon Reviews 2023' });
   const pts = esci.points;
   const groups = esci.groups;
   const state = { group: null, hovered: null };
   const plot = html('div', { class: 'ecd-plot' });
-  const svg = el('svg', { class: 'ecd-svg', viewBox: `0 0 ${VB_W} ${VB_H}`, role: 'img', 'aria-label': 'Sampled Amazon ESCI products placed by the first two principal components of their embeddings, colored by category group' });
+  const svg = el('svg', { class: 'ecd-svg', viewBox: `0 0 ${VB_W} ${VB_H}`, role: 'img', 'aria-label': 'Sampled Amazon Reviews 2023 products placed by the first two principal components of their embeddings, colored by category group' });
   const dots = pts.map((p, i) => el('circle', { cx: (p[0] * (VB_W - 12) + 6).toFixed(2), cy: (VB_H - 6 - p[1] * (VB_H - 12)).toFixed(2), r: 1.1, class: 'ecd-pt', style: `--c:var(${GROUP_VAR[p[2]]})`, 'data-i': i }, svg));
   const ring = el('circle', { r: 3, class: 'ecd-ring', visibility: 'hidden' }, svg);
   const card = html('div', { class: 'ecd-card', role: 'tooltip', hidden: '' });
@@ -142,7 +142,7 @@ export async function mount(node) {
     return b;
   });
   right.append(
-    head('Amazon ESCI', 'Pre-embedded'),
+    head('Amazon Reviews 2023', 'Clothing, Shoes, Jewelry'),
     html('div', { class: 'ecd-stats' }, stat(fmt(esci.products), 'products'), stat(pct(esci.in_stock), 'in stock'), stat('384', 'dimensions')),
     plot,
     legend,

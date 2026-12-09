@@ -51,6 +51,8 @@ async def main() -> None:
         print(name_of(point), "| WANDS:", label_by_id[point.id])
         print(point.payload["product_description"], "\n")
 
+    # Assumes the notebook's earlier cells defined: client, COLLECTION, query_vector,
+    # SHOPPER_LOCATION, EXACT, CANDIDATE_LIMIT, TOP_K, products, and show_hits().
     MAX_DISTANCE_M = 15_000.0
 
     def make_eligibility_filter(origin: models.GeoPoint) -> models.Filter:
@@ -146,6 +148,9 @@ async def main() -> None:
     ).points
     print(show_hits(proximity_boost))
 
+    # Assumes the earlier cells defined: client, COLLECTION, query_vector, EXACT,
+    # make_eligibility_filter(), make_proximity(), returns_condition, the weight
+    # constants, TOP_K, and show_hits().
     async def rank_products(
         origin: models.GeoPoint = SHOPPER_LOCATION,
         returns_weight: float = RETURNS_WEIGHT,
@@ -270,6 +275,7 @@ async def main() -> None:
     assert overweighted[0].payload is not None
     print("Winner's description:", overweighted[0].payload["product_description"])
 
+    # Assumes rank_products(), CANDIDATE_LIMIT, name_of(), and pandas as pd from earlier cells.
     narrow = await rank_products(candidate_limit=3, limit=3)
     wide = await rank_products(candidate_limit=CANDIDATE_LIMIT, limit=3)
     print(
@@ -342,13 +348,14 @@ async def main() -> None:
         )
     )
 
-    ESCI_COLLECTION = "esci_pickup"
-    if await client.collection_exists(ESCI_COLLECTION):
-        await client.delete_collection(ESCI_COLLECTION)
+    # Assumes the notebook loaded the Amazon slice: client, amazon_vectors, and amazon_payloads.
+    AMAZON_COLLECTION = "amazon_pickup"
+    if await client.collection_exists(AMAZON_COLLECTION):
+        await client.delete_collection(AMAZON_COLLECTION)
     await client.create_collection(
-        collection_name=ESCI_COLLECTION,
+        collection_name=AMAZON_COLLECTION,
         vectors_config=models.VectorParams(
-            size=esci_vectors.shape[1], distance=models.Distance.COSINE
+            size=amazon_vectors.shape[1], distance=models.Distance.COSINE
         ),
     )
     for field, schema in [
@@ -356,32 +363,32 @@ async def main() -> None:
         ("pickup_location", models.PayloadSchemaType.GEO),
     ]:
         await client.create_payload_index(
-            ESCI_COLLECTION, field, field_schema=schema, wait=True
+            AMAZON_COLLECTION, field, field_schema=schema, wait=True
         )
 
     BATCH = 1000
-    for start in range(0, len(esci_payloads), BATCH):
+    for start in range(0, len(amazon_payloads), BATCH):
         stop = start + BATCH
         await client.upsert(
-            collection_name=ESCI_COLLECTION,
+            collection_name=AMAZON_COLLECTION,
             points=models.Batch(
-                ids=list(range(start, min(stop, len(esci_payloads)))),
-                vectors=esci_vectors[start:stop].tolist(),
-                payloads=esci_payloads[start:stop],
+                ids=list(range(start, min(stop, len(amazon_payloads)))),
+                vectors=amazon_vectors[start:stop].tolist(),
+                payloads=amazon_payloads[start:stop],
             ),
             wait=True,
         )
     while (
-        await client.get_collection(ESCI_COLLECTION)
+        await client.get_collection(AMAZON_COLLECTION)
     ).status != models.CollectionStatus.GREEN:
         await asyncio.sleep(1)
-    info = await client.get_collection(ESCI_COLLECTION)
+    info = await client.get_collection(AMAZON_COLLECTION)
     print(
         f"Indexed {info.points_count} points; indexed payload fields: {sorted(info.payload_schema)}"
     )
 
-    ESCI_QUERY = "waterproof hiking jacket for men"
-    esci_query_vector = next(iter(esci_encoder.query_embed(ESCI_QUERY))).tolist()
+    AMAZON_QUERY = "waterproof hiking jacket for men"
+    amazon_query_vector = next(iter(amazon_encoder.query_embed(AMAZON_QUERY))).tolist()
 
     FAR_AWAY = models.GeoPoint(lat=50.0647, lon=19.9450)
     rows = []
@@ -403,26 +410,26 @@ async def main() -> None:
             ]
         )
         count = (
-            await client.count(ESCI_COLLECTION, count_filter=in_circle, exact=True)
+            await client.count(AMAZON_COLLECTION, count_filter=in_circle, exact=True)
         ).count
         rows.append({"filter": label, "eligible_products": count})
     print(pd.DataFrame(rows))
 
-    esci_filter = make_eligibility_filter(SHOPPER_LOCATION)
+    amazon_filter = make_eligibility_filter(SHOPPER_LOCATION)
     approximate = (
         await client.query_points(
-            collection_name=ESCI_COLLECTION,
-            query=esci_query_vector,
-            query_filter=esci_filter,
+            collection_name=AMAZON_COLLECTION,
+            query=amazon_query_vector,
+            query_filter=amazon_filter,
             limit=10,
             with_payload=True,
         )
     ).points
     exact = (
         await client.query_points(
-            collection_name=ESCI_COLLECTION,
-            query=esci_query_vector,
-            query_filter=esci_filter,
+            collection_name=AMAZON_COLLECTION,
+            query=amazon_query_vector,
+            query_filter=amazon_filter,
             search_params=EXACT,
             limit=10,
         )
@@ -446,32 +453,34 @@ async def main() -> None:
         ).round(4)
     )
 
-    ESCI_POP_WEIGHT = 0.10
-    ESCI_GEO_WEIGHT = 0.05
-    ESCI_CANDIDATES = 500
-    esci_proximity = make_proximity(SHOPPER_LOCATION)
+    # Assumes the earlier cells defined: client, AMAZON_COLLECTION, amazon_query_vector,
+    # amazon_filter, make_proximity(), distance_m(), SHOPPER_LOCATION, DISTANCE_SCALE_M, and TOP_K.
+    AMAZON_POP_WEIGHT = 0.10
+    AMAZON_GEO_WEIGHT = 0.05
+    AMAZON_CANDIDATES = 500
+    amazon_proximity = make_proximity(SHOPPER_LOCATION)
 
     plain = (
         await client.query_points(
-            collection_name=ESCI_COLLECTION,
-            query=esci_query_vector,
-            query_filter=esci_filter,
-            limit=ESCI_CANDIDATES,
+            collection_name=AMAZON_COLLECTION,
+            query=amazon_query_vector,
+            query_filter=amazon_filter,
+            limit=AMAZON_CANDIDATES,
         )
     ).points
     similarity = {p.id: p.score for p in plain}
     boosted = (
         await client.query_points(
-            collection_name=ESCI_COLLECTION,
+            collection_name=AMAZON_COLLECTION,
             prefetch=models.Prefetch(
-                query=esci_query_vector, filter=esci_filter, limit=ESCI_CANDIDATES
+                query=amazon_query_vector, filter=amazon_filter, limit=AMAZON_CANDIDATES
             ),
             query=models.FormulaQuery(
                 formula=models.SumExpression(
                     sum=[
                         "$score",
-                        models.MultExpression(mult=[ESCI_POP_WEIGHT, "pop_norm"]),
-                        models.MultExpression(mult=[ESCI_GEO_WEIGHT, esci_proximity]),
+                        models.MultExpression(mult=[AMAZON_POP_WEIGHT, "pop_norm"]),
+                        models.MultExpression(mult=[AMAZON_GEO_WEIGHT, amazon_proximity]),
                     ]
                 )
             ),
@@ -485,8 +494,8 @@ async def main() -> None:
     for point in boosted:
         payload = point.payload or {}
         distance = distance_m(SHOPPER_LOCATION, payload["pickup_location"])
-        pop_bonus = ESCI_POP_WEIGHT * payload["pop_norm"]
-        geo_bonus = ESCI_GEO_WEIGHT * math.exp(
+        pop_bonus = AMAZON_POP_WEIGHT * payload["pop_norm"]
+        geo_bonus = AMAZON_GEO_WEIGHT * math.exp(
             math.log(0.5) * (distance / DISTANCE_SCALE_M) ** 2
         )
         assert math.isclose(

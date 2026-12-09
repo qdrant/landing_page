@@ -1,4 +1,5 @@
 ```python
+# Assumes rank_products(), CANDIDATE_LIMIT, name_of(), and pandas as pd from earlier cells.
 narrow = await rank_products(candidate_limit=3, limit=3)
 wide = await rank_products(candidate_limit=CANDIDATE_LIMIT, limit=3)
 print(

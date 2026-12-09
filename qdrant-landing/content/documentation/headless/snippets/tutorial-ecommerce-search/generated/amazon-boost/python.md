@@ -1,30 +1,32 @@
 ```python
-ESCI_POP_WEIGHT = 0.10
-ESCI_GEO_WEIGHT = 0.05
-ESCI_CANDIDATES = 500
-esci_proximity = make_proximity(SHOPPER_LOCATION)
+# Assumes the earlier cells defined: client, AMAZON_COLLECTION, amazon_query_vector,
+# amazon_filter, make_proximity(), distance_m(), SHOPPER_LOCATION, DISTANCE_SCALE_M, and TOP_K.
+AMAZON_POP_WEIGHT = 0.10
+AMAZON_GEO_WEIGHT = 0.05
+AMAZON_CANDIDATES = 500
+amazon_proximity = make_proximity(SHOPPER_LOCATION)
 
 plain = (
     await client.query_points(
-        collection_name=ESCI_COLLECTION,
-        query=esci_query_vector,
-        query_filter=esci_filter,
-        limit=ESCI_CANDIDATES,
+        collection_name=AMAZON_COLLECTION,
+        query=amazon_query_vector,
+        query_filter=amazon_filter,
+        limit=AMAZON_CANDIDATES,
     )
 ).points
 similarity = {p.id: p.score for p in plain}
 boosted = (
     await client.query_points(
-        collection_name=ESCI_COLLECTION,
+        collection_name=AMAZON_COLLECTION,
         prefetch=models.Prefetch(
-            query=esci_query_vector, filter=esci_filter, limit=ESCI_CANDIDATES
+            query=amazon_query_vector, filter=amazon_filter, limit=AMAZON_CANDIDATES
         ),
         query=models.FormulaQuery(
             formula=models.SumExpression(
                 sum=[
                     "$score",
-                    models.MultExpression(mult=[ESCI_POP_WEIGHT, "pop_norm"]),
-                    models.MultExpression(mult=[ESCI_GEO_WEIGHT, esci_proximity]),
+                    models.MultExpression(mult=[AMAZON_POP_WEIGHT, "pop_norm"]),
+                    models.MultExpression(mult=[AMAZON_GEO_WEIGHT, amazon_proximity]),
                 ]
             )
         ),
@@ -38,8 +40,8 @@ rows = []
 for point in boosted:
     payload = point.payload or {}
     distance = distance_m(SHOPPER_LOCATION, payload["pickup_location"])
-    pop_bonus = ESCI_POP_WEIGHT * payload["pop_norm"]
-    geo_bonus = ESCI_GEO_WEIGHT * math.exp(
+    pop_bonus = AMAZON_POP_WEIGHT * payload["pop_norm"]
+    geo_bonus = AMAZON_GEO_WEIGHT * math.exp(
         math.log(0.5) * (distance / DISTANCE_SCALE_M) ** 2
     )
     assert math.isclose(
