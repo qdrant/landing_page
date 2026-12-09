@@ -65,7 +65,7 @@ export async function mount(node) {
   node.append(lab);
 
   const stat = (v, k) => html('div', { class: 'ecd-stat' }, html('div', { class: 'ecd-stat-v', text: v }), html('div', { class: 'ecd-stat-k', text: k }));
-  const head = (name, tag) => html('div', { class: 'ecd-head' }, html('span', { class: 'ecd-name', text: name }), html('span', { class: 'ecd-kind', text: tag }));
+  const head = (name, tag, url) => html('div', { class: 'ecd-head' }, html('a', { class: 'ecd-name', href: url, target: '_blank', rel: 'noopener noreferrer', text: name, 'aria-label': `${name} dataset page (opens in a new tab)` }), html('span', { class: 'ecd-kind', text: tag }));
 
   /* ---- WANDS ----------------------------------------------------------------- */
   const left = html('section', { class: 'ecd-col', 'aria-label': 'Wayfair WANDS' });
@@ -73,7 +73,7 @@ export async function mount(node) {
   const crumbs = html('nav', { class: 'ecd-crumbs', 'aria-label': 'Category path' });
   const rows = html('ul', { class: 'ecd-rows' });
   left.append(
-    head('Wayfair WANDS', 'Human-labeled'),
+    head('Wayfair WANDS', 'Human-labeled', 'https://github.com/wayfair/WANDS'),
     html('div', { class: 'ecd-stats' }, stat(fmt(wands.products), 'products'), stat(fmt(wands.queries), 'queries'), stat(fmt(wands.judgments), 'judgments')),
     crumbs,
     rows,
@@ -136,7 +136,7 @@ export async function mount(node) {
     return b;
   });
   right.append(
-    head('Amazon Reviews 2023', 'Clothing, Shoes, Jewelry'),
+    head('Amazon Reviews 2023', 'Clothing, Shoes, Jewelry', 'https://amazon-reviews-2023.github.io/'),
     html('div', { class: 'ecd-stats' }, stat(fmt(esci.products), 'products'), stat(pct(esci.in_stock), 'in stock'), stat('384', 'dimensions')),
     plot,
     legend
