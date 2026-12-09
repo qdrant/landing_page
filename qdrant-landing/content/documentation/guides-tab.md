@@ -1,7 +1,7 @@
 ---
 title: Guides
-short_description: Find Qdrant guides by project stage or industry.
-description: Design, evaluate, tune, deploy, and operate your search application. Explore industry guides for decisions specific to your domain.
+short_description: Guides to designing, evaluating, tuning, and scaling vector search with Qdrant, including e-commerce product ranking.
+description: Qdrant guides for vector search. Choose embeddings, filter results, evaluate relevance, tune hybrid search, scale deployments, and rank e-commerce products.
 partition: learn
 learning_kind: guides
 layout: guides
