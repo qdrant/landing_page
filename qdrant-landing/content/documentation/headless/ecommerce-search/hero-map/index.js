@@ -1,20 +1,21 @@
 /*
  * hero-map island for the e-commerce search tutorial.
  *
- * A grey map of Amsterdam and its surroundings that shows, in three steps,
- * what the tutorial builds: (1) search ranks products by similarity alone,
- * wherever they are; (2) a geo filter keeps only in-stock offers within 15 km of
- * the shopper; (3) a proximity decay and a free-returns bonus re-order what is
- * left. The reader can drag the shopper pin and watch the top five change.
+ * A grey map of Amsterdam and its surroundings that shows what the tutorial
+ * builds: a geo filter keeps only in-stock offers within 15 km of the shopper,
+ * and a proximity decay plus a free-returns bonus order what is left. The
+ * reader can drag the shopper pin (or use the arrow keys) and watch the numbered
+ * top five change. Hovering or focusing a number opens a preview of its product.
  *
- * Real data: product names and the similarity to the query "writing desk"
- * (BGE small English v1.5), from static/articles_data/ecommerce-search/wands-418.json,
- * limited to the 60 most similar in-stock products. Simulated, as in the tutorial:
- * stock, free returns, and, here, the pickup locations, which are placed around
- * Amsterdam deterministically. The basemap is OpenStreetMap data (water, parks,
- * built-up areas, motorways, trunk and primary roads, place names), simplified and
- * bundled as static/articles_data/ecommerce-search/amsterdam-basemap.json from
- * OpenFreeMap vector tiles. (c) OpenStreetMap contributors, ODbL.
+ * Real data: product names, categories, ratings, and the similarity to the query
+ * "writing desk" (BGE small English v1.5), from
+ * static/articles_data/ecommerce-search/wands-418.json, limited to the 60 most
+ * similar in-stock products. Simulated, as in the tutorial: stock, free returns,
+ * and, here, the pickup locations, which are placed around Amsterdam
+ * deterministically. The basemap is OpenStreetMap data (water, parks, built-up
+ * areas, motorways, trunk and primary roads, place names), simplified and bundled
+ * as static/articles_data/ecommerce-search/amsterdam-basemap.json from OpenFreeMap
+ * vector tiles. (c) OpenStreetMap contributors, ODbL.
  *
  * score = similarity + 0.08 * free_returns + 0.15 * decay(distance), with the
  * Gaussian decay of the tutorial (scale 5 km, midpoint 0.5).
@@ -31,11 +32,6 @@ const RADIUS = 15;
 const RETURNS_W = 0.08;
 const GEO_W = 0.15;
 const SHOWN = 60;
-const STEPS = [
-  ['search', '1  Search'],
-  ['filter', '2  Filter'],
-  ['boost', '3  Boost'],
-];
 const decay = (km) => Math.exp(Math.log(0.5) * (km / 5) ** 2);
 
 function html(tag, props = {}, ...children) {
@@ -111,7 +107,7 @@ export async function mount(node) {
 
   // The most similar in-stock products, placed at simulated pickup points around Amsterdam.
   const pool = [];
-  for (let i = 0; i < data.id.length; i++) if ((data.flags[i] & 1) === 1) pool.push({ id: data.id[i], name: data.name[i], sim: data.sim[i], ret: (data.flags[i] >> 1) & 1 });
+  for (let i = 0; i < data.id.length; i++) if ((data.flags[i] & 1) === 1) pool.push({ i, id: data.id[i], name: data.name[i], sim: data.sim[i], ret: (data.flags[i] >> 1) & 1 });
   pool.sort((a, b) => b.sim - a.sim);
   const items = pool.slice(0, SHOWN);
   items.forEach((p, k) => {
@@ -140,27 +136,15 @@ export async function mount(node) {
   const simMax = Math.max(...items.map((p) => p.sim));
   const scoreMax = simMax + RETURNS_W + GEO_W;
 
-  const state = { step: 'boost', sx: 0, sy: 0 };
-  let auto = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const state = { sx: 0, sy: 0 };
 
   node.classList.add('ecg');
   node.replaceChildren();
   const frame = html('div', { class: 'ecg-frame' });
   node.append(frame);
 
-  const tabs = html('div', { class: 'ecg-tabs', role: 'group', 'aria-label': 'Step' });
-  const tabButtons = STEPS.map(([key, label]) => {
-    const b = html('button', { class: 'ecg-tab', type: 'button', 'aria-pressed': 'false', text: label });
-    b.addEventListener('click', () => {
-      auto = false;
-      state.step = key;
-      render();
-    });
-    tabs.append(b);
-    return b;
-  });
   const mapBox = html('div', { class: 'ecg-map' });
-  frame.append(mapBox, html('div', { class: 'ecg-head' }, tabs));
+  frame.append(mapBox);
 
   const svg = el('svg', { class: 'ecg-svg', role: 'application', tabindex: '0', 'aria-label': 'Map of Amsterdam and its surroundings with simulated pickup offers. Drag the shopper pin, or use the arrow keys, to move it.' }, null);
   mapBox.append(svg);
@@ -256,9 +240,9 @@ export async function mount(node) {
 
   function render() {
     layout();
-    const { step, sx, sy } = state;
-    const filtered = step !== 'search';
-    const boosted = step === 'boost';
+    const { sx, sy } = state;
+    const filtered = true;
+    const boosted = true;
     const rows = items.map((p, i) => {
       const d = Math.hypot(p.x - sx, p.y - sy);
       const ok = !filtered || d <= RADIUS;
@@ -291,9 +275,15 @@ export async function mount(node) {
       if (r) g.style.transform = `translate(${px(r.p.x).toFixed(1)}px, ${(py(r.p.y) - 0).toFixed(1)}px)`;
     });
 
-    tabButtons.forEach((b, k) => b.setAttribute('aria-pressed', String(STEPS[k][0] === step)));
+    lastTop = top;
+    ranks.forEach((g, k) => {
+      const r = top[k];
+      g.setAttribute('aria-label', r ? `Number ${k + 1}: ${r.p.name}, ${r.d.toFixed(1)} kilometers away. Show product preview.` : '');
+      g.setAttribute('tabindex', r ? '0' : '-1');
+    });
+    if (shown >= 0) showCard(shown);
     const kept = rows.filter((r) => r.ok).length;
-    status.textContent = `${STEPS.find((s) => s[0] === step)[1].trim()}. ${kept} of ${items.length} offers eligible. Top five: ${top.map((r) => `${r.p.name}, ${r.d.toFixed(1)} kilometers`).join('; ') || 'none'}.`;
+    status.textContent = `${kept} of ${items.length} offers eligible. Top five: ${top.map((r) => `${r.p.name}, ${r.d.toFixed(1)} kilometers`).join('; ') || 'none'}.`;
   }
 
   const status = html('div', { class: 'ecg-sr', role: 'status', 'aria-live': 'polite' });
@@ -310,7 +300,6 @@ export async function mount(node) {
   };
   let dragging = false;
   svg.addEventListener('pointerdown', (event) => {
-    auto = false;
     dragging = true;
     svg.setPointerCapture(event.pointerId);
     place(event);
@@ -325,10 +314,75 @@ export async function mount(node) {
     const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
     if (!k) return;
     event.preventDefault();
-    auto = false;
     state.sx = Math.max(-XR + 2, Math.min(XR - 2, state.sx + k[0]));
     state.sy = Math.max(-YR + 2, Math.min(YR - 2, state.sy + k[1]));
     render();
+  });
+
+  /* product preview: hover or focus a number on the map */
+  let lastTop = [];
+  let shown = -1;
+  const card = html('div', { class: 'ecg-card', role: 'tooltip', hidden: '' });
+  mapBox.append(card);
+  const lastTwo = (path) => path.split(' / ').slice(-2).join(' / ');
+  function showCard(k) {
+    const r = lastTop[k];
+    if (!r) return hideCard();
+    shown = k;
+    const i = r.p.i;
+    const rating = data.rating[i] === null ? 'No rating' : `${data.rating[i].toFixed(1)} stars, ${data.ratings[i]} ratings`;
+    const category = data.cats[data.cat[i]] ? lastTwo(data.cats[data.cat[i]]) : data.cls[i] || '';
+    card.replaceChildren(
+      html('div', { class: 'ecg-card-title', text: `${k + 1}. ${r.p.name}` }),
+      html('div', { class: 'ecg-card-meta', text: category }),
+      html('div', { class: 'ecg-card-meta', text: rating }),
+      html(
+        'div',
+        { class: 'ecg-card-row' },
+        html('span', { text: `Similarity ${r.p.sim.toFixed(2)}` }),
+        html('span', { text: `${r.d.toFixed(1)} km away` }),
+        html('span', { text: `Bonus +${r.bonus.toFixed(2)}` })
+      ),
+      html('div', { class: 'ecg-card-meta', text: `${r.p.ret ? 'Free returns' : 'No free returns'}. Pickup and returns are simulated.` })
+    );
+    card.hidden = false;
+    const cw = card.offsetWidth;
+    const ch = card.offsetHeight;
+    const bx = px(r.p.x);
+    const by = py(r.p.y);
+    const left = Math.max(6, Math.min(W - cw - 6, bx - cw / 2));
+    let top = by - ch - 18;
+    if (top < 6) top = Math.min(H - ch - 6, by + 18);
+    card.style.left = `${left}px`;
+    card.style.top = `${top}px`;
+  }
+  function hideCard() {
+    shown = -1;
+    card.hidden = true;
+  }
+  ranks.forEach((g, k) => {
+    g.setAttribute('role', 'button');
+    g.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') showCard(k);
+    });
+    g.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse') hideCard();
+    });
+    g.addEventListener('pointerdown', (event) => {
+      event.stopPropagation();
+      if (event.pointerType !== 'mouse') {
+        if (shown === k) hideCard();
+        else showCard(k);
+      }
+    });
+    g.addEventListener('focus', () => showCard(k));
+    g.addEventListener('blur', hideCard);
+    g.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') hideCard();
+    });
+  });
+  svg.addEventListener('pointerdown', () => {
+    if (shown >= 0) hideCard();
   });
 
   render();
@@ -341,18 +395,5 @@ export async function mount(node) {
     }
   }).observe(node);
 
-  // Walk through the three steps until the reader takes over.
-  if (auto) {
-    state.step = 'search';
-    render();
-    const timer = setInterval(() => {
-      if (!auto || !node.isConnected) {
-        clearInterval(timer);
-        return;
-      }
-      state.step = STEPS[(STEPS.findIndex((s) => s[0] === state.step) + 1) % STEPS.length][0];
-      render();
-    }, 3600);
-  }
   node.dispatchEvent(new CustomEvent('island:ready', { bubbles: true }));
 }
