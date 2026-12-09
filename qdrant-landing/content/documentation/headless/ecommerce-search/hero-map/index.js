@@ -160,8 +160,7 @@ export async function mount(node) {
     return b;
   });
   const mapBox = html('div', { class: 'ecg-map' });
-  const list = html('ol', { class: 'ecg-list' });
-  frame.append(mapBox, html('div', { class: 'ecg-head' }, tabs), list);
+  frame.append(mapBox, html('div', { class: 'ecg-head' }, tabs));
 
   const svg = el('svg', { class: 'ecg-svg', role: 'application', tabindex: '0', 'aria-label': 'Map of Amsterdam and its surroundings with simulated pickup offers. Drag the shopper pin, or use the arrow keys, to move it.' }, null);
   mapBox.append(svg);
@@ -292,22 +291,9 @@ export async function mount(node) {
       if (r) g.style.transform = `translate(${px(r.p.x).toFixed(1)}px, ${(py(r.p.y) - 0).toFixed(1)}px)`;
     });
 
-    list.replaceChildren();
-    top.forEach((r, k) =>
-      list.append(
-        html(
-          'li',
-          { class: 'ecg-row' },
-          html('span', { class: 'ecg-n', text: String(k + 1) }),
-          html('span', { class: 'ecg-name', text: r.p.name }),
-          html('span', { class: 'ecg-km', text: `${r.d.toFixed(1)} km` }),
-          html('span', { class: 'ecg-score', text: boosted ? `${r.p.sim.toFixed(2)} + ${r.bonus.toFixed(2)}` : r.p.sim.toFixed(2) })
-        )
-      )
-    );
     tabButtons.forEach((b, k) => b.setAttribute('aria-pressed', String(STEPS[k][0] === step)));
     const kept = rows.filter((r) => r.ok).length;
-    status.textContent = `${STEPS.find((s) => s[0] === step)[1].trim()}. ${kept} of ${items.length} offers eligible. First result: ${top[0] ? top[0].p.name : 'none'}, ${top[0] ? top[0].d.toFixed(1) : ''} kilometers away.`;
+    status.textContent = `${STEPS.find((s) => s[0] === step)[1].trim()}. ${kept} of ${items.length} offers eligible. Top five: ${top.map((r) => `${r.p.name}, ${r.d.toFixed(1)} kilometers`).join('; ') || 'none'}.`;
   }
 
   const status = html('div', { class: 'ecg-sr', role: 'status', 'aria-live': 'polite' });

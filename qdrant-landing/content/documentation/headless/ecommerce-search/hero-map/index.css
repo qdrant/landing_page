@@ -43,19 +43,12 @@
 .ecg .ecg-sw-ret { background: var(--im-violet); }
 .ecg .ecg-sw-off { background: var(--im-dim); opacity: 0.5; }
 
-.ecg .ecg-list { display: grid; margin: 0; padding: 4px 16px; list-style: none; }
-.ecg .ecg-row { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 8px 0; font-size: 14px; }
-.ecg .ecg-row + .ecg-row { border-top: 1px solid var(--im-line); }
-.ecg .ecg-n { font: 500 13px var(--im-mono); color: var(--im-dim); }
-.ecg .ecg-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ecg .ecg-km, .ecg .ecg-score { font: 400 13px var(--im-mono); color: var(--im-muted); font-variant-numeric: tabular-nums; text-align: right; }
 .ecg .ecg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
   .ecg .ecg-dot, .ecg .ecg-rank, .ecg .ecg-zone, .ecg .ecg-heat { transition: none; }
 }
 @media (max-width: 575px) {
-  .ecg .ecg-head, .ecg .ecg-list, .ecg .ecg-foot, .ecg .ecg-legend { padding-inline: 12px; }
+  .ecg .ecg-head, .ecg .ecg-legend { padding-inline: 12px; }
   .ecg .ecg-tab { padding: 10px 12px; }
-  .ecg .ecg-row { gap: 8px; }
 }
