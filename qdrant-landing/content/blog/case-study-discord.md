@@ -46,15 +46,15 @@ August Karlstedt, an engineer on the ML Platform team, had deployed and tuned Qd
 
 Every team ran its own Helm chart, with its own configuration somewhere in the repository, which made it hard to apply the same best practices everywhere. Qdrant ran in many Kubernetes clusters, so it was hard to track every instance and tell production from staging. Each team set up its own monitors. Tuning was manual, and balancing even one instance against its load took many hours.
 
-![Before: each team runs open-source Qdrant from its own Helm chart, with its own configuration, in its own Kubernetes cluster. After: every team defines clusters in one Terraform path on Qdrant Hybrid Cloud, inside Discord's cloud.](/blog/case-study-discord/before-after.png)
+![Before: each team runs open-source Qdrant from its own Helm chart, with its own configuration, in its own Kubernetes cluster inside Discord's cloud. After: every team defines clusters in one Terraform path on Qdrant Hybrid Cloud, still inside Discord's cloud.](/blog/case-study-discord/before-after.png)
 
 ## Managed Qdrant Inside Discord's Own Cloud
 
 The ML Platform team set out to take that work off ML engineers, and search had to keep running in Discord's own cloud.
 
-Qdrant Hybrid Cloud fit both goals. The Qdrant Kubernetes operator and Cloud Agent run inside Discord's cluster, and the agent makes outbound connections only: it receives management instructions from Qdrant Cloud and sends back telemetry, metrics, and status. Qdrant Cloud cannot see the data stored in the clusters and holds no Kubernetes or cloud provider credentials.
+Qdrant Hybrid Cloud fit both goals. The Qdrant Kubernetes operator, Cloud Agent, and Prometheus Agent run inside Discord's cluster, and every connection to Qdrant Cloud is outbound: the Cloud Agent receives management instructions, and the Prometheus Agent sends metrics. Qdrant Cloud cannot see the data stored in the clusters and holds no Kubernetes or cloud provider credentials.
 
-![Qdrant clusters, the operator, and the Cloud Agent run inside Discord's cloud. The agent makes one outbound-only connection to Qdrant Cloud. Vectors and payloads stay in Discord's cloud.](/blog/case-study-discord/hybrid-boundary.png)
+![Qdrant clusters, the operator, the Cloud Agent, and the Prometheus Agent run inside Discord's cloud. Three outbound-only connections on port 443 go to Qdrant Cloud: the Cloud Agent to the control plane, the Prometheus Agent to telemetry, and image pulls to the registry. Vectors and payloads stay in Discord's cloud.](/blog/case-study-discord/hybrid-boundary.png)
 
 {{< quote
   text="We do like to manage our own infra. Being able to run everything within our own cloud, our own managed environment, is critical."
@@ -86,7 +86,7 @@ Decommissioning the old Helm deployment showed that it had been running on node 
 
 Teams now stand up Hybrid Cloud deployments without involving the ML Platform team. By the time the platform team hears about a new cluster, it is working and monitored. One applied ML engineer migrated a deployment from one type of embeddings to a new one without help from the platform team.
 
-![The self-serve flow: an ML engineer defines a cluster in Terraform, gets a Qdrant deployment, uploads vectors, and builds.](/blog/case-study-discord/self-serve-flow.png)
+![The self-serve flow: an ML engineer defines a cluster in Terraform, gets a monitored Qdrant cluster, uploads vectors, and ships.](/blog/case-study-discord/self-serve-flow.png)
 
 {{< quote
   text="Qdrant Hybrid Cloud simplified deployments. Now, we have more use cases than ever, and more coming."
