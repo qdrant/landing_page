@@ -1,5 +1,5 @@
 ---
-title: Rank Nearby, In-Stock Products With Geo Filters and Score Boosting
+title: Rank Nearby Products With Geo Filters and Score Boosting
 nav_title: "E-Commerce Search"
 short_description: Search Wayfair products, filter nearby pickup offers, and balance relevance, free returns, and distance with Qdrant formula queries.
 description: Build e-commerce search with the WANDS and Amazon Reviews 2023 datasets, a geo payload index for filtering by pickup radius, and explainable score boosting in Qdrant.
@@ -48,7 +48,7 @@ immersive_nav:
 
 {{< im kind="hero"
     eyebrow="Tutorial · E-commerce search"
-    lead="A shopper wants a writing desk they can pick up nearby. Require stock and a pickup radius with a geo filter. Then rank by relevance, free returns, and distance with a score formula you can inspect, on real Wayfair WANDS and Amazon Reviews 2023 products."
+    lead="A shopper wants a writing desk they can pick up nearby. Learn how to build a search system which will filter items by radius with a geo filter, rank available products by relevance and use score boosting to re-rank the results, so that popular options appear at the top."
     primary="Start the tutorial|#search"
     secondary="Open the notebook|https://colab.research.google.com/github/qdrant/examples/blob/eb9feff378024bd959923c5a25740c2e0fd9bbc4/ecommerce-search/ecommerce-search.ipynb"
 >}}
