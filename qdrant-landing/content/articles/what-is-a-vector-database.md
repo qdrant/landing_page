@@ -103,7 +103,9 @@ Before diving into the individual concepts, it helps to see the full picture. Re
 ![Top band: source data such as documents, images, video, and audio goes through an embedding model into dense embeddings, which are sent to Qdrant for storage, indexing, and retrieval, and results return to an application. Bottom band: the query vector for red shoes is placed in the vector space, its nearest neighbors are found with a distance metric such as cosine or Euclidean, and the top-k results are returned](/articles_data/what-is-a-vector-database/workflow.svg)
 {{< /island >}}
 
-Say you search for "boots for hiking in the rain." In a test with [six sample products](/articles_data/what-is-a-vector-database/sample-catalog.csv), a keyword search for "boots OR hiking OR rain" missed "Waterproof trail footwear." With [BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) embeddings and exact cosine search in Qdrant, it ranked first. It was out of stock, so adding an in-stock filter put "All-weather trekking shoes" first.
+Say you search for "boots for hiking in the rain." In a test with six sample products[^sample-catalog], a keyword search for "boots OR hiking OR rain" missed "Waterproof trail footwear." With [BAAI/bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) embeddings and exact cosine search in Qdrant, it ranked first. It was out of stock, so adding an in-stock filter put "All-weather trekking shoes" first.
+
+[^sample-catalog]: The sample titles were "Waterproof trail footwear," "All-weather trekking shoes," "Canvas walking sneakers," "Fleece hiking socks," "Leather Chelsea boots," and "Rain shell jacket." Only "Waterproof trail footwear" was out of stock. The test used SQLite FTS5, FastEmbed 0.8.0, and the Qdrant Python client 1.20.0 in local mode.
 
 ## Common Applications of Vector Search
 
