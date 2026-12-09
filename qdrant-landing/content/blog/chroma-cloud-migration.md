@@ -94,6 +94,6 @@ Then point your app's client at the Qdrant Cluster URL and API key; AI Engine do
 
 ## Start Free on Qdrant Cloud Before December 22
 
-A free Qdrant Cloud cluster takes no credit card and is enough to run your migration and test it against real queries. [Create your Qdrant Cloud cluster](https://cloud.qdrant.io/signup) and take the route that fits your app.
+A free Qdrant Cloud cluster is enough to run your migration and test it against real queries. [Create your Qdrant Cloud cluster](https://cloud.qdrant.io/signup) and take the route that fits your app.
 
 The [Migrate to Qdrant guides](/documentation/migrate-to-qdrant/) cover every source the migration tool supports, with the same verification steps at the end.

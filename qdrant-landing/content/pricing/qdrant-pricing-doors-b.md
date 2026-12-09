@@ -7,7 +7,6 @@ tabs:
   - id: free
     title: Free Tier
     pricing: Free forever
-    pricingNote: (No credit card required)
     target: For testing, and prototypes
     features:
     - Single Node Cluster

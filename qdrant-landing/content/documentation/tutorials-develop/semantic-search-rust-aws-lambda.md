@@ -40,7 +40,7 @@ This tutorial was written with Rust 1.98, Cargo Lambda 1.9, `lambda_http` 1.3, `
 
 * **AWS.** New accounts on the AWS Free plan get 100 dollars in credits, and up to 100 dollars more for exploring services, for six months. Lambda also has an always-free monthly allowance of one million requests and 400,000 GB-seconds of compute, which this function stays far below.
 * **Cohere.** A trial key is free but limited to 1,000 API calls a month, and it is meant for non-commercial use. Every search makes one Cohere call, so heavy traffic exhausts it.
-* **Qdrant Cloud.** A free cluster has one node with 1 GB of RAM and needs no credit card. Qdrant suspends it after a week without use and deletes it after four weeks of inactivity.
+* **Qdrant Cloud.** A free cluster has one node with 1 GB of RAM. Qdrant suspends it after a week without use and deletes it after four weeks of inactivity.
 * **Open function URL.** This tutorial creates a function URL without authentication, so anyone who has the URL can trigger Lambda invocations and Cohere calls. Do not share it, and delete the function when you are done. The last section lists the cleanup steps.
 
 ## What You're Going to Build

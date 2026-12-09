@@ -7,7 +7,7 @@ cards:
       src: /icons/outline/rocket-blue-small.svg
       alt: Rocket
     title: Try Cloud Free
-    description: Spin up a permanently free cluster in under 90 seconds. No credit card, no minimum spend, around one million 768-dimension vectors.
+    description: Spin up a permanently free cluster in under 90 seconds. No minimum spend, around one million 768-dimension vectors.
     link:
       text: Start Free
       url: https://cloud.qdrant.io/signup

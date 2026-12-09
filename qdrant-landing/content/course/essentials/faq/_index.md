@@ -13,7 +13,7 @@ Engineers and developers working with semantic or hybrid search, building LLM pi
 
 ## Is the course free?
 
-Yes, completely free. No credit card required.
+Yes, completely free.
 
 ## Do I get a certificate of completion? 
 

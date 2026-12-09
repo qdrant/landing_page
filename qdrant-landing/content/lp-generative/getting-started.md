@@ -4,7 +4,7 @@ title: From Sign-Up to Your First Generated Answer
 cards:
   - id: 0
     title: Create a free cluster.
-    description: Sign up for Qdrant Cloud with no credit card.
+    description: Sign up for Qdrant Cloud.
     icon:
       src: /icons/outline/layers-blue.svg
       alt: ""

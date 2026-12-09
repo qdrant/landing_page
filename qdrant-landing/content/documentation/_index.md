@@ -79,9 +79,9 @@ content:
           alt: No limits
         text: No token limits
       - icon:
-          src: /icons/outline/credit-card.png
-          alt: No payment
-        text: No payment method required
+          src: /icons/outline/rocket.png
+          alt: Qdrant engine
+        text: Full Qdrant engine
   - partial: documentation/sections/cards-section
     title: Support
     description: Get help from the Qdrant community or contact our support team.

@@ -3,7 +3,7 @@ title: Common Questions
 questions:
   - id: 0
     question: How do I get started with Qdrant Cloud?
-    answer: A free Qdrant Cloud cluster has 1 GB RAM, 0.5 vCPU, 4 GB disk, and one node, enough for about 1 M vectors of 768 dimensions, with no credit card. Move to a Standard cluster when you need dedicated resources, multi-node high availability, backups, and SLAs.
+    answer: A free Qdrant Cloud cluster has 1 GB RAM, 0.5 vCPU, 4 GB disk, and one node, enough for about 1 M vectors of 768 dimensions. Move to a Standard cluster when you need dedicated resources, multi-node high availability, backups, and SLAs.
   - id: 1
     question: Do I need to normalize vectors for cosine similarity?
     answer: Qdrant normalizes vectors when you add them to a collection configured for cosine distance, so you send raw embeddings and the engine handles the rest.
