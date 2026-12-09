@@ -33,6 +33,48 @@
 {{ with .cta }}[{{ .text }}]({{ .url | absURL }})
 {{ end -}}
 {{- end -}}
+{{- with .footerLink }}
+[{{ .text }}](https://qdrant.tech{{ .url }}index.md)
+{{ end -}}
+{{- with .serverless }}
+### {{ .title }}{{ with .badge }} ({{ . }}){{ end }}
+
+{{ with .tagline }}{{ . }}
+
+{{ end -}}
+{{ with .description }}{{ . }}
+{{ end -}}
+{{ range .choices }}
+**{{ .title }}: {{ .subtitle }}**
+{{ range .items }}
+- {{ . }}
+{{- end }}
+{{ end }}
+{{- with .comparison }}
+#### {{ .title }}
+
+| | {{ index .columns 0 }} | {{ index .columns 1 }} |
+|---|---|---|
+{{ range .rows -}}
+| {{ .label }} |{{ with .both }} {{ . }} | {{ . }} |{{ else }} {{ .dedicated }} | {{ .serverless }} |{{ end }}
+{{ end -}}
+{{ end }}
+{{- with .pricing }}
+#### {{ .title }}
+
+| Item | Price | Unit |
+|---|---|---|
+{{ range .items -}}
+| {{ .label }} | {{ .price }} | {{ .unit }} |
+{{ end }}
+{{ with .offer }}**{{ .title }}**: {{ .text }}
+{{ end -}}
+{{ end }}
+{{ with .note }}{{ . }}
+{{ end }}
+{{ with .cta }}[{{ .text }}]({{ .url | absURL }})
+{{ end -}}
+{{ end -}}
 {{- end }}
 {{ else if eq $name "qdrant-pricing-calculator" }}
 {{ .Title }} {{ .Params.linkPrefix }} [{{ .Params.link.text }}]({{ .Params.link.url }}).
