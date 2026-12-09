@@ -2,7 +2,7 @@
 // changes, and Segment. Loaded by each part right before its own index.js, so it
 // runs in the same order as when this code lived there. See README.md.
 import { addUTMToLinks, persistUTMParams } from './tracking-helpers';
-import { handleSegmentReady } from './segment-helpers';
+import { handleSegmentReady, trackStoredInteractions } from './segment-helpers';
 import { addOneTrustPreferencesToLinks, registerAndCall } from './onetrust-helpers';
 
 persistUTMParams();
@@ -21,6 +21,8 @@ document.addEventListener('DOMContentLoaded', function () {
       await window.analytics.track('onetrust_consent_preference_updated', {
         onetrust_active_groups: window.OnetrustActiveGroups ?? '',
       });
+
+      trackStoredInteractions();
     });
 
     handleSegmentReady();
