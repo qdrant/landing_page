@@ -105,8 +105,10 @@ Dedicated clusters, Serverless, and Edge share the same query API, but some feat
 | Collections | Yes | Yes | No, one Edge Shard per dataset |
 | Collection aliases | Yes | No | No |
 | Change a schema after creation | Yes | No | Yes |
-| Update and delete by filter | Yes | No | Yes |
+| Update and delete by filter | Depends on strict mode | No | Yes |
 | Lookups | Yes | No | No |
+| Exact search | Depends on strict mode | Only when rescoring prefetch results | Yes |
+| Filter on a field without a payload index | Depends on strict mode | No | Yes |
 | Read consistency and shard selection | Yes | Not applicable | Not applicable |
 | Snapshots | Create and restore | No | Restore only |
 
@@ -121,6 +123,8 @@ Edge has no collections. An Edge Shard holds one dataset, and you configure its 
 ### Update and Delete by Filter
 
 Dedicated clusters and Edge support [update by filter](/documentation/manage-data/points/#conditional-updates) and [delete points by filter](/documentation/manage-data/points/#delete-points-by-filter). Serverless only supports updating and deleting by point ID, and rejects updates and deletes by filter.
+
+On a dedicated cluster, [strict mode](/documentation/ops-configuration/administration/#strict-mode) can reject updates and deletes that filter on a field without a payload index (`unindexed_filtering_update`). On Qdrant Cloud, they're rejected by default.
 
 ### Updates
 
@@ -149,6 +153,12 @@ As a best practice, set `wait` explicitly, so your application behaves the same 
 ### Lookups
 
 On a dedicated cluster, a query can read vectors from another collection with `lookup_from`, and grouped results can include points from another collection with `with_lookup`. See [Lookup Vectors From Another Collection](/documentation/search/explore/#lookup-vectors-from-another-collection) and [Lookup in Groups](/documentation/search/search/#lookup-in-groups). Serverless and Edge don't support lookups.
+
+### Exact Search and Unindexed Filters
+
+On a dedicated cluster, [strict mode](/documentation/ops-configuration/administration/#strict-mode) can reject exact search (`search_allow_exact`) and filters on fields without a payload index (`unindexed_filtering_retrieve`). On Qdrant Cloud, unindexed filters are rejected by default.
+
+Serverless always rejects both. Declare a payload index for each field you filter by when you create the collection. Exact scoring still works when rescoring the results of a prefetch.
 
 ### Multitenancy
 
