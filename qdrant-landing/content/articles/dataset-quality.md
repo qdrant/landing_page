@@ -141,8 +141,6 @@ In this article, we enlightened distance-based methods to find errors in categor
 Showed how to find incorrectly placed items in the furniture web store.
 I hope these methods will help you catch sneaky samples leaked into the wrong categories in your data, and make your users' experience more enjoyable.
 
-Poke the [demo](https://dataset-quality.qdrant.tech).
-
 Stay tuned :)
 
 

@@ -301,9 +301,9 @@ First, consult Vultr's managed Kubernetes instructions, linked at the end of thi
 
 ### More on Vultr Kubernetes Engine
 
-- [VKE Guide](https://docs.vultr.com/vultr-kubernetes-engine)
+- [VKE Guide](https://docs.vultr.com/products/compute/kubernetes)
 - [VKE Documentation](https://docs.vultr.com/)
-- [Frequently Asked Questions on VKE](https://docs.vultr.com/vultr-kubernetes-engine#frequently-asked-questions)
+- [Frequently Asked Questions on VKE](https://docs.vultr.com/products/compute/kubernetes/faq)
 
 At the time of writing, Vultr does not support CSI Volume Snapshots.
 
