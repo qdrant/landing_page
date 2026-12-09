@@ -64,7 +64,6 @@ export async function mount(node) {
   const lab = html('div', { class: 'ecd-lab' });
   node.append(lab);
 
-  const stat = (v, k) => html('div', { class: 'ecd-stat' }, html('div', { class: 'ecd-stat-v', text: v }), html('div', { class: 'ecd-stat-k', text: k }));
   const head = (name, tag, url) => html('div', { class: 'ecd-head' }, html('a', { class: 'ecd-name', href: url, target: '_blank', rel: 'noopener noreferrer', text: name, 'aria-label': `${name} dataset page (opens in a new tab)` }), html('span', { class: 'ecd-kind', text: tag }));
 
   /* ---- WANDS ----------------------------------------------------------------- */
@@ -73,8 +72,7 @@ export async function mount(node) {
   const crumbs = html('nav', { class: 'ecd-crumbs', 'aria-label': 'Category path' });
   const rows = html('ul', { class: 'ecd-rows' });
   left.append(
-    head('Wayfair WANDS', 'Human-labeled', 'https://github.com/wayfair/WANDS'),
-    html('div', { class: 'ecd-stats' }, stat(fmt(wands.products), 'products'), stat(fmt(wands.queries), 'queries'), stat(fmt(wands.judgments), 'judgments')),
+    head('Wayfair WANDS', `${fmt(wands.products)} products`, 'https://github.com/wayfair/WANDS'),
     crumbs,
     rows,
     html('div', { class: 'ecd-legend' }, html('span', { class: 'ecd-key' }, html('i', { class: 'ecd-sw' }), document.createTextNode('All products')), html('span', { class: 'ecd-key' }, html('i', { class: 'ecd-sw ecd-sw--q' }), document.createTextNode(`Judged for “${q.text}”`))),
@@ -136,8 +134,7 @@ export async function mount(node) {
     return b;
   });
   right.append(
-    head('Amazon Reviews 2023', 'Clothing, Shoes, Jewelry', 'https://amazon-reviews-2023.github.io/'),
-    html('div', { class: 'ecd-stats' }, stat(fmt(esci.products), 'products'), stat(pct(esci.in_stock), 'in stock'), stat('384', 'dimensions')),
+    head('Amazon Reviews 2023', `${fmt(esci.products)} products`, 'https://amazon-reviews-2023.github.io/'),
     plot,
     legend
   );

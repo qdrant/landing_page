@@ -70,9 +70,9 @@ cta: "Try pickup-aware product search on a free Cloud cluster."
 
 {{< island
     path="content/documentation/headless/ecommerce-search/data-shape"
-    width="100%" ratio="1110 / 599"
+    width="100%" ratio="1110 / 533"
 >}}
-![The two datasets side by side. Wayfair WANDS has 42,994 products, 480 queries, and 233,448 human judgments, with a category drill-down that marks the products judged for the writing desk query. Amazon Reviews 2023 (Clothing, Shoes, and Jewelry) has 80,243 products in a scatter colored by category group.](/articles_data/ecommerce-search/data-shape.png)
+![The two datasets side by side. Wayfair WANDS has 42,994 products, shown as a category drill-down that marks the products judged for the writing desk query. Amazon Reviews 2023 has 80,243 products in a scatter colored by category group.](/articles_data/ecommerce-search/data-shape.png)
 {{< /island >}}
 
 {{< im kind="end-section" >}}
