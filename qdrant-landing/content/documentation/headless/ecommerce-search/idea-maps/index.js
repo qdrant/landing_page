@@ -158,7 +158,7 @@ export async function mount(node) {
     return { row, input, out };
   }
 
-  function panel(kind, tag, title, caption, label) {
+  function panel(kind, title, label) {
     const box = html('section', { class: 'eci-panel', 'aria-label': label });
     const head = html('header', { class: 'eci-head' }, html('h3', { class: 'eci-title', text: title }));
     const mapBox = html('div', { class: 'eci-map' });
@@ -192,7 +192,7 @@ export async function mount(node) {
     const pinG = el('g', { class: 'eci-pin' }, svg);
     el('circle', { r: 9, class: 'eci-pin-ring' }, pinG);
     el('circle', { r: 3.5, class: 'eci-pin-dot' }, pinG);
-    box.append(head, mapBox, html('p', { class: 'eci-caption', text: caption }));
+    box.append(head, mapBox);
     const extra = html('div', { class: 'eci-extra' });
     box.append(extra);
     grid.append(box);
@@ -202,9 +202,9 @@ export async function mount(node) {
     return p;
   }
 
-  const A = panel('filter', 'Geo filter', 'Geo Filter Removes Offers', 'Offers outside the radius are removed, however well their product matches the query.', 'Map with an adjustable radius that keeps nearby offers and removes the others');
-  const B = panel('boost', 'Score boosting', 'Score Boosting Reorders Offers', 'A free-returns bonus and a proximity bonus raise nearer offers, so they move up and none are removed.', 'Map where free returns and proximity reorder the offers inside a 15-kilometer radius');
-  const C = panel('decay', 'Decay function', 'Decay Function Fades the Bonus', 'The Gaussian decay gives the full bonus at the pin and half at the scale distance, so the bonus fades smoothly instead of ending at a cutoff.', 'Map where a decay function turns distance into a bonus');
+  const A = panel('filter', 'Geo Filter Removes Offers', 'Map with an adjustable radius that keeps nearby offers and removes the others');
+  const B = panel('boost', 'Score Boosting Reorders Offers', 'Map where free returns and proximity reorder the offers inside a 15-kilometer radius');
+  const C = panel('decay', 'Decay Function Fades the Bonus', 'Map where a decay function turns distance into a bonus');
 
   const sA = slider('Radius', 3, 30, 1, RADIUS, 'Pickup radius in kilometers');
   const aInfo = html('span', { class: 'eci-info' });
