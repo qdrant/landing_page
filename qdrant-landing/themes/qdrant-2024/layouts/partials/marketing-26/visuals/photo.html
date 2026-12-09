@@ -1,0 +1,19 @@
+{{- /*
+  photo: a raster photo at its own proportions, as wide as the row allows up to 34rem (the kit's TeamPhoto,
+  web/pages/about.tsx: a team photo from qdrant.tech beside a passage of the story). Lazy, with its size given so the
+  page doesn't shift. Use it in a feature row with `visualFrame: none` or inside the row's plate.
+
+  Params:
+    src     string  required, a URL under static/ ("/img/about-us/team-1x.jpg")
+    alt     string  required, what the photo shows
+    width   int     required, the file's width in pixels
+    height  int     required, the file's height in pixels
+
+  Example:
+    visual: { name: photo, src: /img/about-us/team-1x.jpg, alt: Qdrant Team, width: 1110, height: 484 }
+*/ -}}
+{{- range slice "src" "alt" "width" "height" }}
+  {{- if not (isset $ .) }}{{ errorf "marketing-26/visuals/photo: %s is required (page %s)" . $.page.File.Path }}{{ end }}
+{{- end -}}
+<img class="photo-visual" src="{{ .src }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async">
+{{- /* */ -}}

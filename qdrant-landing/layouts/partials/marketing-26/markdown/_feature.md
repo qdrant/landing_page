@@ -1,5 +1,5 @@
 {{- /* One feature as Markdown: its title, tag, text, points, and link or links. */ -}}
-### {{ .title }}
+{{ with .title }}### {{ . }}{{ end }}
 {{ with .tag }}
 _{{ . }}_
 {{ end }}

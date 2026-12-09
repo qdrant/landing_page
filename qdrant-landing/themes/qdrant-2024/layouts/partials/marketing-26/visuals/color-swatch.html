@@ -1,0 +1,13 @@
+{{- /*
+  color-swatch: a brand color's swatch by its palette token, the same in both themes, on a 2:1 panel (the kit's
+  swatches, web/pages/brand-resources.tsx).
+
+  Params:
+    token  string  required: "amaranth-600", "indigo-600", "neutral-950", or "neutral-0"
+
+  Example:
+    cover: { name: color-swatch, token: amaranth-600 }
+*/ -}}
+{{- if not (in (slice "amaranth-600" "indigo-600" "neutral-950" "neutral-0") .token) }}{{ errorf "marketing-26/visuals/color-swatch: token %q is not amaranth-600, indigo-600, neutral-950, or neutral-0 (page %s)" .token .page.File.Path }}{{ end -}}
+<div class="color-swatch" style="{{ printf "background: var(--qd-color-%s)" .token | safeCSS }}" aria-hidden="true"></div>
+{{- /* */ -}}

@@ -5,11 +5,12 @@
   gap: var(--qd-spacing-8);
 }
 .newsletter__description {
-  max-inline-size: 36rem;
+  max-inline-size: var(--web-measure); /* the reading measure, like all running text (the kit, 2026-12-04) */
   text-wrap: pretty;
 }
 
-/* band: two cells of a hairline grid, side by side from lg, each 24px in and 40px tall in padding. */
+/* band: two cells of a hairline grid, side by side from lg, each 24px in, 48px above and below, 64px from lg; the
+   form centered in its cell from lg (design lead, 2026-12-04). */
 .newsletter__band {
   grid-template-columns: minmax(0, 1fr);
 
@@ -18,46 +19,23 @@
   }
 }
 .newsletter__cell {
-  padding: var(--qd-spacing-40) var(--qd-spacing-24);
+  padding: var(--qd-spacing-48) var(--qd-spacing-24);
 
+  @media (width >= 1024px) {
+    padding-block: var(--qd-spacing-64);
+  }
   &[data-cell="form"] {
     display: flex;
     align-items: center;
 
     @media (width >= 1024px) {
-      justify-content: flex-end;
+      justify-content: center;
     }
   }
 }
 
-/* card: a plate, centered, 56rem at most, its text and form side by side from lg, on their bottom edge. */
-.newsletter__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--qd-spacing-32);
-  max-inline-size: 56rem;
-  margin-inline: auto;
-  padding: var(--qd-spacing-24);
-  border-radius: var(--radius-xl);
-
-  @media (width >= 768px) {
-    padding: var(--qd-spacing-40);
-  }
-  @media (width >= 1024px) {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-  }
-}
-/* The card's title at H6 from md. */
-.newsletter__card .newsletter__title {
-  @media (width >= 768px) {
-    font-size: var(--qd-type-h6-size);
-    line-height: var(--qd-type-h6-line-height);
-  }
-}
-
-/* The form: the field and the button stacked on phones, in a row from sm; 28rem at most, 24rem in the card from lg. */
+/* The form: the field and the button stacked on phones, in a row from sm; 28rem at most. The button takes the field's
+   40px height (the kit's 2.1, 2026-12-05). */
 .newsletter__form {
   display: flex;
   flex-direction: column;
@@ -68,13 +46,9 @@
   @media (width >= 640px) {
     flex-direction: row;
   }
-  .newsletter__card & {
-    @media (width >= 1024px) {
-      max-inline-size: 24rem;
-    }
-  }
   & .button {
     flex-shrink: 0;
+    block-size: var(--qd-ui-input-height);
   }
 }
 /* The design system's Input, drawn natively through the kit's input tokens. */

@@ -1,10 +1,7 @@
 {{- /*
   newsletter: one email field and a Subscribe button, with a title and a line. Kit: web/sections/newsletter.tsx, spec
-  at https://qdrant-brand-studio.netlify.app/web/docs/newsletter.
-
-    band  the title and line in one cell, the field in the other, in a hairline grid that reaches the rails (two
-          columns from lg)
-    card  the same on a plate, centered, 56rem at most (side by side from lg)
+  at https://qdrant-brand-studio.netlify.app/web/docs/newsletter. One layout, the band (the kit's 2.0, 2026-12-04):
+  the title and line in one cell, the form centered in the other, in a hairline grid that reaches the rails.
 
   The field's label ("Email", the kit's) is for screen readers; the placeholder shows the hint. Not wired, as the kit's:
   method "dialog" outside a dialog submits nowhere, and the browser still checks the address. A page connects it with
@@ -16,7 +13,6 @@
     description  string  optional
     placeholder  string  optional, the field's hint ("Enter your email" by default, the kit's)
     submit       string  optional, the button ("Subscribe" by default, the kit's)
-    layout       string  optional: "band" (default) or "card"
     id           string  optional, the section's id
     hubspot      map     optional { region, portalId, formId }: the site's HubSpot form instead of the kit's field, in
                          the footer newsletter's inline look (components/hubspot-form.html); HubSpot draws its own
@@ -26,8 +22,7 @@
     {{ partial "marketing-26/sections/newsletter.html" (merge . (dict "page" $.Page)) }}
 */ -}}
 {{- if not .title }}{{ errorf "marketing-26/newsletter: title is required (page %s)" .page.RelPermalink }}{{ end -}}
-{{- $layout := .layout | default "band" -}}
-{{- if not (in (slice "band" "card") $layout) }}{{ errorf "marketing-26/newsletter: layout %q is not band or card" $layout }}{{ end -}}
+{{- /* The band, its one layout (the kit's 2.0, 2026-12-04: the card and the layout prop are gone). */ -}}
 {{- /* A number per newsletter on the page, so two of them never share ids. */ -}}
 {{- $n := add (.page.Store.Get "marketing-26-newsletter" | default 0) 1 -}}
 {{- .page.Store.Set "marketing-26-newsletter" $n -}}
@@ -44,16 +39,12 @@
       $base $base (htmlEscape (.placeholder | default "Enter your email")) $button -}}
 {{- end -}}
 
-<section class="newsletter section web-seam" data-spacing="compact" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $base }}-title">
+<section class="newsletter section web-seam" data-spacing="compact" data-layout="band"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $base }}-title">
   {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner">
-    {{- if eq $layout "card" }}
-    <div class="newsletter__card web-plate">{{ $text | safeHTML }}{{ $form | safeHTML }}</div>
-    {{- else }}
     <div class="newsletter__band web-grid">
       <div class="newsletter__cell">{{ $text | safeHTML }}</div>
       <div class="newsletter__cell" data-cell="form">{{ $form | safeHTML }}</div>
     </div>
-    {{- end }}
   </div>
 </section>

@@ -1,31 +1,19 @@
 ---
+# The Subscribe page on the marketing-26 design, at /subscribe/. It follows the brand kit's web/pages/subscribe.tsx,
+# with its copy word for word from the kit's web/content/subscribe.ts: the sign-up's title and line beside its
+# one-field form, set as the contact section, with the Space pattern in place of the old page's astronaut image. The
+# form is the site's HubSpot newsletter form (049d96c6-...), which the kit names; it leads to /subscribe-confirmation/.
+#
+# Its sections are the other files in this folder, in the order of their weights
+# (partials/marketing-26/lib/page-sections.html). Each one's `section` names its partial
+# (partials/marketing-26/sections/<section>.html), and the rest of its front matter is that section's params.
+
 title: Subscribe
-type: marketing/subscribe
-section_title: Subscribe
-subtitle: Subscribe 
-description: Subscribe 
-image: 
-  src: /img/subscribe.webp
-  srcMobile: /img/mobile/subscribe.webp
-  # always add png image to the same folder as webp image for compatibility with older browsers
-  alt: Astronaut
-form:
-  title: Sign up for Qdrant Updates
-  description: Stay up to date on product news, technical articles, and upcoming educational webinars.
-  label: Email
-  placeholder: info@qdrant.com
-  button: Subscribe
-footer:
-  rights: "Qdrant. All Rights Reserved"
-  termsLink:
-    url: /legal/terms_and_conditions/
-    text: Terms
-  policyLink:
-    url: /legal/privacy-policy/
-    text: Privacy Policy
-  impressumLink:
-    url: /legal/impressum/
-    text: Impressum
+description: Subscribe
+type: marketing-26/subscribe
+outputs: [html, markdown]
 cascade:
-  - type: marketing/subscribe
+  # The section files: listed only here, never pages of their own.
+  - target: { kind: page }
+    build: { list: local, render: never, publishResources: false }
 ---

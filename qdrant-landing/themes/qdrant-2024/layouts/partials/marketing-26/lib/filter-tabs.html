@@ -1,5 +1,5 @@
 {{- /*
-  filter-tabs: a row of filter tabs, one chosen at a time, each with its count in mono and, for products, its dot: the
+  filter-tabs: a row of filter tabs, one chosen at a time, each with its count in mono and, for products, its hexagon (lib/product-mark.html): the
   website's tab pill in a tray (the kit's FilterTabs, web/lib/product-filter.tsx). js/product-filter.js runs it inside
   a <qd-product-filter>; the row stays hidden without the script, since then every item shows.
 
@@ -16,7 +16,7 @@
   {{- range .options }}
   <button class="tab filter-tabs__tab" type="button" data-value="{{ .id }}" aria-pressed="{{ eq (string .id) (string $.value) }}"
     {{- with .title }} title="{{ . }}"{{ end }}>
-    {{- with .tone }}{{ partial "marketing-26/lib/product-dot.html" . }}{{ end -}}
+    {{- with .tone }}{{ partial "marketing-26/lib/product-mark.html" . }}{{ end -}}
     {{- .label -}}
     <span class="filter-tabs__count" data-count>{{ .count }}</span>
   </button>

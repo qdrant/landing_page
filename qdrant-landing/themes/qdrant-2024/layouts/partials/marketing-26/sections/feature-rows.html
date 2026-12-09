@@ -7,7 +7,8 @@
     header       map     optional { kicker?, title, description?, action? { label, href } }. Without it, each row's
                          title is the section's heading (an h2), and a single row is the whole section: its tag as
                          the kicker, its title at section size, its text, its points, and its link as a button
-    rows         slice   required, maps of { title, text?, icon?, tone?, tag?, id?, points? [{ label?, text }],
+    rows         slice   required, maps of { title? (a row may have none: a passage of a story beside its photo), text?
+                         (blank lines split it into paragraphs), icon?, tone?, tag?, id?, points? [{ label?, text }],
                          link? { label, href }, visual? { name, ... }, visualFrame? "plate" | "none" }
     start        string  optional: "media-right" (default) or "media-left", the first row's media side
     cardPattern  string  optional, a surface pattern inside each media frame, from
@@ -17,7 +18,8 @@
 
   A row starts with its icon on a tile only when it has one, never a number, and its title is one step under the
   section's H2 (heading-row: 20px, 24px from md, 32px from lg; the kit's feature-rows.tsx, design lead, 2026-12-01).
-  A row's text may mark `code` and **bold** (lib/inline.html). Each row's media sits on a plate in a tray that hugs it. A row without a visual is an error: the kit's
+  A row's text may mark `code` and **bold** (lib/inline.html). A row's link is a secondary button, 8px further from the
+  text (the kit, design lead, 2026-12-04). Each row's media sits on a plate in a tray that hugs it. A row without a visual is an error: the kit's
   placeholder is for review only.
 */ -}}
 {{- if not .rows }}{{ errorf "marketing-26/feature-rows: rows is required (page %s)" .page.File.Path }}{{ end -}}
@@ -28,9 +30,11 @@
   {{- if not (templates.Exists (printf "partials/marketing-26/patterns/%s.html" .)) }}{{ errorf "marketing-26/feature-rows: no pattern %q" . }}{{ end }}
 {{- end -}}
 {{- $single := and (not .header) (eq (len .rows) 1) -}}
-{{- $titleId := printf "%s-title" (urlize (cond (isset . "header") .header.title (index .rows 0).title)) -}}
+{{- $titleText := cond (isset . "header") .header.title ((index .rows 0).title | default "") -}}
+{{- $titleId := "" -}}
+{{- with $titleText }}{{ $titleId = printf "%s-title" (urlize .) }}{{ end -}}
 
-<section class="feature-rows section web-seam" data-spacing="default" aria-labelledby="{{ $titleId }}"
+<section class="feature-rows section web-seam" data-spacing="default"{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}
   {{- with .surface }} data-surface="{{ . }}"{{ end }}{{ with .id }} id="{{ . }}"{{ end }}>
   {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner feature-rows__inner">
@@ -56,14 +60,20 @@
             {{- partial "marketing-26/components/icon-tile.html" (dict "icon" . "tone" ($row.tone | default "indigo")) }}
           {{- end }}
           {{- with $row.tag }}{{ partial "marketing-26/components/badge.html" (dict "label" . "mono" true "upper" true) }}{{ end }}
-          {{- if $.header }}
-          <h3 class="heading-row">{{ $row.title }}</h3>
-          {{- else }}
-          <h2 class="heading-row"{{ if eq $i 0 }} id="{{ $titleId }}"{{ end }}>{{ $row.title }}</h2>
+          {{- with $row.title }}
+            {{- if $.header }}
+          <h3 class="heading-row">{{ . }}</h3>
+            {{- else }}
+          <h2 class="heading-row"{{ if and (eq $i 0) $titleId }} id="{{ $titleId }}"{{ end }}>{{ . }}</h2>
+            {{- end }}
           {{- end }}
-          {{- with $row.text }}<p class="text-body">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
+          {{- with $row.text }}
+            {{- range split (replaceRE `\r\n` "\n" .) "\n\n" }}{{ with strings.TrimSpace . }}
+          <p class="text-body">{{ partial "marketing-26/lib/inline.html" . }}</p>
+            {{- end }}{{ end }}
+          {{- end }}
           {{ partial "marketing-26/components/feature-points.html" (dict "points" $row.points) }}
-          {{- with $row.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
+          {{- with $row.link }}<div class="feature-rows__link">{{ partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary") }}</div>{{ end }}
         </div>
         {{- end }}
         {{- if eq $row.visualFrame "none" }}

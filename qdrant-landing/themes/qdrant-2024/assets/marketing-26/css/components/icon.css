@@ -28,3 +28,17 @@
     border-radius: var(--radius-xl);
   }
 }
+
+/* A number in place of the icon (the kit's IconTile number): mono, the family's text step (--tone-text, web.css),
+   11, 12, 14, or 16px by the tile's size. */
+.icon-tile__number {
+  color: var(--tone-text);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-14);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+
+  [data-size="xs"] > & { font-size: 11px; }
+  [data-size="sm"] > & { font-size: var(--qd-font-size-12); }
+  [data-size="lg"] > & { font-size: var(--qd-font-size-16); }
+}

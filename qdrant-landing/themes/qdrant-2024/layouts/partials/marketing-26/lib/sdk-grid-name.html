@@ -1,0 +1,28 @@
+{{- /*
+  sdk-grid-name: a library's name in sdk-grid (the kit's Name): its language's marks, each on a 32px tile with only a
+  border, 8px apart and 12px from the name, then the name as a card title. Each mark in its language's color per theme
+  where that keeps 3:1 (Simple Icons' colors, the kit's markColors), else the text color.
+
+  Params: the sdk map { name, marks? }
+*/ -}}
+{{- $colors := dict
+    "python" (dict "dark" "#3776AB" "light" "#3776AB")
+    "javascript" (dict "dark" "#F7DF1E")
+    "typescript" (dict "dark" "#3178C6" "light" "#3178C6")
+    "go" (dict "dark" "#00ADD8")
+    "dotnet" (dict "light" "#512BD4") -}}
+<div class="sdk-grid__name">
+  {{- with .marks }}
+  <span class="sdk-grid__marks">
+    {{- range . }}
+      {{- $c := index $colors . | default dict }}
+      {{- $style := "" }}
+      {{- with $c.dark }}{{ $style = printf "--mark-dark: %s;" . }}{{ end }}
+      {{- with $c.light }}{{ $style = printf "%s --mark-light: %s;" $style . }}{{ end }}
+    <span class="sdk-grid__mark web-brand-mark"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>{{ partial "marketing-26/lib/brand-mark.html" (dict "name" . "size" 16) }}</span>
+    {{- end }}
+  </span>
+  {{- end }}
+  <h3 class="heading-card">{{ .name }}</h3>
+</div>
+{{- /* */ -}}

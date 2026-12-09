@@ -60,7 +60,7 @@
   }
 }
 
-/* The funding line: links in a column on phones, in a wrapping row from sm. */
+/* The funding line: links in a column on phones, in a wrapping row at the grid's right edge from sm (the kit, 2026-12-05). */
 .backers__links {
   display: flex;
   flex-direction: column;
@@ -68,6 +68,7 @@
 
   @media (width >= 640px) {
     flex-flow: row wrap;
+    justify-content: flex-end;
     column-gap: var(--qd-spacing-32);
   }
 }

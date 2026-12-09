@@ -1,0 +1,11 @@
+{{- /*
+  product-mark: a product's mark, the website's hexagon filled in its color (the kit's ProductMark,
+  web/lib/product-filter.tsx, design lead, 2026-12-05): Qdrant in amaranth, Qdrant Cloud in indigo, Qdrant Private
+  Cloud in purple. Its color is the tone's solid step (--web-tone-<tone>-fg, web.css), set as --web-hex-fill.
+
+  Params: the tone (string): indigo, teal, blue, purple, green, orange, pink, or amaranth (only for a product)
+*/ -}}
+{{- $tones := slice "indigo" "teal" "blue" "purple" "green" "orange" "pink" "amaranth" -}}
+{{- if not (in $tones .) }}{{ errorf "marketing-26/product-mark: tone %q is not one of %s" . (delimit $tones ", ") }}{{ end -}}
+<svg class="node web-hex product-mark" viewBox="0 0 7 8" aria-hidden="true" style="--web-hex-fill: var(--web-tone-{{ . }}-fg)"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg>
+{{- /* */ -}}

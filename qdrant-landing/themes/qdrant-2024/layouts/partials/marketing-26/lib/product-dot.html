@@ -1,9 +1,7 @@
 {{- /*
-  product-dot: a product's 8px dot in its tone (the kit's ProductDot, web/lib/product-filter.tsx).
+  product-dot: kept for callers from before 2026-12-05, when the kit drew a product as a colored dot; it now renders
+  the product's mark, the website's hexagon in its color (lib/product-mark.html). Use product-mark.html.
 
-  Params: the tone (string): indigo, teal, blue, purple, green, orange, or pink
+  Params: the tone (string): indigo, teal, blue, purple, green, orange, pink, or amaranth
 */ -}}
-{{- $tones := slice "indigo" "teal" "blue" "purple" "green" "orange" "pink" -}}
-{{- if not (in $tones .) }}{{ errorf "marketing-26/product-dot: tone %q is not one of %s" . (delimit $tones ", ") }}{{ end -}}
-<span class="product-dot" data-tone="{{ . }}" aria-hidden="true"></span>
-{{- /* */ -}}
+{{- partial "marketing-26/lib/product-mark.html" . -}}

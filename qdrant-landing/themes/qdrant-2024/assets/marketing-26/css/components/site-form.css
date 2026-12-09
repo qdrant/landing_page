@@ -8,6 +8,16 @@
    They weigh more than the site form's, so where two of the site form's rules compete, the HubSpot side of the
    one that should win names one more class (the textarea's .hs-fieldtype-textarea).
    What HubSpot's markup alone needs closes the file. */
+/* The tray around the form's plate (the kit, 2026-12-05): 4px around it, its corners 4px rounder. */
+.site-form-tray {
+  display: flex;
+  flex-direction: column;
+  border-radius: calc(var(--radius-xl) + 4px);
+
+  & > .site-form {
+    flex: 1;
+  }
+}
 .site-form {
   display: flex;
   flex-direction: column;

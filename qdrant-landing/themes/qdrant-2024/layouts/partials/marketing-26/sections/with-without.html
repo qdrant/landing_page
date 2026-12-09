@@ -12,7 +12,7 @@
     action  map     optional { label, href }, a button beside the note
     id      string  optional, the section's id
 
-  Left out from the kit for now: its "diff" layout, a proposal (both lists in one code window read as a diff).
+  One layout: the kit's diff layout was proposed and discarded (design lead, 2026-12-03).
 */ -}}
 {{- if not .header }}{{ errorf "marketing-26/with-without: header is required (page %s)" .page.File.Path }}{{ end -}}
 {{- if not (and .use .avoid) }}{{ errorf "marketing-26/with-without: use and avoid are required (page %s)" .page.File.Path }}{{ end -}}

@@ -86,10 +86,38 @@
 
   [data-rank="1"] > & {
     @media (width >= 640px) {
-      display: block;
+      display: grid;
     }
   }
   @media (width >= 768px) {
-    display: block;
+    display: grid;
+  }
+}
+/* A sponsor's logo, in one muted color that follows the theme, 60% of the cell's width at most. */
+.sponsor-tiers__logo {
+  --brand-logo-max-width: 60%;
+  max-inline-size: 60%;
+  color: var(--muted-foreground);
+}
+/* An open slot: a dashed outline the size of a logo with "Your logo" in mono, a link to become a sponsor. */
+.sponsor-tiers__slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 10rem;
+  max-inline-size: 100%;
+  block-size: 48px;
+  border: 1px dashed var(--web-line-strong);
+  border-radius: var(--radius-lg);
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 150ms;
+
+  &:is(a):hover {
+    color: var(--foreground);
   }
 }

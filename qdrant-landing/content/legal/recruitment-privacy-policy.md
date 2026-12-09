@@ -1,21 +1,27 @@
 ---
+# On the marketing-26 design: the brand kit's web/pages/legal.tsx, one long read set as the legal section with its
+# contents beside it, like the Bug Bounty page. The kit's web/content/legal.ts (recruitmentPrivacyPolicy) is this page's text, word for word;
+# the legal section renders this file's own Markdown, so the text stays editable here. Its H1 is the legal section's
+# title, the heading this text opened with; a fourth heading level is a bold line, as in the kit.
 title: Recruitment Privacy Policy
+type: marketing-26/legal
+outputs: [html, markdown]
+sections:
+  - section: legal
+    title: Recruitment Privacy Policy
+    contentsTitle: Contents
 ---
-
-# **Recruitment Privacy Policy**
 
 *Effective Date and last update: April 2026*
 
 This Recruitment Privacy Policy explains how Qdrant GmbH processes the personal data of individuals who apply for a role with us, are sourced by our team, or otherwise engage with our recruitment process. It applies globally and across all employment types. We encourage you to read it carefully before submitting your application. This policy applies to all individuals applying for a role at Qdrant, regardless of the intended employment type or geography.
 
-## **1\. Who is the data controller and how can you contact the DPO?**
-
+## 1. Who is the data controller and how can you contact the DPO?
 Data Controller: Qdrant Solutions GmbH, Chausseestraße 86, 10115 Berlin, E-Mail: privacy@qdrant.com
 
 Data Protection Officer: heyData GmbH, Schützenstraße 5, 10117 Berlin, www.heydata.eu, E-Mail: datenschutz@heydata.eu
 
-## **2\. Information We Collect**
-
+## 2. Information We Collect
 In the context of recruiting processes, Qdrant collects personal data from candidates as well as through external consultants who support Qdrant in searching for profiles in line with the relevant job position and, if applicable, in verifying the information provided by candidates.
 
 Personal data may include:
@@ -29,8 +35,7 @@ Personal data may include:
 
 **A Note on Public Data:** We may use tools to find publicly available information you’ve shared on professional platforms such as LinkedIn or GitHub, etc., to assess whether your profile may be a match for our open roles. Where we contact you on this basis, we will inform you of the processing at the point of first contact in accordance with Article 14 GDPR. Further details on the legal basis for this processing are set out in Section 3 below.
 
-## **3\. How We Use Your Data**
-
+## 3. How We Use Your Data
 We process your data for the following purposes and on the following legal bases:
 
 **Assessing and managing your application.** Where you have actively applied for a role with us, we process your data to evaluate your application, communicate with you, conduct interviews, verify references, and make hiring decisions. This processing is based on **Article 6(1)(b) GDPR** (processing necessary for steps taken at your request prior to entering into a contract).
@@ -45,8 +50,7 @@ We process your data for the following purposes and on the following legal bases
 
 **Extended retention for future opportunities.** Where you consent to us retaining your data beyond the standard retention period in order to consider you for future roles, such extended retention is based on your **consent** pursuant to **Article 6(1)(a) GDPR**. You may withdraw your consent at any time without affecting the lawfulness of processing carried out prior to withdrawal.
 
-## **4\. Where Your Data Lives & Who Sees It**
-
+## 4. Where Your Data Lives & Who Sees It
 As a remote company, we use best-in-class tools to manage our team:
 
 * **ATS:** We use Ashby to process applications. They act as our Data Processor and only handle your data based on our instructions. For more information on Ashby's privacy practices, see the [Ashby Privacy Policy](https://www.ashbyhq.com/resources/privacy).
@@ -60,8 +64,7 @@ As a remote company, we use best-in-class tools to manage our team:
 ***Note for applicants based in the United States:*** *Depending on the state in which you reside, you may have additional rights regarding your personal information under applicable US state privacy laws, including the California Consumer Privacy Act as amended by the California Privacy Rights Act (CCPA/CPRA) and similar laws in other states.*  
 *We do not sell your personal information, nor do we share it for cross-context behavioral advertising purposes. We may disclose your personal information to service providers who assist us with recruitment and hiring, including Ashby, Inc., our applicant tracking system, under contractual agreements that restrict their use of your data to providing services on our behalf. Ashby has contractually confirmed that it will not sell or share your personal information.*
 
-## **5\. Use of AI-Assisted Tools**
-
+## 5. Use of AI-Assisted Tools
 Qdrant uses an AI-powered applicant tracking system to support its recruitment processes. The following sections describe the AI-assisted features currently in use, the purposes for which they are deployed, and the legal basis for the associated processing of your personal data.
 
 * Where an interview is conducted remotely, Qdrant may use an AI-powered note-taking tool integrated into its applicant tracking system to generate a transcript of the interview. For this purpose, the interview session may be audio-recorded. The transcript is used solely to assist interviewers in documenting their notes and assessments; it does not replace human evaluation.   
@@ -73,16 +76,14 @@ Qdrant uses an AI-powered applicant tracking system to support its recruitment p
   This processing is based on Qdrant's legitimate interest in conducting efficient and consistent recruitment processes pursuant to Article 6(1)(f) GDPR.
 
 
-## **6\. Data Retention**
-
+## 6. Data Retention
 Qdrant retains your personal data for no longer than two years from the date on which your application was concluded. Shortly before the expiration of the two-year period, Qdrant may contact you to request your consent for an additional two-year retention period, so that we may consider you for any future job opportunities that might match your profile. Any such extended retention is based on your consent pursuant to Article 6(1)(a) GDPR. You may withdraw your consent at any time; withdrawal will not affect the lawfulness of any processing carried out on the basis of your consent prior to its withdrawal.
 
 However, where you have been proactively identified and contacted by Qdrant and nevertheless have not formally applied for the proposed job position, your personal data shall be retained for no longer than twelve months from the date of collection. In all cases, personal data may be stored longer in the event of disputes or requests by the competent authorities.
 
 If you join us, this data becomes part of your employee record.
 
-## **7\. Your Rights**
-
+## 7. Your Rights
 You may exercise at any time the following rights:
 
 * the right to know whether your personal data are being processed, and, if this is the case, access it (*right of access*);

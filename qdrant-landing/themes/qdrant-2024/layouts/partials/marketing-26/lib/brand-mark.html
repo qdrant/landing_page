@@ -1,0 +1,19 @@
+{{- /*
+  brand-mark: a brandmark from the diagram system's collection (the kit's BrandMark, diagrams/brandmark.tsx): the exact
+  paths, one color (currentColor), read at build time from the pinned kit's diagrams/kit/brand-data.ts, so a kit bump
+  brings new marks with it. Decorative unless given a title. Returns HTML; errors on an unknown name.
+
+  Params:
+    name   string  required, the mark's key in brand-data.ts ("python", "typescript", "go", "dotnet")
+    size   int     optional, the longer side in pixels (14 by default)
+    title  string  optional, a name for screen readers
+*/ -}}
+{{- $data := partialCached "marketing-26/lib/brand-mark-data.html" . "brand-mark-data" -}}
+{{- $b := index $data .name -}}
+{{- if not $b }}{{ errorf "marketing-26/brand-mark: no mark %q in the kit's diagrams/kit/brand-data.ts" .name }}{{ end -}}
+{{- $size := float (.size | default 14) -}}
+{{- $k := div $size (math.Max $b.w $b.h) -}}
+{{- $paths := "" -}}
+{{- range $b.paths }}{{ $paths = printf `%s<path d="%s"%s/>` $paths .d (cond (ne .rule "") (printf ` fill-rule="%s"` .rule) "") }}{{ end -}}
+{{- $a11y := cond (isset . "title") (printf `role="img" aria-label="%s"` (htmlEscape .title)) `aria-hidden="true"` -}}
+{{- return (printf `<svg viewBox="%v %v %v %v" width="%.2f" height="%.2f" fill="currentColor" %s>%s</svg>` $b.x $b.y $b.w $b.h (mul $b.w $k) (mul $b.h $k) $a11y $paths | safeHTML) -}}

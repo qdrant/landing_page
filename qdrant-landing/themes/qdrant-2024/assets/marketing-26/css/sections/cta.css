@@ -67,3 +67,69 @@
 .cta__description {
   max-inline-size: var(--web-measure-centered);
 }
+
+/* command: the title as a command at a prompt in a terminal window, on a plate 56rem at most, centered. */
+.cta[data-layout="command"] .cta__inner {
+  display: flex;
+  justify-content: center;
+}
+.cta__command {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: 56rem;
+  border-radius: var(--radius-2xl);
+}
+.cta__command-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+  padding: 14px 20px;
+  border-block-end: 1px solid var(--web-line);
+}
+.cta__dots {
+  display: flex;
+  gap: var(--qd-spacing-8);
+
+  & > span {
+    inline-size: 10px;
+    block-size: 10px;
+    border-radius: var(--qd-radius-full);
+  }
+}
+.cta__command-name {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+}
+.cta__command-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-40);
+  padding: var(--qd-spacing-32);
+
+  @media (width >= 768px) {
+    padding: var(--qd-spacing-48);
+  }
+  & .cta__text {
+    max-inline-size: none;
+  }
+  & h2 {
+    text-wrap: balance;
+  }
+}
+.cta__prompt {
+  margin-inline-end: var(--qd-spacing-16);
+  color: var(--web-indigo);
+  font-family: var(--qd-font-family-mono);
+  font-size: 0.6em;
+}
+.cta__caret {
+  display: inline-block;
+  inline-size: 0.45em;
+  block-size: 0.8em;
+  margin-inline-start: var(--qd-spacing-8);
+  translate: 0 0.08em;
+  background: var(--foreground);
+}

@@ -27,7 +27,7 @@
 
   @media (width >= 1024px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--qd-layout-column-gap);
+    column-gap: var(--web-split-gap);
   }
 }
 .feature-rows__text {
@@ -67,4 +67,10 @@
       justify-self: start;
     }
   }
+}
+
+/* A row's link: a secondary button, 8px further from the text than the row's gap (the kit, 2026-12-04). */
+.feature-rows__link {
+  display: flex;
+  margin-block-start: var(--qd-spacing-8);
 }

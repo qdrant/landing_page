@@ -7,11 +7,11 @@ products:
 - id: qdrant
   label: Qdrant
   title: Open-source vector search
-  tone: indigo
+  tone: amaranth
 - id: cloud
   label: Qdrant Cloud
   title: Managed and Hybrid Cloud
-  tone: teal
+  tone: indigo
 emptyText: Nothing announced here yet. Check back soon, or tell us what you'd like to see.
 stages:
 - id: in-progress

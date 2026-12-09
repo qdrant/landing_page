@@ -74,7 +74,7 @@
 
   @media (width >= 1024px) {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: var(--qd-layout-column-gap);
+    column-gap: var(--web-split-gap);
   }
 }
 [data-layout="vertical"] .feature-tabs__list {

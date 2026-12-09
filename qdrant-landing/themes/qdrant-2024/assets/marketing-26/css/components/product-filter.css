@@ -1,25 +1,20 @@
-/* A product's dot and tag, and the filter tabs with their counts (lib/product-dot.html, product-tag.html,
-   filter-tabs.html; the kit's web/lib/product-filter.tsx): the changelog feed's and the roadmap's. */
-.product-dot {
-  flex-shrink: 0;
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: 50%;
-  background: var(--web-tone-indigo-fg);
+/* A product's mark and tag, and the filter tabs with their counts (lib/product-mark.html, product-tag.html,
+   filter-tabs.html; the kit's web/lib/product-filter.tsx): the changelog's and the roadmap's. */
 
-  &[data-tone="teal"] { background: var(--web-tone-teal-fg); }
-  &[data-tone="blue"] { background: var(--web-tone-blue-fg); }
-  &[data-tone="purple"] { background: var(--web-tone-purple-fg); }
-  &[data-tone="green"] { background: var(--web-tone-green-fg); }
-  &[data-tone="orange"] { background: var(--web-tone-orange-fg); }
-  &[data-tone="pink"] { background: var(--web-tone-pink-fg); }
-}
+/* The mark is a node (.node, components/section-header.css) whose fill is the product's color (web.css,
+   --web-hex-fill). */
+
+/* A pill in the product's color (design lead, 2026-12-05): web.css's .web-tone-tag gives the tint, edge, and text
+   color; its light from the bottom comes with the tag class too. */
 .product-tag {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: var(--qd-spacing-8);
-  color: var(--foreground);
+  padding: 2px 10px;
+  border-radius: var(--qd-radius-full);
   font-size: var(--qd-font-size-14);
+  font-weight: var(--qd-font-weight-medium, 500);
   line-height: 1.25rem; /* the kit's text-sm sets it */
 }
 .filter-tabs__tab {

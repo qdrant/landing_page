@@ -1,0 +1,26 @@
+{{- /*
+  action-group: buttons side by side, never two primaries (the kit's ActionGroup, web/lib/link-button.tsx, design lead,
+  2026-12-04). When the group holds a brand action (lib/brand-rank.html), the highest ranked one is primary and every
+  other primary steps down to secondary; a button set to another look (ghost, outline) keeps it. Without a brand
+  action, the buttons keep the variants they were given. Each comes back marked `decided`, so components/button.html
+  doesn't apply the brand rule again.
+
+  Params: slice of button maps { label, href, variant?, ... }
+  Returns: the same slice, each with its variant set and decided: true
+*/ -}}
+{{- $lead := 0 -}}
+{{- $leadIndex := -1 -}}
+{{- range $i, $b := . }}
+  {{- $r := partial "marketing-26/lib/brand-rank.html" .href }}
+  {{- if and (gt $r 0) (or (eq $lead 0) (lt $r $lead)) }}{{ $lead = $r }}{{ $leadIndex = $i }}{{ end }}
+{{- end -}}
+{{- $out := slice -}}
+{{- range $i, $b := . }}
+  {{- $own := .variant | default "primary" }}
+  {{- $variant := $own }}
+  {{- if ge $leadIndex 0 }}
+    {{- if eq $i $leadIndex }}{{ $variant = "primary" }}{{ else if eq $own "primary" }}{{ $variant = "secondary" }}{{ end }}
+  {{- end }}
+  {{- $out = $out | append (merge $b (dict "variant" $variant "decided" true)) }}
+{{- end -}}
+{{- return $out -}}

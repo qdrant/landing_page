@@ -2,7 +2,7 @@
 # The FAQs (security.ts securityFaq).
 section: faq
 weight: 80
-layout: narrow
+layout: split
 header: { title: FAQs }
 items:
   - question: Does Qdrant access my data on Qdrant Managed Cloud?

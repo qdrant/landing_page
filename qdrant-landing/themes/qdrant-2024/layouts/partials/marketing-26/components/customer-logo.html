@@ -9,7 +9,8 @@
     name     string  optional, the accessible name (defaults to the id, title-cased)
     height   string  optional, a CSS length (28px by default); the width follows the proportions
     balance  bool    optional: size by area instead of height, as the kit's logo cloud does, so a wide wordmark
-                     is shorter than a square mark and none looks louder (about 2,000px², between 16 and 40px tall)
+                     is shorter than a square mark and none looks louder (about 2,000px², between 16 and 40px tall;
+                     `area`, `min`, and `max` change those, as the filterable index's 1,000px² between 14 and 32px)
     class    string  optional, extra classes
     version  string  optional: "mono" (default) or "color", the logo's own colors from <id>.svg as an image, at the
                      same size, for light backgrounds (the kit's version "color"); renders nothing when the logo has
@@ -27,8 +28,8 @@
   {{- $h := float (index (index $box 0) 4) -}}
   {{- $height := $.height | default "28px" -}}
   {{- if $.balance }}
-    {{- $px := math.Round (math.Sqrt (div 2000.0 (div $w $h))) -}}
-    {{- $height = printf "%dpx" (int (math.Min 40 (math.Max 16 $px))) -}}
+    {{- $px := math.Round (math.Sqrt (div (float ($.area | default 2000)) (div $w $h))) -}}
+    {{- $height = printf "%dpx" (int (math.Min ($.max | default 40) (math.Max ($.min | default 16) $px))) -}}
   {{- end -}}
   {{- $name := $.name | default (title (replace $.id "-" " ")) -}}
   {{- if eq $.version "color" }}

@@ -1,14 +1,12 @@
 {{- /*
   architecture-diagram-part: a part of either plane in architecture-diagram (the kit's Part): a tile on the plane's
-  plate, its name and an optional detail, with a node on the side a connection leaves from.
+  plate, its name and an optional detail. A link meets its edge with no node on it (the kit, design lead, 2026-12-03).
 
   Params:
-    part  map     required { name, detail? }
-    node  string  optional: "left" or "right"
+    part  map  required { name, detail? }
 */ -}}
 {{- if not .part.name }}{{ errorf "marketing-26/architecture-diagram: a part needs a name" }}{{ end -}}
 <div class="architecture-diagram__part web-plate">
-  {{- with .node }}<svg class="node web-hex architecture-diagram__node" data-side="{{ . }}" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg>{{ end }}
   <span class="architecture-diagram__part-name">{{ .part.name }}</span>
   {{- with .part.detail }}<span class="architecture-diagram__part-detail">{{ . }}</span>{{ end }}
 </div>

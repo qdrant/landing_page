@@ -29,33 +29,32 @@
   flex-shrink: 0;
   align-items: center;
   block-size: 1lh;
-
-  & .node {
-    display: block;
-    inline-size: 7px;
-    block-size: var(--qd-spacing-8);
-    overflow: visible;
-  }
 }
 .events-list__count {
   font-variant-numeric: tabular-nums;
 }
 
-/* The date block: month, day, and weekday in mono, on a hairline box 64px wide. */
+/* The date block: month, day, and weekday in mono, 64px wide, on an icon tile's material (web.css .web-icon-tile
+   .web-tone-indigo: indigo's tint, edge, and soft light from the bottom; design lead, 2026-12-05), the month and
+   weekday in indigo's text step. On phones it keeps its size at the top of the row. */
 .events-list__date {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
   align-items: center;
+  align-self: flex-start;
   inline-size: var(--qd-spacing-64);
   padding-block: var(--qd-spacing-8);
-  border: 1px solid var(--web-line);
   border-radius: var(--radius-lg);
   font-family: var(--qd-font-family-mono);
   line-height: 1;
+
+  @media (width >= 768px) {
+    align-self: center;
+  }
 }
 .events-list__date-small {
-  color: var(--muted-foreground);
+  color: var(--tone-text);
   font-size: 11px; /* the kit's text-[11px]; the scale has no 11px token */
   text-transform: uppercase;
 }
@@ -111,17 +110,6 @@
 .events-list__list {
   [data-layout="list"] & > :last-child {
     border-block-end: 1px solid var(--web-line);
-  }
-  [data-layout="cards"] & {
-    display: grid;
-    gap: var(--web-card-gap);
-
-    @media (width >= 768px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    @media (width >= 1024px) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 }
 /* A row: the date and the text; the place under the text; from md, the place (14rem) and the arrow beside them. */
@@ -186,10 +174,6 @@
   -webkit-line-clamp: 2;
   line-clamp: 2;
 
-  [data-layout="cards"] & {
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-  }
 }
 .events-list__time {
   margin-inline-start: var(--qd-spacing-8);
@@ -198,34 +182,14 @@
   line-height: 1rem; /* the kit's text-xs sets it */
 }
 
-/* cards: a plate, the date and the type on top, the place at the foot under a hairline. */
-.events-list__item {
-  [data-layout="cards"] & {
-    display: flex;
-  }
-}
-[data-layout="cards"] .events-list__event {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--qd-spacing-16);
-  padding: var(--qd-spacing-24);
-  border-radius: var(--radius-xl);
-
-  & .events-list__place {
-    max-inline-size: none; /* the card's bottom line runs its full width (the kit's max-w-none, 2026-12-01) */
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--qd-spacing-16);
-    margin-block-start: auto;
-    padding-block-start: var(--qd-spacing-16);
-    border-block-start: 1px solid var(--web-line);
-  }
-}
-.events-list__top {
+/* The place: its icon centered on the first line, then the place and the time. */
+.events-list__place {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--qd-spacing-16);
+  gap: var(--qd-spacing-8);
+}
+.events-list__place-icon {
+  flex-shrink: 0;
+  margin-block-start: calc((1lh - 1rem) / 2);
+  color: var(--muted-foreground);
 }

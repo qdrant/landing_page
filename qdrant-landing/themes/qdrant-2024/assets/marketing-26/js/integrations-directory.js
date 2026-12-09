@@ -5,8 +5,8 @@
  * Without this script every card shows, grouped by category, and the toolbar stays hidden. With it (data-enhanced):
  *   - the tabs follow the ARIA tabs pattern: click or arrow keys select (automatic activation), Home and End jump,
  *     only the selected tab is in the Tab order, and the one results panel is labeled by the selected tab;
- *   - All with no search shows the groups; a category or a search shows one flat grid (data-view="flat"), with the
- *     category tag on each card only under All;
+ *   - the cards stay grouped under their category's heading and count in every view: All shows every category, a
+ *     tab its own, a search the categories it matches (the kit, design lead, 2026-12-05; a flat grid until then);
  *   - the search matches name, line, and category, as you type; each tab's count follows it;
  *   - the selected tab and its count, or the empty text, are announced through the polite live region.
  */
@@ -72,10 +72,11 @@ class QdIntegrationsDirectory extends HTMLElement {
       item.hidden = !on;
       if (on) shown += 1;
     });
-    this.panel.dataset.view = !category && !query ? 'grouped' : 'flat';
-    this.panel.dataset.all = String(!category);
     this.groups.forEach((group) => {
-      group.hidden = !group.querySelector('[data-search]:not([hidden])');
+      const n = group.querySelectorAll('[data-search]:not([hidden])').length;
+      group.hidden = n === 0;
+      const count = group.querySelector('[data-group-count]');
+      if (count) count.textContent = String(n);
     });
     this.empty.hidden = shown > 0;
 

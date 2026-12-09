@@ -2,7 +2,7 @@
   browser-window: a product screen shown the way qdrant.tech shows its screenshots (the kit's BrowserWindow, chrome
   "glass", web/visuals/browser-window.tsx): the whole app in a browser window, a glass frame with the three window dots
   (the decided frame since 2026-12-01; the plate until then), the app at its own size inside, scaled down to fit the
-  page and fading into it at the bottom. The glass has the website tray's look: sides 6px and a rim 1px on the page at
+  page and fading into it at the bottom. The glass has the website tray's look: sides 4px and a rim 1px on the page at
   any scale, in the tray's line and fill with the plate's top highlight, and no glow or hover effect. The window keeps
   its size (the kit's "A product screen keeps its size", 2026-12-01): `height` is set once, to fit the screen it opens
   on, and another screen shows in the same frame, cut and faded when longer. Under `minScale` (a phone) it keeps that
@@ -30,7 +30,7 @@
   {{- if not (index $ .) }}{{ errorf "marketing-26/browser-window: %s is required (page %s)" . $.page.RelPermalink }}{{ end }}
 {{- end -}}
 {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "browser-window") -}}
-{{- /* The kit's glass chrome: no bezel at the app's own size (its 6px sides are on the page, css/visuals/browser-window.css),
+{{- /* The kit's glass chrome: no bezel at the app's own size (its 4px sides are on the page, css/visuals/browser-window.css),
      a 40px bar with the dots. maxWidth defaults to the app's width and the plate's two 12px bezels, as the kit's. */ -}}
 {{- $bar := 40 -}}
 {{- $frameW := int .width -}}

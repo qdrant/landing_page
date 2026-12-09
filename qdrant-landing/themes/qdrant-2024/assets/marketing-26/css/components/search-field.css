@@ -15,7 +15,7 @@
   gap: var(--qd-spacing-8);
   inline-size: 100%;
   /* 40px tall, the icon 12px from the edge (the kit, design lead, 2026-12-01; 48px and 8px before). */
-  block-size: var(--qd-spacing-40);
+  block-size: var(--qd-ui-input-height);
   padding-inline: var(--qd-spacing-12) var(--qd-spacing-8);
   border: 1px solid var(--qd-ui-input-border);
   border-radius: var(--qd-ui-input-radius);

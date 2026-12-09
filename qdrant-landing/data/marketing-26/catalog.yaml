@@ -211,20 +211,6 @@ sections:
       from: { page: resilience/how-it-works, section: feature-grid }
     index:
       from: { page: qdrant-vector-database/features, section: feature-grid }
-    numbered:
-      entry:
-        section: feature-grid
-        header:
-          kicker: Feature grid
-          title: Cards with number markers, 4 columns
-          description: Numbers instead of icons, on simple plates.
-        columns: 4
-        marker: number
-        items:
-          - { title: First feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
-          - { title: Second feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
-          - { title: Third feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
-          - { title: Fourth feature, text: A line or two about the feature., link: { label: Read more, href: "#" } }
     more:
       - label: Mixed tones, and a wide card with its visual beside the text
         entry:
@@ -364,18 +350,6 @@ sections:
           - { text: Open the Qdrant Cloud Console and start the Hybrid Cloud setup. }
           - { text: Run the generated install command to deploy the Qdrant Operator and Cloud Agent into your cluster. }
           - { text: Create a Qdrant cluster and select your Hybrid Cloud environment as the target. }
-    cells:
-      from: { page: hybrid-cloud/steps, section: steps }
-    pipeline:
-      entry:
-        section: steps
-        layout: pipeline
-        header: { kicker: Getting Started, title: Set Up Your Hybrid Cluster in a Few Steps From the Console, description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console." }
-        steps:
-          - { text: Open the Qdrant Cloud Console and start the Hybrid Cloud setup. }
-          - { text: Run the generated install command to deploy the Qdrant Operator and Cloud Agent into your cluster. }
-          - { text: Create a Qdrant cluster and select your Hybrid Cloud environment as the target. }
-
   stats:
     cells:
       entry:
@@ -570,27 +544,33 @@ sections:
           action: { label: "Documentation", href: "https://qdrant.tech/documentation/interfaces/" }
         items:
           - name: "Python"
+            marks: ["python"]
             install: "pip install qdrant-client[fastembed]"
             repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-client" }
             docs: { label: "Docs", href: "https://python-client.qdrant.tech/" }
             release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-client/releases" }
           - name: "JavaScript / Typescript"
+            marks: ["javascript", "typescript"]
             install: "npm install @qdrant/js-client-rest"
             repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-js" }
             release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-js/releases" }
           - name: "Rust"
+            marks: ["rust"]
             install: "cargo add qdrant-client"
             repo: { label: "GitHub", href: "https://github.com/qdrant/rust-client" }
             release: { label: "Latest Release", href: "https://github.com/qdrant/rust-client/releases" }
           - name: "Go"
+            marks: ["go"]
             install: "go get github.com/qdrant/go-client"
             repo: { label: "GitHub", href: "https://github.com/qdrant/go-client" }
             release: { label: "Latest Release", href: "https://github.com/qdrant/go-client/releases" }
           - name: ".NET"
+            marks: ["dotnet"]
             install: "dotnet add package Qdrant.Client"
             repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-dotnet" }
             release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-dotnet/releases" }
           - name: "Java"
+            marks: ["java"]
             repo: { label: "GitHub", href: "https://github.com/qdrant/java-client" }
             registry: { label: "Available on Maven Central", href: "https://central.sonatype.com/artifact/io.qdrant/client" }
             release: { label: "Latest Release", href: "https://github.com/qdrant/java-client/releases" }
@@ -605,27 +585,33 @@ sections:
           action: { label: "Documentation", href: "https://qdrant.tech/documentation/interfaces/" }
         items:
           - name: "Python"
+            marks: ["python"]
             install: "pip install qdrant-client[fastembed]"
             repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-client" }
             docs: { label: "Docs", href: "https://python-client.qdrant.tech/" }
             release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-client/releases" }
           - name: "JavaScript / Typescript"
+            marks: ["javascript", "typescript"]
             install: "npm install @qdrant/js-client-rest"
             repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-js" }
             release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-js/releases" }
           - name: "Rust"
+            marks: ["rust"]
             install: "cargo add qdrant-client"
             repo: { label: "GitHub", href: "https://github.com/qdrant/rust-client" }
             release: { label: "Latest Release", href: "https://github.com/qdrant/rust-client/releases" }
           - name: "Go"
+            marks: ["go"]
             install: "go get github.com/qdrant/go-client"
             repo: { label: "GitHub", href: "https://github.com/qdrant/go-client" }
             release: { label: "Latest Release", href: "https://github.com/qdrant/go-client/releases" }
           - name: ".NET"
+            marks: ["dotnet"]
             install: "dotnet add package Qdrant.Client"
             repo: { label: "GitHub", href: "https://github.com/qdrant/qdrant-dotnet" }
             release: { label: "Latest Release", href: "https://github.com/qdrant/qdrant-dotnet/releases" }
           - name: "Java"
+            marks: ["java"]
             repo: { label: "GitHub", href: "https://github.com/qdrant/java-client" }
             registry: { label: "Available on Maven Central", href: "https://central.sonatype.com/artifact/io.qdrant/client" }
             release: { label: "Latest Release", href: "https://github.com/qdrant/java-client/releases" }
@@ -907,15 +893,6 @@ sections:
       from: { page: resilience/deployment-models, section: comparison-table }
 
   faq:
-    narrow:
-      entry:
-        section: faq
-        layout: narrow
-        header: { kicker: FAQ, title: Narrow and centered, description: A centered 800px column. }
-        items:
-          - { question: A question with an answer?, answer: "The answer, in body text, with **Markdown** and [a link](#)." }
-          - { question: A question without an answer cannot open }
-          - { question: Another question with an answer?, answer: Another answer. }
     split:
       from: { page: resilience/faq, section: faq }
     categories:
@@ -941,6 +918,15 @@ sections:
         description: One slim line between sections.
         primary: { label: Primary action, href: "#" }
         secondary: { label: Secondary action, href: "#" }
+    command:
+      # The kit's registry props: its closingCta (web/content/site.ts) with the contact action as the secondary.
+      entry:
+        section: cta
+        layout: command
+        title: Engines Ready. Awaiting Your Command.
+        description: Cloud Quickstart - spin up a cluster in seconds.
+        primary: { label: Start Free in Qdrant Cloud, href: "https://cloud.qdrant.io/signup" }
+        secondary: { label: Contact Us, href: /contact-us/ }
 
   newsletter:
     # Catalog examples for newsletter (partials/marketing-26/sections/newsletter.html), keyed by the kit's variant ids. Copy word for
@@ -953,15 +939,6 @@ sections:
         description: "We'll occasionally send you best practices for using vector data and similarity search, as well as product news."
         placeholder: "Enter your email"
         submit: "Subscribe"
-    card:
-      entry:
-        section: "newsletter"
-        layout: "card"
-        title: "Sign up for Qdrant updates"
-        description: "We'll occasionally send you best practices for using vector data and similarity search, as well as product news."
-        placeholder: "Enter your email"
-        submit: "Subscribe"
-
   contact:
     # Catalog examples for contact (partials/marketing-26/sections/contact.html), keyed by the kit's variant ids. Copy word for
     # word from the pinned kit's web/registry/contact.ts props (web/content/*.ts).
@@ -1651,6 +1628,8 @@ sections:
             href: "/course/multi-vector-search/"
 
   filterable-index:
+    demos:
+      from: { page: demo/demos, section: filterable-index }
     # Catalog examples for filterable-index (partials/marketing-26/sections/filterable-index.html), keyed by the kit's variant ids. Copy word for
     # word from the pinned kit's web/registry/filterable-index.ts props (web/content/*.ts).
     # countLabel and emptyText are the kit's own placeholders (the site has no copy for them).
@@ -2234,56 +2213,6 @@ sections:
             text: "We'll walk you through a product catalog and tackle the retrieval and ranking problems that actually affect businesses."
             location: "Seattle, Washington"
             href: "https://luma.com/19mw3lea"
-    cards:
-      entry:
-        section: "events-list"
-        layout: "cards"
-        upcomingTitle: "Upcoming Events"
-        upcoming:
-          - date: "2026-11-24"
-            type: "meetup"
-            title: "Search Week After Party: Pub Quiz by Qdrant"
-            text: "A technical pub quiz for engineers and builders. Come join us for a pint."
-            location: "London, UK"
-            href: "https://luma.com/londonsearchweek_2026"
-        pastTitle: "Past Events"
-        past:
-          - date: "2026-11-17"
-            type: "webinar"
-            title: "Building AI Memory: From a Local Robot to a 1,000-Fly Hive Mind"
-            text: "We walk through building both memory systems, from storing the first observation to retrieving useful experiences and sharing them across agents."
-            location: "Virtual"
-            href: "https://luma.com/odscai-jzxx"
-          - date: "2026-11-10"
-            type: "meetup"
-            title: "Hard Negatives Meetup | Engineers Debate Night"
-            text: "Our debate night is back. Argue or spectate over the biggest discussions about AI."
-            location: "NYC"
-            href: "https://luma.com/nyc-meetup-november"
-          - date: "2026-10-13"
-            type: "conference"
-            title: "In The Loop | n8n conference"
-            text: "We will be at n8n's inaugaral conference! Come say hello."
-            location: "Berlin"
-            href: "#"
-          - date: "2026-10-01"
-            type: "meetup"
-            title: "Personalization at Agent Scale"
-            text: "Engineering talks and networking with Vista, OLX, Qdrant, Superoptimal, the AI Collective, HackBCN and the AI Engineers Community Barcelona."
-            location: "Barcelona, Spain"
-            href: "https://luma.com/xpfemx2v"
-          - date: "2026-09-23"
-            type: "conference"
-            title: "AI Engineer Paris"
-            text: "We will be at AI Engineer Paris from Sept 23-24, a premier technical conference at Station F gathering 1,000+ engineers, VPs of AI, founders, and CEOs building the future of AI."
-            location: "Paris, France"
-            href: "#"
-          - date: "2026-09-17"
-            type: "webinar"
-            title: "Vector Space Stream"
-            text: "Tune in for a research-first broadcast for engineers. Eight talks on compression, edge, hybrid search, and more."
-            location: "Virtual, global"
-            href: "https://luma.com/vector-space-stream"
     more:
       - label: From the events section (from), split by the build date
         entry:
@@ -2365,170 +2294,6 @@ sections:
   changelog:
     # Catalog examples for changelog (partials/marketing-26/sections/changelog.html), keyed by the kit's variant ids, with the
     # kit's content copied word for word from web/content/listings.ts (as web/registry/changelog.ts uses it).
-    timeline:
-      entry:
-        section: "changelog"
-        layout: "timeline"
-        header:
-          title: "Releases"
-          action:
-            label: "All releases on GitHub"
-            href: "https://github.com/qdrant/qdrant/releases"
-        items:
-          - version: "v1.20.2"
-            date: "2026-11-16"
-            changes:
-              - kind: "Improvements"
-                text: "Make batch searches with the same filter on the same vector significantly faster"
-              - kind: "Improvements"
-                text: "Build HNSW graphs with the classic algorithm again by default, so `ef_construct` tunes graph quality on large segments"
-              - kind: "Bug Fixes"
-                text: "Fix a new peer failing to join the cluster when it joins right after a leader election"
-            links:
-              - label: "Release notes"
-                href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.2"
-          - version: "v1.20.1"
-            date: "2026-11-13"
-            changes:
-              - kind: "Improvements"
-                text: "Build HNSW graphs of large segments faster with PiPNN"
-              - kind: "Improvements"
-                text: "Make filters with several conditions much faster on cold on-disk payload indexes"
-              - kind: "Bug Fixes"
-                text: "Fix HNSW index builds being up to 3x slower on hosts with many cores, a regression in v1.20.0"
-              - kind: "Security"
-                text: "Hide snapshot telemetry of collections a collection-scoped JWT has no access to"
-            links:
-              - label: "Release notes"
-                href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.1"
-          - version: "v1.20.0"
-            date: "2026-10-22"
-            title: "Qdrant 1.20 - Full-Text Search Improvements"
-            changes:
-              - kind: "Features"
-                text: "BM25 scoring directly on the full-text payload index"
-              - kind: "Features"
-                text: "TurboQuant: new `turbo8` and `turbo16` vector datatypes"
-              - kind: "Features"
-                text: "Per-element payload indexes: new `nested` index parameter, faster nested condition filtering."
-              - kind: "Security"
-                text: "Internal auth is enforced by default: `service.enforce_internal_auth` now defaults to `true` when an API key is configured"
-            links:
-              - label: "Release notes"
-                href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.0"
-              - label: "Qdrant 1.20 - Full-Text Search Improvements"
-                href: "/blog/qdrant-1.20.x/"
-          - version: "v1.19.2"
-            date: "2026-10-05"
-            changes:
-              - kind: "Improvements"
-                text: "Don't rewrite full sparse posting list on every upsert, making sparse vector upserts significantly faster"
-              - kind: "Bug Fixes"
-                text: "Fix zero search results when HNSW entry point does not satisfy filter"
-              - kind: "Security"
-                text: "Accept only read-write API keys on the internal gRPC API"
-            links:
-              - label: "Release notes"
-                href: "https://github.com/qdrant/qdrant/releases/tag/v1.19.2"
-          - version: "v1.19.0"
-            date: "2026-08-05"
-            title: "Qdrant 1.19 - TurboQuant Datatype & Memory Tiers"
-            changes:
-              - kind: "Features"
-                text: "TurboQuant 4-bit as a datatype of primary vector storage. Only store 4-bit quantized vectors and spare disk space on original vectors."
-              - kind: "Features"
-                text: "Allow `\"match\": {\"prefix\": \"...\"}` in `filter` to match keywords by prefix, must be enabled in keyword index."
-              - kind: "Improvements"
-                text: "Use batched reads in vector and payload storage"
-              - kind: "Bug Fixes"
-                text: "Fix data loss when a payload index drop races the background segment flush"
-            links:
-              - label: "Release notes"
-                href: "https://github.com/qdrant/qdrant/releases/tag/v1.19.0"
-              - label: "Qdrant 1.19 - TurboQuant Datatype & Memory Tiers"
-                href: "/blog/qdrant-1.19.x/"
-    compact:
-      entry:
-        section: "changelog"
-        layout: "compact"
-        header:
-          title: "Releases"
-          action:
-            label: "All releases on GitHub"
-            href: "https://github.com/qdrant/qdrant/releases"
-        items:
-          - version: "v1.20.2"
-            date: "2026-11-16"
-            changes:
-              - kind: "Improvements"
-                text: "Make batch searches with the same filter on the same vector significantly faster"
-              - kind: "Improvements"
-                text: "Build HNSW graphs with the classic algorithm again by default, so `ef_construct` tunes graph quality on large segments"
-              - kind: "Bug Fixes"
-                text: "Fix a new peer failing to join the cluster when it joins right after a leader election"
-            links:
-              - label: "Release notes"
-                href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.2"
-          - version: "v1.20.1"
-            date: "2026-11-13"
-            changes:
-              - kind: "Improvements"
-                text: "Build HNSW graphs of large segments faster with PiPNN"
-              - kind: "Improvements"
-                text: "Make filters with several conditions much faster on cold on-disk payload indexes"
-              - kind: "Bug Fixes"
-                text: "Fix HNSW index builds being up to 3x slower on hosts with many cores, a regression in v1.20.0"
-              - kind: "Security"
-                text: "Hide snapshot telemetry of collections a collection-scoped JWT has no access to"
-            links:
-              - label: "Release notes"
-                href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.1"
-          - version: "v1.20.0"
-            date: "2026-10-22"
-            title: "Qdrant 1.20 - Full-Text Search Improvements"
-            changes:
-              - kind: "Features"
-                text: "BM25 scoring directly on the full-text payload index"
-              - kind: "Features"
-                text: "TurboQuant: new `turbo8` and `turbo16` vector datatypes"
-              - kind: "Features"
-                text: "Per-element payload indexes: new `nested` index parameter, faster nested condition filtering."
-              - kind: "Security"
-                text: "Internal auth is enforced by default: `service.enforce_internal_auth` now defaults to `true` when an API key is configured"
-            links:
-              - label: "Release notes"
-                href: "https://github.com/qdrant/qdrant/releases/tag/v1.20.0"
-              - label: "Qdrant 1.20 - Full-Text Search Improvements"
-                href: "/blog/qdrant-1.20.x/"
-          - version: "v1.19.2"
-            date: "2026-10-05"
-            changes:
-              - kind: "Improvements"
-                text: "Don't rewrite full sparse posting list on every upsert, making sparse vector upserts significantly faster"
-              - kind: "Bug Fixes"
-                text: "Fix zero search results when HNSW entry point does not satisfy filter"
-              - kind: "Security"
-                text: "Accept only read-write API keys on the internal gRPC API"
-            links:
-              - label: "Release notes"
-                href: "https://github.com/qdrant/qdrant/releases/tag/v1.19.2"
-          - version: "v1.19.0"
-            date: "2026-08-05"
-            title: "Qdrant 1.19 - TurboQuant Datatype & Memory Tiers"
-            changes:
-              - kind: "Features"
-                text: "TurboQuant 4-bit as a datatype of primary vector storage. Only store 4-bit quantized vectors and spare disk space on original vectors."
-              - kind: "Features"
-                text: "Allow `\"match\": {\"prefix\": \"...\"}` in `filter` to match keywords by prefix, must be enabled in keyword index."
-              - kind: "Improvements"
-                text: "Use batched reads in vector and payload storage"
-              - kind: "Bug Fixes"
-                text: "Fix data loss when a payload index drop races the background segment flush"
-            links:
-              - label: "Release notes"
-                href: "https://github.com/qdrant/qdrant/releases/tag/v1.19.0"
-              - label: "Qdrant 1.19 - TurboQuant Datatype & Memory Tiers"
-                href: "/blog/qdrant-1.19.x/"
     feed:
       from: { page: changelog/feed, section: changelog }
 
@@ -2537,15 +2302,6 @@ sections:
     # copy from web/content/roadmap.ts.
     stages:
       from: { page: roadmap/plans, section: roadmap }
-    stages-header:
-      from: { page: roadmap/plans, section: roadmap }
-      with:
-        id: roadmap-with-header
-        header:
-          kicker: Roadmap
-          title: What We're Building
-          description: Follow what the Qdrant teams are working on right now and what comes next. Plans change as we learn from you, so treat this as direction, not a delivery schedule.
-
   team-grid:
     # Catalog examples for team-grid (partials/marketing-26/sections/team-grid.html), keyed by the kit's variant ids, with the
     # kit's content copied word for word from web/content/company.ts (as web/registry/team-grid.ts uses it).
@@ -2655,48 +2411,6 @@ sections:
     # directory, the kit's copy and logos from web/content/company.ts.
     grouped:
       from: { page: partners/directory, section: partner-directory }
-    grid:
-      from: { page: partners/directory, section: partner-directory }
-      with: { layout: grid, id: partner-directory-grid }
-
-  about-story:
-    # Catalog examples for about-story (partials/marketing-26/sections/about-story.html), keyed by the kit's variant ids, with the
-    # kit's content copied word for word from web/content/company.ts (as web/registry/about-story.ts uses it).
-    rows:
-      entry:
-        section: "about-story"
-        layout: "rows"
-        header:
-          title: "Our story"
-          description: "In 2021, André Zayarni and Andrey Vasnetsov collaborated on a project aimed at leveraging vector similarity search to build a matching engine for unstructured data objects."
-        chapters:
-          - text: ["After exploring available options, including libraries like FAISS, it became clear that none of them met the requirements of features and scalability."]
-            media: "Qdrant Team"
-          - text: ["As a result, Andrey decided to develop his own vision for a production-ready vector search engine from scratch.", "The first version was published on GitHub, quickly attracting significant interest from developers. The overwhelming feedback and questions from developers and startups confirmed that there was a shared need for such a tool."]
-            media: "Team"
-          - text: ["As the project gained traction, the decision was made to formally establish Qdrant and continue developing the vector search engine into its current form.", "Today, Qdrant is the backbone of the most ambitious AI applications, powering everything from groundbreaking startups to enterprise-scale deployments with the best open-source vector search and enterprise-ready solutions."]
-            media: "Team"
-        statement: "Our team has grown to 100+ experts across 20+ countries, but our mission remains unchanged: building the most scalable, high-performance vector search engine to fuel the future of AI and machine learning."
-        vision:
-          title: "Our Vision"
-          text: "To build the most efficient, scalable vector search engine, available as open source and managed cloud services, giving engineers explicit control over how they index, search, and retrieve high-dimensional data."
-        mission:
-          title: "Our Mission"
-          text: "To deliver cutting-edge vector search software, available as open-source and scalable cloud services, empowering developers and businesses to unlock the full potential of high-dimensional data."
-    mission:
-      entry:
-        section: "about-story"
-        layout: "mission"
-        header:
-          title: "Our story"
-        statement: "Our team has grown to 100+ experts across 20+ countries, but our mission remains unchanged: building the most scalable, high-performance vector search engine to fuel the future of AI and machine learning."
-        vision:
-          title: "Our Vision"
-          text: "To build the most efficient, scalable vector search engine, available as open source and managed cloud services, giving engineers explicit control over how they index, search, and retrieve high-dimensional data."
-        mission:
-          title: "Our Mission"
-          text: "To deliver cutting-edge vector search software, available as open-source and scalable cloud services, empowering developers and businesses to unlock the full potential of high-dimensional data."
-
   values:
     # values: the kit's registry examples (web/registry/values.ts), copy from web/content/company.ts.
     numbered:
@@ -2829,23 +2543,23 @@ sections:
           - { icon: clock, text: "8:30 am until happy hour" }
         action: { label: "Watch the Recap", href: "https://qdrant.tech/vector-space-day-sf-26-recap/" }
         sessions:
-          - { company: "Mem0", speakers: ["Taranjeet Singh, CEO, Co-Founder"], title: "Continual Learning Starts with Memory" }
-          - { company: "Adobe", speakers: ["Murthy Chandrapaty, Principal Engineer", "Ankush Gumber, Software Engineer"], title: "Using GraphRAG to Improve Enterprise Governance" }
-          - { company: "Google DeepMind", speakers: ["Paige Bailey, Developer Relations Lead"], title: "Literal Skill Issue: Are SKILLS.md Holding Your Agents Back?" }
-          - { company: "Neo4j", speakers: ["Stephen Chin, VP of Developer Relations"], title: "Free Your Agent's Mind...with Context Graphs" }
-          - { company: "Hubspot", speakers: ["Oleg Tereshin, Sr Software Engineer & Xin Liu, Tech Lead"], title: "Building the Infra Behind 20 Billion+ Vectors" }
-          - { company: "Slack", speakers: ["Avirek Ghatia, Staff Software Engineer"], title: "Scaling to Billions: Lessons from Slack’s Semantic Search Indexing" }
-          - { company: "Vultr", speakers: ["Gabriel Lebow, Sr GPU Solutions Engineer"], title: "Building Distributed, Enterprise-ready Agentic AI" }
+          - { company: "Mem0", logo: "integrations/mem0", speakers: ["Taranjeet Singh, CEO, Co-Founder"], title: "Continual Learning Starts with Memory" }
+          - { company: "Adobe", logo: "events/adobe", speakers: ["Murthy Chandrapaty, Principal Engineer", "Ankush Gumber, Software Engineer"], title: "Using GraphRAG to Improve Enterprise Governance" }
+          - { company: "Google DeepMind", logo: "events/google-deepmind", speakers: ["Paige Bailey, Developer Relations Lead"], title: "Literal Skill Issue: Are SKILLS.md Holding Your Agents Back?" }
+          - { company: "Neo4j", logo: "events/neo4j", speakers: ["Stephen Chin, VP of Developer Relations"], title: "Free Your Agent's Mind...with Context Graphs" }
+          - { company: "Hubspot", logo: "events/hubspot", speakers: ["Oleg Tereshin, Sr Software Engineer", "Xin Liu, Tech Lead"], title: "Building the Infra Behind 20 Billion+ Vectors" }
+          - { company: "Slack", logo: "events/slack", speakers: ["Avirek Ghatia, Staff Software Engineer"], title: "Scaling to Billions: Lessons from Slack’s Semantic Search Indexing" }
+          - { company: "Vultr", logo: "events/vultr", speakers: ["Gabriel Lebow, Sr GPU Solutions Engineer"], title: "Building Distributed, Enterprise-ready Agentic AI" }
           - { company: "LlamaIndex", speakers: ["Preston Carlson, AI Engineer"], title: "The Document Harness: What Your AI Misses in the 90%" }
-          - { company: "Arize", speakers: ["Laurie Voss, Head of Developer Relations"], title: "Stop Vibe Shipping: Evaluate Your Retrieval" }
-          - { company: "Twelve Labs", speakers: ["James Le, Head of Dev Experience"], title: "Beyond the Single API Call: Agentic Video Intelligence" }
-          - { company: "Cognee", speakers: ["Dave Nielsen, Head of Developer Relations"], title: "The Long and the Short of AI Memory" }
-          - { company: "Qualcomm", speakers: ["Alan Zhu, Senior Product Manager"], title: "When Latency Is the Product: Practical Patterns for On-Device GenAI" }
-          - { company: "AWS", speakers: ["Sandhya Subramani, Sr. Dev Advocate, GenAI"], title: "Tell the Robot What You Want" }
+          - { company: "Arize", logo: "events/arize", speakers: ["Laurie Voss, Head of Developer Relations"], title: "Stop Vibe Shipping: Evaluate Your Retrieval" }
+          - { company: "Twelve Labs", logo: "integrations/twelvelabs", speakers: ["James Le, Head of Dev Experience"], title: "Beyond the Single API Call: Agentic Video Intelligence" }
+          - { company: "Cognee", logo: "integrations/cognee", speakers: ["Dave Nielsen, Head of Developer Relations"], title: "The Long and the Short of AI Memory" }
+          - { company: "Qualcomm", logo: "events/qualcomm", speakers: ["Alan Zhu, Senior Product Manager"], title: "When Latency Is the Product: Practical Patterns for On-Device GenAI" }
+          - { company: "AWS", logo: "partners/aws", speakers: ["Sandhya Subramani, Sr. Dev Advocate, GenAI"], title: "Tell the Robot What You Want" }
 
   sponsor-tiers:
     # sponsor-tiers: the kit's registry example (web/registry/sponsor-tiers.ts), copy from web/content/platform.ts
-    # (Vector Space Day San Francisco), names as text until the logos are exported.
+    # (Vector Space Day San Francisco), each sponsor with its logo id in the kit's brand-logos.ts.
     tiers:
       entry:
         section: sponsor-tiers
@@ -2856,8 +2570,8 @@ sections:
           description: "Sponsorship packages range from $5,000 to $30,000 and include booth space, brand presence, and direct access to the audience."
           action: { label: "vectorspaceday@qdrant.com", href: "mailto:vectorspaceday@qdrant.com" }
         tiers:
-          - { name: "Sponsors", sponsors: ["AWS", "Vultr"] }
-          - { name: "Community Sponsor", sponsors: ["Hackersquad"] }
+          - { name: "Sponsors", sponsors: [{ name: "AWS", logo: "partners/aws" }, { name: "Vultr", logo: "events/vultr" }] }
+          - { name: "Community Sponsor", sponsors: [{ name: "Hackersquad", logo: "events/hackersquad" }] }
 
   not-found:
     # The 404 page's catalog example (partials/marketing-26/sections/not-found.html), the kit's copy from

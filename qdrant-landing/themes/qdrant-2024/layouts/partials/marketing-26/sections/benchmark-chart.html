@@ -1,17 +1,26 @@
 {{- /*
   benchmark-chart: an interactive benchmark: dataset tabs, a metric and a precision switch, and one horizontal bar per
-  engine, the best first. The highlighted engine's bar is indigo and the others neutral, never the accent.
+  engine, the best first. The highlighted engine's bar is amaranth (--web-chart-qdrant, Qdrant's color) and the others a
+  neutral that keeps 3:1 (--web-chart-other), never the accent (the kit, design lead, 2026-12-01 and 2026-12-03).
   Kit: web/sections/benchmark-chart.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/benchmark-chart.
 
   Params:
     page              Page    required
-    header            map     required { kicker?, title, description? }
+    header            map     optional { kicker?, title, description? }; left out when the page header already names the
+                              benchmark
     data              map     required, the kit's BenchmarkData (web/content/platform.ts), keys as written there:
                               { updated, engines { <engine id>: name }, metrics [{ id, label, unit, lowerIsBetter,
                               threads }], precisions [string], datasets [{ id, vectors, dimensions, distance }],
                               results { <dataset id>: { <precision>: { <metric id>: { <engine id>: number } } } } }.
                               Only published figures
-    highlight         string  optional, the engine id drawn in indigo ("qdrant" by default)
+    highlight         string  optional, the engine id drawn in amaranth ("qdrant" by default)
+    switchLabels      map     optional { metric?, precision? }: the switches' labels ("Plot values" and "Precision")
+    stopLabels        map     optional { <stop>: label }: names for the stops when they aren't precision thresholds,
+                              like the filtered search benchmark's regular and filtered runs; without them a stop reads
+                              "≥ 0.95". A dataset's facts (vectors, dimensions, distance) and a metric's threads show
+                              only when given, so precision can be a metric with no unit
+    notes             slice   optional, the benchmark's reading of its results under the chart, as prose blocks
+                              (lib/prose.html)
     methodology       map     optional { label, href }: how the figures were measured, in the footer
     rawData           map     optional { label, href }: the raw data, in the footer
     defaultPrecision  string  optional, the precision stop shown first (the first stop by default)
@@ -27,8 +36,7 @@
   Example:
     {{ partial "marketing-26/sections/benchmark-chart.html" (merge . (dict "page" $.Page)) }}
 */ -}}
-{{- if not .header }}{{ errorf "marketing-26/benchmark-chart: header is required (page %s)" .page.RelPermalink }}{{ end -}}
-{{- if not .header.title }}{{ errorf "marketing-26/benchmark-chart: header.title is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- if and .header (not .header.title) }}{{ errorf "marketing-26/benchmark-chart: header.title is required (page %s)" .page.RelPermalink }}{{ end -}}
 {{- if not .data }}{{ errorf "marketing-26/benchmark-chart: data is required (page %s)" .page.RelPermalink }}{{ end -}}
 {{- $layout := .layout | default "bars" -}}
 {{- if ne $layout "bars" }}{{ errorf "marketing-26/benchmark-chart: layout %q is not bars (page %s)" $layout .page.RelPermalink }}{{ end -}}
@@ -44,14 +52,17 @@
 {{- $metricOptions := slice -}}
 {{- range $data.metrics }}{{ $metricOptions = $metricOptions | append (dict "value" .id "label" .label) }}{{ end -}}
 {{- $precisionOptions := slice -}}
-{{- range $data.precisions }}{{ $precisionOptions = $precisionOptions | append (dict "value" . "label" (printf "≥ %s" .)) }}{{ end -}}
-{{- $titleId := printf "%s-title" (urlize .header.title) -}}
+{{- $stopLabels := .stopLabels | default dict -}}
+{{- range $data.precisions }}{{ $precisionOptions = $precisionOptions | append (dict "value" . "label" (index $stopLabels . | default (printf "≥ %s" .))) }}{{ end -}}
+{{- $switchLabels := .switchLabels | default dict -}}
+{{- $titleId := "" -}}
+{{- with .header }}{{ $titleId = printf "%s-title" (urlize .title) }}{{ end -}}
 {{- $base := printf "benchmark-chart-%s" (substr (md5 (jsonify $data.datasets)) 0 8) -}}
 {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "tabs") -}}
 {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "benchmark-chart") -}}
 {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "tab-row") -}}
 
-<section class="benchmark-chart section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
+<section class="benchmark-chart section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with $titleId }} aria-labelledby="{{ . }}"{{ else }} aria-label="Benchmark"{{ end }}>
   {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner benchmark-chart__inner">
     {{- with .header }}
@@ -69,15 +80,17 @@
           <div class="benchmark-chart__panel" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}">
             <p class="benchmark-chart__panel-label">{{ $d.id }}</p>
             <div class="benchmark-chart__controls">
+              {{- if or $d.vectors $d.dimensions $d.distance }}
               <p class="benchmark-chart__facts">
-                <span><span class="benchmark-chart__fact">{{ $d.vectors }}</span> vectors</span>
-                <span><span class="benchmark-chart__fact">{{ $d.dimensions }}</span> dimensions</span>
-                <span><span class="benchmark-chart__fact">{{ $d.distance }}</span> distance</span>
+                {{- range $fact := slice "vectors" "dimensions" "distance" }}{{ with index $d $fact }}
+                <span><span class="benchmark-chart__fact">{{ . }}</span> {{ $fact }}</span>
+                {{- end }}{{ end }}
               </p>
+              {{- end }}
               <div class="benchmark-chart__switches" data-switches hidden>
-                {{- partial "marketing-26/lib/benchmark-chart-switch.html" (dict "label" "Plot values" "name" (printf "%s-%d-metric" $base $i) "switch" "metric" "value" $metric
+                {{- partial "marketing-26/lib/benchmark-chart-switch.html" (dict "label" ($switchLabels.metric | default "Plot values") "name" (printf "%s-%d-metric" $base $i) "switch" "metric" "value" $metric
                     "options" $metricOptions) }}
-                {{- partial "marketing-26/lib/benchmark-chart-switch.html" (dict "label" "Precision" "name" (printf "%s-%d-precision" $base $i) "switch" "precision" "value" $precision
+                {{- partial "marketing-26/lib/benchmark-chart-switch.html" (dict "label" ($switchLabels.precision | default "Precision") "name" (printf "%s-%d-precision" $base $i) "switch" "precision" "value" $precision
                     "options" $precisionOptions) }}
               </div>
             </div>
@@ -93,7 +106,7 @@
                 {{- end }}
                 {{- /* "amount", not "value": Hugo's sort reads a "value" key as the element itself. */}}
                 {{- $rows = sort $rows "amount" (cond $m.lowerIsBetter "asc" "desc") }}
-            <ol class="benchmark-chart__bars" role="list" data-bars data-metric="{{ $m.id }}" data-precision="{{ $p }}" aria-label="{{ $m.label }} on {{ $d.id }} at precision {{ $p }} or higher"{{ if not (and (eq $m.id $metric) (eq $p $precision)) }} hidden{{ end }}>
+            <ol class="benchmark-chart__bars" role="list" data-bars data-metric="{{ $m.id }}" data-precision="{{ $p }}" aria-label="{{ $m.label }} on {{ $d.id }}{{ with index $stopLabels $p }}, {{ . }}{{ else }} at precision {{ $p }} or higher{{ end }}"{{ if not (and (eq $m.id $metric) (eq $p $precision)) }} hidden{{ end }}>
                 {{- range $r, $row := $rows }}
                   {{- $on := eq $row.engine $highlight }}
                   {{- $width := 0.0 }}
@@ -104,7 +117,7 @@
               <li class="benchmark-chart__row"{{ if $on }} data-highlight{{ end }}>
                 <span class="benchmark-chart__engine"><span class="benchmark-chart__rank">{{ printf "%02d" (add $r 1) }}</span>{{ index $data.engines $row.engine | default $row.engine }}</span>
                 <span class="benchmark-chart__track" aria-hidden="true"><span class="benchmark-chart__bar" style="--bar: {{ printf "%.2f%%" $width | safeCSS }}"></span></span>
-                <span class="benchmark-chart__value">{{ $shown }} <span class="benchmark-chart__unit">{{ $m.unit }}</span></span>
+                <span class="benchmark-chart__value">{{ $shown }}{{ with $m.unit }} <span class="benchmark-chart__unit">{{ . }}</span>{{ end }}</span>
               </li>
                 {{- end }}
             </ol>
@@ -116,7 +129,10 @@
         <div class="benchmark-chart__footer">
           {{- range $m := $data.metrics }}
           <p class="benchmark-chart__reading" data-reading data-metric="{{ $m.id }}"{{ if ne $m.id $metric }} hidden{{ end }}>
-            {{- cond $m.lowerIsBetter "Lower is better" "Higher is better" }} · {{ $m.threads }} {{ cond (eq (int $m.threads) 1) "search thread" "search threads" }} · {{ $data.updated -}}
+            {{- $parts := slice (cond $m.lowerIsBetter "Lower is better" "Higher is better") }}
+            {{- with $m.threads }}{{ $parts = $parts | append (printf "%v %s" . (cond (eq (int .) 1) "search thread" "search threads")) }}{{ end }}
+            {{- with $data.updated }}{{ $parts = $parts | append . }}{{ end }}
+            {{- delimit $parts " · " -}}
           </p>
           {{- end }}
           {{- if or .methodology .rawData }}
@@ -129,5 +145,8 @@
         </div>
       </div>
     </qd-benchmark-chart>
+    {{- with .notes }}
+    {{ partial "marketing-26/lib/prose.html" (dict "blocks" . "page" $page) }}
+    {{- end }}
   </div>
 </section>

@@ -18,7 +18,7 @@
     align-items: center;
     text-align: center;
   }
-  &[data-layout="stacked"][data-align="left"][data-level="h2"] {
+  &[data-layout="stacked"][data-align="left"][data-level="h2"]:not([data-wide]) {
     max-inline-size: var(--web-measure);
     font-size: var(--qd-font-size-18);
   }
@@ -30,7 +30,7 @@
 
     @media (width >= 1024px) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--qd-layout-column-gap);
+      column-gap: var(--web-split-gap);
     }
   }
   &[data-layout="action"] {
@@ -51,9 +51,17 @@
   [data-layout="action"] > & {
     max-inline-size: 42rem;
   }
-  [data-layout="action"][data-level="h2"] > & {
+  [data-layout="action"][data-level="h2"]:not([data-wide]) > & {
     max-inline-size: var(--web-measure);
     font-size: var(--qd-font-size-18);
+  }
+  [data-layout="action"][data-wide] > & {
+    min-inline-size: 0;
+    max-inline-size: none;
+
+    @media (width >= 768px) {
+      flex: 1;
+    }
   }
 }
 .section-header__aside {
@@ -63,7 +71,8 @@
   gap: var(--qd-spacing-24);
 }
 .section-header__title {
-  [data-align="center"] & {
+  [data-align="center"] &,
+  [data-wide] & {
     max-inline-size: var(--web-measure-title);
   }
 }
@@ -89,13 +98,13 @@
   }
 }
 
-/* The kicker starts with a node, the hexagon where the page's lines meet, centered on the kicker's first line. */
+/* The kicker starts with the brandmark's cube (lib/cube.html, the kit's Cube, 2026-12-03), centered on its first line. */
 .section-header__kicker {
   display: flex;
   align-items: flex-start;
   gap: 10px;
 }
-.section-header__kicker-node {
+.section-header__kicker-mark {
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -109,4 +118,12 @@
   inline-size: 7px;
   block-size: 8px;
   overflow: visible;
+}
+
+/* The kicker's cube (the kit's Cube): 9 by 10px, its faces colored by web.css (.web-cube-*). */
+.cube {
+  display: block;
+  flex-shrink: 0;
+  inline-size: 9px;
+  block-size: 10px;
 }

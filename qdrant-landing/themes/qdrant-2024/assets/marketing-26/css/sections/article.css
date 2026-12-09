@@ -32,7 +32,7 @@
   background: var(--web-line-strong);
 }
 .article__hero {
-  border-radius: calc(var(--radius-xl) + 6px);
+  border-radius: calc(var(--radius-xl) + 4px);
 }
 .article__hero-plate {
   aspect-ratio: 21 / 9;
@@ -51,9 +51,12 @@
   align-items: start;
   gap: var(--qd-spacing-48);
 
+  /* The text in a 600px column and the contents together at the center of the page, 96px apart (the kit, design
+     lead, 2026-12-05). */
   @media (width >= 1024px) {
-    grid-template-columns: minmax(0, 1fr) 16rem;
-    gap: 64px;
+    grid-template-columns: minmax(0, 600px) 16rem;
+    justify-content: center;
+    column-gap: var(--qd-spacing-96);
   }
 }
 .article__main {
@@ -150,7 +153,7 @@
   font-size: var(--qd-font-size-16);
   line-height: var(--qd-line-height-150);
 
-  /* A blog post's text, at the kit's lead size (Prose size="lead", 2026-12-02); the legal pages keep the body size. */
+  /* A blog post's and a legal page's text, at the kit's lead size (Prose size="lead", 2026-12-02; legal 2026-12-05). */
   &[data-size="lead"] {
     font-size: var(--qd-font-size-18);
   }
@@ -215,9 +218,7 @@
   & ol {
     list-style: decimal;
   }
-  & ul > li::marker {
-    color: var(--web-indigo-text);
-  }
+  /* Bullets in their text's color (the kit, design lead, 2026-12-05). */
   & li {
     padding-inline-start: 4px;
   }
@@ -257,9 +258,9 @@
   }
   & > figure:not([class]) > img,
   & > p:has(> img:only-child) > img {
-    padding: 6px;
+    padding: 4px;
     border: 1px solid var(--web-tray-edge); /* the kit's .web-tray: a quieter outer line (2026-12-01) */
-    border-radius: calc(var(--radius-xl) + 6px);
+    border-radius: calc(var(--radius-xl) + 4px);
     background: var(--web-tray);
   }
   /* An image's caption, centered under it at the reading measure, as the kit's figures (type.small with mx-auto,

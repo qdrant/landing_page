@@ -10,43 +10,34 @@
   }
 }
 
-/* grouped: a row per category, the rows split by hairlines that reach the rails; the first row has no top padding. */
+/* A row per category between the page's lines (web-rule web-bleed): the title and line on the left, the cells on the
+   right across two thirds from lg; the title's padding is the cells' from lg, so its top lines up with the first
+   cell's. */
 .partner-directory__groups {
   display: flex;
   flex-direction: column;
 }
 .partner-directory__group {
   display: grid;
-  gap: var(--qd-spacing-32);
-  padding-block: var(--qd-spacing-40);
 
-  &:first-child {
-    padding-block-start: 0;
-  }
   @media (width >= 1024px) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--qd-layout-column-gap);
-    padding-block: var(--qd-spacing-48);
-
-    &:first-child {
-      padding-block-start: 0;
-    }
+    column-gap: var(--web-split-gap);
   }
 }
 .partner-directory__group-head {
   display: flex;
   flex-direction: column;
   gap: var(--qd-spacing-8);
+  padding-block: var(--qd-spacing-40);
 
   @media (width >= 1024px) {
-    padding-inline-end: var(--qd-spacing-32);
+    padding-block: var(--qd-spacing-32);
   }
 }
-/* The category's cards, 16px apart, two columns from md, across two thirds of the row from lg. */
-.partner-directory__cards {
-  display: grid;
+/* The partners in hairline cells (web.css .web-grid .web-grid-end), two columns from md. */
+.partner-directory__cells {
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--web-card-gap);
 
   @media (width >= 768px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -55,59 +46,24 @@
     grid-column: span 2;
   }
 }
-.partner-directory__card {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  gap: var(--qd-spacing-12);
-  padding: var(--qd-spacing-24);
-  overflow: hidden;
-  border-radius: var(--radius-xl);
-}
-
-/* grid: every partner in one hairline grid (web.css .web-grid), two columns from md, three from lg. */
-.partner-directory__grid {
-  grid-template-columns: minmax(0, 1fr);
-
-  @media (width >= 768px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  @media (width >= 1024px) {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
 .partner-directory__cell {
   display: flex;
   flex-direction: column;
   gap: var(--qd-spacing-12);
   padding: var(--qd-spacing-32) var(--qd-spacing-24);
 }
-/* The empty cells that fill the last row: the two-column ones at md only, the three-column ones from lg. */
 .partner-directory__pad {
   display: none;
 
-  &[data-columns="2"] {
-    @media (768px <= width < 1024px) {
-      display: block;
-    }
-  }
-  &[data-columns="3"] {
-    @media (width >= 1024px) {
-      display: block;
-    }
+  @media (width >= 768px) {
+    display: block;
   }
 }
-
-/* A partner: its category in mono capitals (grid), its name as a text logo, its line taking the free height. */
-.partner-directory__tag {
-  font-family: var(--qd-font-family-mono);
-  text-transform: uppercase;
-}
-/* The logo, in one color at an even optical size in a 40px row, above the name. */
-.partner-directory__logo-row {
+/* The logo in place of the name, in a 40px row; a mark keeps the name beside it, 12px away. */
+.partner-directory__name {
   display: flex;
   align-items: center;
+  gap: var(--qd-spacing-12);
   block-size: 40px;
 }
 .partner-directory__logo {

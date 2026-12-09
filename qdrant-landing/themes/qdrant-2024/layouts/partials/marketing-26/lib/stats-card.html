@@ -6,5 +6,5 @@
   {{- else if .company -}}
     <p class="text-small stats__company">{{ .company }}</p>
   {{- end -}}
-  <p class="stats__card-value">{{ .value }}</p>
+  {{- with .value }}<p class="stats__card-value">{{ . }}</p>{{ end -}}
   {{- with .text }}<p class="text-small">{{ . }}</p>{{ end -}}

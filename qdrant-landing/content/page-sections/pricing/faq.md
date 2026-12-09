@@ -2,7 +2,7 @@
 # The FAQs (conversion.ts pricingFaq).
 section: faq
 weight: 50
-layout: narrow
+layout: split
 header: { title: FAQs }
 items:
   - question: What Happens if I Exceed Free Tier Limits?

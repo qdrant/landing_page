@@ -1,0 +1,24 @@
+{{- /*
+  logo-file: one of the kit's logo files (brand-assets/logo) on the background it's made for, the same in both themes,
+  on a 2:1 panel (the kit's LogoPreview, web/pages/brand-resources.tsx): "dark" and "pattern" (the white logo, for
+  patterns and images) on the dark page color, "light" on white. The logo 40px tall, 70% wide at most.
+
+  The file is published unfingerprinted at /brand-kit/brand-assets/logo/<file>, its asset path, so a "Download SVG"
+  link can point at the same URL (content/brand-resources/logos.md and brandmark.md do).
+
+  Params:
+    file        string  required, the file name in brand-assets/logo ("qdrant-logo-dark.svg")
+    background  string  required: "dark", "light", or "pattern"
+
+  Example:
+    cover: { name: logo-file, file: qdrant-logo-dark.svg, background: dark }
+*/ -}}
+{{- if not .file }}{{ errorf "marketing-26/visuals/logo-file: file is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $background := .background | default "dark" -}}
+{{- if not (in (slice "dark" "light" "pattern") $background) }}{{ errorf "marketing-26/visuals/logo-file: background %q is not dark, light, or pattern (page %s)" $background .page.File.Path }}{{ end -}}
+{{- with resources.Get (printf "brand-kit/brand-assets/logo/%s" .file) }}
+<div class="logo-file" data-background="{{ $background }}">
+  <img class="logo-file__image" src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async">
+</div>
+{{- else }}{{ errorf "marketing-26/visuals/logo-file: no file %q in the kit's brand-assets/logo (page %s)" .file .page.File.Path }}{{ end -}}
+{{- /* */ -}}

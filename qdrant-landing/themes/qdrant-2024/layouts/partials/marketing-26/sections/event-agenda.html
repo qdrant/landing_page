@@ -10,12 +10,15 @@
     action    map     optional { label, href }: a secondary button on the heading's right
     layout    string  optional: "tracks" (default) or "schedule"
     tracks    slice   required for "tracks", maps of { title, text?, icon? (Lucide name) }
-    sessions  slice   required for "schedule", maps of { company, speakers [string], title, time?, track? }
+    sessions  slice   required for "schedule", maps of { company, logo? (the company's id in the kit's
+                      web/content/brand-logos.ts), speakers [string, or { line, photo? }], title, time?, track? }
     surface   string  optional: "default" or "raised"
     id        string  optional, the section's id
 
   Facts, tracks, times, talks, and speakers only as the event page gives them. The schedule gets a time column only
-  when a session has a time, and a session a track badge only when it has a track.
+  when a session has a time, and a session a track badge only when it has a track. Each talk leads with its speakers'
+  avatars (their photo when given, else their initials, overlapping when there are two) and ends with the company's
+  logo at the row's right end, its name in the display face without one (the kit's 1.4, design lead, 2026-12-05).
 
   Example:
     {{ partial "marketing-26/sections/event-agenda.html" (merge . (dict "page" $.Page)) }}
@@ -55,15 +58,26 @@
 
     {{- if eq $layout "schedule" }}
     <ol class="event-agenda__sessions"{{ if $timed }} data-timed{{ end }}>
-      {{- range .sessions }}
+      {{- range $session := .sessions }}
       <li class="event-agenda__session">
         {{- if $timed }}<span class="event-agenda__time">{{ .time }}</span>{{ end }}
-        <span class="event-agenda__company">{{ .company }}</span>
+        <span class="event-agenda__faces" aria-hidden="true">
+          {{- range .speakers }}
+            {{- $line := . }}{{ $photo := "" }}
+            {{- if reflect.IsMap . }}{{ $line = .line }}{{ $photo = .photo | default "" }}{{ end }}
+            {{- partial "marketing-26/lib/team-grid-photo.html" (dict "name" (index (split $line ",") 0) "src" $photo) }}
+          {{- end -}}
+        </span>
+        <span class="event-agenda__company">
+          {{- $logo := "" }}
+          {{- with .logo }}{{ $logo = partial "marketing-26/components/brand-logo.html" (dict "id" . "area" 1600 "max" 32 "class" "event-agenda__logo") }}{{ end }}
+          {{- with $logo }}{{ . }}{{ else }}<span class="event-agenda__company-name">{{ $session.company }}</span>{{ end -}}
+        </span>
         <div class="event-agenda__talk">
           <h3 class="heading-card event-agenda__talk-title">{{ .title }}</h3>
           <p class="text-small">
             {{- $last := sub (len .speakers) 1 }}
-            {{- range $i, $p := .speakers }}<span class="event-agenda__speaker">{{ $p }}{{ if lt $i $last }}<span class="visually-hidden">; </span>{{ end }}</span>{{ end -}}
+            {{- range $i, $p := .speakers }}{{ if reflect.IsMap $p }}{{ $p = $p.line }}{{ end }}<span class="event-agenda__speaker">{{ $p }}{{ if lt $i $last }}<span class="visually-hidden">; </span>{{ end }}</span>{{ end -}}
           </p>
           {{- with .track }}<span class="event-agenda__track">{{ partial "marketing-26/components/badge.html" (dict "label" .) }}</span>{{ end }}
         </div>

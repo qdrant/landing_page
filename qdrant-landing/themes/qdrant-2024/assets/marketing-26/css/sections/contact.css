@@ -10,7 +10,7 @@
 
   @media (width >= 1024px) {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--qd-layout-column-gap);
+    column-gap: var(--qd-spacing-96); /* the form 96px from the content beside it (the kit, 2026-12-05) */
   }
 }
 .contact__intro {

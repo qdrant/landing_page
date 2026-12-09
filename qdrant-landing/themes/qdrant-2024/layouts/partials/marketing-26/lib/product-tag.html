@@ -1,12 +1,14 @@
 {{- /*
-  product-tag: a product's tag on a changelog entry or a roadmap card, its dot in its tone and its name (the kit's
-  ProductTag, web/lib/product-filter.tsx). The dot is the product's tone (css/components/product-filter.css), never
-  amaranth.
+  product-tag: a product's tag on a changelog entry or a roadmap card (the kit's ProductTag,
+  web/lib/product-filter.tsx, design lead, 2026-12-05): a pill in its color, like qdrant.tech's, on the icon tiles'
+  material (web.css .web-tone-tag: the family's quiet tint, its quiet 1px edge, the soft light from the bottom), the
+  name in its text step, after its hexagon. `bare` leaves the hexagon out where a node in the product's color already
+  sits beside the tag (a changelog entry's).
 
-  Params: { product: { id, label, title?, tone } }
+  Params: { product: { id, label, title?, tone }, bare? bool }
 */ -}}
-<span class="product-tag">
-  {{- partial "marketing-26/lib/product-dot.html" .product.tone -}}
+<span class="product-tag web-tone-tag web-tone-{{ .product.tone }}">
+  {{- if not .bare }}{{ partial "marketing-26/lib/product-mark.html" .product.tone }}{{ end -}}
   {{- .product.label -}}
 </span>
 {{- /* */ -}}

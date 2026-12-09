@@ -23,29 +23,31 @@
   max-inline-size: 56rem;
   text-align: center;
 }
+/* A square opening quote mark, each half a block with a slanted tail, in indigo (design lead, 2026-12-03). */
 .testimonials__mark {
-  color: var(--web-indigo-text);
-  font-family: var(--qd-font-family-mono);
-  font-size: 2.25rem;
-  line-height: 1;
+  inline-size: 44px;
+  block-size: 44px;
+  fill: var(--web-indigo);
+
+  @media (width >= 768px) {
+    inline-size: 52px;
+    block-size: 52px;
+  }
 }
-/* A quote large enough to carry a section: H6 on phones, H5 from md, H4 from lg, in the display face. */
+/* A quote large enough to carry a section, in the display face: H6 (20px) up to lg, H5 (24px) from lg, one weight
+   under the headings so a long quote reads as a quote (design lead, 2026-12-03). */
 .testimonials__quote {
-  margin-block-start: calc(-1 * var(--qd-spacing-24));
+  margin-block-start: calc(-1 * var(--qd-spacing-8));
   color: var(--foreground);
   font-family: var(--qd-font-family-display);
   font-size: var(--qd-type-h6-size);
   line-height: var(--qd-type-h6-line-height);
-  font-weight: var(--web-heading-weight, var(--qd-font-weight-semibold));
+  font-weight: calc(var(--web-heading-weight, 600) - 100);
   text-wrap: balance;
 
-  @media (width >= 768px) {
+  @media (width >= 1024px) {
     font-size: var(--qd-type-h5-size);
     line-height: var(--qd-type-h5-line-height);
-  }
-  @media (width >= 1024px) {
-    font-size: var(--qd-type-h4-size);
-    line-height: var(--qd-type-h4-line-height);
   }
 }
 .testimonials__source {
@@ -77,7 +79,7 @@
   }
 }
 .testimonials__card {
-  margin-block-end: var(--qd-layout-column-gap);
+  margin-block-end: var(--web-card-gap);
   padding: var(--qd-spacing-24);
   border-radius: var(--radius-xl);
   break-inside: avoid;

@@ -127,7 +127,9 @@ project's own folders are listed there too. The catalog at
 the new design (home, the blog and its posts, cloud, resilience,
 qdrant-vector-database, hybrid-cloud, private-cloud, edge, serverless, pricing,
 contact-us, security, changelog, roadmap, community, events, stars,
-qdrant-for-startups, partners, services, integrations) are at their real URLs,
+qdrant-for-startups, partners, services, integrations, about-us, customers,
+brand-resources, demo, subscribe, subscribe-confirmation, the filtered search
+benchmark, and the legal pages except credits) are at their real URLs,
 each a folder in `content/` with one file per section. Pages whose folder holds
 other pages (home, blog, pricing, security, events) keep their section files in
 `content/page-sections/`.

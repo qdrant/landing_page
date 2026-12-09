@@ -1,30 +1,41 @@
-/* A blog post as a card (partials/marketing-26/components/post-card.html), from the kit's PostCard in
-   web/sections/blog-grid.tsx: a plate, the image inset 6px in a 16:9 frame, the title whose link covers the card,
-   a line, and the meta. */
+/* A blog post (partials/marketing-26/components/post-card.html), from the kit's PostItem in web/sections/blog-grid.tsx:
+   no card (design lead, 2026-12-05): the image framed on a plate, 16:9 (4:3 in a row), then the text straight on the
+   section, 20px under it; the title's link covers the post. */
 .post-card {
   position: relative;
-  isolation: isolate;
   display: flex;
   flex: 1;
   flex-direction: column;
-  overflow: hidden;
-  border-radius: var(--radius-xl);
+  gap: 20px;
 
   &[data-size="row"] {
     flex-direction: row;
-    gap: var(--qd-spacing-16);
-    padding: var(--qd-spacing-16);
   }
 }
 .post-card__media {
   flex-shrink: 0;
-  padding: 6px 6px 0;
 
+  [data-size="row"] > & {
+    inline-size: 7rem;
+
+    @media (width >= 640px) {
+      inline-size: 10rem;
+    }
+  }
+}
+.post-card__frame {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-xl);
+
+  [data-size="row"] & {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-lg);
+  }
   & > img {
     display: block;
     inline-size: 100%;
-    aspect-ratio: 16 / 9;
-    border-radius: calc(var(--radius-xl) - 4px);
+    block-size: 100%;
     object-fit: cover;
   }
 }
@@ -33,16 +44,9 @@
   flex: 1;
   flex-direction: column;
   gap: var(--qd-spacing-8);
-  padding: var(--qd-spacing-24);
 
-  [data-size="lg"] > & {
-    @media (width >= 1024px) {
-      padding: var(--qd-spacing-32);
-    }
-  }
   [data-size="row"] > & {
     min-inline-size: 0;
-    padding: 0;
   }
 }
 .post-card__title {
@@ -84,7 +88,8 @@
 }
 .post-card:has(.post-card__link:focus-visible) {
   outline: var(--qd-ui-focus-width, 2px) solid var(--qd-ui-focus-color, var(--ring));
-  outline-offset: 2px;
+  outline-offset: 4px;
+  border-radius: var(--radius-lg);
 }
 .post-card__excerpt {
   display: -webkit-box;
@@ -95,6 +100,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   line-clamp: 3;
+  max-inline-size: none; /* the post's full width (the kit, 2026-12-05) */
 
   [data-size="lg"] & {
     font-size: var(--qd-font-size-16);

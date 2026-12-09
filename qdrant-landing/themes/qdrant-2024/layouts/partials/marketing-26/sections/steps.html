@@ -1,29 +1,27 @@
 {{- /*
-  steps: steps in order, joined by a line with a node at each step (the same node as where the page's lines meet).
-  Each step has a mono label (Step 01), an optional title, and its text. Kit: web/sections/steps.tsx, spec at
-  https://qdrant-brand-studio.netlify.app/web/docs/steps.
+  steps: steps in order, joined by a line through each step's number. Each step has its number on an icon tile
+  (01 indigo, 02 teal, 03 blue..., the color families' order), an optional label of its own, an optional title, and its
+  text. Kit: web/sections/steps.tsx (2.0, 2026-12-03), spec at https://qdrant-brand-studio.netlify.app/web/docs/steps.
 
   Params:
     page    Page    required
     header  map     required { kicker?, title, description?, action? { label, href } }; the action is a button
-    steps   slice   required, maps of { label?, title?, text }; the label defaults to "Step 01", "Step 02", ...
-    layout  string  optional:
-                      "row" (default) side by side on a line, a node on each step;
-                      "list"     down a line beside the heading, which sticks from lg;
-                      "cells"    each step a cell of a hairline grid led by a large mono number in --web-number
-                                 (used by the kit's Hybrid Cloud page);
-                      "pipeline" each step on a plate with its label, the plates joined by a line through a filled
-                                 node (the kit's LinkNode). Both kept by the design lead, 2026-12-02.
-  Three steps per row from md, four when there are four. The labels are mono and indigo (--web-indigo-text), and a
-  node on a line stands 8px clear of it (Node clear, web.css .web-hex-clear; design lead, 2026-12-01).
+    steps   slice   required, maps of { label?, title?, text }; a label shows under the number only when given
+    layout  string  optional: "row" (default, side by side on a line through the numbers) or "list" (down a line
+                    beside the heading, which sticks from lg). The cells and pipeline layouts left the kit (design
+                    lead, 2026-12-03)
+
+  The number's tile sits on the line where a node was, centered on it and 8px clear of it (web.css .web-tile-clear).
+  Three steps per row from md, four when there are four; in the row the texts sit 48px apart. In the list the steps
+  start level with the heading's title, not its kicker, the line half a tile in, and each step is at least as tall as
+  its tile, so the next starts 40px after the tile or the text.
 */ -}}
 {{- if not .header }}{{ errorf "marketing-26/steps: header is required (page %s)" .page.RelPermalink }}{{ end -}}
 {{- if not .steps }}{{ errorf "marketing-26/steps: steps is required (page %s)" .page.RelPermalink }}{{ end -}}
 {{- $layout := .layout | default "row" -}}
-{{- if not (in (slice "row" "list" "cells" "pipeline") $layout) }}{{ errorf "marketing-26/steps: layout %q is not row, list, cells, or pipeline" $layout }}{{ end -}}
+{{- if not (in (slice "row" "list") $layout) }}{{ errorf "marketing-26/steps: layout %q is not row or list (page %s)" $layout .page.File.Path }}{{ end -}}
 {{- $titleId := printf "%s-title" (urlize .header.title) -}}
 {{- $count := len .steps -}}
-{{- $node := `<svg class="node web-hex web-hex-clear steps__node" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg>` -}}
 
 <section class="steps section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
   {{ partial "marketing-26/lib/rails.html" (dict) }}
@@ -31,35 +29,16 @@
     {{- with .header }}
     <div class="steps__head">
       {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
-          "layout" (cond (eq $layout "cells") "split" "stacked")
-          "align" (cond (eq $layout "pipeline") "center" "left")
           "kicker" .kicker "title" .title "description" .description "action" .action) }}
     </div>
     {{- end }}
-    <ol class="steps__list{{ if eq $layout "cells" }} web-grid{{ end }}" data-count="{{ $count }}">
+    <ol class="steps__list" data-count="{{ $count }}"{{ if .header.kicker }} data-kicker{{ end }}>
       {{- range $i, $s := .steps }}
-        {{- $label := $s.label | default (printf "Step %02d" (add $i 1)) }}
       <li class="steps__step">
-        {{- if eq $layout "cells" }}
-        <span class="steps__number">{{ printf "%02d" (add $i 1) }}</span>
-        {{- with $s.label }}<span class="steps__label" data-own>{{ . }}</span>{{ end }}
-        {{- else if eq $layout "pipeline" }}
-          {{- if lt $i (sub $count 1) }}
-        <span class="steps__joint" aria-hidden="true"><span></span><svg class="node web-hex" viewBox="0 0 7 8"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg><span></span></span>
-          {{- end }}
-        <div class="steps__plate web-plate">
-          <span class="steps__label">{{ $label }}</span>
-          {{- with $s.title }}<h3 class="heading-card">{{ . }}</h3>{{ end }}
-          <p class="text-body"{{ if not $s.title }} data-lead{{ end }}>{{ $s.text }}</p>
-        </div>
-        {{- else }}
-        {{ $node | safeHTML }}
-        <span class="steps__label">{{ $label }}</span>
-        {{- end }}
-        {{- if ne $layout "pipeline" }}
+        <span class="steps__number web-tile-clear">{{ partial "marketing-26/components/icon-tile.html" (dict "number" (printf "%02d" (add $i 1)) "index" $i) }}</span>
+        {{- with $s.label }}<span class="steps__label">{{ . }}</span>{{ end }}
         {{- with $s.title }}<h3 class="heading-card">{{ . }}</h3>{{ end }}
         <p class="text-body"{{ if not $s.title }} data-lead{{ end }}>{{ $s.text }}</p>
-        {{- end }}
       </li>
       {{- end }}
     </ol>

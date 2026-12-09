@@ -12,7 +12,7 @@
 }
 .benchmark-chart__tray {
   display: block;
-  border-radius: calc(var(--radius-xl) + 6px);
+  border-radius: calc(var(--radius-xl) + 4px);
 }
 .benchmark-chart__plate {
   display: flex;
@@ -173,16 +173,16 @@
     grid-row-start: auto;
   }
 }
-/* Qdrant's bar in indigo, every other bar neutral; never the accent, never a color per engine. */
+/* Qdrant's bar in amaranth, every other bar a neutral that keeps 3:1; never the accent, never a color per engine. */
 .benchmark-chart__bar {
   display: block;
   inline-size: var(--bar);
   block-size: 100%;
   border-radius: var(--radius-xs);
-  background: var(--web-line-strong);
+  background: var(--web-chart-other);
 
   [data-highlight] & {
-    background: var(--web-indigo);
+    background: var(--web-chart-qdrant);
   }
 }
 .benchmark-chart__value {

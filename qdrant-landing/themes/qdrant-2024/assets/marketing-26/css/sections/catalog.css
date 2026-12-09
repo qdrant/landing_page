@@ -155,8 +155,8 @@
 .catalog__fit {
   inline-size: fit-content;
   max-inline-size: 100%;
-  padding: 6px;
-  border-radius: calc(var(--radius-xl) + 6px);
+  padding: 4px;
+  border-radius: calc(var(--radius-xl) + 4px);
 }
 .catalog__fit-plate {
   overflow: hidden;

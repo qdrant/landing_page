@@ -55,7 +55,7 @@
       {{ partial "marketing-26/components/post-card.html" (dict "post" . "size" "lg" "image" $images "href" .RelPermalink) }}
       <ul class="blog-grid__rows">
         {{- range first 3 (after 1 $featured) }}
-        <li>{{ partial "marketing-26/components/post-card.html" (dict "post" . "size" "row" "href" .RelPermalink) }}</li>
+        <li>{{ partial "marketing-26/components/post-card.html" (dict "post" . "size" "row" "image" $images "href" .RelPermalink) }}</li>
         {{- end }}
       </ul>
     </div>

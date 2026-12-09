@@ -19,6 +19,8 @@
                          (components/hubspot-form.html); HubSpot draws the form's own fields, and `form` keeps its
                          title, its submit text, and the Markdown's fields
     id           string  optional, the section's id
+    pattern      slice   optional, background patterns behind the section (lib/section-patterns.html): "space" (the
+                         kit's Subscribe page)
 
   Example:
     {{ partial "marketing-26/sections/contact.html" (merge . (dict "page" $.Page)) }}
@@ -30,7 +32,8 @@
 {{- if not (in (slice "h1" "h2") $level) }}{{ errorf "marketing-26/contact: titleAs %q is not h1 or h2 (page %s)" $level .page.RelPermalink }}{{ end -}}
 {{- $optionLevel := cond (eq $level "h1") "h2" "h3" -}}
 
-<section class="contact section web-seam" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $base }}-title">
+<section class="contact section web-seam" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $base }}-title"{{ with .pattern }} data-pattern{{ end }}>
+  {{- partial "marketing-26/lib/section-patterns.html" (dict "page" .page "patterns" .pattern) }}
   {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner contact__inner">
     <div class="contact__intro">
@@ -40,7 +43,7 @@
       <ul class="contact__options">
         {{- range $i, $o := . }}
           {{- if not $o.link }}{{ errorf "marketing-26/contact: option %q needs a link" $o.title }}{{ end }}
-        <li class="contact__option web-plate web-plate-simple">
+        <li class="contact__option web-plate">
           {{- with $o.icon }}{{ partial "marketing-26/components/icon-tile.html" (dict "icon" . "index" $i) }}{{ end }}
           <div class="contact__option-text">
             {{ printf `<%s class="heading-card">%s</%s>` $optionLevel (htmlEscape $o.title) $optionLevel | safeHTML }}
@@ -52,9 +55,11 @@
       {{- end }}
     </div>
     {{- with .hubspot }}
+    <div class="site-form-tray web-tray">
     <div class="site-form web-plate"{{ with $.form.title }} role="group" aria-labelledby="{{ $base }}-form-title"{{ end }}>
       {{- with $.form.title }}<h3 class="heading-card" id="{{ $base }}-form-title">{{ . }}</h3>{{ end }}
       {{ partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $base) "region" .region "portalId" .portalId "formId" .formId "submit" $.form.submit "look" "site-form") }}
+    </div>
     </div>
     {{- else }}
     {{ partial "marketing-26/components/site-form.html" (dict "id" $base "page" .page "form" .form) }}

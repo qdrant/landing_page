@@ -1,5 +1,6 @@
 /* The website's copy button (components/copy-button.html, the kit's CopyButton, web/lib/copy-button.tsx): a ghost
-   icon button; a check for two seconds once copied, an x in the error color when the copy failed. */
+   icon button; a check in teal, the sign of success (design lead, 2026-12-04), for two seconds once copied, an x in
+   the error color when the copy failed. */
 .copy-button {
   display: inline-flex;
   flex-shrink: 0;
@@ -12,6 +13,9 @@
 .copy-button[data-state="copied"] .copy-button__icon--copied,
 .copy-button[data-state="failed"] .copy-button__icon--failed {
   display: block;
+}
+.copy-button__icon--copied {
+  color: var(--web-success);
 }
 .copy-button__icon--failed {
   color: var(--destructive);

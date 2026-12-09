@@ -58,7 +58,7 @@
         <div class="pricing-tiers__lists">
           {{- partial "marketing-26/lib/pricing-tiers-features.html" . }}
         </div>
-        {{ partial "marketing-26/components/button.html" (dict "label" .cta.label "href" .cta.href "variant" (cond (eq .highlight true) "primary" "secondary") "class" "pricing-tiers__card-cta") }}
+        {{ partial "marketing-26/components/button.html" (dict "label" .cta.label "href" .cta.href "variant" (cond (eq .highlight true) "primary" "secondary") "decided" true "class" "pricing-tiers__card-cta") }}
       </li>
         {{- end }}
       {{- end }}
@@ -87,7 +87,7 @@
               {{- with .price }}<p class="pricing-tiers__price">{{ . }}</p>{{ end }}
               {{- with .description }}<p class="text-small">{{ . }}</p>{{ end }}
             </div>
-            {{ partial "marketing-26/components/button.html" (dict "label" .cta.label "href" .cta.href "variant" (cond (eq .highlight true) "primary" "secondary") "class" "pricing-tiers__tier-cta") }}
+            {{ partial "marketing-26/components/button.html" (dict "label" .cta.label "href" .cta.href "variant" (cond (eq .highlight true) "primary" "secondary") "decided" true "class" "pricing-tiers__tier-cta") }}
             <div class="pricing-tiers__included">
               {{- partial "marketing-26/lib/pricing-tiers-features.html" . }}
               {{- with .note }}<p class="text-xsmall">{{ . }}</p>{{ end }}

@@ -1,0 +1,42 @@
+/* Prose blocks (partials/marketing-26/lib/prose.html): the text takes the .prose rules in sections/article.css; here
+   only the blocks a post's Markdown doesn't have, a note on a plate and a quote, and the reading measure for prose
+   outside a post (the benchmark chart's notes). */
+.prose[data-measure] {
+  max-inline-size: var(--web-measure);
+}
+.prose__note {
+  display: flex;
+  gap: var(--qd-spacing-16);
+  margin-block: var(--qd-spacing-8);
+  padding: 20px;
+  border-radius: var(--radius-xl);
+
+  & > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qd-spacing-12);
+  }
+  & p {
+    color: var(--foreground);
+  }
+}
+.prose__note-icon {
+  flex-shrink: 0;
+  margin-block-start: 2px;
+  color: var(--web-indigo);
+}
+.prose__quote {
+  margin-block: var(--qd-spacing-8);
+  padding: var(--qd-spacing-4) 0 var(--qd-spacing-4) var(--qd-spacing-24);
+  border-inline-start: 2px solid var(--web-indigo);
+
+  & p {
+    color: var(--foreground);
+    font-size: var(--qd-font-size-20);
+    line-height: 1.75rem;
+  }
+  & footer {
+    margin-block-start: var(--qd-spacing-12);
+    font-size: var(--qd-font-size-14);
+  }
+}
