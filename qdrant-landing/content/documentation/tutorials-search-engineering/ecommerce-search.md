@@ -66,20 +66,18 @@ immersive_nav:
     id="idea"
     eyebrow="The idea"
     title="Filter on What Shoppers Require, Then Boost What They Prefer"
-    intro="A shopper can pick up a product only if it is in stock and close enough, and among the products that qualify, free returns and a shorter trip make a good match better. Qdrant expresses these two kinds of rule with different tools."
+    intro="A shopper can pick up a product only if it is in stock and close enough, and among the products that qualify, free returns and a shorter trip make a good match better."
     compact=true
 >}}
 
 {{< island
     path="content/documentation/headless/ecommerce-search/idea-maps"
-    width="100%" ratio="1110 / 596"
+    width="100%" ratio="1110 / 617"
 >}}
-![Three maps of Amsterdam with simulated pickup offers. The first shows a 15-kilometer radius that removes every offer outside it, including the best text match. The second shows the offers inside the radius sized by their boosted score, with the top three numbered. The third shows an adjustable radius and the number of eligible offers.](/articles_data/ecommerce-search/idea-maps.png)
+![Three maps of Amsterdam with simulated pickup offers. The first shows a geo filter with an adjustable radius that removes offers outside it. The second shows score boosting, where free-returns and proximity weights reorder the offers inside the radius and the top three are numbered. The third shows a decay function with an adjustable scale that fades a bonus with distance.](/articles_data/ecommerce-search/idea-maps.png)
 {{< /island >}}
 
-Both ideas run in one formula query. The prefetch is its first stage, a search that retrieves the candidates that pass the filter, and the formula then rescores only those candidates, so a good offer outside the candidate set cannot enter the results and the prefetch limit matters.
-
-{{< im kind="end-section" note="The maps use real WANDS product names and similarities for the writing desk query, placed at simulated pickup points around Amsterdam. The tutorial uses the same formula, with a free-returns weight of 0.08 and a proximity weight of 0.15." >}}
+{{< im kind="end-section" >}}
 
 {{< im kind="section"
     id="explore"

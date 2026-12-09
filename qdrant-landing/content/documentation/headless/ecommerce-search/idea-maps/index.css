@@ -35,10 +35,12 @@
 .eci .eci-pin-ring { fill: color-mix(in srgb, var(--im-orange) 25%, transparent); stroke: var(--im-orange); stroke-width: 2.2; }
 .eci .eci-pin-dot { fill: var(--im-orange); }
 .eci .eci-caption { margin: 0; padding: 12px 16px 14px; font-size: 14px; line-height: 1.5; color: var(--im-muted); }
-.eci .eci-extra { margin-top: auto; }
-.eci .eci-sl { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 12px; padding: 10px 16px 14px; border-top: 1px solid var(--im-line); font-size: 13px; color: var(--im-muted); }
+.eci .eci-extra { margin-top: auto; display: grid; border-top: 1px solid var(--im-line); }
+.eci .eci-sl { display: grid; grid-template-columns: 84px minmax(0, 1fr) 54px; align-items: center; gap: 4px 10px; padding: 8px 16px 0; font-size: 13px; color: var(--im-muted); }
 .eci .eci-sl-l { font-weight: 500; color: var(--im-fg); }
-.eci .eci-count { grid-column: 1 / -1; font: 400 13px var(--im-mono); font-variant-numeric: tabular-nums; }
+.eci .eci-val { font: 400 13px var(--im-mono); font-variant-numeric: tabular-nums; text-align: right; color: var(--im-fg); }
+.eci .eci-info { padding: 6px 16px 14px; font: 400 12.5px/1.4 var(--im-mono); font-variant-numeric: tabular-nums; color: var(--im-muted); }
+.eci .eci-extra > .eci-sl:last-child { padding-bottom: 14px; }
 .eci .eci-range { width: 100%; accent-color: var(--im-teal); }
 .eci .eci-range:focus-visible { outline: 2px solid var(--im-violet); outline-offset: 3px; }
 
