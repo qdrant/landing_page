@@ -78,6 +78,10 @@ content:
           src: /icons/outline/lock.png
           alt: No limits
         text: No token limits
+      - icon:
+          src: /icons/outline/rocket.png
+          alt: Qdrant engine
+        text: Full Qdrant engine
   - partial: documentation/sections/cards-section
     title: Support
     description: Get help from the Qdrant community or contact our support team.
