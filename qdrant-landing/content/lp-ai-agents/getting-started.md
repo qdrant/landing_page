@@ -4,7 +4,7 @@ title: Build an AI Agent With Long-Term Memory
 cards:
   - id: 0
     title: Create a cluster.
-    description: Start free on Qdrant Cloud with no credit card, or run Qdrant in a single Docker container.
+    description: Start free on Qdrant Cloud, or run Qdrant in a single Docker container.
     icon:
       src: /icons/outline/layers-blue.svg
       alt: ""

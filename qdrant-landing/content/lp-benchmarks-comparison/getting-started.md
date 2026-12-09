@@ -4,7 +4,7 @@ title: From Sign-Up to Your First Benchmark Run
 cards:
   - id: 0
     title: Create a free cluster.
-    description: Sign up for Qdrant Cloud with no credit card, then copy the cluster URL and an API key.
+    description: Sign up for Qdrant Cloud, then copy the cluster URL and an API key.
     icon:
       src: /icons/outline/layers-blue.svg
       alt: ""

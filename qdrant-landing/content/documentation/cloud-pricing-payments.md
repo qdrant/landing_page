@@ -19,7 +19,7 @@ Qdrant database clusters in Qdrant Cloud are priced based on CPU, memory, and di
 
 | Item | How it is billed |
 |---|---|
-| Cluster | CPU, memory, and disk. Free clusters need no credit card. Estimate with the [Pricing Calculator](https://cloud.qdrant.io/calculator) |
+| Cluster | CPU, memory, and disk. Estimate with the [Pricing Calculator](https://cloud.qdrant.io/calculator) |
 | Multi-AZ clusters (Premium) | At a higher rate than single-AZ clusters, to cover the cost of traffic between zones |
 | Backups | On AWS and GCP, backups are incremental, so each one stores only the data that changed since the previous one. On Azure, the cost is half of the disk usage when the backup was taken. See [Backups](/documentation/cloud/backups/#backup-considerations) |
 | Inference | Qdrant-hosted models carry no token charges. External providers bill you directly through your own API key. See [Inference](/documentation/cloud/inference/) |

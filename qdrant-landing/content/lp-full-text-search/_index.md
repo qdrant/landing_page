@@ -1,6 +1,6 @@
 ---
 title: 'Full-text Search on Qdrant Cloud | Qdrant'
-description: Full-text search on Qdrant Cloud. Start free on Qdrant Cloud with no credit card.
+description: Full-text search on Qdrant Cloud. Start free on Qdrant Cloud.
 keywords: [full-text search, bm25, hybrid search, code search, keyword search, semantic search]
 type: marketing/lp-full-text-search
 url: /lp/full-text-search/

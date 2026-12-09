@@ -4,7 +4,7 @@ title: Your First Query on Qdrant Cloud
 cards:
   - id: 0
     title: Create a free cluster.
-    description: Sign up for Qdrant Cloud and create a free tier cluster, with no credit card.
+    description: Sign up for Qdrant Cloud and create a free tier cluster.
     icon:
       src: /icons/outline/layers-blue.svg
       alt: ""

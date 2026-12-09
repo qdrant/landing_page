@@ -78,10 +78,6 @@ content:
           src: /icons/outline/lock.png
           alt: No limits
         text: No token limits
-      - icon:
-          src: /icons/outline/credit-card.png
-          alt: No payment
-        text: No payment method required
   - partial: documentation/sections/cards-section
     title: Support
     description: Get help from the Qdrant community or contact our support team.

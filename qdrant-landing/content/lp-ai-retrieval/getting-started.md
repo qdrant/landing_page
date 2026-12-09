@@ -4,7 +4,7 @@ title: Set Up RAG on Qdrant Cloud
 cards:
   - id: 0
     title: Create a free cluster.
-    description: Sign up for Qdrant Cloud with no credit card and create a free cluster in the Console.
+    description: Sign up for Qdrant Cloud and create a free cluster in the Console.
     icon:
       src: /icons/outline/layers-blue.svg
       alt: ""
