@@ -297,9 +297,16 @@ async def main() -> None:
     # @block-end baseline
 
     # @block-start filter
-    # Assumes the notebook's earlier cells defined: client, COLLECTION, query_vector,
-    # SHOPPER_LOCATION, EXACT, CANDIDATE_LIMIT, TOP_K, products, and show_hits().
+    from qdrant_client import models
+
+    # Inputs: client (an AsyncQdrantClient) and query_vector (the embedded query).
+    COLLECTION = "wands_pickup"
+    SHOPPER_LOCATION = models.GeoPoint(lat=52.2297, lon=21.0122)
     MAX_DISTANCE_M = 15_000.0
+    TOP_K = 5
+    EXACT = models.SearchParams(exact=True)
+    CANDIDATE_LIMIT = (await client.count(COLLECTION)).count
+
 
     def make_eligibility_filter(origin: models.GeoPoint) -> models.Filter:
         return models.Filter(
@@ -314,6 +321,7 @@ async def main() -> None:
             ]
         )
 
+
     eligibility_filter = make_eligibility_filter(SHOPPER_LOCATION)
     filtered = (
         await client.query_points(
@@ -325,9 +333,12 @@ async def main() -> None:
             with_payload=True,
         )
     ).points
-    print(show_hits(filtered[:TOP_K]))
-    print(f"Eligible candidates: {len(filtered)} / {len(products)}")
+    for point in filtered[:TOP_K]:
+        print(f"{point.score:.3f}  {(point.payload or {})['product_name']}")
+    print(f"Eligible candidates: {len(filtered)} of {CANDIDATE_LIMIT}")
+    # @hide-start
     assert all(isinstance(point.id, int) and point.id % 37 != 0 for point in filtered)
+    # @hide-end
     # @block-end filter
 
     # @block-start returns
@@ -400,9 +411,34 @@ async def main() -> None:
     # @block-end proximity
 
     # @block-start combined
-    # Assumes the earlier cells defined: client, COLLECTION, query_vector, EXACT,
-    # make_eligibility_filter(), make_proximity(), returns_condition, the weight
-    # constants, TOP_K, and show_hits().
+    from qdrant_client import models
+
+    # Inputs: client and query_vector, plus COLLECTION, SHOPPER_LOCATION, TOP_K, EXACT,
+    # CANDIDATE_LIMIT, and make_eligibility_filter() from the Step 1 snippet.
+    RETURNS_WEIGHT = 0.08
+    GEO_WEIGHT = 0.15
+    DISTANCE_SCALE_M = 5_000.0
+
+    returns_condition = models.FieldCondition(
+        key="free_returns", match=models.MatchValue(value=True)
+    )
+
+
+    def make_proximity(origin: models.GeoPoint) -> models.GaussDecayExpression:
+        return models.GaussDecayExpression(
+            gauss_decay=models.DecayParamsExpression(
+                x=models.GeoDistance(
+                    geo_distance=models.GeoDistanceParams(
+                        origin=origin, to="pickup_location"
+                    )
+                ),
+                target=0.0,
+                scale=DISTANCE_SCALE_M,
+                midpoint=0.5,
+            )
+        )
+
+
     async def rank_products(
         origin: models.GeoPoint = SHOPPER_LOCATION,
         returns_weight: float = RETURNS_WEIGHT,
@@ -434,8 +470,10 @@ async def main() -> None:
         )
         return response.points
 
+
     combined = await rank_products()
-    print(show_hits(combined))
+    for point in combined:
+        print(f"{point.score:.3f}  {(point.payload or {})['product_name']}")
     # @block-end combined
 
     # @block-start explanation
@@ -535,21 +573,16 @@ async def main() -> None:
     # @block-end overweight
 
     # @block-start candidate-budget
-    # Assumes rank_products(), CANDIDATE_LIMIT, name_of(), and pandas as pd from earlier cells.
+    # Inputs: rank_products() from the Step 2 snippet and CANDIDATE_LIMIT from Step 1.
+    def title(point: models.ScoredPoint) -> str:
+        return str((point.payload or {})["product_name"])
+
+
     narrow = await rank_products(candidate_limit=3, limit=3)
     wide = await rank_products(candidate_limit=CANDIDATE_LIMIT, limit=3)
-    print(
-        pd.DataFrame(
-            {
-                "rank": [1, 2, 3],
-                "prefetch limit 3": [name_of(p) for p in narrow],
-                f"prefetch limit {CANDIDATE_LIMIT}": [name_of(p) for p in wide],
-            }
-        )
-    )
-    omitted = [
-        name_of(p) for p in wide if p.id not in {candidate.id for candidate in narrow}
-    ]
+    for rank, (small, large) in enumerate(zip(narrow, wide, strict=True), start=1):
+        print(f"{rank}. prefetch 3: {title(small)} | prefetch {CANDIDATE_LIMIT}: {title(large)}")
+    omitted = [title(p) for p in wide if p.id not in {candidate.id for candidate in narrow}]
     print("Promoted products the narrow retrieval missed:", omitted)
     if not omitted:
         print("Both candidate budgets returned the same top results for this request.")
@@ -692,7 +725,11 @@ async def main() -> None:
     # @hide-end
 
     # @block-start amazon-index
-    # Assumes the notebook loaded the Amazon slice: client, amazon_vectors, and amazon_payloads.
+    # Inputs: client, amazon_vectors (a NumPy array of 384-dimensional vectors), and
+    # amazon_payloads (one dict per vector).
+    import asyncio
+    from qdrant_client import models
+
     AMAZON_COLLECTION = "amazon_pickup"
     if await client.collection_exists(AMAZON_COLLECTION):
         await client.delete_collection(AMAZON_COLLECTION)
@@ -801,11 +838,16 @@ async def main() -> None:
     # @block-end amazon-filter
 
     # @block-start amazon-boost
-    # Assumes the earlier cells defined: client, AMAZON_COLLECTION, amazon_query_vector,
-    # amazon_filter, make_proximity(), distance_m(), SHOPPER_LOCATION, DISTANCE_SCALE_M, and TOP_K.
+    import pandas as pd
+    from qdrant_client import models
+
+    # Inputs: client, amazon_query_vector (the embedded query), and SHOPPER_LOCATION,
+    # make_eligibility_filter(), and make_proximity() from the Step 1 and 2 snippets.
+    AMAZON_COLLECTION = "amazon_pickup"
     AMAZON_POP_WEIGHT = 0.10
     AMAZON_GEO_WEIGHT = 0.05
     AMAZON_CANDIDATES = 500
+    amazon_filter = make_eligibility_filter(SHOPPER_LOCATION)
     amazon_proximity = make_proximity(SHOPPER_LOCATION)
 
     plain = (
@@ -841,20 +883,21 @@ async def main() -> None:
     rows = []
     for point in boosted:
         payload = point.payload or {}
-        distance = distance_m(SHOPPER_LOCATION, payload["pickup_location"])
         pop_bonus = AMAZON_POP_WEIGHT * payload["pop_norm"]
-        geo_bonus = AMAZON_GEO_WEIGHT * math.exp(
+        proximity_bonus = point.score - similarity[point.id] - pop_bonus
+        # @hide-start
+        distance = distance_m(SHOPPER_LOCATION, payload["pickup_location"])
+        expected = AMAZON_GEO_WEIGHT * math.exp(
             math.log(0.5) * (distance / DISTANCE_SCALE_M) ** 2
         )
-        assert math.isclose(
-            similarity[point.id] + pop_bonus + geo_bonus, point.score, abs_tol=2e-5
-        )
+        assert math.isclose(proximity_bonus, expected, abs_tol=2e-5)
+        # @hide-end
         rows.append(
             {
                 "title": str(payload["title"])[:55],
                 "similarity": similarity[point.id],
                 "popularity_bonus": pop_bonus,
-                "proximity_bonus": geo_bonus,
+                "proximity_bonus": proximity_bonus,
                 "final_score": point.score,
                 "rank_before": plain_rank[point.id],
             }
