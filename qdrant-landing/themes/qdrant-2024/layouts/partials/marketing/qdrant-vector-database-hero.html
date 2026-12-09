@@ -4,12 +4,7 @@
       <div class="row">
         <div class="col-12">
           <h3 class="qdrant-vector-database-hero__title">{{ .Params.title }}</h3>
-          <div class="qdrant-vector-database-hero__description">
-            <p>{{ .Params.description }}</p>
-            {{ with .Params.learnLink }}
-              <a href="{{ .url }}" class="link link_white link_md">{{ .text }}</a>
-            {{ end }}
-          </div>
+          <div class="qdrant-vector-database-hero__description">{{ .Params.description }}</div>
           <div class="qdrant-vector-database-hero__buttons">
             <a href="{{ .Params.startFree.url }}" class="button button_contained button_lg">
               {{ .Params.startFree.text }}

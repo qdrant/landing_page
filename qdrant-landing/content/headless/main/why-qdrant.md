@@ -18,7 +18,9 @@ featureCards:
     size: large
   - id: hybrid-search
     title: Native Hybrid Search (Dense + Sparse)
-    description: Blend keyword and vector search in one query – use dense or sparse vectors. Supports BM25, SPLADE++, and miniCOIL.
+    description: >-
+      Blend keyword and vector search in one query – use dense or sparse vectors. Supports BM25, SPLADE++, and miniCOIL.
+      <a href="/articles/what-is-a-vector-database/" class="link link_md">What is a vector database?</a>
     image:
       src: /img/home/native-hybrid-search.png
       alt: Native hybrid search illustration

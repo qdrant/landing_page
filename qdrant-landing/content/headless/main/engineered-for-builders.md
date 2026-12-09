@@ -1,9 +1,6 @@
 ---
 title: Engineered for Builders
 subtitle: Intuitive APIs and built-in tools — crafted for developers who demand more.
-learnLink:
-  text: What is a vector database?
-  url: /articles/what-is-a-vector-database/
 illustration:
   src: /img/home/web-ui.png
   alt: Engineered for Builders

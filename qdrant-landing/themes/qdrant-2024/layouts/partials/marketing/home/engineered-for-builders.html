@@ -6,9 +6,6 @@
       <div class="engineered-for-builders__header">
         <h2 class="engineered-for-builders__title">{{ .Params.title }}</h2>
         <p class="engineered-for-builders__subtitle">{{ .Params.subtitle }}</p>
-        {{ with .Params.learnLink }}
-          <a href="{{ .url }}" class="link link_white link_md">{{ .text }}</a>
-        {{ end }}
       </div>
       {{ with .Params.illustration }}
         <div class="engineered-for-builders__illustration">

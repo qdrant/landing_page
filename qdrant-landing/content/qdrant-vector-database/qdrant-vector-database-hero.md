@@ -7,9 +7,6 @@ startFree:
 contactUs:
   text: Talk to Sales
   url: /contact-us/
-learnLink:
-  text: What is a vector database?
-  url: /articles/what-is-a-vector-database/
 image:
   src: /img/qdrant-vector-database-hero.svg
   srcMobile: /img/mobile/qdrant-vector-database-hero.svg
