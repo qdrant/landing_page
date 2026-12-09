@@ -1,7 +1,7 @@
 ---
 title: Guides
-short_description: Guides to designing, evaluating, tuning, and scaling vector search with Qdrant, including e-commerce product ranking.
-description: Qdrant guides for vector search. Choose embeddings, filter results, evaluate relevance, tune hybrid search, scale deployments, and rank e-commerce products.
+short_description: Browse Qdrant vector search guides by project stage or industry.
+description: Qdrant vector search guides for filtering, relevance evaluation, hybrid search tuning, and production scaling. Browse by project stage or industry.
 partition: learn
 learning_kind: guides
 layout: guides
