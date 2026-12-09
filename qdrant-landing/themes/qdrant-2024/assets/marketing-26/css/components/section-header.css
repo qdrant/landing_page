@@ -127,3 +127,8 @@
   inline-size: 9px;
   block-size: 10px;
 }
+
+/* A hyphenated word in the title stays whole (components/section-header.html; the kit, design lead, 2026-12-05). */
+.section-header__whole {
+  white-space: nowrap;
+}

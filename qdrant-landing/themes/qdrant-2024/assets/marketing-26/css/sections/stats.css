@@ -33,7 +33,7 @@
   gap: var(--qd-spacing-8);
 }
 .stats__cell {
-  padding: var(--qd-spacing-32) var(--qd-spacing-24);
+  padding: var(--qd-spacing-32) var(--web-rail-gap);
 }
 .stats__cell-link:hover {
   opacity: 0.8;

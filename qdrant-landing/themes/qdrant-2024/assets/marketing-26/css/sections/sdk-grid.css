@@ -31,7 +31,7 @@
   grid-template-rows: subgrid;
   row-gap: 20px;
   min-inline-size: 0;
-  padding: var(--qd-spacing-32) var(--qd-spacing-24);
+  padding: var(--qd-spacing-32) var(--web-rail-gap);
 }
 /* The name after its language's marks, each on a 32px bordered tile, 8px apart and 12px from the name (the kit). */
 .sdk-grid__name {

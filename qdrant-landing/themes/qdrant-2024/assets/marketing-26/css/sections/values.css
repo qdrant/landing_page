@@ -37,7 +37,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--qd-spacing-40);
-  padding: var(--qd-spacing-32) var(--qd-spacing-24);
+  padding: var(--qd-spacing-32) var(--web-rail-gap);
 
   @media (width >= 1024px) {
     gap: var(--qd-spacing-64);

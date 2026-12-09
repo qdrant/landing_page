@@ -9,7 +9,7 @@
   Params:
     id          string  required
     area        number  optional, the area in px² every logo gets (with max); without it, 28px tall
-    max         number  optional, the tallest it gets, in px (14px is the least)
+    max         number  optional, the tallest it gets, in px (16px is the least, the logo rule's floor, 2026-12-05)
     decorative  bool    optional: the company's name is set right beside it, so a screen reader hears it once
     class       string  optional, extra classes (a max width, a color)
 
@@ -25,7 +25,7 @@
   {{- if $.area }}
     {{- $ratio := div .width .height -}}
     {{- $px := math.Round (math.Sqrt (div (float $.area) $ratio)) -}}
-    {{- $height = printf "%dpx" (int (math.Min (float ($.max | default 40)) (math.Max 14 $px))) -}}
+    {{- $height = printf "%dpx" (int (math.Min (float ($.max | default 40)) (math.Max 16 $px))) -}}
   {{- end -}}
   {{- $style := printf "--brand-logo: url(%s); --brand-logo-ratio: %v / %v; --brand-logo-height: %s" $file.RelPermalink .width .height $height -}}
 <span class="brand-logo{{ with $.class }} {{ . }}{{ end }}"{{ if $.decorative }} aria-hidden="true"{{ else }} role="img" aria-label="{{ .name }}"{{ end }} style="{{ $style | safeCSS }}"></span>

@@ -1,6 +1,6 @@
 /* A HubSpot form (js/hubspot-form.js) in the design system's look. HubSpot renders its own markup into the
-   element, without its default stylesheet. The inline look (the footer's newsletter) is here: the kit's Input
-   and primary Button (design-system/components/ui/input.tsx, button.tsx) in one wrapping row. The site-form look
+   element, without its default stylesheet. The inline look (the newsletter sign-ups) is here: the kit's Input
+   and secondary Button (design-system/components/ui/input.tsx, button.tsx) in one wrapping row. The site-form look
    (a signup form's) shares the site form's rules in site-form.css. */
 .hubspot-form[data-look="inline"] {
   font-size: var(--qd-font-size-14);
@@ -58,29 +58,32 @@
       color: var(--web-link);
     }
   }
-  /* The button takes the field's height, 40px on the website (the kit's newsletter and footer, 2026-12-05). */
+  /* The button takes the field's height, 40px on the website (the kit's newsletter and footer, 2026-12-05). It's
+     the secondary button, never the primary: the primary is kept for the page's main action (the kit, design lead,
+     2026-12-05; components/button.css's secondary). */
   & .hs-submit .hs-button {
     block-size: var(--qd-ui-input-height);
     padding-inline: var(--qd-ui-button-padding-x);
     border: 0;
     border-radius: var(--qd-ui-button-radius);
-    background-color: var(--qd-ui-button-web-fill);
+    background-color: var(--qd-ui-button-secondary-fill);
     box-shadow: var(--qd-ui-button-raised);
-    color: var(--qd-ui-button-text-color);
-    font-family: var(--qd-ui-button-font);
+    color: var(--secondary-foreground);
     font-size: var(--qd-ui-button-font-size);
-    font-weight: var(--qd-ui-button-weight);
+    font-weight: var(--qd-ui-button-font-weight);
+    letter-spacing: var(--qd-ui-button-tracking);
     cursor: pointer;
     transition: background-color var(--qd-ui-button-duration) var(--qd-ui-button-ease);
 
     &:hover {
-      background-color: var(--qd-ui-button-web-fill-hover);
+      background-color: color-mix(in oklch, var(--qd-ui-button-secondary-fill), var(--foreground) 5%);
     }
     &:focus-visible {
       outline: none;
       box-shadow:
         0 0 0 var(--qd-ui-button-focus-offset) var(--background),
-        0 0 0 calc(var(--qd-ui-button-focus-offset) + var(--qd-ui-focus-width)) var(--qd-ui-button-web-focus-ring);
+        0 0 0 calc(var(--qd-ui-button-focus-offset) + var(--qd-ui-focus-width)) var(--qd-ui-focus-color),
+        var(--qd-ui-button-raised);
     }
   }
 }

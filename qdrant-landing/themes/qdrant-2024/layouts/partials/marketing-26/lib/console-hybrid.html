@@ -8,7 +8,7 @@
 
   Still, as the kit's screen goes elsewhere on them and this port has no other screen: the side menu
   (lib/console-sidebar.html), Actions (no menu in the kit either), Create (the kit opens Create a Cluster on Hybrid
-  Cloud), the tabs other than Overview, and a cluster's row, card and Open Cluster UI. They're drawn as the kit draws
+  Cloud), the tabs other than Overview, and a cluster's row and card. They're drawn as the kit draws
   them, with aria-disabled; the tabs are plain buttons, as in the Metrics screen, with Overview the current one.
 
   Params:
@@ -27,7 +27,7 @@
     <div class="console-app__environment-header">
       <p class="console-app__heading">{{ $env.name }}</p>
       {{ partial "marketing-26/lib/console-status.html" (dict "label" $env.status) }}
-      {{ partial "marketing-26/components/button.html" (dict "label" "Actions" "icon" "chevron-down" "iconEnd" true "class" "console-app__push" "attrs" $inert) }}
+      {{ partial "marketing-26/components/button.html" (dict "label" "Actions" "size" "sm" "icon" "chevron-down" "iconEnd" true "class" "console-app__push" "attrs" $inert) }}
     </div>
 
     <div class="console-app__tabs console-app__tabs--tight" role="group" aria-label="Environment">
@@ -90,7 +90,7 @@
 
     <div class="console-app__settings-row">
       <p class="console-app__settings-title">Settings</p>
-      {{ partial "marketing-26/components/button.html" (dict "label" "Create" "icon" "plus" "iconEnd" true "attrs" $inert) }}
+      {{ partial "marketing-26/components/button.html" (dict "label" "Create" "size" "sm" "icon" "plus" "iconEnd" true "attrs" $inert) }}
     </div>
 
     {{ partial "marketing-26/lib/console-clusters.html" (dict "id" $id "clusters" $clusters) }}

@@ -3,10 +3,12 @@
   2026-12-04). When the group holds a brand action (lib/brand-rank.html), the highest ranked one is primary and every
   other primary steps down to secondary; a button set to another look (ghost, outline) keeps it. Without a brand
   action, the buttons keep the variants they were given. Each comes back marked `decided`, so components/button.html
-  doesn't apply the brand rule again.
+  doesn't apply the brand rule again. The primary always comes first, on the left, and on top when the buttons stack
+  on phones, whichever order the page gave them in (design lead, 2026-12-05). The kit's navbar keeps its own order,
+  but ours doesn't use this partial.
 
   Params: slice of button maps { label, href, variant?, ... }
-  Returns: the same slice, each with its variant set and decided: true
+  Returns: the same buttons, primaries first, each with its variant set and decided: true
 */ -}}
 {{- $lead := 0 -}}
 {{- $leadIndex := -1 -}}
@@ -23,4 +25,7 @@
   {{- end }}
   {{- $out = $out | append (merge $b (dict "variant" $variant "decided" true)) }}
 {{- end -}}
-{{- return $out -}}
+{{- $ordered := slice -}}
+{{- range $out }}{{ if eq .variant "primary" }}{{ $ordered = $ordered | append . }}{{ end }}{{ end -}}
+{{- range $out }}{{ if ne .variant "primary" }}{{ $ordered = $ordered | append . }}{{ end }}{{ end -}}
+{{- return $ordered -}}

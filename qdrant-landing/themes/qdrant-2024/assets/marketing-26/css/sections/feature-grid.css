@@ -43,8 +43,10 @@
     padding: var(--qd-spacing-24);
     border-radius: var(--radius-xl);
   }
+  /* A cell's text starts at the container's edge: the grid reaches the rails, so cells are padded by the rails' gap
+     (the kit, design lead, 2026-12-05; the same in every section with cells). */
   [data-appearance="cells"] > & {
-    padding: var(--qd-spacing-32) var(--qd-spacing-24);
+    padding: var(--qd-spacing-32) var(--web-rail-gap);
   }
   &[data-wide] {
     grid-column: 1 / -1;

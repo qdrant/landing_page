@@ -69,7 +69,7 @@
   & > .button {
     align-self: start;
   }
-  padding: var(--qd-spacing-40) var(--qd-spacing-24);
+  padding: var(--qd-spacing-40) var(--web-rail-gap);
 
   /* The highlighted tier: an indigo mark on its top edge. */
   &[data-highlight]::before {

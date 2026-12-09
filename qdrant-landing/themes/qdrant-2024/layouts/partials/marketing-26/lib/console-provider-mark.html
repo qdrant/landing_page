@@ -1,13 +1,10 @@
 {{- /*
-  console-provider-mark: where a cluster runs, as the kit's ProviderMark (product/console/clusters.tsx): the
-  Kubernetes mark for Hybrid Cloud (K8sMark, product/lib/parts.tsx), the provider's logo otherwise, both 20px.
-  Decorative: the region or the label beside it names the place.
+  console-provider-mark: where a cluster runs, as the kit's ProviderMark (product/console/clusters.tsx): K3s's logo
+  for Hybrid Cloud (K3sLogo, product/lib/cloud-logo.tsx, the CNCF's icon unchanged; design lead, 2026-12-03), the
+  provider's logo otherwise, both 20px. Decorative: the region or the label beside it names the place.
 
   Params:
     provider  string  required: "aws", "google-cloud", "azure", or "hybrid"
 */ -}}
-{{- if eq .provider "hybrid" -}}
-<span class="console-app__k8s console-app__k8s--mark" aria-hidden="true">{{ partial "marketing-26/icon.html" (dict "name" "ship-wheel" "size" 14) }}</span>
-{{- else -}}
-{{ partial "marketing-26/lib/console-logo.html" (dict "provider" .provider "class" "console-app__logo--mark") }}
-{{- end -}}
+{{ partial "marketing-26/lib/console-logo.html" (dict "provider" (cond (eq .provider "hybrid") "k3s" .provider) "class" "console-app__logo--mark") }}
+{{- /* */ -}}

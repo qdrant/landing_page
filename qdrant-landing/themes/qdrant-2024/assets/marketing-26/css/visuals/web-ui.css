@@ -384,10 +384,17 @@
   white-space: pre-wrap;
   word-break: break-all;
 }
-/* JSON in the products' colors: keys in the text color (cyan until the kit dropped it from the palette), strings in
-   orange, at 300 on dark and 700 on light. */
+/* JSON in the Web UI's colors, as its payload shows them (product/lib/json.tsx, design lead, 2026-12-03): keys in
+   red, strings in blue, braces and brackets in yellow (the palette's orange), at 400 on dark and 700 on light, so
+   every color passes AA on the panel. */
+.web-ui__json-key {
+  color: var(--qd-color-red-400);
+}
 .web-ui__json-string {
-  color: var(--qd-color-orange-300);
+  color: var(--qd-color-blue-400);
+}
+.web-ui__json-bracket {
+  color: var(--qd-color-orange-400);
 }
 .web-ui__separator {
   flex-shrink: 0;
@@ -516,7 +523,13 @@
   & .web-ui__tab[aria-current="true"] {
     color: var(--qd-color-indigo-700);
   }
+  & .web-ui__json-key {
+    color: var(--qd-color-red-700);
+  }
   & .web-ui__json-string {
+    color: var(--qd-color-blue-700);
+  }
+  & .web-ui__json-bracket {
     color: var(--qd-color-orange-700);
   }
 }

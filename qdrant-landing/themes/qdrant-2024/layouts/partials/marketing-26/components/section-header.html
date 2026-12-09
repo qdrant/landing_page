@@ -42,7 +42,10 @@
 {{- with .kicker }}
   {{- $kicker = printf `<p class="kicker section-header__kicker"><span class="section-header__kicker-mark">%s</span>%s</p>` (partial "marketing-26/lib/cube.html" .) (htmlEscape .) -}}
 {{- end -}}
-{{- $title := printf `<%s class="%s section-header__title"%s>%s</%s>` $level $titleClass (cond (isset . "id") (printf ` id="%s"` .id) "") (htmlEscape .title) $level -}}
+{{- /* A hyphenated word never breaks at its hyphen (the kit, design lead, 2026-12-05): "High-" alone at a line's end
+       reads as a broken word, so "High-Performance" wraps as one word. */ -}}
+{{- $titleText := replaceRE `(\S+-\S+)` `<span class="section-header__whole">$1</span>` (htmlEscape .title) -}}
+{{- $title := printf `<%s class="%s section-header__title"%s>%s</%s>` $level $titleClass (cond (isset . "id") (printf ` id="%s"` .id) "") $titleText $level -}}
 {{- $description := "" -}}
 {{- with .description }}{{ $description = printf `<p class="text-lead section-header__description">%s</p>` (partial "marketing-26/lib/inline.html" .) }}{{ end -}}
 {{- $actions := "" -}}

@@ -27,7 +27,7 @@
   display: flex;
   align-items: center;
   gap: var(--qd-spacing-12);
-  padding: var(--qd-spacing-16) var(--qd-spacing-24);
+  padding: var(--qd-spacing-16) var(--web-rail-gap);
   color: var(--foreground);
   font-size: var(--qd-font-size-14);
   line-height: 1.25rem; /* the kit's text-sm sets it */

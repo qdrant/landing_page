@@ -1,7 +1,8 @@
 {{- /*
   avatar: a person's picture in a circle, over their initials (the design system's Avatar,
   design-system/components/ui/avatar.tsx). The initials show while the picture loads and if it fails.
-  Decorative: the name is always written beside it.
+  Decorative: the name is always written beside it. Never loading="lazy": the photos load at once, as the kit's
+  Avatar does since 2026-12-05.
 
   Params:
     name   string  required, for the initials
@@ -17,7 +18,7 @@
 <span class="avatar" data-size="{{ $size }}" aria-hidden="true">
   <span class="avatar__fallback">{{ $initials }}</span>
   {{- with .src }}
-  <img class="avatar__image" src="{{ . }}" alt="" width="{{ $px }}" height="{{ $px }}" loading="lazy" decoding="async" onerror="this.remove()">
+  <img class="avatar__image" src="{{ . }}" alt="" width="{{ $px }}" height="{{ $px }}" decoding="async" onerror="this.remove()">
   {{- end }}
 </span>
 {{- /* */ -}}

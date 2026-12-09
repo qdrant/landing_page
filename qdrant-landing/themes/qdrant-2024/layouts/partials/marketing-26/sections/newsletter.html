@@ -30,7 +30,8 @@
 
 {{- $text := printf `<div class="newsletter__text"><h2 class="heading-card newsletter__title" id="%s-title">%s</h2>%s</div>`
       $base (htmlEscape .title) (cond (isset . "description") (printf `<p class="text-body newsletter__description">%s</p>` (htmlEscape .description)) "") -}}
-{{- $button := partial "marketing-26/components/button.html" (dict "label" (.submit | default "Subscribe") "type" "submit") -}}
+{{- /* Subscribe is the secondary button, never the primary (the kit, design lead, 2026-12-05). */ -}}
+{{- $button := partial "marketing-26/components/button.html" (dict "label" (.submit | default "Subscribe") "type" "submit" "variant" "secondary" "decided" true) -}}
 {{- $form := "" -}}
 {{- with .hubspot }}
   {{- $form = printf `<div class="newsletter__form">%s</div>` (partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $base) "region" .region "portalId" .portalId "formId" .formId "submit" ($.submit | default "Subscribe"))) -}}

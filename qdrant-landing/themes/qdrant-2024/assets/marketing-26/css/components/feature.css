@@ -41,10 +41,10 @@
 }
 
 /* A text link with a chevron that turns into an arrow on hover (web.css animates .web-arrow-link). */
+/* Inline, so the chevron follows the last word like a letter: a link that wraps takes it to its second line with
+   that word (components/arrow-link.html; the kit, design lead, 2026-12-05). */
 .arrow-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--qd-spacing-4);
+  display: inline;
   font-size: var(--arrow-link-size, var(--qd-font-size-16));
   line-height: var(--arrow-link-leading, var(--qd-line-height-150));
   font-weight: var(--qd-font-weight-medium);
@@ -56,10 +56,15 @@
     --arrow-link-leading: 1.25rem;
   }
 }
+.arrow-link__last {
+  white-space: nowrap;
+}
 .arrow-link__icon {
+  display: inline-block;
   inline-size: 1em;
   block-size: 1em;
-  flex-shrink: 0;
+  margin-inline-start: var(--qd-spacing-4);
+  vertical-align: -0.15em;
   overflow: visible;
 }
 

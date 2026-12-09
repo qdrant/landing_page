@@ -275,11 +275,13 @@
     color: var(--muted-foreground);
   }
 }
+/* No control in a product is taller than 32px (the kit's product/app.tsx, design lead, 2026-12-03): fields and
+   selects 32px instead of the design system's 36px, and buttons in the sm sizes. */
 .console-app__input,
 .console-app__select-trigger,
 .console-app__input-group {
   inline-size: 100%;
-  block-size: 36px;
+  block-size: 32px;
   border: 1px solid var(--qd-ui-input-border);
   border-radius: var(--radius-md);
   background: var(--qd-ui-input-bg);
@@ -517,16 +519,11 @@
   flex-wrap: wrap;
   gap: var(--qd-spacing-8);
 }
-.console-app__k8s {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
+/* K3s's logo in the Hybrid Cloud environment's select: 16px (the kit's K3sLogo, size-4). */
+.console-app__logo--select {
   inline-size: 16px;
   block-size: 16px;
-  border-radius: var(--radius-sm);
-  background: var(--qd-color-orange-400);
-  color: var(--qd-color-neutral-950);
+  object-fit: contain;
 }
 
 /* The switch: 28 by 16.6, the track in the primary color when on. */
@@ -756,8 +753,8 @@
     font-weight: var(--qd-font-weight-semibold);
   }
 }
-/* The health badge: the kit's StatusBadge, the text in teal and a teal dot. On dark the outline badge's fill (the
-   input's 30%) wins over its teal tint, on light its teal-50 wins: drawn as the kit shows them. */
+/* The health badge: the kit's StatusBadge, the text in teal and a teal dot, on a subtle tint of its own color: 16% on
+   dark, the 50 step on light (design lead, 2026-12-03). */
 .console-app__status,
 .console-app__label-badge {
   display: inline-flex;
@@ -773,7 +770,7 @@
   white-space: nowrap;
 }
 .console-app__status {
-  background: color-mix(in oklab, var(--input) 30%, transparent);
+  background: color-mix(in oklab, var(--qd-color-teal-500) 16%, transparent);
   color: var(--qd-color-teal-400);
 }
 .console-app__status-dot {
@@ -884,7 +881,7 @@
   display: flex;
   align-items: center;
   gap: var(--qd-spacing-12);
-  block-size: 36px;
+  block-size: 32px;
   padding-inline: var(--qd-spacing-12);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -1156,23 +1153,20 @@
   font-weight: var(--qd-font-weight-semibold);
   line-height: 1.75rem;
 }
-/* An unknown status: gray. On dark the outline badge's fill wins over its muted fill, as for success; on light the
-   muted fill shows (the kit, drawn as it shows them). */
+/* An unknown status: gray, on the muted fill. */
 .console-app__status[data-tone="neutral"] {
+  background: var(--muted);
   color: var(--muted-foreground);
 
   & > .console-app__status-dot {
     background: var(--muted-foreground);
   }
 }
-/* The Kubernetes mark and a provider's logo beside a cluster: 20px. */
-.console-app__k8s--mark {
-  inline-size: 20px;
-  block-size: 20px;
-}
+/* A provider's logo, or K3s's for Hybrid Cloud, beside a cluster: 20px. */
 .console-app__logo--mark {
   inline-size: 20px;
   block-size: 20px;
+  object-fit: contain;
 }
 
 /* A cluster list (product/console/clusters.tsx, ClusterBrowser): search, filters and the view switch over the
@@ -1209,7 +1203,8 @@
 .console-app__select--filter {
   inline-size: 10rem;
 }
-/* The design system's outline toggle group: two 36px buttons 8px apart, the pressed one in indigo on the tint. */
+/* The design system's outline toggle group: two 32px buttons 8px apart (h-8, no control over 32px), the pressed one
+   in indigo on the tint. */
 .console-app__view {
   display: flex;
   align-items: center;
@@ -1219,8 +1214,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  block-size: 36px;
-  min-inline-size: 36px;
+  block-size: 32px;
+  min-inline-size: 32px;
   padding-inline: var(--qd-spacing-8);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -1291,19 +1286,9 @@
   line-height: 1.5rem;
 }
 .console-app__cluster-cell-meta {
-  display: flex;
-  align-items: center;
-  gap: var(--qd-spacing-8);
   color: var(--muted-foreground);
   font-size: var(--qd-font-size-12);
   line-height: 1rem;
-}
-.console-app__open-ui {
-  display: flex;
-  align-items: center;
-  gap: var(--qd-spacing-4);
-  color: var(--console-accent-text);
-  cursor: default;
 }
 .console-app__provider-cell {
   display: flex;
@@ -1478,15 +1463,16 @@
 [data-theme="light"] .console-app__hybrid-icon {
   color: var(--qd-color-blue-600);
 }
-[data-theme="light"] .console-app__k8s {
-  background: var(--qd-color-orange-500);
-}
 [data-theme="light"] .console-app__status {
   background: var(--qd-color-teal-50);
   color: var(--qd-color-teal-800);
 }
 [data-theme="light"] .console-app__status-dot {
   background: var(--qd-color-teal-600);
+}
+[data-theme="light"] .console-app__status[data-tone="neutral"] {
+  background: var(--muted);
+  color: var(--muted-foreground);
 }
 [data-theme="light"] .console-app__tab::after {
   background: var(--qd-color-indigo-600);
@@ -1498,10 +1484,6 @@
   --console-area: 12%;
 }
 
-[data-theme="light"] .console-app__status[data-tone="neutral"] {
-  background: var(--muted);
-  color: var(--muted-foreground);
-}
 [data-theme="light"] .console-app__no {
   color: var(--qd-color-red-700);
 }
