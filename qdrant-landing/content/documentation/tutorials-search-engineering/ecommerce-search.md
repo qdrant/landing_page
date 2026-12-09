@@ -55,7 +55,7 @@ immersive_nav:
 
 {{< island
     path="content/documentation/headless/ecommerce-search/hero-map"
-    width="100%" ratio="580 / 817"
+    width="100%" ratio="580 / 620"
 >}}
 ![A schematic map of Amsterdam with a shopper pin, a 15-kilometer pickup radius, and simulated pickup offers sized by score. Three steps show a plain similarity search, the geo filter that keeps only nearby in-stock offers, and the score boost that moves nearer offers up the top five.](/articles_data/ecommerce-search/hero-map.png)
 {{< /island >}}
