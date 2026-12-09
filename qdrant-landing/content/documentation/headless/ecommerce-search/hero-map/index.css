@@ -3,13 +3,12 @@
 
 .ecg { display: block; text-align: left; }
 .ecg .ecg-frame { border: 1px solid var(--im-line); border-radius: 12px; background: color-mix(in srgb, var(--im-bg) 82%, transparent); backdrop-filter: blur(6px); color: var(--im-fg); overflow: hidden; }
-.ecg .ecg-head { display: grid; gap: 12px; padding: 16px 16px 12px; }
+.ecg .ecg-head { display: grid; padding: 12px 16px; border-top: 1px solid var(--im-line); }
 .ecg .ecg-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--im-line-2); border-radius: 8px; background: var(--im-surface-2); width: fit-content; }
 .ecg .ecg-tab { padding: 10px 14px; border: 0; border-radius: 6px; background: transparent; color: var(--im-muted); font: 500 14px/1 var(--im-font); white-space: pre; cursor: pointer; }
 .ecg .ecg-tab:hover { color: var(--im-fg); }
 .ecg .ecg-tab[aria-pressed='true'] { background: var(--im-surface-4); color: var(--im-fg); }
 .ecg .ecg-tab:focus-visible, .ecg .ecg-svg:focus-visible { outline: 2px solid var(--im-violet); outline-offset: 2px; }
-.ecg .ecg-caption { margin: 0; min-height: 3em; font-size: 14px; line-height: 1.5; color: var(--im-muted); }
 
 .ecg .ecg-map { position: relative; border-block: 1px solid var(--im-line); }
 .ecg .ecg-svg { display: block; width: 100%; touch-action: none; cursor: crosshair; }

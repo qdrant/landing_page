@@ -36,12 +36,6 @@ const STEPS = [
   ['filter', '2  Filter'],
   ['boost', '3  Boost'],
 ];
-const CAPTIONS = {
-  search: 'Search ranks by similarity alone. The best match can be anywhere, even on the other side of the coast road.',
-  filter: 'The filter keeps in-stock offers within 15 km of the shopper. Everything else disappears, however similar.',
-  boost: 'The boost adds a free-returns bonus and a proximity bonus, so nearer offers move up. Nothing is removed.',
-};
-
 const decay = (km) => Math.exp(Math.log(0.5) * (km / 5) ** 2);
 
 function html(tag, props = {}, ...children) {
@@ -165,10 +159,9 @@ export async function mount(node) {
     tabs.append(b);
     return b;
   });
-  const caption = html('p', { class: 'ecg-caption' });
   const mapBox = html('div', { class: 'ecg-map' });
   const list = html('ol', { class: 'ecg-list' });
-  frame.append(html('div', { class: 'ecg-head' }, tabs, caption), mapBox, list);
+  frame.append(mapBox, html('div', { class: 'ecg-head' }, tabs), list);
 
   const svg = el('svg', { class: 'ecg-svg', role: 'application', tabindex: '0', 'aria-label': 'Map of Amsterdam and its surroundings with simulated pickup offers. Drag the shopper pin, or use the arrow keys, to move it.' }, null);
   mapBox.append(svg);
@@ -312,7 +305,6 @@ export async function mount(node) {
         )
       )
     );
-    caption.textContent = CAPTIONS[step];
     tabButtons.forEach((b, k) => b.setAttribute('aria-pressed', String(STEPS[k][0] === step)));
     const kept = rows.filter((r) => r.ok).length;
     status.textContent = `${STEPS.find((s) => s[0] === step)[1].trim()}. ${kept} of ${items.length} offers eligible. First result: ${top[0] ? top[0].p.name : 'none'}, ${top[0] ? top[0].d.toFixed(1) : ''} kilometers away.`;
