@@ -4,6 +4,7 @@ short_description: Best practices for e-commerce and marketplace search, from tu
 description: "Search and reranking best practices for e-commerce: rank products with business signals inside Qdrant, decide where a reranker is worth its cost, and measure the effect of each stage on relevance."
 partition: learn
 learning_kind: guides
+guide_group: industry
 cascade:
   partition: learn
   learning_kind: guides

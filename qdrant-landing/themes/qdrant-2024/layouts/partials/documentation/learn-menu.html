@@ -11,8 +11,9 @@
   {{ $exampleLinks = $exampleLinks | append (dict "title" . "url" (printf "/learn/examples/?%s#example-library" (querify "goal" .)) "goal" . "active" false) }}
 {{ end }}
 {{ $guideLinks := slice }}
-{{ range (site.GetPage "/documentation").Sections.ByWeight }}
-  {{ if eq .Params.learning_kind "guides" }}
+{{ range partialCached "documentation/guides/groups.html" . }}
+  {{ $guideLinks = $guideLinks | append (dict "heading" .title) }}
+  {{ range .sections }}
     {{ $pages := slice }}
     {{ range .RegularPages.ByWeight }}
       {{ if not .Params.hideInSidebar }}
@@ -55,7 +56,9 @@
       <div class="docs-menu__links-group-heading"><a href="{{ .url }}" {{ if eq .url $current }}aria-current="page"{{ end }}>Overview</a></div>
     </div>
     {{ range .children }}
-      {{ if .children }}
+      {{ if .heading }}
+        <h4 class="docs-menu__guide-heading">{{ .heading }}</h4>
+      {{ else if .children }}
         <details class="docs-menu__links-group link-group guide-topic{{ if .active }} active{{ end }}" {{ if .active }}open{{ end }}>
           <summary class="docs-menu__links-group-heading"><a href="{{ .url }}" {{ if eq .url $current }}aria-current="page"{{ end }}><span>{{ .title }}</span></a></summary>
           <ul class="docs-menu__links-submenu">
