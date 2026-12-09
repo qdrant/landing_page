@@ -10,7 +10,7 @@ small_preview_image: /blog/agentic-benchmarking/preview/preview.jpg
 date: 2026-12-07T00:00:00Z
 author: Clelia Bertelli
 author_profile: clelia-bertelli
-featured: false
+featured: true
 tags:
   - ai-agents
   - benchmark

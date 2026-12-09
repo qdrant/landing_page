@@ -7,7 +7,7 @@ preview_image: /blog/chroma-cloud-migration/preview/social_preview.jpg
 social_preview_image: /blog/chroma-cloud-migration/preview/social_preview.jpg
 date: 2026-12-08T00:00:00.000Z
 author: Meina Ghafouri
-featured: false
+featured: true
 tags:
   - chroma
   - chroma cloud

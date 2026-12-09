@@ -7,7 +7,7 @@ preview_image: /blog/case-study-moonsift/social_preview.png
 social_preview_image: /blog/case-study-moonsift/social_preview.png
 date: 2026-11-30T00:00:00.000Z
 author: Daniel Azoulai
-featured: false
+featured: true
 tags:
   - Moonsift
   - case study
