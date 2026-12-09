@@ -79,7 +79,7 @@
         {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "ghost" "size" "sm" "class" "navbar__action" "attrs" (dict "data-show-from" "sm" "data-metric-loc" "nav")) }}
       {{- end }}
       {{- with $data.contact }}
-        {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary" "size" "sm" "class" "navbar__action" "attrs" (dict "data-show-from" "md" "data-metric-loc" "nav")) }}
+        {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary" "size" "sm" "class" "navbar__action" "decided" true "attrs" (dict "data-show-from" "md" "data-metric-loc" "nav")) }}
       {{- end }}
       {{- with $data.start }}
         {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "size" "sm" "class" "navbar__action" "attrs" (dict "data-metric-loc" "nav")) }}
@@ -173,7 +173,7 @@
     {{- if or $data.contact $data.login }}
     <div class="navbar__sheet-actions">
       {{- with $data.contact }}
-        {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary" "size" "lg" "class" "navbar__sheet-action" "attrs" (dict "data-metric-loc" "mobile_nav")) }}
+        {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "size" "lg" "class" "navbar__sheet-action" "attrs" (dict "data-metric-loc" "mobile_nav")) }}
       {{- end }}
       {{- with $data.login }}
         {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "ghost" "size" "lg" "class" "navbar__sheet-action" "attrs" (dict "data-metric-loc" "mobile_nav")) }}

@@ -48,7 +48,7 @@
           "layout" (cond (and (eq $layout "stacked") (gt (len $actions) 0)) "action" "stacked")
           "kicker" .kicker "title" .title "description" .description "actions" $actions) }}
     {{- end }}
-    <qd-pricing-calculator class="pricing-calculator__body{{ if eq $layout "aside" }} web-tray{{ end }}">
+    <qd-pricing-calculator class="pricing-calculator__body web-tray">
       <form class="pricing-calculator__form web-plate" novalidate>
         <div class="pricing-calculator__field">
           <label class="site-form__label" for="{{ $base }}-vectors">Number of vectors</label>

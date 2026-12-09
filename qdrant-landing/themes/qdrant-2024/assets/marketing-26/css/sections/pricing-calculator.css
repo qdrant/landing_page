@@ -20,23 +20,21 @@
 
   @media (width >= 1024px) {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--qd-layout-column-gap);
+    gap: var(--web-split-gap);
   }
 }
 
-/* The inputs and the estimate: in a tray, 6px apart, side by side from md (aside); plates 16px apart, side by side
-   from lg (stacked). */
+/* The inputs and the estimate: in one tray, 4px apart (the tray's own padding), side by side from lg (stacked) or md
+   (aside). Both layouts share the tray since the kit's 2026-12-04. */
 .pricing-calculator__body {
   display: grid;
-  gap: var(--web-card-gap);
+  gap: 4px;
+  border-radius: calc(var(--radius-xl) + 4px);
 
   @media (width >= 1024px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   [data-layout="aside"] & {
-    gap: 6px; /* the kit's gap-1.5, the tray's own padding */
-    border-radius: calc(var(--radius-xl) + 6px);
-
     @media (width >= 768px) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

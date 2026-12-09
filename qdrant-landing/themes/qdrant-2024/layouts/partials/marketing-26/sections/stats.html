@@ -4,7 +4,8 @@
 
   Params:
     page    Page    required
-    items   slice   required, maps of { value, label?, company?, logo? (customer logo id, shown instead of the
+    items   slice   required, maps of { value (optional on a card: a customer's card with only
+                    its logo and result, the kit 2026-12-05), label?, company?, logo? (customer logo id, shown instead of the
                     company's name), text?, href? }
     layout  string  optional: "cells" (default, a hairline grid) or "cards" (a customer's result on a plate, with
                     its line; five cards sit three over two)

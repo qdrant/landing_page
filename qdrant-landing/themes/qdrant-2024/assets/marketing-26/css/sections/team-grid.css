@@ -94,6 +94,16 @@
   &[data-shape="square"] > .avatar {
     border-radius: var(--radius-lg);
   }
+  /* A photo in the square slot: round, 78% of the slot, centered. */
+  &[data-shape="square"][data-photo] {
+    display: grid;
+    place-items: center;
+  }
+  &[data-shape="square"][data-photo] > .avatar {
+    inline-size: 78%;
+    block-size: 78%;
+    border-radius: var(--qd-radius-full);
+  }
   &[data-shape="square"] .avatar__fallback {
     font-size: 1.875rem; /* the kit's text-3xl: the scale has no 30px token */
     line-height: 2.25rem; /* text-3xl sets it */

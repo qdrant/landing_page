@@ -33,7 +33,7 @@
     {{- if eq $layout "single" }}
       {{- with index .quotes 0 }}
     <figure class="testimonials__single">
-      <span class="testimonials__mark" aria-hidden="true">“</span>
+      <svg class="testimonials__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19v-6.5L6.5 5H9l-2 7.5h2.5V19Z" /><path d="M14 19v-6.5L17.5 5H20l-2 7.5h2.5V19Z" /></svg>
       <blockquote class="testimonials__quote">{{ .quote }}</blockquote>
       <figcaption class="testimonials__source">
         {{- partial "marketing-26/lib/quote-author.html" (dict "quote" . "size" "lg") }}

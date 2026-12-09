@@ -25,7 +25,7 @@
 <div class="console-app__main">
   <div class="console-app__environment" data-screen="hybrid">
     <div class="console-app__environment-header">
-      <h1 class="console-app__heading">{{ $env.name }}</h1>
+      <p class="console-app__heading">{{ $env.name }}</p>
       {{ partial "marketing-26/lib/console-status.html" (dict "label" $env.status) }}
       {{ partial "marketing-26/components/button.html" (dict "label" "Actions" "icon" "chevron-down" "iconEnd" true "class" "console-app__push" "attrs" $inert) }}
     </div>

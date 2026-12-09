@@ -9,21 +9,25 @@
     description  string  optional
     secondary    map     optional { label, href }
     layout       string  optional: "centered" (default), "panel" (a framed card, heading left and actions right),
-                         or "band" (one slim line between sections)
-
-  Left out from the kit for now: the "command" layout (a proposal).
+                         "band" (one slim line between sections), or "command" (the title as a command at a prompt in
+                         a terminal window, with a blinking caret, web.css .web-caret; approved by the design lead,
+                         2026-12-04, for a closing line that speaks like a console)
 */ -}}
 {{- if not .title }}{{ errorf "marketing-26/cta: title is required (page %s)" .page.File.Path }}{{ end -}}
 {{- if not .primary }}{{ errorf "marketing-26/cta: primary is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $layout := .layout | default "centered" -}}
-{{- if not (in (slice "centered" "panel" "band") $layout) }}{{ errorf "marketing-26/cta: layout %q is not centered, panel, or band" $layout }}{{ end -}}
+{{- if not (in (slice "centered" "panel" "band" "command") $layout) }}{{ errorf "marketing-26/cta: layout %q is not centered, panel, band, or command" $layout }}{{ end -}}
 {{- /* Large buttons in every layout, the band included, as the kit's. */ -}}
 {{- $size := "lg" -}}
-{{- $actions := partial "marketing-26/components/button.html" (dict "label" .primary.label "href" .primary.href "size" $size) -}}
-{{- with .secondary }}{{ $actions = printf "%s%s" $actions (partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary" "size" $size)) }}{{ end -}}
+{{- /* Never two primaries side by side: of the two, the one to sign up, then contact, then log in leads
+       (lib/action-group.html, the kit's ActionGroup). */ -}}
+{{- $buttons := slice (dict "label" .primary.label "href" .primary.href "size" $size) -}}
+{{- with .secondary }}{{ $buttons = $buttons | append (dict "label" .label "href" .href "variant" "secondary" "size" $size) }}{{ end -}}
+{{- $actions := "" -}}
+{{- range partial "marketing-26/lib/action-group.html" $buttons }}{{ $actions = printf "%s%s" $actions (partial "marketing-26/components/button.html" .) }}{{ end -}}
 {{- $titleId := printf "%s-title" (urlize .title) -}}
 
-<section class="cta section web-seam" data-spacing="{{ cond (eq $layout "centered") "default" "compact" }}" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
+<section class="cta section web-seam" data-spacing="{{ cond (in (slice "centered" "command") $layout) "default" "compact" }}" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
   {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner cta__inner">
     {{- if eq $layout "panel" }}
@@ -33,6 +37,20 @@
         {{- with .description }}<p class="text-lead">{{ . }}</p>{{ end }}
       </div>
       <div class="cta__actions">{{ $actions | safeHTML }}</div>
+    </div>
+    {{- else if eq $layout "command" }}
+    <div class="cta__command web-plate">
+      <div class="cta__command-bar">
+        <span class="cta__dots" aria-hidden="true"><span class="web-window-dot"></span><span class="web-window-dot"></span><span class="web-window-dot"></span></span>
+        <span class="cta__command-name">qdrant</span>
+      </div>
+      <div class="cta__command-body">
+        <div class="cta__text">
+          <h2 class="heading-section" id="{{ $titleId }}"><span class="cta__prompt" aria-hidden="true">&gt;</span>{{ .title }}<span class="cta__caret web-caret" aria-hidden="true"></span></h2>
+          {{- with .description }}<p class="text-lead">{{ . }}</p>{{ end }}
+        </div>
+        <div class="cta__actions">{{ $actions | safeHTML }}</div>
+      </div>
     </div>
     {{- else if eq $layout "band" }}
     <div class="cta__band web-cells web-bleed">

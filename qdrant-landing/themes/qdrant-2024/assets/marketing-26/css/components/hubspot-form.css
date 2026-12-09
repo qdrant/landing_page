@@ -58,8 +58,9 @@
       color: var(--web-link);
     }
   }
+  /* The button takes the field's height, 40px on the website (the kit's newsletter and footer, 2026-12-05). */
   & .hs-submit .hs-button {
-    block-size: var(--qd-ui-button-height);
+    block-size: var(--qd-ui-input-height);
     padding-inline: var(--qd-ui-button-padding-x);
     border: 0;
     border-radius: var(--qd-ui-button-radius);

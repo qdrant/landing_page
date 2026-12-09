@@ -1,23 +1,14 @@
 /* FAQ (partials/marketing-26/sections/faq.html). Values from the kit's web/sections/faq.tsx and the design
    system's Accordion (design-system/components/ui/accordion.tsx). */
+/* Both layouts: the heading on the left, the questions on the right, from lg. */
 .faq__inner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--qd-layout-heading-to-content-min);
-
-  @media (width >= 1024px) {
-    gap: var(--qd-layout-heading-to-content-max);
-  }
-}
-/* split: the heading on the left, the questions on the right. */
-.faq[data-layout="split"] .faq__inner {
   display: grid;
   align-items: start;
   gap: var(--qd-spacing-40);
 
   @media (width >= 1024px) {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: var(--qd-layout-column-gap);
+    column-gap: var(--web-split-gap);
   }
 }
 
@@ -96,17 +87,7 @@
   }
 }
 
-/* categories: a row of the website's tab pills (components/tabs.css), at the start and wrapping from md, over the
-   chosen category's questions in a centered 800px column. Without JS every category shows, under its label. */
-.faq__categories {
-  display: flex;
-  flex-direction: column;
-  gap: var(--qd-spacing-32);
-}
-.faq__tabs {
-  align-self: flex-start;
-}
-/* Points under the answer, or in its place: 8px apart, their markers on the line color. */
+/* Points under the answer, or in its place: 8px apart, bullets in their text's color (design lead, 2026-12-05). */
 .faq__points {
   display: flex;
   flex-direction: column;
@@ -114,24 +95,54 @@
   margin: 0;
   padding-inline-start: 20px;
   list-style: disc;
+}
 
-  & li::marker {
-    color: var(--web-line-strong);
+/* categories: the heading and a plain menu of the categories on the left, sticky from lg; every category's questions
+   on the right under its sub-heading. The menu has no line or nodes: the current one (js/contents.js marks it) in the
+   text color, the others muted. Under lg the menu hides and the categories stack under the heading. */
+.faq__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-40);
+
+  @media (width >= 1024px) {
+    position: sticky;
+    inset-block-start: var(--qd-spacing-96);
   }
 }
-.faq__panel {
-  inline-size: 100%;
-  max-inline-size: var(--qd-layout-narrow-content);
-  margin-inline: auto;
+.faq__menu {
+  display: none;
+
+  @media (width >= 1024px) {
+    display: block;
+  }
 }
-.faq__panel-label {
-  margin-block-end: var(--qd-spacing-12);
+.faq__menu-link {
+  display: block;
+  padding-block: var(--qd-spacing-8);
   color: var(--muted-foreground);
-  font-family: var(--qd-font-family-mono);
-  font-size: var(--qd-font-size-12);
-  text-transform: uppercase;
+  font-size: var(--qd-font-size-14);
+  line-height: var(--qd-line-height-150);
+  text-decoration: none;
+  transition: color 150ms;
+  outline: none;
 
-  qd-tabs[data-enhanced] & {
-    display: none;
+  &:hover,
+  &[aria-current] {
+    color: var(--foreground);
   }
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+.faq__categories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-48);
+}
+.faq__category {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  scroll-margin-block-start: var(--qd-spacing-96);
 }

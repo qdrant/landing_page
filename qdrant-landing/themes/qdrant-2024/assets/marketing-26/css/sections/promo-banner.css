@@ -20,8 +20,8 @@
     padding: var(--qd-spacing-40);
   }
   @media (width >= 1024px) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--qd-layout-column-gap);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    column-gap: var(--web-split-gap);
   }
 }
 .promo-banner__text {
@@ -57,7 +57,7 @@
 }
 .promo-banner__media {
   min-inline-size: 0;
-  border-radius: calc(var(--radius-xl) + 6px);
+  border-radius: calc(var(--radius-xl) + 4px);
 }
 .promo-banner__frame {
   overflow: hidden;
@@ -92,10 +92,11 @@
   text-transform: uppercase;
 }
 
-/* slim: one line inside a plate from md: the kicker, the title (and its line from lg), and a text link. */
+/* slim: one line inside a plate from md: the icon on its 40px tile, the title with its line under it, the button. */
 .promo-banner__slim {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--qd-spacing-16);
   padding: 20px; /* the kit's p-5 */
   border-radius: var(--radius-xl);
@@ -103,30 +104,25 @@
   @media (width >= 768px) {
     flex-direction: row;
     align-items: center;
-    gap: var(--qd-spacing-32);
+    gap: var(--qd-spacing-24);
     padding-inline: var(--qd-spacing-24);
   }
 }
-.promo-banner__slim > .promo-banner__kicker {
-  flex-shrink: 0;
-}
 .promo-banner__line {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
   min-inline-size: 0;
+}
+.promo-banner__line-title {
   color: var(--foreground);
+  font-family: var(--qd-font-family-display);
   font-size: var(--qd-font-size-16);
   line-height: 1.5rem; /* the kit's text-base sets it */
 }
-.promo-banner__line-title {
-  font-family: var(--qd-font-family-display);
-}
 .promo-banner__line-text {
-  display: none;
-  color: var(--muted-foreground);
-
-  @media (width >= 1024px) {
-    display: inline;
-  }
+  max-inline-size: none;
 }
 .promo-banner__link {
   flex-shrink: 0;

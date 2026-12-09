@@ -2,9 +2,28 @@
  * <qd-copy-button>: the website's copy button (partials/marketing-26/components/copy-button.html, the kit's
  * CopyButton, web/lib/copy-button.tsx). Copies its data-text, or the code shown in the nearest [data-copy-root]: the
  * first visible <pre>, so a panel with tabs copies its open tab. Shows a check for two seconds (data-state="copied"),
- * or an x when the browser has no clipboard or refuses it (data-state="failed", its title saying to select the
- * code); a polite live region says "Copied" or "Couldn't copy".
+ * or an x when the copy failed (data-state="failed", its title saying to select the code); a polite live region
+ * says "Copied" or "Couldn't copy". When the browser refuses the Clipboard API (a page in a frame without clipboard
+ * access), it copies through a hidden text field instead (the kit, 2026-12-05); only when both fail does it show the x.
  */
+
+// The older way to copy: select the text in a hidden field and copy it.
+function copyThroughField(text) {
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.setAttribute('readonly', '');
+  field.style.position = 'fixed';
+  field.style.opacity = '0';
+  document.body.append(field);
+  field.select();
+  try {
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    field.remove();
+  }
+}
 function codeText(pre) {
   const lines = pre.querySelectorAll('.web-code-line');
   if (!lines.length) return pre.textContent;
@@ -31,11 +50,12 @@ class QdCopyButton extends HTMLElement {
 
   async copy() {
     let next = 'copied';
+    const text = this.text();
     try {
       if (!navigator.clipboard) throw new Error('No clipboard');
-      await navigator.clipboard.writeText(this.text());
+      await navigator.clipboard.writeText(text);
     } catch {
-      next = 'failed';
+      next = copyThroughField(text) ? 'copied' : 'failed';
     }
     clearTimeout(this.timer);
     this.dataset.state = next;

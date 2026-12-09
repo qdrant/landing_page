@@ -5,7 +5,8 @@
 
   Params:
     page     Page    required
-    tiers    slice   required, highest tier first: maps of { name, sponsors [string or { name }] }
+    tiers    slice   required, highest tier first: maps of { name, sponsors [string or { name, logo? (its id in the
+                     kit's web/content/brand-logos.ts) }] }
     header   map     optional { kicker?, title, description?, action? { label, href } }: the action is a secondary
                      button on the heading's right
     layout   string  optional: "tiers" (default and only)
@@ -14,9 +15,9 @@
 
   By rank: the first tier two columns from sm with 160px cells (192px from md), the second three from md with
   128px cells, the rest four from md with 96px cells; one column on phones. Empty cells complete the last row from
-  the breakpoint, so the grid's lines stay whole. Left out from the kit for now: a sponsor's logo file (`src`). The
-  kit has no sponsor logos yet, so names stand in, as in its own example; add a logo param when the files are
-  exported (shown as drawn, never recolored).
+  the breakpoint, so the grid's lines stay whole, each holding an open slot: a dashed "Your logo", linked to the
+  header's action when there is one. A sponsor shows its logo (components/brand-logo.html) in one muted color that
+  follows the theme, larger for higher tiers; without one its name, set as text (the kit's 2.0, 2026-12-05).
 
   Example:
     {{ partial "marketing-26/sections/sponsor-tiers.html" (merge . (dict "page" $.Page)) }}
@@ -27,6 +28,9 @@
 {{- $titleId := "" -}}
 {{- with .header }}{{ $titleId = printf "%s-title" ($.id | default (urlize .title)) }}{{ end -}}
 {{- $counts := slice 2 3 4 -}}
+{{- $logoSizes := slice (dict "area" 4800 "max" 56) (dict "area" 2400 "max" 40) (dict "area" 1600 "max" 32) -}}
+{{- $slotHref := "" -}}
+{{- with .header }}{{ with .action }}{{ $slotHref = .href }}{{ end }}{{ end -}}
 
 <section class="sponsor-tiers section web-seam" data-spacing="default"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
@@ -49,11 +53,18 @@
         <h3 class="sponsor-tiers__label" id="{{ $tierId }}">{{ $tier.name }}</h3>
         <ul class="sponsor-tiers__grid web-grid" data-rank="{{ add $rank 1 }}">
           {{- range $tier.sponsors }}
-            {{- $name := . }}
-            {{- if reflect.IsMap . }}{{ $name = .name }}{{ end }}
-          <li class="sponsor-tiers__cell"><span class="sponsor-tiers__name">{{ $name }}</span></li>
+            {{- $name := . }}{{ $logo := "" }}
+            {{- if reflect.IsMap . }}
+              {{- $name = .name }}
+              {{- with .logo }}{{ $logo = partial "marketing-26/components/brand-logo.html" (merge (index $logoSizes $rank) (dict "id" . "class" "sponsor-tiers__logo")) }}{{ end }}
+            {{- end }}
+          <li class="sponsor-tiers__cell">{{ with $logo }}{{ . }}{{ else }}<span class="sponsor-tiers__name">{{ $name }}</span>{{ end }}</li>
           {{- end }}
-          {{- range $fillers }}<li class="sponsor-tiers__filler" aria-hidden="true"></li>{{ end }}
+          {{- range $fillers }}
+          <li class="sponsor-tiers__cell sponsor-tiers__filler">
+            {{- if $slotHref }}<a class="sponsor-tiers__slot" href="{{ $slotHref }}">Your logo</a>{{ else }}<span class="sponsor-tiers__slot">Your logo</span>{{ end -}}
+          </li>
+          {{- end }}
         </ul>
       </section>
       {{- end }}

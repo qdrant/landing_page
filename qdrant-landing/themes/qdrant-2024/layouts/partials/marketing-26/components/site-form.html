@@ -1,5 +1,6 @@
 {{- /*
-  site-form: one of the site's forms on a plate, as the kit's SiteForm (web/sections/contact.tsx): an optional title,
+  site-form: one of the site's forms on a plate in a tray (the double border of the website's other containers, the
+  kit's 1.6, 2026-12-05), as the kit's SiteForm (web/sections/contact.tsx): an optional title,
   the fields with the site's labels in a two-column grid from sm (half-width fields share a row), the fine print, and
   the submit button. The fields are the design system's Input, Textarea, NativeSelect, and Checkbox, drawn natively
   (css/components/site-form.css).
@@ -33,6 +34,7 @@
     {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "site-form") }}
   {{- end }}
 {{- end -}}
+<div class="site-form-tray web-tray">
 <form class="site-form web-plate" method="dialog" id="{{ $id }}-form"{{ with .form.title }} aria-labelledby="{{ $id }}-form-title"{{ end }}>
   {{- with .form.title }}<h3 class="heading-card" id="{{ $id }}-form-title">{{ . }}</h3>{{ end }}
   <div class="site-form__fields">
@@ -97,4 +99,5 @@
   {{- with .form.note }}<p class="text-xsmall">{{ . }}</p>{{ end }}
   {{ partial "marketing-26/components/button.html" (dict "label" .form.submit "size" "lg" "type" "submit" "class" "site-form__submit") }}
 </form>
+</div>
 {{- /* */ -}}

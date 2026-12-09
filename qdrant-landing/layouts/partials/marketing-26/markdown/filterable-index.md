@@ -5,5 +5,9 @@
 {{- $item := . }}
 {{- $facets := slice }}
 {{- range $g := $groups }}{{ with index ($item.facets | default dict) $g.id }}{{ $facets = $facets | append (printf "%s: %s" $g.label (delimit . ", ")) }}{{ end }}{{ end }}
-- **{{ .name }}**: [{{ .title }}]({{ .href }}){{ with .meta }} ({{ . }}){{ end }}{{ with $facets }}. {{ delimit . "; " }}{{ end }}
+{{- if eq .name .title }}
+- [{{ .title }}]({{ .href }}){{ with .meta }} ({{ . }}){{ end }}{{ with .text }}: {{ . }}{{ end }}{{ with $facets }} {{ delimit . "; " }}.{{ end }}{{ with .github }} [Code on GitHub]({{ . }}){{ end }}
+{{- else }}
+- **{{ .name }}**: [{{ .title }}]({{ .href }}){{ with .meta }} ({{ . }}){{ end }}{{ with .text }}: {{ . }}{{ end }}{{ with $facets }}. {{ delimit . "; " }}{{ end }}{{ with .github }} [Code on GitHub]({{ . }}){{ end }}
+{{- end }}
 {{- end }}

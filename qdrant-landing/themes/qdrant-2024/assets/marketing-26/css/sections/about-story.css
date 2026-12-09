@@ -55,7 +55,7 @@
 
 /* The photo slot: the kit's MediaFrame on a plate in a tray, 16 by 10, a dotted ground and a quiet label. */
 .about-story__media {
-  border-radius: calc(var(--radius-xl) + 6px);
+  border-radius: calc(var(--radius-xl) + 4px);
 }
 .about-story__frame {
   position: relative;

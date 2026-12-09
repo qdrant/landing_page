@@ -20,6 +20,10 @@
 
   Legal text is never shortened or reworded; links appear as written. No images, no actions. The text is styled by
   the Prose rules in css/sections/article.css (.prose), the contents by its .contents rules.
+
+  Laid out like a blog post (the kit's 1.4, design lead, 2026-12-05): the title centered with no line under it, then the
+  text at 18px in a 600px column with the contents on its right, the two together at the center of the page, 96px
+  apart; the contents sticky from lg and above the text on smaller screens.
 */ -}}
 {{- $page := .page -}}
 {{- $title := .title | default $page.Title -}}
@@ -72,7 +76,6 @@
       <h1 id="{{ $titleId }}" class="heading-page">{{ $title }}</h1>
       {{- with .updated }}<p class="text-small">{{ . }}</p>{{ end }}
     </header>
-    <div class="web-rule web-bleed" role="presentation"></div>
     <div class="legal__body">
       {{- with $entries }}
       <aside class="legal__aside">
@@ -88,7 +91,7 @@
         </qd-contents>
       </aside>
       {{- end }}
-      <div class="legal__text prose">{{ $html | safeHTML }}</div>
+      <div class="legal__text prose" data-size="lead">{{ $html | safeHTML }}</div>
     </div>
   </div>
 </section>

@@ -14,20 +14,20 @@
     font-size: var(--qd-font-size-14);
     line-height: 1.25rem; /* the kit's text-sm sets it */
   }
-  /* A line of text: on a plate, the text in mono. */
+  /* A line of text, drawn like the design system's input (the kit, design lead, 2026-12-03): its height (40px on the
+     website), radius, border, fill, and padding, through the input tokens; the text mono, the copy button 4px inside
+     the right edge. */
   &[data-variant="line"] {
     gap: var(--qd-spacing-12);
     inline-size: 100%;
     max-inline-size: 42rem;
-    padding: 6px 6px 6px var(--qd-spacing-16);
-    border-radius: var(--radius-lg);
+    min-block-size: var(--qd-ui-input-height);
+    padding-inline: var(--qd-ui-input-padding-x) 4px;
+    border: 1px solid var(--qd-ui-input-border);
+    border-radius: var(--qd-ui-input-radius);
+    background: var(--qd-ui-input-bg);
     text-align: start;
   }
-}
-.copy-snippet[data-variant="line"] {
-  background: linear-gradient(to bottom, var(--web-plate-top), var(--card) 70%);
-  border: 1px solid var(--web-plate-edge);
-  box-shadow: inset 0 1px 0 var(--web-highlight), var(--web-plate-shadow);
 }
 .copy-snippet__agents {
   display: flex;

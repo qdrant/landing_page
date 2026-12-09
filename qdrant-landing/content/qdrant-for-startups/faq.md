@@ -1,7 +1,7 @@
 ---
 section: faq
 weight: 30
-layout: narrow
+layout: split
 header: { title: Program FAQ }
 items:
 - question: "What are the eligibility requirements?"

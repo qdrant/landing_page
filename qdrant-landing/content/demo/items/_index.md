@@ -1,5 +1,8 @@
 ---
 # How to update: see README.md#demo
+# The old Demo page's data. The page is on the marketing-26 design now (content/demo/), which doesn't read this file;
+# kept, never published.
+build: { list: never, render: never, publishResources: false }
 sitemapExclude: true
 batchSize: 8
 filters:

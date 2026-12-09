@@ -61,10 +61,10 @@
   display: flex;
   margin-block-end: var(--qd-spacing-8);
 }
-/* In cards and cells the number reads like a large icon: 40px mono, twice the card title, in indigo (--web-number;
+/* In cards and cells the number reads like a large icon: 40px mono, twice the card title, in the primary text color, like every large number on the site (design lead, 2026-12-04; indigo until then;
    design lead, 2026-12-01). In the index's rows it stays 14px and muted. */
 .feature-grid__number {
-  color: var(--web-number);
+  color: var(--foreground);
   font-family: var(--qd-font-family-mono);
   font-size: var(--qd-font-size-40);
   line-height: 1;
@@ -101,7 +101,7 @@
 
   @media (width >= 1024px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--qd-layout-column-gap);
+    column-gap: var(--web-split-gap);
   }
 }
 .feature-grid__wide-text {
@@ -147,7 +147,7 @@
   }
   @media (width >= 1024px) {
     grid-template-columns: 1fr auto 1fr;
-    column-gap: var(--qd-layout-column-gap);
+    column-gap: var(--web-split-gap);
   }
 }
 .feature-grid__around-visual {
@@ -199,7 +199,7 @@
 
   @media (width >= 1024px) {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: var(--qd-layout-column-gap);
+    column-gap: var(--web-split-gap);
   }
 }
 .feature-grid__index-head {

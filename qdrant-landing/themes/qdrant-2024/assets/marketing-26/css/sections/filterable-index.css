@@ -174,7 +174,7 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
   flex-shrink: 0;
   align-items: center;
   gap: var(--qd-spacing-8);
-  block-size: 40px;
+  block-size: var(--qd-ui-input-height);
   padding-inline: var(--qd-spacing-12);
   border: 1px solid var(--qd-ui-input-border);
   border-radius: var(--qd-ui-input-radius);
@@ -279,10 +279,13 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
 }
 /* The company's name, standing in for its logo: display face, 18px, medium. */
 .filterable-index__name {
+  display: flex;
+  align-items: center;
+  min-block-size: 32px;
   color: var(--foreground);
   font-family: var(--qd-font-family-display);
   font-size: var(--qd-font-size-18);
-  font-weight: var(--qd-font-weight-medium);
+  font-weight: var(--qd-font-weight-regular);
   letter-spacing: -0.025em;
   line-height: 1.75rem; /* the kit's text-lg sets it */
 
@@ -295,6 +298,7 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
 }
 /* The kit's heading.card at 18px, leading-snug; 16px in the list. */
 .filterable-index__title {
+  --web-heading-weight: var(--qd-font-weight-regular); /* one weight under the headings, so the logo leads (2026-12-05) */
   flex: 1;
   font-size: var(--qd-font-size-18);
   line-height: 1.375;
@@ -334,4 +338,98 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
   padding: var(--qd-spacing-64) var(--qd-spacing-24);
   border-radius: var(--radius-xl);
   text-align: center;
+}
+
+/* A customer's logo at an even optical size in the 32px row (components/customer-logo.html balance): in its colors on
+   light, in the text color on dark, where most color files lose their dark parts (design lead, 2026-12-05). */
+.filterable-index__logo {
+  --customer-logo-max-width: 9rem;
+  max-inline-size: 9rem;
+  inline-size: auto;
+}
+:root:not([data-theme="light"]) .filterable-index__logo--light,
+[data-theme="light"] .filterable-index__logo--dark {
+  display: none;
+}
+
+/* A demo's card: the screenshot on top (beside the text from md in the list), the title's link stretched over the
+   card, the GitHub link above it as its own target. */
+.filterable-index__demo {
+  position: relative;
+
+  &:has(a:focus-visible) {
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+  [data-view="list"] & {
+    @media (width >= 768px) {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--qd-spacing-24);
+    }
+  }
+}
+.filterable-index__shot {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 200 / 74;
+  object-fit: cover;
+  border: 1px solid var(--web-line);
+  border-radius: var(--radius-lg);
+
+  [data-view="list"] & {
+    @media (width >= 768px) {
+      inline-size: 14rem;
+      flex-shrink: 0;
+    }
+  }
+}
+.filterable-index__demo-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+  align-self: stretch;
+}
+.filterable-index__demo .filterable-index__title {
+  flex: 0 0 auto;
+  --web-heading-weight: initial;
+}
+.filterable-index__demo:hover .filterable-index__title {
+  color: var(--web-link);
+}
+.filterable-index__stretch {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-xl);
+  }
+}
+.filterable-index__meta[data-footer] {
+  margin-block-start: auto;
+  padding-block-start: var(--qd-spacing-12);
+  border-block-start: 1px solid var(--web-line);
+}
+.filterable-index__github {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  margin-inline-start: auto;
+  border-radius: var(--radius-md);
+  color: var(--muted-foreground);
+  outline: none;
+
+  &:hover {
+    color: var(--foreground);
+  }
+  &:focus-visible {
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
 }

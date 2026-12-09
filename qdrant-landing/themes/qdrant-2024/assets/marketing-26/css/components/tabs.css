@@ -46,7 +46,8 @@
   scroll-padding-inline: 36px;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  border-radius: var(--qd-radius-md);
+  /* The tab's 8px plus the tray's 4px padding, like every tray (the kit's tabListClass, 2026-12-03). */
+  border-radius: calc(var(--radius-xl) + 4px);
 
   &::-webkit-scrollbar {
     display: none;

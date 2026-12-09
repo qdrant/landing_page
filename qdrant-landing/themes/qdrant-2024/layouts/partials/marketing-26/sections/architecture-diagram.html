@@ -56,7 +56,7 @@
           {{- $linked := gt (len ($row.links | default slice)) 0 }}
           {{- with $row.control }}
         <div class="architecture-diagram__cell" data-plane="control" style="{{ $style }}">
-          {{- partial "marketing-26/lib/architecture-diagram-part.html" (dict "part" . "node" (cond $linked "right" "")) -}}
+          {{- partial "marketing-26/lib/architecture-diagram-part.html" (dict "part" .) -}}
         </div>
           {{- end }}
           {{- if $linked }}
@@ -74,7 +74,7 @@
           {{- with $row.data }}
         <div class="architecture-diagram__cell" data-plane="data"{{ if gt (len .) 1 }} data-pair{{ end }} style="{{ $style }}">
             {{- range $j, $part := . }}
-              {{- partial "marketing-26/lib/architecture-diagram-part.html" (dict "part" $part "node" (cond (and $linked (eq $j 0)) "left" "")) -}}
+              {{- partial "marketing-26/lib/architecture-diagram-part.html" (dict "part" $part) -}}
             {{- end }}
         </div>
           {{- end }}

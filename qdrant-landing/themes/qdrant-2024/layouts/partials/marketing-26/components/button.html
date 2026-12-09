@@ -13,6 +13,12 @@
     iconEnd   bool    optional, puts the icon after the label
     class     string  optional, extra classes
     attrs     map     optional, extra attributes, for example (dict "commandfor" "navbar-sheet" "command" "show-modal")
+    decided   bool    optional: the variant is already decided (by lib/action-group.html, or a row of plans where only
+                      the highlighted plan's button is primary), so the brand rule isn't applied
+
+  A link that reaches the reader's account or Qdrant's people (sign up, contact us or sales, log in;
+  lib/brand-rank.html) is primary wherever it sits (the kit's LinkButton, design lead, 2026-12-04): a secondary one
+  steps up. Ghost and outline buttons keep their look.
 
   Example:
     {{ partial "marketing-26/components/button.html" (dict "label" "Start Free" "href" "https://cloud.qdrant.io/signup" "size" "sm") }}
@@ -22,6 +28,7 @@
 {{- if not (in (slice "primary" "secondary" "ghost" "outline") $variant) }}
   {{- errorf "marketing-26/button: variant %q is not primary, secondary, ghost, or outline" $variant }}
 {{- end -}}
+{{- if and (eq $variant "secondary") (not .decided) (gt (partial "marketing-26/lib/brand-rank.html" (.href | default "")) 0) }}{{ $variant = "primary" }}{{ end -}}
 {{- $size := .size | default "default" -}}
 {{- if not (in (slice "default" "xs" "sm" "lg" "icon" "icon-xs" "icon-sm") $size) }}
   {{- errorf "marketing-26/button: size %q is not default, xs, sm, lg, icon, icon-xs, or icon-sm" $size }}

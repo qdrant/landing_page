@@ -13,9 +13,12 @@
 .legal__header {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--qd-spacing-24);
+  text-align: center;
 }
-/* The contents above the text, then beside it in a 16rem column from lg. */
+/* The contents above the text, then on its right in a 16rem column from lg, the 600px text and the contents centered
+   together, 96px apart. */
 .legal__body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -23,8 +26,9 @@
   gap: var(--qd-spacing-48);
 
   @media (width >= 1024px) {
-    grid-template-columns: 16rem minmax(0, 1fr);
-    gap: var(--qd-spacing-64);
+    grid-template-columns: minmax(0, 600px) 16rem;
+    justify-content: center;
+    column-gap: var(--qd-spacing-96);
   }
 }
 /* Sticky from lg, 32px under the top, scrolling on its own when it is taller than the screen. */
@@ -32,6 +36,8 @@
   min-inline-size: 0;
 
   @media (width >= 1024px) {
+    grid-column: 2;
+    grid-row: 1;
     position: sticky;
     inset-block-start: var(--qd-spacing-32);
     max-block-size: calc(100vh - var(--qd-spacing-64));
@@ -39,6 +45,12 @@
   }
 }
 .legal__text {
+  --web-measure: none;
   min-inline-size: 0;
-  max-inline-size: 48rem;
+  max-inline-size: 600px;
+
+  @media (width >= 1024px) {
+    grid-column: 1;
+    grid-row: 1;
+  }
 }

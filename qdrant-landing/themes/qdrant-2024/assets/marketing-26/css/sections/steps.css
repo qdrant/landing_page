@@ -36,9 +36,20 @@
   }
 }
 
-/* row: side by side on one line, a node on each step where its part of the line starts, 8px clear of it. From md
-   the line runs unbroken and each step's text keeps 40px clear on its right, so the texts sit 40px apart (the kit's
-   steps.tsx, design lead, 2026-12-01). */
+/* The number's tile (components/icon-tile.html, 40px), on the line where a node was, 8px clear of it
+   (web.css .web-tile-clear draws the gap as an outline in the page color, rounded with the tile). */
+.steps__number {
+  position: absolute;
+  display: block;
+  border-radius: var(--radius-lg);
+
+  & > .icon-tile {
+    display: grid;
+  }
+}
+
+/* row: side by side on one line; the tile centered on the line, the text 24px under it. From md the line runs
+   unbroken and each step's text keeps 48px clear on its right (design lead, 2026-12-03). */
 .steps[data-layout="row"] {
   & .steps__list {
     gap: 40px;
@@ -52,21 +63,21 @@
     display: flex;
     flex-direction: column;
     gap: var(--qd-spacing-12);
-    padding-block-start: var(--qd-spacing-32);
+    padding-block-start: 44px;
     border-block-start: 1px solid var(--web-line);
 
     @media (width >= 768px) {
-      padding-inline-end: 40px;
+      padding-inline-end: var(--qd-spacing-48);
     }
   }
-  & .steps__node {
-    position: absolute;
-    inset-block-start: -4.5px;
+  & .steps__number {
+    inset-block-start: -20.5px;
     inset-inline-start: 0;
   }
 }
 
-/* list: down a line beside the heading, which sticks from lg. */
+/* list: down a line beside the heading, which sticks from lg; the line half a tile (20px) in, so the tiles on it
+   start at the column's edge. Beside a kicker the steps start level with the title (34px down from lg). */
 .steps[data-layout="list"] {
   & .steps__inner {
     display: grid;
@@ -74,7 +85,7 @@
 
     @media (width >= 1024px) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--qd-layout-column-gap);
+      column-gap: var(--web-split-gap);
     }
   }
   & .steps__head {
@@ -87,109 +98,30 @@
   & .steps__list {
     display: flex;
     flex-direction: column;
+    margin-inline-start: 20px;
     border-inline-start: 1px solid var(--web-line);
+
+    &[data-kicker] {
+      @media (width >= 1024px) {
+        margin-block-start: 34px;
+      }
+    }
   }
   & .steps__step {
     position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--qd-spacing-8);
-    padding: 0 0 40px var(--qd-spacing-32);
+    min-block-size: 80px;
+    padding: var(--qd-spacing-8) 0 40px 44px;
 
     &:last-child {
+      min-block-size: 40px;
       padding-block-end: 0;
     }
   }
-  & .steps__node {
-    position: absolute;
-    inset-block-start: 6px;
-    inset-inline-start: -4px;
-  }
-}
-
-/* cells: each step a cell of a hairline grid, led by a large mono number. */
-.steps[data-layout="cells"] {
-  & .steps__list {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  & .steps__list[data-count]:not([data-count="4"]) {
-    @media (width >= 768px) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  & .steps__list[data-count="4"] {
-    @media (width >= 768px) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-  & .steps__step {
-    display: flex;
-    flex-direction: column;
-    gap: var(--qd-spacing-12);
-    padding: var(--qd-spacing-32) var(--qd-spacing-24) 40px;
-  }
-  & .steps__label[data-own] {
-    margin-block-start: var(--qd-spacing-24);
-  }
-}
-/* In the indigo of every large number on the site (--web-number, design lead, 2026-12-01). */
-.steps__number {
-  color: var(--web-number);
-  font-family: var(--qd-font-family-mono);
-  font-size: 3.75rem;
-  line-height: 1; /* the kit's text-6xl sets it */
-  letter-spacing: -0.025em;
-  font-variant-numeric: tabular-nums;
-}
-
-/* pipeline: each step on a plate, the plates joined by a line through a filled node from md, the line stopping 8px
-   short of it on each side (the kit's LinkNode, 2026-12-01). */
-.steps[data-layout="pipeline"] {
-  & .steps__head .section-header {
-    margin-inline: auto;
-  }
-  & .steps__list {
-    gap: 40px;
-
-    @media (width >= 768px) {
-      gap: var(--qd-spacing-48);
-    }
-  }
-  & .steps__step {
-    position: relative;
-    display: flex;
-  }
-}
-.steps__plate {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--qd-spacing-12);
-  padding: var(--qd-spacing-24);
-  border-radius: var(--radius-xl);
-}
-.steps__joint {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-end: calc(-1 * var(--qd-spacing-48));
-  display: none;
-  inline-size: var(--qd-spacing-48);
-  align-items: center;
-  gap: var(--web-node-gap);
-
-  @media (width >= 768px) {
-    display: flex;
-  }
-  & > span {
-    flex: 1;
-    block-size: 1px;
-    background: var(--web-line-strong);
-  }
-  & > svg {
-    display: block;
-    flex-shrink: 0;
-    inline-size: 7px;
-    block-size: 8px;
-    overflow: visible;
+  & .steps__number {
+    inset-block-start: 0;
+    inset-inline-start: -20.5px;
   }
 }

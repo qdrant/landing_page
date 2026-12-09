@@ -104,18 +104,6 @@
   padding: var(--qd-spacing-12) var(--qd-spacing-16);
   border-radius: var(--radius-lg);
 }
-.architecture-diagram__node {
-  position: absolute;
-  inset-block-start: 50%;
-  translate: 0 -50%;
-
-  &[data-side="left"] {
-    inset-inline-start: -4px;
-  }
-  &[data-side="right"] {
-    inset-inline-end: -4px;
-  }
-}
 .architecture-diagram__part-name {
   color: var(--foreground);
   font-size: var(--qd-font-size-14);
@@ -137,10 +125,7 @@
   min-inline-size: 28px;
   block-size: 20px;
   padding-inline: var(--qd-spacing-4);
-  border: 1px solid var(--web-line-strong);
   border-radius: var(--radius-sm);
-  background: var(--background);
-  color: var(--muted-foreground);
   font-family: var(--qd-font-family-mono);
   font-size: 11px; /* the kit's text-[11px]; no token */
   line-height: 1;

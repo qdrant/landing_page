@@ -1,7 +1,7 @@
 ---
 section: steps
 weight: 50
-layout: cells
+layout: row
 header:
   kicker: How to Get Started
   title: From Install To First Query

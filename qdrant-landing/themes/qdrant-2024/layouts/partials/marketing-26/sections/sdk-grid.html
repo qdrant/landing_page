@@ -6,7 +6,8 @@
     page    Page    required
     header  map     required { kicker?, title, description?, action? { label, href } }: the action is a secondary
                     button on the heading's right
-    items   slice   required, maps of { name, install?, repo { label, href }, docs? { label, href },
+    items   slice   required, maps of { name, marks? (the language's brandmarks from the diagram system's collection,
+                    "python", "typescript", ...; lib/brand-mark.html), install?, repo { label, href }, docs? { label, href },
                     release { label, href }, registry? { label, href } }, in the docs' order. The install line is
                     copied exactly as the docs give it (components/copy-snippet.html); a library without one shows
                     its registry link instead
@@ -14,7 +15,9 @@
                     (one tab per language over its install line, on a plate)
 
   Tabs are the ARIA tabs pattern (<qd-tabs>, js/tabs.js); without JS every library shows under its own heading.
-  Names stand as text until the languages' logos are exported (the kit's rule).
+  Each name is a plain card title after its language's marks, each on a small bordered tile, in the language's own color
+  where it keeps 3:1 on the page and in the text color where it doesn't (web.css .web-brand-mark; the kit, 2026-12-03).
+  In the grid the cells share their rows (subgrid), so every install line and row of links lines up (2026-12-04).
 
   Example:
     {{ partial "marketing-26/sections/sdk-grid.html" (merge . (dict "page" $.Page)) }}
@@ -51,7 +54,7 @@
         </div>
         {{- range $i, $sdk := .items }}
         <div class="sdk-grid__panel" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}">
-          <h3 class="heading-card">{{ $sdk.name }}</h3>
+          {{ partial "marketing-26/lib/sdk-grid-name.html" $sdk }}
           {{- partial "marketing-26/lib/sdk-grid-install.html" (dict "page" $page "sdk" $sdk) }}
           {{- partial "marketing-26/lib/sdk-grid-links.html" $sdk }}
         </div>
@@ -62,7 +65,7 @@
     <ul class="sdk-grid__cells web-grid" role="list">
       {{- range .items }}
       <li class="sdk-grid__cell">
-        <h3 class="heading-card sdk-grid__name">{{ .name }}</h3>
+        {{ partial "marketing-26/lib/sdk-grid-name.html" . }}
         <div class="sdk-grid__install">{{ partial "marketing-26/lib/sdk-grid-install.html" (dict "page" $page "sdk" .) }}</div>
         {{- partial "marketing-26/lib/sdk-grid-links.html" . }}
       </li>

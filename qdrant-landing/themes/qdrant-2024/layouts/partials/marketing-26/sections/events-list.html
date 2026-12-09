@@ -3,11 +3,12 @@
   the title, a line, the place, and a link out. Kit: web/sections/events-list.tsx, spec at
   https://qdrant-brand-studio.netlify.app/web/docs/events-list.
 
-    list   one event per row between hairlines that reach the rails; the year beside the type; from md the date, the
-           text, the place (14rem), and an arrow side by side
-    cards  events on plates, three columns from lg, two from md, for up to six
+  One event per row between hairlines that reach the rails (the kit's 2.0, 2026-12-05: the cards layout and the layout
+  prop are gone): the date on an icon tile's material in indigo, the year beside the type, the place after a map pin or,
+  for an online event ("Virtual", "Online"), a video camera; from md the date, the text, the place (14rem), and an
+  arrow side by side, a row without a link keeping the arrow's column.
 
-  Each group opens with its title as a kicker with a blinking node and the count. Upcoming events come first, soonest
+  Each group opens with its title as a kicker led by the brandmark's cube (lib/cube.html) and the count. Upcoming events come first, soonest
   first; past events after, newest first: give them in that order. An event whose href is "#" (the site doesn't link
   it) has no link. Links that leave the site open in a new tab, as the kit's.
 
@@ -22,7 +23,6 @@
                            then past; upcoming soonest first, past newest first
     upcomingTitle  string  optional
     pastTitle      string  optional
-    layout         string  optional: "list" (default) or "cards"
     header         map     optional { kicker?, title, description? }
     id             string  optional, the section's id
 
@@ -33,8 +33,8 @@
 {{- $upcoming := $events.upcoming -}}
 {{- $past := $events.past -}}
 {{- if not (or $upcoming $past) }}{{ errorf "marketing-26/events-list: upcoming, past, or from is required (page %s)" .page.RelPermalink }}{{ end -}}
-{{- $layout := .layout | default "list" -}}
-{{- if not (in (slice "list" "cards") $layout) }}{{ errorf "marketing-26/events-list: layout %q is not list or cards" $layout }}{{ end -}}
+{{- /* One layout, rows (the kit's 2.0, 2026-12-05: the cards layout was rejected, with the layout prop). */ -}}
+{{- $layout := "list" -}}
 {{- $n := add (.page.Store.Get "marketing-26-events-list" | default 0) 1 -}}
 {{- .page.Store.Set "marketing-26-events-list" $n -}}
 {{- $base := printf "events-list-%d" $n -}}
@@ -56,10 +56,8 @@
       {{- range $g := $groups }}
       <div class="events-list__group">
         {{- with $g.title }}
-          {{- /* Each node blinks at its own offset (0 to 1.75s), steady for the same text, as the section header's. */}}
-          {{- $delay := mul (mod (hash.FNV32a .) 8) 0.25 }}
         <h2 class="kicker events-list__group-title" id="{{ $base }}-{{ $g.key }}">
-          {{- printf `<span class="events-list__node"><svg class="node web-hex web-hex-blink" viewBox="0 0 7 8" aria-hidden="true" style="--web-node-delay: %vs"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg></span>` $delay | safeHTML }}
+          {{- printf `<span class="events-list__node">%s</span>` (partial "marketing-26/lib/cube.html" .) | safeHTML }}
           {{- . }}
           <span class="events-list__count">{{ len $g.events }}</span>
         </h2>

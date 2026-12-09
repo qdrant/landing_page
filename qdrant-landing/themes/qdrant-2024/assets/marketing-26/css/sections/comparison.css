@@ -185,7 +185,8 @@ qd-tabs[data-enhanced] .comparison__phone-title {
   color: var(--foreground);
 }
 .comparison__check {
-  color: var(--web-indigo);
+  /* Teal, the sign of success, like every check on the site (--web-success, design lead, 2026-12-04). */
+  color: var(--web-success);
 }
 .comparison__dash {
   color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);

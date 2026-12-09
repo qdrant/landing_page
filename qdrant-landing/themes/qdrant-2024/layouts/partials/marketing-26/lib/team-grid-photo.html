@@ -19,7 +19,9 @@
 {{- $logins := partialCached "marketing-26/lib/github-logins.html" . "github-logins" -}}
 {{- $src := .src | default "" -}}
 {{- with and (not $src) (index $logins .name) }}{{ $src = printf "https://avatars.githubusercontent.com/%s?s=%d" . (cond (eq $shape "square") 600 192) }}{{ end -}}
-<span class="team-grid-photo" data-shape="{{ $shape }}"{{ if eq $shape "round" }} data-size="{{ $size }}"{{ end }}>
+{{- /* With the page's own photo, a team card's slot holds it round, centered at 78% (the kit, 2026-12-05: every photo
+       of a person on the website is round). */ -}}
+<span class="team-grid-photo" data-shape="{{ $shape }}"{{ if and .src (eq $shape "square") }} data-photo{{ end }}{{ if eq $shape "round" }} data-size="{{ $size }}"{{ end }}>
   {{- partial "marketing-26/components/avatar.html" (dict "name" .name "src" $src "size" "lg") -}}
 </span>
 {{- /* */ -}}

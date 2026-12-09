@@ -6,8 +6,10 @@
     page                 Page    required
     header               map     required { kicker?, title, description? }
     form                 map     required, the form (components/site-form.html)
-    layout               string  optional: "application" (default, the benefits on plates, each with an icon on a
-                                 tile in the next color family) or "waitlist" (numbered reasons on hairlines)
+    layout               string  optional: "application" (default, the benefits on hairlines, each with an icon on a
+                                 tile in the next color family, like the waitlist's reasons; the kit's 1.7, 2026-12-05)
+                                 or "waitlist" (numbered reasons on hairlines, each number centered on its title's
+                                 first line). The form sits in a tray, 96px from the content beside it from lg
     benefits             slice   optional, maps of { title, text?, icon? (Lucide name) }
     benefitsTitle        string  optional
     benefitsDescription  string  optional
@@ -34,7 +36,7 @@
       "kicker" .header.kicker "title" .header.title "description" .header.description) -}}
 {{- $form := "" -}}
 {{- with .hubspot }}
-  {{- $form = printf `<div class="site-form web-plate">%s</div>` (partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $formId) "region" .region "portalId" .portalId "formId" .formId "submit" $.form.submit "look" "site-form")) | safeHTML -}}
+  {{- $form = printf `<div class="site-form-tray web-tray"><div class="site-form web-plate">%s</div></div>` (partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $formId) "region" .region "portalId" .portalId "formId" .formId "submit" $.form.submit "look" "site-form")) | safeHTML -}}
 {{- else }}
   {{- $form = partial "marketing-26/components/site-form.html" (dict "id" $formId "page" .page "form" .form) -}}
 {{- end -}}
@@ -60,7 +62,7 @@
         {{- if eq $layout "application" }}
         <ul class="signup-form__plates">
           {{- range $i, $b := $benefits }}
-          <li class="signup-form__plate web-plate web-plate-simple">
+          <li class="signup-form__plate">
             {{- with $b.icon }}{{ partial "marketing-26/components/icon-tile.html" (dict "icon" . "tone" (index $toneList (mod $i (len $toneList)))) }}{{ end }}
             <div class="signup-form__benefit-text">
               <h4 class="heading-card signup-form__benefit-title">{{ $b.title }}</h4>
@@ -73,7 +75,7 @@
         <ol class="signup-form__reasons">
           {{- range $i, $b := $benefits }}
           <li class="signup-form__reason">
-            <span class="signup-form__number" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+            <span class="signup-form__number heading-card" aria-hidden="true"><span>{{ printf "%02d" (add $i 1) }}</span></span>
             <div class="signup-form__benefit-text">
               <h4 class="heading-card signup-form__benefit-title">{{ $b.title }}</h4>
               {{- with $b.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}

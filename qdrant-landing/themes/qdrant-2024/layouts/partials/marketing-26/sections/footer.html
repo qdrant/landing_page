@@ -3,8 +3,10 @@
   https://qdrant-brand-studio.netlify.app/web/docs/footer. Rendered by the baseof, not listed in `sections:`.
   Copy and links: data/marketing-26/site.yaml (footer).
 
-  Full: the brand block (logo, tagline, social marks), four link columns, the newsletter on a plate, the
-  certification badges, and the legal bar. Minimal: the legal bar only, for landing pages with the minimal
+  Full: the brand block (logo, tagline, social marks), four link columns, then the certification badges under a mono
+  "Compliance" label and the newsletter (its heading over the email field, no paragraph and no card), two halves split
+  by a hairline at the container's center (the kit's 2.0, design lead, 2026-12-05), and the legal bar. The signature
+  variant, a proposal, left the kit. Minimal: the legal bar only, for landing pages with the minimal
   navbar. It follows the page theme; the link columns stack two by two on phones.
 
   Params:
@@ -52,22 +54,22 @@
     </div>
 
     <div class="footer__middle web-rule web-bleed">
+      <div class="footer__compliance">
+        <p class="footer__label">{{ $data.badgesLabel | default "Compliance" }}</p>
+        <ul class="footer__badges">
+          {{- range $data.badges }}
+          <li>{{ partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/badges/%s.svg" .file) "label" .name "width" "48px" "height" "48px") }}</li>
+          {{- end }}
+        </ul>
+      </div>
       {{- with $data.newsletter }}
-      <div class="footer__newsletter web-plate">
-        <div class="footer__newsletter-text">
-          <p class="footer__newsletter-title">{{ .title }}</p>
-          {{- with .description }}<p class="footer__newsletter-description">{{ . }}</p>{{ end }}
-        </div>
+      <div class="footer__newsletter">
+        <p class="footer__newsletter-title">{{ .title }}</p>
         {{- with .hubspot }}
           {{- partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" "footer-newsletter" "region" .region "portalId" .portalId "formId" .formId "submit" "Subscribe") }}
         {{- end }}
       </div>
       {{- end }}
-      <ul class="footer__badges">
-        {{- range $data.badges }}
-        <li>{{ partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/badges/%s.svg" .file) "label" .name "width" "48px" "height" "48px") }}</li>
-        {{- end }}
-      </ul>
     </div>
 
     <div class="footer__legal web-rule web-bleed">{{ $legal }}</div>

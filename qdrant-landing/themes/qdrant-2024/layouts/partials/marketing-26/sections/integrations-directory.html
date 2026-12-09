@@ -5,8 +5,8 @@
 
   The server renders every card, grouped by category under its name and count (the kit's All view). <qd-integrations-
   directory> (js/integrations-directory.js) adds the behavior: a tab shows one category, a search filters by name, line,
-  and category as you type, and both show one flat grid (the category tag on each card only under All). Tab counts
-  follow the search. The tabs are the ARIA tabs pattern over one results panel; the shown tab and its count, or the
+  and category as you type, and the cards stay grouped under their category's heading and count in every view (the
+  kit, design lead, 2026-12-05). Tab and group counts follow the search. The tabs are the ARIA tabs pattern over one results panel; the shown tab and its count, or the
   empty text, are announced through a polite live region. Without JS every card shows, grouped, and the tabs and search
   stay hidden, since they would do nothing.
 
@@ -73,7 +73,7 @@
         <div class="integrations-directory__group" data-group="{{ $c }}">
           <div class="integrations-directory__group-head">
             {{ printf `<%s class="heading-card">%s</%s>` (cond (eq $cardLevel "h4") "h3" "h2") (htmlEscape $c) (cond (eq $cardLevel "h4") "h3" "h2") | safeHTML }}
-            <span class="integrations-directory__group-count">{{ len $list }}</span>
+            <span class="integrations-directory__group-count" data-group-count>{{ len $list }}</span>
           </div>
           <ul class="integrations-directory__cards">
             {{- range $list }}
@@ -84,10 +84,7 @@
                 <span class="integrations-directory__logo-row">{{ . }}</span>
                   {{- end }}
                 {{- end }}
-                <span class="integrations-directory__card-head">
-                  {{ printf `<%s class="heading-card integrations-directory__name">%s</%s>` $cardLevel (htmlEscape .name) $cardLevel | safeHTML }}
-                  <span class="integrations-directory__category">{{ .category }}</span>
-                </span>
+                {{ printf `<%s class="heading-card integrations-directory__name">%s</%s>` $cardLevel (htmlEscape .name) $cardLevel | safeHTML }}
                 {{- with .text }}
                 <span class="text-small integrations-directory__text">{{ . }}</span>
                 {{- end }}

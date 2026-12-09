@@ -21,29 +21,38 @@
 }
 
 /* featured: the large post, and the next ones beside it, from lg. */
+/* The newest post beside the next ones, those one under another between hairlines (the kit, 2026-12-05). */
 .blog-grid__featured {
   display: grid;
-  gap: var(--web-card-gap);
+  gap: var(--qd-spacing-48);
 
   @media (width >= 1024px) {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: var(--web-split-gap);
   }
 }
 .blog-grid__rows {
   display: flex;
   flex-direction: column;
-  gap: var(--web-card-gap);
 
   & > li {
-    display: flex;
-    flex: 1;
+    padding-block: var(--qd-spacing-24);
+  }
+  & > li + li {
+    border-block-start: 1px solid var(--web-line);
+  }
+  & > li:first-child {
+    padding-block-start: 0;
+  }
+  & > li:last-child {
+    padding-block-end: 0;
   }
 }
 
-/* grid: three columns from lg, two from md. */
+/* grid: three columns from lg, two from md; columns 24px apart, rows 48px, since the posts have no cards. */
 .blog-grid__cards {
   display: grid;
-  gap: var(--web-card-gap);
+  gap: var(--qd-spacing-48) var(--qd-layout-column-gap);
 
   @media (width >= 768px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));

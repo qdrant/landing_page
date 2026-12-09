@@ -1,7 +1,7 @@
 /* A product screen in a browser window (partials/marketing-26/lib/browser-window.html), the kit's BrowserWindow with
    its "glass" chrome (web/visuals/browser-window.tsx, the decided frame since 2026-12-01; the plate before): a frame in
    the website tray's colors (--web-line, --web-tray, the plate's top highlight --web-highlight, a 24px backdrop blur),
-   its sides 6px and its rim 1px on the page at any scale, rounded 14px plus the side at the top, a 40px bar with the
+   its sides 4px and its rim 1px on the page at any scale, rounded 14px plus the side at the top, a 40px bar with the
    three window dots, the app inside with rounded top corners and a hairline. No glow or hover effect (web/guidelines.ts).
    The window keeps its size: the app's height and the bar, whatever the app shows (2026-12-01).
    js/browser-window.js sets the scale and the bleed; without it, the scale steps with the screen's width. */
@@ -10,8 +10,8 @@ qd-browser-window {
   --browser-window-scale: 0.42;
   --browser-window-frame-height: calc(var(--browser-window-height) + 40px);
   --browser-window-bleed: 0px;
-  /* The glass's sides and rim at the app's own size, so they're 6px and 1px on the page (the kit's side and edge). */
-  --browser-window-side: calc(6px / var(--browser-window-scale));
+  /* The glass's sides and rim at the app's own size, so they're 4px and 1px on the page (the kit's side and edge). */
+  --browser-window-side: calc(4px / var(--browser-window-scale));
   --browser-window-edge: calc(1px / var(--browser-window-scale));
   display: block;
   inline-size: 100%;

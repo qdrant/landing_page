@@ -1,37 +1,30 @@
-/* The changelog (partials/marketing-26/sections/changelog.html). Values from the kit's web/sections/changelog.tsx. */
-.changelog__inner {
+/* The changelog (partials/marketing-26/sections/changelog.html), the kit's web/sections/changelog.tsx 2.0: the feed,
+   its one layout, in a 768px column at the center of the page. The filters on one row (each scrolls sideways on
+   phones, js/tab-row.js), then a month heading over each month's entries down the line. js/product-filter.js hides the
+   entries, months, and empty text that don't apply. */
+.changelog [hidden] {
+  display: none;
+}
+.changelog__feed {
   display: flex;
   flex-direction: column;
-  gap: var(--qd-layout-heading-to-content-min);
-
-  @media (width >= 1024px) {
-    gap: var(--qd-layout-heading-to-content-max);
-  }
+  gap: var(--qd-spacing-48);
+  inline-size: 100%;
+  max-inline-size: 48rem;
+  margin-inline: auto;
 }
-
-/* A version tag: mono 12px in a hairline box. */
-.changelog__version {
-  inline-size: fit-content;
-  padding: 2px 6px;
-  border: 1px solid var(--web-line-strong);
-  border-radius: var(--radius-sm);
-  color: var(--foreground);
-  font-family: var(--qd-font-family-mono);
-  font-size: var(--qd-font-size-12);
-  line-height: 1rem; /* the kit's text-xs sets it */
+.changelog__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-12);
 }
-.changelog__date {
-  color: var(--muted-foreground);
-  font-size: var(--qd-font-size-14);
-  line-height: 1.25rem; /* the kit's text-sm sets it */
-
-  &[data-font="mono"] {
-    font-family: var(--qd-font-family-mono);
-  }
+.changelog__month {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-32);
 }
-
-/* timeline: the releases down a line that runs through their nodes, 3px in (the node's middle); from md the line
-   and nodes move to the right of an 11rem column for the version and date. */
+/* The line runs through the nodes, 3px in (the node's middle); from md it sits right of a 4rem column for the day. */
 .changelog__timeline {
   position: relative;
   display: flex;
@@ -46,132 +39,8 @@
     background: var(--web-line);
 
     @media (width >= 768px) {
-      inset-inline-start: calc(11rem + 3px);
+      inset-inline-start: calc(4rem + 3px);
     }
-  }
-}
-.changelog__release {
-  position: relative;
-  display: grid;
-  gap: var(--qd-spacing-16);
-  padding-block-end: var(--qd-spacing-56);
-  padding-inline-start: var(--qd-spacing-32);
-
-  &:last-child {
-    padding-block-end: 0;
-  }
-  @media (width >= 768px) {
-    grid-template-columns: 11rem minmax(0, 1fr);
-    gap: 0;
-    padding-inline-start: 0;
-  }
-}
-.changelog__node {
-  position: absolute;
-  inset-block-start: 6px;
-  inset-inline-start: 0;
-
-  @media (width >= 768px) {
-    inset-inline-start: 11rem;
-  }
-}
-/* The version and date: side by side on phones, stacked from md. */
-.changelog__when {
-  display: flex;
-  align-items: center;
-  gap: var(--qd-spacing-12);
-
-  @media (width >= 768px) {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--qd-spacing-8);
-    padding-inline-end: var(--qd-spacing-32);
-  }
-}
-.changelog__body {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-inline-size: 0;
-
-  @media (width >= 768px) {
-    padding-inline-start: var(--qd-spacing-40);
-  }
-}
-.changelog__group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--qd-spacing-8);
-}
-.changelog__kind {
-  font-family: var(--qd-font-family-mono);
-  text-transform: uppercase;
-}
-.changelog__changes {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-inline-start: 20px;
-  list-style: disc;
-
-  & > li::marker {
-    color: var(--web-line-strong);
-  }
-}
-.changelog__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--qd-spacing-8) var(--qd-spacing-24);
-}
-
-/* compact: a row per release on hairlines that reach the rails: the version, the date, the title or first change,
-   and the first link, on one baseline from md. */
-.changelog__rows {
-  display: flex;
-  flex-direction: column;
-  border-block-end: 1px solid var(--web-line);
-}
-.changelog__row {
-  display: grid;
-  gap: var(--qd-spacing-8);
-  padding-block: 20px;
-
-  @media (width >= 768px) {
-    grid-template-columns: 7rem 8rem minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: var(--qd-spacing-24);
-  }
-}
-.changelog__summary {
-  min-inline-size: 0;
-  color: var(--foreground);
-}
-
-/* feed: the site's changelog. The filters on one row (each scrolls sideways on phones, js/tab-row.js), then a month
-   heading over each month's entries down the line; from md the line and nodes sit right of an 8rem column for the
-   day. js/product-filter.js hides the entries, months, and empty text that don't apply. */
-.changelog [hidden] {
-  display: none;
-}
-.changelog__feed {
-  display: flex;
-  flex-direction: column;
-  gap: var(--qd-spacing-48);
-}
-.changelog__filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--qd-spacing-12);
-}
-.changelog__month {
-  display: flex;
-  flex-direction: column;
-  gap: var(--qd-spacing-32);
-}
-.changelog__timeline[data-layout="feed"]::before {
-  @media (width >= 768px) {
-    inset-inline-start: calc(8rem + 3px);
   }
 }
 .changelog__entry {
@@ -186,28 +55,74 @@
     padding-block-end: 0;
   }
   @media (width >= 768px) {
-    grid-template-columns: 8rem minmax(0, 1fr);
+    grid-template-columns: 4rem minmax(0, 1fr);
     gap: 0;
     padding-inline-start: 0;
   }
-  & > .changelog__node {
-    @media (width >= 768px) {
-      inset-inline-start: 8rem;
-    }
-  }
 }
-.changelog__day {
+/* Each node in its product's color (--web-hex-fill), the newest shown full and the rest softer (.web-hex-quiet).
+   From md the date and the node center on the product's 24px pill beside them; on phones the node centers on the
+   date, which has its own row. */
+.changelog__node {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-start: 0;
+
   @media (width >= 768px) {
-    padding-block-start: 2px;
-    padding-inline-end: var(--qd-spacing-32);
+    inset-block-start: 8px;
+    inset-inline-start: 4rem;
   }
 }
-.changelog__entry-body {
+/* The date right beside its node, 16px from it. */
+.changelog__day {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+
+  @media (width >= 768px) {
+    padding-inline-end: var(--qd-spacing-16);
+    line-height: 1.5rem;
+    text-align: end;
+  }
+}
+.changelog__body {
+  display: flex;
+  flex-direction: column;
   gap: var(--qd-spacing-16);
+  min-inline-size: 0;
+
+  @media (width >= 768px) {
+    padding-inline-start: var(--qd-spacing-40);
+  }
 }
 .changelog__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--qd-spacing-4) var(--qd-spacing-16);
+}
+/* A version beside the product's name, in mono. */
+.changelog__version {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-14);
+  font-weight: inherit;
+  line-height: 1.25rem;
+}
+.changelog__kind {
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+/* Bullets in their text's color (design lead, 2026-12-05). */
+.changelog__changes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-inline-start: 20px;
+  list-style: disc;
+}
+.changelog__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-8) var(--qd-spacing-24);
 }

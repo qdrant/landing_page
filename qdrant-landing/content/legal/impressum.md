@@ -1,8 +1,16 @@
 ---
+# On the marketing-26 design: the brand kit's web/pages/legal.tsx, one long read set as the legal section with its
+# contents beside it, like the Bug Bounty page. The kit's web/content/legal.ts (impressum, in German as on the site) is this page's text, word for word;
+# the legal section renders this file's own Markdown, so the text stays editable here. Its H1 is the legal section's
+# title, the heading this text opened with; a fourth heading level is a bold line, as in the kit.
 title: Impressum
+type: marketing-26/legal
+outputs: [html, markdown]
+sections:
+  - section: legal
+    title: Impressum
+    contentsTitle: Contents
 ---
-
-# Impressum
 
 Angaben gemäß § 5 TMG
 
@@ -11,23 +19,24 @@ Qdrant Solutions GmbH
 Chausseestraße 86  
 10115 Berlin
 
-#### Vertreten durch:
+**Vertreten durch:**
 
 André Zayarni
 
-#### Kontakt:
+**Kontakt:**
 
 Telefon: +49 30 120 201 01
 
 E-Mail: info@qdrant.com
 
-#### Registereintrag:
+**Registereintrag:**
 
 Eintragung im Registergericht: Berlin Charlottenburg  
 Registernummer: HRB 235335 B
 
 
-#### Umsatzsteuer-ID:
+**Umsatzsteuer-ID:**
+
 Umsatzsteuer-Identifikationsnummer gemäß §27a Umsatzsteuergesetz: DE347779324
 
 

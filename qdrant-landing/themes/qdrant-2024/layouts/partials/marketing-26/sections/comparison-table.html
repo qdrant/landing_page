@@ -64,7 +64,7 @@
         {{- end }}
         {{- with $.actions }}
           {{- with index . $ci }}
-        <div class="comparison__phone-action">{{ partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" (cond (eq $col.highlight true) "primary" "secondary")) }}</div>
+        <div class="comparison__phone-action">{{ partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" (cond (eq $col.highlight true) "primary" "secondary") "decided" true) }}</div>
           {{- end }}
         {{- end }}
       </div>
@@ -109,7 +109,7 @@
             <td></td>
             {{- range $i, $col := $columns }}
             <td{{ if $col.highlight }} data-highlight{{ end }}>
-              {{- with index $.actions $i }}{{ partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" (cond (eq $col.highlight true) "primary" "secondary") "size" "sm") }}{{ end -}}
+              {{- with index $.actions $i }}{{ partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" (cond (eq $col.highlight true) "primary" "secondary") "decided" true "size" "sm") }}{{ end -}}
             </td>
             {{- end }}
           </tr>

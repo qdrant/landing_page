@@ -57,11 +57,18 @@
     }
   }
 }
+/* Its three blocks (head, button, list) are rows of the grid (subgrid), so every tier's button and list start on one
+   line however long its text above (the kit, design lead, 2026-12-04). */
 .pricing-tiers__tier {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--qd-spacing-32);
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: var(--qd-spacing-32);
+
+  & > .button {
+    align-self: start;
+  }
   padding: var(--qd-spacing-40) var(--qd-spacing-24);
 
   /* The highlighted tier: an indigo mark on its top edge. */
@@ -120,7 +127,7 @@
 .pricing-tiers__check {
   flex-shrink: 0;
   margin-block-start: 2px;
-  color: var(--web-indigo);
+  color: var(--web-success); /* teal, the sign of success (design lead, 2026-12-04) */
 }
 
 /* enterprise: wide cards, two side by side from lg. */

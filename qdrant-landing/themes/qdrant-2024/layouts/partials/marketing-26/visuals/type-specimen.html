@@ -1,0 +1,19 @@
+{{- /*
+  type-specimen: a specimen of one cut of Mona Sans on a 2:1 panel (the kit's, web/pages/brand-resources.tsx): the first
+  line large (48px), the others small and muted, each on one line.
+
+  Params:
+    font      string  required: "display", "sans", or "mono"
+    specimen  slice   required, the lines ("AaBb", the capitals, the small letters, the figures)
+
+  Example:
+    cover: { name: type-specimen, font: display, specimen: [AaBb, ABCDEFGHIJKLMNOPQRSTUVWXYZ] }
+*/ -}}
+{{- if not (in (slice "display" "sans" "mono") .font) }}{{ errorf "marketing-26/visuals/type-specimen: font %q is not display, sans, or mono (page %s)" .font .page.File.Path }}{{ end -}}
+{{- if not .specimen }}{{ errorf "marketing-26/visuals/type-specimen: specimen is required (page %s)" .page.File.Path }}{{ end -}}
+<div class="type-specimen" data-font="{{ .font }}">
+  {{- range $i, $line := .specimen }}
+  <span class="type-specimen__line"{{ if eq $i 0 }} data-lead{{ end }}>{{ $line }}</span>
+  {{- end }}
+</div>
+{{- /* */ -}}

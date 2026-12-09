@@ -20,6 +20,10 @@
 
   Example:
     {{ partial "marketing-26/sections/promo-banner.html" (dict "page" .Page "layout" "slim" "promo" .promo "tone" "blue") }}
+
+  Slim (the kit's 1.2, design lead, 2026-12-04): only the kicker's icon, on a 40px tile, the title with its line under
+  it in small text at every width, and the primary button; the kicker's label is left out. Split: the media column
+  narrower than the text, 7 to 4 from lg, so the cover is about as tall as the text.
 */ -}}
 {{- $promo := .promo -}}
 {{- if not $promo }}{{ errorf "marketing-26/promo-banner: promo is required (page %s)" .page.RelPermalink }}{{ end -}}
@@ -42,12 +46,12 @@
   <div class="section__inner">
     {{- if eq $layout "slim" }}
     <div class="promo-banner__slim web-plate">
-      <p class="kicker promo-banner__kicker">{{ $kicker }}{{ $promo.kicker }}</p>
-      <p class="promo-banner__line" id="{{ $titleId }}">
-        <span class="promo-banner__line-title">{{ $promo.title }}</span>
-        {{- with $promo.text }}<span class="promo-banner__line-text"> {{ . }}</span>{{ end -}}
-      </p>
-      {{ partial "marketing-26/components/arrow-link.html" (dict "label" $promo.action.label "href" $promo.action.href "size" "sm" "class" "promo-banner__link") }}
+      {{- with $promo.icon }}{{ partial "marketing-26/components/icon-tile.html" (dict "icon" . "tone" $tone "size" "md") }}{{ end }}
+      <div class="promo-banner__line">
+        <p class="promo-banner__line-title" id="{{ $titleId }}">{{ $promo.title }}</p>
+        {{- with $promo.text }}<p class="text-small promo-banner__line-text">{{ . }}</p>{{ end }}
+      </div>
+      {{ partial "marketing-26/components/button.html" (dict "label" $promo.action.label "href" $promo.action.href "class" "promo-banner__link") }}
     </div>
     {{- else }}
     <div class="promo-banner__split web-plate" data-media="{{ $media }}">

@@ -1,7 +1,6 @@
 {{- /* roadmap as Markdown: each stage as a heading with its line, and each plan, every product's, as a heading with its
        product and area, its line, and its link, unfiltered. */ -}}
-{{ with .header }}{{ partial "marketing-26/markdown/_header.md" . }}{{ end }}
-{{- $h := cond (isset . "header") "###" "##" -}}
+{{- $h := "##" -}}
 {{- $byId := dict }}
 {{- range .products }}{{ $byId = merge $byId (dict .id .) }}{{ end }}
 {{ range .stages }}

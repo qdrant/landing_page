@@ -64,6 +64,7 @@
 @import "./components/pagination.css" layer(components);
 @import "./components/search-field.css" layer(components);
 @import "./components/site-form.css" layer(components);
+@import "./components/prose.css" layer(components);
 
 /* Visuals for sections' visual slots (product screens, diagrams, canvas scenes) and card patterns. */
 @import "./visuals/console.css" layer(sections);
@@ -76,6 +77,7 @@
 @import "./visuals/web-ui.css" layer(sections);
 @import "./visuals/deployment-options.css" layer(sections);
 @import "./visuals/logo-tiles.css" layer(sections);
+@import "./visuals/brand.css" layer(sections);
 
 @import "./sections/navbar.css" layer(sections);
 @import "./sections/hero.css" layer(sections);

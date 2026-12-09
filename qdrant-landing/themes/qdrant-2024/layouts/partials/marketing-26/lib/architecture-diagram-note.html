@@ -1,8 +1,12 @@
 {{- /*
-  architecture-diagram-note: a connection's number in architecture-diagram (the kit's NoteMark): mono, in a small
-  hairline box on the page's background, so it sits over a line.
+  architecture-diagram-note: a connection's number in architecture-diagram (the kit's NoteMark): mono, on a small tag
+  tinted in a color family, the families in their default order by number (01 indigo, 02 teal, 03 blue, 04 purple...),
+  so a number has the same color on its line and in the legend (web.css .web-tone-tag; design lead, 2026-12-03).
 
   Params: the note (string, "01")
 */ -}}
-<span class="architecture-diagram__note">{{ . }}</span>
+{{- $tones := slice "indigo" "teal" "blue" "purple" "green" "orange" "pink" -}}
+{{- $n := int (strings.TrimLeft "0" (string .) | default "1") -}}
+{{- $tone := index $tones (mod (math.Max 0 (sub $n 1)) (len $tones)) -}}
+<span class="architecture-diagram__note web-tone-tag web-tone-{{ $tone }}">{{ . }}</span>
 {{- /* */ -}}

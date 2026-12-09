@@ -24,26 +24,33 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+/* The cells share their rows (subgrid): name, install line, links. */
 .sdk-grid__cell {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 20px;
   min-inline-size: 0;
   padding: var(--qd-spacing-32) var(--qd-spacing-24);
 }
-/* The language's name on a small text tile, until the languages' logos are exported. The kit's text-base sets the
-   size and the line height over the card heading's. */
+/* The name after its language's marks, each on a 32px bordered tile, 8px apart and 12px from the name (the kit). */
 .sdk-grid__name {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  inline-size: fit-content;
-  block-size: var(--qd-spacing-40);
-  padding-inline: var(--qd-spacing-12);
+  gap: var(--qd-spacing-12);
+}
+.sdk-grid__marks {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--qd-spacing-8);
+}
+.sdk-grid__mark {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
   border: 1px solid var(--web-line-strong);
-  border-radius: var(--radius-lg);
-  background: var(--muted);
-  font-size: var(--qd-font-size-16);
-  line-height: 1.5rem;
+  border-radius: var(--radius-md);
 }
 .sdk-grid__install {
   display: flex;
@@ -63,7 +70,7 @@
 
 /* tabs: one tab per language over its install line, on a plate in a tray. */
 .sdk-grid__tray {
-  border-radius: calc(var(--radius-xl) + 6px);
+  border-radius: calc(var(--radius-xl) + 4px);
 }
 .sdk-grid__plate {
   display: flex;

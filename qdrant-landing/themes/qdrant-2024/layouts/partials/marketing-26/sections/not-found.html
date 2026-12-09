@@ -40,8 +40,10 @@
     </div>
     {{- if or .primary .secondary }}
     <div class="not-found__actions">
-      {{- with .primary }}{{ partial "marketing-26/components/button.html" (dict "label" .label "href" .href "size" "lg") }}{{ end }}
-      {{- with .secondary }}{{ partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary" "size" "lg") }}{{ end }}
+      {{- $buttons := slice }}
+      {{- with .primary }}{{ $buttons = $buttons | append (dict "label" .label "href" .href "size" "lg") }}{{ end }}
+      {{- with .secondary }}{{ $buttons = $buttons | append (dict "label" .label "href" .href "variant" "secondary" "size" "lg") }}{{ end }}
+      {{- range partial "marketing-26/lib/action-group.html" $buttons }}{{ partial "marketing-26/components/button.html" . }}{{ end }}
     </div>
     {{- end }}
   </div>

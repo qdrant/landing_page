@@ -1,0 +1,40 @@
+{{- /*
+  prose: running text from content blocks, the kit's Prose (web/sections/article.tsx): headings, paragraphs, lists, a
+  quote, and a note on a plate with an info icon. Returns HTML. Used under the benchmark chart (its `notes`).
+
+  Params:
+    blocks  slice   required, maps of { type: "h2" | "h3", id?, text } | { type: "p", text, lines? } |
+                    { type: "list", items, ordered? } | { type: "note", text, items? } | { type: "quote", text, cite? };
+                    text may mark `code`, **bold**, and [links](href) (lib/inline.html)
+    page    Page    optional, for error messages
+*/ -}}
+{{- $where := "" -}}
+{{- with .page }}{{ $where = printf " (page %s)" .File.Path }}{{ end -}}
+{{- $html := "" -}}
+{{- range .blocks -}}
+  {{- if in (slice "h2" "h3") .type -}}
+    {{- $html = printf `%s<%s%s>%s</%s>` $html .type (cond (isset . "id") (printf ` id="%s"` (htmlEscape .id)) "") (partial "marketing-26/lib/inline.html" .text) .type -}}
+  {{- else if eq .type "p" -}}
+    {{- $text := "" -}}
+    {{- if .lines -}}
+      {{- range $l, $line := split .text "\n" }}{{ $text = printf `%s%s%s` $text (cond (gt $l 0) "<br>" "") (partial "marketing-26/lib/inline.html" $line) }}{{ end -}}
+    {{- else -}}
+      {{- $text = partial "marketing-26/lib/inline.html" (replace .text "\n" " ") -}}
+    {{- end -}}
+    {{- $html = printf `%s<p>%s</p>` $html $text -}}
+  {{- else if eq .type "list" -}}
+    {{- $tag := cond (eq .ordered true) "ol" "ul" -}}
+    {{- $items := "" -}}
+    {{- range .items }}{{ $items = printf `%s<li>%s</li>` $items (partial "marketing-26/lib/inline.html" .) }}{{ end -}}
+    {{- $html = printf `%s<%s>%s</%s>` $html $tag $items $tag -}}
+  {{- else if eq .type "note" -}}
+    {{- $items := "" -}}
+    {{- with .items }}{{ range . }}{{ $items = printf `%s<li>%s</li>` $items (partial "marketing-26/lib/inline.html" .) }}{{ end }}{{ $items = printf `<ul>%s</ul>` $items }}{{ end -}}
+    {{- $html = printf `%s<aside class="prose__note web-plate">%s<div><p>%s</p>%s</div></aside>` $html (partial "marketing-26/icon.html" (dict "name" "info" "size" 20 "class" "prose__note-icon")) (partial "marketing-26/lib/inline.html" .text) $items -}}
+  {{- else if eq .type "quote" -}}
+    {{- $html = printf `%s<blockquote class="prose__quote"><p>%s</p>%s</blockquote>` $html (partial "marketing-26/lib/inline.html" .text) (cond (isset . "cite") (printf `<footer>%s</footer>` (htmlEscape .cite)) "") -}}
+  {{- else -}}
+    {{- errorf "marketing-26/prose: block type %q is not h2, h3, p, list, note, or quote%s" .type $where -}}
+  {{- end -}}
+{{- end -}}
+{{- return (printf `<div class="prose" data-measure>%s</div>` $html | safeHTML) -}}

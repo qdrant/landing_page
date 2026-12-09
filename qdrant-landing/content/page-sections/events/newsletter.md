@@ -2,7 +2,6 @@
 # The site's HubSpot newsletter form (content/headless/newsletter.md).
 section: newsletter
 weight: 30
-layout: band
 hubspot:
   region: eu1
   portalId: "139603372"

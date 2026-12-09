@@ -1,7 +1,7 @@
 ---
 section: faq
 weight: 40
-layout: narrow
+layout: split
 header:
   title: FAQs
 items:

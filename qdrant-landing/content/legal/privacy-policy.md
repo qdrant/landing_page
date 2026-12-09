@@ -1,8 +1,16 @@
 ---
+# On the marketing-26 design: the brand kit's web/pages/legal.tsx, one long read set as the legal section with its
+# contents beside it, like the Bug Bounty page. The kit's web/content/legal.ts (privacyPolicy) is this page's text, word for word;
+# the legal section renders this file's own Markdown, so the text stays editable here. Its H1 is the legal section's
+# title, the heading this text opened with; a fourth heading level is a bold line, as in the kit.
 title: Privacy Policy
+type: marketing-26/legal
+outputs: [html, markdown]
+sections:
+  - section: legal
+    title: Privacy Policy
+    contentsTitle: Contents
 ---
-
-# Privacy Policy
 
 ## 1. Introduction
 
@@ -162,7 +170,7 @@ We have a legitimate interest in using sufficient storage and delivery capacity 
 
 Legal basis of the transfer to a country outside the EEA are standard contractual clauses. The security of the data transferred to the third country (i.e. a country outside the EEA) is guaranteed by standard data protection clauses (Art. 46 para. 2 lit. c GDPR) adopted by the EU Commission in accordance with the examination procedure under Art. 93 para. 2 of the GDPR, which we have agreed to with the provider.
 
-#### 4.3.1. Cloud Providers:
+**4.3.1. Cloud Providers:**
 
 Depending on the operating environment of our solution, we store information about the cloud provider used in the log files:
 
@@ -224,7 +232,7 @@ These payment processors are:
 
 ### 4.10. Third parties
 
-#### 4.10.1. HubSpot
+**4.10.1. HubSpot**
 
 We use HubSpot to manage leads, for landing pages, marketing automations, forms on the website, and for analytics. The provider is HubSpot, Inc., 25 1st Street Cambridge, MA 0214, USA. The provider processes usage data (e.g. web pages visited, interest in content, access times), content data (e.g. entries in online forms), and meta/communication data (e.g. device information, IP addresses) in the EU.
 
@@ -232,7 +240,7 @@ The legal basis for the processing is Art. 6 para. 1 s. 1 lit. f GDPR. We have a
 
 The data will be deleted when the purpose for which it was collected no longer applies and there is no obligation to retain it. Further information is available in the provider's privacy policy at https://legal.hubspot.com/de/privacy-policy.
 
-#### 4.10.2. Segment
+**4.10.2. Segment**
 
 We use Segment for analytics. The provider is Segment.io, Inc., 100 California Street Suite 700 San Francisco, CA 94111, USA. The provider processes usage data (e.g. web pages visited, interest in content, access times) and meta/communication data (e.g. device information, IP addresses) in the USA.
 
@@ -242,7 +250,7 @@ The legal basis for the transfer to a country outside the EEA are standard contr
 
 We delete the data when the purpose for which it was collected no longer applies. Further information is available in the provider's privacy policy at https://segment.com/legal/privacy/.
 
-#### 4.10.3. heyData
+**4.10.3. heyData**
 
 We have integrated a data protection seal on our website. The provider is heyData GmbH, Schützenstraße 5, 10117 Berlin, Germany. The provider processes meta/communication data (e.g. IP addresses) in the EU.
 
@@ -250,7 +258,7 @@ The legal basis of the processing is Art. 6 para. 1 s. 1 lit. f GDPR. We have a 
 
 As the data is masked after collection, there is no possibility to identify website visitors. Further information is available in the privacy policy of the provider at https://heydata.eu/en/privacy-policy.
 
-#### 4.10.4. Google Analytics
+**4.10.4. Google Analytics**
 
 We use Google Analytics for analytics. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Dublin, Ireland. The provider processes usage data (e.g. web pages visited, interest in content, access times) and meta/communication data (e.g. device information, IP addresses) in the USA.
 
@@ -260,7 +268,7 @@ The legal basis for the transfer to a country outside the EEA are standard contr
 
 The data will be deleted when the purpose for which it was collected no longer applies and there is no obligation to retain it. Further information is available in the provider's privacy policy at https://policies.google.com/privacy?hl=en-US.
 
-#### 4.10.5. Google Tag Manager
+**4.10.5. Google Tag Manager**
 
 We use Google Tag Manager for analytics and for advertisement. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. The provider processes usage data (e.g. web pages visited, interest in content, access times) in the USA.
 
@@ -270,7 +278,7 @@ The legal basis for the transfer to a country outside the EEA are adequacy decis
 
 We delete the data when the purpose for which it was collected no longer applies. Further information is available in the provider's privacy policy at https://policies.google.com/privacy?hl=en-US.
 
-#### 4.10.6. Mixpanel
+**4.10.6. Mixpanel**
 
 We use Mixpanel for analytics. The provider is Mixpanel, Inc., One Front Street, Floor 28, San Francisco, CA 94111, USA. The provider processes contact data (e.g. e-mail addresses, telephone numbers), meta/communication data (e.g. device information, IP addresses), and master data (e.g. names, addresses) in the USA.
 
@@ -280,7 +288,7 @@ The legal basis for the transfer to a country outside the EEA are adequacy decis
 
 The data will be deleted when the purpose for which it was collected no longer applies and there is no obligation to retain it. Further information is available in the provider's privacy policy at https://mixpanel.com/legal/privacy-policy/.
 
-#### 4.10.7. OneTrust
+**4.10.7. OneTrust**
 
 We use OneTrust to manage consents. The provider is OneTrust Technology Limited, Atlanta, GA, 1200 Abernathy Rd NE, Building 600, Atlanta, GA 30328, USA. The provider processes meta/communication data (e.g. device information, IP addresses) in the USA.
 
@@ -290,7 +298,7 @@ The transfer of personal data to a country outside the EEA takes place on the le
 
 The data will be deleted when the purpose for which it was collected no longer applies and there is no obligation to retain it. Further information is available in the provider's privacy policy at https://www.onetrust.com/privacy-notice/.
 
-#### 4.10.8. Chili Piper
+**4.10.8. Chili Piper**
 
 We use Chili Piper for lead routing. Inbound leads generated via our website and forms (processed in HubSpot, see section 4.10.1) are automatically qualified and routed to the responsible sales representative in Salesforce for follow-up. The provider is Chili Piper, Inc., One Dock 72 Way, Brooklyn, NY 11205, USA. The provider processes contact data (e.g. name, e-mail address, job title, company), content data (e.g. form submissions and information relevant to lead qualification and routing), and meta/communication data (e.g. device information, IP addresses) in the USA.
 
@@ -300,7 +308,7 @@ The legal basis for the transfer to a country outside the EEA are standard contr
 
 The data will be deleted when the purpose for which it was collected no longer applies and there is no obligation to retain it. Further information is available in the provider's privacy policy at https://www.chilipiper.com/privacy-policy.
 
-#### 4.10.9. Common Room
+**4.10.9. Common Room**
 
 We use Common Room to identify and analyze engagement signals from visitors to our website (e.g. page views, product usage signals, and account-level activity), for internal use in improving our sales and marketing processes. The provider is Common Room, Inc., 83 S King St Fl 8, Seattle, WA 98104, USA. The provider processes contact data (e.g. e-mail address, if available), meta/communication data (e.g. IP address, device and browser information, pages visited), and content data (e.g. product usage signals) in the USA.
 
@@ -346,7 +354,7 @@ We reserve the right to use log files before deleting the IP address to identify
 
 To use the Qdrant Cloud Service, your registration is required. The legal basis for the processing of your data is Art. 6 para. 1 letter b) of the GDPR, insofar as we require your data for the establishment and implementation of the contract for the use of the Qdrant Cloud Service. In the context of registration and profile creation, we process data as follows:
 
-#### 5.2.1. Registration
+**5.2.1. Registration**
 
 Registration only requires you to provide an email address.
 
@@ -363,13 +371,13 @@ For the purpose and scope of data transmission in the context of the use of sing
 
 To further secure the registration process and to offer the single sign-on procedure, we also use the "Auth0" service of the provider Auth0, Inc., 10800 NE 8th Street, Suite 600, Bellevue, WA 98004, U.S.A ("Auth0"). Auth0 and its subcontractors act for us as processors (Art. 28 of the GDPR) and process data solely for the purposes specified by us. In some cases, data may be transferred to and processed in countries outside the EU or the European Economic Area for this purpose ("Third Countries"). We have entered into an agreement with Auth0 which contains the standard contractual clauses pursuant to the EU Commission's Implementing Decision (EU) 2021/914 of 04.06.2021. Auth0 has also taken supplementary security measures, in particular implemented comprehensive encryption mechanisms, to ensure an adequate level of data protection even when processing your data in the U.S., and Auth0 has committed itself to the principles established under the EU-US Data Privacy Framework. The EU-US Data Privacy Framework has been acknowledged by the EU Commission as an adequate data transfer mechanism with respect to data transfers from the EU to the United States (Art. 45 of the GDPR).
 
-#### 5.2.2. Use of the Qdrant Cloud Service
+**5.2.2. Use of the Qdrant Cloud Service**
 
 Upon registration or receipt of an invitation e-mail, you may, at your sole discretion, create a user account to access and use the Qdrant Cloud Service. Using the Qdrant Cloud Service requires adherence to the terms and conditions of the agreement concluded between us and our customer. As set out therein in further detail, your account is a personal account, and only you are allowed to use the Qdrant Cloud Service under your user account. Thus, we will process your personal data that (a) you submit in the course of the registration or account creation procedure, and (b) we collect or generate in connection with your use of the Qdrant Cloud Service (including without limitation, any information related to your computer, server, or laptop that is part of your company's systems or network and that accesses, is managed or tracked by, or is registered to access, the Qdrant Cloud Service. We will process such personal data for the purposes of entering and maintaining a contractual relationship with our customer (Art. 6 para. 1 letter b of the GDPR), surveilling your compliance with and enforcing the agreement, ensuring system availability, IT and data security, all these purposes and processing activities serving and being required for our legitimate interest to run and constantly improve the Qdrant Cloud Service for the benefit of our customers, yourself as a user and ourselves (Art. 6 para. 1 letter f of the GDPR).
 
 Please note, however, that we will not use for our own business purposes any data (including your personal data), information or material you provide, submit or upload to the Qdrant Cloud Service unless: (a) to support our customer's and your use of the Qdrant Cloud Service and prevent or address service or technical problems; (b) in order to create aggregated data in accordance with our agreement with our customer; or (c) as our customer expressly permits in writing. In this respect, we have entered into an agreement in accordance with Art. 28 of the GDPR with our customer. Inasmuch as this data processing agreement allows us to create aggregated data, your personal data will by anonymized such that it does not include any identifying information of, or reasonably permit the identification of, our customer or any individual (including yourself).
 
-#### 5.2.3. Storage Periods
+**5.2.3. Storage Periods**
 
 If you, upon registration or receipt of an invitation email, decide to use and subscribe to the Qdrant Cloud Service, we will process your personal data as described above and store such personal data for as long as it is required for the respective purposes. However, we shall delete your personal data upon termination or expiry of the agreement between us and our customer at the latest. This does not apply, and we will be under no obligation to delete your personal data if and inasmuch as we are under a statutory retention obligation, in which case we will delete your personal data as soon as such obligation has expired.
 
@@ -395,23 +403,23 @@ If you enter data on the Qdrant Cloud Service, this data is transmitted via the 
 
 ### 5.7. Your rights
 
-#### 5.7.1. Rights as a data subject
+**5.7.1. Rights as a data subject**
 
 Pursuant to Art. 15 of the GDPR, you have the right to request information free of charge about the personal data that has been stored about you. In accordance with Art. 16, 17, and 18 of the GDPR, you also have the right to correct incorrect data and to restrict the processing or deletion of your personal data. All these rights exist in each case under the legal conditions or to the extent provided by law.
 
 You are also entitled, under the conditions set out in Art. 20 of the GDPR, to receive the personal data relating to you that has been stored in a structured, common, and machine-readable format and to transmit this data to another person responsible or to have it transmitted by us.
 
-#### 5.7.2. In particular: Your right to object
+**5.7.2. In particular: Your right to object**
 
 In addition, pursuant to Art. 21 para. 1 of the GDPR, you have the right to object to the processing of personal data concerning you which is carried out on the basis of Art. 6 para. 1 letter f) of the GDPR, including profiling, on grounds relating to your particular situation. We will comply with this objection insofar as the legal requirements for its assertion are met.
 
 If your personal data is processed for direct marketing purposes, you have the right to object at any time to the processing of your data for such marketing, including profiling, insofar as it is related to such direct marketing, in accordance with Art. 21 para. 2 of the GDPR. In such a case, we will no longer use your personal data for the purposes of direct marketing.
 
-#### 5.7.3. Contact address for exercising your rights
+**5.7.3. Contact address for exercising your rights**
 
 Please address any requests regarding your personal data to the contact details provided at the beginning of this privacy policy.
 
-#### 5.7.4. Right of appeal to the supervisory authority
+**5.7.4. Right of appeal to the supervisory authority**
 
 You also have the right to lodge a complaint with a data protection supervisory authority about our processing of personal data.
 

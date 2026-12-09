@@ -5,16 +5,15 @@
 # in backticks, links as [text](href).
 section: changelog
 weight: 20
-layout: feed
 products:
 - id: qdrant
   label: Qdrant
   title: Open-source vector search
-  tone: indigo
+  tone: amaranth
 - id: cloud
   label: Qdrant Cloud
   title: Managed and Hybrid Cloud
-  tone: teal
+  tone: indigo
 - id: private-cloud
   label: Qdrant Private Cloud
   title: Self-hosted on Kubernetes

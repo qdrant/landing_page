@@ -1,7 +1,7 @@
 ---
 section: steps
 weight: 30
-layout: cells
+layout: row
 header:
   kicker: Getting Started
   title: Set Up Your Hybrid Cluster in a Few Steps From the Console

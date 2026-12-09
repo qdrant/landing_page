@@ -23,6 +23,7 @@ groups:
       href: "https://console.cloud.google.com/marketplace/product/qdrant-public/qdrant?project=qdrant-public"
   - name: Microsoft Azure
     logo: partners/azure
+    mark: true
     text: Run Qdrant Cloud on Microsoft Azure, and choose to subscribe through Azure Marketplace.
     link:
       label: Get started for free
@@ -32,6 +33,7 @@ groups:
   partners:
   - name: Airnauts
     logo: partners/airnauts
+    mark: true
     text: "Airnauts is a digital product agency with offices in Warsaw, New York, and Paris that combines strategy, design, and technology. Its AI practice builds agents, copilots, and retrieval-augmented generation solutions on clients' own data."
   - name: Antz AI
     text: Antz AI is an agentic AI consulting and automation company based in Hyderabad, India. It builds enterprise systems for document intelligence and enterprise search that automate compliance, decisioning, and other knowledge-heavy work.

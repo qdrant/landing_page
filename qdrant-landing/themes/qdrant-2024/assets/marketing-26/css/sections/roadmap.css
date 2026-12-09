@@ -86,3 +86,9 @@
   margin-block-start: auto;
   padding-block-start: var(--qd-spacing-4);
 }
+/* A stage not being built yet: its cards' edges dashed (web.css .web-plate-dashed, design lead, 2026-12-05). The plate
+   clips at its outer edge, so the drawn edge over its border shows. */
+.roadmap__plan.web-plate-dashed {
+  overflow: clip;
+  overflow-clip-margin: border-box;
+}

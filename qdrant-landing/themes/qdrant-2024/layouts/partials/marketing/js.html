@@ -39,7 +39,7 @@
 
 {{ end }}
 
-{{ if or (eq .Section "customers") (and (not .IsPage) (eq .Section "blog")) }}
+{{ if and (not .IsPage) (eq .Section "blog") }}
   {{ $vendorSearchJs := resources.Get "lib/vendor/page-search.js" | js.Build | minify | resources.Fingerprint "sha512" }}
   <script src="{{ $vendorSearchJs.RelPermalink }}" type="module"></script>
   {{ $pageSearchJs := resources.Get "marketing/js/search/search.js" | js.Build | minify | resources.Fingerprint "sha512" }}
@@ -49,11 +49,6 @@
 {{ if and .IsPage (in (slice "blog" "benchmarks") .Section) }}
   {{ $pageSearchScrollJs := resources.Get "lib/vendor/page-search-scroll.js" | js.Build | minify | resources.Fingerprint "sha512" }}
   <script src="{{ $pageSearchScrollJs.RelPermalink }}"></script>
-{{ end }}
-
-{{ if in (slice "customers" "demo") .Section }}
-  {{ $catalogFiltersJs := resources.Get "marketing/js/catalog-filters.js" | js.Build | minify | resources.Fingerprint "sha512" }}
-  <script src="{{ $catalogFiltersJs.RelPermalink }}"></script>
 {{ end }}
 
 {{/* Bootstrap Popover is shared with the documentation part (assets/lib/vendor/) and is
@@ -126,7 +121,7 @@
      They load after lang-switcher.js, where code-snippet's deployment switcher used to load. */}}
 {{ partial "common/shortcode-assets/js.html" . }}
 
-{{ if in (slice "blog" "customers") .Section }}
+{{ if eq .Section "blog" }}
   <script>
     document.addEventListener('keydown', function (event) {
       if ((event.metaKey || event.ctrlKey) && event.key === 'k') {

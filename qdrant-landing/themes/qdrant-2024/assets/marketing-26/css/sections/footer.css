@@ -83,51 +83,61 @@
   }
 }
 
-/* The newsletter on a plate, and the certification badges, on a line that reaches the rails. */
+/* The badges and the newsletter (the kit's 2.0, design lead, 2026-12-05): no card, two halves split by a hairline at
+   the container's very center that runs from the line above to the legal bar's; stacked under lg, the newsletter
+   under a line that reaches the rails. */
 .footer__middle {
   display: grid;
-  gap: var(--qd-spacing-32);
-  padding-block-start: var(--qd-spacing-40);
 
   @media (width >= 1024px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: end;
   }
 }
-.footer__newsletter {
+.footer__compliance {
   display: flex;
   flex-direction: column;
   gap: var(--qd-spacing-16);
-  padding: var(--qd-spacing-24);
-  border-radius: var(--radius-xl);
+  padding-block: var(--qd-spacing-40);
 
-  & .hubspot-form {
-    max-inline-size: 28rem;
+  @media (width >= 1024px) {
+    padding-inline-end: var(--web-rail-gap);
   }
 }
-.footer__newsletter-text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--qd-spacing-4);
-}
-.footer__newsletter-title {
-  font-weight: var(--font-weight-medium);
-}
-.footer__newsletter-description {
-  max-inline-size: 28rem;
+.footer__label {
   color: var(--muted-foreground);
-  font-size: var(--qd-font-size-14);
-  line-height: var(--qd-line-height-150);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 .footer__badges {
   display: flex;
   align-items: center;
   gap: var(--qd-spacing-24);
   color: var(--muted-foreground);
+}
+.footer__newsletter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  margin-inline: calc(-1 * var(--web-rail-gap));
+  padding: var(--qd-spacing-40) var(--web-rail-gap);
+  border-block-start: 1px solid var(--web-line);
 
   @media (width >= 1024px) {
-    justify-content: flex-end;
+    margin-inline: 0;
+    padding-inline-end: 0;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--web-line);
   }
+  & .hubspot-form {
+    max-inline-size: 28rem;
+  }
+}
+.footer__newsletter-title {
+  color: var(--foreground);
+  font-weight: var(--qd-font-weight-medium);
 }
 
 /* The legal bar. */

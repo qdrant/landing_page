@@ -1,0 +1,59 @@
+/* The About and Brand Resources visuals (partials/marketing-26/visuals/photo.html, logo-file.html, color-swatch.html,
+   type-specimen.html), from the kit's web/pages/about.tsx and brand-resources.tsx. */
+.photo-visual {
+  display: block;
+  inline-size: 34rem;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+/* A logo on the background it's made for, the same in both themes. */
+.logo-file {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2 / 1;
+  background: var(--qd-color-neutral-950);
+
+  &[data-background="light"] {
+    background: var(--qd-color-neutral-0);
+  }
+}
+.logo-file__image {
+  block-size: 40px;
+  inline-size: auto;
+  max-inline-size: 70%;
+}
+.color-swatch {
+  aspect-ratio: 2 / 1;
+}
+.type-specimen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--qd-spacing-8);
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  padding-inline: var(--qd-spacing-24);
+  color: var(--foreground);
+  font-family: var(--qd-font-family-sans);
+
+  &[data-font="display"] {
+    font-family: var(--qd-font-family-display);
+  }
+  &[data-font="mono"] {
+    font-family: var(--qd-font-family-mono);
+  }
+}
+.type-specimen__line {
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  &[data-lead] {
+    color: var(--foreground);
+    font-size: 3rem;
+    line-height: 1;
+  }
+}

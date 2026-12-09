@@ -83,43 +83,76 @@
   flex-direction: column;
   border-block-end: 1px solid var(--web-line);
 }
+/* A talk: the speakers' faces, the talk, and the company's logo at the row's right end from md; on phones the time
+   across, then the faces beside the logo, then the talk (the kit, 2026-12-05). */
 .event-agenda__session {
   display: grid;
-  gap: var(--qd-spacing-8) var(--qd-layout-column-gap);
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--qd-spacing-16) var(--qd-layout-column-gap);
   padding-block: var(--qd-spacing-24);
   border-block-start: 1px solid var(--web-line);
 
   @media (width >= 768px) {
-    grid-template-columns: 12rem minmax(0, 1fr);
+    grid-template-columns: 5rem minmax(0, 1fr) 10rem;
 
     [data-timed] > & {
-      grid-template-columns: 7rem 10rem minmax(0, 1fr);
+      grid-template-columns: 7rem 5rem minmax(0, 1fr) 10rem;
     }
   }
 }
 .event-agenda__time {
+  grid-column: span 2;
   color: var(--foreground);
   font-family: var(--qd-font-family-mono);
   font-size: var(--qd-font-size-14);
   line-height: 1.25rem; /* the kit's text-sm sets it */
   font-variant-numeric: tabular-nums;
-}
-.event-agenda__company {
-  color: var(--muted-foreground);
-  font-family: var(--qd-font-family-mono);
-  font-size: var(--qd-font-size-12);
-  line-height: 1rem; /* the kit's text-xs sets it */
-  text-transform: uppercase;
 
   @media (width >= 768px) {
-    padding-block-start: var(--qd-spacing-4);
+    grid-column: auto;
   }
 }
+.event-agenda__faces {
+  display: flex;
+
+  & > .team-grid-photo + .team-grid-photo {
+    margin-inline-start: -12px;
+  }
+  & > .team-grid-photo .avatar {
+    box-shadow: 0 0 0 2px var(--background);
+  }
+}
+.event-agenda__company {
+  display: flex;
+  justify-content: flex-end;
+
+  @media (width >= 768px) {
+    order: 1;
+  }
+}
+.event-agenda__company-name {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: var(--qd-font-size-18);
+  line-height: 1.75rem;
+  font-weight: var(--qd-font-weight-medium);
+  letter-spacing: -0.025em;
+}
+.event-agenda__logo {
+  --brand-logo-max-width: 10rem;
+  color: var(--muted-foreground);
+}
 .event-agenda__talk {
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--qd-spacing-8);
+
+  @media (width >= 768px) {
+    grid-column: auto;
+  }
 }
 /* The kit's heading.card with text-lg: 18px on its 28px line. */
 .event-agenda__talk-title {

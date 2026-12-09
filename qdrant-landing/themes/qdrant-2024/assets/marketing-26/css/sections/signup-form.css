@@ -18,7 +18,7 @@
 
   @media (width >= 1024px) {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    column-gap: var(--qd-layout-column-gap);
+    column-gap: var(--qd-spacing-96); /* the form 96px from the content beside it (the kit, 2026-12-05) */
   }
 }
 .signup-form__sticky {
@@ -44,17 +44,25 @@
 }
 
 /* application: plates 8px apart, each an icon tile and its text. */
+/* application: the benefits on hairlines, like the waitlist's reasons, each icon's tile where the waitlist has its
+   number (the kit, design lead, 2026-12-05); the title's first line level with the tile's middle. */
 .signup-form__plates {
   display: flex;
   flex-direction: column;
-  gap: var(--qd-spacing-8);
+  border-block-start: 1px solid var(--web-line);
 }
 .signup-form__plate {
   display: flex;
-  align-items: flex-start;
-  gap: var(--qd-spacing-16);
-  padding: 20px;
-  border-radius: var(--radius-xl);
+  gap: 20px;
+  padding-block: var(--qd-spacing-24);
+  border-block-end: 1px solid var(--web-line);
+
+  & > .icon-tile {
+    flex-shrink: 0;
+  }
+  & > .signup-form__benefit-text {
+    padding-block-start: var(--qd-spacing-4);
+  }
 }
 
 /* waitlist: numbered rows between hairlines, the number in mono indigo. */
@@ -69,9 +77,18 @@
   padding-block: var(--qd-spacing-24);
   border-block-end: 1px solid var(--web-line);
 }
+/* The number centered on the title's first line: its box takes the title's line height (the kit, 2026-12-05). */
 .signup-form__number {
-  color: var(--web-indigo-text);
-  font-family: var(--qd-font-family-mono);
-  font-size: var(--qd-font-size-14);
-  line-height: 1.25rem; /* the kit's text-sm sets it */
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  block-size: 1lh;
+
+  & > span {
+    color: var(--web-indigo-text);
+    font-family: var(--qd-font-family-mono);
+    font-size: var(--qd-font-size-14);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
 }
