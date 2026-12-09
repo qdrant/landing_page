@@ -6,6 +6,8 @@
  * boosting keeps the eligible offers and moves nearer ones up with a decay, and
  * (3) changing the radius changes which offers are eligible at all. The third
  * map has a slider, and it animates the radius until the reader touches it.
+ * The shopper pin is shared by the three maps: drag it on any map, or focus a
+ * map and use the arrow keys, and all three recompute.
  *
  * Real data: product names and the similarity to the query "writing desk"
  * (BGE small English v1.5), from static/articles_data/ecommerce-search/wands-418.json.
@@ -122,7 +124,6 @@ export async function mount(node) {
     }
     p.x = x;
     p.y = y;
-    p.d = Math.hypot(x, y);
     if (k === 1) p.ret = 0;
   });
 
@@ -145,12 +146,14 @@ export async function mount(node) {
   };
 
   const panels = [];
+  const pin = { x: 0, y: 0 };
+  const dist = (p) => Math.hypot(p.x - pin.x, p.y - pin.y);
 
   function panel(kind, tag, title, caption, label) {
     const box = html('section', { class: 'eci-panel', 'aria-label': label });
     const head = html('header', { class: 'eci-head' }, html('span', { class: 'eci-tag', text: tag }), html('h3', { class: 'eci-title', text: title }));
     const mapBox = html('div', { class: 'eci-map' });
-    const svg = el('svg', { class: 'eci-svg', role: 'img', 'aria-label': label }, null);
+    const svg = el('svg', { class: 'eci-svg', role: 'application', tabindex: '0', 'aria-label': label }, null);
     mapBox.append(svg);
     const defs = el('defs', {}, svg);
     const grad = el('radialGradient', { id: `eci-decay-${kind}` }, defs);
@@ -176,11 +179,11 @@ export async function mount(node) {
       return c;
     });
     const rankLayer = el('g', {}, svg);
-    const pin = el('g', { class: 'eci-pin' }, svg);
-    el('circle', { r: 9, class: 'eci-pin-ring' }, pin);
-    el('circle', { r: 3.5, class: 'eci-pin-dot' }, pin);
+    const pinG = el('g', { class: 'eci-pin' }, svg);
+    el('circle', { r: 9, class: 'eci-pin-ring' }, pinG);
+    el('circle', { r: 3.5, class: 'eci-pin-dot' }, pinG);
     box.append(head, mapBox);
-    const p = { kind, box, mapBox, svg, land, scaleG, zone, heat, dots, rankLayer, pin, credit, W: 360 };
+    const p = { kind, box, mapBox, svg, land, scaleG, zone, heat, dots, rankLayer, pinG, credit, W: 360 };
     const cap = html('p', { class: 'eci-caption', text: caption });
     box.append(cap);
     p.extra = html('div', { class: 'eci-extra' });
@@ -190,9 +193,9 @@ export async function mount(node) {
     return p;
   }
 
-  const A = panel('filter', 'Geo filter', 'The Radius Removes Offers', 'Offers outside the radius are removed, however well their product matches the query.', 'Map with a 15-kilometer radius that keeps nearby offers and removes the others');
-  const B = panel('boost', 'Score boosting', 'Bonuses Reorder What Is Left', 'Inside the radius, free returns and a closer pickup point add a bonus, so nearer offers move up and none are removed.', 'Map where nearby offers with free returns rank first');
-  const C = panel('radius', 'Radius change', 'The Radius Sets the Candidates', 'A wider radius admits more offers and a narrower one admits fewer, so it changes which products can win.', 'Map with an adjustable pickup radius');
+  const A = panel('filter', 'Geo filter', 'The Radius Removes Offers', 'Drag the pin. Offers outside the radius are removed, however well their product matches the query.', 'Map with a 15-kilometer radius that keeps nearby offers and removes the others');
+  const B = panel('boost', 'Score boosting', 'Bonuses Reorder What Is Left', 'Drag the pin. Inside the radius, free returns and a closer pickup point add a bonus, so nearer offers move up and none are removed.', 'Map where nearby offers with free returns rank first');
+  const C = panel('radius', 'Radius change', 'The Radius Sets the Candidates', 'A wider radius admits more offers and a narrower one admits fewer, so it changes which products can win. Drag the pin or the slider.', 'Map with an adjustable pickup radius');
 
   const slider = html('input', { class: 'eci-range', type: 'range', min: '3', max: '30', step: '1', value: String(RADIUS), 'aria-label': 'Pickup radius in kilometers' });
   const count = html('span', { class: 'eci-count' });
@@ -212,7 +215,7 @@ export async function mount(node) {
     p.scaleG.setAttribute('transform', `translate(${W / 2} ${W / 2}) scale(${ppk} ${-ppk})`);
     p.credit.setAttribute('x', W - 6);
     p.credit.setAttribute('y', W - 6);
-    p.pin.setAttribute('transform', `translate(${W / 2} ${W / 2})`);
+    p.pinG.setAttribute('transform', `translate(${W / 2 + pin.x * ppk} ${W / 2 - pin.y * ppk})`);
   }
   const X = (p, x) => p.W / 2 + x * p.ppk;
   const Y = (p, y) => p.W / 2 - y * p.ppk;
@@ -227,32 +230,38 @@ export async function mount(node) {
 
   function renderA() {
     size(A);
-    A.zone.setAttribute('cx', A.W / 2);
-    A.zone.setAttribute('cy', A.W / 2);
+    A.zone.setAttribute('cx', X(A, pin.x));
+    A.zone.setAttribute('cy', Y(A, pin.y));
     A.zone.setAttribute('r', RADIUS * A.ppk);
     A.heat.setAttribute('r', 0);
     A.rankLayer.replaceChildren();
     items.forEach((p, k) => {
-      const out = p.d > RADIUS;
+      const out = dist(p) > RADIUS;
       place(A, k, 4.5, out ? 'is-off' : p.ret ? 'is-ret' : '');
     });
     // The best match sits outside the radius, so the filter has something to drop.
     const best = items[0];
-    el('circle', { class: 'eci-best', cx: X(A, best.x), cy: Y(A, best.y), r: 9 }, A.rankLayer);
+    el('circle', { class: `eci-best${dist(best) > RADIUS ? '' : ' is-kept'}`, cx: X(A, best.x), cy: Y(A, best.y), r: 9 }, A.rankLayer);
   }
 
   function renderB() {
     size(B);
-    B.zone.setAttribute('cx', B.W / 2);
-    B.zone.setAttribute('cy', B.W / 2);
+    B.zone.setAttribute('cx', X(B, pin.x));
+    B.zone.setAttribute('cy', Y(B, pin.y));
     B.zone.setAttribute('r', RADIUS * B.ppk);
-    B.heat.setAttribute('cx', B.W / 2);
-    B.heat.setAttribute('cy', B.W / 2);
+    B.heat.setAttribute('cx', X(B, pin.x));
+    B.heat.setAttribute('cy', Y(B, pin.y));
     B.heat.setAttribute('r', RADIUS * B.ppk);
     const scored = items
-      .map((p, k) => ({ p, k, score: p.sim + RETURNS_W * p.ret + GEO_W * decay(p.d) }))
-      .filter((s) => s.p.d <= RADIUS)
+      .map((p, k) => ({ p, k, score: p.sim + RETURNS_W * p.ret + GEO_W * decay(dist(p)) }))
+      .filter((s) => dist(s.p) <= RADIUS)
       .sort((a, b) => b.score - a.score);
+    if (!scored.length) {
+      items.forEach((p, k) => place(B, k, 3, 'is-off'));
+      B.rankLayer.replaceChildren();
+      B.svg.setAttribute('aria-label', 'Map with no eligible offers inside the radius');
+      return;
+    }
     const lo = Math.min(...scored.map((s) => s.score));
     const hi = Math.max(...scored.map((s) => s.score));
     items.forEach((p, k) => place(B, k, 3, 'is-off'));
@@ -285,14 +294,14 @@ export async function mount(node) {
 
   function renderC() {
     size(C);
-    C.zone.setAttribute('cx', C.W / 2);
-    C.zone.setAttribute('cy', C.W / 2);
+    C.zone.setAttribute('cx', X(C, pin.x));
+    C.zone.setAttribute('cy', Y(C, pin.y));
     C.zone.setAttribute('r', Math.round(radiusC) * C.ppk);
     C.heat.setAttribute('r', 0);
     let n = 0;
     const rr = Math.round(radiusC);
     items.forEach((p, k) => {
-      const ok = p.d <= rr;
+      const ok = dist(p) <= rr;
       if (ok) n++;
       place(C, k, 4.5, ok ? (p.ret ? 'is-ret' : '') : 'is-off');
     });
@@ -308,11 +317,49 @@ export async function mount(node) {
   }
   renderAll();
 
+  // Drag the pin on any map, or use the arrow keys on a focused map.
+  const limit = VIEW - 2;
+  const setPin = (x, y) => {
+    pin.x = Math.max(-limit, Math.min(limit, x));
+    pin.y = Math.max(-limit, Math.min(limit, y));
+    renderAll();
+  };
+  for (const p of panels) {
+    let dragging = false;
+    const at = (event) => {
+      const box = p.svg.getBoundingClientRect();
+      setPin((((event.clientX - box.left) / box.width) * p.W - p.W / 2) / p.ppk, (p.W / 2 - ((event.clientY - box.top) / box.height) * p.W) / p.ppk);
+    };
+    p.svg.addEventListener('pointerdown', (event) => {
+      stop();
+      dragging = true;
+      p.svg.setPointerCapture(event.pointerId);
+      at(event);
+    });
+    p.svg.addEventListener('pointermove', (event) => {
+      if (dragging) at(event);
+    });
+    p.svg.addEventListener('pointerup', () => {
+      dragging = false;
+    });
+    p.svg.addEventListener('keydown', (event) => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
+      if (!d) return;
+      event.preventDefault();
+      stop();
+      setPin(pin.x + d[0], pin.y + d[1]);
+    });
+  }
+
   // The radius map breathes until the reader takes over; reduced motion keeps it still.
   const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let playing = motion;
   let raf = 0;
   let t0 = 0;
+  function stop() {
+    playing = false;
+    cancelAnimationFrame(raf);
+  }
   const frame = (t) => {
     if (!playing) return;
     if (!t0) t0 = t;
@@ -320,10 +367,7 @@ export async function mount(node) {
     renderC();
     raf = requestAnimationFrame(frame);
   };
-  const stop = () => {
-    playing = false;
-    cancelAnimationFrame(raf);
-  };
+
   slider.addEventListener('input', () => {
     stop();
     radiusC = Number(slider.value);

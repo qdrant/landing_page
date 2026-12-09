@@ -8,7 +8,8 @@
 .eci .eci-tag { width: fit-content; padding: 3px 8px; border: 1px solid var(--im-line-2); border-radius: 999px; font: 500 12px/1.2 var(--im-mono); color: var(--im-muted); }
 .eci .eci-title { margin: 0; font: 600 17px/1.3 var(--im-font); color: var(--im-fg); }
 .eci .eci-map { border-block: 1px solid var(--im-line); }
-.eci .eci-svg { display: block; width: 100%; }
+.eci .eci-svg { display: block; width: 100%; touch-action: none; cursor: crosshair; }
+.eci .eci-svg:focus-visible { outline: 2px solid var(--im-violet); outline-offset: -2px; }
 .eci .eci-land { fill: color-mix(in srgb, var(--im-fg) 13%, var(--im-bg)); }
 .eci .eci-urban { fill: color-mix(in srgb, var(--im-fg) 7%, transparent); stroke: none; }
 .eci .eci-park { fill: color-mix(in srgb, var(--im-bg) 14%, transparent); stroke: none; }
@@ -26,6 +27,7 @@
 .eci .eci-dot.is-off { fill: var(--im-dim); opacity: 0.6; }
 .eci .eci-leader { stroke: var(--im-fg); stroke-width: 1.2; opacity: 0.6; pointer-events: none; }
 .eci .eci-best { fill: none; stroke: var(--im-red, var(--im-orange)); stroke-width: 1.8; stroke-dasharray: 3 3; pointer-events: none; }
+.eci .eci-best.is-kept { stroke: var(--im-teal); }
 .eci .eci-rank circle { fill: var(--im-bg); stroke: var(--im-fg); stroke-width: 1.8; }
 .eci .eci-rank text { font: 600 11px var(--im-mono); fill: var(--im-fg); }
 .eci .eci-rank { pointer-events: none; }
