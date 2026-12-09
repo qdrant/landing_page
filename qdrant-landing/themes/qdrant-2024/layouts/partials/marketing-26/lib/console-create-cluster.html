@@ -136,7 +136,7 @@
                 </div>
                 {{- end }}
                 <div data-cc-if="hybrid"{{ if not $hybrid }} hidden{{ end }}>
-                  {{- $mark := printf `<span class="console-app__k8s" aria-hidden="true">%s</span>` (partial "marketing-26/icon.html" (dict "name" "ship-wheel" "size" 14)) }}
+                  {{- $mark := partial "marketing-26/lib/console-logo.html" (dict "provider" "k3s" "class" "console-app__logo--select") }}
                   {{ partial "marketing-26/lib/console-select.html" (dict "id" (printf "%s-environment" $id) "label" "Hybrid Cloud Environment" "options" (slice (dict "value" $d.hybridEnvironment "label" $d.hybridEnvironment)) "value" $d.hybridEnvironment "class" "console-app__select--environment" "mark" $mark) }}
                 </div>
               </div>

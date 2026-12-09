@@ -5,9 +5,8 @@
   GPU column when one has GPUs) or as cards, and "No clusters match." when the filters leave none. Both views are
   rendered; <qd-console-app> (js/console-app.js) filters them, switches between them, and runs the selects.
 
-  Still, as the kit's go to other Console screens: a row or card (the kit opens its cluster) and Open Cluster UI
-  (the kit opens its collections), drawn as the kit draws them, with aria-disabled on Open Cluster UI. Labels has
-  no labels to pick in the kit's example either.
+  Still, as the kit's go to other Console screens: a row or card (the kit opens its cluster), drawn as the kit draws
+  it. Labels has no labels to pick in the kit's example either.
 
   Params:
     id        string  required, a prefix for the ids in the list
@@ -72,7 +71,7 @@
           <td>{{ partial "marketing-26/lib/console-resource.html" . }}</td>
           {{- end }}
           {{- if $gpu }}
-          <td>{{ partial "marketing-26/lib/console-resource.html" (dict "icon" "circuit-board" "total" (printf "%d GPU" (int (mul $c.gpu $c.nodes))) "perNode" (partial "marketing-26/lib/console-amount.html" $c.gpu)) }}</td>
+          <td>{{ partial "marketing-26/lib/console-resource.html" (dict "icon" "loader-pinwheel" "total" (printf "%d GPU" (int (mul $c.gpu $c.nodes))) "perNode" (partial "marketing-26/lib/console-amount.html" $c.gpu)) }}</td>
           {{- end }}
         </tr>
         {{- end }}

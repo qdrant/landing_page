@@ -19,7 +19,7 @@
   }
 }
 .newsletter__cell {
-  padding: var(--qd-spacing-48) var(--qd-spacing-24);
+  padding: var(--qd-spacing-48) var(--web-rail-gap);
 
   @media (width >= 1024px) {
     padding-block: var(--qd-spacing-64);

@@ -72,7 +72,8 @@
             <div class="changelog__body">
               <div class="changelog__meta">
                 {{- partial "marketing-26/lib/product-tag.html" (dict "product" $p "bare" true) }}
-                {{- if $version }}<h3 class="changelog__version">{{ .title }}</h3>{{ end }}
+                {{- /* A version is a label beside its product, not a heading (the kit, design lead, 2026-12-05). */}}
+                {{- if $version }}<span class="changelog__version">{{ .title }}</span>{{ end }}
                 {{- with .kind }}<span class="text-xsmall changelog__kind">{{ . }}</span>{{ end }}
               </div>
               {{- if not $version }}<h3 class="heading-card">{{ .title }}</h3>{{ end }}

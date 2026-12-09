@@ -33,7 +33,8 @@
   {{- $points = $points | append (dict "id" $id "x" (printf "%.1f" (mul (mul (math.Cos $a) $r) 190.0)) "y" (printf "%.1f" (mul (mul (math.Sin $a) $r) 165.0))) }}
 {{- end -}}
 
-{{- /* The payload, as JSON.stringify(payload, null, 2) gives it, colored like product/lib/json.tsx. The Copy button
+{{- /* The payload, as JSON.stringify(payload, null, 2) gives it, colored like product/lib/json.tsx (keys red, strings
+       blue, braces in the palette's orange; design lead, 2026-12-03). The Copy button
        copies this text (js/web-ui.js reads it from the <pre>). */ -}}
 {{- $jsonHTML := slice -}}
 {{- range $i, $p := $open.payload }}
@@ -147,7 +148,7 @@
               {{ partial "marketing-26/components/button.html" (dict "label" "Copy payload" "variant" "ghost" "size" "icon-xs" "icon" "copy" "class" "web-ui__icon-button" "attrs" (dict "data-copy" "payload")) }}
               {{ partial "marketing-26/components/button.html" (dict "label" "Edit payload" "variant" "ghost" "size" "icon-xs" "icon" "pencil" "class" "web-ui__icon-button") }}
             </div>
-            <pre class="web-ui__json">{{ printf "{\n%s\n}" (delimit $jsonHTML "\n") | safeHTML }}</pre>
+            <pre class="web-ui__json">{{ printf "<span class=\"web-ui__json-bracket\">{</span>\n%s\n<span class=\"web-ui__json-bracket\">}</span>" (delimit $jsonHTML "\n") | safeHTML }}</pre>
           </div>
           <div class="web-ui__separator" role="separator"></div>
           <div class="web-ui__vectors">

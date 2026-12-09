@@ -17,11 +17,20 @@
 {{- if not .label }}{{ errorf "marketing-26/arrow-link: label is required" }}{{ end -}}
 {{- if not .href }}{{ errorf "marketing-26/arrow-link: href is required (%s)" .label }}{{ end -}}
 {{- $external := or .external (partial "marketing-26/lib/external-link.html" .href).external -}}
+{{- /* The chevron follows the last word (the kit, 2026-12-05): the label splits before it, and that word and the
+       chevron never break apart, so a link that wraps never leaves the chevron alone on a line. */ -}}
+{{- $words := split .label " " -}}
+{{- $last := index (last 1 $words) 0 -}}
+{{- $head := "" -}}
+{{- if gt (len $words) 1 }}{{ $head = printf "%s " (delimit (first (sub (len $words) 1) $words) " ") }}{{ end -}}
 <a class="arrow-link web-link web-arrow-link{{ with .class }} {{ . }}{{ end }}" href="{{ .href }}" data-size="{{ .size | default "default" }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>
-  {{- .label -}}{{ if $external }}<span class="visually-hidden"> (opens in a new tab)</span>{{ end -}}
-  <svg class="arrow-link__icon web-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path class="web-arrow-shaft" d="M6 12h11.5" />
-    <path class="web-arrow-head" d="m9 18 6-6-6-6" />
-  </svg>
+  {{- $head -}}
+  <span class="arrow-link__last">
+    {{- $last -}}{{ if $external }}<span class="visually-hidden"> (opens in a new tab)</span>{{ end -}}
+    <svg class="arrow-link__icon web-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path class="web-arrow-shaft" d="M6 12h11.5" />
+      <path class="web-arrow-head" d="m9 18 6-6-6-6" />
+    </svg>
+  </span>
 </a>
 {{- /* */ -}}

@@ -2,8 +2,8 @@
   partner-directory-partner: one partner's content in the partner directory (the kit's PartnerBody and Wordmark): its
   logo in place of its name (design lead, 2026-12-05), in one color at an even optical size in a 40px row
   (components/brand-logo.html); without a logo in the kit, its name in the same row. A logo that's a symbol alone
-  (`mark`: Azure's, Airnauts') keeps the name beside it. The heading (an H4 under the category's H3) always holds the
-  name for screen readers. Then its line and its link where the site has one.
+  (`mark`: Azure's, Airnauts') keeps the name beside it, at 40px like a square logo (2026-12-05). The heading (an H4
+  under the category's H3) always holds the name for screen readers. Then its line and its link where the site has one.
 
   Params:
     partner  map  required { name, text, logo? (its id in the kit's web/content/brand-logos.ts, "partners/aws"),
@@ -11,7 +11,7 @@
 */ -}}
 {{- with .partner -}}
 {{- $logo := "" -}}
-{{- with .logo }}{{ $logo = partial "marketing-26/components/brand-logo.html" (dict "id" . "area" (cond $.partner.mark 784 2400) "max" (cond $.partner.mark 28 40) "decorative" true "class" "partner-directory__logo") }}{{ end -}}
+{{- with .logo }}{{ $logo = partial "marketing-26/components/brand-logo.html" (dict "id" . "area" (cond $.partner.mark 1600 2400) "max" 40 "decorative" true "class" "partner-directory__logo") }}{{ end -}}
 {{- $name := htmlEscape .name -}}
 {{- if and $logo (not .mark) }}{{ $name = printf `<span class="visually-hidden">%s</span>` $name }}{{ end -}}
 <h4 class="heading-card partner-directory__name">{{ $logo | safeHTML }}{{ $name | safeHTML }}</h4>

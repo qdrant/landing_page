@@ -149,7 +149,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: var(--qd-spacing-40);
-  padding: var(--qd-spacing-40) var(--qd-spacing-24);
+  padding: var(--qd-spacing-40) var(--web-rail-gap);
 
   @media (width >= 1024px) {
     padding-block: var(--qd-spacing-48);

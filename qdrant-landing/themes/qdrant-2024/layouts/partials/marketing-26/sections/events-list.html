@@ -54,20 +54,22 @@
     {{- end }}
     <div class="events-list__groups">
       {{- range $g := $groups }}
-      <div class="events-list__group">
+      {{- /* The group's name is a kicker, not a heading (the kit, design lead, 2026-12-05): 12px mono reads as a label,
+             so the group is a section labeled by its name, set in a <p> the way section-header sets a kicker. */}}
+      <section class="events-list__group"{{ with $g.title }} aria-label="{{ . }}"{{ end }}>
         {{- with $g.title }}
-        <h2 class="kicker events-list__group-title" id="{{ $base }}-{{ $g.key }}">
+        <p class="kicker events-list__group-title" id="{{ $base }}-{{ $g.key }}">
           {{- printf `<span class="events-list__node">%s</span>` (partial "marketing-26/lib/cube.html" .) | safeHTML }}
           {{- . }}
           <span class="events-list__count">{{ len $g.events }}</span>
-        </h2>
+        </p>
         {{- end }}
         <ul class="events-list__list">
           {{- range $g.events }}
           {{ partial "marketing-26/lib/events-list-event.html" (dict "event" . "layout" $layout) }}
           {{- end }}
         </ul>
-      </div>
+      </section>
       {{- end }}
     </div>
   </div>

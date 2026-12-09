@@ -52,7 +52,7 @@
   display: flex;
   align-items: center;
   gap: var(--qd-spacing-16);
-  padding: 20px var(--qd-spacing-24);
+  padding: 20px var(--web-rail-gap);
 }
 /* The name and the role stacked on phones, side by side on one baseline from sm. */
 .team-grid__row-text {

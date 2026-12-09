@@ -4,7 +4,8 @@
   css/visuals/console-app.css shows the one for the theme. Decorative: the control around it names the provider.
 
   Params:
-    provider  string  required: "aws", "google-cloud", or "azure"
+    provider  string  required: "aws", "google-cloud", "azure", or "k3s" (a Hybrid Cloud environment, the kit's
+                      K3sLogo)
     class     string  optional, extra classes (a size)
 */ -}}
 {{- $class := printf "console-app__logo%s" (cond (isset . "class") (printf " %s" .class) "") -}}
