@@ -160,7 +160,7 @@ export async function mount(node) {
 
   function panel(kind, tag, title, caption, label) {
     const box = html('section', { class: 'eci-panel', 'aria-label': label });
-    const head = html('header', { class: 'eci-head' }, html('span', { class: 'eci-tag', text: tag }), html('h3', { class: 'eci-title', text: title }));
+    const head = html('header', { class: 'eci-head' }, html('h3', { class: 'eci-title', text: title }));
     const mapBox = html('div', { class: 'eci-map' });
     const svg = el('svg', { class: 'eci-svg', role: 'application', tabindex: '0', 'aria-label': label }, null);
     mapBox.append(svg);
@@ -202,9 +202,9 @@ export async function mount(node) {
     return p;
   }
 
-  const A = panel('filter', 'Geo filter', 'The Radius Removes Offers', 'Drag the pin or the slider. Offers outside the radius are removed, however well their product matches the query.', 'Map with an adjustable radius that keeps nearby offers and removes the others');
-  const B = panel('boost', 'Score boosting', 'Bonuses Reorder What Is Left', 'Drag the pin or the sliders. A free-returns bonus and a proximity bonus raise nearer offers, so they move up and none are removed.', 'Map where free returns and proximity reorder the offers inside a 15-kilometer radius');
-  const C = panel('decay', 'Decay function', 'Distance Becomes a Fading Bonus', 'Drag the pin or the slider. The Gaussian decay gives the full bonus at the pin and half at the scale distance, so the bonus fades smoothly instead of ending at a cutoff.', 'Map where a decay function turns distance into a bonus');
+  const A = panel('filter', 'Geo filter', 'Geo Filter Removes Offers', 'Offers outside the radius are removed, however well their product matches the query.', 'Map with an adjustable radius that keeps nearby offers and removes the others');
+  const B = panel('boost', 'Score boosting', 'Score Boosting Reorders Offers', 'A free-returns bonus and a proximity bonus raise nearer offers, so they move up and none are removed.', 'Map where free returns and proximity reorder the offers inside a 15-kilometer radius');
+  const C = panel('decay', 'Decay function', 'Decay Function Fades the Bonus', 'The Gaussian decay gives the full bonus at the pin and half at the scale distance, so the bonus fades smoothly instead of ending at a cutoff.', 'Map where a decay function turns distance into a bonus');
 
   const sA = slider('Radius', 3, 30, 1, RADIUS, 'Pickup radius in kilometers');
   const aInfo = html('span', { class: 'eci-info' });
