@@ -1,29 +1,27 @@
 /*
- * filter-vs-boost island for the e-commerce search tutorial.
+ * filter-vs-boost island for the e-commerce search tutorial (Step 2, the geo filter).
  *
- * Shows what a hard pickup radius does to a ranking and what a decay boost does
- * instead. Every dot is one in-stock product of the "writing desk" query
- * (WANDS query 418), placed by its distance from the shopper and its similarity.
- * With only the radius filter, a product beyond the radius disappears no matter
- * how similar it is. With the decay boost, distance moves the product's score
- * gradually (score = similarity + weight * decay(distance)).
+ * Shows what a hard pickup radius does to a ranking. Every dot is one in-stock
+ * product of the "writing desk" query (WANDS query 418), placed by its distance
+ * from the shopper and its similarity, and again on a small map of simulated
+ * pickup points. A product beyond the radius disappears no matter how similar it is.
  *
  * Real data: product names, WANDS labels, and BGE small English v1.5 similarity,
  * from static/articles_data/ecommerce-search/wands-418.json. Simulated, as in the
- * tutorial: pickup coordinates and stock.
+ * tutorial: pickup coordinates and stock. On the map each product keeps its real
+ * distance from the shopper and gets a fixed, pseudo-random direction around
+ * Amsterdam. The basemap is OpenStreetMap data from amsterdam-basemap.json.
+ * (c) OpenStreetMap contributors, ODbL.
  *
  * Styles read the --im-* tokens of the immersive layout.
  */
 
 const DATA_URL = '/articles_data/ecommerce-search/wands-418.json';
+const MAP_URL = '/articles_data/ecommerce-search/amsterdam-basemap.json';
 const NS = 'http://www.w3.org/2000/svg';
+const VIEW = 21; // half width and height of the map in km
 const LABELS = ['Irrelevant', 'Partial', 'Exact'];
 const XMAX = 20;
-const MODES = [
-  ['filter', 'Radius filter only'],
-  ['boost', 'Radius filter and decay boost'],
-];
-
 function html(tag, props = {}, ...children) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
@@ -51,12 +49,34 @@ function haversine(lat1, lon1, lat2, lon2) {
   return (6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
 }
 
+function rng(seed) {
+  let a = (seed * 2654435761) >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function inside(poly, x, y) {
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i];
+    const [xj, yj] = poly[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+
 export async function mount(node) {
   let data;
+  let base;
   try {
-    const response = await fetch(DATA_URL);
-    if (!response.ok) throw new Error(`Data request failed: ${response.status}`);
-    data = await response.json();
+    const [r1, r2] = await Promise.all([fetch(DATA_URL), fetch(MAP_URL)]);
+    if (!r1.ok || !r2.ok) throw new Error(`Data request failed: ${r1.status}, ${r2.status}`);
+    [data, base] = await Promise.all([r1.json(), r2.json()]);
   } catch (error) {
     node.dispatchEvent(new CustomEvent('island:error', { bubbles: true }));
     console.error('filter-vs-boost:', error);
@@ -72,8 +92,47 @@ export async function mount(node) {
   const simMin = Math.min(...items.map((p) => p.sim));
   const simMax = Math.max(...items.map((p) => p.sim));
 
-  const state = { mode: 'filter', radius: 15, weight: 0.15, scale: 5 };
-  const decay = (km) => Math.exp(Math.log(0.5) * (km / state.scale) ** 2);
+  // Simulated map positions. Products that share a pickup hub share a distance, so each
+  // distance gets one fixed direction on land and a small jitter around that hub.
+  const rings0 = base.water.map((poly) => {
+    const r = poly[0];
+    const pts = [];
+    for (let i = 0; i < r.length; i += 2) pts.push([r[i] / 100, r[i + 1] / 100]);
+    return pts;
+  });
+  const onLand = (x, y) => !rings0.some((ring) => inside(ring, x, y));
+  const hubs = new Map();
+  for (const p of items) {
+    const key = Math.round(p.km * 10);
+    if (!hubs.has(key)) {
+      const r = rng(key + 17);
+      const d = Math.min(key / 10, VIEW - 1.5);
+      let hx = 0;
+      let hy = 0;
+      for (let tries = 0; tries < 120; tries++) {
+        const a = r() * 2 * Math.PI;
+        hx = Math.cos(a) * d;
+        hy = Math.sin(a) * d;
+        if (onLand(hx, hy)) break;
+      }
+      hubs.set(key, [hx, hy]);
+    }
+    const [hx, hy] = hubs.get(key);
+    const j = rng(p.id + 5);
+    let x = hx;
+    let y = hy;
+    for (let tries = 0; tries < 20; tries++) {
+      const a = j() * 2 * Math.PI;
+      const rad = 0.9 * Math.sqrt(j());
+      x = hx + Math.cos(a) * rad;
+      y = hy + Math.sin(a) * rad;
+      if (onLand(x, y)) break;
+    }
+    p.x = x;
+    p.y = y;
+  }
+
+  const state = { radius: 15 };
 
   node.classList.add('ecf');
   node.replaceChildren();
@@ -82,16 +141,6 @@ export async function mount(node) {
 
   /* controls */
   const bar = html('div', { class: 'ecf-bar' });
-  const chips = html('div', { class: 'ecf-chips', role: 'group', 'aria-label': 'Ranking mode' });
-  const chipButtons = MODES.map(([key, text]) => {
-    const b = html('button', { class: 'ecf-chip', type: 'button', 'aria-pressed': 'false', text });
-    b.addEventListener('click', () => {
-      state.mode = key;
-      render();
-    });
-    chips.append(b);
-    return b;
-  });
   const mkSlider = (label, key, min, max, step, ariaLabel, format) => {
     const input = html('input', { type: 'range', min: String(min), max: String(max), step: String(step), 'aria-label': ariaLabel });
     const value = html('span', { class: 'ecf-val' });
@@ -103,9 +152,7 @@ export async function mount(node) {
     return { group, input, value, key, format };
   };
   const radiusCtl = mkSlider('Radius filter', 'radius', 2, 20, 0.5, 'Pickup radius in kilometers', (v) => `${v.toFixed(1)} km`);
-  const weightCtl = mkSlider('Proximity weight', 'weight', 0, 1, 0.01, 'Proximity bonus weight', (v) => v.toFixed(2));
-  const scaleCtl = mkSlider('Decay scale', 'scale', 1, 10, 0.5, 'Decay scale in kilometers', (v) => `${v.toFixed(1)} km`);
-  bar.append(chips, radiusCtl.group, weightCtl.group, scaleCtl.group);
+  bar.append(radiusCtl.group);
 
   /* panes */
   const body = html('div', { class: 'ecf-body' });
@@ -167,36 +214,61 @@ export async function mount(node) {
     return g;
   });
 
-  /* right pane: value of distance */
-  right.append(html('div', { class: 'ecf-pane-head' }, html('span', { class: 'ecf-title', text: 'What distance is worth' }), html('span', { class: 'ecf-sub', text: 'Bonus factor from 0 to 1' })));
-  const W2 = 320;
-  const H2 = 190;
-  const M2 = { l: 40, r: 12, t: 14, b: 40 };
-  const sx2 = (km) => M2.l + (km / XMAX) * (W2 - M2.l - M2.r);
-  const sy2 = (v) => M2.t + (1 - v) * (H2 - M2.t - M2.b);
-  const curveSvg = el('svg', { class: 'ecf-svg ecf-svg-small', viewBox: `0 0 ${W2} ${H2}`, role: 'img', 'aria-label': 'A radius filter gives a factor of one up to the radius and zero beyond it. The decay gives a factor that falls smoothly with distance.' });
-  for (const v of [0, 0.5, 1]) {
-    el('line', { x1: M2.l, x2: W2 - M2.r, y1: sy2(v), y2: sy2(v), class: 'ecf-grid' }, curveSvg);
-    const t = el('text', { x: M2.l - 8, y: sy2(v) + 4, class: 'ecf-tick', 'text-anchor': 'end' }, curveSvg);
-    t.textContent = String(v);
+  /* right pane: a small map of the same products */
+  right.append(html('div', { class: 'ecf-pane-head' }, html('span', { class: 'ecf-title', text: 'On the map' }), html('span', { class: 'ecf-sub', text: 'Simulated pickup points around Amsterdam' })));
+  const km2 = (v) => (v / 100).toFixed(2);
+  const polyPath = (polys) => polys.map((rs) => rs.map((r) => 'M' + r.map((v, i) => (i % 2 ? ',' : i ? 'L' : '') + km2(v)).join('') + 'Z').join('')).join('');
+  const linePath = (lines) => lines.map((r) => 'M' + r.map((v, i) => (i % 2 ? ',' : i ? 'L' : '') + km2(v)).join('')).join('');
+  const mapBox = html('div', { class: 'ecf-map' });
+  const mapSvg = el('svg', { class: 'ecf-msvg', role: 'img', 'aria-label': 'Map of simulated pickup points around the shopper. Points beyond the radius are grayed out. The top five are ringed.' });
+  mapBox.append(mapSvg);
+  const mLand = el('rect', { class: 'ecf-land' }, mapSvg);
+  const mScale = el('g', {}, mapSvg);
+  const mInner = el('g', {}, mScale);
+  el('path', { class: 'ecf-urban', 'fill-rule': 'evenodd', d: polyPath(base.urban) }, mInner);
+  el('path', { class: 'ecf-park', 'fill-rule': 'evenodd', d: polyPath(base.park) }, mInner);
+  el('path', { class: 'ecf-water', 'fill-rule': 'evenodd', d: polyPath(base.water) }, mInner);
+  el('path', { class: 'ecf-river', d: linePath(base.river) }, mInner);
+  el('path', { class: 'ecf-road ecf-road-2', d: linePath(base.road.secondary) }, mInner);
+  el('path', { class: 'ecf-road ecf-road-1', d: linePath(base.road.primary.concat(base.road.trunk)) }, mInner);
+  el('path', { class: 'ecf-road ecf-road-0', d: linePath(base.road.motorway) }, mInner);
+  const mCredit = el('text', { class: 'ecf-credit', 'text-anchor': 'end' }, mapSvg);
+  mCredit.textContent = '\u00a9 OpenStreetMap contributors';
+  const mZone = el('circle', { class: 'ecf-zone' }, mapSvg);
+  const mDots = items.map((p) => el('circle', { class: 'ecf-mdot', r: 3.4 }, mapSvg));
+  const mMiss = el('circle', { class: 'ecf-miss', r: 8 }, mapSvg);
+  const mRings = [0, 1, 2, 3, 4].map((k) => {
+    const g = el('g', {}, mapSvg);
+    el('circle', { class: 'ecf-ring', r: 8 }, g);
+    const t = el('text', { class: 'ecf-rank', x: 13, y: 4, 'text-anchor': 'start' }, g);
+    t.textContent = String(k + 1);
+    return g;
+  });
+  const mPin = el('g', {}, mapSvg);
+  el('circle', { class: 'ecf-pin-ring', r: 8 }, mPin);
+  el('circle', { class: 'ecf-pin-dot', r: 3 }, mPin);
+  right.append(mapBox);
+  let MW = 360;
+  const mppk = () => MW / (2 * VIEW);
+  const mx = (x) => MW / 2 + x * mppk();
+  const my = (y) => MW / 2 - y * mppk();
+  function mapLayout() {
+    MW = Math.max(240, Math.round(mapSvg.getBoundingClientRect().width) || 360);
+    mapSvg.setAttribute('viewBox', `0 0 ${MW} ${MW}`);
+    mapSvg.style.height = `${MW}px`;
+    mLand.setAttribute('width', MW);
+    mLand.setAttribute('height', MW);
+    mScale.setAttribute('transform', `translate(${MW / 2} ${MW / 2}) scale(${mppk()} ${-mppk()})`);
+    mCredit.setAttribute('x', MW - 6);
+    mCredit.setAttribute('y', MW - 6);
+    mPin.setAttribute('transform', `translate(${MW / 2} ${MW / 2})`);
   }
-  for (const km of [0, 5, 10, 15, 20]) {
-    const t = el('text', { x: sx2(km), y: H2 - M2.b + 18, class: 'ecf-tick', 'text-anchor': 'middle' }, curveSvg);
-    t.textContent = String(km);
-  }
-  const xl2 = el('text', { x: (M2.l + W2 - M2.r) / 2, y: H2 - 4, class: 'ecf-tick', 'text-anchor': 'middle' }, curveSvg);
-  xl2.textContent = 'Distance (km)';
-  const stepPath = el('path', { class: 'ecf-step' }, curveSvg);
-  const curvePath = el('path', { class: 'ecf-curve' }, curveSvg);
-  const stepLabel = el('text', { class: 'ecf-note ecf-note-red' }, curveSvg);
-  const curveLabel = el('text', { class: 'ecf-note ecf-note-sky' }, curveSvg);
-  right.append(curveSvg);
   const metrics = html('div', { class: 'ecf-metrics' });
   const topHead = html('div', { class: 'ecf-pane-head' }, html('span', { class: 'ecf-title', text: 'Top 5 now' }));
   const topList = html('ol', { class: 'ecf-top' });
   const caption = html('p', { class: 'ecf-caption' });
-  right.append(metrics, topHead, topList);
-  left.append(caption);
+  right.append(topHead, topList);
+  left.append(caption, metrics);
 
   body.append(left, right);
   const status = html('div', { class: 'ecf-sr', role: 'status', 'aria-live': 'polite' });
@@ -209,9 +281,9 @@ export async function mount(node) {
 
   function render() {
     layout();
-    const boost = state.mode === 'boost';
+    mapLayout();
     const kept = items.filter((p) => p.km <= state.radius);
-    const scoreOf = (p) => p.sim + (boost ? state.weight * decay(p.km) : 0);
+    const scoreOf = (p) => p.sim;
     const ranked = kept.map((p) => ({ p, s: scoreOf(p) })).sort((a, b) => b.s - a.s);
     const top = ranked.slice(0, 5);
     const maxScore = Math.max(...items.map((p) => scoreOf(p)));
@@ -230,7 +302,7 @@ export async function mount(node) {
       const t = el('text', { x: sx(km), y: H - M.b + 20, class: 'ecf-tick', 'text-anchor': 'middle' }, gridLayer);
       t.textContent = String(km);
     }
-    yAxisText.textContent = boost ? 'Final score' : 'Similarity';
+    yAxisText.textContent = 'Similarity';
 
     outside.setAttribute('x', sx(state.radius));
     outside.setAttribute('width', Math.max(0, sx(XMAX) - sx(state.radius)));
@@ -254,8 +326,8 @@ export async function mount(node) {
 
     // The best match the radius throws away.
     const lost = items.filter((p) => p.km > state.radius).sort((a, b) => b.sim - a.sim)[0];
-    const lostWins = lost && top.length === 5 && lost.sim > top[4].p.sim;
-    if (lost && !boost) {
+    const lostWins = Boolean(lost) && top.length === 5 && lost.sim > top[4].p.sim;
+    if (lost) {
       missRing.setAttribute('cx', sx(lost.km));
       missRing.setAttribute('cy', sy(lost.sim));
       missRing.style.opacity = '1';
@@ -274,27 +346,28 @@ export async function mount(node) {
       missText.style.opacity = '0';
     }
 
-    scatterTitle.textContent = boost ? 'Distance moves the score' : 'Distance is a gate';
-    scatterSub.textContent = boost ? 'Closer products rise, farther ones sink' : 'In or out, nothing in between';
+    scatterTitle.textContent = 'Distance is a gate';
+    scatterSub.textContent = 'In or out, nothing in between';
 
-    /* factor curves */
-    let sp = `M${sx2(0)} ${sy2(1)}L${sx2(state.radius)} ${sy2(1)}L${sx2(state.radius)} ${sy2(0)}L${sx2(XMAX)} ${sy2(0)}`;
-    stepPath.setAttribute('d', sp);
-    let cp = '';
-    for (let k = 0; k <= 160; k++) {
-      const km = (k / 160) * XMAX;
-      cp += `${k ? 'L' : 'M'}${sx2(km).toFixed(1)} ${sy2(decay(km)).toFixed(1)}`;
-    }
-    curvePath.setAttribute('d', cp);
-    curvePath.style.opacity = boost ? '1' : '0.25';
-    stepLabel.setAttribute('x', sx2(state.radius) + (state.radius > 12 ? -8 : 8));
-    stepLabel.setAttribute('text-anchor', state.radius > 12 ? 'end' : 'start');
-    stepLabel.setAttribute('y', sy2(0.78));
-    stepLabel.textContent = 'Filter: 1 or 0';
-    curveLabel.setAttribute('x', sx2(Math.min(XMAX, state.scale + 1.5)));
-    curveLabel.setAttribute('y', sy2(0.4));
-    curveLabel.textContent = 'Decay: gradual';
-    curveLabel.style.opacity = boost ? '1' : '0.4';
+    /* map */
+    mZone.setAttribute('cx', MW / 2);
+    mZone.setAttribute('cy', MW / 2);
+    mZone.setAttribute('r', state.radius * mppk());
+    items.forEach((p, i) => {
+      mDots[i].setAttribute('cx', mx(p.x));
+      mDots[i].setAttribute('cy', my(p.y));
+      mDots[i].classList.toggle('is-out', p.km > state.radius);
+    });
+    mRings.forEach((g, k) => {
+      const t = top[k];
+      g.style.opacity = t ? '1' : '0';
+      if (t) g.style.transform = `translate(${mx(t.p.x).toFixed(1)}px, ${my(t.p.y).toFixed(1)}px)`;
+    });
+    if (lost) {
+      mMiss.setAttribute('cx', mx(lost.x));
+      mMiss.setAttribute('cy', my(lost.y));
+      mMiss.style.opacity = '1';
+    } else mMiss.style.opacity = '0';
 
     /* readouts */
     const exact = top.filter((t) => t.p.label === 2).length;
@@ -310,20 +383,13 @@ export async function mount(node) {
         html('li', { class: 'ecf-top-row' }, html('span', { class: 'ecf-rank-n', text: String(k + 1) }), html('span', { class: 'ecf-top-name', text: t.p.name }), html('span', { class: `ecf-badge l${t.p.label}`, text: LABELS[t.p.label] }), html('span', { class: 'ecf-top-km', text: `${t.p.km.toFixed(1)} km` }))
       )
     );
-    caption.textContent = boost
-      ? `Inside the radius, nothing is removed. The weight ${state.weight.toFixed(2)} and scale ${state.scale.toFixed(1)} km set how fast a product loses its bonus with distance.`
-      : lostWins
-        ? `The best product beyond the radius has similarity ${lost.sim.toFixed(2)}, higher than the fifth result, and the filter drops it without trace. Widen the radius to bring it back.`
-        : 'The filter keeps every product inside the radius at full strength, so a pickup 14 km away ranks the same as one around the corner.';
+    caption.textContent = lostWins
+      ? `The best product beyond the radius has similarity ${lost.sim.toFixed(2)}, higher than the fifth result, and the filter drops it without trace. Widen the radius to bring it back.`
+      : 'The filter keeps every product inside the radius at full strength, so a pickup 14 km away ranks the same as one around the corner.';
 
-    chipButtons.forEach((b, k) => b.setAttribute('aria-pressed', String(MODES[k][0] === state.mode)));
-    weightCtl.group.style.display = boost ? '' : 'none';
-    scaleCtl.group.style.display = boost ? '' : 'none';
-    for (const c of [radiusCtl, weightCtl, scaleCtl]) {
-      c.input.value = String(state[c.key]);
-      c.value.textContent = c.format(state[c.key]);
-    }
-    status.textContent = `${boost ? 'Filter and boost' : 'Radius filter only'}. Radius ${state.radius.toFixed(1)} kilometers, ${kept.length} eligible products. First result: ${top[0] ? top[0].p.name : 'none'}. ${exact} of the top 5 are Exact matches.`;
+    radiusCtl.input.value = String(state.radius);
+    radiusCtl.value.textContent = radiusCtl.format(state.radius);
+    status.textContent = `Radius filter only. Radius ${state.radius.toFixed(1)} kilometers, ${kept.length} eligible products. First result: ${top[0] ? top[0].p.name : 'none'}. ${exact} of the top 5 are Exact matches.`;
   }
 
   render();

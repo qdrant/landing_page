@@ -25,11 +25,6 @@
 .ecf .ecf-val { font: 500 16px/1 var(--im-mono); font-variant-numeric: tabular-nums; text-align: right; }
 .ecf input[type='range'] { width: 100%; min-width: 0; margin: 0; accent-color: var(--im-violet); }
 
-.ecf .ecf-chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--im-line-2); border-radius: 8px; background: var(--im-surface-2); }
-.ecf .ecf-chip { padding: 10px 14px; border: 0; border-radius: 6px; background: transparent; color: var(--im-muted); font: 500 14px/1 var(--im-font); cursor: pointer; }
-.ecf .ecf-chip:hover { color: var(--im-fg); }
-.ecf .ecf-chip[aria-pressed='true'] { background: var(--im-surface-4); color: var(--im-fg); }
-.ecf .ecf-chip:focus-visible, .ecf input[type='range']:focus-visible { outline: 2px solid var(--im-violet); outline-offset: 2px; }
 
 .ecf .ecf-body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .ecf .ecf-pane { display: grid; gap: 16px; align-content: start; min-width: 0; padding: 24px; }
@@ -56,8 +51,6 @@
 .ecf .ecf-rank { font: 600 12px var(--im-mono); fill: var(--im-fg); paint-order: stroke; stroke: var(--im-surface); stroke-width: 3px; }
 .ecf .ecf-miss { fill: none; stroke: var(--im-red); stroke-width: 2; stroke-dasharray: 3 3; transition: opacity 0.2s; }
 
-.ecf .ecf-step { fill: none; stroke: var(--im-red); stroke-width: 2; stroke-dasharray: 5 4; }
-.ecf .ecf-curve { fill: none; stroke: var(--im-sky); stroke-width: 2.5; transition: opacity 0.2s; }
 
 .ecf .ecf-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--im-muted); }
 .ecf .ecf-key { display: inline-flex; align-items: center; gap: 8px; }
@@ -83,10 +76,28 @@
 .ecf .ecf-badge.l2 { background: var(--im-teal); }
 .ecf .ecf-caption { margin: 0; font-size: 14px; line-height: 1.5; color: var(--im-muted); }
 
+.ecf .ecf-map { border: 1px solid var(--im-line); border-radius: 8px; overflow: hidden; }
+.ecf .ecf-msvg { display: block; width: 100%; }
+.ecf .ecf-land { fill: color-mix(in srgb, var(--im-fg) 13%, var(--im-bg)); }
+.ecf .ecf-urban { fill: color-mix(in srgb, var(--im-fg) 7%, transparent); stroke: none; }
+.ecf .ecf-park { fill: color-mix(in srgb, var(--im-bg) 14%, transparent); stroke: none; }
+.ecf .ecf-water { fill: var(--im-bg); stroke: var(--im-bg); stroke-width: 0.5px; vector-effect: non-scaling-stroke; }
+.ecf .ecf-river { fill: none; stroke: var(--im-bg); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.ecf .ecf-road { fill: none; stroke: color-mix(in srgb, var(--im-fg) 30%, var(--im-bg)); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ecf .ecf-road-0 { stroke-width: 2px; }
+.ecf .ecf-road-1 { stroke-width: 1.2px; }
+.ecf .ecf-road-2 { stroke-width: 0.7px; stroke: color-mix(in srgb, var(--im-fg) 22%, var(--im-bg)); }
+.ecf .ecf-credit { font: 400 10px var(--im-font); fill: var(--im-dim); paint-order: stroke; stroke: var(--im-bg); stroke-width: 3px; pointer-events: none; }
+.ecf .ecf-zone { fill: color-mix(in srgb, var(--im-teal) 7%, transparent); stroke: var(--im-teal); stroke-width: 2; stroke-dasharray: 6 5; pointer-events: none; }
+.ecf .ecf-mdot { fill: var(--im-teal); stroke: var(--im-bg); stroke-width: 1.2; transition: opacity 0.3s; }
+.ecf .ecf-mdot.is-out { fill: var(--im-dim); opacity: 0.55; }
+.ecf .ecf-pin-ring { fill: color-mix(in srgb, var(--im-orange) 25%, transparent); stroke: var(--im-orange); stroke-width: 2.2; }
+.ecf .ecf-pin-dot { fill: var(--im-orange); }
+
 .ecf .ecf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ecf .ecf-dot, .ecf g, .ecf .ecf-note, .ecf .ecf-curve { transition: none; }
+  .ecf .ecf-dot, .ecf g, .ecf .ecf-note { transition: none; }
 }
 
 @media (max-width: 900px) {
