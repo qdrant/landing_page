@@ -1,0 +1,23 @@
+{{- /* The tutorial category a page belongs to, or false. A tutorial belongs to
+       its parent when the parent is a category. A tutorial that lives elsewhere
+       belongs to the category that lists it with a `type: reference` stub, so
+       the stub is the only place membership is written. Menus, breadcrumbs,
+       and llms.txt all use this partial. */ -}}
+{{- $page := . -}}
+{{- $category := false -}}
+{{- $sections := partialCached "documentation/learn/tutorial-sections.html" "tutorial-sections" -}}
+{{- with $page.Parent -}}
+  {{- $parent := . -}}
+  {{- range $sections -}}{{- if eq .RelPermalink $parent.RelPermalink -}}{{- $category = . -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- if not $category -}}
+  {{- range $sections -}}
+    {{- $section := . -}}
+    {{- range where .RegularPages "Params.type" "reference" -}}
+      {{- with site.GetPage .Params.reference -}}
+        {{- if and (not $category) (eq .RelPermalink $page.RelPermalink) -}}{{- $category = $section -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $category -}}

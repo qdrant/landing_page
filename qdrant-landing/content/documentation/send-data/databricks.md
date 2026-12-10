@@ -13,6 +13,7 @@ stack:
   - FastEmbed
 aliases:
   - /documentation/examples/databricks/
+partition: learn
 ---
 
 # Ingest Databricks Data into Qdrant

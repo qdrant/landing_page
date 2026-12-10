@@ -11,6 +11,7 @@ stack:
   - Python
   - Airflow
 learning_kind: examples
+partition: learn
 ---
 
 # Qdrant Semantic Querying with Airflow and Astronomer

@@ -7,8 +7,15 @@
   const metadata = document.querySelector('meta[name="partition"]');
   let partition = metadata ? metadata.content : null;
 
-  // Tutorials span several partitions; use the Learn catalog's paths instead.
-  const learnSections = document.querySelector('meta[name="learn-search-sections"]');
+  // A Learn page shown with the Develop, Deploy, or Ecosystem sidebar (see
+  // learn-context.js) searches like a page of that tab.
+  const context = document.documentElement.dataset.docsContext;
+  if (context) {
+    partition = context;
+  }
+
+  // Learn pages search the Learn catalog's paths.
+  const learnSections = !context && document.querySelector('meta[name="learn-search-sections"]');
   if (learnSections) {
     window.initQdrantSearch({ searchApiUrl: 'https://search.qdrant.tech/api/search', section: learnSections.content });
     return;

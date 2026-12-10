@@ -16,6 +16,14 @@
 <section class="example-library" id="example-library" aria-labelledby="examples-title">
   <h2 id="examples-title">Browse Tutorials &amp; Examples</h2>
   <p>Choose the result you want, then filter the collection by your stack.</p>
+  {{ $categories := partialCached "documentation/learn/tutorial-sections.html" "tutorial-sections" }}
+  {{ with $categories }}
+    <p class="example-library__categories">
+      Browse by category:
+      {{ range $i, $c := . }}{{ if $i }}{{ if eq (add $i 1) (len $categories) }}, and {{ else }}, {{ end }}{{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.Params.nav_title | default $c.Title }}</a>{{ end }}.
+      For Qdrant Cloud tasks, see <a href="/documentation/tutorials-and-examples/">Cloud Tutorials &amp; Examples</a>.
+    </p>
+  {{ end }}
   <form class="example-library__filters" role="search" aria-label="Find a Tutorial or Example" hidden>
     <div>
       <label for="example-query">Search This Collection</label>

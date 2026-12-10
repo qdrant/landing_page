@@ -8,6 +8,18 @@
       <li class="docs-breadcrumbs__crumb"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></li>
       <li class="docs-breadcrumbs__crumb-separator"></li>
     {{ end }}
+  {{ else if or (eq .Params.learning_kind "examples") (eq .RelPermalink "/documentation/tutorials-lp-overview/") }}
+    {{/* Tutorials are hosted in Learn, whichever folder their file is in. */}}
+    <li class="docs-breadcrumbs__crumb"><a href="/learn/">Learn</a></li>
+    <li class="docs-breadcrumbs__crumb-separator"></li>
+    <li class="docs-breadcrumbs__crumb"><a href="/learn/examples/">Tutorials &amp; Examples</a></li>
+    <li class="docs-breadcrumbs__crumb-separator"></li>
+    {{ if .IsPage }}
+      {{ with partial "documentation/learn/tutorial-category.html" . }}
+        <li class="docs-breadcrumbs__crumb"><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        <li class="docs-breadcrumbs__crumb-separator"></li>
+      {{ end }}
+    {{ end }}
   {{ else if eq .Section "articles" }}
     <li class="docs-breadcrumbs__crumb"><a href="/learn/">Learn</a></li>
     <li class="docs-breadcrumbs__crumb-separator"></li>

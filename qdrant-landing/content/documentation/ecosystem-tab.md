@@ -48,6 +48,29 @@ content:
       link:
         url: /documentation/send-data/
         text: Read More
+  - partial: documentation/sections/cards-section
+    title: Tutorials
+    description: Follow step-by-step tutorials that connect Qdrant to agent frameworks, data pipelines, and cloud platforms.
+    cardsPartial: documentation/cards/docs-cards
+    cards:
+    - id: 1
+      title: Integration Tutorials
+      description: Start from the overview of tutorials that combine Qdrant with other tools in the AI ecosystem.
+      link:
+        url: /documentation/tutorials-ecosystem/
+        text: Read More
+    - id: 2
+      title: Essential Examples
+      description: Build agentic RAG, multimodal search, data ingestion, and automation integrations step by step.
+      link:
+        url: /documentation/tutorials-build-essentials/
+        text: Read More
+    - id: 3
+      title: Build Prototypes
+      description: Run end-to-end code samples for RAG pipelines, hybrid search, multitenancy, and recommendations.
+      link:
+        url: /documentation/examples/
+        text: Read More
 partition: ecosystem
 hideInSidebar: true
 build:
@@ -70,8 +93,12 @@ build:
 - [Observability](/documentation/observability/index.md) — Connect Qdrant to Datadog, OpenLIT, and OpenLLMetry to monitor performance and traces.
 - [Platforms](/documentation/platforms/index.md) — No-code and low-code integrations with n8n, Make, MuleSoft, Pipedream, Power Apps, and more.
 
-## Ecosystem Guides
+## Tutorials
 
+- [Integration Tutorials](/documentation/tutorials-ecosystem/index.md): Overview of the tutorials that combine Qdrant with other tools in the AI ecosystem.
 - [Essential Examples](/documentation/tutorials-build-essentials/index.md) — Hands-on tutorials for agentic RAG, multimodal search, data ingestion, and automation integrations.
 - [Build Prototypes](/documentation/examples/index.md) — End-to-end code samples for RAG pipelines, hybrid search, multitenancy, recommendations, and multimodal search.
+
+## Resources
+
 - [Practice Datasets](/documentation/datasets/index.md) — Ready-made Qdrant snapshots of public datasets you can import and explore without the embedding step.

@@ -1,0 +1,45 @@
+{{- /* Alternate sidebars for a Learn page (a guide or tutorial).
+     The page's own HTML shows the Learn sidebar; that is what crawlers and
+     direct visitors get. For each tab whose sidebar lists this page (through
+     an expanded `type: reference` entry, a direct reference, or a section of
+     that tab that contains the page), Hugo renders that tab's sidebar, as seen
+     from this page, into an inert <template>. learn-context.js swaps one in
+     when the reader arrived from that tab. Called once, right after the
+     sidebar markup, so the swap happens before first paint. */ -}}
+{{- $page := . -}}
+{{- if eq (partial "common/get-partition.html" (dict "page" $page)) "learn" -}}
+  {{- $docs := site.GetPage "/documentation" -}}
+  {{- $listed := not $page.Params.hideInSidebar -}}
+  {{- $tabs := slice -}}
+  {{- range slice "develop" "deploy" "ecosystem" -}}
+    {{- $tab := . -}}
+    {{- $found := false -}}
+    {{- range where (where $docs.Pages "Params.partition" $tab) "Params.hideInSidebar" "!=" true -}}
+      {{- $entry := . -}}
+      {{- if eq $entry.Params.type "reference" -}}
+        {{- with site.GetPage $entry.Params.reference -}}
+          {{- $target := . -}}
+          {{- if eq $target.RelPermalink $page.RelPermalink -}}{{- $found = true -}}{{- end -}}
+          {{- if and $entry.Params.expand $target.IsSection -}}
+            {{- if and $listed $page.Parent (eq $page.Parent.RelPermalink $target.RelPermalink) -}}{{- $found = true -}}{{- end -}}
+            {{- range where $target.RegularPages "Params.type" "reference" -}}
+              {{- with site.GetPage .Params.reference -}}
+                {{- if eq .RelPermalink $page.RelPermalink -}}{{- $found = true -}}{{- end -}}
+              {{- end -}}
+            {{- end -}}
+          {{- end -}}
+        {{- end -}}
+      {{- else if and $entry.IsSection $listed $page.Parent (eq $page.Parent.RelPermalink $entry.RelPermalink) -}}
+        {{- $found = true -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if $found -}}{{- $tabs = $tabs | append $tab -}}{{- end -}}
+  {{- end -}}
+  {{- range $tabs }}
+<template data-docs-context="{{ . }}">{{ partial "documentation/sidebar-nav.html" (dict "context" $page "partition" .) }}</template>
+  {{- end -}}
+  {{- if $tabs -}}
+    {{- $js := resources.Get "docs/js/learn-context.js" | js.Build (dict "format" "iife") | minify }}
+<script>{{ $js.Content | safeJS }}</script>
+  {{- end -}}
+{{- end -}}

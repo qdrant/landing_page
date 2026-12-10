@@ -22,7 +22,7 @@
       - [Delimiter](#delimiter)
       - [External link](#external-link)
       - [Reference](#reference)
-      - [Learning content in the Develop and Deploy sidebars](#learning-content-in-the-develop-and-deploy-sidebars)
+      - [Learning Content: Hosted in Learn, Listed Everywhere](#learning-content-hosted-in-learn-listed-everywhere)
       - [Params](#params)
   - [Blog](#blog)
     - [Images](#images)
@@ -344,18 +344,29 @@ It will create a file `content/documentation/<link-title>.md`. Open it and set t
 
 A reference file lists a page that lives in another part of the docs, without moving it. Create a file in `content/documentation/` with `type: reference`, the `reference` path of the target page's source file (for example `/documentation/faq` or `/documentation/guides-tab`), a `weight`, the `partition` of the sidebar it belongs in, `sitemapExclude: True`, and `build.render: never`. Copy `ref-faq.md` as a starting point. The sidebar shows the target's `nav_title` or title; set `nav_title` on the reference file to override it.
 
+Add `expand: true` when the target is a section and the sidebar should show it as a dropdown of its pages, the same way it shows a section of its own part. `themes/qdrant-2024/layouts/partials/documentation/sidebar-section.html` renders both. A reference inside a section is listed as one of that section's pages.
+
 A reference never publishes a page of its own, so it adds no URL, no sitemap entry, no RSS item, and no duplicate content. Clicking it opens the target in its home part, with that part's tab and sidebar. In `llms.txt`, a rendered target, such as a guide topic, is listed in the referring part without its children, which stay in their home part's full index. An unrendered target, such as the FAQ, still lists its children.
 
-#### Learning content in the Develop and Deploy sidebars
+#### Learning Content: Hosted in Learn, Listed Everywhere
 
-Tutorials are listed in the Develop sidebar, next to the User Manual. Guides are listed in the Develop and Deploy sidebars through reference files, while their home stays in Learn:
+Guides and tutorials are hosted in Learn: their pages set `partition: learn` (through their section, or on the page), so they open with the Learn tab, the Learn sidebar, and Learn breadcrumbs. Their files and URLs stay where they are. Develop, Deploy, and Ecosystem list them with reference files, as dropdowns:
 
-| Sidebar | Delimiter | References |
+| Sidebar | Delimiter | References (all `expand: true` unless noted) |
 | --- | --- | --- |
-| Develop | `dl-guides.md` (Guides, after User Manual) | `ref-guides-search-design.md`, `ref-guides-search-evaluation.md`, `ref-guides-search-tuning.md`, `ref-guides-ecommerce-search.md`, `ref-guides-all.md` |
-| Deploy | `dl-deploy-guides.md` (Guides, after Operations) | `ref-guides-deploy-and-scale.md`, `ref-guides-operate-and-maintain.md` |
+| Develop | `dl-guides.md` (Guides) | `ref-guides-search-design.md`, `ref-guides-search-evaluation.md`, `ref-guides-search-tuning.md`, `ref-guides-ecommerce-search.md`, `ref-guides-all.md` (a link) |
+| Develop | `dl-tutorials.md` (Tutorials) | `ref-tutorials-overview.md` (a link), `ref-tutorials-basics.md`, `ref-tutorials-search-engineering.md`, `ref-tutorials-operations.md`, `ref-tutorials-develop.md` |
+| Deploy | `dl-deploy-guides.md` (Guides) | `ref-guides-deploy-and-scale.md`, `ref-guides-operate-and-maintain.md` |
+| Deploy | `dl-deploy-tutorials.md` (Tutorials) | `ref-deploy-tutorials-operations.md` |
+| Ecosystem | `dl-integration-examples.md` (Tutorials) | `ref-ecosystem-tutorials-overview.md` (a link), `ref-ecosystem-tutorials-build-essentials.md`, `ref-ecosystem-tutorials-examples.md` |
 
-When you add a guide topic, add a reference file for it in the sidebar whose readers make that decision: search design and tuning in Develop, deployment and operations in Deploy.
+Guides are grouped by topic section and tutorials by category section. A section is a tutorial category when its `_index.md` sets `learning_kind: examples` on itself (its `cascade` tags the pages inside). `themes/qdrant-2024/layouts/partials/documentation/learn/tutorial-sections.html` lists the categories for the Learn sidebar, the gallery's category links, Learn search, and `llms.txt`.
+
+A tutorial that lives outside the tutorial folders (for example in `send-data/` or `ops-monitoring/`) belongs to a category through a reference file inside that category, with `learning_kind: reference` so the gallery does not count the stub. That file is the only place the membership is written: `documentation/learn/tutorial-category.html` resolves it for the Learn sidebar, breadcrumbs, and `llms.txt`. Set `partition: learn` on the tutorial page itself.
+
+When a reader follows a link from a Develop, Deploy, or Ecosystem sidebar or page to a Learn page, that page keeps the reader's tab: its sidebar, the open group, and the highlighted header tab. Hugo renders the Learn sidebar into the page, and, for each tab whose sidebar lists the page, that tab's sidebar into an inert `<template>` (`documentation/learn/context.html`). `assets/docs/js/nav-intent.js` records the tab and group of the link the reader followed; `assets/docs/js/learn-context.js`, inlined after the sidebar, swaps the matching template in before first paint and restores it on reload and Back. Direct visits, search results, and links followed from Learn show the Learn sidebar. Crawlers see the Learn sidebar, and the URL never changes. Search follows the same tab: a Learn page shown in Develop searches like a Develop page.
+
+To add a guide topic, add an expanded reference to it in the sidebar whose readers make that decision: search design and tuning in Develop, deployment and operations in Deploy. To add a tutorial category, set `partition: learn` and `learning_kind: examples` on its `_index.md` and add expanded references where it belongs.
 
 To give readers more ways in, prefer an entry point (a reference file, or a link in a reference page where the reader makes the decision) over moving a page. A moved page can lose much of its search traffic, even with redirects in place.
 
@@ -373,7 +384,7 @@ If `true`, the page will not be shown in the sidebar. It can be used in regular 
 
 The Learn portal (`/learn/`) groups four resources: Guides, Tutorials & Examples, Courses, and Technical Articles, with a link to videos on YouTube. The sidebar for `partition: learn` pages is built by `themes/qdrant-2024/layouts/partials/documentation/learn-menu.html` from the content below.
 
-Search on `partition: learn` pages covers Articles, Courses, guide sections, and pages marked `learning_kind: examples`. The `learn-search-sections` meta tag supplies those paths because tutorials retain their Develop or Ecosystem partitions. Develop and Deploy continue to share the `develop,deploy,cloud,qdrant` documentation search scope.
+Search on `partition: learn` pages covers Articles, Courses, guide sections, tutorial category sections, the tutorials overview, and pages marked `learning_kind: examples`; the `learn-search-sections` meta tag supplies those paths. Develop and Deploy continue to share the `develop,deploy,cloud,qdrant` documentation search scope. A Learn page shown with another tab's sidebar searches with that tab's scope. The search service reads each page's `partition` meta tag when it crawls, and uses it to rank results rather than to filter them.
 
 The Guides and Tutorials & Examples hubs show the three most recently published dated pages in their collections. Set `date` (or `publishDate`) in a page's front matter to include it; undated pages remain in the full listings. Content moves do not reset publication dates. The initial three tutorial dates come from their original addition commits.
 
@@ -405,13 +416,13 @@ The topic's `_index.md` cascades `partition: learn` and `learning_kind: guides` 
 
 Set `guide_series: true` only on pages that form an ordered series. The section's `guide_series_title` names the series, and `weight` sets the order of the numbered cards and the previous/next links. Standalone guides do not need this flag.
 
-To add a new topic, copy an existing topic's `_index.md` into a new directory under `content/documentation/`. Update its title, descriptions, weight, icon, banner links, and `guide-cards` section path. Retain `partition: learn`, `learning_kind: guides`, their `cascade` defaults, and `layout: guides`. The overview and sidebar discover the new topic automatically; `layout: guides` also generates its Markdown directory. Set `guide_group: industry` on an industry topic. Then add a reference file for the topic in the Develop or Deploy sidebar, as described in [Learning content in the Develop and Deploy sidebars](#learning-content-in-the-develop-and-deploy-sidebars).
+To add a new topic, copy an existing topic's `_index.md` into a new directory under `content/documentation/`. Update its title, descriptions, weight, icon, banner links, and `guide-cards` section path. Retain `partition: learn`, `learning_kind: guides`, their `cascade` defaults, and `layout: guides`. The overview and sidebar discover the new topic automatically; `layout: guides` also generates its Markdown directory. Set `guide_group: industry` on an industry topic. Then add an expanded reference file for the topic in the Develop or Deploy sidebar, as described in [Learning Content: Hosted in Learn, Listed Everywhere](#learning-content-hosted-in-learn-listed-everywhere).
 
 When moving an existing page into a guide topic, preserve its original date, add its former URL to `aliases`, add a wildcard redirect in `static/_redirects` (`/old-path/* /new-path/:splat 301!`), and update internal links. The wildcard covers HTML and Markdown, and `301!` takes precedence over Hugo's generated alias files. Put specific page redirects before broader section redirects.
 
 #### Tutorials & Examples
 
-`/learn/examples/` automatically lists published pages marked `learning_kind: examples`, ordered by title. The existing `tutorials-*` sections and `documentation/examples/` supply that marker through their `_index.md` cascade. Pages retain their original URLs and Develop or Ecosystem navigation.
+`/learn/examples/` automatically lists published pages marked `learning_kind: examples`, ordered by title. The `tutorials-*` sections and `documentation/examples/` supply that marker through their `_index.md` cascade. Pages keep their original URLs. They are hosted in Learn and listed in Develop, Deploy, and Ecosystem; see [Learning Content: Hosted in Learn, Listed Everywhere](#learning-content-hosted-in-learn-listed-everywhere).
 
 To add a tutorial:
 
@@ -436,7 +447,9 @@ A tutorial outside these sections can opt in by setting `learning_kind: examples
 
 The build reports missing goals, stacks, or descriptions, and resource URLs that no longer appear in the tutorial body.
 
-Known issue, deferred until tutorial URLs are next reorganized: `tutorials-lp-overview.md`, `tutorials-basics/_index.md`, `tutorials-search-engineering/_index.md`, `tutorials-operations/_index.md`, and `tutorials-ecosystem/_index.md` all declare the relative aliases `how-to` and `tutorials`. Hugo writes one alias page per URL, so `/documentation/how-to/` and `/documentation/tutorials/` currently redirect to Search Engineering. Keep one owner for each alias when you resolve it. `example_resources` is separate from Hugo's reserved `resources` field for page bundle configuration.
+The old hub URLs `/documentation/how-to/` and `/documentation/tutorials/` are relative aliases owned by `tutorials-search-engineering/_index.md` only. Hugo writes one alias page per URL, so do not declare them on another page.
+
+`example_resources` is separate from Hugo's reserved `resources` field for page bundle configuration.
 
 #### Courses
 

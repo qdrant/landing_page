@@ -1,14 +1,23 @@
 {{ $current := .RelPermalink }}
 {{ $isGuide := eq .Params.learning_kind "guides" }}
-{{ $goals := slice }}
-{{ range partialCached "documentation/examples/pages.html" . }}{{ $goals = $goals | append .Params.goal }}{{ end }}
-{{ $goals = sort (uniq $goals) }}
-{{ if in $goals "Get Started" }}
-  {{ $goals = slice "Get Started" | append (collections.Complement (slice "Get Started") $goals) }}
-{{ end }}
+{{ $tutorialCategory := false }}
+{{ if eq .Params.learning_kind "examples" }}{{ $tutorialCategory = partial "documentation/learn/tutorial-category.html" . }}{{ end }}
 {{ $exampleLinks := slice }}
-{{ range $goals }}
-  {{ $exampleLinks = $exampleLinks | append (dict "title" . "url" (printf "/learn/examples/?%s#example-library" (querify "goal" .)) "goal" . "active" false) }}
+{{ range partialCached "documentation/learn/tutorial-sections.html" "tutorial-sections" }}
+  {{ $section := . }}
+  {{ $pages := slice }}
+  {{ range .RegularPages.ByWeight }}
+    {{ if eq .Params.type "reference" }}
+      {{ $stub := . }}
+      {{ with site.GetPage .Params.reference }}
+        {{ $pages = $pages | append (dict "title" ($stub.Params.nav_title | default .Params.nav_title | default .Title) "url" .RelPermalink) }}
+      {{ end }}
+    {{ else if not .Params.hideInSidebar }}
+      {{ $pages = $pages | append (dict "title" (.Params.nav_title | default .Title) "url" .RelPermalink) }}
+    {{ end }}
+  {{ end }}
+  {{ $active := or (eq .RelPermalink $current) (and $tutorialCategory (eq $tutorialCategory.RelPermalink .RelPermalink)) }}
+  {{ $exampleLinks = $exampleLinks | append (dict "title" (.Params.nav_title | default .Title) "url" .RelPermalink "active" $active "children" $pages) }}
 {{ end }}
 {{ $guideLinks := slice }}
 {{ range partialCached "documentation/guides/groups.html" . }}

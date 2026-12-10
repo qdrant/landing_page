@@ -6,7 +6,7 @@ weight: 40
 hideInSidebar: true
 partition: deploy
 ---
-## Cloud Tutorials & Examples
+# Cloud Tutorials & Examples
 
 | Tutorial | Objective | Stack | Time | Level |
 | :--- | :--- | :--- | :--- | :--- |

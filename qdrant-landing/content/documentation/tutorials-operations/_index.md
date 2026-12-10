@@ -4,15 +4,13 @@ short_description: "Production operations tutorials for Qdrant: snapshots, migra
 description: "Operate Qdrant at scale: tutorials covering snapshots, model migrations, time-based sharding, and large-scale indexing for production vector workloads."
 weight: 420
 is_empty: false
-aliases:
-  - how-to
-  - tutorials
-partition: develop
+partition: learn
+learning_kind: examples
 cascade:
   learning_kind: examples
 ---
 
-### Operations & Scale Tutorials
+# Operations & Scale Tutorials
 *Production-grade management, monitoring, and high-volume optimization.*
 
 {{% include "content/documentation/headless/content/tutorials/operations.md" %}}
