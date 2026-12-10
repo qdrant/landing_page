@@ -159,8 +159,7 @@ export async function mount(node) {
   const left = html('div', { class: 'ecf-pane' });
   const right = html('div', { class: 'ecf-pane' });
   const scatterTitle = html('span', { class: 'ecf-title' });
-  const scatterSub = html('span', { class: 'ecf-sub' });
-  left.append(html('div', { class: 'ecf-pane-head' }, scatterTitle, scatterSub));
+  left.append(html('div', { class: 'ecf-pane-head' }, scatterTitle));
 
   // The scatter is drawn at the width it is shown, so labels keep their size on narrow screens.
   let W = 640;
@@ -197,7 +196,7 @@ export async function mount(node) {
     ['l1', 'Partial'],
     ['l0', 'Irrelevant'],
   ].forEach(([cls, text]) => legend.append(html('span', { class: 'ecf-key' }, html('i', { class: `ecf-swatch ${cls}` }), document.createTextNode(text))));
-  legend.append(html('span', { class: 'ecf-key' }, html('i', { class: 'ecf-swatch ring' }), document.createTextNode('Top 5')));
+  legend.append(html('span', { class: 'ecf-key' }, html('i', { class: 'ecf-swatch ring' }), document.createTextNode('Top 3')));
   left.append(legend);
 
   const dots = items.map((p) => {
@@ -215,7 +214,7 @@ export async function mount(node) {
   });
 
   /* right pane: a small map of the same products */
-  right.append(html('div', { class: 'ecf-pane-head' }, html('span', { class: 'ecf-title', text: 'On the map' }), html('span', { class: 'ecf-sub', text: 'Simulated pickup points around Amsterdam' })));
+  right.append(html('div', { class: 'ecf-pane-head' }, html('span', { class: 'ecf-title', text: 'On the map' })));
   const km2 = (v) => (v / 100).toFixed(2);
   const polyPath = (polys) => polys.map((rs) => rs.map((r) => 'M' + r.map((v, i) => (i % 2 ? ',' : i ? 'L' : '') + km2(v)).join('') + 'Z').join('')).join('');
   const linePath = (lines) => lines.map((r) => 'M' + r.map((v, i) => (i % 2 ? ',' : i ? 'L' : '') + km2(v)).join('')).join('');
@@ -237,7 +236,7 @@ export async function mount(node) {
   const mZone = el('circle', { class: 'ecf-zone' }, mapSvg);
   const mDots = items.map((p) => el('circle', { class: 'ecf-mdot', r: 3.4 }, mapSvg));
   const mMiss = el('circle', { class: 'ecf-miss', r: 8 }, mapSvg);
-  const mRings = [0, 1, 2, 3, 4].map((k) => {
+  const mRings = [0, 1, 2].map((k) => {
     const g = el('g', {}, mapSvg);
     el('circle', { class: 'ecf-ring', r: 8 }, g);
     const t = el('text', { class: 'ecf-rank', x: 13, y: 4, 'text-anchor': 'start' }, g);
@@ -264,7 +263,7 @@ export async function mount(node) {
     mPin.setAttribute('transform', `translate(${MW / 2} ${MW / 2})`);
   }
   const metrics = html('div', { class: 'ecf-metrics' });
-  const topHead = html('div', { class: 'ecf-pane-head' }, html('span', { class: 'ecf-title', text: 'Top 5 now' }));
+  const topHead = html('div', { class: 'ecf-pane-head' }, html('span', { class: 'ecf-title', text: 'Top 3 now' }));
   const topList = html('ol', { class: 'ecf-top' });
   const caption = html('p', { class: 'ecf-caption' });
   right.append(topHead, topList);
@@ -274,18 +273,13 @@ export async function mount(node) {
   const status = html('div', { class: 'ecf-sr', role: 'status', 'aria-live': 'polite' });
   lab.append(bar, body, status);
 
-  const median = (arr) => {
-    const s = arr.slice().sort((a, b) => a - b);
-    return s.length ? s[Math.floor(s.length / 2)] : 0;
-  };
-
   function render() {
     layout();
     mapLayout();
     const kept = items.filter((p) => p.km <= state.radius);
     const scoreOf = (p) => p.sim;
     const ranked = kept.map((p) => ({ p, s: scoreOf(p) })).sort((a, b) => b.s - a.s);
-    const top = ranked.slice(0, 5);
+    const top = ranked.slice(0, 3);
     const maxScore = Math.max(...items.map((p) => scoreOf(p)));
     const yMin = Math.floor((simMin - 0.02) * 10) / 10;
     const yMax = Math.max(1, Math.ceil((maxScore + 0.02) * 10) / 10);
@@ -326,7 +320,7 @@ export async function mount(node) {
 
     // The best match the radius throws away.
     const lost = items.filter((p) => p.km > state.radius).sort((a, b) => b.sim - a.sim)[0];
-    const lostWins = Boolean(lost) && top.length === 5 && lost.sim > top[4].p.sim;
+    const lostWins = Boolean(lost) && top.length === 3 && lost.sim > top[2].p.sim;
     if (lost) {
       missRing.setAttribute('cx', sx(lost.km));
       missRing.setAttribute('cy', sy(lost.sim));
@@ -347,7 +341,6 @@ export async function mount(node) {
     }
 
     scatterTitle.textContent = 'Distance is a gate';
-    scatterSub.textContent = 'In or out, nothing in between';
 
     /* map */
     mZone.setAttribute('cx', MW / 2);
@@ -374,8 +367,7 @@ export async function mount(node) {
     const metric = (v, k) => html('div', { class: 'ecf-metric' }, html('div', { class: 'ecf-metric-v', text: v }), html('div', { class: 'ecf-metric-k', text: k }));
     metrics.replaceChildren(
       metric(`${kept.length}`, `of ${items.length} in-stock products stay eligible`),
-      metric(`${median(top.map((t) => t.p.km)).toFixed(1)} km`, 'median pickup distance in the top 5'),
-      metric(`${exact} of 5`, 'Exact matches in the top 5')
+      metric(`${exact} of 3`, 'Exact matches in the top 3')
     );
     topList.replaceChildren();
     top.forEach((t, k) =>
@@ -384,12 +376,12 @@ export async function mount(node) {
       )
     );
     caption.textContent = lostWins
-      ? `The best product beyond the radius has similarity ${lost.sim.toFixed(2)}, higher than the fifth result, and the filter drops it without trace. Widen the radius to bring it back.`
-      : 'The filter keeps every product inside the radius at full strength, so a pickup 14 km away ranks the same as one around the corner.';
+      ? `The best product beyond the radius has similarity ${lost.sim.toFixed(2)}, higher than the third result, and the filter drops it without trace. Widen the radius to bring it back.`
+      : '';
 
     radiusCtl.input.value = String(state.radius);
     radiusCtl.value.textContent = radiusCtl.format(state.radius);
-    status.textContent = `Radius filter only. Radius ${state.radius.toFixed(1)} kilometers, ${kept.length} eligible products. First result: ${top[0] ? top[0].p.name : 'none'}. ${exact} of the top 5 are Exact matches.`;
+    status.textContent = `Radius filter only. Radius ${state.radius.toFixed(1)} kilometers, ${kept.length} eligible products. First result: ${top[0] ? top[0].p.name : 'none'}. ${exact} of the top 3 are Exact matches.`;
   }
 
   render();

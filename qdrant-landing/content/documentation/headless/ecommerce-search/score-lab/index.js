@@ -154,7 +154,7 @@ export async function mount(node) {
   const left = html('div', { class: 'ecs-pane' });
   const right = html('div', { class: 'ecs-pane' });
   left.append(
-    html('div', { class: 'ecs-pane-head' }, html('span', { class: 'ecs-title', text: 'Top 8 by final score' }), html('span', { class: 'ecs-sub', text: 'Score = similarity + bonuses' }))
+    html('div', { class: 'ecs-pane-head' }, html('span', { class: 'ecs-title', text: 'Top 8 by final score' }))
   );
   const rows = html('ol', { class: 'ecs-rows' });
   left.append(rows);
@@ -169,7 +169,7 @@ export async function mount(node) {
   left.append(legend);
 
   right.append(
-    html('div', { class: 'ecs-pane-head' }, html('span', { class: 'ecs-title', text: 'Proximity decay' }), html('span', { class: 'ecs-sub', text: 'Dots are the top 8 results' }))
+    html('div', { class: 'ecs-pane-head' }, html('span', { class: 'ecs-title', text: 'Proximity decay' }))
   );
   const W = 320;
   const H = 210;
