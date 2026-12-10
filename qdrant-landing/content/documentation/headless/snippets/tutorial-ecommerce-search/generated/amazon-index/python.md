@@ -21,18 +21,14 @@ for field, schema in [
         AMAZON_COLLECTION, field, field_schema=schema, wait=True
     )
 
-BATCH = 1000
-for start in range(0, len(amazon_payloads), BATCH):
-    stop = start + BATCH
-    await client.upsert(
-        collection_name=AMAZON_COLLECTION,
-        points=models.Batch(
-            ids=list(range(start, min(stop, len(amazon_payloads)))),
-            vectors=amazon_vectors[start:stop].tolist(),
-            payloads=amazon_payloads[start:stop],
-        ),
-        wait=True,
-    )
+client.upload_collection(
+    collection_name=AMAZON_COLLECTION,
+    ids=list(range(len(amazon_payloads))),
+    vectors=amazon_vectors,
+    payload=amazon_payloads,
+    batch_size=256,
+    wait=True,
+)
 while (
     await client.get_collection(AMAZON_COLLECTION)
 ).status != models.CollectionStatus.GREEN:
