@@ -3,6 +3,11 @@
   "kind": "grouped-columns",
   "subtitle": "dataset @ recall target, server-side, lower is better",
   "group": "dataset",
+  "groupLabels": {
+    "glove @ 0.90": "glove .90",
+    "sift @ 0.99": "sift .99",
+    "cohere @ 0.99": "cohere .99"
+  },
   "series": "builder",
   "y": "p50_ms",
   "yLabel": "milliseconds",
@@ -12,8 +17,10 @@
     0
   ],
   "height": 460,
-  "textScale": 1.6,
+  "textScale": 1.8,
   "legendLayout": "auto",
+  "mobileFit": true,
+  "valueLabels": true,
   "views": [
     {
       "label": "Median (p50)",

@@ -22,8 +22,13 @@ let readableType = false;
 let flexibleLayout = null;
 let viewIndex = 0;
 
+// With no arguments, regenerate every chart. Positional chart IDs let an
+// author update one post without rewriting unrelated committed SVGs:
+//   npm run viz:charts -- pipnn/build-time pipnn/query-latency
+const requestedIds = new Set(process.argv.slice(2));
+
 // One spec per chart, beside its data. The id is the path.
-const manifest = globSync('assets/viz/**/*.json').sort().map((p) => {
+const allCharts = globSync('assets/viz/**/*.json').sort().map((p) => {
   const id = p.replace(/^assets\/viz\//, '').replace(/\.json$/, '');
   const spec = JSON.parse(readFileSync(p, 'utf8'));
   // Opt-in sizes must also be used by the Hugo wrapper's viewBox.
@@ -49,6 +54,16 @@ const manifest = globSync('assets/viz/**/*.json').sort().map((p) => {
   for (const key of ['stackTotals']) {
     if (key in spec && (spec[key] !== true || spec.stacked !== true)) throw new Error(`${p}: ${key} must be true and requires stacked`);
   }
+  if ('valueLabels' in spec && (spec.valueLabels !== true || spec.kind !== 'grouped-columns' || spec.stacked === true)) {
+    throw new Error(`${p}: valueLabels must be true and is supported only for unstacked grouped-columns`);
+  }
+  if ('mobileFit' in spec && spec.mobileFit !== true) {
+    throw new Error(`${p}: mobileFit must be true when present`);
+  }
+  if ('groupLabels' in spec && (spec.kind !== 'grouped-columns' || !spec.groupLabels || Array.isArray(spec.groupLabels)
+      || typeof spec.groupLabels !== 'object' || Object.values(spec.groupLabels).some(label => typeof label !== 'string' || !label))) {
+    throw new Error(`${p}: groupLabels must map source labels to non-empty strings and is supported only for grouped-columns`);
+  }
   const flexible = 'textScale' in spec || 'legendLayout' in spec;
   if (flexible && spec.kind !== 'grouped-columns') throw new Error(`${p}: textScale and legendLayout are supported only for grouped-columns`);
   if ('textScale' in spec && (!Number.isFinite(spec.textScale) || spec.textScale < 0.75 || spec.textScale > 2.5)) throw new Error(`${p}: textScale must be a number from 0.75 to 2.5`);
@@ -58,12 +73,19 @@ const manifest = globSync('assets/viz/**/*.json').sort().map((p) => {
     if (flexible && (view.data !== undefined || (view.series !== undefined && view.series !== spec.series) || (view.kind !== undefined && view.kind !== spec.kind))) {
       throw new Error(`${p}: flexible views must share the data, chart kind, and series field`);
     }
-    if (['width', 'height', 'legendRoom', 'readableType', 'textScale', 'legendLayout'].some(key => key in view)) {
+    if (['width', 'height', 'legendRoom', 'readableType', 'textScale', 'legendLayout', 'valueLabels', 'mobileFit', 'groupLabels'].some(key => key in view)) {
       throw new Error(`${p}: geometry and typography options must be top-level, not per-view`);
     }
   }
   return { id, data: `assets/viz/${id}.csv`, width: viz.chart.width, ...spec };
 });
+const knownIds = new Set(allCharts.map((chart) => chart.id));
+for (const id of requestedIds) {
+  if (!knownIds.has(id)) throw new Error(`unknown chart id ${id}`);
+}
+const manifest = requestedIds.size
+  ? allCharts.filter((chart) => requestedIds.has(chart.id))
+  : allCharts;
 
 const dom = new JSDOM('');
 const FONT = viz.type.family;
@@ -444,6 +466,7 @@ function groupedColumns(c) {
     throw new Error(`${c.id}: readableType needs legendRoom >= ${series.length * 34 + 18}`);
   }
   const colors = c.colors.map((k) => (k === 'muted' ? viz.palette.muted : viz.palette.categorical[k]));
+  const values = rawCol(c.data, c.y);
   const { top: mT, bottom: mB, left: mL, right: mR } = LAYOUT;
   const stacked = c.stacked === true;
   // A stack must fit its axis, otherwise the top segment would be silently cut off.
@@ -459,7 +482,7 @@ function groupedColumns(c) {
     marginLeft: mL, marginRight: mR, marginTop: mT, marginBottom: mB,
     style: { fontFamily: FONT, fontSize: `${viz.type.axis}px`, background: 'none', color: MUTED },
     x: { axis: null, domain: stacked ? [0] : series },
-    fx: { label: null, domain: groups, tickFormat: (v) => v, tickSize: 0 },
+    fx: { label: null, domain: groups, tickFormat: (v) => c.groupLabels?.[v] ?? v, tickSize: 0 },
     y: { label: null, ticks: readableType || flexibleLayout ? 5 : undefined, domain: [0, c.yMax], grid: true, nice: false, tickSize: 0 },
     color: { domain: series, range: colors },
     marks: [
@@ -467,6 +490,11 @@ function groupedColumns(c) {
         // One bar per group; the series stack bottom to top in CSV order.
         ? Plot.barY(data, { fx: c.group, y: c.y, fill: c.series, rx: 1.5, insetLeft: 24, insetRight: 24 })
         : Plot.barY(data, { fx: c.group, x: c.series, y: c.y, fill: c.series, rx: 1.5, insetLeft: 2, insetRight: 2 }),
+      ...(c.valueLabels
+        ? [Plot.text(data, { fx: c.group, x: c.series, y: c.y, dy: -9, textAnchor: 'middle',
+            fontFamily: FONT, text: (d, i) => values[i],
+            fill: { value: () => INK, scale: null }, fontSize: viz.type.label, fontWeight: 600 })]
+        : []),
       ...(stacked && c.stackTotals
         ? [Plot.text(totals, { fx: 'group', y: 'total', dy: -9, textAnchor: 'middle', fontFamily: FONT,
             text: (d) => `${d.total.toFixed(c.totalDecimals ?? 1)}${c.totalUnit ?? ''}`,
@@ -560,7 +588,8 @@ for (const c of manifest) {
   if ('textScale' in c || 'legendLayout' in c) {
     const rows = readCsv(c.data);
     const series = [...new Set(rows.map(row => row[c.series]))];
-    const groups = [...new Set(rows.map(row => row[c.group]))];
+    const groups = [...new Set(rows.map(row => row[c.group]))]
+      .map(group => c.groupLabels?.[group] ?? group);
     flexibleLayout = chartLayout(c, series, viz.type, groups);
     LAYOUT.top = flexibleLayout.top;
     LAYOUT.bottom = flexibleLayout.bottom;

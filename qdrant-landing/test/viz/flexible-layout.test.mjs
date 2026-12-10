@@ -53,6 +53,23 @@ test('Hugo uses generated height and retains view captions and agent-readable da
   assert.doesNotMatch(md, /data-viz-height|<svg/);
 });
 
+test('mobile-fit charts keep every category in the phone column and can show exact values', () => {
+  const html = readFileSync(`${buildSite()}/blog/pipnn-faster-index-builds/index.html`, 'utf8');
+  const doc = new JSDOM(html).window.document;
+  const charts = [...doc.querySelectorAll('.viz-figure--mobile-fit')];
+  assert.equal(charts.length, 2);
+  for (const chart of charts) {
+    assert.equal(chart.classList.contains('viz-figure--narrow'), true, '720-unit charts must fit automatically');
+    assert.equal(chart.querySelectorAll('[data-viz-view]').length, 2);
+    assert.ok(chart.querySelectorAll('g[aria-label="text"] text').length >= 6);
+  }
+  assert.match(charts[0].textContent, /38\.4/);
+  assert.match(charts[1].textContent, /0\.846/);
+  assert.match(charts[1].textContent, /cohere \.99/);
+  const markdown = readFileSync(`${buildSite()}/blog/pipnn-faster-index-builds/index.md`, 'utf8');
+  assert.match(markdown, /cohere @ 0\.99/);
+});
+
 test('tooltip inherits a light blog host and clears that override on theme-aware pages', () => {
   const figure = '<figure data-viz><svg><rect data-viz-zone data-viz-key="a" data-viz-title="Example" data-viz-rows="[]" tabindex="0" /></svg></figure>';
   const dom = new JSDOM(`<section class="qdrant-blog-post">${figure}</section><main>${figure}</main>`, { runScripts: 'outside-only' });
