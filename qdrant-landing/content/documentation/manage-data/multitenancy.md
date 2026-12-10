@@ -75,6 +75,12 @@ To implement this approach:
 
 Setting `m` to 0 isn't the same as exact search. If the effective `payload_m` is positive, Qdrant still builds payload-aware links for indexed payload fields with HNSW enabled.
 
+### Enforce Tenant Filters {version="1.21.0"}
+
+To make sure that no read runs without a tenant filter, enable the `require_tenant_filter` [strict mode](/documentation/ops-configuration/administration/#require-a-tenant-filter) option on the collection. Qdrant then rejects filter-based reads that don't match on a tenant key.
+
+{{< code-snippet path="/documentation/headless/snippets/strict-mode/require-tenant-filter/" >}}
+
 ### Limitations
 
 - Global requests (without the `group_id` filter) are slower, since they require scanning all groups to identify the nearest neighbors.
