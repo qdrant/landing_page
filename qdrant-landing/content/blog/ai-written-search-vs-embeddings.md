@@ -1,8 +1,8 @@
 ---
 draft: false
-title: "Can a Coding Agent Write a Retriever That Beats Embeddings?"
-short_description: "We reran an AI-written keyword search on SciFact and new citation data to see if it really beats embedding models."
-description: "GPT-6.2 Astra's hand-written keyword search beats the embedding model from the original claim on SciFact, and memorization doesn't explain it. On citation data newer than every model, current embedding models beat it by 0.05 to 0.07 nDCG@10."
+title: "Astra Beat Embeddings. Which Ones?"
+short_description: "Astra wrote a surprisingly good search ranker. We tested it on held-out queries, fresh citation data, and stronger baselines."
+description: "Astra's retrieval code beat BM25 on two datasets. All three embedding models we tested beat Astra on both."
 preview_image: /blog/ai-written-search-vs-embeddings/hero.jpg
 social_preview_image: /blog/ai-written-search-vs-embeddings/preview/social_preview.jpg
 title_preview_image: /blog/ai-written-search-vs-embeddings/preview/title.jpg
@@ -18,52 +18,56 @@ tags:
   - ai-agents
 ---
 
-Jack Morris [posted](https://x.com/jxmnop/status/2129696948122943677) a result with a [gist](https://gist.github.com/jxmorris12/e46b73b75415f98a3e25c435a5d6f8d8). He pointed OpenAI's GPT-6.2 Astra at a retrieval benchmark called SciFact and had it write the retriever by hand. The result is plain Python that ranks with no neural network inside. In his words, it "outperformed prior state-of-the-art embedding models".
+[Jack Morris said on X](https://x.com/jxmnop/status/2129696948122943677) that GPT-6.2 Astra hand-wrote vectors that beat prior state-of-the-art embedding models.
 
-Embedding models cost money to run, and a keyword retriever is cheap and easy to debug, so a lot of teams would like that to be true. We reran it, then tested it on data Astra couldn't have seen and against the embedding models people use today.
+[![Screenshot of Jack Morris's X post claiming Astra hand-wrote vectors that outperformed prior state-of-the-art embedding models.](/blog/ai-written-search-vs-embeddings/jack-morris-post.png)](https://x.com/jxmnop/status/2129696948122943677)
 
-## Reproducing the Gist's Result
+The [gist](https://gist.github.com/jxmorris12/e46b73b75415f98a3e25c435a5d6f8d8) says Astra wrote scoring code that computed the vectors. Its strongest embedding baseline on SciFact was unsupervised CDE from 2024. I wouldn't call that state of the art today. Show me what Astra does against an embedding model I'd ship.
 
-SciFact asks a system to find the paper abstract that supports or refutes a scientific claim. Scores run from 0 to 1. The gist reported 0.756 for Astra's code, against 0.728 for CDE, an embedding model from October 2024.
+The SciFact score held up with the test set hidden. The tweet sold it as a win over state of the art. I think that's a stretch. Every embedding model we tested beat Astra on both benchmarks. The result I'd brag about is the CPU-only ranker that beat BM25, even on recent papers. I'd still keep my embedding model.
 
-We gave Astra the same setup: the corpus, 809 labeled training claims, and a scorer it could run on them. It couldn't use neural models or the network, or hard-code answers for particular queries.
+## Every Embedding Model We Tested Beat Astra
 
-In the gist, the agent could check its score on the test set while it worked, which makes it easy to overfit without noticing. So we ran it both ways. With test feedback, Astra hit 0.758, right on the gist's number. With the test set hidden until the end, it hit 0.762, so peeking didn't produce the score.
+Astra wrote a CPU-only ranker that combined BM25, a biomedical thesaurus, and a small model trained on 809 labeled SciFact claims. We scored it on held-out queries and ran the embedding models without tuning them on that split. Even text-embedding-3-large, which came out nine months before CDE, beat Astra on both datasets.
 
-The score moves between runs, though. Two more runs with the test set hidden scored 0.762 again and 0.719. The mean of the three is 0.748, still above CDE's 0.728.
+{{< chart id="coding-agent-retriever/ndcg" caption="Citation queries from papers published after the tested models were released. Higher nDCG@10 is better." caption2="Astra's SciFact score is the mean of three held-out runs." >}}
 
-## Has Astra Memorized SciFact?
+The chart shows nDCG@10, which rewards putting relevant results near the top of the first 10 hits. On the recent citation set, the embedding models led Astra by 0.05 to 0.07. Astra still improved on BM25 by 0.064, close to its 0.062 average gain on SciFact.
 
-SciFact has been public since 2020, so Astra has almost certainly read it. When we asked it, with no tools, which paper each test claim came from, it got 37% right from memory. We audited every program it wrote and found no stored answers. But a model that remembers a dataset can still guess which tricks will pay off on it.
+## The SciFact Score Held Up With the Test Set Hidden
 
-To rule that out, we built a new set from biomedical papers published in November and December 2026. Each query is a sentence that cites one earlier paper, and the answer is that paper's abstract. SciFact was built the same way.
+I thought taking away the test scores would hurt. It didn't in our first held-out run. We ran it twice more, and one run scored lower. The three-run mean still beat the gist's CDE baseline. Even Astra's best held-out run trailed the weakest of the three embedding models we tested.
 
-On the new data, Astra's code beat BM25 by 0.06, the same margin as on SciFact, so memory doesn't explain its score.
+SciFact asks a retriever to find the paper abstract that supports or refutes a claim. The gist reports repeated test scores and 50 inspected test queries. We compared a run with test feedback against three runs where Astra could see only the corpus, labeled training claims, and training scores. For those three runs, we froze the ranker before scoring it on test queries. We barred neural models, network access, and hard-coded answers in Astra's ranker.
 
-## Against Current Embedding Models
+| SciFact result | Test feedback during development | nDCG@10 |
+| --- | --- | ---: |
+| CDE in the gist | Published baseline | 0.728 |
+| Astra in the gist | Yes | 0.756 |
+| Our Astra run with feedback | Yes | 0.758 |
+| Held-out run 1 | No | 0.762 |
+| Held-out run 2 | No | 0.762 |
+| Held-out run 3 | No | 0.719 |
+| **Mean of our held-out runs** | **No** | **0.748** |
 
-The gist's CDE number comes from the unsupervised version in the CDE paper, a model trained without any labeled data. That's an easy baseline, and not a model you'd pick today. So we ran three current embedding models through the same test sets.
+## Astra's Gain Over BM25 Survived Fresh Data
 
-{{< chart id="coding-agent-retriever/ndcg" caption="Built from papers published after every model here was released." caption2="The benchmark from the gist." >}}
+**Without tools, Astra named the source paper for 37% of SciFact test claims.**
 
-On the new data, every one of them beats Astra's code by 0.05 to 0.07, and none of those gaps are noise. That includes text-embedding-3-large, which came out nine months before CDE, so the gist compared against a weak baseline.
+SciFact has been public since 2020. We checked every program Astra wrote and found no stored answers. Familiarity with the benchmark could still help it pick ranking tricks. We built a second test from biomedical papers published in November and December 2026. Each query was a sentence that cited an earlier paper. The cited paper's abstract was the target.
 
-## Why the Code Gets as Far as It Does
+We also checked what the labels bought us. On SciFact, giving Astra's ranking features equal weights dropped its score from 0.762 to 0.733. A standard learning-to-rank setup with the same labels scored 0.702. The choice of ranking features and how the ranker weighted them both mattered in this test.
 
-Plain keyword search still got surprisingly far, mostly because the comparison is lopsided. Astra's code learned from SciFact's labels, and the embedding models never saw them.
+The agent mattered too. With the same setup, Claude Fable 5.2 came close to Astra on both datasets. GLM-5.3 barely beat BM25.
 
-Look inside Astra's best program and you'll find BM25, a list of hand-written biomedical synonyms, and a small ranker trained on those labels. When we swapped the trained weights for equal ones, it fell from 0.762 to 0.733, about level with CDE. A standard learning-to-rank setup we built on the same labels reached only 0.702, so the other 0.06 comes from the domain knowledge Astra wrote into its code.
+## What I'd Use
 
-So a keyword retriever tuned on your own labels can beat an embedding model trained without any, but it falls well short of current models.
+I'd start with a strong embedding model. I'd try Astra's CPU-only ranker if I already had several hundred labeled queries and wanted to skip embedding inference. I'd make the call on fresh queries from my own workload.
 
-## Other Coding Agents
+## Before You Share the Next "Agent Beat Embeddings" Post
 
-We gave two other coding agents the same setup. Claude Fable 5.2 got close to Astra on both datasets, and GLM-5.3 barely beat BM25.
+1. **Which embeddings?** Astra beat unsupervised CDE from 2024 on SciFact. Even text-embedding-3-large beat Astra on both datasets we tested.
+2. **Who got the labels?** Astra tuned on 809 SciFact claims. We ran the embedding models without tuning on that split.
+3. **When did the test set become visible?** The gist reports repeated test scores during development. Our held-out runs scored the ranker after we froze it, and the SciFact result held up.
 
-## What We'd Do
-
-If you're picking a retriever today, start with a strong current embedding model. On data none of these systems had seen, it beat every program the agents wrote, with no tuning at all.
-
-If you have several hundred labeled queries in a specialized domain, an agent-written keyword retriever is a cheap thing to try. It took Astra under an hour. Test it on queries the agent never saw, against the embedding model you'd otherwise use.
-
-And the next time a leaderboard number looks too good, ask three questions. Did the system see the test set? How strong was the baseline? Did it train on labels the baseline never got? For the gist, the answer to the first was no. The weak baseline and the labels explain the rest.
+Here's the headline I'd share. **Astra wrote a CPU-only ranker in under an hour that beat BM25, even on recent papers.** Save 'state of the art' for a benchmark that includes it.
