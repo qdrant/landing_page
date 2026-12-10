@@ -145,6 +145,18 @@ clients:
     logo:
       src: /img/customers-case-studies-logo/telekom.svg
       alt: Deutsche Telekom logo
+  - id: discord
+    name: Discord
+    industry: Technology
+    product: Hybrid
+    company_size: 1000+
+    location: North America
+    use_cases: ["Recommendations", "Semantic search"]
+    title: "How Discord's ML Platform Team Made Vector Search Self-Serve"
+    blog_path: /blog/case-study-discord
+    logo:
+      src: /img/customers-case-studies-logo/discord.svg
+      alt: Discord logo
   - id: dragonfruit
     name: Dragonfruit AI
     industry: Security

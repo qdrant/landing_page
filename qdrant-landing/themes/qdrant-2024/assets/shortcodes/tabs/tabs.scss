@@ -72,25 +72,32 @@ $tabs-line-light: $neutral-90;
 }
 
 // Light theme. Written out longhand: see the [data-theme] trap in AGENTS.md.
-[data-theme='light'] .tabs__list::after {
+// Pages outside the documentation (blog, case studies) set no data-theme and
+// are always light, so they take the same rules.
+[data-theme='light'] .tabs__list::after,
+html:not([data-theme]) .tabs__list::after {
   border-bottom-color: $tabs-line-light;
 }
 
-[data-theme='light'] .tabs__tab {
+[data-theme='light'] .tabs__tab,
+html:not([data-theme]) .tabs__tab {
   border-bottom-color: $tabs-line-light;
   color: $neutral-50;
 }
 
-[data-theme='light'] .tabs__tab:hover {
+[data-theme='light'] .tabs__tab:hover,
+html:not([data-theme]) .tabs__tab:hover {
   color: $neutral-20;
 }
 
-[data-theme='light'] .tabs__tab.active {
+[data-theme='light'] .tabs__tab.active,
+html:not([data-theme]) .tabs__tab.active {
   border-color: $tabs-line-light;
   border-bottom-color: transparent;
   color: $neutral-10;
 }
 
-[data-theme='light'] .tabs__panel {
+[data-theme='light'] .tabs__panel,
+html:not([data-theme]) .tabs__panel {
   border-color: $tabs-line-light;
 }
