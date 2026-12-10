@@ -17,11 +17,11 @@
 {{- $everything := "" -}}
 {{ $brief }}
 
-**How to navigate.** Each section lists the main pages of one part of the site, each with a one-line summary. When the page you need is not listed, open that part's full index, the last link in each section: it lists every page in the part, nested in sidebar order. The link says what to open it for. To load every page at once instead, fetch {{ absURL "llms-full.txt" }}: this brief followed by every part's full index in one file. For step-by-step guidance on a task instead of a page, search the skills at https://skills.qdrant.tech/search?query=your+query+here.
+**How to navigate.** Each section lists the main pages of one part of the site. When the page you need is not listed, open the section's last link, the full index of that part, nested in sidebar order. {{ absURL "llms-full.txt" }} has this brief and every full index in one file. For step-by-step guidance on a task, search https://skills.qdrant.tech/search?query=your+query+here.
 {{ $docs := site.GetPage "/documentation" -}}
 {{- range slice
   (dict "name" "Develop" "key" "develop" "landing" "/documentation" "hint" "a specific data, indexing, or search feature, the Inference API, Qdrant Edge, FastEmbed, or a tutorial")
-  (dict "name" "Deploy" "key" "deploy" "landing" "/documentation/deploy-tab" "hint" "self-hosted configuration, scaling, optimization, and monitoring, or a specific Managed, Hybrid, or Private Cloud task such as authentication, backups, or Terraform")
+  (dict "name" "Deploy" "key" "deploy" "landing" "/documentation/deploy-tab" "hint" "self-hosted configuration, scaling, optimization, and monitoring, or a specific Managed Cloud (dedicated cluster or Serverless), Hybrid, or Private Cloud task such as authentication, backups, or Terraform")
   (dict "name" "Ecosystem" "key" "ecosystem" "landing" "/documentation/ecosystem-tab" "hint" "a specific migration source, an integration with a framework, embedding provider, platform, or data tool, or an example application") }}
 {{- $top := "" -}}
 {{- $full := "" -}}
