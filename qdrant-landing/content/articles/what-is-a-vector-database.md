@@ -61,7 +61,7 @@ Traditional and vector databases aren't rivals; they solve different problems. T
 
 ### When Do You Need a Vector Database?
 
-If you already use Postgres and want to search for similar items alongside relational data, try [pgvector](https://github.com/pgvector/pgvector). Consider a dedicated vector database when you need to scale search separately or need retrieval features your current setup lacks. Try both with your actual queries and filters, then compare latency and how many relevant items each returns.
+Use a vector database when you need to search unstructured data by meaning. A traditional database query based on exact words or field values can miss relevant material that expresses the same idea in different words.
 
 ## What Is a Vector?
 
@@ -589,10 +589,6 @@ Milvus and Pinecone are examples of dedicated vector databases. [Qdrant](/qdrant
 ### How is a vector database different from a vector index?
 
 A vector index helps search find nearby vectors quickly. A vector database manages the records around the index. It stores vectors and metadata, handles updates, and processes queries and filters.
-
-### Can Postgres work as a vector database?
-
-Yes. The pgvector extension adds vector storage, similarity search, and indexing to Postgres. You can query embeddings alongside your existing tables and use SQL joins and filters.
 
 ### What does a vector database do in RAG?
 
