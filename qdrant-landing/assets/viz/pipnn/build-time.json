@@ -12,8 +12,10 @@
     0
   ],
   "height": 460,
-  "textScale": 1.6,
+  "textScale": 1.8,
   "legendLayout": "auto",
+  "mobileFit": true,
+  "valueLabels": true,
   "views": [
     {
       "label": "Ryzen 5 9600X",

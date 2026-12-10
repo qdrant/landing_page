@@ -31,7 +31,7 @@ test('opt-in chart dimensions preserve both data views and reserve the stacked l
   assert.match(markdown, /Illustrative per-item times range from 2 to 9 ms/);
 });
 
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -54,14 +54,46 @@ test('invalid opt-in geometry fails generation rather than shipping clipped layo
       [{ textScale: 0 }, /textScale must be a number/],
       [{ textScale: 3 }, /textScale must be a number/],
       [{ legendLayout: 'horizontal' }, /legendLayout must be/],
+      [{ mobileFit: false }, /mobileFit must be true/],
+      [{ valueLabels: false }, /valueLabels must be true/],
+      [{ stacked: true, valueLabels: true }, /valueLabels must be true/],
+      [{ groupLabels: [] }, /groupLabels must map/],
+      [{ groupLabels: { p99: '' } }, /groupLabels must map/],
+      [{ kind: 'scatter', readableType: undefined, groupLabels: { p99: 'tail' } }, /groupLabels must map/],
       [{ textScale: 1.4, views: [{ ...source.views[0], series: 'other' }] }, /must share/],
       [{ textScale: 1.4, views: [{ ...source.views[0], data: 'other.csv' }] }, /must share/],
       [{ views: [{ ...source.views[0], textScale: 1.4 }] }, /must be top-level/],
+      [{ views: [{ ...source.views[0], mobileFit: true }] }, /must be top-level/],
+      [{ views: [{ ...source.views[0], valueLabels: true }] }, /must be top-level/],
+      [{ views: [{ ...source.views[0], groupLabels: { p99: 'tail' } }] }, /must be top-level/],
     ];
     for (const [patch, message] of cases) {
       writeFileSync(join(dir, 'assets/viz/example.json'), JSON.stringify({ ...source, ...patch }));
       assert.throws(() => execFileSync(process.execPath, [resolve('scripts/viz/generate-charts.mjs')], { cwd: dir, stdio: 'pipe' }), err => message.test(String(err.stderr)));
     }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('positional chart IDs regenerate only the requested committed SVGs', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'viz-selected-'));
+  try {
+    mkdirSync(join(dir, 'assets/viz/fixtures'), { recursive: true });
+    mkdirSync(join(dir, 'data'));
+    writeFileSync(join(dir, 'data/viz.json'), readFileSync('data/viz.json'));
+    for (const id of ['readable', 'flexible']) {
+      for (const ext of ['json', 'csv']) {
+        writeFileSync(join(dir, `assets/viz/fixtures/${id}.${ext}`), readFileSync(`assets/viz/fixtures/${id}.${ext}`));
+      }
+    }
+    execFileSync(process.execPath, [resolve('scripts/viz/generate-charts.mjs'), 'fixtures/flexible'], { cwd: dir, stdio: 'pipe' });
+    assert.equal(existsSync(join(dir, 'assets/viz/fixtures/flexible.svg')), true);
+    assert.equal(existsSync(join(dir, 'assets/viz/fixtures/readable.svg')), false);
+    assert.throws(
+      () => execFileSync(process.execPath, [resolve('scripts/viz/generate-charts.mjs'), 'fixtures/missing'], { cwd: dir, stdio: 'pipe' }),
+      err => /unknown chart id fixtures\/missing/.test(String(err.stderr)),
+    );
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
