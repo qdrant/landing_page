@@ -1,5 +1,5 @@
 ```python
-# Inputs: rank_products() from the Step 2 snippet and CANDIDATE_LIMIT from Step 1.
+# Inputs: rank_products() from the Step 4 snippet and CANDIDATE_LIMIT from Step 2.
 def title(point: models.ScoredPoint) -> str:
     return str((point.payload or {})["product_name"])
 

@@ -204,10 +204,24 @@ async def main() -> None:
     COLLECTION = "wands_pickup"
     if await client.collection_exists(COLLECTION):
         await client.delete_collection(COLLECTION)
+    ids = [item["id"] for item in products]
+    vectors = np.array(embeddings)
+    payloads = [
+        {key: value for key, value in item.items() if key != "id"}
+        for item in products
+    ]
+    # @hide-end
+
+    # @block-start setup
+    from qdrant_client import models
+
+    # Inputs: client (an AsyncQdrantClient), ids, vectors (a NumPy array of embeddings),
+    # and payloads (one dict per product).
+    COLLECTION = "wands_pickup"
     await client.create_collection(
         collection_name=COLLECTION,
         vectors_config=models.VectorParams(
-            size=len(query_vector), distance=models.Distance.COSINE
+            size=vectors.shape[1], distance=models.Distance.COSINE
         ),
     )
     for field, schema in [
@@ -218,18 +232,18 @@ async def main() -> None:
         await client.create_payload_index(
             COLLECTION, field, field_schema=schema, wait=True
         )
-    await client.upsert(
+
+    client.upload_collection(
         collection_name=COLLECTION,
-        points=[
-            models.PointStruct(
-                id=item["id"],
-                vector=embedding.tolist(),
-                payload={key: value for key, value in item.items() if key != "id"},
-            )
-            for item, embedding in zip(products, embeddings, strict=True)
-        ],
+        ids=ids,
+        vectors=vectors,
+        payload=payloads,
+        batch_size=256,
         wait=True,
     )
+    # @block-end setup
+
+    # @hide-start
     print(
         f"Indexed {(await client.count(COLLECTION, exact=True)).count} points, {len(query_vector)} dimensions"
     )
@@ -342,6 +356,10 @@ async def main() -> None:
     # @block-end filter
 
     # @block-start returns
+    from qdrant_client import models
+
+    # Inputs: client and query_vector, plus COLLECTION, SHOPPER_LOCATION, TOP_K, EXACT,
+    # CANDIDATE_LIMIT, and make_eligibility_filter() from the Step 2 snippet.
     RETURNS_WEIGHT = 0.08
     returns_condition = models.FieldCondition(
         key="free_returns", match=models.MatchValue(value=True)
@@ -353,7 +371,7 @@ async def main() -> None:
             collection_name=COLLECTION,
             prefetch=models.Prefetch(
                 query=query_vector,
-                filter=eligibility_filter,
+                filter=make_eligibility_filter(SHOPPER_LOCATION),
                 params=EXACT,
                 limit=CANDIDATE_LIMIT,
             ),
@@ -364,7 +382,11 @@ async def main() -> None:
             with_payload=True,
         )
     ).points
+    for point in returns_boost:
+        print(f"{point.score:.3f}  {(point.payload or {})['product_name']}")
+    # @hide-start
     print(show_hits(returns_boost))
+    # @hide-end
     # @block-end returns
 
     # @block-start proximity
@@ -411,7 +433,7 @@ async def main() -> None:
     from qdrant_client import models
 
     # Inputs: client and query_vector, plus COLLECTION, SHOPPER_LOCATION, TOP_K, EXACT,
-    # CANDIDATE_LIMIT, and make_eligibility_filter() from the Step 1 snippet.
+    # CANDIDATE_LIMIT, and make_eligibility_filter() from the Step 2 snippet.
     RETURNS_WEIGHT = 0.08
     GEO_WEIGHT = 0.15
     DISTANCE_SCALE_M = 5_000.0
@@ -570,7 +592,7 @@ async def main() -> None:
     # @block-end overweight
 
     # @block-start candidate-budget
-    # Inputs: rank_products() from the Step 2 snippet and CANDIDATE_LIMIT from Step 1.
+    # Inputs: rank_products() from the Step 4 snippet and CANDIDATE_LIMIT from Step 2.
     def title(point: models.ScoredPoint) -> str:
         return str((point.payload or {})["product_name"])
 
@@ -744,18 +766,14 @@ async def main() -> None:
             AMAZON_COLLECTION, field, field_schema=schema, wait=True
         )
 
-    BATCH = 1000
-    for start in range(0, len(amazon_payloads), BATCH):
-        stop = start + BATCH
-        await client.upsert(
-            collection_name=AMAZON_COLLECTION,
-            points=models.Batch(
-                ids=list(range(start, min(stop, len(amazon_payloads)))),
-                vectors=amazon_vectors[start:stop].tolist(),
-                payloads=amazon_payloads[start:stop],
-            ),
-            wait=True,
-        )
+    client.upload_collection(
+        collection_name=AMAZON_COLLECTION,
+        ids=list(range(len(amazon_payloads))),
+        vectors=amazon_vectors,
+        payload=amazon_payloads,
+        batch_size=256,
+        wait=True,
+    )
     while (
         await client.get_collection(AMAZON_COLLECTION)
     ).status != models.CollectionStatus.GREEN:

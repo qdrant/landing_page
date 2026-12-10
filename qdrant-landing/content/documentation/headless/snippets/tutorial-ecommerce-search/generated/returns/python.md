@@ -1,4 +1,8 @@
 ```python
+from qdrant_client import models
+
+# Inputs: client and query_vector, plus COLLECTION, SHOPPER_LOCATION, TOP_K, EXACT,
+# CANDIDATE_LIMIT, and make_eligibility_filter() from the Step 2 snippet.
 RETURNS_WEIGHT = 0.08
 returns_condition = models.FieldCondition(
     key="free_returns", match=models.MatchValue(value=True)
@@ -10,7 +14,7 @@ returns_boost = (
         collection_name=COLLECTION,
         prefetch=models.Prefetch(
             query=query_vector,
-            filter=eligibility_filter,
+            filter=make_eligibility_filter(SHOPPER_LOCATION),
             params=EXACT,
             limit=CANDIDATE_LIMIT,
         ),
@@ -21,5 +25,6 @@ returns_boost = (
         with_payload=True,
     )
 ).points
-print(show_hits(returns_boost))
+for point in returns_boost:
+    print(f"{point.score:.3f}  {(point.payload or {})['product_name']}")
 ```

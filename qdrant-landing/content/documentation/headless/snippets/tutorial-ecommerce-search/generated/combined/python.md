@@ -2,7 +2,7 @@
 from qdrant_client import models
 
 # Inputs: client and query_vector, plus COLLECTION, SHOPPER_LOCATION, TOP_K, EXACT,
-# CANDIDATE_LIMIT, and make_eligibility_filter() from the Step 1 snippet.
+# CANDIDATE_LIMIT, and make_eligibility_filter() from the Step 2 snippet.
 RETURNS_WEIGHT = 0.08
 GEO_WEIGHT = 0.15
 DISTANCE_SCALE_M = 5_000.0
