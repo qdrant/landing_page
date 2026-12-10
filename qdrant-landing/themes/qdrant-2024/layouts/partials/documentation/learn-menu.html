@@ -69,7 +69,7 @@
     {{ end }}
     {{/* Tutorial categories use the same dropdown as the Develop, Deploy, and Ecosystem sidebars. */}}
     {{ range .sections }}
-      {{ partial "documentation/sidebar-section.html" (dict "section" . "current" $) }}
+      {{ partial "documentation/sidebar-section.html" (dict "section" . "current" $ "partition" "learn") }}
     {{ end }}
   {{ end }}
   <h3 class="docs-menu__links-title">Videos</h3>

@@ -32,7 +32,7 @@
             {{ if (eq .Params.type "delimiter") }}
               <h3 class="docs-menu__links-title">{{ .Title }}</h3>
             {{ else if and (eq .Params.type "reference") .Params.expand ((site.GetPage .Params.reference).IsSection) }}
-              {{ partial "documentation/sidebar-section.html" (dict "section" (site.GetPage .Params.reference) "current" $currentNode "label" .Params.nav_title) }}
+              {{ partial "documentation/sidebar-section.html" (dict "section" (site.GetPage .Params.reference) "current" $currentNode "label" .Params.nav_title "partition" $partition) }}
             {{ else if eq .Params.type "reference" }}
               {{ $page := site.GetPage .Params.reference }}
               {{ $pageLink := $page.Permalink }}
@@ -79,7 +79,7 @@
               {{ end }}
 
               {{ if and (.IsSection) (not .Params.hideInSidebar) }}
-                {{ partial "documentation/sidebar-section.html" (dict "section" . "current" $currentNode) }}
+                {{ partial "documentation/sidebar-section.html" (dict "section" . "current" $currentNode "partition" $partition) }}
               {{ end }}
             {{ end }}
           {{ end }}

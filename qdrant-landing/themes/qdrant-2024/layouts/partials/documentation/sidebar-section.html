@@ -1,8 +1,10 @@
 {{/* One sidebar dropdown: a section and its pages. Used for real sections and
      for `type: reference` entries with `expand: true`, which list a section
      hosted in another part (for example a Learn guide topic) without moving it.
-     `label` overrides the heading, `current` is the page being rendered. */}}
+     `label` overrides the heading, `current` is the page being rendered, and
+     `partition` is the part whose sidebar this is. */}}
 {{ $currentNode := .current }}
+{{ $menu := .partition }}
 {{ $label := .label }}
 {{ with .section }}
 {{ $label = $label | default (.Params.nav_title | default .Title) }}
@@ -29,10 +31,12 @@
                   {{ end }}
                 {{ end }}
 
-                {{/* A reference child lists a page that lives elsewhere; keep the group open on it. */}}
+                {{/* A reference child lists a page that lives elsewhere; keep the group open on it.
+                     Develop, Deploy, and Ecosystem skip a reference to one of their own pages,
+                     which their sidebar already lists where it lives. */}}
                 {{ range where .RegularPages "Params.type" "reference" }}
                   {{ with site.GetPage .Params.reference }}
-                    {{ if eq .File.UniqueID $currentNode.File.UniqueID }}
+                    {{ if and (eq .File.UniqueID $currentNode.File.UniqueID) (or (eq $menu "learn") (ne (partial "common/get-partition.html" (dict "page" .)) $menu)) }}
                       {{ $isActive = true }}
                     {{ end }}
                   {{ end }}
@@ -48,7 +52,7 @@
                 {{ if .HasShortcode "integration-directory" }}
                 <div class="docs-menu__links-group {{ if $isActive }}active{{ end }}">
                   <div class="docs-menu__links-group-heading">
-                    <a href="{{ $sectionLink }}">{{ $label }}</a>
+                    <a href="{{ $sectionLink }}"{{ if eq .File.UniqueID $currentNode.File.UniqueID }} aria-current="page"{{ end }}>{{ $label }}</a>
                   </div>
                 </div>
                 {{ else }}
@@ -58,7 +62,7 @@
                   {{ if $isActive }}open{{ end }}
                 >
                   <summary class="docs-menu__links-group-heading">
-                    <a href="{{ $sectionLink }}">
+                    <a href="{{ $sectionLink }}"{{ if eq .File.UniqueID $currentNode.File.UniqueID }} aria-current="page"{{ end }}>
                       <span>{{ $label }}</span>
                     </a>
                   </summary>
@@ -90,13 +94,15 @@
                             </li>
                           {{ else if eq .Params.type "reference" }}
                             {{ $page := site.GetPage .Params.reference }}
+                            {{ if or (eq $menu "learn") (ne (partial "common/get-partition.html" (dict "page" $page)) $menu) }}
                             <li
                               class="docs-menu__links-submenu-item{{ if eq $page.File.UniqueID $currentNode.File.UniqueID }}
                                 active
                               {{ end }}"
                             >
-                              <a href="{{ $page.Permalink }}">{{ .Params.nav_title | default $page.Params.nav_title | default $page.Title }}</a>
+                              <a href="{{ $page.Permalink }}"{{ if eq $page.File.UniqueID $currentNode.File.UniqueID }} aria-current="page"{{ end }}>{{ .Params.nav_title | default $page.Params.nav_title | default $page.Title }}</a>
                             </li>
+                            {{ end }}
                           {{ else if and (not .Params.hideInSidebar) (not .Params.nav_parent) }}
                             {{/* `nav_title` shortens the sidebar label; `nav_parent` (the parent's file name) nests a page under another page. */}}
                             {{ $children := where $sectionPages "Params.nav_parent" .File.ContentBaseName }}
@@ -107,12 +113,12 @@
                               {{ end }}
                               <li class="docs-menu__links-submenu-item docs-menu__links-submenu-item--section">
                                 <details {{ if $groupActive }}open{{ end }}>
-                                  <summary{{ if eq .File.UniqueID $currentNode.File.UniqueID }} class="active"{{ end }}><a href="{{ .Permalink }}"><span>{{ .Params.nav_title | default .Title }}</span></a></summary>
+                                  <summary{{ if eq .File.UniqueID $currentNode.File.UniqueID }} class="active"{{ end }}><a href="{{ .Permalink }}"{{ if eq .File.UniqueID $currentNode.File.UniqueID }} aria-current="page"{{ end }}><span>{{ .Params.nav_title | default .Title }}</span></a></summary>
                                   <ul class="docs-menu__links-sub-submenu">
                                     {{ range $children }}
                                       {{ if not .Params.hideInSidebar }}
                                         <li class="docs-menu__links-sub-submenu-item{{ if eq .File.UniqueID $currentNode.File.UniqueID }} active{{ end }}">
-                                          <a href="{{ .Permalink }}">{{ .Params.nav_title | default .Title }}</a>
+                                          <a href="{{ .Permalink }}"{{ if eq .File.UniqueID $currentNode.File.UniqueID }} aria-current="page"{{ end }}>{{ .Params.nav_title | default .Title }}</a>
                                         </li>
                                       {{ end }}
                                     {{ end }}
@@ -125,7 +131,7 @@
                                   active
                                 {{ end }}"
                               >
-                                <a href="{{ .Permalink }}">{{ .Params.nav_title | default .Title }}</a>
+                                <a href="{{ .Permalink }}"{{ if eq .File.UniqueID $currentNode.File.UniqueID }} aria-current="page"{{ end }}>{{ .Params.nav_title | default .Title }}</a>
                               </li>
                             {{ end }}
                           {{ end }}
@@ -142,12 +148,12 @@
 
                           <li class="docs-menu__links-submenu-item docs-menu__links-submenu-item--section">
                             <details {{ if $subIsActive }}open{{ end }}>
-                              <summary{{ if eq .File.UniqueID $currentNode.File.UniqueID }} class="active"{{ end }}><a href="{{ .Permalink }}"><span>{{ .Params.nav_title | default .Title }}</span></a></summary>
+                              <summary{{ if eq .File.UniqueID $currentNode.File.UniqueID }} class="active"{{ end }}><a href="{{ .Permalink }}"{{ if eq .File.UniqueID $currentNode.File.UniqueID }} aria-current="page"{{ end }}><span>{{ .Params.nav_title | default .Title }}</span></a></summary>
                               <ul class="docs-menu__links-sub-submenu">
                                 {{ range .RegularPages }}
                                   {{ if not .Params.hideInSidebar }}
                                     <li class="docs-menu__links-sub-submenu-item{{ if eq .File.UniqueID $currentNode.File.UniqueID }} active{{ end }}">
-                                      <a href="{{ .Permalink }}">{{ .Params.nav_title | default .Title }}</a>
+                                      <a href="{{ .Permalink }}"{{ if eq .File.UniqueID $currentNode.File.UniqueID }} aria-current="page"{{ end }}>{{ .Params.nav_title | default .Title }}</a>
                                     </li>
                                   {{ end }}
                                 {{ end }}

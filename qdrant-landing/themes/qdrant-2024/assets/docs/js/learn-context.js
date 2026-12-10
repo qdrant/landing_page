@@ -62,7 +62,9 @@ import { INTENT_KEY, TABS } from './nav-context-keys.js';
       group.classList.remove('active');
       group.querySelectorAll('.active').forEach((item) => item.classList.remove('active'));
     });
-    // Compare resolved paths: some sidebar hrefs carry surrounding whitespace.
+    // One current link per menu. Compare resolved paths: some sidebar hrefs
+    // carry surrounding whitespace.
+    menu.querySelectorAll('[aria-current]').forEach((link) => link.removeAttribute('aria-current'));
     const links = [...menu.querySelectorAll('a[href]')].filter(
       (link) => new URL(link.href, window.location.href).pathname === path && link.closest('.active'),
     );
