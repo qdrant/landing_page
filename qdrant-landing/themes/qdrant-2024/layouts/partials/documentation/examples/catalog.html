@@ -46,8 +46,9 @@
       {{ $page := . }}
       {{ $title := .Title }}
       {{ $description := .Params.short_description | default .Description }}
-      {{/* A tutorial in no category (one hidden from the docs sidebars) is listed
-           under All Categories only, without a label. */}}
+      {{/* A tutorial in no category (outside the tutorial folders, with no
+           reference file in a category) is listed under All Categories only,
+           without a label. */}}
       {{ $category := partial "documentation/learn/tutorial-category.html" . }}
       {{ $categoryName := "" }}
       {{ $categoryKey := "" }}
