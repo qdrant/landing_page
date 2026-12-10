@@ -8,7 +8,8 @@ function migrateGoalParam() {
   const goal = url.searchParams.get('goal');
   if (goal === null) return;
   url.searchParams.delete('goal');
-  if (goal.trim() && !url.searchParams.get('q')) url.searchParams.set('q', goal.trim());
+  const terms = [url.searchParams.get('q'), goal].map(value => (value || '').trim()).filter(Boolean);
+  if (terms.length) url.searchParams.set('q', terms.join(' '));
   window.history.replaceState(keepContextState(), '', url);
 }
 
