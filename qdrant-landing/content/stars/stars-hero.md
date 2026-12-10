@@ -22,7 +22,7 @@ stats:
   value: "{count}"
   label: Active Stars
 - icon: stat-map-pin
-  value: "9"
+  value: "10"
   label: Countries
 - icon: stat-mic-vocal
   value: "10+"

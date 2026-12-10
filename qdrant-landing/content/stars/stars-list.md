@@ -49,21 +49,6 @@ cards:
     location: Italy
     linkedin: https://www.linkedin.com/in/nicolaprocopio/
     description: Data scientist and contributor to FastEmbed, Haystack, and Cheshire Cat A.I., powered by Qdrant. Active in open source since 2009, sharing insights through talks and tutorials.
-  - name: Miguel Otero Pedrido
-    image:
-      src: /img/stars/miguel-otero.jpg
-      alt: Miguel Otero Pedrido Photo
-    position: Founder @ The Neural Maze
-    location: Spain
-    linkedin: https://www.linkedin.com/in/migueloteropedrido/
-    description: Machine Learning Engineer with 7+ years of experience. Creates in-depth tutorials and courses on building AI applications from scratch, and loves Qdrant for vector search.
-  - name: Benito Martin
-    image:
-      src: /img/stars/benito-martin.jpg
-      alt: Benito Martin Photo
-    position: Independent Consultant
-    location: Switzerland
-    description: Process engineer, with a passion for ML and AI. Benito developed and documented multiple MLOps and LLM projects using Qdrant.
   - name: Eduardo Vasquez
     image:
       src: /img/stars/eduardo-vasquez.jpg
@@ -104,21 +89,6 @@ cards:
     location: India
     linkedin: https://www.linkedin.com/in/srbhr/
     description: Creator of Resume Matcher, an open-source tool trusted by 30K+ users worldwide to optimize resumes for ATS and real-world roles, powered by Qdrant.
-  - name: Roan Weigert
-    image:
-      src: /img/stars/roan-weigert.jpg
-      alt: Roan Weigert Photo
-    position: DevRel AI Engineer @ APARAVI
-    location: United States
-    linkedin: https://www.linkedin.com/in/-roan/
-    description: AI creator spotlighting San Francisco's tech scene through interviews with leading founders, investors, and experts. Shares videos on AI innovation AI innovation with Qdrant as the vector DB.
-  - name: Deepak Chawla
-    image:
-      src: /img/stars/deepak-chawla.jpg
-      alt: Deepak Chawla Photo
-    position: Founder @ HiDevs
-    location: India
-    description: Founder of HiDevs with 10+ years of experience in AI, ML, and GenAI. Has mentored over 3,000 students, led 50+ webinars and workshops, teaching vector search and RAG using Qdrant.
   - name: Faraz Gurramkonda
     image:
       src: /img/stars/faraz-photo.jpg
@@ -199,5 +169,37 @@ cards:
     location: Tunisia
     linkedin: https://www.linkedin.com/in/hafedh-hichri/
     description: Hugging Face Fellow and Chonkie maintainer, passionate about open-source AI and RAG.
+  - name: Val Araújo
+    image:
+      src: /img/stars/val-araujo.jpg
+      alt: Val Araújo Photo
+    position: Software Engineer | Python & Applied AI
+    location: Brazil
+    linkedin: https://www.linkedin.com/in/val-araujo-barbosa/
+    description: Software engineer working across Python, backend development, system integrations, and applied AI. Turns technical explorations into practical projects and articles that help other developers.
+  - name: Oumayma Essarhi
+    image:
+      src: /img/stars/oumayma-essarhi.jpg
+      alt: Oumayma Essarhi Photo
+    position: Data Scientist
+    location: Morocco
+    linkedin: https://www.linkedin.com/in/oumayma-essarhi/
+    description: Data scientist building multi-agent and RAG systems. SpaceXSI Ambassador for Morocco, running meetups, hackathons, and mentoring sessions, and giving talks and workshops on AI.
+  - name: Hrishikesh Yadav
+    image:
+      src: /img/stars/hrishikesh-yadav.jpg
+      alt: Hrishikesh Yadav Photo
+    position: Developer Advocate @ TwelveLabs
+    location: Germany
+    linkedin: https://www.linkedin.com/in/hrishikesh-yadav-aa748121a/
+    description: AI engineer and researcher working on multimodal AI, video intelligence, knowledge graphs, LLMs, and Physical AI. Passionate about technical writing and turning complex research into real-world applications.
+  - name: Aditya Gupta
+    image:
+      src: /img/stars/aditya-gupta.jpg
+      alt: Aditya Gupta Photo
+    position: Senior Technical Product Manager @ SDVerse
+    location: United States
+    linkedin: https://www.linkedin.com/in/adityagupta1994/
+    description: Product manager with 10+ years in tech, building AI-powered search and recommendation systems on Qdrant hybrid search. Speaks at conferences, writes on DZone, and reviews talks for technical conferences.
 sitemapExclude: true
 ---
