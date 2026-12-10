@@ -148,6 +148,8 @@ Every peer must accept the key its peers send. Set the same `api_key` on every p
 
 </aside>
 
+As of v1.21.0, if you configure [remote indexing](/documentation/ops-optimization/remote-indexing/), the internal API also accepts calls to `/qdrant.IndexingTask/*` without an API key. Qdrant checks these calls against one-time, per-task tokens instead. All other internal calls still require the key. Remote indexing refuses to start without `service.api_key` and `enforce_internal_auth`.
+
 <aside role="alert">Enforcing authentication does not replace network isolation for the internal port. Keep port 6335 unreachable from outside the cluster, and enable <a href="#tls">TLS for internal communication</a> so the API key is not sent in plain text between peers.</aside>
 
 ### Read-Only API Key {version="1.7.0"}
