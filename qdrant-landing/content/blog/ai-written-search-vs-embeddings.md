@@ -24,7 +24,7 @@ tags:
 
 I read "hand-wrote vectors" and thought of [weight-space programming](https://rikiyat.github.io/blog/weight-space-programming/), where a model works directly with neural network weights. The [gist](https://gist.github.com/jxmorris12/e46b73b75415f98a3e25c435a5d6f8d8) describes something more familiar to search engineers. Astra wrote scoring code that computed the vectors. Its strongest embedding baseline on SciFact was unsupervised CDE from 2024. I wouldn't call that state of the art today. Show me what Astra does against an embedding model I'd ship.
 
-The SciFact score held up with the test set hidden. The tweet sold it as a win over state of the art. I think that's a stretch. Every embedding model we tested beat Astra on both benchmarks. The result I'd brag about is the CPU-only ranker that beat [BM25](https://pages.nist.gov/trec-browser/trec3/proceedings/#okapi-at-trec-3), a 32-year-old keyword ranking algorithm. I'd give Astra credit for a good keyword ranker and stop there.
+The SciFact score held up with the test set hidden. The tweet sold it as a win over state of the art. I think that's a stretch. Every embedding model we tested beat Astra on both benchmarks we ran. The result I'd brag about is the CPU-only ranker that beat [BM25](https://pages.nist.gov/trec-browser/trec3/proceedings/#okapi-at-trec-3), a 32-year-old keyword ranking algorithm. I'd give Astra credit for a good keyword ranker and stop there.
 
 ## Every Embedding Model We Tested Beat Astra
 
