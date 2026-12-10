@@ -34,7 +34,7 @@ Browse the [Tutorials & Examples gallery](/learn/examples/) by category or stack
 
 ---
 
-### Search Applications
+### Search Applications {#develop--implement}
 *Build search apps and APIs with the Qdrant SDKs.*
 
 {{% include "content/documentation/headless/content/tutorials/develop.md" %}}
