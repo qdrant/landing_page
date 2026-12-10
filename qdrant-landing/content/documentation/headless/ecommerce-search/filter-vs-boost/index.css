@@ -74,6 +74,7 @@
 .ecf .ecf-badge.l0 { background: var(--im-red); color: #fff; }
 .ecf .ecf-badge.l1 { background: var(--im-orange); }
 .ecf .ecf-badge.l2 { background: var(--im-teal); }
+.ecf .ecf-caption:empty { display: none; }
 .ecf .ecf-caption { margin: 0; font-size: 14px; line-height: 1.5; color: var(--im-muted); }
 
 .ecf .ecf-map { border: 1px solid var(--im-line); border-radius: 8px; overflow: hidden; }

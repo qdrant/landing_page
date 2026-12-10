@@ -102,9 +102,9 @@ In the [companion notebook](https://colab.research.google.com/github/qdrant/exam
 
 {{< island
     path="content/documentation/headless/ecommerce-search/filter-vs-boost"
-    width="100%" ratio="1110 / 859"
+    width="100%" ratio="1110 / 776"
 >}}
-![A scatter of in-stock writing desks by pickup distance and similarity, next to a map of simulated pickup points around Amsterdam. A radius slider sets the cutoff. Every product beyond the radius is grayed out on both views, and the best dropped product is circled.](/articles_data/ecommerce-search/filter-vs-boost.png)
+![A scatter of in-stock writing desks by pickup distance and similarity, next to a map of simulated pickup points around Amsterdam. A radius slider sets the cutoff. Every product beyond the radius is grayed out on both views, the top three results are numbered, and the best dropped product is circled.](/articles_data/ecommerce-search/filter-vs-boost.png)
 {{< /island >}}
 
 {{< im kind="end-section" >}}
@@ -113,11 +113,10 @@ In the [companion notebook](https://colab.research.google.com/github/qdrant/exam
     id="boost"
     eyebrow="Step 3"
     title="Boost the Score With Free Returns"
-    intro="Score boosting reorders the eligible offers without removing any."
     compact=true
 >}}
 
-A formula query first retrieves candidates through the geo filter, then rescores them with the similarity plus a weight times a payload condition. The `free_returns` condition is one when it matches and zero otherwise, so offers with free returns rise while the most relevant offers stay near the top. In the lab, the Dells writing desk takes first place because its free returns and closer pickup outweigh a small similarity deficit, and all five results stay Exact. Move the weights to see how far a bonus can reorder the list.
+Score boosting reorders the eligible offers without removing any. A formula query first retrieves candidates through the geo filter, then rescores them with a bonus for each preference. The `free_returns` condition is one when it matches and zero otherwise, so offers with free returns rise while the most relevant offers stay near the top. In the lab, the Dells writing desk takes first place because its free returns and closer pickup outweigh a small similarity deficit, and all five results stay Exact. Move the weights to see how far a bonus can reorder the list.
 
 {{< island
     path="content/documentation/headless/ecommerce-search/score-lab"
