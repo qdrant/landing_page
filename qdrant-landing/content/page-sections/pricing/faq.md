@@ -14,7 +14,7 @@ items:
   - question: How Do I Choose Between Free Tier and Standard Tier?
     answer: "The Free Tier is ideal for testing and prototypes. It's limited to 1 GB RAM and 4 GB disk, without high availability. Choose the Standard Tier for workloads that require dedicated clusters, higher availability, and advanced features."
   - question: "What's the Difference Between Managed, Hybrid, and Private Cloud?"
-    answer: Managed Cloud is fully managed by Qdrant. Hybrid Cloud lets you bring your own infrastructure while using Qdrant's management plane. Private Cloud runs Qdrant fully inside your own environment, on premises or in your cloud, with full isolation.
+    answer: Managed Cloud is fully managed by Qdrant. Hybrid Cloud lets you bring your own infrastructure while using Qdrant's management plane. Private Cloud runs Qdrant in your own Kubernetes cluster, on premises or in your cloud, and can run fully air-gapped.
   - question: How Is Billing Calculated Month-to-Month?
     answer: "Billing is calculated based on actual resource usage during the billing period. You're charged for compute (vCPU), memory (GB), storage (GB) consumed by your clusters, and storage (GB) consumed by backups. Usage is billed hourly, and you can monitor it through the Qdrant Cloud dashboard."
 ---
