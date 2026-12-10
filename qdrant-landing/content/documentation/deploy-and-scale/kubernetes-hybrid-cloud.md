@@ -1,5 +1,5 @@
 ---
-title: "What to Choose, Review, and Prepare if You Want to Run Qdrant on Your Own Kubernetes"
+title: "What to Choose, Review, and Prepare to Run Qdrant on Your Own Kubernetes"
 short_description: "Choose between Managed Cloud, Hybrid Cloud, Private Cloud, and self-hosting, then check team capacity, clear the security review, and prepare your Kubernetes cluster for Hybrid Cloud."
 description: "A guide to running Qdrant on your own Kubernetes: choosing between Managed Cloud, Hybrid Cloud, Private Cloud, and self-hosting, the responsibilities your platform and security teams take on, the answers your security review needs, and how to prepare the cluster."
 social_preview_image: /blog/vector-search-in-your-kubernetes/preview/social_preview.jpg
@@ -16,6 +16,8 @@ keywords:
   - platform engineering
 weight: 30
 ---
+
+# What to Choose, Review, and Prepare to Run Qdrant on Your Own Kubernetes
 
 Qdrant Hybrid Cloud runs Qdrant clusters on your own Kubernetes. You manage the clusters from the Qdrant Cloud Console while your vectors stay in your infrastructure, and your team runs Kubernetes underneath. Two Qdrant components make this work, and are useful to remember for the rest of the guide:
 
