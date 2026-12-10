@@ -367,7 +367,7 @@ Where a topic goes: search design, evaluation, and tuning in Develop; deployment
 
 Guides are grouped by topic section and tutorials by category section. A section is a tutorial category when its `_index.md` sets `learning_kind: examples` on itself (its `cascade` tags the pages inside). A tutorial hub, a page that gives an overview of tutorials (for example `tutorials-lp-overview.md`), sets `learning_kind: tutorials-hub`. `themes/qdrant-2024/layouts/partials/documentation/learn/tutorial-sections.html` lists the categories for the Learn sidebar, the gallery's Category filter and card labels, breadcrumbs, Learn search, and `llms.txt`. Categories are the only grouping of tutorials, so a reader sees the same groups in every sidebar, in Learn, and in the gallery. `tutorial-hubs.html` lists the hubs for breadcrumbs, Learn search, and `llms.txt`; a hub is not added to the Learn sidebar or the gallery.
 
-A tutorial that lives outside the tutorial folders (for example in `send-data/` or `ops-monitoring/`) belongs to a category through a reference file inside that category, with `learning_kind: reference` so the gallery does not count the stub. That file is the only place the membership is written: `documentation/learn/tutorial-category.html` resolves it for breadcrumbs, and the shared dropdown and `llms.txt` list the page in that category. Set `partition: learn` on the tutorial page itself.
+A tutorial that lives outside the tutorial folders (for example in `ops-monitoring/`) belongs to a category through a reference file inside that category, with `learning_kind: reference` so the gallery does not count the stub. That file is the only place the membership is written: `documentation/learn/tutorial-category.html` resolves it for breadcrumbs, and the shared dropdown and `llms.txt` list the page in that category. Set `partition: learn` on the tutorial page itself. A tutorial outside the tutorial folders with no reference file is in no category: it stays in the gallery, under All Categories, but no sidebar or `llms.txt` lists it.
 
 The build fails, with a message that names the file to fix, when a guide, tutorial, tutorial category, or tutorial hub is not hosted in Learn, or when a guide topic or tutorial category is not listed in any Develop, Deploy, or Ecosystem sidebar (`documentation/learn/check-placement.html`).
 
@@ -449,7 +449,7 @@ No separate catalog entry is needed. The listing, Category and Stack filters, Le
 
 A tutorial outside these sections can opt in by setting `learning_kind: examples` in its front matter. A non-tutorial inside them can opt out with `learning_kind: reference`. Keep `hideInSidebar` for controlling the documentation sidebar; it does not exclude a tutorial from Learn.
 
-The build reports missing stacks or descriptions, tutorials in no category, and resource URLs that no longer appear in the tutorial body.
+The build reports missing stacks or descriptions, and resource URLs that no longer appear in the tutorial body.
 
 The old hub URLs `/documentation/how-to/` and `/documentation/tutorials/` are relative aliases owned by `tutorials-search-engineering/_index.md` only. Hugo writes one alias page per URL, so do not declare them on another page.
 

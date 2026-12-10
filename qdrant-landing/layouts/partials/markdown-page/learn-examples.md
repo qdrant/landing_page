@@ -9,7 +9,9 @@
 {{- range partialCached "documentation/examples/pages.html" . -}}
   {{- $page := . -}}
   {{- $category := partial "documentation/learn/tutorial-category.html" $page -}}
-  {{- $content = printf "%s\n## %s\n\n%s\n\nCategory: %s. Stack: %s.\n\n[Open Example](%sindex.md)" $content $page.Title ($page.Params.short_description | default $page.Description) ($category.Params.nav_title | default $category.Title) (delimit .Params.stack ", ") $page.Permalink -}}
+  {{- $categoryLine := "" -}}
+  {{- with $category -}}{{- $categoryLine = printf "Category: %s. " (.Params.nav_title | default .Title) -}}{{- end -}}
+  {{- $content = printf "%s\n## %s\n\n%s\n\n%sStack: %s.\n\n[Open Example](%sindex.md)" $content $page.Title ($page.Params.short_description | default $page.Description) $categoryLine (delimit .Params.stack ", ") $page.Permalink -}}
   {{- range .Params.example_resources -}}
     {{- $content = printf "%s | [%s](%s)" $content .label .url -}}
   {{- end -}}

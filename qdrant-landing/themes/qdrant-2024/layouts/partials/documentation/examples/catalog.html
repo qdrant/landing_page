@@ -46,12 +46,18 @@
       {{ $page := . }}
       {{ $title := .Title }}
       {{ $description := .Params.short_description | default .Description }}
+      {{/* A tutorial in no category (one hidden from the docs sidebars) is listed
+           under All Categories only, without a label. */}}
       {{ $category := partial "documentation/learn/tutorial-category.html" . }}
-      {{ if not $category }}{{ errorf "Tutorial is in no tutorial category: %s" .Path }}{{ end }}
-      {{ $categoryName := $category.Params.nav_title | default $category.Title }}
-      <div class="col-12 col-lg-6" data-example data-category="{{ path.Base $category.RelPermalink }}" data-stack="{{ delimit .Params.stack "|" }}" data-search="{{ printf "%s %s %s %s %s %s" $title $description $categoryName (.Params.goal | default "") (delimit .Params.stack " ") (delimit (.Params.keywords | default slice) " ") | lower }}">
+      {{ $categoryName := "" }}
+      {{ $categoryKey := "" }}
+      {{ with $category }}
+        {{ $categoryName = .Params.nav_title | default .Title }}
+        {{ $categoryKey = path.Base .RelPermalink }}
+      {{ end }}
+      <div class="col-12 col-lg-6" data-example data-category="{{ $categoryKey }}" data-stack="{{ delimit .Params.stack "|" }}" data-search="{{ printf "%s %s %s %s %s %s" $title $description $categoryName (.Params.goal | default "") (delimit .Params.stack " ") (delimit (.Params.keywords | default slice) " ") | lower }}">
         <article class="docs-card example-library__card">
-          <a class="docs-card__tag" href="{{ $category.RelPermalink }}">{{ $categoryName }}</a>
+          {{ with $category }}<a class="docs-card__tag" href="{{ .RelPermalink }}">{{ $categoryName }}</a>{{ end }}
           <h3 class="docs-card__title"><a href="{{ $page.RelPermalink }}">{{ $title }}</a></h3>
           <p class="docs-card__description">{{ $description }}</p>
           <p class="example-library__stack">{{ delimit .Params.stack " · " }}</p>
