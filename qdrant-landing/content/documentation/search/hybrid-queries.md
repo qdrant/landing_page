@@ -79,7 +79,7 @@ By default, each query is assigned an equal weight. In reality, one retriever is
 
 The `rrf` query allows you to configure relative weights for each of the prefetches. For example, if you have two prefetches and assign a weight of 3.0 to the first and 1.0 to the second, a document ranked third in the first query scores the same as a document ranked first in the second query. In the case of non-overlapping result sets, these weights return three results from the first set for every one result from the second set.
 
-Weights should be provided as an array of numbers, where each weight is applied to the corresponding prefetch in the order they are defined. The number of weights must match the number of prefetches.
+Weights should be provided as an array of numbers, where each weight is applied to the corresponding prefetch in the order they are defined. The number of weights must match the number of prefetches, and each weight must be a finite number. As of 1.21.0, Qdrant rejects NaN and infinite weights with a 400 error. Negative weights are allowed, and they demote the points of a prefetch.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-rrf-weights/" >}}
 
@@ -103,6 +103,14 @@ Normalized scores are summed across retrievers. Different score magnitudes no lo
 DBSF is a reasonable choice when you trust your retrievers' raw scores to carry magnitude information. On well-calibrated retrievers DBSF can outperform tuned weighted RRF; on others weighted RRF wins. Neither dominates the other in general, so use your eval set to choose between them. Two caveats apply: the statistics come from the prefetch top-k (a small sample), and a single dominant outlier in that top-k can skew normalization for that query. Increase the prefetch `limit` if you see unstable rankings.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-dbsf/" >}}
+
+#### Weighted DBSF {version="1.21.0"}
+
+To weight prefetches differently, pass `weights` in a `dbsf` query, one non-negative number per prefetch, in prefetch order. Each point's score is the weighted sum of its normalized scores. Weights don't need to sum to 1.
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-dbsf-weights/" >}}
+
+Without `weights`, or with all weights set to `1.0`, this is the same as `"fusion": "dbsf"`. A weight of `0` removes a prefetch's influence, though its points can still be returned with score 0. A weight count that doesn't match the prefetch count, or a negative or non-finite weight, returns a 400 error. In a distributed cluster, every node must run 1.21.0 or later.
 
 ### Choosing a Fusion Method
 
