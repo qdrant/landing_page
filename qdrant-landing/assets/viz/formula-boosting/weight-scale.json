@@ -31,5 +31,6 @@
     "Dense only, scaled weight",
     "Hybrid, raw weight",
     "Hybrid, scaled weight"
-  ]
+  ],
+  "mobile": "scroll"
 }

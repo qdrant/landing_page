@@ -13,7 +13,7 @@ import { chartLayout } from './chart-layout.mjs';
 import * as Plot from '@observablehq/plot';
 import { JSDOM } from 'jsdom';
 import { csvParse } from 'd3-dsv';
-import { readFileSync, writeFileSync, mkdirSync, globSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, globSync, rmSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const viz = JSON.parse(readFileSync('data/viz.json', 'utf8'));
@@ -64,16 +64,63 @@ const allCharts = globSync('assets/viz/**/*.json').sort().map((p) => {
       || typeof spec.groupLabels !== 'object' || Object.values(spec.groupLabels).some(label => typeof label !== 'string' || !label))) {
     throw new Error(`${p}: groupLabels must map source labels to non-empty strings and is supported only for grouped-columns`);
   }
-  const flexible = 'textScale' in spec || 'legendLayout' in spec;
-  if (flexible && spec.kind !== 'grouped-columns') throw new Error(`${p}: textScale and legendLayout are supported only for grouped-columns`);
-  if ('textScale' in spec && (!Number.isFinite(spec.textScale) || spec.textScale < 0.75 || spec.textScale > 2.5)) throw new Error(`${p}: textScale must be a number from 0.75 to 2.5`);
-  if ('legendLayout' in spec && !['auto', 'row', 'stacked'].includes(spec.legendLayout)) throw new Error(`${p}: legendLayout must be auto, row, or stacked`);
+  const width = spec.width ?? viz.chart.width;
+  if (width > 720 && !('mobile' in spec)) {
+    throw new Error(`${p}: charts wider than 720 must set mobile to "scroll" or provide mobile layout overrides`);
+  }
+  if ('mobile' in spec && spec.mobile !== 'scroll') {
+    if (!spec.mobile || Array.isArray(spec.mobile) || typeof spec.mobile !== 'object') {
+      throw new Error(`${p}: mobile must be "scroll" or an object of layout overrides`);
+    }
+    if (!Number.isInteger(spec.mobile.width) || spec.mobile.width < 320 || spec.mobile.width > 720) {
+      throw new Error(`${p}: mobile.width must be an integer from 320 to 720`);
+    }
+    if ('height' in spec.mobile && (!Number.isInteger(spec.mobile.height) || spec.mobile.height <= 0)) {
+      throw new Error(`${p}: mobile.height must be a positive integer`);
+    }
+    if ('legendRoom' in spec.mobile && (!Number.isInteger(spec.mobile.legendRoom) || spec.mobile.legendRoom <= 0)) {
+      throw new Error(`${p}: mobile.legendRoom must be a positive integer`);
+    }
+    if ('groupLabels' in spec.mobile && (spec.kind !== 'grouped-columns' || !spec.mobile.groupLabels
+        || Array.isArray(spec.mobile.groupLabels) || typeof spec.mobile.groupLabels !== 'object'
+        || Object.values(spec.mobile.groupLabels).some(label => typeof label !== 'string' || !label))) {
+      throw new Error(`${p}: mobile.groupLabels must map source labels to non-empty strings and is supported only for grouped-columns`);
+    }
+    if ('seriesLabels' in spec.mobile && (!Array.isArray(spec.mobile.seriesLabels)
+        || spec.mobile.seriesLabels.some(label => typeof label !== 'string' || !label)
+        || (spec.kind === 'lines-facet' && spec.mobile.seriesLabels.length !== spec.series.length))) {
+      throw new Error(`${p}: mobile.seriesLabels must contain one non-empty label per line series`);
+    }
+    if (['kind', 'data', 'views', 'series', 'group', 'facet'].some(key => key in spec.mobile)) {
+      throw new Error(`${p}: mobile may change presentation, not the chart kind, data, views, or fields`);
+    }
+  }
+  const mobileOptions = typeof spec.mobile === 'object' ? spec.mobile : {};
+  const flexible = 'textScale' in spec || 'legendLayout' in spec
+    || 'textScale' in mobileOptions || 'legendLayout' in mobileOptions;
+  if (flexible && !['grouped-columns', 'lines-facet'].includes(spec.kind)) {
+    throw new Error(`${p}: textScale and legendLayout are supported only for grouped-columns and lines-facet`);
+  }
+  for (const [label, options] of [['desktop', spec], ['mobile', mobileOptions]]) {
+    if ('textScale' in options && (!Number.isFinite(options.textScale) || options.textScale < 0.75 || options.textScale > 2.5)) {
+      throw new Error(`${p}: ${label} textScale must be a number from 0.75 to 2.5`);
+    }
+    if ('legendLayout' in options && !['auto', 'row', 'stacked'].includes(options.legendLayout)) {
+      throw new Error(`${p}: ${label} legendLayout must be auto, row, or stacked`);
+    }
+  }
   if (flexible && (!Number.isInteger(spec.height) || spec.height <= 0)) throw new Error(`${p}: height must be a positive integer`);
   for (const view of spec.views ?? []) {
-    if (flexible && (view.data !== undefined || (view.series !== undefined && view.series !== spec.series) || (view.kind !== undefined && view.kind !== spec.kind))) {
-      throw new Error(`${p}: flexible views must share the data, chart kind, and series field`);
+    if (flexible && spec.kind === 'grouped-columns'
+        && (view.data !== undefined || (view.series !== undefined && view.series !== spec.series) || (view.kind !== undefined && view.kind !== spec.kind))) {
+      throw new Error(`${p}: flexible grouped-column views must share the data, chart kind, and series field`);
     }
-    if (['width', 'height', 'legendRoom', 'readableType', 'textScale', 'legendLayout', 'valueLabels', 'mobileFit', 'groupLabels'].some(key => key in view)) {
+    if (flexible && spec.kind === 'lines-facet'
+        && (view.kind !== undefined && view.kind !== spec.kind
+          || view.series !== undefined && view.series.length !== spec.series.length)) {
+      throw new Error(`${p}: flexible line views must keep the chart kind and series count`);
+    }
+    if (['width', 'height', 'legendRoom', 'readableType', 'textScale', 'legendLayout', 'valueLabels', 'mobileFit', 'groupLabels', 'mobile'].some(key => key in view)) {
       throw new Error(`${p}: geometry and typography options must be top-level, not per-view`);
     }
   }
@@ -444,6 +491,13 @@ function linesFacet(c) {
 
 function legend(c, w) {
   const items = c.seriesLabels || c.series;
+  if (flexibleLayout) {
+    return flexibleLayout.legend.map((item, i) =>
+      `<g data-viz-legend transform="translate(${item.x},${item.y})">`
+      + `<rect y="-10" width="11" height="11" rx="2" fill="${viz.palette.categorical[i]}"/>`
+      + item.lines.map((line, j) => `<text x="18" y="${j * viz.type.label * 1.5}" font-family="${FONT}" font-size="${viz.type.label}" fill="${MUTED}">${esc(line)}</text>`).join('')
+      + '</g>').join('');
+  }
   const itemW = 190;
   const startX = (w - items.length * itemW) / 2;
   return items.map((name, i) =>
@@ -576,7 +630,7 @@ function render(c) {
   }).join('');
 }
 
-for (const c of manifest) {
+function writeChart(c, out) {
   readableType = c.readableType === true;
   const scale = c.textScale ?? (readableType ? 1.8 : 1);
   flexibleLayout = null;
@@ -586,20 +640,38 @@ for (const c of manifest) {
   LAYOUT.left = readableType ? 100 : 74;
   LAYOUT.bottom = 68;
   if ('textScale' in c || 'legendLayout' in c) {
-    const rows = readCsv(c.data);
-    const series = [...new Set(rows.map(row => row[c.series]))];
-    const groups = [...new Set(rows.map(row => row[c.group]))]
-      .map(group => c.groupLabels?.[group] ?? group);
+    let series, groups;
+    if (c.kind === 'grouped-columns') {
+      const rows = readCsv(c.data);
+      series = [...new Set(rows.map(row => row[c.series]))];
+      groups = [...new Set(rows.map(row => row[c.group]))]
+        .map(group => c.groupLabels?.[group] ?? group);
+    } else {
+      series = c.seriesLabels || c.series;
+      groups = [];
+    }
     flexibleLayout = chartLayout(c, series, viz.type, groups);
     LAYOUT.top = flexibleLayout.top;
     LAYOUT.bottom = flexibleLayout.bottom;
     LAYOUT.left = flexibleLayout.left;
   }
 
-  const out = `assets/viz/${c.id}.svg`;
   mkdirSync(dirname(out), { recursive: true });
   const content = render(c);
   // The wrapper consumes the generated height, so layout is calculated once.
   writeFileSync(out, flexibleLayout ? `<g data-viz-height="${flexibleLayout.height}">${content}</g>\n` : `${content}\n`);
   console.log(`wrote ${out}`);
+}
+
+for (const c of manifest) {
+  const desktop = { ...c, mobile: undefined };
+  const mobileOut = `assets/viz/${c.id}.mobile.svg`;
+  writeChart(desktop, `assets/viz/${c.id}.svg`);
+  if (c.mobile && c.mobile !== 'scroll') {
+    const mobile = { ...desktop, ...c.mobile };
+    if (c.mobile.groupLabels) mobile.groupLabels = { ...desktop.groupLabels, ...c.mobile.groupLabels };
+    writeChart(mobile, mobileOut);
+  } else {
+    rmSync(mobileOut, { force: true });
+  }
 }

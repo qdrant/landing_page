@@ -38,4 +38,21 @@
 {{- $classes := slice "viz-figure--chart" -}}
 {{- if le $width 720 }}{{ $classes = $classes | append "viz-figure--narrow" }}{{ end -}}
 {{- if $spec.mobileFit }}{{ $classes = $classes | append "viz-figure--mobile-fit" }}{{ end -}}
-{{- partial "viz-figure.html" (dict "svg" $res.Content "viewBox" (printf "0 0 %d %d" $width $height) "caption" $c.caption "id" (replace $c.id "/" "-") "class" (delimit $classes " ") "views" $c.views "captions" $c.captions) -}}
+{{- $mobileSvg := "" -}}
+{{- $mobileViewBox := "" -}}
+{{- if reflect.IsMap $spec.mobile -}}
+  {{- $mobileRes := resources.Get (printf "viz/%s.mobile.svg" $c.id) -}}
+  {{- if not $mobileRes }}{{ errorf "chart in %s: assets/viz/%s.mobile.svg missing. Run: npm run viz:charts -- %s" .Position $c.id $c.id }}{{ end -}}
+  {{- $mobileWidth := int $spec.mobile.width -}}
+  {{- $mobileLegendRoom := $spec.mobile.legendRoom | default ($spec.legendRoom | default $room) -}}
+  {{- $mobileHeight := add (int ($spec.mobile.height | default $spec.height)) (int $mobileLegendRoom) -}}
+  {{- if or (isset $spec "textScale") (isset $spec "legendLayout") (isset $spec.mobile "textScale") (isset $spec.mobile "legendLayout") -}}
+    {{- $metadata := findRE `data-viz-height="[0-9]+"` $mobileRes.Content 1 -}}
+    {{- if not $metadata -}}{{ errorf "chart %s: generated mobile layout metadata missing; run npm run viz:charts -- %s" $c.id $c.id }}{{ end -}}
+    {{- range $metadata -}}{{ $mobileHeight = int (replaceRE `[^0-9]` "" .) }}{{ end -}}
+  {{- end -}}
+  {{- $mobileSvg = $mobileRes.Content -}}
+  {{- $mobileViewBox = printf "0 0 %d %d" $mobileWidth $mobileHeight -}}
+  {{- $classes = $classes | append "viz-figure--responsive" -}}
+{{- end -}}
+{{- partial "viz-figure.html" (dict "svg" $res.Content "viewBox" (printf "0 0 %d %d" $width $height) "mobileSvg" $mobileSvg "mobileViewBox" $mobileViewBox "caption" $c.caption "id" (replace $c.id "/" "-") "class" (delimit $classes " ") "views" $c.views "captions" $c.captions) -}}

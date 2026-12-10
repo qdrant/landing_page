@@ -16,5 +16,6 @@
   "deltaLabel": "vs better alone",
   "height": 400,
   "textScale": 1.35,
-  "legendLayout": "auto"
+  "legendLayout": "auto",
+  "mobile": "scroll"
 }

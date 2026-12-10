@@ -8,5 +8,6 @@
   "yLabel": "latency (ms)",
   "yMax": 320,
   "colors": [2, 1],
-  "height": 380
+  "height": 380,
+  "mobile": "scroll"
 }

@@ -20,5 +20,6 @@
     "recall_at_10"
   ],
   "unit": "",
-  "height": 340
+  "height": 340,
+  "mobile": "scroll"
 }
