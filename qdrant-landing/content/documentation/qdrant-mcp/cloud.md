@@ -11,16 +11,16 @@ partition: develop
 # Qdrant Cloud MCP
 
 <aside role="alert">
-    OAuth login is temporarily unavailable. In the meantime, manage Qdrant Cloud with the <a href="/documentation/cloud-automation/cloud-cli/#qdrant-cloud-cli">qcloud CLI</a> and a Cloud Management API key.
+    OAuth login to the Qdrant Cloud MCP server is temporarily unavailable. In the meantime, <a href="#authentication">connect with a Cloud Management Key</a>, or manage Qdrant Cloud with the <a href="/documentation/cloud-automation/cloud-cli/#qdrant-cloud-cli">qcloud CLI</a>.
 </aside>
 
 The Qdrant Cloud MCP server lets your AI assistant manage your Qdrant Cloud account in plain language. It also searches the official Qdrant documentation, so your assistant can answer questions with current docs and code snippets.
 
-It is a remote server: there is nothing to install or run, and you sign in with OAuth in your browser instead of pasting an API key into a config file.
+It is a remote server: there is nothing to install or run, and you can sign in with OAuth in your browser instead of pasting an API key into a config file.
 
 - **Endpoint:** `https://api.cloud.qdrant.io/mcp`
 - **Transport:** HTTP (streamable)
-- **Auth:** OAuth. Start with read-only access, and re-authorize with manage access when you want your assistant to make changes.
+- **Auth:** OAuth or a Cloud Management Key. With OAuth, start with read-only access, and re-authorize with manage access when you want your assistant to make changes.
 
 > This server manages infrastructure only. It cannot read or write collections or points. To store and retrieve data from your assistant, use the [open source Qdrant MCP server](/documentation/qdrant-mcp/oss/). To search the documentation without a Qdrant Cloud account, use the [Qdrant Docs MCP server](/documentation/qdrant-mcp/docs/).
 
@@ -39,9 +39,20 @@ It is a remote server: there is nothing to install or run, and you sign in with 
 
 ## Connect Your Assistant
 
+### Authentication
+
 <aside role="alert">
-    OAuth login is temporarily unavailable, so these steps don't work right now. See the note at the top of this page.
+    OAuth login is temporarily unavailable. Use a Cloud Management Key instead.
 </aside>
+
+By default, your client signs in with OAuth: the first time it connects, it opens a login page in your browser.
+
+Alternatively, you can authenticate using a [Cloud Management Key](/documentation/cloud/authentication/) by sending it in an `Authorization` header. The key's permissions decide what your assistant can do.
+
+- **Claude Code and GitHub Copilot CLI:** add `--header "Authorization: apikey <YOUR_CLOUD_MANAGEMENT_KEY>"` to the `mcp add` command.
+- **Claude Desktop:** in the **Add custom connector** dialog, add an `Authorization` request header with the value `apikey <YOUR_CLOUD_MANAGEMENT_KEY>`.
+- **Codex:** add `--bearer-token-env-var <ENV_VAR>` to the `codex mcp add` command, where `<ENV_VAR>` is an environment variable that holds the key.
+- **Other clients:** add the `Authorization` header to the server's configuration.
 
 ### Claude Code
 
@@ -88,7 +99,7 @@ Any MCP client that supports remote HTTP servers can connect. Add this entry to 
 
 ## Try It
 
-After you sign in, ask your assistant something like:
+After you connect, ask your assistant something like:
 
 - "List my Qdrant Cloud accounts."
 - "Create a free cluster and tell me when it's healthy."
@@ -108,6 +119,6 @@ Your assistant asks for confirmation before it changes anything. Read each reque
 ## Troubleshooting
 
 - **The login page does not open:** Reconnect from your client. In Claude Code, run `/mcp`. In Codex, run `codex mcp login`. In Claude Desktop, select **Reconnect**.
-- **Changes are refused:** The connection is read-only. Re-authorize it with manage access.
+- **Changes are refused:** You have authenticated with read-only access. With OAuth, re-authorize with manage access. With a Cloud Management Key, give the key the required permissions.
 - **Tools are missing:** Restart your assistant, because some clients cache the tool list.
 - **Results are empty:** Ask your assistant to list your accounts first, then confirm it is using the right one.
