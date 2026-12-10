@@ -25,6 +25,8 @@ Instead, keep all tenants in a single collection and use one of these three appr
 - [**User-defined sharding**](#user-defined-sharding) gives each tenant its own dedicated shard. This trades some resource overhead for stronger isolation, and is best suited to a smaller number of larger tenants.
 - [**Tiered multitenancy**](#tiered-multitenancy) combines the two: small tenants share a single shard while large tenants get promoted to their own dedicated shard.
 
+To choose between these approaches and separate collections for your tenant sizes and isolation requirements, see [Choose a Multitenancy Design](/documentation/deploy-and-scale/multitenant-search/).
+
 ## Partition by Payload
 
 To partition data in a shared collection, add a payload field that identifies the tenant to each point. You can then filter by this field to ensure that each tenant only sees their own data.

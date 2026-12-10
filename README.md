@@ -21,6 +21,8 @@
     - [Documentation sidebar](#documentation-sidebar)
       - [Delimiter](#delimiter)
       - [External link](#external-link)
+      - [Reference](#reference)
+      - [Learning content in the Develop and Deploy sidebars](#learning-content-in-the-develop-and-deploy-sidebars)
       - [Params](#params)
   - [Blog](#blog)
     - [Images](#images)
@@ -338,6 +340,25 @@ hugo new --kind external-link documentation/<link-title>.md
 
 It will create a file `content/documentation/<link-title>.md`. Open it and set the `external_link` parameter to the desired value.
 
+#### Reference
+
+A reference file lists a page that lives in another part of the docs, without moving it. Create a file in `content/documentation/` with `type: reference`, the `reference` path of the target page's source file (for example `/documentation/faq` or `/documentation/guides-tab`), a `weight`, the `partition` of the sidebar it belongs in, `sitemapExclude: True`, and `build.render: never`. Copy `ref-faq.md` as a starting point. The sidebar shows the target's `nav_title` or title; set `nav_title` on the reference file to override it.
+
+A reference never publishes a page of its own, so it adds no URL, no sitemap entry, and no duplicate content. Clicking it opens the target in its home part, with that part's tab and sidebar. In `llms.txt`, the target appears once in the referring part's summary, but its children are listed only in their home part's full index.
+
+#### Learning content in the Develop and Deploy sidebars
+
+Readers find tutorials because the Develop sidebar lists them next to the User Manual. Guides get the same placement through reference files, while their home stays in Learn:
+
+| Sidebar | Delimiter | References |
+| --- | --- | --- |
+| Develop | `dl-guides.md` (Guides, after User Manual) | `ref-guides-search-design.md`, `ref-guides-search-evaluation.md`, `ref-guides-search-tuning.md`, `ref-guides-ecommerce-search.md`, `ref-guides-all.md` |
+| Deploy | `dl-deploy-guides.md` (Guides, after Operations) | `ref-guides-deploy-and-scale.md`, `ref-guides-operate-and-maintain.md` |
+
+When you add a guide topic, add a reference file for it in the sidebar whose readers make that decision: search design and tuning in Develop, deployment and operations in Deploy.
+
+To give readers more ways in, prefer an entry point (a reference file, or a link in a reference page where the reader makes the decision) over moving a page. A moved page can lose much of its search traffic, even with redirects in place.
+
 #### Params
 
 Additionally, to the standard Hugo front matter params, we have the following params:
@@ -369,6 +390,7 @@ Choose the directory that matches the guide:
 | Search Tuning | `search-tuning/` |
 | Deploy and Scale | `deploy-and-scale/` |
 | Operate and Maintain | `operate-and-maintain/` |
+| E-commerce Search (industry) | `ecommerce-search/` |
 
 1. Fill in the title, `short_description` (card summary), `description` (search/social summary), and Markdown body. Keep the guide directly inside its topic directory.
 2. Set `date` to the publication date, remove or update any copied `publishDate`, and choose a unique positive `weight` within the topic. Lower weights appear first; gaps such as 10, 20, 30 make later insertions easier.
@@ -383,7 +405,7 @@ The topic's `_index.md` cascades `partition: learn` and `learning_kind: guides` 
 
 Set `guide_series: true` only on pages that form an ordered series. The section's `guide_series_title` names the series, and `weight` sets the order of the numbered cards and the previous/next links. Standalone guides do not need this flag.
 
-To add a new topic, copy an existing topic's `_index.md` into a new directory under `content/documentation/`. Update its title, descriptions, weight, icon, banner links, and `guide-cards` section path. Retain `partition: learn`, `learning_kind: guides`, their `cascade` defaults, and `layout: guides`. The overview and sidebar discover the new topic automatically; `layout: guides` also generates its Markdown directory.
+To add a new topic, copy an existing topic's `_index.md` into a new directory under `content/documentation/`. Update its title, descriptions, weight, icon, banner links, and `guide-cards` section path. Retain `partition: learn`, `learning_kind: guides`, their `cascade` defaults, and `layout: guides`. The overview and sidebar discover the new topic automatically; `layout: guides` also generates its Markdown directory. Set `guide_group: industry` on an industry topic. Then add a reference file for the topic in the Develop or Deploy sidebar, as described in [Learning content in the Develop and Deploy sidebars](#learning-content-in-the-develop-and-deploy-sidebars).
 
 When moving an existing page into a guide topic, preserve its original date, add its former URL to `aliases`, add a wildcard redirect in `static/_redirects` (`/old-path/* /new-path/:splat 301!`), and update internal links. The wildcard covers HTML and Markdown, and `301!` takes precedence over Hugo's generated alias files. Put specific page redirects before broader section redirects.
 

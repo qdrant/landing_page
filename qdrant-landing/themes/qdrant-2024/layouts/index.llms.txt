@@ -31,9 +31,13 @@
     {{- $full = printf "%s\n## %s\n\n" $full .Title -}}
   {{- else -}}
     {{- $p := . -}}
-    {{- if eq .Params.type "reference" }}{{ $p = site.GetPage .Params.reference }}{{ end -}}
+    {{- /* A reference lists a page that has its own home elsewhere, such as a
+           Learn guide topic. Keep it flat so its children are listed once, in
+           their home part. Unrendered targets such as the FAQ still expand. */ -}}
+    {{- $isRef := eq .Params.type "reference" -}}
+    {{- if $isRef }}{{ $p = site.GetPage .Params.reference }}{{ end -}}
     {{- $top = printf "%s%s" $top (partial "llms-tree" (dict "page" $p "indent" "" "flat" true)) -}}
-    {{- $full = printf "%s%s" $full (partial "llms-tree" (dict "page" $p "indent" "")) -}}
+    {{- $full = printf "%s%s" $full (partial "llms-tree" (dict "page" $p "indent" "" "flat" $isRef)) -}}
   {{- end -}}
 {{- end }}
 ## {{ .name }}

@@ -12,6 +12,8 @@ partition: develop
 
 # Qdrant Tutorial Repository
 
+To filter every tutorial and example by goal or stack, browse the [Tutorials & Examples gallery](/learn/examples/).
+
 ### Basic Tutorials
 *Get up and running with Qdrant in minutes.*
 
