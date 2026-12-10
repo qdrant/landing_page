@@ -4,7 +4,7 @@
 type: reference
 reference: /documentation/search-tuning
 expand: true
-weight: 353
+weight: 354
 sitemapExclude: True
 build:
   publishResources: false

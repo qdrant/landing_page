@@ -354,16 +354,16 @@ Guides, tutorials, and tutorial hubs are hosted in Learn: their pages set `parti
 
 | Sidebar | Delimiter | References (all `expand: true` unless noted) |
 | --- | --- | --- |
-| Develop | `dl-guides.md` (Guides) | `ref-develop-guides-search-design.md`, `ref-develop-guides-search-evaluation.md`, `ref-develop-guides-search-tuning.md`, `ref-develop-guides-all.md` (a link) |
+| Develop | `dl-guides.md` (Guides) | `ref-develop-guides-overview.md` (a link), `ref-develop-guides-search-design.md`, `ref-develop-guides-search-evaluation.md`, `ref-develop-guides-search-tuning.md` |
 | Develop | `dl-tutorials.md` (Tutorials) | `ref-develop-tutorials-overview.md` (a link), `ref-develop-tutorials-basics.md`, `ref-develop-tutorials-search-engineering.md`, `ref-develop-tutorials-operations.md`, `ref-develop-tutorials-develop.md` |
-| Deploy | `dl-deploy-guides.md` (Guides) | `ref-deploy-guides-deploy-and-scale.md`, `ref-deploy-guides-operate-and-maintain.md` |
-| Deploy | `dl-deploy-tutorials.md` (Tutorials) | `ref-deploy-tutorials-operations.md` |
-| Ecosystem | `dl-ecosystem-guides.md` (Guides) | `ref-ecosystem-guides-ecommerce-search.md` |
+| Deploy | `dl-deploy-guides.md` (Guides) | `ref-deploy-guides-overview.md` (a link), `ref-deploy-guides-deploy-and-scale.md`, `ref-deploy-guides-operate-and-maintain.md` |
+| Deploy | `dl-deploy-tutorials.md` (Tutorials) | `ref-deploy-tutorials-overview.md` (a link), `ref-deploy-tutorials-operations.md` |
+| Ecosystem | `dl-ecosystem-guides.md` (Guides) | `ref-ecosystem-guides-overview.md` (a link), `ref-ecosystem-guides-ecommerce-search.md` |
 | Ecosystem | `dl-ecosystem-tutorials.md` (Tutorials) | `ref-ecosystem-tutorials-overview.md` (a link), `ref-ecosystem-tutorials-build-essentials.md`, `ref-ecosystem-tutorials-examples.md` |
 
 Name a reference file `ref-<part>-<guides|tutorials>-<topic>.md`, where `<part>` is the sidebar it belongs in. Reference and delimiter files never publish a page, so renaming one changes no URL.
 
-Where a topic goes: search design, evaluation, and tuning in Develop; deployment and operations in Deploy; industry topics (`guide_group: industry`) and integration tutorials in Ecosystem. A topic can be listed in more than one sidebar. In each sidebar, Guides and Tutorials come last, right before Support (Resources in Ecosystem), so they add to the part's own documentation instead of pushing it down.
+Where a topic goes: search design, evaluation, and tuning in Develop; deployment and operations in Deploy; industry topics (`guide_group: industry`) and integration tutorials in Ecosystem. A topic can be listed in more than one sidebar. In each sidebar, Guides and Tutorials come last, right before Support (Resources in Ecosystem), so they add to the part's own documentation instead of pushing it down. Each group starts with an Overview link: the guides overview for Guides, and the tutorials overview (Integration Tutorials in Ecosystem) for Tutorials.
 
 Guides are grouped by topic section and tutorials by category section. A section is a tutorial category when its `_index.md` sets `learning_kind: examples` on itself (its `cascade` tags the pages inside). A tutorial hub, a page that gives an overview of tutorials (for example `tutorials-lp-overview.md`), sets `learning_kind: tutorials-hub`. `themes/qdrant-2024/layouts/partials/documentation/learn/tutorial-sections.html` lists the categories for the Learn sidebar, the gallery's Category filter and card labels, breadcrumbs, Learn search, and `llms.txt`. Categories are the only grouping of tutorials, so a reader sees the same groups in every sidebar, in Learn, and in the gallery. `tutorial-hubs.html` lists the hubs for breadcrumbs, Learn search, and `llms.txt`; a hub is not added to the Learn sidebar or the gallery.
 

@@ -4,7 +4,7 @@
 type: reference
 reference: /documentation/search-design
 expand: true
-weight: 351
+weight: 352
 sitemapExclude: True
 build:
   publishResources: false

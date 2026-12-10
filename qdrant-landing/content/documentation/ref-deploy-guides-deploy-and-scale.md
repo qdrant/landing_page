@@ -4,7 +4,7 @@
 type: reference
 reference: /documentation/deploy-and-scale
 expand: true
-weight: 292
+weight: 293
 sitemapExclude: True
 build:
   publishResources: false

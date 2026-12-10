@@ -3,8 +3,8 @@
 #Guides are hosted in Learn. This entry lists them here without moving them.
 type: reference
 reference: /documentation/guides-tab
-nav_title: "All Guides"
-weight: 355
+nav_title: "Overview"
+weight: 351
 sitemapExclude: True
 build:
   publishResources: false
