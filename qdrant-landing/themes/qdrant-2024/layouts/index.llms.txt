@@ -54,7 +54,7 @@
 {{- $learnFull := "" -}}
 {{- /* Guides and tutorials are hosted in Learn, so their pages are listed here
        once; the other parts list their hubs only. */ -}}
-{{- $learnParts := (slice (site.GetPage "/learn")) | append (where $docs.Sections.ByWeight "Params.learning_kind" "guides") | append (slice (site.GetPage "/documentation/tutorials-lp-overview")) | append (partialCached "documentation/learn/tutorial-sections.html" "tutorial-sections") | append (slice (site.GetPage "/course")) -}}
+{{- $learnParts := (slice (site.GetPage "/learn")) | append (where $docs.Sections.ByWeight "Params.learning_kind" "guides") | append (partialCached "documentation/learn/tutorial-hubs.html" "tutorial-hubs") | append (partialCached "documentation/learn/tutorial-sections.html" "tutorial-sections") | append (slice (site.GetPage "/course")) -}}
 {{- range $learnParts -}}
   {{- $learnTop = printf "%s%s" $learnTop (partial "llms-tree" (dict "page" . "indent" "" "flat" true "part" "learn")) -}}
   {{- $learnFull = printf "%s\n## %s\n\n%s" $learnFull .Title (partial "llms-tree" (dict "page" . "indent" "" "part" "learn")) -}}

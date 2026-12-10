@@ -1,10 +1,11 @@
 ---
-title: Tutorials & Examples
+title: Cloud Tutorials & Examples
 short_description: "Step-by-step Qdrant tutorials and examples covering hybrid search, RAG, ingestion, and Qdrant Cloud workflows for developers."
 description: "Browse Qdrant tutorials covering hybrid search, retrieval-augmented generation, data ingestion, and Qdrant Cloud workflows with hands-on, runnable examples."
 weight: 40
 hideInSidebar: true
-partition: deploy
+partition: learn
+learning_kind: tutorials-hub
 ---
 # Cloud Tutorials & Examples
 

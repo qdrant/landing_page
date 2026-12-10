@@ -4,7 +4,8 @@ short_description: "Integrate Qdrant with cloud providers, data streams, and ETL
 description: "Step-by-step tutorials connecting Qdrant to cloud platforms, streaming data sources, and ETL pipelines for end-to-end vector search workflows."
 weight: 1350
 hideInSidebar: true
-partition: ecosystem
+partition: learn
+learning_kind: tutorials-hub
 ---
 
 # Integration Tutorials

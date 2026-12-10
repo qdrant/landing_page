@@ -6,6 +6,7 @@ description: "Tutorial hub for Qdrant — basics, search engineering, retrieval 
 weight: 405
 is_empty: false
 partition: learn
+learning_kind: tutorials-hub
 ---
 
 # Qdrant Tutorial Repository

@@ -8,7 +8,7 @@
       <li class="docs-breadcrumbs__crumb"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></li>
       <li class="docs-breadcrumbs__crumb-separator"></li>
     {{ end }}
-  {{ else if or (eq .Params.learning_kind "examples") (eq .RelPermalink "/documentation/tutorials-lp-overview/") }}
+  {{ else if in (slice "examples" "tutorials-hub") .Params.learning_kind }}
     {{/* Tutorials are hosted in Learn, whichever folder their file is in. */}}
     <li class="docs-breadcrumbs__crumb"><a href="/learn/">Learn</a></li>
     <li class="docs-breadcrumbs__crumb-separator"></li>

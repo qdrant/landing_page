@@ -1,0 +1,4 @@
+{{- /* Tutorial hub pages (overviews that link to tutorials), marked with
+       `learning_kind: tutorials-hub`. Like the tutorials, they are hosted in
+       Learn. Breadcrumbs, Learn search, and llms.txt use this list. */ -}}
+{{- return (where site.Pages "Params.learning_kind" "tutorials-hub").ByWeight -}}
