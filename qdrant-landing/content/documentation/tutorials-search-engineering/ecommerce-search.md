@@ -15,7 +15,7 @@ stack:
   - FastEmbed
 example_resources:
   - label: Open Notebook
-    url: https://colab.research.google.com/github/qdrant/examples/blob/5dbae1d154e0932151c6a8faa3d90c4fcdcb7269/ecommerce-search/ecommerce-search.ipynb
+    url: https://colab.research.google.com/github/qdrant/examples/blob/ce5608cfb57e77ef35e52359cc350a8a328a05c1/ecommerce-search/ecommerce-search.ipynb
 keywords:
   - e-commerce search
   - score boosting
@@ -31,7 +31,7 @@ cta: "Try pickup-aware product search on a free Cloud cluster."
     eyebrow="Tutorial · E-commerce search"
     lead="A shopper wants a writing desk they can pick up nearby. Learn how to build a search system which will filter items by radius with a geo filter, rank available products by relevance and use score boosting to re-rank the results, so that popular options appear at the top."
     primary="Start the tutorial|#setup"
-    secondary="Open the notebook|https://colab.research.google.com/github/qdrant/examples/blob/5dbae1d154e0932151c6a8faa3d90c4fcdcb7269/ecommerce-search/ecommerce-search.ipynb"
+    secondary="Open the notebook|https://colab.research.google.com/github/qdrant/examples/blob/ce5608cfb57e77ef35e52359cc350a8a328a05c1/ecommerce-search/ecommerce-search.ipynb"
 >}}
 
 {{< island
@@ -81,11 +81,12 @@ cta: "Try pickup-aware product search on a free Cloud cluster."
     id="setup"
     eyebrow="Step 1"
     title="Setting up the Search Engine"
-    intro="Give each dataset its own collection, sized and indexed for its data."
     compact=true
 >}}
 
-In the [companion notebook](https://colab.research.google.com/github/qdrant/examples/blob/5dbae1d154e0932151c6a8faa3d90c4fcdcb7269/ecommerce-search/ecommerce-search.ipynb), `wands_pickup` holds 1,123 points from BGE small and `amazon_pickup` holds 80,243 points from all-MiniLM-L6-v2, both with 384 dimensions and cosine distance. We keep them apart because the models place products in different spaces and the payloads differ, although one model would let a single collection with a `dataset` field work. Both fit in RAM on one shard, with about 2 MB and 120 MB of vectors. Create the payload indexes before uploading, then call `upload_collection` with batches of 256.
+In the [companion notebook](https://colab.research.google.com/github/qdrant/examples/blob/ce5608cfb57e77ef35e52359cc350a8a328a05c1/ecommerce-search/ecommerce-search.ipynb), `wands_pickup` holds 1,123 points from BGE small and `amazon_pickup` holds 80,243 points from all-MiniLM-L6-v2, both with 384 dimensions and cosine distance. We keep them apart because the models place products in different spaces and the payloads differ, although one model would let a single collection with a `dataset` field work. Both fit in RAM on one shard, with about 2 MB and 120 MB of vectors. Create the payload indexes before uploading, then call `upload_collection`, which batches for you.
+
+<div style="height: 3.5rem" aria-hidden="true"></div>
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="setup" >}}
 
