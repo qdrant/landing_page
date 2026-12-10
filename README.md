@@ -346,7 +346,7 @@ A reference file lists a page that lives in another part of the docs, without mo
 
 Add `expand: true` when the target is a section and the sidebar should show it as a dropdown of its pages, the same way it shows a section of its own part. `themes/qdrant-2024/layouts/partials/documentation/sidebar-section.html` renders both. A reference inside a section is listed as one of that section's pages.
 
-A reference never publishes a page of its own, so it adds no URL, no sitemap entry, no RSS item, and no duplicate content. Clicking it opens the target in its home part, with that part's tab and sidebar. In `llms.txt`, a rendered target, such as a guide topic, is listed in the referring part without its children, which stay in their home part's full index. An unrendered target, such as the FAQ, still lists its children.
+A reference never publishes a page of its own, so it adds no URL, no sitemap entry, no RSS item, and no duplicate content. Clicking it opens the target. A target in Develop, Deploy, or Ecosystem opens in its home part, with that part's tab and sidebar. A target hosted in Learn keeps the tab the reader came from (see "Learning Content: Hosted in Learn, Listed Everywhere"). In `llms.txt`, a rendered target, such as a guide topic, is listed in the referring part without its children, which stay in their home part's full index. An unrendered target, such as the FAQ, still lists its children.
 
 #### Learning Content: Hosted in Learn, Listed Everywhere
 
@@ -365,7 +365,7 @@ Name a reference file `ref-<part>-<guides|tutorials>-<topic>.md`, where `<part>`
 
 Where a topic goes: search design, evaluation, and tuning in Develop; deployment and operations in Deploy; industry topics (`guide_group: industry`) and integration tutorials in Ecosystem. A topic can be listed in more than one sidebar.
 
-Guides are grouped by topic section and tutorials by category section. A section is a tutorial category when its `_index.md` sets `learning_kind: examples` on itself (its `cascade` tags the pages inside). A tutorial hub, a page that gives an overview of tutorials (for example `tutorials-lp-overview.md`), sets `learning_kind: tutorials-hub`. `themes/qdrant-2024/layouts/partials/documentation/learn/tutorial-sections.html` and `tutorial-hubs.html` list them for the Learn sidebar, the gallery's category links, breadcrumbs, Learn search, and `llms.txt`.
+Guides are grouped by topic section and tutorials by category section. A section is a tutorial category when its `_index.md` sets `learning_kind: examples` on itself (its `cascade` tags the pages inside). A tutorial hub, a page that gives an overview of tutorials (for example `tutorials-lp-overview.md`), sets `learning_kind: tutorials-hub`. `themes/qdrant-2024/layouts/partials/documentation/learn/tutorial-sections.html` lists the categories for the Learn sidebar, the gallery's category links, breadcrumbs, Learn search, and `llms.txt`. `tutorial-hubs.html` lists the hubs for breadcrumbs, Learn search, and `llms.txt`; a hub is not added to the Learn sidebar or the gallery.
 
 A tutorial that lives outside the tutorial folders (for example in `send-data/` or `ops-monitoring/`) belongs to a category through a reference file inside that category, with `learning_kind: reference` so the gallery does not count the stub. That file is the only place the membership is written: `documentation/learn/tutorial-category.html` resolves it for breadcrumbs, and the shared dropdown and `llms.txt` list the page in that category. Set `partition: learn` on the tutorial page itself.
 
