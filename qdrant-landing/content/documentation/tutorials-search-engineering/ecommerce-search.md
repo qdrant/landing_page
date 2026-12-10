@@ -81,11 +81,11 @@ cta: "Try pickup-aware product search on a free Cloud cluster."
     id="setup"
     eyebrow="Step 1"
     title="Setting up the Search Engine"
-    intro="Choose the cluster, point layout, embedding model, and upload method before the first query."
+    intro="Give each dataset its own collection, sized and indexed for its data."
     compact=true
 >}}
 
-The [companion notebook](https://colab.research.google.com/github/qdrant/examples/blob/5dbae1d154e0932151c6a8faa3d90c4fcdcb7269/ecommerce-search/ecommerce-search.ipynb), which runs a local server on a CPU, has the full code. On a real cluster, also decide the shard count and disk use. Each product becomes one point with an ID, a vector, and a payload. The embedding model fixes the vector size and distance, so we use BGE small (384 dimensions) with cosine. Create the payload indexes before uploading, so Qdrant builds their HNSW links in one pass. For bulk uploads, `upload_collection` batches, retries, and takes NumPy arrays directly, unlike `upsert`.
+In the [companion notebook](https://colab.research.google.com/github/qdrant/examples/blob/5dbae1d154e0932151c6a8faa3d90c4fcdcb7269/ecommerce-search/ecommerce-search.ipynb), `wands_pickup` holds 1,123 points from BGE small and `amazon_pickup` holds 80,243 points from all-MiniLM-L6-v2, both with 384 dimensions and cosine distance. We keep them apart because the models place products in different spaces and the payloads differ, although one model would let a single collection with a `dataset` field work. Both fit in RAM on one shard, with about 2 MB and 120 MB of vectors. Create the payload indexes before uploading, then call `upload_collection` with batches of 256.
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="setup" >}}
 
