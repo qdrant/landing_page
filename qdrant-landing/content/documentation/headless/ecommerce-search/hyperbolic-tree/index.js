@@ -203,11 +203,11 @@ export async function mount(node) {
   function describe(i) {
     const nd = nodes[i];
     const share = nd.n / nodes[0].n;
-    const parts = [html('div', { class: 'ech-read-path', text: nd.path.length ? nd.path.join(' / ') : 'All products' }), html('div', { class: 'ech-read-n', text: `${fmt(nd.n)} products · ${(share * 100).toFixed(share < 0.1 ? 1 : 0)}% of the dataset` })];
+    const parts = [html('div', { class: 'ech-read-path', text: nd.path.length ? nd.path.join(' / ') : 'All products' }), html('div', { class: 'ech-read-n', text: `${fmt(nd.n)} products, ${(share * 100).toFixed(share < 0.1 ? 1 : 0)}% of the dataset` })];
     if (nd.q) parts.push(html('div', { class: 'ech-read-q', text: `${fmt(nd.q)} of the ${fmt(data.q418.products)} products judged for “${data.q418.text}” are here (${Math.round((nd.q / data.q418.products) * 100)}%)` }));
     const kids = nodes.filter((x) => x.parent === i).length;
     const of = i === 0 ? ` of ${data.categories_top}` : '';
-    parts.push(html('div', { class: 'ech-read-d', text: `Level ${nd.depth}${kids ? ` · ${kids}${of} subcategories with 60 or more products` : ''}` }));
+    parts.push(html('div', { class: 'ech-read-d', text: `Level ${nd.depth}${kids ? `, ${kids}${of} subcategories with 60 or more products` : ''}` }));
     readout.replaceChildren(...parts);
   }
 
