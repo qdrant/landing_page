@@ -4,7 +4,7 @@
 // swaps in that tab's sidebar from a <template> Hugo rendered for this page,
 // keeps the group they used open, and highlights that tab. Direct, external,
 // and stale arrivals keep Learn. The URL never changes.
-import { INTENT_KEY, contextKey, TABS } from './nav-context-keys.js';
+import { INTENT_KEY, TABS } from './nav-context-keys.js';
 
 (function () {
   const root = document.documentElement;
@@ -37,20 +37,15 @@ import { INTENT_KEY, contextKey, TABS } from './nav-context-keys.js';
   if (intent && intent.path === path) {
     context = { tab: intent.tab, group: intent.group || null };
   } else if (restoring) {
-    context = (window.history.state && window.history.state.docsContext) || read(contextKey(path));
+    // Reload and Back restore the tab of this history entry only. An entry
+    // without one (a direct visit, or a link from Learn) shows Learn.
+    context = window.history.state && window.history.state.docsContext;
   }
 
   const template = context && TABS.includes(context.tab)
     ? document.querySelector(`template[data-docs-context="${context.tab}"]`)
     : null;
-  if (!template) {
-    try {
-      storage.removeItem(contextKey(path));
-    } catch (e) {
-      // Ignore.
-    }
-    return;
-  }
+  if (!template) return;
 
   document.querySelectorAll('.docs-menu__content').forEach((menu) => {
     menu.replaceChildren(template.content.cloneNode(true));
@@ -67,9 +62,11 @@ import { INTENT_KEY, contextKey, TABS } from './nav-context-keys.js';
       group.classList.remove('active');
       group.querySelectorAll('.active').forEach((item) => item.classList.remove('active'));
     });
-    const current = [...menu.querySelectorAll(`a[href$="${path}"]`)].find(
+    // Compare resolved paths: some sidebar hrefs carry surrounding whitespace.
+    const links = [...menu.querySelectorAll('a[href]')].filter(
       (link) => new URL(link.href, window.location.href).pathname === path && link.closest('.active'),
     );
+    const current = links.find((link) => keep && keep.contains(link)) || links[0];
     if (current) current.setAttribute('aria-current', 'page');
   });
 
@@ -78,10 +75,17 @@ import { INTENT_KEY, contextKey, TABS } from './nav-context-keys.js';
   });
 
   root.dataset.docsContext = context.tab;
-  try {
-    window.history.replaceState(Object.assign({}, window.history.state, { docsContext: context }), '');
-    storage.setItem(contextKey(path), JSON.stringify(context));
-  } catch (e) {
-    // Ignore: the swap above already happened.
-  }
+  const remember = () => {
+    try {
+      window.history.replaceState(Object.assign({}, window.history.state, { docsContext: context }), '');
+    } catch (e) {
+      // Ignore: the swap above already happened.
+    }
+  };
+  remember();
+  // A native fragment link (such as a heading anchor) adds a history entry
+  // with an empty state; give it this page's tab so reload restores it.
+  window.addEventListener('hashchange', () => {
+    if (!(window.history.state && window.history.state.docsContext)) remember();
+  });
 })();

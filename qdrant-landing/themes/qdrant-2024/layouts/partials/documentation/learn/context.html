@@ -9,7 +9,6 @@
 {{- $page := . -}}
 {{- if eq (partial "common/get-partition.html" (dict "page" $page)) "learn" -}}
   {{- $docs := site.GetPage "/documentation" -}}
-  {{- $listed := not $page.Params.hideInSidebar -}}
   {{- $tabs := slice -}}
   {{- range slice "develop" "deploy" "ecosystem" -}}
     {{- $tab := . -}}
@@ -20,16 +19,11 @@
         {{- with site.GetPage $entry.Params.reference -}}
           {{- $target := . -}}
           {{- if eq $target.RelPermalink $page.RelPermalink -}}{{- $found = true -}}{{- end -}}
-          {{- if and $entry.Params.expand $target.IsSection -}}
-            {{- if and $listed $page.Parent (eq $page.Parent.RelPermalink $target.RelPermalink) -}}{{- $found = true -}}{{- end -}}
-            {{- range where $target.RegularPages "Params.type" "reference" -}}
-              {{- with site.GetPage .Params.reference -}}
-                {{- if eq .RelPermalink $page.RelPermalink -}}{{- $found = true -}}{{- end -}}
-              {{- end -}}
-            {{- end -}}
+          {{- if and $entry.Params.expand $target.IsSection (partial "documentation/learn/section-lists.html" (dict "section" $target "page" $page)) -}}
+            {{- $found = true -}}
           {{- end -}}
         {{- end -}}
-      {{- else if and $entry.IsSection $listed $page.Parent (eq $page.Parent.RelPermalink $entry.RelPermalink) -}}
+      {{- else if and $entry.IsSection (partial "documentation/learn/section-lists.html" (dict "section" $entry "page" $page)) -}}
         {{- $found = true -}}
       {{- end -}}
     {{- end -}}

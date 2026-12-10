@@ -10,7 +10,6 @@ if (library) {
   const cards = [...library.querySelectorAll('[data-example]')];
   const count = library.querySelector('[data-example-count]');
   const empty = library.querySelector('[data-example-empty]');
-  const navGoals = [...document.querySelectorAll('[data-example-nav-goal]')];
 
   function filter() {
     const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -28,13 +27,6 @@ if (library) {
     });
     count.textContent = `${visible} ${visible === 1 ? 'result' : 'results'}`;
     empty.hidden = visible !== 0;
-    navGoals.forEach(item => {
-      const active = item.dataset.exampleNavGoal === goal.value;
-      item.classList.toggle('active', active);
-      const link = item.querySelector('a');
-      if (active) link.setAttribute('aria-current', goal.value ? 'location' : 'page');
-      else link.removeAttribute('aria-current');
-    });
   }
 
   bindFilterForm(form, [query, goal, stack], filter);
