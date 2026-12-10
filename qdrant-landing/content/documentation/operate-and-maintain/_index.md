@@ -1,7 +1,7 @@
 ---
 title: Operate and Maintain
-short_description: Manage bulk uploads, memory placement, and indexing to keep your Qdrant application running as collections grow.
-description: Operate and maintain Qdrant with practical guidance on bulk uploads, memory placement, and optimizer configuration as collections grow.
+short_description: Manage bulk uploads, memory placement, indexing, and Kubernetes deployments to keep your Qdrant application running as collections grow.
+description: Operate and maintain Qdrant with practical guidance on bulk uploads, memory placement, optimizer configuration, and running Qdrant on your own Kubernetes as collections grow.
 partition: learn
 learning_kind: guides
 cascade:
@@ -20,7 +20,7 @@ aliases:
 content:
   - partial: documentation/banners/banner-a
     title: Operate and Maintain
-    description: Manage bulk uploads, memory placement, and indexing to keep your Qdrant application running as collections grow.
+    description: Manage bulk uploads, memory placement, indexing, and Kubernetes deployments to keep your Qdrant application running as collections grow.
   - partial: documentation/guides/guide-cards
     section: /documentation/operate-and-maintain/
 worked_examples:
