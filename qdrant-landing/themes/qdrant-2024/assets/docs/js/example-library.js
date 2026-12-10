@@ -1,7 +1,20 @@
 import { bindFilterForm } from './filter-form';
+import { keepContextState } from './nav-context-keys.js';
+
+// The gallery used to filter by goal (`?goal=Get+Started`). Goals are now search keywords,
+// so an old link searches for its goal instead of showing everything.
+function migrateGoalParam() {
+  const url = new URL(window.location.href);
+  const goal = url.searchParams.get('goal');
+  if (goal === null) return;
+  url.searchParams.delete('goal');
+  if (goal.trim() && !url.searchParams.get('q')) url.searchParams.set('q', goal.trim());
+  window.history.replaceState(keepContextState(), '', url);
+}
 
 const library = document.querySelector('.example-library');
 if (library) {
+  migrateGoalParam();
   const form = library.querySelector('form');
   const query = form.elements.namedItem('q');
   const category = form.elements.namedItem('category');

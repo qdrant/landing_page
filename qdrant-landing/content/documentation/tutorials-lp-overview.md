@@ -11,7 +11,7 @@ learning_kind: tutorials-hub
 
 # Qdrant Tutorial Repository
 
-Browse the [Tutorials & Examples gallery](/learn/examples/) by goal or stack.
+Browse the [Tutorials & Examples gallery](/learn/examples/) by category or stack.
 
 ### Basic Tutorials
 *Get up and running with Qdrant in minutes.*

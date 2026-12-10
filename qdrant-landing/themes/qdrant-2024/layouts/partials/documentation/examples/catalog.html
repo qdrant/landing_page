@@ -51,7 +51,7 @@
       {{ $categoryName := $category.Params.nav_title | default $category.Title }}
       <div class="col-12 col-lg-6" data-example data-category="{{ path.Base $category.RelPermalink }}" data-stack="{{ delimit .Params.stack "|" }}" data-search="{{ printf "%s %s %s %s %s %s" $title $description $categoryName (.Params.goal | default "") (delimit .Params.stack " ") (delimit (.Params.keywords | default slice) " ") | lower }}">
         <article class="docs-card example-library__card">
-          <span class="docs-card__tag">{{ $categoryName }}</span>
+          <a class="docs-card__tag" href="{{ $category.RelPermalink }}">{{ $categoryName }}</a>
           <h3 class="docs-card__title"><a href="{{ $page.RelPermalink }}">{{ $title }}</a></h3>
           <p class="docs-card__description">{{ $description }}</p>
           <p class="example-library__stack">{{ delimit .Params.stack " · " }}</p>
