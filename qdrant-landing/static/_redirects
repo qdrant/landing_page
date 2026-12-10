@@ -26,9 +26,9 @@ https://qdrant.com/*  https://qdrant.tech/:splat  301!
 /startups/                           /qdrant-for-startups/                    301
 /download/                           /documentation/installation/             301
 /install/                            /documentation/installation/             301
-/documentation/advanced-tutorials/   /documentation/tutorials-and-examples/  301
-/documentation/beginner-tutorials/   /documentation/tutorials-and-examples/  301
-/documentation/database-tutorials/   /documentation/tutorials-and-examples/  301
+/documentation/advanced-tutorials/   /documentation/tutorials-search-engineering/  301
+/documentation/beginner-tutorials/   /documentation/tutorials-basics/        301
+/documentation/database-tutorials/   /documentation/tutorials-operations/    301
 
 # Rewrites for pages moved in PRs #2204 and #2212 (fixed in #2239)
 # /documentation/guides/ -> /documentation/operations/ or /documentation/manage-data/
