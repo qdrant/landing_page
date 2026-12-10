@@ -1,10 +1,11 @@
 ---
-title: Neo4j GraphRAG
-short_description: "Run GraphRAG with Neo4j and Qdrant — vector search in Qdrant retrieves candidates that the Neo4j knowledge graph turns into grounded answers."
-description: "Use the Neo4j GraphRAG package with Qdrant as a vector retriever to combine graph-based knowledge with fast vector search for retrieval-augmented generation."
+title: Neo4j GraphRAG with a Qdrant Retriever
+nav_title: Neo4j GraphRAG
+short_description: "Connect Qdrant vector search to Neo4j GraphRAG with QdrantNeo4jRetriever."
+description: "Use QdrantNeo4jRetriever to search a Qdrant collection and retrieve matching Neo4j nodes with text or vector queries."
 ---
 
-# Neo4j GraphRAG
+# Neo4j GraphRAG with a Qdrant Retriever {#neo4j-graphrag}
 
 [Neo4j GraphRAG](https://neo4j.com/docs/neo4j-graphrag-python/current/) is a Python package to build graph retrieval augmented generation (GraphRAG) applications using Neo4j and Python. As a first-party library, it offers a robust, feature-rich, and high-performance solution, with the added assurance of long-term support and maintenance directly from Neo4j. It offers a Qdrant retriever natively to search for vectors stored in a Qdrant collection.
 

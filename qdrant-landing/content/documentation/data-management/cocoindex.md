@@ -1,10 +1,11 @@
 ---
-title: CocoIndex
-short_description: "Build incremental ETL flows that transform documents into Qdrant-ready embeddings with CocoIndex for real-time AI pipelines."
-description: "Run real-time, incremental ETL with CocoIndex to transform raw data into embeddings and load them into Qdrant collections for AI retrieval workloads."
+title: CocoIndex Integration with Qdrant
+nav_title: CocoIndex
+short_description: "Export embeddings from an incremental CocoIndex flow to a Qdrant collection."
+description: "Export embeddings from a CocoIndex 0.x flow to Qdrant. Configure the export and match the embedding field to a named vector in your collection."
 ---
 
-# CocoIndex
+# CocoIndex Integration with Qdrant {#cocoindex}
 
 [CocoIndex](https://cocoindex.io) is a high performance ETL framework to transform data for AI, with real-time incremental processing.
 
