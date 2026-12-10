@@ -7,7 +7,7 @@ header: { title: Features by Tier, action: { label: Compare All Features, href: 
 columns: [{ label: OSS }, { label: Free Tier }, { label: Standard Tier, highlight: true }, { label: Premium Tier }]
 groups:
   - rows:
-      - { label: Cloud Inference, values: [false, Only free and external models, true, true] }
+      - { label: Cloud Inference, values: [false, true, true, true] }
       - label: Cloud Providers
         values: [Depends on chosen infrastructure, "AWS, Azure, GCP", "AWS, Azure, GCP", "AWS, Azure, GCP"]
       - { label: Uptime SLA, values: [false, false, "99.5", "Single AZ: 99.9, Multi AZ: 99.95"] }
@@ -26,8 +26,8 @@ groups:
       - { label: Private VPC Links, values: [N/A, false, false, true] }
       - { label: Enterprise SSO Authentication, values: [false, false, false, true] }
 actions:
-  - { label: Start Free, href: "https://cloud.qdrant.io" }
+  - { label: Get Started, href: "/documentation/quickstart/" }
   - { label: Start Free, href: "https://cloud.qdrant.io" }
   - { label: Deploy on Cloud, href: "https://cloud.qdrant.io" }
-  - { label: Deploy on Cloud, href: "/contact-us/" }
+  - { label: Talk to Our Engineers, href: "/contact-us/" }
 ---
