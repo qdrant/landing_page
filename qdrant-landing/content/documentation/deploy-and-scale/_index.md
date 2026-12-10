@@ -1,7 +1,7 @@
 ---
 title: Deploy and Scale
-short_description: Plan Qdrant deployments, tenant isolation, and access control around your application requirements and expected growth.
-description: Deploy and scale Qdrant with practical guidance on production architecture, multitenancy, and access control as your application and data grow.
+short_description: Plan Qdrant deployments, including running on your own Kubernetes, tenant isolation, and access control around your application requirements and expected growth.
+description: Deploy and scale Qdrant with practical guidance on production architecture, Kubernetes deployments, multitenancy, and access control as your application and data grow.
 partition: learn
 learning_kind: guides
 cascade:
@@ -18,7 +18,7 @@ related:
 content:
   - partial: documentation/banners/banner-a
     title: Deploy and Scale
-    description: Plan Qdrant deployments, tenant isolation, and access control around your application requirements and expected growth.
+    description: Plan Qdrant deployments, including running on your own Kubernetes, tenant isolation, and access control around your application requirements and expected growth.
   - partial: documentation/guides/guide-cards
     section: /documentation/deploy-and-scale/
 worked_examples:
