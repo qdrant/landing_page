@@ -81,19 +81,11 @@ cta: "Try pickup-aware product search on a free Cloud cluster."
     id="setup"
     eyebrow="Step 1"
     title="Setting up the Search Engine"
-    intro="Decide how the cluster, the points, the embedding model, and the upload method fit your data before the first query. The notebook makes these choices for both datasets."
+    intro="Choose the cluster, point layout, embedding model, and upload method before the first query."
     compact=true
 >}}
 
-Follow along in the [companion notebook](https://colab.research.google.com/github/qdrant/examples/blob/5dbae1d154e0932151c6a8faa3d90c4fcdcb7269/ecommerce-search/ecommerce-search.ipynb), which runs on a CPU and starts a local Qdrant server, so it needs no account, GPU, or Docker. On a real cluster you make the same choices: use one collection per search use case, put vectors on disk with the `cold` memory tier when they do not all fit in RAM, and choose the shard count from the write parallelism you need, since two to four shards per machine is a reasonable start.
-
-Each product becomes one point, made of its dataset ID, one vector, and a flat payload with the fields that queries use: `in_stock`, `free_returns`, and a `pickup_location` object with `lat` and `lon`. Relevance labels stay out of the payload.
-
-The embedding model fixes the vector size and the distance, so the collection has to match it. For WANDS we embed each product's name and description with BGE small English v1.5, which has 384 dimensions, using `passage_embed` for products and `query_embed` for the query, and we create a cosine collection. The Amazon slice arrives with vectors from all-MiniLM-L6-v2, which also has 384 dimensions but is not interchangeable with BGE, so embed shopper queries with the model that produced the stored vectors. Keep operational fields out of the text you embed.
-
-Create the payload indexes before the upload, because Qdrant adds extra HNSW links for every indexed field while it builds the graph, and a field that you index later falls back to slower query-time strategies until the graph is rebuilt.
-
-For the upload, `upsert` sends one request and leaves the batching to you, whereas `upload_points` and `upload_collection` batch, retry, and can run parallel workers in the Python client. `upload_collection` takes the vectors, payloads, and IDs as separate columns, so a NumPy array goes in without building a `PointStruct` per product. Both datasets are arrays, so we use `upload_collection` with a batch size of 256, and for large uploads we would set `parallel` to two to four. The call returns before indexing finishes, so check for a green collection status before you measure anything, as the notebook does for the 152 MB Amazon slice that Step 6 uses and that you can skip on a first pass.
+The [companion notebook](https://colab.research.google.com/github/qdrant/examples/blob/5dbae1d154e0932151c6a8faa3d90c4fcdcb7269/ecommerce-search/ecommerce-search.ipynb), which runs a local server on a CPU, has the full code. On a real cluster, also decide the shard count and disk use. Each product becomes one point with an ID, a vector, and a payload. The embedding model fixes the vector size and distance, so we use BGE small (384 dimensions) with cosine. Create the payload indexes before uploading, so Qdrant builds their HNSW links in one pass. For bulk uploads, `upload_collection` batches, retries, and takes NumPy arrays directly, unlike `upsert`.
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="setup" >}}
 
