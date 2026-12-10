@@ -10,7 +10,7 @@ groups:
       - name: Free Tier
         price: Free forever
         description: For testing and prototypes
-        features: [Single Node Cluster, "0.5 vCPU / 1 GB RAM / 4 GB disk", Free Cloud Inference on All Qdrant-Hosted Models]
+        features: [Single Node Cluster, "0.5 vCPU / 1 GB RAM / 4 GB disk", Free Cloud Inference on Selected Qdrant-Hosted Models]
         cta: { label: Start Free, href: "https://cloud.qdrant.io" }
       - name: Standard Tier
         price: Usage-based pricing
