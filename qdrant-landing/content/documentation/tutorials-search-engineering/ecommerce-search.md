@@ -96,26 +96,16 @@ In the [companion notebook](https://colab.research.google.com/github/qdrant/exam
     id="filter"
     eyebrow="Step 2"
     title="Require Stock and Nearby Pickup With a Geo Filter"
-    intro="A filter decides which offers are eligible at all. Require that an offer is in stock and within 15 kilometers of the shopper, and apply the same filter in every query that retrieves candidates."
+    intro="A geo filter turns a location into a hard requirement. We keep an offer only if it is in stock and its pickup point lies within 15 kilometers of the shopper, so an out-of-stock or distant offer disappears however well its product matches the query. Offers without coordinates are excluded as well. Qdrant applies the filter during the HNSW search, which is why the payload indexes exist before the upload. Move the radius in the chart to see which products drop out."
     compact=true
 >}}
 
-The notebook first ranks every product by similarity alone, because boosting cannot recover a suitable product that candidate retrieval missed, and reading the top results before adding any rules shows what the boost has to work with. The snippet then combines a match on `in_stock` with a `geo_radius` condition on `pickup_location` in one `Filter`, and with it in place an out-of-stock or distant offer disappears however well its product matches. The geographic condition also excludes offers without coordinates, so a missing location cannot silently earn the maximum proximity bonus. Apply the same filter in the prefetch of every formula query so that candidate retrieval spends its budget on eligible offers.
-
-On this small pool the notebook runs the filter with `exact=True`. On a larger catalog Qdrant applies it during the HNSW search, which works because the payload indexes exist before the upload, and its query planner estimates how many points match to choose a strategy, so you write the same filter either way. If a delivery zone is not a circle, replace `geo_radius` with a `geo_polygon` or `geo_bounding_box` condition on the same indexed field.
-
-{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="filter" >}}
-
-The filter works like a cliff, since an offer at 14.9 kilometers keeps its full score and one at 15.1 kilometers disappears. Switch between the two views in the chart to compare it with a fading bonus, which Step 4 introduces, on the same 933 in-stock desks, which stack in columns because the simulated pickup locations are a handful of fixed points.
-
 {{< island
     path="content/documentation/headless/ecommerce-search/filter-vs-boost"
-    width="100%" ratio="1110 / 774"
+    width="100%" ratio="1110 / 859"
 >}}
-![A scatter of in-stock writing desks by pickup distance and similarity. A red radius line cuts off every product beyond it, and the best dropped product is circled. A second view shows the decay lowering the score of farther products instead of removing them.](/articles_data/ecommerce-search/filter-vs-boost.png)
+![A scatter of in-stock writing desks by pickup distance and similarity, next to a map of simulated pickup points around Amsterdam. A radius slider sets the cutoff. Every product beyond the radius is grayed out on both views, and the best dropped product is circled.](/articles_data/ecommerce-search/filter-vs-boost.png)
 {{< /island >}}
-
-With the radius alone the shopper has to choose between a long list with no sense of distance and a short list that hides good products just past the line. We therefore keep the radius as the requirement and use score boosting for the preferences.
 
 {{< im kind="end-section" >}}
 
@@ -128,8 +118,6 @@ With the radius alone the shopper has to choose between a long list with no sens
 >}}
 
 A formula query works in two stages. The `prefetch` retrieves candidates using the search vector and the eligibility filter, and the formula then calculates a new score for each candidate so that Qdrant can return the highest ones. Keeping the formula's `$score`, which is the prefetch score, in the sum preserves the relevance signal. A payload condition such as `free_returns` evaluates to one when it matches and to zero otherwise, so multiplying it by a weight sets the maximum bonus, and an offer without free returns stays eligible and simply receives no bonus. The free-returns flag is simulated metadata that is independent of the human relevance labels.
-
-{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="returns" >}}
 
 The lab adds the proximity bonus from Step 4 as well, so set that weight to zero to see the free-returns bonus alone, and set both to zero to recover the similarity order.
 
@@ -153,8 +141,6 @@ The Dells writing desk moves into first place once the bonuses are added. The de
 >}}
 
 For proximity, `GeoDistance` measures the meters between the shopper and the offer, and a Gaussian decay converts that distance into a value between zero and one. The `scale` is the distance at which the decay reaches the `midpoint`, which makes it a gentle slope and not a cutoff, so with a scale of 5,000 meters and a midpoint of 0.5, an offer five kilometers away receives half of the bonus. The decay never removes anything and charges a little more for each extra kilometer. The distance is geographic and says nothing about driving time or a delivery promise.
-
-{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="combined" >}}
 
 The notebook also displays similarity, distance, each contribution, and the final score for every result, and it checks that its own reconstruction of the contributions agrees with Qdrant's score. Next, tune the weights, which decide how much a preference can overrule similarity. The weight map evaluates every pair of weights on this one query, and the color of each cell shows one measure of the top five: the similarity given up, the median pickup distance, the number of free-returns offers, or how many products are new compared with the similarity-only top five. Click, drag, or use the arrow keys to pick a pair, and the rank-flow chart shows where every product moves.
 
@@ -192,8 +178,6 @@ We use NDCG@5, which rewards relevant products near the top and reaches 1.0 when
 >}}
 
 The [bucket of Amazon Reviews 2023 product embeddings](https://huggingface.co/buckets/itsclelia/amazon-reviews-2023-embeddings), built from the Clothing, Shoes, and Jewelry category of the McAuley Lab dataset, holds about 5.78 million pre-embedded products, and the notebook downloads a single 152 MB slice with about 80,000 of them and verifies its checksum. Each product has a title, brand, category, price, average rating, a stock count, and a normalized popularity score called `pop_norm`, so the stock count drives the stock requirement and `pop_norm` drives a score bonus. The notebook creates the geo and Boolean payload indexes before it uploads the vectors, as in Step 1, and assigns simulated pickup coordinates around the same Warsaw hubs. In our run, 61,519 in-stock products fell within 15 kilometers of central Warsaw, and the filtered HNSW search and an exact search under the same filter returned the same top 10 for the query "waterproof hiking jacket for men", which is one query on one slice and therefore a sanity check and no recall benchmark.
-
-{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="amazon-boost" >}}
 
 The notebook reconstructs each bonus in Python and asserts that the sum matches Qdrant's score, and it lists the popularity weight, the proximity weight, and the prefetch limit. The top result is a Mountain Hardwear men's waterproof rain jacket whose similarity of 0.78 gains a popularity bonus of 0.035 and a much smaller proximity bonus, and the same bonuses lift two products that ranked seventh and ninth by similarity alone into the top five, because the similarity differences among the leading results are small.
 
