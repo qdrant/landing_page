@@ -365,7 +365,7 @@ Name a reference file `ref-<part>-<guides|tutorials>-<topic>.md`, where `<part>`
 
 Where a topic goes: search design, evaluation, and tuning in Develop; deployment and operations in Deploy; industry topics (`guide_group: industry`) and integration tutorials in Ecosystem. A topic can be listed in more than one sidebar.
 
-Guides are grouped by topic section and tutorials by category section. A section is a tutorial category when its `_index.md` sets `learning_kind: examples` on itself (its `cascade` tags the pages inside). A tutorial hub, a page that gives an overview of tutorials (for example `tutorials-lp-overview.md`), sets `learning_kind: tutorials-hub`. `themes/qdrant-2024/layouts/partials/documentation/learn/tutorial-sections.html` lists the categories for the Learn sidebar, the gallery's category links, breadcrumbs, Learn search, and `llms.txt`. `tutorial-hubs.html` lists the hubs for breadcrumbs, Learn search, and `llms.txt`; a hub is not added to the Learn sidebar or the gallery.
+Guides are grouped by topic section and tutorials by category section. A section is a tutorial category when its `_index.md` sets `learning_kind: examples` on itself (its `cascade` tags the pages inside). A tutorial hub, a page that gives an overview of tutorials (for example `tutorials-lp-overview.md`), sets `learning_kind: tutorials-hub`. `themes/qdrant-2024/layouts/partials/documentation/learn/tutorial-sections.html` lists the categories for the Learn sidebar, the gallery's Category filter and card labels, breadcrumbs, Learn search, and `llms.txt`. Categories are the only grouping of tutorials, so a reader sees the same groups in every sidebar, in Learn, and in the gallery. `tutorial-hubs.html` lists the hubs for breadcrumbs, Learn search, and `llms.txt`; a hub is not added to the Learn sidebar or the gallery.
 
 A tutorial that lives outside the tutorial folders (for example in `send-data/` or `ops-monitoring/`) belongs to a category through a reference file inside that category, with `learning_kind: reference` so the gallery does not count the stub. That file is the only place the membership is written: `documentation/learn/tutorial-category.html` resolves it for breadcrumbs, and the shared dropdown and `llms.txt` list the page in that category. Set `partition: learn` on the tutorial page itself.
 
@@ -432,11 +432,10 @@ When moving an existing page into a guide topic, preserve its original date, add
 To add a tutorial:
 
 1. Create a Markdown page in the appropriate tutorial section, or copy an existing tutorial and remove its old aliases and publication dates. Use `draft: true` while writing.
-2. Fill in `title`, `short_description` (or `description`), `goal`, and `stack`. Reuse an existing goal where appropriate. Add optional `keywords` for collection search and `example_resources` for direct code or notebook links.
+2. Fill in `title`, `short_description` (or `description`), and `stack`. The tutorial's category is its section (or the category that lists it with a reference file), so there is no category field. Add optional `keywords` (and `goal`, which older tutorials use as a keyword) for collection search and `example_resources` for direct code or notebook links.
 3. Set `date` (or `publishDate`) to the publication date and preview with the existing Hugo server (`--buildDrafts` / `-D` includes drafts). Set `draft: false` when ready and submit the normal content PR.
 
 ```yaml
-goal: Search Quality
 stack:
   - Python
   - FastEmbed
@@ -446,11 +445,11 @@ example_resources:
     url: https://github.com/qdrant/examples/blob/master/code-search/code-search.ipynb
 ```
 
-No separate catalog entry is needed. The listing, Goal and Stack filters, Learn search scope, and Markdown directory all use the same discovered pages; the Learn sidebar and the other sidebars list the tutorial's category section. Recently Published selects the three newest dated tutorials by `PublishDate`; editing a tutorial does not change its publication date. Normal builds exclude drafts and future publications.
+No separate catalog entry is needed. The listing, Category and Stack filters, Learn search scope, and Markdown directory all use the same discovered pages; the Learn sidebar and the other sidebars list the tutorial's category section. Recently Published selects the three newest dated tutorials by `PublishDate`; editing a tutorial does not change its publication date. Normal builds exclude drafts and future publications.
 
 A tutorial outside these sections can opt in by setting `learning_kind: examples` in its front matter. A non-tutorial inside them can opt out with `learning_kind: reference`. Keep `hideInSidebar` for controlling the documentation sidebar; it does not exclude a tutorial from Learn.
 
-The build reports missing goals, stacks, or descriptions, and resource URLs that no longer appear in the tutorial body.
+The build reports missing stacks or descriptions, tutorials in no category, and resource URLs that no longer appear in the tutorial body.
 
 The old hub URLs `/documentation/how-to/` and `/documentation/tutorials/` are relative aliases owned by `tutorials-search-engineering/_index.md` only. Hugo writes one alias page per URL, so do not declare them on another page.
 

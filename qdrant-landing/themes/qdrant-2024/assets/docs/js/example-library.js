@@ -4,7 +4,7 @@ const library = document.querySelector('.example-library');
 if (library) {
   const form = library.querySelector('form');
   const query = form.elements.namedItem('q');
-  const goal = form.elements.namedItem('goal');
+  const category = form.elements.namedItem('category');
   const stack = form.elements.namedItem('stack');
   const mainStacks = new Set([...stack.options].map(option => option.value).filter(value => value && value !== 'other'));
   const cards = [...library.querySelectorAll('[data-example]')];
@@ -19,7 +19,7 @@ if (library) {
       const matchesStack = !stack.value || (stack.value === 'other'
         ? cardStacks.some(name => !mainStacks.has(name))
         : cardStacks.includes(stack.value));
-      const match = (!goal.value || card.dataset.goal === goal.value)
+      const match = (!category.value || card.dataset.category === category.value)
         && matchesStack
         && terms.every(term => card.dataset.search.includes(term));
       card.hidden = !match;
@@ -29,5 +29,5 @@ if (library) {
     empty.hidden = visible !== 0;
   }
 
-  bindFilterForm(form, [query, goal, stack], filter);
+  bindFilterForm(form, [query, category, stack], filter);
 }
