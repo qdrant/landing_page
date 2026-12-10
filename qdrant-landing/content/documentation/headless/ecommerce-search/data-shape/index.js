@@ -149,7 +149,7 @@ export async function mount(node) {
     photo.append(img);
     card.replaceChildren(
       photo,
-      html('div', { class: 'ecd-card-body' }, html('div', { class: 'ecd-card-name', text: p[3] }), html('div', { class: 'ecd-card-meta', text: `${p[4]} · ${groups[p[2]][0]}` }), html('div', { class: 'ecd-card-nums' }, html('span', { text: usd(p[5]) }), html('span', { text: `${p[7].toFixed(1)} stars` })))
+      html('div', { class: 'ecd-card-body' }, html('div', { class: 'ecd-card-name', text: p[3] }), html('div', { class: 'ecd-card-meta', text: `${p[4]}, ${groups[p[2]][0]}` }), html('div', { class: 'ecd-card-nums' }, html('span', { text: usd(p[5]) }), html('span', { text: `${p[7].toFixed(1)} stars` })))
     );
     card.hidden = false;
     ring.setAttribute('cx', dots[i].getAttribute('cx'));

@@ -28,7 +28,7 @@ cta: "Try pickup-aware product search on a free Cloud cluster."
 ---
 
 {{< im kind="hero"
-    eyebrow="Tutorial · E-commerce search"
+    eyebrow="E-commerce search tutorial"
     lead="A shopper wants a writing desk they can pick up nearby. Learn how to build a search system which will filter items by radius with a geo filter, rank available products by relevance and use score boosting to re-rank the results, so that popular options appear at the top."
     primary="Start the tutorial|#setup"
     secondary="Open the notebook|https://colab.research.google.com/github/qdrant/examples/blob/ce5608cfb57e77ef35e52359cc350a8a328a05c1/ecommerce-search/ecommerce-search.ipynb"

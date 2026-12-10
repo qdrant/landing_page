@@ -362,7 +362,7 @@ export async function mount(node) {
     const entered = top.filter((t) => t.p.simRank > SHOWN).length;
     const metric = (v, k) => html('div', { class: 'ect-metric' }, html('div', { class: 'ect-metric-v', text: v }), html('div', { class: 'ect-metric-k', text: k }));
     metrics.replaceChildren(
-      metric(`${wr.toFixed(2)} · ${wg.toFixed(2)}`, 'returns weight · proximity weight'),
+      metric(`${wr.toFixed(2)} / ${wg.toFixed(2)}`, 'returns weight / proximity weight'),
       metric(m.ndcg.toFixed(2), 'NDCG@5 against WANDS labels'),
       metric(`${m.dist.toFixed(1)} km`, `median pickup distance in the top 5, with ${m.ret} of 5 offering free returns`)
     );
