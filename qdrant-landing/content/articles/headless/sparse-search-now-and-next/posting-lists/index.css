@@ -1,0 +1,14 @@
+/* posting-lists island. Scoped under .pl; frames and titles come from the shared island styles. */
+.pl { display: block; }
+.pl__id { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 15px; font-weight: 600; }
+.pl__chiptext { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 14px; }
+.pl__term { font-family: var(--qi-mono); font-size: 18px; font-weight: 600; }
+.pl__term--cat1 { fill: var(--qi-cat-1); }
+.pl__term--cat2 { fill: var(--qi-cat-2); }
+.pl__term--cat3 { fill: var(--qi-cat-3); }
+.pl__chip, .pl__cell { stroke-width: 1.5; fill-opacity: 0.18; }
+.pl__chip--cat1, .pl__cell--cat1 { fill: var(--qi-cat-1); stroke: var(--qi-cat-1); }
+.pl__chip--cat2, .pl__cell--cat2 { fill: var(--qi-cat-2); stroke: var(--qi-cat-2); }
+.pl__chip--cat3, .pl__cell--cat3 { fill: var(--qi-cat-3); stroke: var(--qi-cat-3); }
+.pl__celltext { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 14px; font-weight: 600; }
+.pl__cellweight { fill: var(--qi-muted); font-family: var(--qi-mono); font-size: 13px; }

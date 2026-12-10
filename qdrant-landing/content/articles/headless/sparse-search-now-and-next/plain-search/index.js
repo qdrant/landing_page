@@ -7,15 +7,15 @@ export function mount(node) {
   node.innerHTML = `<div class="qi-fig">
   <div class="qi-controls">
     <div class="qi-group">
-      <button class="qi-chip" id="play" type="button" aria-pressed="false"><span>Play</span></button>
       <button class="qi-chip" id="step" type="button">Step</button>
+      <button class="qi-chip" id="play" type="button" aria-pressed="false"><span>Play</span></button>
       <button class="qi-chip" id="reset" type="button">Reset</button>
     </div>
     <span class="qi-hint" id="hint"></span>
   </div>
 
   <svg class="qi-svg" id="svg" viewBox="0 0 900 372" role="img" aria-label="Plain search: for each point that survives the filter, ask every posting list whether it holds that id, then score."></svg>
-  <p class="qi-status" id="status" aria-live="polite"></p>
+  <div class="sp-step"><span class="sp-step__num" id="num"></span><p class="sp-step__text" id="status" aria-live="polite"></p></div>
 </div>`;
 
   const NS='http://www.w3.org/2000/svg';
@@ -25,15 +25,14 @@ export function mount(node) {
   function player(frames,render,ms){
     let i=0,timer=null;
     const play=$('#play'),step=$('#step'),reset=$('#reset'),hint=$('#hint'),label=play.querySelector('span');
-    function show(n){i=n;render(frames[i],i);hint.textContent=(i+1)+' / '+frames.length;step.disabled=i>=frames.length-1;}
+    function show(n){i=n;render(frames[i],i);hint.textContent=(i+1)+' / '+frames.length;$('#num').textContent=i+1;step.disabled=i>=frames.length-1;}
     function stop(){if(timer)clearInterval(timer);timer=null;play.setAttribute('aria-pressed','false');label.textContent=(i>=frames.length-1?'Replay':'Play');}
     function start(){if(i>=frames.length-1)show(0);play.setAttribute('aria-pressed','true');label.textContent='Pause';
       timer=setInterval(()=>{if(i<frames.length-1)show(i+1);if(i>=frames.length-1)stop();},ms);}
     play.onclick=()=>{timer?stop():start();};
     step.onclick=()=>{stop();if(i<frames.length-1)show(i+1);};
     reset.onclick=()=>{stop();show(0);};
-    const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(rm){show(frames.length-1);stop();}else{show(0);start();}
+    show(0);
   }
 
 

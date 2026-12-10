@@ -1,0 +1,24 @@
+/* doc-reordering island. Scoped under .dr; controls, frames and labels come from the shared island styles. */
+.dr { display: block; }
+.dr__block { fill: none; stroke: var(--qi-line); stroke-width: 1.5; }
+.dr__doc { transition: transform 0.7s ease; }
+.dr__cell--love { fill: var(--qi-cat-1); fill-opacity: 0.22; stroke: var(--qi-cat-1); stroke-width: 1.5; }
+.dr__cell--qdrant { fill: var(--qi-cat-3); fill-opacity: 0.22; stroke: var(--qi-cat-3); stroke-width: 1.5; }
+.dr__id { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 13px; }
+.dr__want { font-family: var(--qi-mono); font-size: 11px; font-weight: 600; transition: opacity 0.3s; }
+.dr__want--love { fill: var(--qi-cat-1); }
+.dr__want--qdrant { fill: var(--qi-cat-3); }
+.dr__counts, .dr__cut { transition: opacity 0.3s; }
+.dr__bracket { fill: none; stroke: var(--qi-line); stroke-width: 1.5; }
+.dr__count { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 12px; }
+.dr__cut { stroke: var(--qi-accent); stroke-width: 2; stroke-dasharray: 6 4; }
+.dr__readout { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 13px; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .dr__doc, .dr__want, .dr__counts, .dr__cut { transition: none; } }
+
+/* Controls: solid buttons, with Step as the primary one. */
+.dr .qi-group .qi-chip { padding: 8px 18px; border: 1.5px solid var(--qi-fg); border-radius: var(--qi-radius); background: var(--qi-surface); color: var(--qi-fg); font-size: 14px; font-weight: 600; line-height: 20px; }
+.dr .qi-group .qi-chip:hover:not(:disabled) { background: var(--qi-border); color: var(--qi-fg); border-color: var(--qi-fg); }
+.dr .qi-group .qi-chip:first-child { background: var(--qi-fg); color: var(--qi-surface); }
+.dr .qi-group .qi-chip:first-child:hover:not(:disabled) { background: var(--qi-fg); color: var(--qi-surface); opacity: 0.88; }
+.dr .qi-group .qi-chip[aria-pressed='true'] { background: var(--qi-fg); color: var(--qi-surface); }
+.dr .qi-group .qi-chip:disabled { opacity: 0.4; cursor: default; }

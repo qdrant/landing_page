@@ -1,0 +1,40 @@
+/* max-next-weight island. Scoped under .mw; controls and frames come from the shared island styles. */
+.mw { display: block; --mw-bg: #ffffff; }
+html[data-theme='dark'] .mw { --mw-bg: #0b0f19; }
+@media (prefers-color-scheme: dark) { html:not([data-theme='light']) .mw { --mw-bg: #0b0f19; } }
+.mw__t { font-family: var(--qi-mono); fill: var(--qi-fg); font-size: 17px; }
+.mw__t--m { fill: var(--qi-muted); }
+.mw__t--b { font-weight: 600; }
+.mw__t--c { text-anchor: middle; }
+.mw__t--love { fill: var(--qi-cat-1); }
+.mw__t--qdrant { fill: var(--qi-cat-3); }
+.mw__t--mnw { fill: var(--qi-accent); font-weight: 600; }
+.mw__t--accent { fill: var(--qi-accent); font-weight: 600; }
+.mw__cell--love { --c: var(--qi-cat-1); }
+.mw__cell--qdrant { --c: var(--qi-cat-3); }
+.mw__base { fill: var(--mw-bg); stroke: var(--qi-border); stroke-width: 1.5; transition: stroke 0.3s; }
+.mw__tint { fill: var(--c); opacity: 0; transition: opacity 0.35s; }
+.mw__cell.is-done .mw__tint { opacity: 0.18; }
+.mw__cell.is-done .mw__base { stroke: var(--c); }
+.mw__cell.is-hot .mw__base { stroke: var(--qi-accent); stroke-width: 2.5; }
+.mw__cell.is-skip { opacity: 0.4; }
+.mw__cell.is-skip .mw__base { stroke-dasharray: 4 4; stroke: var(--qi-muted); }
+.mw__strike { stroke: var(--qi-muted); stroke-width: 2; opacity: 0; }
+.mw__cell.is-skip .mw__strike { opacity: 1; }
+.mw__stretch { fill: var(--qi-muted); fill-opacity: 0.16; stroke: var(--qi-accent); stroke-width: 2; stroke-dasharray: 6 4; transition: opacity 0.3s; }
+.mw__mark { fill: var(--qi-accent); font-family: var(--qi-mono); font-size: 15px; font-weight: 600; transition: opacity 0.3s; }
+.mw__mnw, .mw__bound, .mw__pool { transition: opacity 0.3s; }
+.mw__slot { fill: var(--mw-bg); stroke: var(--qi-fg); stroke-width: 1.5; }
+.mw-step { display: flex; align-items: flex-start; gap: 12px; min-height: 7em; }
+.mw-step__num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--qi-fg); color: var(--qi-surface); font-family: var(--qi-mono); font-size: 14px; font-weight: 600; }
+.mw-step__text { margin: 0; font-size: 17px; line-height: 1.5; color: var(--qi-fg); }
+.mw-step__text code { font-family: var(--qi-mono); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .mw * { transition: none !important; } }
+
+/* Controls: solid buttons, with Step as the primary one. */
+.mw .qi-group .qi-chip { padding: 8px 18px; border: 1.5px solid var(--qi-fg); border-radius: var(--qi-radius); background: var(--qi-surface); color: var(--qi-fg); font-size: 14px; font-weight: 600; line-height: 20px; }
+.mw .qi-group .qi-chip:hover:not(:disabled) { background: var(--qi-border); color: var(--qi-fg); border-color: var(--qi-fg); }
+.mw .qi-group .qi-chip:first-child { background: var(--qi-fg); color: var(--qi-surface); }
+.mw .qi-group .qi-chip:first-child:hover:not(:disabled) { background: var(--qi-fg); color: var(--qi-surface); opacity: 0.88; }
+.mw .qi-group .qi-chip[aria-pressed='true'] { background: var(--qi-fg); color: var(--qi-surface); }
+.mw .qi-group .qi-chip:disabled { opacity: 0.4; cursor: default; }

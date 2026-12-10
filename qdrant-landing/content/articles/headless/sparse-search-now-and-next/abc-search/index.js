@@ -7,8 +7,8 @@ export function mount(node) {
   node.innerHTML = `<div class="qi-fig">
   <div class="qi-controls">
     <div class="qi-group">
-      <button class="qi-chip" id="play" type="button" aria-pressed="false"><span>Play</span></button>
       <button class="qi-chip" id="step" type="button">Step</button>
+      <button class="qi-chip" id="play" type="button" aria-pressed="false"><span>Play</span></button>
       <button class="qi-chip" id="reset" type="button">Reset</button>
     </div>
     <span class="qi-hint" id="hint"></span>
@@ -32,8 +32,7 @@ export function mount(node) {
     play.onclick=()=>{timer?stop():start();};
     step.onclick=()=>{stop();if(i<frames.length-1)show(i+1);};
     reset.onclick=()=>{stop();show(0);};
-    const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(rm){show(frames.length-1);stop();}else{show(0);start();}
+    show(0);
   }
 
 
