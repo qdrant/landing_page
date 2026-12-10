@@ -22,6 +22,14 @@ https://qdrant.com/*  https://qdrant.tech/:splat  301!
 /surveys/hybrid-saas    https://hybrid-cloud.qdrant.tech/    301
 /surveys/hybrid-saas/    https://hybrid-cloud.qdrant.tech/    301
 
+# Retired entry points with live replacements
+/startups/                           /qdrant-for-startups/                    301
+/download/                           /documentation/installation/             301
+/install/                            /documentation/installation/             301
+/documentation/advanced-tutorials/   /documentation/tutorials-and-examples/  301
+/documentation/beginner-tutorials/   /documentation/tutorials-and-examples/  301
+/documentation/database-tutorials/   /documentation/tutorials-and-examples/  301
+
 # Rewrites for pages moved in PRs #2204 and #2212 (fixed in #2239)
 # /documentation/guides/ -> /documentation/operations/ or /documentation/manage-data/
 /documentation/guides/optimize/*                 /documentation/operations/optimize/:splat              301
@@ -35,6 +43,9 @@ https://qdrant.com/*  https://qdrant.tech/:splat  301!
 /documentation/guides/quantization/*             /documentation/manage-data/quantization/:splat         301
 /documentation/guides/multiple-partitions/*      /documentation/manage-data/multitenancy/:splat         301
 /documentation/guides/multitenancy/*             /documentation/manage-data/multitenancy/:splat         301
+/documentation/guides/distributed-deployment/   /documentation/scaling/distributed_deployment/        301
+/documentation/guides/gpu/                        /documentation/ops-configuration/running-with-gpu/    301
+/documentation/guides/performance/                /documentation/ops-optimization/optimize/              301
 /documentation/guides/*                          /documentation/:splat                                  301
 
 # /documentation/concepts/ -> /documentation/search/, /documentation/manage-data/, or /documentation/operations/

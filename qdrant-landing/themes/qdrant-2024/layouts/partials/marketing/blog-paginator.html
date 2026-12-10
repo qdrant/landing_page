@@ -1,0 +1,6 @@
+{{- $all := (.Site.GetPage "blog" .Section).Pages.ByPublishDate.Reverse -}}
+{{- $featured := where $all ".Params.featured" true -}}
+{{- $notFeatured := where $all ".Params.featured" false -}}
+{{- $oldFeatured := after 4 $featured -}}
+{{- $posts := ($oldFeatured | append $notFeatured).ByPublishDate.Reverse -}}
+{{- return (.Paginate $posts 9) -}}
