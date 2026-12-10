@@ -17,8 +17,10 @@ Setting additional conditions is important when it is impossible to express all 
 Examples include a variety of business requirements: stock availability, user location, or desired price range.
 
 <aside role="status">
-For performant filtering, create <a href="/documentation/manage-data/indexing/#payload-index">payload indexes</a> for the fields you plan to filter on. For best results, create payload indexes before ingesting data. Refer to <a href="/documentation/manage-data/indexing/#create-a-payload-index">Create a Payload Index</a> for more information. To decide which fields to index and how Qdrant plans a filtered search, see <a href="/documentation/search-design/vector-search-filtering/">Filtering in Vector Search: When to Use What</a>.
+For performant filtering, create <a href="/documentation/manage-data/indexing/#payload-index">payload indexes</a> for the fields you plan to filter on. For best results, create payload indexes before ingesting data. Refer to <a href="/documentation/manage-data/indexing/#create-a-payload-index">Create a Payload Index</a> for more information.
 </aside>
+
+For help choosing payload indexes and understanding how Qdrant plans a filtered search, see [Filtering in Vector Search: When to Use What](/documentation/search-design/vector-search-filtering/).
 
 ## Filtering Clauses
 

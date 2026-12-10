@@ -399,6 +399,8 @@ The memory usage and speed of the search process can be tuned by choosing a [mem
 
 - **Original cold, quantized pinned** - a hybrid mode that provides a good balance between speed and memory usage. It is recommended if you are aiming to shrink the memory footprint while keeping the search speed.
 
+  To decide when a growing collection needs this mode and how to measure what rescoring reads from disk, see [When Your Collection Outgrows RAM](/documentation/search-tuning/when-your-collection-outgrows-ram/).
+
   This mode is enabled by setting the original vectors' `memory` to `cold` and the quantized vectors' `memory` to `pinned`:\
 {{< code-snippet path="/documentation/headless/snippets/create-collection/turbo-quantization-in-ram/" >}}
 

@@ -344,11 +344,11 @@ It will create a file `content/documentation/<link-title>.md`. Open it and set t
 
 A reference file lists a page that lives in another part of the docs, without moving it. Create a file in `content/documentation/` with `type: reference`, the `reference` path of the target page's source file (for example `/documentation/faq` or `/documentation/guides-tab`), a `weight`, the `partition` of the sidebar it belongs in, `sitemapExclude: True`, and `build.render: never`. Copy `ref-faq.md` as a starting point. The sidebar shows the target's `nav_title` or title; set `nav_title` on the reference file to override it.
 
-A reference never publishes a page of its own, so it adds no URL, no sitemap entry, and no duplicate content. Clicking it opens the target in its home part, with that part's tab and sidebar. In `llms.txt`, the target appears once in the referring part's summary, but its children are listed only in their home part's full index.
+A reference never publishes a page of its own, so it adds no URL, no sitemap entry, no RSS item, and no duplicate content. Clicking it opens the target in its home part, with that part's tab and sidebar. In `llms.txt`, a rendered target, such as a guide topic, is listed in the referring part without its children, which stay in their home part's full index. An unrendered target, such as the FAQ, still lists its children.
 
 #### Learning content in the Develop and Deploy sidebars
 
-Readers find tutorials because the Develop sidebar lists them next to the User Manual. Guides get the same placement through reference files, while their home stays in Learn:
+Tutorials are listed in the Develop sidebar, next to the User Manual. Guides are listed in the Develop and Deploy sidebars through reference files, while their home stays in Learn:
 
 | Sidebar | Delimiter | References |
 | --- | --- | --- |
@@ -434,7 +434,9 @@ No separate catalog entry is needed. The listing, Goal and Stack filters, Learn 
 
 A tutorial outside these sections can opt in by setting `learning_kind: examples` in its front matter. A non-tutorial inside them can opt out with `learning_kind: reference`. Keep `hideInSidebar` for controlling the documentation sidebar; it does not exclude a tutorial from Learn.
 
-The build reports missing goals, stacks, or descriptions, and resource URLs that no longer appear in the tutorial body. `example_resources` is separate from Hugo's reserved `resources` field for page bundle configuration.
+The build reports missing goals, stacks, or descriptions, and resource URLs that no longer appear in the tutorial body.
+
+Known issue, deferred until tutorial URLs are next reorganized: `tutorials-lp-overview.md`, `tutorials-basics/_index.md`, `tutorials-search-engineering/_index.md`, `tutorials-operations/_index.md`, and `tutorials-ecosystem/_index.md` all declare the relative aliases `how-to` and `tutorials`. Hugo writes one alias page per URL, so `/documentation/how-to/` and `/documentation/tutorials/` currently redirect to Search Engineering. Keep one owner for each alias when you resolve it. `example_resources` is separate from Hugo's reserved `resources` field for page bundle configuration.
 
 #### Courses
 
