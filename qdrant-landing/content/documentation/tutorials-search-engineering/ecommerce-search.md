@@ -95,7 +95,7 @@ In the [companion notebook](https://colab.research.google.com/github/qdrant/exam
 {{< im kind="section"
     id="filter"
     eyebrow="Step 2"
-    title="Require Stock and Nearby Pickup With a Geo Filter"
+    title="Nearby Pickup with Geo Filter"
     intro="A geo filter turns a location into a hard requirement. We keep an offer only if it is in stock and its pickup point lies within 15 kilometers of the shopper, so an out-of-stock or distant offer disappears however well its product matches the query. Offers without coordinates are excluded as well. Qdrant applies the filter during the HNSW search, which is why the payload indexes exist before the upload. Move the radius in the chart to see which products drop out."
     compact=true
 >}}
