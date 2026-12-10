@@ -4,7 +4,7 @@
 type: reference
 reference: /documentation/guides-tab
 nav_title: "All Guides"
-weight: 255
+weight: 355
 sitemapExclude: True
 build:
   publishResources: false

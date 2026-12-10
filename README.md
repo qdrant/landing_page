@@ -363,7 +363,7 @@ Guides, tutorials, and tutorial hubs are hosted in Learn: their pages set `parti
 
 Name a reference file `ref-<part>-<guides|tutorials>-<topic>.md`, where `<part>` is the sidebar it belongs in. Reference and delimiter files never publish a page, so renaming one changes no URL.
 
-Where a topic goes: search design, evaluation, and tuning in Develop; deployment and operations in Deploy; industry topics (`guide_group: industry`) and integration tutorials in Ecosystem. A topic can be listed in more than one sidebar.
+Where a topic goes: search design, evaluation, and tuning in Develop; deployment and operations in Deploy; industry topics (`guide_group: industry`) and integration tutorials in Ecosystem. A topic can be listed in more than one sidebar. In each sidebar, Guides and Tutorials come last, right before Support (Resources in Ecosystem), so they add to the part's own documentation instead of pushing it down.
 
 Guides are grouped by topic section and tutorials by category section. A section is a tutorial category when its `_index.md` sets `learning_kind: examples` on itself (its `cascade` tags the pages inside). A tutorial hub, a page that gives an overview of tutorials (for example `tutorials-lp-overview.md`), sets `learning_kind: tutorials-hub`. `themes/qdrant-2024/layouts/partials/documentation/learn/tutorial-sections.html` lists the categories for the Learn sidebar, the gallery's Category filter and card labels, breadcrumbs, Learn search, and `llms.txt`. Categories are the only grouping of tutorials, so a reader sees the same groups in every sidebar, in Learn, and in the gallery. `tutorial-hubs.html` lists the hubs for breadcrumbs, Learn search, and `llms.txt`; a hub is not added to the Learn sidebar or the gallery.
 

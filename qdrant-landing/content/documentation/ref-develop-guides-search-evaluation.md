@@ -4,7 +4,7 @@
 type: reference
 reference: /documentation/search-evaluation
 expand: true
-weight: 252
+weight: 352
 sitemapExclude: True
 build:
   publishResources: false
