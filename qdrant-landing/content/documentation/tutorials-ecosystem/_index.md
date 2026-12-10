@@ -12,7 +12,7 @@ learning_kind: tutorials-hub
 
 Tutorials that connect Qdrant to frameworks, data pipelines, and cloud platforms are in two collections:
 
-- [Essential Examples](/documentation/tutorials-build-essentials/): hands-on tutorials for agentic RAG, multimodal search, data ingestion, and automation integrations.
-- [Build Prototypes](/documentation/examples/): end-to-end code samples for RAG pipelines, hybrid search, multitenancy, recommendations, and multimodal search.
+- [Integration Examples](/documentation/tutorials-build-essentials/): hands-on tutorials for agentic RAG, multimodal search, data ingestion, and automation integrations.
+- [End-to-End Projects](/documentation/examples/): end-to-end code samples for RAG pipelines, hybrid search, multitenancy, recommendations, and multimodal search.
 
 To find a tutorial by category or stack, browse the [Tutorials & Examples gallery](/learn/examples/).

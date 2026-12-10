@@ -60,13 +60,13 @@ content:
         url: /documentation/tutorials-ecosystem/
         text: Read More
     - id: 2
-      title: Essential Examples
+      title: Integration Examples
       description: Build agentic RAG, multimodal search, data ingestion, and automation integrations step by step.
       link:
         url: /documentation/tutorials-build-essentials/
         text: Read More
     - id: 3
-      title: Build Prototypes
+      title: End-to-End Projects
       description: Run end-to-end code samples for RAG pipelines, hybrid search, multitenancy, and recommendations.
       link:
         url: /documentation/examples/
@@ -100,8 +100,8 @@ build:
 ## Tutorials
 
 - [Integration Tutorials](/documentation/tutorials-ecosystem/index.md): Overview of the tutorials that combine Qdrant with other tools in the AI ecosystem.
-- [Essential Examples](/documentation/tutorials-build-essentials/index.md) — Hands-on tutorials for agentic RAG, multimodal search, data ingestion, and automation integrations.
-- [Build Prototypes](/documentation/examples/index.md) — End-to-end code samples for RAG pipelines, hybrid search, multitenancy, recommendations, and multimodal search.
+- [Integration Examples](/documentation/tutorials-build-essentials/index.md): Hands-on tutorials for agentic RAG, multimodal search, data ingestion, and automation integrations.
+- [End-to-End Projects](/documentation/examples/index.md): End-to-end code samples for RAG pipelines, hybrid search, multitenancy, recommendations, and multimodal search.
 
 ## Resources
 

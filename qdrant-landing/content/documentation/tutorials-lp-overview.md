@@ -34,8 +34,8 @@ Browse the [Tutorials & Examples gallery](/learn/examples/) by category or stack
 
 ---
 
-### Develop & Implement
-*Core tools and APIs for building with Qdrant.*
+### Search Applications
+*Build search apps and APIs with the Qdrant SDKs.*
 
 {{% include "content/documentation/headless/content/tutorials/develop.md" %}}
 
@@ -108,8 +108,8 @@ Browse the [Tutorials & Examples gallery](/learn/examples/) by category or stack
 
 ---
 
-### Develop & Implement
-*Core tools and APIs for building with Qdrant.*
+### Search Applications
+*Build search apps and APIs with the Qdrant SDKs.*
 
 | Tutorial | Objective | Stack | Time | Level |
 | :--- | :--- | :--- | :--- | :--- |
