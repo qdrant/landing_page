@@ -20,9 +20,9 @@ tags:
 
 [**FastEmbed 0.10.0 is out!**](https://github.com/qdrant/fastembed/releases/tag/v0.10.0) This release brings many changes from 29 contributors. Let's look at the main features for this version:
 
-**Apple GPU Support:** Embeddings run 3 to 7 times faster than on the CPU, with one extra argument.
+**Apple GPU Support:** Pass one extra argument and embeddings run 3 to 7 times faster than on the CPU.
 
-**Faster Batching:** Texts are batched by length, so short ones stop padding out to the longest. On an NVIDIA L4, bge-small embeds 2,203 FiQA documents per second, up from 648 in 0.9.1.
+**Faster Batching:** Texts are batched by length, so short ones no longer pad out to the longest. Mixed-length text now embeds about 3.5 times faster than before, on both CPU and GPU.
 
 **Less Memory:** A long-text job that used to hold 7.6 GB of memory now holds 865 MB.
 
@@ -46,7 +46,7 @@ embeddings = list(model.embed(documents))
 
 On an M2 Air, text embedding models ran 3 to 7 times faster than on the CPU, with the same vectors. Bigger models gain the most, with bge-large-en-v1.5 at 6.6 times. Rerankers, the miniCOIL sparse model, and image models like CLIP run on the GPU too.
 
-With bge-small-en-v1.5, FastEmbed embedded 82.8 documents per second on the GPU, against 79.5 for Sentence Transformers with PyTorch, from an install that's 5.8 times smaller.
+With bge-small-en-v1.5 on the GPU, FastEmbed embedded 82.8 documents per second, against 79.5 for Sentence Transformers with PyTorch. Its install is 5.8 times smaller.
 
 The first load compiles the model and caches it. That takes from about 20 seconds for a small model to 8 minutes for a large one, and later loads take under a second.
 
@@ -54,9 +54,11 @@ The first load compiles the model and caches it. That takes from about 20 second
 
 ![Section 2](/blog/fastembed-0.10.x/section-2.png)
 
-A batch is padded to its longest text. Put one long document in a batch of short queries, and the model spends most of its time on padding. FastEmbed now sorts texts by length before it batches them, and gives you the results back in your original order. That's where the L4 numbers come from, and it helps on the CPU too. On an 8-core Xeon, 1,000 texts of mixed lengths took 74 seconds to embed with bge-small before this release, and 21 seconds now.
+A batch is padded to its longest text, so one long document in a batch of short texts turns most of the work into padding. FastEmbed now sorts texts by length before batching and returns the results in your original order. On an NVIDIA L4, bge-small embeds 2,203 FiQA documents per second, up from 648 in 0.9.1. On an 8-core Xeon, 1,000 mixed-length texts took 74 seconds to embed with bge-small before this release, and 21 seconds now. Rerankers sort their pairs too: reranking 1,000 documents with ms-marco-MiniLM-L-6-v2 went from 27 seconds to 5.
 
-onnxruntime used to keep the memory of the biggest batch it had seen until the process exited. FastEmbed now has it give that memory back after each run, which is how the 7.6 GB job with jina-embeddings-v2-base-en got down to 865 MB.
+Most image models are 2 to 3 times faster on phone-sized photos, because FastEmbed now shrinks them while decoding. CLIP's peak memory also dropped by half.
+
+onnxruntime used to hold on to the memory of its biggest batch until the process exited. FastEmbed now makes it release that memory after each run, which is how the 7.6 GB jina-embeddings-v2-base-en job got down to 865 MB.
 
 FastEmbed also picks a thread count that fits the machine: one thread per physical core, within Docker's CPU limits. In a container limited to 4 CPUs, `parallel=0` no longer starts a worker for every CPU on the host.
 
@@ -66,7 +68,7 @@ FastEmbed also picks a thread count that fits the machine: one thread per physic
 
 **mixedbread-ai/mxbai-edge-colbert-v0-17m:** A 68 MB ColBERT model that reads up to 8,000 tokens.
 
-**papr-ai/papr-embed-code-1-0.6b:** Papr's code embedding model, with a 1.12 GB int8 version alongside the full one. We tested it on code it never saw in [Does a Code-Tuned Embedding Model Pay Off?](/blog/papr-embed-code/)
+**papr-ai/papr-embed-code-1-0.6b:** Papr's code embedding model, with a 1.12 GB int8 version alongside the full one. In [Does a Code-Tuned Embedding Model Pay Off?](/blog/papr-embed-code/), we tested it on code it never saw.
 
 For everything else in this release, see the [release notes](https://github.com/qdrant/fastembed/releases/tag/v0.10.0). Thanks to everyone who contributed to it.
 
