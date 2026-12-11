@@ -1,8 +1,9 @@
 {{ $pages := partialCached "documentation/examples/pages.html" . }}
-{{ $goals := slice }}
+{{/* Categories are the tutorial category sections, the same groups the Learn
+     sidebar and the Develop, Deploy, and Ecosystem sidebars list. */}}
+{{ $categories := partialCached "documentation/learn/tutorial-sections.html" "tutorial-sections" }}
 {{ $stacks := slice }}
 {{ range $pages }}
-  {{ $goals = $goals | append .Params.goal }}
   {{ $stacks = $stacks | append .Params.stack }}
 {{ end }}
 {{/* Keep recurring stacks visible; group the long tail under Other. */}}
@@ -15,17 +16,17 @@
 {{ end }}
 <section class="example-library" id="example-library" aria-labelledby="examples-title">
   <h2 id="examples-title">Browse Tutorials &amp; Examples</h2>
-  <p>Choose the result you want, then filter the collection by your stack.</p>
+  <p>Filter the collection by category and stack, or search it. For Qdrant Cloud tasks, see <a href="/documentation/tutorials-and-examples/">Cloud Tutorials &amp; Examples</a>.</p>
   <form class="example-library__filters" role="search" aria-label="Find a Tutorial or Example" hidden>
     <div>
       <label for="example-query">Search This Collection</label>
       <input id="example-query" name="q" type="search" placeholder="Try recall, PDF, or filters" autocomplete="off">
     </div>
     <div>
-      <label for="example-goal">Goal</label>
-      <select id="example-goal" name="goal">
-        <option value="">All Goals</option>
-        {{ range sort (uniq $goals) }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+      <label for="example-category">Category</label>
+      <select id="example-category" name="category">
+        <option value="">All Categories</option>
+        {{ range $categories }}<option value="{{ path.Base .RelPermalink }}">{{ .Params.nav_title | default .Title }}</option>{{ end }}
       </select>
     </div>
     <div>
@@ -45,9 +46,19 @@
       {{ $page := . }}
       {{ $title := .Title }}
       {{ $description := .Params.short_description | default .Description }}
-      <div class="col-12 col-lg-6" data-example data-goal="{{ .Params.goal }}" data-stack="{{ delimit .Params.stack "|" }}" data-search="{{ printf "%s %s %s %s %s" $title $description .Params.goal (delimit .Params.stack " ") (delimit (.Params.keywords | default slice) " ") | lower }}">
+      {{/* A tutorial in no category (outside the tutorial folders, with no
+           reference file in a category) is listed under All Categories only,
+           without a label. */}}
+      {{ $category := partial "documentation/learn/tutorial-category.html" . }}
+      {{ $categoryName := "" }}
+      {{ $categoryKey := "" }}
+      {{ with $category }}
+        {{ $categoryName = .Params.nav_title | default .Title }}
+        {{ $categoryKey = path.Base .RelPermalink }}
+      {{ end }}
+      <div class="col-12 col-lg-6" data-example data-category="{{ $categoryKey }}" data-stack="{{ delimit .Params.stack "|" }}" data-search="{{ printf "%s %s %s %s %s %s" $title $description $categoryName (.Params.goal | default "") (delimit .Params.stack " ") (delimit (.Params.keywords | default slice) " ") | lower }}">
         <article class="docs-card example-library__card">
-          <span class="docs-card__tag">{{ .Params.goal }}</span>
+          {{ with $category }}<a class="docs-card__tag" href="{{ .RelPermalink }}">{{ $categoryName }}</a>{{ end }}
           <h3 class="docs-card__title"><a href="{{ $page.RelPermalink }}">{{ $title }}</a></h3>
           <p class="docs-card__description">{{ $description }}</p>
           <p class="example-library__stack">{{ delimit .Params.stack " · " }}</p>

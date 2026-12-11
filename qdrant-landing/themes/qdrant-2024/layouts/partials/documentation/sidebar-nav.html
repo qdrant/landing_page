@@ -1,0 +1,87 @@
+{{/* The sidebar of one part of the documentation (develop, deploy, ecosystem)
+     as seen from `context`. A Learn page also renders it into a <template> for
+     the part the reader came from; see documentation/learn/context.html. */}}
+{{ $partition := .partition }}
+{{ $currentNode := .context }}
+      {{ $pathSegments := split (trim $currentNode.RelPermalink "/") "/" }}
+      {{ $numLevels := len $pathSegments }}
+
+      {{ $subject := $currentNode }}
+
+      {{ if eq $numLevels 1 }}
+        {{ $subject = $currentNode }}
+        <!-- top-level, `/documentation` -->
+      {{ else if eq $numLevels 2 }}
+        {{ $subject = $currentNode.Parent }}
+        <!-- not top-level, `/documentation/essentials` -->
+      {{ else if eq $numLevels 3 }}
+        {{ $subject = $currentNode.Parent.Parent }}
+        <!-- not top-level, `/documentation/essentials/day-0` -->
+      {{ else if eq $numLevels 4 }}
+        {{ $subject = $currentNode.Parent.Parent.Parent }}
+        <!-- not top-level, `/documentation/essentials/day-0/introduction` -->
+      {{ else }}
+        {{ $subject = $currentNode.Parent.Parent.Parent }}
+        <!-- not top-level, `/documentation/essentials/day-0/introduction/overview` -->
+      {{ end }}
+
+
+      <nav class="docs-menu__links">
+        {{ range $subject.Pages }}
+          {{ if and (eq .Params.partition $partition) (not .Params.hideInSidebar) }}
+            {{ if (eq .Params.type "delimiter") }}
+              <h3 class="docs-menu__links-title">{{ .Title }}</h3>
+            {{ else if and (eq .Params.type "reference") .Params.expand ((site.GetPage .Params.reference).IsSection) }}
+              {{ partial "documentation/sidebar-section.html" (dict "section" (site.GetPage .Params.reference) "current" $currentNode "label" .Params.nav_title "partition" $partition) }}
+            {{ else if eq .Params.type "reference" }}
+              {{ $page := site.GetPage .Params.reference }}
+              {{ $pageLink := $page.Permalink }}
+              {{ if $page.Params.is_empty }}
+                {{ $pageLink = (index $page.RegularPages 0).Permalink }}
+              {{ end }}
+
+              <div
+                class="docs-menu__links-group {{ if eq $page.File.UniqueID $currentNode.File.UniqueID }}active{{ end }}
+  {{- if (eq $page.Params.type "external-link") }}external-link{{ end -}} "
+              >
+                <div class="docs-menu__links-group-heading">
+                  <a
+                    href="{{ if (eq $page.Params.type "external-link") }}
+                      {{ $page.Params.external_url }}
+                    {{ else }}
+                      {{ $pageLink }}
+                    {{ end }}"
+                    {{ if (eq $page.Params.type "external-link") }}target="_blank"{{ end }}
+                  >
+                    {{ .Params.nav_title | default $page.Params.nav_title | default $page.Title }}
+                  </a>
+                </div>
+              </div>
+            {{ else }}
+              {{ if and (.IsPage) (not .Params.hideInSidebar) }}
+                <div
+                  class="docs-menu__links-group {{ if eq .File.UniqueID $currentNode.File.UniqueID }}active{{ end }}
+  {{- if (eq .Params.type "external-link") }}external-link{{ end -}} "
+                >
+                  <div class="docs-menu__links-group-heading">
+                    <a
+                      href="{{ if (eq .Params.type "external-link") }}
+                        {{ .Params.external_url }}
+                      {{ else }}
+                        {{ .Permalink }}
+                      {{ end }}"
+                      {{ if (eq .Params.type "external-link") }}target="_blank"{{ end }}
+                    >
+                      {{ .Params.nav_title | default .Title }}
+                    </a>
+                  </div>
+                </div>
+              {{ end }}
+
+              {{ if and (.IsSection) (not .Params.hideInSidebar) }}
+                {{ partial "documentation/sidebar-section.html" (dict "section" . "current" $currentNode "partition" $partition) }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      </nav>

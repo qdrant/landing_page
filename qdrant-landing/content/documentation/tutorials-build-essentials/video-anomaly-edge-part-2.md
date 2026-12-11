@@ -5,7 +5,7 @@ nav_parent: video-anomaly-edge-part-1
 short_description: "Build the edge-to-cloud pipeline for video anomaly detection using Qdrant Edge shards, snapshot sync, and offline-capable kNN search."
 description: "Part 2 tutorial: implement the edge-to-cloud pipeline for video anomaly detection with Qdrant Edge shards, snapshot sync, and offline-ready vector search."
 weight: 45
-partition: ecosystem
+partition: learn
 aliases:
   - /articles/video-anomaly-edge-part-2/
 goal: Multimodal Search

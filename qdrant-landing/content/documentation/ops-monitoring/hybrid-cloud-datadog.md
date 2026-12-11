@@ -8,6 +8,7 @@ stack:
   - Datadog
   - Kubernetes
 learning_kind: examples
+partition: learn
 ---
 
 # Monitoring Hybrid/Private Cloud with Datadog

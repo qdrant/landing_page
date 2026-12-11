@@ -22,6 +22,7 @@
     {{- partial "common/validate-content.html" . -}}
     <main>
       {{ partial "documentation/header" . }}
+      {{ partial "documentation/learn/context.html" . }}
       <div class="im">
         {{ with .Params.immersive_nav }}
           <nav class="im-nav" aria-label="On this page">

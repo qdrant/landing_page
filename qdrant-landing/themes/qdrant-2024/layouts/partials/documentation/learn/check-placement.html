@@ -1,0 +1,33 @@
+{{- /* Build-time checks that keep learning content placed by the rule in the
+       README ("Learning Content: Hosted in Learn, Listed Everywhere"). Run once
+       per build from learn-menu.html; renders nothing. */ -}}
+{{- $learn := "learn" -}}
+{{- /* Every guide, tutorial, and hub is hosted in Learn. */ -}}
+{{- range where site.RegularPages "Params.learning_kind" "in" (slice "guides" "examples" "tutorials-hub") -}}
+  {{- if ne (partial "common/get-partition.html" (dict "page" .)) $learn -}}
+    {{- errorf "Learning content must be hosted in Learn: set `partition: learn` on %s or its section" .Path -}}
+  {{- end -}}
+{{- end -}}
+{{- $topics := (where (site.GetPage "/documentation").Sections "Params.learning_kind" "guides") | append (partialCached "documentation/learn/tutorial-sections.html" "tutorial-sections") | append (partialCached "documentation/learn/tutorial-hubs.html" "tutorial-hubs") -}}
+{{- range $topics -}}
+  {{- if ne (partial "common/get-partition.html" (dict "page" .)) $learn -}}
+    {{- errorf "Learning content must be hosted in Learn: set `partition: learn` on %s" .Path -}}
+  {{- end -}}
+{{- end -}}
+{{- /* Every guide topic and tutorial category is listed in a Develop, Deploy, or
+       Ecosystem sidebar by an expanded reference. */ -}}
+{{- $listed := slice -}}
+{{- /* Same conditions as sidebar-nav.html: a visible, expanded reference in a
+       Develop, Deploy, or Ecosystem sidebar whose target is a section. */ -}}
+{{- range where (where (site.GetPage "/documentation").Pages "Params.type" "reference") "Params.expand" true -}}
+  {{- if and (in (slice "develop" "deploy" "ecosystem") .Params.partition) (not .Params.hideInSidebar) -}}
+    {{- with site.GetPage .Params.reference -}}
+      {{- if .IsSection -}}{{- $listed = $listed | append .RelPermalink -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range (where (site.GetPage "/documentation").Sections "Params.learning_kind" "guides") | append (partialCached "documentation/learn/tutorial-sections.html" "tutorial-sections") -}}
+  {{- if not (in $listed .RelPermalink) -}}
+    {{- errorf "%s is not listed in any docs sidebar: add a `type: reference` file with `expand: true` in Develop, Deploy, or Ecosystem" .Path -}}
+  {{- end -}}
+{{- end -}}

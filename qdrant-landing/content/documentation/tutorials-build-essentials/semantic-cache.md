@@ -4,7 +4,7 @@ nav_title: "Semantic Caching"
 short_description: "Put a semantic cache in front of your RAG pipeline with Qdrant and calibrate the similarity threshold that decides when it answers."
 description: "Tutorial: build a semantic cache for RAG with Qdrant Cloud Inference and OpenRouter, calibrate its similarity threshold, and keep cached answers fresh."
 weight: 25
-partition: ecosystem
+partition: learn
 date: 2026-10-09T00:00:00-08:00
 author: Evgeniya Sukhodolskaya
 aliases:

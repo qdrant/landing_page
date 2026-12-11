@@ -128,6 +128,10 @@ it appears in `index.md` and renders nothing in HTML. See the root `README.md`.
 
 - **`weight` in front matter orders the docs sidebar.** Adding a page without
   one puts it in an unpredictable position.
+- **Guides and tutorials are hosted in Learn and listed elsewhere with
+  reference files.** To change where a learning page appears, add or edit a
+  `type: reference` entry instead of moving the file. See the root
+  `README.md`, "Learning Content: Hosted in Learn, Listed Everywhere".
 - **Moving or renaming a page needs `aliases`** in the destination's front
   matter. Old URLs are linked from blog posts, from articles, and from the
   pointers prepended to every documentation `index.md`.

@@ -1,13 +1,14 @@
 ---
-title: Build Prototypes
+title: End-to-End Projects
 short_description: "End-to-end Qdrant tutorials and notebooks covering RAG, hybrid search, multitenancy, recommendations, and multimodal semantic search."
 description: "Hands-on Qdrant code samples and notebooks for RAG, hybrid search, multitenancy, recommendations, and multimodal search across the AI ecosystem."
 weight: 1300
-partition: ecosystem
+partition: learn
+learning_kind: examples
 cascade:
   learning_kind: examples
 ---
-# Build Prototypes
+# End-to-End Projects
 
 ## End-to-End Code Samples
 

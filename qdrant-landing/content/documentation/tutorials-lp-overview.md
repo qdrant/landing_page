@@ -1,16 +1,17 @@
 ---
-title: Overview
+title: Tutorials Overview
+nav_title: Overview
 short_description: "Browse Qdrant tutorials covering basics, search engineering, retrieval quality, operations, migrations, and integrations."
 description: "Tutorial hub for Qdrant — basics, search engineering, retrieval quality, operations and scale, migrations, and ecosystem integrations all in one place."
 weight: 405
 is_empty: false
-aliases:
-  - how-to
-  - tutorials
-partition: develop
+partition: learn
+learning_kind: tutorials-hub
 ---
 
 # Qdrant Tutorial Repository
+
+Browse the [Tutorials & Examples gallery](/learn/examples/) by category or stack.
 
 ### Basic Tutorials
 *Get up and running with Qdrant in minutes.*
@@ -33,8 +34,8 @@ partition: develop
 
 ---
 
-### Develop & Implement
-*Core tools and APIs for building with Qdrant.*
+### Search Applications {#develop--implement}
+*Build search apps and APIs with the Qdrant SDKs.*
 
 {{% include "content/documentation/headless/content/tutorials/develop.md" %}}
 
@@ -107,8 +108,8 @@ partition: develop
 
 ---
 
-### Develop & Implement
-*Core tools and APIs for building with Qdrant.*
+### Search Applications
+*Build search apps and APIs with the Qdrant SDKs.*
 
 | Tutorial | Objective | Stack | Time | Level |
 | :--- | :--- | :--- | :--- | :--- |

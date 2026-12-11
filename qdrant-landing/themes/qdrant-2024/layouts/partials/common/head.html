@@ -36,6 +36,12 @@
     {{ range where (site.GetPage "/documentation").Sections "Params.learning_kind" "guides" }}
       {{ $sections = $sections | append (strings.TrimPrefix "/" (strings.TrimSuffix "/" .RelPermalink)) }}
     {{ end }}
+    {{ range partialCached "documentation/learn/tutorial-sections.html" "tutorial-sections" }}
+      {{ $sections = $sections | append (strings.TrimPrefix "/" (strings.TrimSuffix "/" .RelPermalink)) }}
+    {{ end }}
+    {{ range partialCached "documentation/learn/tutorial-hubs.html" "tutorial-hubs" }}
+      {{ $sections = $sections | append (strings.TrimPrefix "/" (strings.TrimSuffix "/" .RelPermalink)) }}
+    {{ end }}
     {{ range partialCached "documentation/examples/pages.html" . }}
       {{ $sections = $sections | append (strings.TrimPrefix "/" (strings.TrimSuffix "/" .RelPermalink)) }}
     {{ end }}

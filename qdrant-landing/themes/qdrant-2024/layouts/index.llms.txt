@@ -20,20 +20,25 @@
 **How to navigate.** Each section lists the main pages of one part of the site, each with a one-line summary. When the page you need is not listed, open that part's full index, the last link in each section: it lists every page in the part, nested in sidebar order. The link says what to open it for. To load every page at once instead, fetch {{ absURL "llms-full.txt" }}: this brief followed by every part's full index in one file. For step-by-step guidance on a task instead of a page, search the skills at https://skills.qdrant.tech/search?query=your+query+here.
 {{ $docs := site.GetPage "/documentation" -}}
 {{- range slice
-  (dict "name" "Develop" "key" "develop" "landing" "/documentation" "hint" "a specific data, indexing, or search feature, the Inference API, Qdrant Edge, FastEmbed, or a tutorial")
+  (dict "name" "Develop" "key" "develop" "landing" "/documentation" "hint" "a specific data, indexing, or search feature, the Inference API, Qdrant Edge, or FastEmbed")
   (dict "name" "Deploy" "key" "deploy" "landing" "/documentation/deploy-tab" "hint" "self-hosted configuration, scaling, optimization, and monitoring, or a specific Managed, Hybrid, or Private Cloud task such as authentication, backups, or Terraform")
-  (dict "name" "Ecosystem" "key" "ecosystem" "landing" "/documentation/ecosystem-tab" "hint" "a specific migration source, an integration with a framework, embedding provider, platform, or data tool, or an example application") }}
+  (dict "name" "Ecosystem" "key" "ecosystem" "landing" "/documentation/ecosystem-tab" "hint" "a specific migration source, or an integration with a framework, embedding provider, platform, or data tool") }}
 {{- $top := "" -}}
 {{- $full := "" -}}
+{{- $part := .key -}}
 {{- range where (where $docs.Pages.ByWeight "Params.partition" .key) "Params.hideInSidebar" "!=" true -}}
   {{- if eq .Params.type "delimiter" -}}
     {{- $top = printf "%s\n### %s\n" $top .Title -}}
     {{- $full = printf "%s\n## %s\n\n" $full .Title -}}
   {{- else -}}
     {{- $p := . -}}
-    {{- if eq .Params.type "reference" }}{{ $p = site.GetPage .Params.reference }}{{ end -}}
+    {{- /* A reference lists a page that has its own home elsewhere, such as a
+           Learn guide topic. Keep it flat so its children are listed once, in
+           their home part. Unrendered targets such as the FAQ still expand. */ -}}
+    {{- $isRef := eq .Params.type "reference" -}}
+    {{- if $isRef }}{{ $p = site.GetPage .Params.reference }}{{ end -}}
     {{- $top = printf "%s%s" $top (partial "llms-tree" (dict "page" $p "indent" "" "flat" true)) -}}
-    {{- $full = printf "%s%s" $full (partial "llms-tree" (dict "page" $p "indent" "")) -}}
+    {{- $full = printf "%s%s" $full (partial "llms-tree" (dict "page" $p "indent" "" "flat" $isRef "part" $part)) -}}
   {{- end -}}
 {{- end }}
 ## {{ .name }}
@@ -47,12 +52,15 @@
 
 {{ $learnTop := partial "llms-entry" (site.GetPage "/documentation/guides-tab") -}}
 {{- $learnFull := "" -}}
-{{- range (slice (site.GetPage "/learn")) | append (where $docs.Sections.ByWeight "Params.learning_kind" "guides") | append (slice (site.GetPage "/course")) -}}
-  {{- $learnTop = printf "%s%s" $learnTop (partial "llms-tree" (dict "page" . "indent" "" "flat" true)) -}}
-  {{- $learnFull = printf "%s\n## %s\n\n%s" $learnFull .Title (partial "llms-tree" (dict "page" . "indent" "")) -}}
+{{- /* Guides and tutorials are hosted in Learn, so their pages are listed here
+       once; the other parts list their hubs only. */ -}}
+{{- $learnParts := (slice (site.GetPage "/learn")) | append (where $docs.Sections.ByWeight "Params.learning_kind" "guides") | append (partialCached "documentation/learn/tutorial-hubs.html" "tutorial-hubs") | append (partialCached "documentation/learn/tutorial-sections.html" "tutorial-sections") | append (slice (site.GetPage "/course")) -}}
+{{- range $learnParts -}}
+  {{- $learnTop = printf "%s%s" $learnTop (partial "llms-tree" (dict "page" . "indent" "" "flat" true "part" "learn")) -}}
+  {{- $learnFull = printf "%s\n## %s\n\n%s" $learnFull .Title (partial "llms-tree" (dict "page" . "indent" "" "part" "learn")) -}}
 {{- end -}}
 {{ $learnTop }}
-{{ partial "llms-index-link" (dict "part" (dict "name" "Learn" "key" "learn" "hint" "a guide on evaluating, tuning, or running search in production, or a Qdrant Academy lesson") "body" $learnFull) }}
+{{ partial "llms-index-link" (dict "part" (dict "name" "Learn" "key" "learn" "hint" "a guide on evaluating, tuning, or running search in production, a step-by-step tutorial, or a Qdrant Academy lesson") "body" $learnFull) }}
 {{- $everything = printf "%s\n## Learn\n\n%s%s" $everything (partial "llms-entry" (site.GetPage "/documentation/guides-tab")) (replaceRE `(?m)^## ` "### " $learnFull) -}}
 ## Articles
 
@@ -90,6 +98,16 @@
 */ -}}
 {{- define "_partials/llms-tree" -}}
 {{- $p := .page -}}
+{{- $part := .part | default "" -}}
+{{- /* In Learn, a `type: reference` stub inside a tutorial category stands for
+       a Learn-hosted tutorial that lives in another folder: list that page. */ -}}
+{{- if and (eq $part "learn") (eq $p.Params.type "reference") -}}
+  {{- with site.GetPage $p.Params.reference -}}
+    {{- if eq (partial "common/get-partition.html" (dict "page" .)) "learn" -}}
+      {{- $p = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{- $listed := and $p (not $p.Params.sitemapExclude) (not $p.Sitemap.Disable) -}}
 {{- $rendered := $listed -}}
 {{- with and $listed $p.Params.build -}}
@@ -106,7 +124,12 @@
 {{- end -}}
 {{- if and $listed (or (not .flat) (not $rendered)) -}}
 {{- $flat := .flat -}}
-{{- range $p.Pages.ByWeight }}{{ partial "llms-tree" (dict "page" . "indent" $indent "flat" $flat) }}{{ end -}}
+{{- range $p.Pages.ByWeight -}}
+  {{- /* Other parts skip Learn-hosted pages that sit in their folders. */ -}}
+  {{- if not (and (in (slice "develop" "deploy" "ecosystem") $part) .IsPage (eq (partial "common/get-partition.html" (dict "page" .)) "learn")) -}}
+    {{- partial "llms-tree" (dict "page" . "indent" $indent "flat" $flat "part" $part) -}}
+  {{- end -}}
+{{- end -}}
 {{- end -}}
 {{- end -}}
 

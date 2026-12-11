@@ -32,6 +32,8 @@ Qdrant always stores vectors in a [memory-mapped file](https://en.wikipedia.org/
 
 - **`cold`** - Qdrant doesn't pre-load the file into RAM. The first request may be slower, since Qdrant reads from disk, but the operating system caches pages as they're accessed.
 
+To choose tiers that fit your RAM and disk budget as a collection grows, see [Memory Tiers in Qdrant: What to Use and When](/documentation/operate-and-maintain/memory-tiers/).
+
 ### Configuring Memmap storage
 
 There are two ways to move vectors to the `cold` tier:

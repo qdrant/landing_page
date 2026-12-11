@@ -1,0 +1,4 @@
+{{- /* The tutorial category sections, in sidebar order. A section is a category
+       when its own front matter sets `learning_kind: examples` (its cascade tags
+       the tutorials inside it). Guide topics work the same way with `guides`. */ -}}
+{{- return (where (site.GetPage "/documentation").Sections.ByWeight "Params.learning_kind" "examples") -}}

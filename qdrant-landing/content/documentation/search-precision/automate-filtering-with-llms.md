@@ -12,6 +12,7 @@ stack:
   - Python
   - FastEmbed
   - Anthropic
+partition: learn
 ---
 
 # LLM-Powered Filter Automation with Qdrant

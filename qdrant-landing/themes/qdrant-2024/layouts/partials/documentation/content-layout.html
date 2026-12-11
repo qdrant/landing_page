@@ -5,6 +5,7 @@
       {{ $partition := partial "common/get-partition.html" (dict "page" .) }}
 
       {{ partial "documentation/sidebar-menu" (dict "context" . "partition" $partition) }}
+      {{ partial "documentation/learn/context.html" . }}
 
 
       <div class="documentation__content">
