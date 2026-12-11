@@ -150,11 +150,10 @@ A Gaussian decay turns the distance from `GeoDistance` into a bonus between one 
     id="evaluate"
     eyebrow="Step 5"
     title="Evaluate the Result Quality"
-    intro="Score the top five against the WANDS labels, and check that the prefetch leaves enough candidates."
     compact=true
 >}}
 
-We use NDCG@5, which rewards relevant products near the top and reaches 1.0 when no better five eligible products exist under the labels. All our rankings score 1.0 because every top-five product is Exact, and the labels say nothing about pickup convenience, so tune on development queries and confirm on held-out ones. Also check candidate coverage, since a formula rescores only prefetched points. The notebook has the full code for both checks.
+To evaluate the quality of the returned results we score the top five recommendations against the WANDS labels. We use NDCG@5, which rewards relevant products near the top and reaches 1.0 when no better five eligible products exist under the labels. All our rankings score 1.0 because every top-five product is Exact, and the labels say nothing about pickup convenience, so tune on development queries and confirm on held-out ones. Also check candidate coverage, since a formula rescores only prefetched points.
 
 {{< im kind="end-section" >}}
 
