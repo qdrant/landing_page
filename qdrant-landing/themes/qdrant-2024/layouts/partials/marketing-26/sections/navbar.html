@@ -27,6 +27,9 @@
                       latest release (the kit's "Full with featured card")
     openMenu  string  optional, a menu's label: that menu is open from the start, for previews (the kit's
                       "Developers menu"); it closes as any other once the reader moves away
+    paid      bool    optional: the paid header (the kit's lp and RAG guide pages, PMM, 2026-12-10): no menus and no
+                      Contact Us, only the logo, Log in, and the page's one ask (start)
+    start     map     optional { label, href }: the main button in place of the site's Start Free
     id        string  optional, the prefix of the panels' and the phone menu's ids ("navbar" by default), for a
                       second navbar on the same page (the catalog)
 */ -}}
@@ -34,6 +37,9 @@
 {{- with .variant }}{{ if ne . "full" }}{{ errorf "marketing-26/navbar: variant %q: the kit dropped the minimal navbar (2026-12-01); there is one bar" . }}{{ end }}{{ end -}}
 {{- $data := (index hugo.Data "marketing-26").site.navbar -}}
 {{- $menus := where $data.menus "hidden" "!=" true -}}
+{{- $contact := $data.contact -}}
+{{- if .paid }}{{ $menus = slice }}{{ $contact = false }}{{ end -}}
+{{- $start := .start | default $data.start -}}
 {{- $prefix := .id | default "navbar" -}}
 {{- $sheetId := printf "%s-sheet" $prefix -}}
 {{- $featured := .featured -}}
@@ -78,10 +84,10 @@
       {{- with $data.login }}
         {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "ghost" "size" "sm" "class" "navbar__action" "attrs" (dict "data-show-from" "sm" "data-metric-loc" "nav")) }}
       {{- end }}
-      {{- with $data.contact }}
+      {{- with $contact }}
         {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary" "size" "sm" "class" "navbar__action" "decided" true "attrs" (dict "data-show-from" "md" "data-metric-loc" "nav")) }}
       {{- end }}
-      {{- with $data.start }}
+      {{- with $start }}
         {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "size" "sm" "class" "navbar__action" "attrs" (dict "data-metric-loc" "nav")) }}
       {{- end }}
       {{- /* The kit's MenuIcon at 20px in the icon-sm button (navbar.css sizes it). */}}
@@ -170,9 +176,9 @@
       </ul>
     </nav>
     {{- /* Pinned to the bottom over a hairline: the two side by side, or one across when there's only one. */}}
-    {{- if or $data.contact $data.login }}
+    {{- if or $contact $data.login }}
     <div class="navbar__sheet-actions">
-      {{- with $data.contact }}
+      {{- with $contact }}
         {{- partial "marketing-26/components/button.html" (dict "label" .label "href" .href "size" "lg" "class" "navbar__sheet-action" "attrs" (dict "data-metric-loc" "mobile_nav")) }}
       {{- end }}
       {{- with $data.login }}

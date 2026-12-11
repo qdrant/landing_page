@@ -40,6 +40,20 @@ import { EdgeVisualSearch } from 'qdrant-brand-kit/web/visuals/diagrams/edge-vis
 import { ServerlessTenants } from 'qdrant-brand-kit/web/visuals/diagrams/serverless-tenants.tsx';
 // Not a diagram file, but drawn the same way: the Home hero's planet (web/visuals/vector-planet.tsx).
 import { VectorPlanet } from 'qdrant-brand-kit/web/visuals/vector-planet.tsx';
+// The kit's styled diagrams (web/visuals/diagrams/styled/), in the diagram system's default style, Plated, and the
+// indigo family, as the paid landing pages show them (web/visuals/lp.tsx, PMM, 2026-12-10). Each returns a
+// StyledCanvas, which this script calls to reach the scene inside it.
+import { defaultStyle } from '@qdrant/diagrams/kit';
+import { StyledCanvas } from 'qdrant-brand-kit/web/visuals/diagrams/styled/canvas.tsx';
+import StyledRag from 'qdrant-brand-kit/web/visuals/diagrams/styled/rag.tsx';
+import StyledAgentMemory from 'qdrant-brand-kit/web/visuals/diagrams/styled/agent-memory.tsx';
+import StyledHybrid from 'qdrant-brand-kit/web/visuals/diagrams/styled/hybrid.tsx';
+import StyledProjector from 'qdrant-brand-kit/web/visuals/diagrams/styled/projector.tsx';
+import StyledBenchmark from 'qdrant-brand-kit/web/visuals/diagrams/styled/benchmark.tsx';
+import StyledFilteredRoute from 'qdrant-brand-kit/web/visuals/diagrams/styled/filtered-route.tsx';
+import StyledFulltext from 'qdrant-brand-kit/web/visuals/diagrams/styled/fulltext.tsx';
+import StyledRustClient from 'qdrant-brand-kit/web/visuals/diagrams/styled/rust-client.tsx';
+import StyledDeployTargets from 'qdrant-brand-kit/web/visuals/diagrams/styled/deploy-targets.tsx';
 
 // The names the partial accepts: the kit file's name (web/visuals/diagrams/<name>.tsx).
 const components = {
@@ -71,6 +85,20 @@ const components = {
   'serverless-tenants': ServerlessTenants,
   'vector-planet': VectorPlanet,
 };
+const styled = {
+  'styled/rag': StyledRag,
+  'styled/agent-memory': StyledAgentMemory,
+  'styled/hybrid': StyledHybrid,
+  'styled/projector': StyledProjector,
+  'styled/benchmark': StyledBenchmark,
+  'styled/filtered-route': StyledFilteredRoute,
+  'styled/fulltext': StyledFulltext,
+  'styled/rust-client': StyledRustClient,
+  'styled/deploy-targets': StyledDeployTargets,
+};
+for (const [name, Styled] of Object.entries(styled)) {
+  components[name] = () => Styled({ style: defaultStyle, tone: 'indigo' });
+}
 
 // Finds the first element in a component's output that carries a scene.
 function findScene(node) {
@@ -82,6 +110,8 @@ function findScene(node) {
     }
     return null;
   }
+  // A styled diagram's StyledCanvas holds its drawing, not the scene: call it for the scene it builds around it.
+  if (node.type === StyledCanvas) return findScene(StyledCanvas(node.props));
   if (node.props?.scene) return node.props.scene;
   return findScene(node.props?.children);
 }

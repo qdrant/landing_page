@@ -74,7 +74,7 @@
           {{- else if ne $marker "none" }}
           <span class="feature-grid__number" data-size="row">{{ printf "%02d" (add $i 1) }}</span>
           {{- end }}
-          {{ printf `<%s class="heading-card">%s</%s>` $h $title $h | safeHTML }}
+          {{ with $title }}{{ printf `<%s class="heading-card">%s</%s>` $h . $h | safeHTML }}{{ end }}
         </div>
         <div class="feature-grid__index-body">
           {{- with $item.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
@@ -129,7 +129,7 @@
         <div class="feature-grid__centered">
           <div class="feature-grid__centered-head">
             {{ $markerHTML }}{{ with $tag }}{{ . }}{{ end }}
-            {{ printf `<%s class="heading-card">%s</%s>` $h $title $h | safeHTML }}
+            {{ with $title }}{{ printf `<%s class="heading-card">%s</%s>` $h . $h | safeHTML }}{{ end }}
             {{- with $item.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
           </div>
           <div class="feature-grid__around">
@@ -149,7 +149,7 @@
             {{ $markerHTML }}
             <div class="feature-grid__text">
               {{- with $tag }}<span class="feature-grid__tag">{{ . }}</span>{{ end }}
-              {{ printf `<%s class="heading-card">%s</%s>` $h $title $h | safeHTML }}
+              {{ with $title }}{{ printf `<%s class="heading-card">%s</%s>` $h . $h | safeHTML }}{{ end }}
               {{- with $item.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
             </div>
             {{ partial "marketing-26/components/feature-points.html" (dict "points" $item.points) }}
@@ -164,7 +164,7 @@
         {{ $markerHTML }}
         <div class="feature-grid__text"{{ if $item.points }} data-points{{ end }}>
           {{- with $tag }}<span class="feature-grid__tag">{{ . }}</span>{{ end }}
-          {{ printf `<%s class="heading-card">%s</%s>` $h $title $h | safeHTML }}
+          {{ with $title }}{{ printf `<%s class="heading-card">%s</%s>` $h . $h | safeHTML }}{{ end }}
           {{- with $item.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
         </div>
         {{- with $visual }}<div class="feature-grid__visual">{{ . }}</div>{{ end }}

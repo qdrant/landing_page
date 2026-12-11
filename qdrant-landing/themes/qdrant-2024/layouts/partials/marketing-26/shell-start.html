@@ -13,5 +13,5 @@
     {{- with .Params.announcement }}
     {{ partial "marketing-26/sections/announcement-bar.html" (merge . (dict "page" $)) }}
     {{- end }}
-    {{ partial "marketing-26/sections/navbar.html" (dict "page" . "sticky" ($navbar.sticky | default false) "featured" $navbar.featured) }}
+    {{ partial "marketing-26/sections/navbar.html" (dict "page" . "sticky" ($navbar.sticky | default false) "featured" $navbar.featured "paid" ($navbar.paid | default false) "start" $navbar.start) }}
     <main id="main" class="page-main" tabindex="-1">
