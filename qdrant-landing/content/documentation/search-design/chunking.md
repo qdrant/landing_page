@@ -36,7 +36,9 @@ Choose boundaries that keep an answer with its conditions. Start with document s
 
 ### Chunk Size and Overlap
 
-Set a size cap using the embedding model's tokenizer, including any titles or context added to each chunk. Characters, words, and sentences are useful splitting units, but they do not enforce a token limit.
+Every embedding model accepts a maximum number of **tokens** per input, called its token limit. Tokens are the subword pieces that the model's own tokenizer produces, so one word can take several tokens, and the same text can have a different count under a different model. Input beyond the limit is truncated or rejected, depending on the model or API. For example, all-MiniLM-L6-v2 truncates input beyond 256 tokens.
+
+Set the size cap with that tokenizer, including any titles or context added to each chunk. Characters, words, and sentences are useful splitting units, but they do not enforce a token limit.
 
 Overlap repeats source text between adjacent chunks. A 400-token window with 40-token overlap advances by 360 tokens. This can preserve context across a boundary, but it increases embedding work and storage. Repeated passages can also occupy several retrieval slots, so retain source offsets to merge duplicate evidence when assembling an answer.
 
@@ -60,19 +62,19 @@ The question "How do I share a complete export?" needs both the archive procedur
 
 ### Compare the Strategies
 
-Each colored bar represents one chunk of that same passage. All three comparisons use the same **41-word scale**, excluding headings: the procedure occupies words **1–18**, the linked-file exception **19–35**, and Billing **36–41**. These word counts make boundaries visible; they are not model-token limits or retrieval scores.
+Each bar represents one chunk of that same passage. All three comparisons use the same **41-word scale**, excluding headings: the procedure occupies words **1–18**, the linked-file exception **19–35**, and Billing **36–41**. These word counts make boundaries visible; they are not model-token limits or retrieval scores.
 
 #### Windows: What Does Overlap Recover?
 
-A fixed window cuts wherever its length runs out. Adding overlap shifts the next window back, giving it some of the previous chunk's context. Follow the dashed spans to see exactly which words are repeated.
+A fixed window cuts wherever its length runs out. Adding overlap shifts the next window back, giving it some of the previous chunk's context. The red spans mark exactly which words are repeated.
 
 <picture class="chunking-strategy-comparison">
   <source media="(max-width: 600px)" srcset="/guides_data/chunking/strategy-comparison-windows.mobile.svg" width="360" height="435">
-  <img src="/guides_data/chunking/strategy-comparison-windows.svg" alt="Fixed 12-word chunks cover words 1–12, 13–24, 25–36, and 37–41. Sliding windows cover 1–12, 9–20, 17–28, 25–36, and 33–41; dashed spans mark the four repeated words in each later window." width="640" height="446" loading="lazy">
+  <img src="/guides_data/chunking/strategy-comparison-windows.svg" alt="Fixed 12-word chunks cover words 1–12, 13–24, 25–36, and 37–41. Sliding windows cover 1–12, 9–20, 17–28, 25–36, and 33–41; red spans mark the four words that neighboring windows share." width="880" height="446" loading="lazy">
 </picture>
 
-- <span id="fixed-chunking">**Fixed chunking:**</span> A cheap, predictable baseline when structure is unreliable. Here, the first cut falls inside "Pause edits, export the project..." at word 12. A character or word cap still needs a tokenizer check before embedding.
-- <span id="sliding-window-chunking">**Sliding-window chunking:**</span> These 12-word windows advance by 8 words. The overlap carries nearby context across cuts, but repeats embedding work and retrieved text. No window contains the complete 35-word Export section. A sentence-window retriever works differently: it can embed sentences and expand to stored neighbors after retrieval.
+- **Fixed chunking:** Use it as a cheap, predictable baseline when structure is unreliable, such as OCR output with no headings. Here, the first cut falls inside "Pause edits, export the project..." at word 12. A character or word cap still needs a tokenizer check before embedding.
+- **Sliding-window chunking:** Use it when answers often straddle a boundary and you can afford repeated text. These 12-word windows advance by 8 words, so the overlap carries nearby context across cuts, but it repeats embedding work and retrieved text. No window contains the complete 35-word Export section, so overlap helps only when it is wide enough. A sentence-window retriever works differently: it can embed sentences and expand to stored neighbors after retrieval.
 
 #### Structure: Which Boundaries Already Exist?
 
@@ -80,12 +82,12 @@ Sentences and paragraphs offer natural stopping points. In this passage, paragra
 
 <picture class="chunking-strategy-comparison">
   <source media="(max-width: 600px)" srcset="/guides_data/chunking/strategy-comparison-structure.mobile.svg" width="360" height="468">
-  <img src="/guides_data/chunking/strategy-comparison-structure.svg" alt="Sentence chunks cover words 1–9, 10–18, 19–26, 27–35, and 36–41. Paragraph and recursive chunks both cover 1–18, 19–35, and 36–41: each paragraph fits the recursive 24-word cap, but the two Export paragraphs cannot be combined." width="640" height="480" loading="lazy">
+  <img src="/guides_data/chunking/strategy-comparison-structure.svg" alt="Sentence chunks cover words 1–9, 10–18, 19–26, 27–35, and 36–41. Paragraph and recursive chunks both cover 1–18, 19–35, and 36–41: each paragraph fits the recursive 24-word cap, but the two Export paragraphs cannot be combined." width="880" height="480" loading="lazy">
 </picture>
 
-- <span id="sentence-chunking">**Sentence chunking:**</span> Preserve complete statements, individually or packed under a cap. The example uses five separate sentences; grouping the two linked-file sentences would keep the reference and download instruction together. Check abbreviations, dependencies between sentences, and sentences too long for the cap.
-- <span id="paragraph-chunking">**Paragraph chunking:**</span> Use the author's grouping when it survives extraction. The three chunks contain 18, 17, and 6 words. Split oversized paragraphs, and check for false boundaries caused by PDF line wrapping.
-- <span id="recursive-chunking">**Recursive chunking:**</span> A useful starting point for structured prose with uneven lengths. Try coarse separators first, then subdivide oversized pieces and pack within the cap. This example processes each heading's section separately, so Billing stays separate. At 24 words, the Export paragraphs cannot be combined either. Larger paragraphs need finer separators; recursive splitting can still cut sentences or separate related evidence.
+- **Sentence chunking:** Use it when answers are single statements that stand alone, such as FAQ entries or policy lines. Keep complete statements, individually or packed under a cap. The example uses five separate sentences; grouping the two linked-file sentences would keep the reference and download instruction together. Check abbreviations, dependencies between sentences, and sentences too long for the cap.
+- **Paragraph chunking:** Use it when the author's grouping survives extraction, as in handbooks, documentation, and articles. The three chunks contain 18, 17, and 6 words. Split oversized paragraphs, and check for false boundaries caused by PDF line wrapping.
+- **Recursive chunking:** Use it as a starting point for structured prose with uneven lengths. Try coarse separators first, then subdivide oversized pieces and pack within the cap. This example processes each heading's section separately, so Billing stays separate. At 24 words, the Export paragraphs cannot be combined either. Larger paragraphs need finer separators; recursive splitting can still cut sentences or separate related evidence.
 
 #### Models: Can a Boundary Follow the Topic?
 
@@ -93,21 +95,41 @@ Both illustrated model-based choices keep Export together and separate Billing. 
 
 <picture class="chunking-strategy-comparison">
   <source media="(max-width: 600px)" srcset="/guides_data/chunking/strategy-comparison-models.mobile.svg" width="360" height="360">
-  <img src="/guides_data/chunking/strategy-comparison-models.svg" alt="Illustrative semantic and scripted agentic choices both keep Export words 1–35 together and Billing words 36–41 separate. Matching spans do not mean matching decision rules or prove better retrieval." width="640" height="368" loading="lazy">
+  <img src="/guides_data/chunking/strategy-comparison-models.svg" alt="Illustrative semantic and scripted agentic choices both keep Export words 1–35 together and Billing words 36–41 separate. Matching spans do not mean matching decision rules or prove better retrieval." width="880" height="368" loading="lazy">
 </picture>
 
-- <span id="semantic-chunking">**Semantic chunking:**</span> Compare sentence or passage embeddings for topic changes when structural rules repeatedly combine unrelated material. This adds embedding work; similarity guarantees neither complete evidence nor a valid chunk length. Inspect the boundaries and enforce a size cap independently.
-- <span id="agentic-chunking">**Agentic chunking:**</span> Ask an LLM to choose boundaries when failed splits need interpretation beyond structure or similarity. The model must receive the exception to account for it. Preserve source wording, validate boundaries, and provide fallbacks for invalid responses. Budget for model cost and latency; an agent searching a knowledge base can use any chunking method.
+- **Semantic chunking:** Use it when structural rules repeatedly combine unrelated material, as in transcripts or long unformatted text. It compares sentence or passage embeddings for topic changes. This adds embedding work, and similarity guarantees neither complete evidence nor a valid chunk length, so inspect the boundaries and enforce a size cap independently.
+- **Agentic chunking:** Use it when failed splits need interpretation beyond structure or similarity and you can budget for model cost and latency. An LLM chooses the boundaries, and it must receive the exception to account for it. Preserve source wording, validate boundaries, and provide fallbacks for invalid responses. An agent searching a knowledge base can use any chunking method.
 
-### Semantic Chunking vs. Fixed-Size Chunking
-
-[Qu et al.](https://arxiv.org/abs/2410.13070) found inconsistent gains from semantic chunking over fixed sentence groups. Test whether its extra embedding work improves retrieval on your questions, under the same [retrieved-text budget](#3-evaluate-chunk-quality).
-
-For the export question, **check the combined evidence returned**: it needs both the procedure and the exception, whether they arrive in one chunk or several. A larger bar alone does not establish better retrieval.
+> **Aside: semantic vs. fixed-size chunking.** [Qu et al.](https://arxiv.org/abs/2410.13070) found inconsistent gains from semantic chunking over fixed sentence groups, so test whether its extra embedding work improves retrieval on your questions, under the same [retrieved-text budget](#3-evaluate-chunk-quality). For the export question, check the combined evidence returned: it needs both the procedure and the exception, whether they arrive in one chunk or several.
 
 ## 3. Evaluate Chunk Quality
 
 The choice of chunk size, chunk boundary, and chunk overlap can affect retrieval performance. Hold documents, questions, models, search settings, and the retrieved-text budget fixed while changing one choice at a time. Equal result counts do not provide equal evidence budgets.
+
+This loop shows how to run one comparison. Each pass changes a single setting, fills the same budget with whole chunks, and scores the retrieved source positions against your labeled spans.
+
+```text
+for config in configs:                      # change one setting per run
+    chunks = split(documents, config)       # keep source token offsets
+    index(embed(chunks))                    # same model, same search settings
+
+    for question in questions:
+        picked, used = [], 0
+        for chunk in search(question):      # ranked chunks
+            if used + chunk.tokens <= BUDGET:
+                picked.append(chunk)
+                used += chunk.tokens        # skip chunks that do not fit
+
+        found    = source positions in picked, each counted once
+        total    = sum of source tokens in picked, repeats counted
+        relevant = |found AND question.labeled_positions|
+        recall    = relevant / |labeled_positions|
+        precision = relevant / total
+        iou       = relevant / (total + |labeled_positions| - relevant)
+
+    report the mean recall, precision, and IoU for config
+```
 
 ### Measure the Evidence Retrieved
 
@@ -137,7 +159,9 @@ Caps and overlap are source WordPiece counts; chunks can be shorter than the cap
 | Recursive 128/0 | 99 | 87.05% | 6.85% | 6.82% | 498.6 |
 | Semantic 128/0 | 570 | 87.31% | 6.41% | 6.34% | 511.7 |
 
-For fixed 128-token chunks, 32-token overlap raised recall from **83.85% to 88.55%**, but **9.21%** of retrieved source-token positions were duplicates. Semantic splitting produced **570 vectors**, versus recursive splitting's **99**, with similar recall. Its adjacent-sentence similarity threshold was fixed at 0.5 before evaluation. These results describe one speech and these configurations; they do not establish a general winner. Published excerpt labels can also omit valid alternative evidence.
+Read the table as a guide to what to change next, not as a ranking. If recall is low, check first whether the cap fits the budget: fixed 192/0 returned only 455 of the 512 tokens on average and reached 79.79% recall, while fixed 64/0 reached 87.48%, probably because larger chunks that did not fit were skipped. If boundaries separate related evidence, add overlap or use structure. A 32-token overlap raised fixed 128 recall from **83.85% to 88.55%**, but **9.21%** of the retrieved source-token positions were duplicates, and recursive 128/0 reached 87.05% with no overlap. Try semantic splitting only when your boundaries keep mixing topics. Here it produced **570 vectors**, versus **99** for recursive splitting, with similar recall (87.31% and 87.05%) and lower precision (6.41% and 6.85%), using an adjacent-sentence similarity threshold fixed at 0.5 before evaluation.
+
+After each change, read the lowest-scoring questions and decide whether evidence is missing, mixed with unrelated text, or repeated. These results describe one speech and these configurations, and the published excerpt labels can omit valid alternative evidence, so use them as a pattern to test on your own questions, not as a general winner.
 
 [Reproduce the experiment](https://github.com/qdrant/landing_page/blob/4a852ce1d509ed9ad3c19b2b30bffc0bed742ed2/qdrant-landing/content/documentation/headless/chunking/quality-experiment/README.md), download the [result table](/guides_data/chunking/quality-experiment/summary.csv), or inspect the [run metadata](/guides_data/chunking/quality-experiment/run-metadata.json).
 
@@ -173,17 +197,9 @@ Return to the export question. Did the new split retrieve both the archive proce
 
 ## Frameworks and Further Reading
 
-### Frameworks by Task
+### One Starting Tool
 
-| Task | Tools and implementation notes |
-| --- | --- |
-| Extract structured documents | [Docling](https://docling-project.github.io/docling/) and [Unstructured](https://docs.unstructured.io/open-source/core-functionality/partitioning). [LangChain's Markdown header splitter](https://docs.langchain.com/oss/python/integrations/splitters/markdown_header_metadata_splitter) retains heading metadata but strips headings by default; keep useful titles in embedding inputs. |
-| Split fixed or overlapping windows | [Agno](https://docs.agno.com/knowledge/concepts/chunking/fixed-size-chunking) counts characters and avoids cutting words where possible. [Kiru](https://github.com/bitswired/kiru) supports byte or character chunking and streaming; [Chunk](https://github.com/feyninc/chunk), formerly memchunk, uses delimiter-based byte splitting. Check counting units. |
-| Group sentences or expand context | [Chonkie's sentence chunker](https://docs.chonkie.ai/oss/chunkers/sentence-chunker), [LlamaIndex node parsers](https://developers.llamaindex.ai/python/framework/module_guides/loading/node_parsers/modules/), and its [sentence-window parser](https://developers.llamaindex.ai/python/framework-api-reference/node_parsers/sentence_window/). The latter stores neighboring sentences as metadata for expansion after retrieval. |
-| Split recursively | [LangChain](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter), with [token-aware counting](https://docs.langchain.com/oss/python/integrations/splitters/split_by_token); [semchunk](https://github.com/isaacus-dev/semchunk), which supports memoization and multiprocessing; and [text-splitter](https://github.com/benbrandt/text-splitter). The latter two use structural boundaries by default despite their semantic naming. |
-| Find model-based boundaries | [LlamaIndex semantic splitting](https://developers.llamaindex.ai/python/examples/node_parsers/semantic_chunking/) and [Chonkie](https://docs.chonkie.ai/oss/chunkers/overview). [Chonky](https://github.com/mirth/chonky) uses token classification rather than similarity thresholds. [Agno agentic chunking](https://docs.agno.com/knowledge/concepts/chunking/agentic-chunking) selects character positions and includes validation and fallback logic. |
-| Evaluate retrieval | [LlamaIndex retriever evaluation](https://developers.llamaindex.ai/python/examples/evaluation/retrieval/retriever_eval/) supports rank-based metrics. Map relevance to stable source evidence when comparing different splits. |
-| Embed video or audio | TwelveLabs documents [video](https://docs.twelvelabs.io/docs/guides/create-embeddings/at-scale/video) and [audio](https://docs.twelvelabs.io/docs/guides/create-embeddings/at-scale/audio) inputs and segmentation options. |
+Start with LangChain's [recursive text splitter](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter), with [token-aware counting](https://docs.langchain.com/oss/python/integrations/splitters/split_by_token) from your embedding model's tokenizer. It tries paragraph breaks first and then finer separators, so it keeps related text together when it fits, it enforces the token limit, and it supports overlap. Switch only when a failed question shows what the splits are missing, and use the reading list for alternatives.
 
 ### Further Reading
 

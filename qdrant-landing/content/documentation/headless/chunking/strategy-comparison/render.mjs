@@ -15,7 +15,10 @@ const escape = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
 })[character]);
 const n = value => Number(value.toFixed(2));
-const palette = ['#6047ff', '#9c27b0', '#00838f', '#dc244c'];
+
+// Desktop panels use the full article column, so labels have room and the three
+// panels share one scale. The viewBox is wider than the column, never narrower.
+const WIDTH = 880;
 
 const panels = [
   { id: 'windows', title: 'Length and overlap', strategies: ['fixed', 'sliding-window'] },
@@ -25,7 +28,7 @@ const panels = [
 
 function render(mobile, panel) {
   const strategies = panel ? panel.strategies.map(id => STRATEGIES.find(strategy => strategy.id === id)) : STRATEGIES;
-  const width = mobile ? 360 : 640;
+  const width = mobile ? 360 : WIDTH;
   const inset = mobile ? 12 : 20;
   const plotWidth = width - inset * 2;
   const fontSize = mobile ? 16 : 20;
@@ -42,7 +45,7 @@ function render(mobile, panel) {
   text(inset, 54, panel ? 'Source word position (1–41)' : '41 source words, not model tokens', { size: labelSize });
   if (!panel) {
     text(inset, 82, 'Export 1–35 | Billing 36–41', { size: labelSize });
-    text(inset, 110, 'Each colored bar is one chunk.', { size: labelSize });
+    text(inset, 110, 'Each bar is one chunk.', { size: labelSize });
   }
 
   const axisTop = panel ? 87 : 143;
@@ -63,22 +66,34 @@ function render(mobile, panel) {
     strategy.ranges.forEach(([start, end], index) => {
       const track = sliding ? index % 2 : 0;
       const y = barTop + track * trackGap;
-      const left = x(start) + 1;
-      const right = x(end) - 1;
+      const left = x(start) + 2;
+      const right = x(end) - 2;
       const range = `${start + 1}–${end}`;
       const shortLast = end === WORDS.length && (end - start) < 7;
       text(shortLast ? right : (left + right) / 2, y - 7, range, {
         size: labelSize, anchor: shortLast ? 'end' : 'middle',
       });
-      drawing.push(`<rect x="${n(left)}" y="${y}" width="${n(right - left)}" height="${barHeight}" rx="3" fill="${palette[index % palette.length]}" fill-opacity=".3" stroke="var(--ink)" stroke-width="1.5"/>`);
-      const repeated = repeatedPositions(strategy.ranges, index);
-      if (repeated.length) {
-        // All overlap in this sliding-window example is one contiguous prefix.
-        assert.equal(repeated.at(-1) - repeated[0] + 1, repeated.length);
-        drawing.push(`<rect x="${n(left + 2)}" y="${y + 3}" width="${n(x(repeated.at(-1) + 1) - left - 5)}" height="${barHeight - 6}" rx="1" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 2"/>`);
+      drawing.push(`<rect class="chunk-${index % 2}" x="${n(left)}" y="${y}" width="${n(right - left)}" height="${barHeight}" rx="2"/>`);
+      // Overlap is the only strong color: the words this chunk shares with its neighbors.
+      const next = strategy.ranges[index + 1];
+      const shared = [...repeatedPositions(strategy.ranges, index),
+        ...(next ? Array.from({ length: Math.max(0, end - Math.max(next[0], start)) }, (_, offset) => Math.max(next[0], start) + offset) : [])];
+      const spans = shared.filter((word, at) => at === 0 || word !== shared[at - 1] + 1).map(first => {
+        let last = first;
+        while (shared.includes(last + 1)) last += 1;
+        return [first, last];
+      });
+      for (const [first, last] of spans) {
+        // Every sliding-window overlap here is one contiguous run of four words.
+        assert.equal(last - first + 1, 4);
+        drawing.push(`<rect class="overlap" x="${n(x(first) + 2)}" y="${y}" width="${n(x(last + 1) - x(first) - 4)}" height="${barHeight}" rx="2"/>`);
       }
     });
-    if (sliding) text(inset, barTop + trackGap + barHeight + 24, 'Dashed spans repeat 4 words.', { size: labelSize });
+    if (sliding) {
+      const legendTop = barTop + trackGap + barHeight + 24;
+      drawing.push(`<rect class="overlap" x="${inset}" y="${legendTop - 14}" width="22" height="14" rx="2"/>`);
+      text(inset + 32, legendTop, 'Overlap: 4 repeated words', { size: labelSize });
+    }
     drawing.push('</g>');
     top += rowGap + (sliding ? trackGap + 28 : 0);
   }
@@ -89,11 +104,11 @@ function render(mobile, panel) {
   const height = top + (panel ? 15 : 39);
   const rangesDescription = strategies.map(strategy => `${strategy.name} (${strategy.setting}): ${strategy.ranges.map(([start, end]) => `${start + 1}–${end}`).join(', ')}.`).join(' ');
   const description = rangesDescription + (panel
-    ? ' All rows use the same 41 source words, excluding headings, on the same word-position scale. Export occupies words 1–35; Billing occupies words 36–41. Each colored bar is one chunk.'
-      + (strategies.some(strategy => strategy.id === 'sliding-window') ? ' Dashed spans are the first four words repeated in each later sliding window, for 16 repeated word appearances.' : '')
+    ? ' All rows use the same 41 source words, excluding headings, on the same word-position scale. Export occupies words 1–35; Billing occupies words 36–41. Each bar is one chunk.'
+      + (strategies.some(strategy => strategy.id === 'sliding-window') ? ' Red spans mark the four words that neighboring sliding windows share, for 16 repeated word appearances.' : '')
       + (strategies.some(strategy => strategy.id === 'semantic' || strategy.id === 'agentic') ? ' Semantic and agentic outputs are illustrative, not model measurements.' : '')
       + ' These configurations explain boundaries, not comparative retrieval performance.'
-    : ' All rows use the same source-word position scale. Dashed spans are the first four words repeated in each later sliding window, for 16 repeated word appearances. Semantic and agentic outputs are illustrative, not model measurements. These configurations explain boundaries, not comparative retrieval performance.');
+    : ' All rows use the same source-word position scale. Red spans mark the four words that neighboring sliding windows share, for 16 repeated word appearances. Semantic and agentic outputs are illustrative, not model measurements. These configurations explain boundaries, not comparative retrieval performance.');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">
 <title id="title">${escape(panel ? `${panel.title} on the same export passage` : 'Seven chunking strategies on the same export passage')}</title>
@@ -103,8 +118,12 @@ function render(mobile, panel) {
      Chrome and category colors follow assets/shortcodes/_qi-tokens.scss. -->
 <style>
 ${fontFace}
-:root{--ink:#303547;--muted:#656b7f}
-@media(prefers-color-scheme:dark){:root{--ink:#e2e7f5;--muted:#898ea3}}
+:root{--ink:#303547;--muted:#656b7f;--chunk-a:#e4e8f4;--chunk-b:#c9d0e4;--accent:#dc244c}
+@media(prefers-color-scheme:dark){:root{--ink:#e2e7f5;--muted:#898ea3;--chunk-a:#2b3145;--chunk-b:#4a5272}}
+.chunk-0,.chunk-1{stroke:var(--ink);stroke-width:2}
+.chunk-0{fill:var(--chunk-a)}
+.chunk-1{fill:var(--chunk-b)}
+.overlap{fill:var(--accent);fill-opacity:.85;stroke:var(--accent);stroke-width:2}
 text{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 </style>
 ${drawing.join('\n')}

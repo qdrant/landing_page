@@ -601,8 +601,7 @@ html[data-theme='dark'] .chunking-figure > .chunking-figure__dark {
 .documentation .chunking-strategy-comparison {
   display: block;
   width: 100%;
-  max-width: 640px;
-  margin: 1.5rem auto;
+  margin: 1.5rem 0;
 }
 
 .documentation img[src*='/guides_data/chunking/strategy-comparison'] {
