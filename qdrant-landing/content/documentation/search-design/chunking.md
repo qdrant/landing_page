@@ -26,7 +26,7 @@ Start with document structure and a simple splitter. Check whether retrieval pre
 
 Check a sample of extracted text against its source before choosing a splitter. Preserve headings, paragraphs, lists, tables, and code blocks where they carry meaning. Remove repeated headers and footers, and look for broken reading order or line wrapping that creates false paragraph boundaries.
 
-For text-heavy PDFs, extract the existing text. Use OCR for scans, or a layout-aware parser or vision-language model when extraction must preserve tables and labels. Verify uncertain text and numbers against the original. Chunking cannot repair a missing condition or an amount attached to the wrong label.
+For text-heavy PDFs, extract the existing text. Use OCR for scans, or a layout-aware parser such as [Docling](https://docling-project.github.io/docling/) or a vision-language model when extraction must preserve tables and labels. Verify uncertain text and numbers against the original. Chunking cannot repair a missing condition or an amount attached to the wrong label.
 
 Retain document IDs, section titles, and page or source offsets so a retrieved passage can be traced back to its context. The [images, audio, and video section](#images-audio-and-video) covers sources where text extraction alone loses evidence.
 
@@ -73,8 +73,8 @@ A fixed window cuts wherever its length runs out. Adding overlap shifts the next
   <img src="/guides_data/chunking/strategy-comparison-windows.svg" alt="Fixed 12-word chunks cover words 1–12, 13–24, 25–36, and 37–41. Sliding windows cover 1–12, 9–20, 17–28, 25–36, and 33–41; red spans mark the four words that neighboring windows share." width="880" height="446" loading="lazy">
 </picture>
 
-- **Fixed chunking:** Use it as a cheap, predictable baseline when structure is unreliable, such as OCR output with no headings. Here, the first cut falls inside "Pause edits, export the project..." at word 12. A character or word cap still needs a tokenizer check before embedding.
-- **Sliding-window chunking:** Use it when answers often straddle a boundary and you can afford repeated text. These 12-word windows advance by 8 words, so the overlap carries nearby context across cuts, but it repeats embedding work and retrieved text. No window contains the complete 35-word Export section, so overlap helps only when it is wide enough. A sentence-window retriever works differently: it can embed sentences and expand to stored neighbors after retrieval.
+- **Fixed chunking:** A cheap, predictable baseline when structure is unreliable, such as OCR output with no headings. Here, the first cut falls inside "Pause edits, export the project..." at word 12. A character or word cap still needs a tokenizer check before embedding.
+- **Sliding-window chunking:** Reach for it when answers often straddle a boundary and you can afford repeated text. These 12-word windows advance by 8 words, so the overlap carries nearby context across cuts, but it repeats embedding work and retrieved text. No window contains the complete 35-word Export section, so overlap helps only when it is wide enough. A sentence-window retriever works differently: it can embed sentences and expand to stored neighbors after retrieval.
 
 #### Structure: Which Boundaries Already Exist?
 
@@ -85,9 +85,9 @@ Sentences and paragraphs offer natural stopping points. In this passage, paragra
   <img src="/guides_data/chunking/strategy-comparison-structure.svg" alt="Sentence chunks cover words 1–9, 10–18, 19–26, 27–35, and 36–41. Paragraph and recursive chunks both cover 1–18, 19–35, and 36–41: each paragraph fits the recursive 24-word cap, but the two Export paragraphs cannot be combined." width="880" height="480" loading="lazy">
 </picture>
 
-- **Sentence chunking:** Use it when answers are single statements that stand alone, such as FAQ entries or policy lines. Keep complete statements, individually or packed under a cap. The example uses five separate sentences; grouping the two linked-file sentences would keep the reference and download instruction together. Check abbreviations, dependencies between sentences, and sentences too long for the cap.
-- **Paragraph chunking:** Use it when the author's grouping survives extraction, as in handbooks, documentation, and articles. The three chunks contain 18, 17, and 6 words. Split oversized paragraphs, and check for false boundaries caused by PDF line wrapping.
-- **Recursive chunking:** Use it as a starting point for structured prose with uneven lengths. Try coarse separators first, then subdivide oversized pieces and pack within the cap. This example processes each heading's section separately, so Billing stays separate. At 24 words, the Export paragraphs cannot be combined either. Larger paragraphs need finer separators; recursive splitting can still cut sentences or separate related evidence.
+- **Sentence chunking:** Choose it when answers are single statements that stand alone, such as FAQ entries or policy lines. Keep complete statements, individually or packed under a cap. The example uses five separate sentences; grouping the two linked-file sentences would keep the reference and download instruction together. Check abbreviations, dependencies between sentences, and sentences too long for the cap.
+- **Paragraph chunking:** Best when the author's grouping survives extraction, as in handbooks, documentation, and articles. The three chunks contain 18, 17, and 6 words. Split oversized paragraphs, and check for false boundaries caused by PDF line wrapping.
+- **Recursive chunking:** A good starting point for structured prose with uneven lengths. Try coarse separators first, then subdivide oversized pieces and pack within the cap. This example processes each heading's section separately, so Billing stays separate. At 24 words, the Export paragraphs cannot be combined either. Larger paragraphs need finer separators; recursive splitting can still cut sentences or separate related evidence.
 
 #### Models: Can a Boundary Follow the Topic?
 
@@ -98,8 +98,8 @@ Both illustrated model-based choices keep Export together and separate Billing. 
   <img src="/guides_data/chunking/strategy-comparison-models.svg" alt="Illustrative semantic and scripted agentic choices both keep Export words 1–35 together and Billing words 36–41 separate. Matching spans do not mean matching decision rules or prove better retrieval." width="880" height="368" loading="lazy">
 </picture>
 
-- **Semantic chunking:** Use it when structural rules repeatedly combine unrelated material, as in transcripts or long unformatted text. It compares sentence or passage embeddings for topic changes. This adds embedding work, and similarity guarantees neither complete evidence nor a valid chunk length, so inspect the boundaries and enforce a size cap independently.
-- **Agentic chunking:** Use it when failed splits need interpretation beyond structure or similarity and you can budget for model cost and latency. An LLM chooses the boundaries, and it must receive the exception to account for it. Preserve source wording, validate boundaries, and provide fallbacks for invalid responses. An agent searching a knowledge base can use any chunking method.
+- **Semantic chunking:** Try it when structural rules repeatedly combine unrelated material, as in transcripts or long unformatted text. It compares sentence or passage embeddings for topic changes. This adds embedding work, and similarity guarantees neither complete evidence nor a valid chunk length, so inspect the boundaries and enforce a size cap independently.
+- **Agentic chunking:** Worth it when failed splits need interpretation beyond structure or similarity and you can budget for model cost and latency. An LLM chooses the boundaries, and it must receive the exception to account for it. Preserve source wording, validate boundaries, and provide fallbacks for invalid responses. An agent searching a knowledge base can use any chunking method.
 
 > **Aside: semantic vs. fixed-size chunking.** [Qu et al.](https://arxiv.org/abs/2410.13070) found inconsistent gains from semantic chunking over fixed sentence groups, so test whether its extra embedding work improves retrieval on your questions, under the same [retrieved-text budget](#3-evaluate-chunk-quality). For the export question, check the combined evidence returned: it needs both the procedure and the exception, whether they arrive in one chunk or several.
 
@@ -107,7 +107,7 @@ Both illustrated model-based choices keep Export together and separate Billing. 
 
 The choice of chunk size, chunk boundary, and chunk overlap can affect retrieval performance. Hold documents, questions, models, search settings, and the retrieved-text budget fixed while changing one choice at a time. Equal result counts do not provide equal evidence budgets.
 
-This loop shows how to run one comparison. Each pass changes a single setting, fills the same budget with whole chunks, and scores the retrieved source positions against your labeled spans.
+This loop shows how to run one comparison. Each pass changes a single setting, fills the same budget with whole chunks, and scores the retrieved source positions against your labeled spans. The experiment in the next section implements it against a real Qdrant server.
 
 ```text
 for config in configs:                      # change one setting per run
@@ -149,17 +149,21 @@ To demonstrate this evaluation on a separate dataset, we ran **Qdrant 1.20.0** o
 
 Caps and overlap are source WordPiece counts; chunks can be shorter than the cap. Scores and actual returned token counts are means across the 76 questions.
 
-| Method: cap/overlap | Vectors | Recall | Precision | IoU | Returned tokens |
-| --- | --- | --- | --- | --- | --- |
-| Fixed 64/0 | 167 | 87.48% | 6.78% | 6.71% | 511.9 |
-| Fixed 128/0 | 84 | 83.85% | 6.70% | 6.67% | 512.0 |
-| Fixed 128/32 | 111 | 88.55% | 6.80% | 6.75% | 512.0 |
-| Fixed 192/0 | 56 | 79.79% | 6.84% | 6.82% | 455.0 |
-| Sentence 128/0 | 93 | 81.52% | 6.40% | 6.33% | 484.0 |
-| Recursive 128/0 | 99 | 87.05% | 6.85% | 6.82% | 498.6 |
-| Semantic 128/0 | 570 | 87.31% | 6.41% | 6.34% | 511.7 |
+| Method: cap/overlap | Vectors | Recall | Precision | IoU | Full evidence | Returned tokens |
+| --- | --- | --- | --- | --- | --- | --- |
+| Fixed 64/0 | 167 | 87.48% | 6.78% | 6.71% | 68.42% | 511.9 |
+| Fixed 128/0 | 84 | 83.85% | 6.70% | 6.67% | 75.00% | 512.0 |
+| Fixed 128/32 | 111 | 88.55% | 6.80% | 6.75% | 81.58% | 512.0 |
+| Fixed 192/0 | 56 | 79.79% | 6.84% | 6.82% | 72.37% | 455.0 |
+| Sentence 128/0 | 93 | 81.52% | 6.40% | 6.33% | 73.68% | 484.0 |
+| Recursive 128/0 | 99 | 87.05% | 6.85% | 6.82% | 84.21% | 498.6 |
+| Semantic 128/0 | 570 | 87.31% | 6.41% | 6.34% | 69.74% | 511.7 |
 
-Read the table as a guide to what to change next, not as a ranking. If recall is low, check first whether the cap fits the budget: fixed 192/0 returned only 455 of the 512 tokens on average and reached 79.79% recall, while fixed 64/0 reached 87.48%, probably because larger chunks that did not fit were skipped. If boundaries separate related evidence, add overlap or use structure. A 32-token overlap raised fixed 128 recall from **83.85% to 88.55%**, but **9.21%** of the retrieved source-token positions were duplicates, and recursive 128/0 reached 87.05% with no overlap. Try semantic splitting only when your boundaries keep mixing topics. Here it produced **570 vectors**, versus **99** for recursive splitting, with similar recall (87.31% and 87.05%) and lower precision (6.41% and 6.85%), using an adjacent-sentence similarity threshold fixed at 0.5 before evaluation.
+**Full evidence** is the share of questions where every labeled source token was retrieved. Precision and IoU stay between 6.3% and 6.9% in every row, because a 512-token budget returns far more text than the labeled excerpts, so they barely separate the configurations. Use recall and full evidence to compare them.
+
+With 76 questions, most gaps between rows are within noise. A paired bootstrap over the questions (10,000 resamples, 95% intervals) gives these differences. A 32-token overlap on fixed 128 changed recall by +4.7 points, from -3.3 to +13.0, so the data do not separate it from no overlap. Recursive and semantic splitting differ by +0.3 points of recall, from -6.9 to +8.0. The clearer result is full evidence: recursive 128/0 retrieved all labeled evidence for 84.21% of questions and semantic 128/0 for 69.74%, a 14.5-point gap from 2.6 to 26.3 points, and recursive splitting needed 99 vectors against 570.
+
+Read the table as a guide to what to change next, not as a ranking. If retrieval misses evidence, check first whether the cap fits the budget: fixed 192/0 returned only 455 of the 512 tokens on average. Then try structure-aware splitting before overlap or semantic boundaries, and try semantic splitting only when your boundaries keep mixing topics, using an adjacent-sentence similarity threshold fixed before you evaluate, as here at 0.5. Overlap has a measurable cost: **9.21%** of the source-token positions retrieved at fixed 128/32 were duplicates.
 
 After each change, read the lowest-scoring questions and decide whether evidence is missing, mixed with unrelated text, or repeated. These results describe one speech and these configurations, and the published excerpt labels can omit valid alternative evidence, so use them as a pattern to test on your own questions, not as a general winner.
 

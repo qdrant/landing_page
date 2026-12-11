@@ -30,6 +30,16 @@ fails. A second run requires a fresh container. An optional `--model-path` can
 point to the already cached Hugging Face snapshot directory named
 `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`.
 
+## Check whether differences are noise
+
+`paired_bootstrap.py` resamples the 76 questions and prints the paired difference
+and a 95% interval for the comparisons the guide discusses. It uses only the
+standard library and reads the saved `*-queries.json` files.
+
+```sh
+python3 paired_bootstrap.py
+```
+
 ## Inputs and provenance
 
 - Corpus: Chroma's complete State of the Union 2024 transcript, pinned at
