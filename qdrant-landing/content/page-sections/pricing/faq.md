@@ -17,4 +17,6 @@ items:
     answer: Managed Cloud is fully managed by Qdrant. Hybrid Cloud lets you bring your own infrastructure while using Qdrant's management plane. Private Cloud runs Qdrant in your own Kubernetes cluster, on premises or in your cloud, and can run fully air-gapped.
   - question: How Is Billing Calculated Month-to-Month?
     answer: "Billing is calculated based on actual resource usage during the billing period. You're charged for compute (vCPU), memory (GB), storage (GB) consumed by your clusters, and storage (GB) consumed by backups. Usage is billed hourly, and you can monitor it through the Qdrant Cloud dashboard."
+  - question: Can I Pay Through AWS, Google Cloud, or Azure Marketplace?
+    answer: "Yes. You can pay for paid clusters through [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-rtphb42tydtzg), [Google Cloud Marketplace](https://console.cloud.google.com/marketplace/product/qdrant-public/qdrant), or [Azure Marketplace](https://marketplace.microsoft.com/en-us/product/qdrantsolutionsgmbh1698769709989.qdrant-db). Usage is added to your existing cloud bill, and clusters you pay for this way run in that provider's regions. See [Billing & Payments](/documentation/cloud-pricing-payments/) for setup."
 ---
