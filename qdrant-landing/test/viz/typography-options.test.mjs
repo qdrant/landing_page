@@ -31,7 +31,7 @@ test('opt-in chart dimensions preserve both data views and reserve the stacked l
   assert.match(markdown, /Illustrative per-item times range from 2 to 9 ms/);
 });
 
-import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -55,6 +55,16 @@ test('invalid opt-in geometry fails generation rather than shipping clipped layo
       [{ textScale: 3 }, /textScale must be a number/],
       [{ legendLayout: 'horizontal' }, /legendLayout must be/],
       [{ mobileFit: false }, /mobileFit must be true/],
+      [{ mobile: 'fit' }, /mobile must be "scroll"/],
+      [{ mobile: { width: 721 } }, /mobile.width must be an integer/],
+      [{ mobile: { width: 640, height: 0 } }, /mobile.height must be a positive integer/],
+      [{ mobile: { width: 640, legendRoom: 0 } }, /mobile.legendRoom must be a positive integer/],
+      [{ mobile: { width: 640, data: 'other.csv' } }, /mobile may change presentation/],
+      [{ mobile: { width: 640, views: [] } }, /mobile may change presentation/],
+      [{ mobile: { width: 640, textScale: 3 } }, /mobile textScale must be a number/],
+      [{ mobile: { width: 640, groupLabels: [] } }, /mobile.groupLabels must map/],
+      [{ mobile: { width: 640, seriesLabels: ['one', ''] } }, /mobile.seriesLabels must contain/],
+      [{ kind: 'columns-2panel', readableType: undefined, mobile: { width: 640, textScale: 1.4 } }, /supported only for grouped-columns and lines-facet/],
       [{ valueLabels: false }, /valueLabels must be true/],
       [{ stacked: true, valueLabels: true }, /valueLabels must be true/],
       [{ groupLabels: [] }, /groupLabels must map/],
@@ -64,6 +74,7 @@ test('invalid opt-in geometry fails generation rather than shipping clipped layo
       [{ textScale: 1.4, views: [{ ...source.views[0], data: 'other.csv' }] }, /must share/],
       [{ views: [{ ...source.views[0], textScale: 1.4 }] }, /must be top-level/],
       [{ views: [{ ...source.views[0], mobileFit: true }] }, /must be top-level/],
+      [{ views: [{ ...source.views[0], mobile: 'scroll' }] }, /must be top-level/],
       [{ views: [{ ...source.views[0], valueLabels: true }] }, /must be top-level/],
       [{ views: [{ ...source.views[0], groupLabels: { p99: 'tail' } }] }, /must be top-level/],
     ];
@@ -71,6 +82,53 @@ test('invalid opt-in geometry fails generation rather than shipping clipped layo
       writeFileSync(join(dir, 'assets/viz/example.json'), JSON.stringify({ ...source, ...patch }));
       assert.throws(() => execFileSync(process.execPath, [resolve('scripts/viz/generate-charts.mjs')], { cwd: dir, stdio: 'pipe' }), err => message.test(String(err.stderr)));
     }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('wide charts declare whether mobile fits or scrolls', () => {
+  const specs = readdirSync('assets/viz', { recursive: true })
+    .filter(path => path.endsWith('.json'))
+    .map(path => [`assets/viz/${path}`, JSON.parse(readFileSync(`assets/viz/${path}`, 'utf8'))]);
+  const missing = specs.filter(([, spec]) => (spec.width ?? 980) > 720 && !spec.mobile).map(([path]) => path);
+  assert.deepEqual(missing, []);
+});
+
+test('mobile layout overrides emit a second SVG with the same data and views', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'viz-mobile-'));
+  try {
+    mkdirSync(join(dir, 'assets/viz'), { recursive: true });
+    mkdirSync(join(dir, 'data'));
+    writeFileSync(join(dir, 'data/viz.json'), readFileSync('data/viz.json'));
+    writeFileSync(join(dir, 'assets/viz/example.csv'), readFileSync('assets/viz/fixtures/readable.csv'));
+    const source = JSON.parse(readFileSync('assets/viz/fixtures/readable.json', 'utf8'));
+    const run = () => execFileSync(process.execPath, [resolve('scripts/viz/generate-charts.mjs')], { cwd: dir, stdio: 'pipe' });
+
+    writeFileSync(join(dir, 'assets/viz/example.json'), JSON.stringify({ ...source, width: 960, mobile: undefined }));
+    assert.throws(run, err => /charts wider than 720 must set mobile/.test(String(err.stderr)));
+
+    writeFileSync(join(dir, 'assets/viz/example.json'), JSON.stringify({ ...source, width: 960, mobile: 'scroll' }));
+    run();
+    assert.equal(existsSync(join(dir, 'assets/viz/example.svg')), true);
+    assert.equal(existsSync(join(dir, 'assets/viz/example.mobile.svg')), false);
+
+    writeFileSync(join(dir, 'assets/viz/example.json'), JSON.stringify({
+      ...source,
+      width: 960,
+      mobile: { width: 640, textScale: 1.4, legendLayout: 'stacked', legendRoom: 180 },
+    }));
+    run();
+    const desktop = readFileSync(join(dir, 'assets/viz/example.svg'), 'utf8');
+    const mobile = readFileSync(join(dir, 'assets/viz/example.mobile.svg'), 'utf8');
+    assert.equal((desktop.match(/data-viz-view=/g) || []).length, 2);
+    assert.equal((mobile.match(/data-viz-view=/g) || []).length, 2);
+    const dataRows = svg => [...svg.matchAll(/data-viz-rows="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(dataRows(mobile), dataRows(desktop));
+
+    writeFileSync(join(dir, 'assets/viz/example.json'), JSON.stringify({ ...source, width: 960, mobile: 'scroll' }));
+    run();
+    assert.equal(existsSync(join(dir, 'assets/viz/example.mobile.svg')), false, 'scroll policy must remove a stale mobile SVG');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

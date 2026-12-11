@@ -44,5 +44,6 @@
   "tooltip": {
     "recall_at_10": "recall@10",
     "ndcg_at_10": "nDCG@10"
-  }
+  },
+  "mobile": "scroll"
 }

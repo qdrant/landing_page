@@ -24,5 +24,6 @@
     "throughput_qps": "throughput",
     "avg_latency_ms": "avg latency",
     "p99_latency_ms": "p99 latency"
-  }
+  },
+  "mobile": "scroll"
 }

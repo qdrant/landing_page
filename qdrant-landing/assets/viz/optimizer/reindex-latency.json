@@ -21,5 +21,6 @@
     "prevent_unoptimized"
   ],
   "unit": "ms",
-  "height": 360
+  "height": 360,
+  "mobile": "scroll"
 }

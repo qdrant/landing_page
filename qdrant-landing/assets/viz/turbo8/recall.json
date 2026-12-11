@@ -8,5 +8,6 @@
   "yLabel": "recall@10",
   "yMax": 1,
   "colors": [1, 0, "muted"],
-  "height": 400
+  "height": 400,
+  "mobile": "scroll"
 }

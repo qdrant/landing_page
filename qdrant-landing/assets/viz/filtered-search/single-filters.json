@@ -20,5 +20,6 @@
       "yLabel": "latency (ms)",
       "yMax": 6
     }
-  ]
+  ],
+  "mobile": "scroll"
 }

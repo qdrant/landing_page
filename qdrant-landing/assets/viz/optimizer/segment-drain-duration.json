@@ -22,5 +22,6 @@
   ],
   "tooltip": {
     "drain_duration_s": "drain duration"
-  }
+  },
+  "mobile": "scroll"
 }

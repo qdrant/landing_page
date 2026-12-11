@@ -57,5 +57,6 @@
     "draining_p95_ms": "draining p95",
     "steady_p50_ms": "steady p50",
     "steady_p95_ms": "steady p95"
-  }
+  },
+  "mobile": "scroll"
 }
