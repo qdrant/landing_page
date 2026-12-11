@@ -10,25 +10,30 @@ groups:
       - name: Free Tier
         price: Free forever
         description: For testing and prototypes
-        features: [Single Node Cluster, "0.5 vCPU / 1 GB RAM / 4 GB disk", Free Cloud Inference on Selected Qdrant-Hosted Models]
+        # Each paid card lists only what it adds to the card before it; the full list is in the tables below.
+        featureGroups:
+          - label: "Includes:"
+            items: ["Single Node: 0.5 vCPU / 1 GB RAM / 4 GB disk", Free Cloud Inference on Selected Qdrant-Hosted Models]
         cta: { label: Start Free, href: "https://cloud.qdrant.io" }
       - name: Standard Tier
         price: Usage-based pricing
         description: For production workloads and scaling applications
-        features:
-          - Dedicated Resources
-          - Flexible Vertical and Horizontal Scaling
-          - Highly Available Setups
-          - Backup & Disaster Recovery
-          - Free Cloud Inference on All Qdrant-Hosted Models
-          - "99.5% Uptime SLA"
+        featureGroups:
+          - label: "Everything in Free, plus:"
+            items:
+              - Dedicated Resources That Scale Up and Out
+              - "High Availability, Backups, and Disaster Recovery"
+              - Free Cloud Inference on All Qdrant-Hosted Models
+              - "99.5% Uptime SLA"
         note: Subscribe on Marketplace.
         cta: { label: Deploy on Cloud, href: "https://cloud.qdrant.io" }
         highlight: true
       - name: Premium Tier
         price: Minimum spend required
         description: For enterprises with additional security and compliance needs
-        features: [SSO, Private VPC Links, "99.9% Uptime SLA", Extra Support]
+        featureGroups:
+          - label: "Everything in Standard, plus:"
+            items: [SSO and Private VPC Links, "99.9% Uptime SLA", 24/7 Support With a 1-Hour Response SLA]
         cta: { label: Talk to Our Engineers, href: "/contact-us/" }
   - label: On-Premise
     tiers:
