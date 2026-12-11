@@ -386,7 +386,7 @@ Second, it is one of the most accurate and fastest algorithms, according to [pub
 
 The HNSW parameters can also be configured on a collection and named vector
 level by setting [`hnsw_config`](/documentation/manage-data/indexing/#vector-index) to fine-tune search
-performance.
+performance. As of 1.21.0, Qdrant rejects create and update collection requests that set `m` or `payload_m` above 2048, or `ef_construct` above 10,000, with a 400 validation error. The limits apply to the collection-level `hnsw_config` and to the `hnsw_config` of each named vector. Existing collections with higher values keep working.
 
 ### Filterable HNSW Index
 
