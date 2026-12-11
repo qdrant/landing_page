@@ -97,7 +97,7 @@ The data table, the network requirements, the connection to the control plane, a
 | How is data encrypted? | In transit, TLS terminates at your ingress or load balancer, or on the database itself with a Kubernetes TLS secret ([Create a Cluster](/documentation/hybrid-cloud/hybrid-cloud-cluster-creation/)). At rest, the volumes and snapshots sit on your storage, so your storage class and your cloud's key management encrypt them. |
 | Who called which API? | Turn on audit logging per cluster, on Qdrant 1.17 or later, to record each authenticated API operation as a JSON entry ([Security](/documentation/security/)). |
 | Can we verify the images? | Qdrant signs its images and Helm charts with Cosign, attaches an SBOM to each image, and scans the images with Trivy. Verify the signatures before you mirror the images, or against your mirror ([Cloud Security](/documentation/cloud-security/)). |
-| Which certifications apply? | Qdrant is SOC 2 Type 2 and HIPAA certified for its own systems and processes, with the reports in the [Trust Center](https://qdrant.to/trust-center). Customers subject to GDPR can sign the [DPA](https://cloud.qdrant.io/dpa). |
+| Which certifications apply? | Qdrant's own systems and processes are audited for SOC 2 Type 2 and HIPAA compliance, and the reports are available in our [Trust Center](https://trust.qdrant.com). Any personal data Qdrant processes on behalf of customers is covered by our [DPA](https://cloud.qdrant.io/dpa) |
 
 Once every row in your team's column of the responsibilities table has a name, bring the following to your security team, and the review can sign off in writing on everything Qdrant does in your cluster:
 
