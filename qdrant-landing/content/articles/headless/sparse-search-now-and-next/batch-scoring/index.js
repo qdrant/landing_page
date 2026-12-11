@@ -7,31 +7,28 @@ export function mount(node) {
   node.innerHTML = `<div class="qi-fig">
   <div class="qi-controls">
     <div class="qi-group">
-      <button class="qi-chip" id="step" type="button">Step</button>
-      <button class="qi-chip" id="play" type="button" aria-pressed="false"><span>Play</span></button>
+      <button class="qi-chip" id="back" type="button">Back</button>
+      <button class="qi-chip qi-chip--primary" id="step" type="button">Step</button>
       <button class="qi-chip" id="reset" type="button">Reset</button>
     </div>
     <span class="qi-hint" id="hint"></span>
   </div>
 
   <svg class="qi-svg" id="svg" viewBox="0 0 900 340" role="img" aria-label="Indexed search in batches: a window of ids, a dense score array, a top-K pool and the next_min_id jump."></svg>
-  <div class="sp-step"><span class="sp-step__num" id="num"></span><p class="sp-step__text" id="status" aria-live="polite"></p></div>
+  <p class="qi-status" id="status" aria-live="polite"></p>
 </div>`;
 
   const NS='http://www.w3.org/2000/svg';
   const $=s=>node.querySelector(s);
   function S(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;if(parent)parent.appendChild(e);return e;}
   function fmt(x){return x.toFixed(1);}
-  function player(frames,render,ms){
-    let i=0,timer=null;
-    const play=$('#play'),step=$('#step'),reset=$('#reset'),hint=$('#hint'),label=play.querySelector('span');
-    function show(n){i=n;render(frames[i],i);hint.textContent=(i+1)+' / '+frames.length;$('#num').textContent=i+1;step.disabled=i>=frames.length-1;}
-    function stop(){if(timer)clearInterval(timer);timer=null;play.setAttribute('aria-pressed','false');label.textContent=(i>=frames.length-1?'Replay':'Play');}
-    function start(){if(i>=frames.length-1)show(0);play.setAttribute('aria-pressed','true');label.textContent='Pause';
-      timer=setInterval(()=>{if(i<frames.length-1)show(i+1);if(i>=frames.length-1)stop();},ms);}
-    play.onclick=()=>{timer?stop():start();};
-    step.onclick=()=>{stop();if(i<frames.length-1)show(i+1);};
-    reset.onclick=()=>{stop();show(0);};
+  function player(frames,render){
+    let i=0;
+    const step=$('#step'),back=$('#back'),reset=$('#reset'),hint=$('#hint');
+    function show(n){i=n;render(frames[i],i);hint.textContent=(i+1)+' / '+frames.length;step.disabled=i>=frames.length-1;back.disabled=i<=0;}
+    step.onclick=()=>{if(i<frames.length-1)show(i+1);};
+    back.onclick=()=>{if(i>0)show(i-1);};
+    reset.onclick=()=>show(0);
     show(0);
   }
 
@@ -88,26 +85,26 @@ export function mount(node) {
     const pos=[0,0]; let pool=[]; const frames=[]; let doneCells=[]; let n=1;
     const thr=()=>pool.length>=K?Math.min(...pool.map(p=>p.s)):-Infinity;
     const snap=o=>frames.push(Object.assign({win:null,now:[],done:doneCells.map(c=>c.slice()),arr:null,pool:pool.map(p=>Object.assign({},p)),thr:thr(),mark:null,gap:null,msg:''},o));
-    snap({msg:'Query: <code>love</code> weight 1.0 and <code>Qdrant</code> weight 2.0, top-'+K+'. We never score all ids at once. We score one window of ids at a time. (Here a window is '+BS+' ids. In Qdrant it is up to 10,000.)'});
+    snap({msg:'Query: <b>love</b> (weight 1.0) and <b>Qdrant</b> (weight 2.0), top-'+K+'. Points are scored one window of IDs at a time: '+BS+' IDs here, up to 10,000 in Qdrant.'});
     while(true){
       const heads=LISTS.map((l,i)=>pos[i]<l.items.length?l.items[pos[i]][0]:Infinity);
       const start=Math.min(...heads); if(start===Infinity)break;
       const end=Math.min(start+BS-1,NID), win=[start,end];
-      snap({win,arr:new Array(end-start+1).fill(0),msg:'<b>Batch '+n+'.</b> The window starts at the smallest id under any cursor: <code>'+dn(start)+'</code>. It covers '+dn(start)+' to '+dn(end)+'. The score array has one slot per id of the window.'});
+      snap({win,arr:new Array(end-start+1).fill(0),msg:'<b>Batch '+n+'.</b> The window starts at the smallest ID under any cursor, <b>'+dn(start)+'</b>, and covers '+dn(start)+' to '+dn(end)+', with one slot per ID in the score array.'});
       const a=new Array(end-start+1).fill(0), now=[], parts={};
       LISTS.forEach((l,li)=>{while(pos[li]<l.items.length&&l.items[pos[li]][0]<=end){
         const [id,w]=l.items[pos[li]]; a[id-start]+=l.qw*w; now.push([li,pos[li]]);
         (parts[id]=parts[id]||[]).push(l.qw.toFixed(1)+' × '+w.toFixed(1)); pos[li]++;}});
       for(let j=0;j<a.length;j++)a[j]=Math.round(a[j]*100)/100;
       const desc=Object.keys(parts).map(id=>'<code>'+dn(id)+' = '+parts[id].join(' + ')+' = '+fmt1(a[id-start])+'</code>').join(', ');
-      snap({win,now,arr:a,msg:'Each list adds the elements that fall in the window, into slot <code>id - start</code>: '+desc+'.'});
+      snap({win,now,arr:a,msg:'Each list adds its elements in the window to slot <b>id - start</b>: '+desc+'.'});
       now.forEach(c=>doneCells.push(c));
       const notes=[];
       a.forEach((s,j)=>{ if(s>0){const id=start+j, t0=thr();
         if(pool.length<K){pool.push({id,s});notes.push('<code>'+dn(id)+'</code> ('+fmt1(s)+') enters: the pool has room');}
         else if(s>t0){const w=pool.findIndex(p=>p.s===t0);const out=pool[w].id;pool[w]={id,s};notes.push('<code>'+dn(id)+'</code> ('+fmt1(s)+') beats '+fmt1(t0)+' and replaces '+dn(out));}
         else notes.push('<code>'+dn(id)+'</code> ('+fmt1(s)+') does not beat '+fmt1(t0)+': dropped');}});
-      snap({win,arr:a,msg:'Now we read the array once. '+notes.join('; ')+'. Slots at 0 were touched by no list and are never returned.'});
+      snap({win,arr:a,msg:'The array is read once: '+notes.join('; ')+'. Slots at 0 were touched by no list and are never returned.'});
       const heads2=LISTS.map((l,i)=>pos[i]<l.items.length?l.items[pos[i]][0]:Infinity);
       const nxt=Math.min(...heads2);
       if(nxt===Infinity){
@@ -115,7 +112,7 @@ export function mount(node) {
         snap({win,arr:a,msg:'No list has elements left. Top-'+K+': '+top+'.'});
       } else {
         const g=nxt>end+1?[end+1,nxt-1]:null;
-        snap({win:null,gap:g,mark:nxt,msg:'Every cursor is now past '+dn(end)+'. <code>next_min_id</code> is the smallest id under any cursor: <code>'+dn(nxt)+'</code>. '+(g?'The ids between ('+dn(g[0])+' to '+dn(g[1])+') hold nothing, so they cost nothing.':'')});
+        snap({win:null,gap:g,mark:nxt,msg:'Every cursor is past '+dn(end)+', so <b>next_min_id</b> is <b>'+dn(nxt)+'</b>. '+(g?'The IDs in between ('+dn(g[0])+' to '+dn(g[1])+') hold nothing and cost nothing.':'')});
       }
       n++;
     }

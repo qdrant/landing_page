@@ -46,15 +46,14 @@ html[data-theme='dark'] .sp-bs { --sp-bg: #0b0f19; }
 .sp-bs .t-a { fill:var(--qi-accent) }
 @media (prefers-reduced-motion: reduce) { .sp-bs * { transition: none !important; } }
 
-.sp-bs .sp-step { display: flex; align-items: flex-start; gap: 12px; min-height: 5.2em; }
-.sp-bs .sp-step__num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--qi-fg); color: var(--qi-surface); font-family: var(--qi-mono); font-size: 14px; font-weight: 600; }
-.sp-bs .sp-step__text { margin: 0; font-size: 17px; line-height: 1.5; color: var(--qi-fg); }
-.sp-bs .sp-step__text code { font-family: var(--qi-mono); font-size: 15px; }
 
 /* Controls: solid buttons, with Step as the primary one. */
 .sp-bs .qi-group .qi-chip { padding: 8px 18px; border: 1.5px solid var(--qi-fg); border-radius: var(--qi-radius); background: var(--qi-surface); color: var(--qi-fg); font-size: 14px; font-weight: 600; line-height: 20px; }
 .sp-bs .qi-group .qi-chip:hover:not(:disabled) { background: var(--qi-border); color: var(--qi-fg); border-color: var(--qi-fg); }
-.sp-bs .qi-group .qi-chip:first-child { background: var(--qi-fg); color: var(--qi-surface); }
-.sp-bs .qi-group .qi-chip:first-child:hover:not(:disabled) { background: var(--qi-fg); color: var(--qi-surface); opacity: 0.88; }
+.sp-bs .qi-group .qi-chip--primary { background: var(--qi-fg); color: var(--qi-surface); }
+.sp-bs .qi-group .qi-chip--primary:hover:not(:disabled) { background: var(--qi-fg); color: var(--qi-surface); opacity: 0.88; }
 .sp-bs .qi-group .qi-chip[aria-pressed='true'] { background: var(--qi-fg); color: var(--qi-surface); }
 .sp-bs .qi-group .qi-chip:disabled { opacity: 0.4; cursor: default; }
+
+.sp-bs .qi-status { min-height: calc(3 * 1.45em); }
+.sp-bs .qi-status code { font-family: var(--qi-mono); font-size: 13px; }

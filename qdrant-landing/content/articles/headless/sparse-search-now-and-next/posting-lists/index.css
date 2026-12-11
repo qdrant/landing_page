@@ -1,5 +1,11 @@
-/* posting-lists island. Scoped under .pl; frames and titles come from the shared island styles. */
+/* posting-lists island. Scoped under .pl; controls, frames, and titles come from the shared island styles. */
 .pl { display: block; }
+.pl .qi-status { min-height: calc(2 * 1.45em); }
+.pl__swatch--cat1 { background: var(--qi-cat-1); }
+.pl__swatch--cat2 { background: var(--qi-cat-2); }
+.pl__swatch--cat3 { background: var(--qi-cat-3); }
+.pl__item { transition: opacity 0.25s; }
+.pl__item.is-dim { opacity: 0.22; }
 .pl__id { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 15px; font-weight: 600; }
 .pl__chiptext { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 14px; }
 .pl__term { font-family: var(--qi-mono); font-size: 18px; font-weight: 600; }
@@ -11,4 +17,5 @@
 .pl__chip--cat2, .pl__cell--cat2 { fill: var(--qi-cat-2); stroke: var(--qi-cat-2); }
 .pl__chip--cat3, .pl__cell--cat3 { fill: var(--qi-cat-3); stroke: var(--qi-cat-3); }
 .pl__celltext { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 14px; font-weight: 600; }
-.pl__cellweight { fill: var(--qi-muted); font-family: var(--qi-mono); font-size: 13px; }
+.pl__cellweight { fill: var(--qi-muted); font-family: var(--qi-mono); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .pl__item { transition: none; } }

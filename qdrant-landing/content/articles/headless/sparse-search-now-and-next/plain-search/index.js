@@ -7,31 +7,28 @@ export function mount(node) {
   node.innerHTML = `<div class="qi-fig">
   <div class="qi-controls">
     <div class="qi-group">
-      <button class="qi-chip" id="step" type="button">Step</button>
-      <button class="qi-chip" id="play" type="button" aria-pressed="false"><span>Play</span></button>
+      <button class="qi-chip" id="back" type="button">Back</button>
+      <button class="qi-chip qi-chip--primary" id="step" type="button">Step</button>
       <button class="qi-chip" id="reset" type="button">Reset</button>
     </div>
     <span class="qi-hint" id="hint"></span>
   </div>
 
   <svg class="qi-svg" id="svg" viewBox="0 0 900 372" role="img" aria-label="Plain search: for each point that survives the filter, ask every posting list whether it holds that id, then score."></svg>
-  <div class="sp-step"><span class="sp-step__num" id="num"></span><p class="sp-step__text" id="status" aria-live="polite"></p></div>
+  <p class="qi-status" id="status" aria-live="polite"></p>
 </div>`;
 
   const NS='http://www.w3.org/2000/svg';
   const $=s=>node.querySelector(s);
   function S(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;if(parent)parent.appendChild(e);return e;}
   function fmt(x){return x.toFixed(1);}
-  function player(frames,render,ms){
-    let i=0,timer=null;
-    const play=$('#play'),step=$('#step'),reset=$('#reset'),hint=$('#hint'),label=play.querySelector('span');
-    function show(n){i=n;render(frames[i],i);hint.textContent=(i+1)+' / '+frames.length;$('#num').textContent=i+1;step.disabled=i>=frames.length-1;}
-    function stop(){if(timer)clearInterval(timer);timer=null;play.setAttribute('aria-pressed','false');label.textContent=(i>=frames.length-1?'Replay':'Play');}
-    function start(){if(i>=frames.length-1)show(0);play.setAttribute('aria-pressed','true');label.textContent='Pause';
-      timer=setInterval(()=>{if(i<frames.length-1)show(i+1);if(i>=frames.length-1)stop();},ms);}
-    play.onclick=()=>{timer?stop():start();};
-    step.onclick=()=>{stop();if(i<frames.length-1)show(i+1);};
-    reset.onclick=()=>{stop();show(0);};
+  function player(frames,render){
+    let i=0;
+    const step=$('#step'),back=$('#back'),reset=$('#reset'),hint=$('#hint');
+    function show(n){i=n;render(frames[i],i);hint.textContent=(i+1)+' / '+frames.length;step.disabled=i>=frames.length-1;back.disabled=i<=0;}
+    step.onclick=()=>{if(i<frames.length-1)show(i+1);};
+    back.onclick=()=>{if(i>0)show(i-1);};
+    reset.onclick=()=>show(0);
     show(0);
   }
 
@@ -83,19 +80,19 @@ export function mount(node) {
   function simulate(){
     const frames=[], res=[], doneCells=[];
     const mk=o=>frames.push(Object.assign({cur:-1,now:[],done:doneCells.map(c=>c.slice()),res:res.map(r=>Object.assign({},r)),msg:''},o));
-    mk({msg:'The filter keeps only 4 points: <code>d3</code>, <code>d5</code>, <code>d9</code> and <code>d11</code>. That is few enough that plain search is cheaper than walking whole lists. For each kept point, in id order, we ask every list: do you hold this id?'});
+    mk({msg:'The filter keeps only 4 points: <b>d3, d5, d9, and d11</b>. Instead of walking whole lists, plain search asks every list whether it holds each kept ID.'});
     FILTER.forEach((id,k)=>{
       const found=[], parts=[]; let score=0;
       LISTS.forEach((l,li)=>l.items.forEach((it,i)=>{if(it[0]===id){found.push([li,i]);parts.push(l.qw.toFixed(1)+' × '+it[1].toFixed(1));score+=l.qw*it[1];}}));
       score=Math.round(score*100)/100;
       let msg;
-      if(!found.length){res.push({id,s:null});msg='Ask both lists about <code>'+dn(id)+'</code>. Neither holds it, so it shares no term with the query. It is skipped.';}
-      else{res.push({id,s:score});msg='Ask both lists about <code>'+dn(id)+'</code>. '+(found.length===2?'Both hold it':'Only <code>'+LISTS[found[0][0]].name+'</code> holds it')+'. Score: <code>'+parts.join(' + ')+' = '+fmt1(score)+'</code>.';}
+      if(!found.length){res.push({id,s:null});msg='<b>'+dn(id)+'</b> is in neither list, so it shares no term with the query and is skipped.';}
+      else{res.push({id,s:score});msg='<b>'+dn(id)+'</b> is '+(found.length===2?'in both lists':'only in <b>'+LISTS[found[0][0]].name+'</b>')+', so its score is <b>'+parts.join(' + ')+' = '+fmt1(score)+'</b>.';}
       mk({cur:k,now:found,msg});
       found.forEach(c=>doneCells.push(c));
     });
     const ranked=res.filter(r=>r.s!==null).sort((a,b)=>b.s-a.s).map(r=>dn(r.id)+' ('+fmt1(r.s)+')').join(', ');
-    mk({cur:FILTER.length,msg:'Done. Ranking: '+ranked+'. <code>d2</code>, <code>d7</code> and <code>d12</code> are in the lists but not in the filter, so they were never scored.'});
+    mk({cur:FILTER.length,msg:'<b>Ranking:</b> '+ranked+'. The IDs <b>d2, d7, and d12</b> are in the lists but not in the filter, so they were never scored.'});
     return frames;
   }
   const frames=simulate();

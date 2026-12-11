@@ -7,8 +7,8 @@ export function mount(node) {
   node.innerHTML = `<div class="qi-fig">
   <div class="qi-controls">
     <div class="qi-group">
-      <button class="qi-chip" id="step" type="button">Step</button>
-      <button class="qi-chip" id="play" type="button" aria-pressed="false"><span>Play</span></button>
+      <button class="qi-chip" id="back" type="button">Back</button>
+      <button class="qi-chip qi-chip--primary" id="step" type="button">Step</button>
       <button class="qi-chip" id="reset" type="button">Reset</button>
     </div>
     <span class="qi-hint" id="hint"></span>
@@ -22,16 +22,13 @@ export function mount(node) {
   const $=s=>node.querySelector(s);
   function S(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;if(parent)parent.appendChild(e);return e;}
   function fmt(x){return x.toFixed(1);}
-  function player(frames,render,ms){
-    let i=0,timer=null;
-    const play=$('#play'),step=$('#step'),reset=$('#reset'),hint=$('#hint'),label=play.querySelector('span');
-    function show(n){i=n;render(frames[i],i);hint.textContent=(i+1)+' / '+frames.length;step.disabled=i>=frames.length-1;}
-    function stop(){if(timer)clearInterval(timer);timer=null;play.setAttribute('aria-pressed','false');label.textContent=(i>=frames.length-1?'Replay':'Play');}
-    function start(){if(i>=frames.length-1)show(0);play.setAttribute('aria-pressed','true');label.textContent='Pause';
-      timer=setInterval(()=>{if(i<frames.length-1)show(i+1);if(i>=frames.length-1)stop();},ms);}
-    play.onclick=()=>{timer?stop():start();};
-    step.onclick=()=>{stop();if(i<frames.length-1)show(i+1);};
-    reset.onclick=()=>{stop();show(0);};
+  function player(frames,render){
+    let i=0;
+    const step=$('#step'),back=$('#back'),reset=$('#reset'),hint=$('#hint');
+    function show(n){i=n;render(frames[i],i);hint.textContent=(i+1)+' / '+frames.length;step.disabled=i>=frames.length-1;back.disabled=i<=0;}
+    step.onclick=()=>{if(i<frames.length-1)show(i+1);};
+    back.onclick=()=>{if(i>0)show(i-1);};
+    reset.onclick=()=>show(0);
     show(0);
   }
 

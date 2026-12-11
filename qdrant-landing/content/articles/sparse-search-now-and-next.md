@@ -16,10 +16,10 @@ keywords:
 category: qdrant-internals
 ---
 
-On a gloomy November Monday, a couple weeks ago, I came across a very interesting paper that claimed we could make exact sparse search 6 to 84 times faster than what it is today in Qdrant: since, in the past few months, I've been deep in research to improve the performance of sparse retrieval using approximate search, I was really curious to explore the tricks in the paper, and, in this article, I am going to guide you through them, after taking you on a tour of how Qdrant does sparse search today.
+On a gloomy November Monday, a couple weeks ago, we read a very interesting [paper](https://arxiv.org/pdf/2611.28555), claiming that exact sparse search could be made 6 to 84 times faster than what it is today in Qdrant. Since we have spent the past few months researching how to speed up sparse retrieval with approximate search, we were curious to explore the tricks behind that claim, and this article walks you through them, after a tour of how Qdrant does sparse search today. Along the way, we want to answer three questions: how does Qdrant answer a sparse query today, where does the time go, and which of the paper's ideas could make it faster?
 
-<aside status="info">
-    This article is the second of a two-parts series on sparse search. Here, I'll take a detailed look at search internals, so if you need a refresher of the basics I'd recommend reading the <a href="/articles/sparse-query-cutting/">first part</a>.
+<aside role="status">
+    This article is the second of a two-parts series on sparse search. Here, we'll take a detailed look at search internals, so if you need a refresher of the basics we'd recommend reading the <a href="/articles/sparse-query-cutting/">first part</a>.
 </aside>
 
 This article is intended for engineers who run or build search infrastructure and who like performance and optimizations: Rust code, deep technical explanations and numbers should be expected (_viewer discretion is advised_). 
@@ -28,7 +28,7 @@ This article is intended for engineers who run or build search infrastructure an
 
 Before talking about speed, let's understand what is being searched: Qdrant keeps, for every term (also called *dimension*), a *posting list* that holds the IDs of the points containing that term together with their weights, sorted by ID. A query is then answered by walking the posting lists of its terms and summing up the products of query weights and point weights.
 
-{{< island path="content/articles/headless/sparse-search-now-and-next/posting-lists" width="820" ratio="820 / 392" >}}
+{{< island path="content/articles/headless/sparse-search-now-and-next/posting-lists" width="760" ratio="760 / 300" >}}
 Diagram. Four documents with their terms and weights, and the posting lists built from them: for each term, the IDs of the documents that contain it with their weights, sorted by ID.
 {{< /island >}}
 
@@ -66,7 +66,7 @@ pub struct PostingList {
 }
 ```
 
-This is the mutable, in-memory index (`InvertedIndexRam`), the one that accepts writes and the one I will focus on, because it is where most of the interesting tricks live.
+This is the mutable, in-memory index (`InvertedIndexRam`), the one that accepts writes and the one we will focus on, because it is where most of the interesting tricks live.
 
 ## Where the Time Goes
 
@@ -154,7 +154,7 @@ Diagram. The mutable index lives only in RAM and accepts writes. Once a segment 
 
 ## What's Next for Qdrant: Approximate Sparse Search
 
-If you look at what I have just shown, every trick tries to make a query read fewer postings, and the most direct way to read fewer postings is to read fewer posting lists, which is the idea behind `max_sparse_dims`, coming in Qdrant 1.21 and described in [part one](/articles/sparse-query-cutting/) of this series: it limits a query to its top-N dimensions, selected by largest absolute weight, and thus limits the number of posting lists the query has to visit. It speeds up the long tail of queries (documents used as queries, p95 and p99) by 1.4 to 2.6 times while retaining 95% of recall, and it was inspired by [SEISMIC](https://dl.acm.org/doi/10.1145/3626772.3657769), an approximate sparse index from the [TuskANNy group](https://tuskanny.com), whose research our team keeps studying as a source of ideas for scaling approximate sparse search in Qdrant even further.
+If you look at what we have just seen, every trick tries to make a query read fewer postings, and the most direct way to read fewer postings is to read fewer posting lists, which is the idea behind `max_sparse_dims`, coming in Qdrant 1.21 and described in [part one](/articles/sparse-query-cutting/) of this series: it limits a query to its top-N dimensions, selected by largest absolute weight, and thus limits the number of posting lists the query has to visit. It speeds up the long tail of queries (documents used as queries, p95 and p99) by 1.4 to 2.6 times while retaining 95% of recall, and it was inspired by [SEISMIC](https://dl.acm.org/doi/10.1145/3626772.3657769), an approximate sparse index from the [TuskANNy group](https://tuskanny.com), whose research our team keeps studying as a source of ideas for scaling approximate sparse search in Qdrant even further.
 
 ## The Exact Alternative: The `abc` Index
 
@@ -162,7 +162,7 @@ Approximate search is not the only way to go faster, though, and the paper that 
 
 The paper argues that the belief that approximate indexes are always faster than exact ones is simply wrong. The author builds an exact index, with no parameters to tune and no recall to give up, entirely out of well-known information retrieval optimization techniques 
 
-On MS MARCO, encoded with four learned sparse models, Venturini reports the `abc` index being 6.5 to 84 times faster than the exact search of Qdrant, 13 to 55 times faster than that of Lucene, and, at a high number of results (k=1000), even faster than some approximate indexes, while being 1.5 to 3.6 times smaller. These are the authors's measurements and I have not reproduced them yet, but the gap is big enough to catch my attention and to make me ask myself: what makes the `abc` index so fast? As it turns out, nothing in the index per-se is really new, but the way optimizations are chained together is, and that's the core of the speedup.
+On MS MARCO, encoded with four learned sparse models, Venturini reports the `abc` index being 6.5 to 84 times faster than the exact search of Qdrant, 13 to 55 times faster than that of Lucene, and, at a high number of results (k=1000), even faster than some approximate indexes, while being 1.5 to 3.6 times smaller. These are the authors' measurements and we have not reproduced them yet, but the gap is big enough to catch our attention and to make us ask ourselves: what makes the `abc` index so fast? As it turns out, nothing in the index per-se is really new, but the way optimizations are chained together is, and that's the core of the speedup.
 
 | **Ingredient** | **What it does** |
 | --- | --- |
@@ -204,14 +204,12 @@ Diagram. The posting list for one term stores a used-blocks flag per block, then
 
 The reward for this layout comes at query time: if "we" appears only in block 1 and "love" in blocks 0 and 4, then for a query like "we love Qdrant" you can find the blocks that are worth visiting with a plain OR of the `used_blocks` of its terms (the paper uses bit vectors instead of booleans, but the idea is the same), and every block outside that result is skipped without being looked at.
 
-```
-              b0       b1        b2       b3       b4
-"we"         false    true     false    false    false
-"love"       true     false    false    false    true
-"qdrant"     true     false    true     false    false
-             -----------------------------------------
-OR           true     true     true     false    true
-```
+| Term | b0 | b1 | b2 | b3 | b4 |
+| --- | --- | --- | --- | --- | --- |
+| "we" | false | true | false | false | false |
+| "love" | true | false | false | false | true |
+| "Qdrant" | true | false | true | false | false |
+| **OR** | **true** | **true** | **true** | **false** | **true** |
 
 ### Scoring a Block
 
@@ -224,14 +222,14 @@ for block in blocks_to_visit {
 		// ignore if the term does not use the block
 		if !postings[term].used_blocks[block] { continue; }
 		for (offset, weight) in postings[term].offsets.iter().zip(postings[term].weights) {
-			// weights are stored as u8 and rescaled to f32 here, a detail I skip
+			// weights are stored as u8 and rescaled to f32 here, a detail we skip
 			scores[offset] += q_weight * weight as f32
 		}
 	}
 }
 ```
 
-When all terms are done, one pass over the array pushes the scores that beat the top-K threshold into the heap and resets each slot to zero. This might sounds familiar, as it is the same idea as Qdrant's batch scoring. There is, though, one difference that you can spot in the code: the slot is simply the offset inside the block, so the index never has to find where the next batch starts and never subtracts anything from the ID (in contrast to the `local_id = id - batch_start_id` line of the batch scoring code), and the 8,192 slots stay in the fastest CPU cache. 
+When all terms are done, one pass over the array pushes the scores that beat the top-K threshold into the heap and resets each slot to zero. This might sound familiar, as it is the same idea as Qdrant's batch scoring. There is, though, one difference that you can spot in the code: the slot is simply the offset inside the block, so the index never has to find where the next batch starts and never subtracts anything from the ID (in contrast to the `local_id = id - batch_start_id` line of the batch scoring code), and the 8,192 slots stay in the fastest CPU cache. 
 
 For a term that fills most of a block, the index uses a *dense block*, which drops the offsets and stores one weight for each of the 8,192 that can fall within it (if an ID is absent, which is rare in this case, a weight of `0.0` is used). Dense blocks turn scoring into a sequential loop that the CPU can vectorize.
 
@@ -249,7 +247,7 @@ Animated diagram comparing abc, which reads every block in ID order, with abc-bm
 
 ### Making Blocks Denser With Doc-ID Reordering
 
-Everything I have shown so far gets cheaper when posting lists touch fewer blocks, and the number of blocks a term touches depends on how documents are numbered, which is a choice left to whoever builds the index: if documents that contain the same terms are given neighboring IDs, a posting list gathers in a few blocks instead of being scattered over all of them.
+Everything we have seen so far gets cheaper when posting lists touch fewer blocks, and the number of blocks a term touches depends on how documents are numbered, which is a choice left to whoever builds the index: if documents that contain the same terms are given neighboring IDs, a posting list gathers in a few blocks instead of being scattered over all of them.
 
 {{< island path="content/articles/headless/sparse-search-now-and-next/doc-reordering" width="820" ratio="820 / 400" >}}
 Animated diagram. Sixteen documents in four blocks start in arrival order, with the documents of two terms mixed. Each term prefers the half of the node where it is more common, every document is ranked by that preference, and sorting the node and cutting it in the middle puts each term's documents in two neighboring blocks.
@@ -270,6 +268,6 @@ The results on CoCondenser, with 20 threads, are:
 
 ## What We Take From It
 
-The part that I find most interesting is that `abc` does not rely on a single clever trick, but on the way a few old ones compound once they share a layout. Beyond being a very interesting piece of research, this is also a useful lesson for anyone who maintains an inverted index, because the ideas it proposes can be applied incrementally to your solution: if your posting lists are already blocked, a dense score array per block and block-level upper bounds are cheap to add, and if they are not, a block layout with `u16` offsets is the change that makes everything else possible, while ID reordering is worth testing on its own, since it helps whatever you do afterwards.
+The part that we find most interesting is that `abc` does not rely on a single clever trick, but on the way a few old ones compound once they share a layout. Beyond being a very interesting piece of research, this is also a useful lesson for anyone who maintains an inverted index, because the ideas it proposes can be applied incrementally to your solution: if your posting lists are already blocked, a dense score array per block and block-level upper bounds are cheap to add, and if they are not, a block layout with `u16` offsets is the change that makes everything else possible, while ID reordering is worth testing on its own, since it helps whatever you do afterwards.
 
 For Qdrant this gives us two directions to work on at the same time: approximate search, starting with `max_sparse_dims` and with the ideas of SEISMIC, for the workloads that can trade a little recall for a lot of speed, and a faster exact search, for the ones that cannot, where `abc` is now the baseline that we want to measure ourselves against. Part of the fun of working on this is that nobody knows yet where the two meet, and we will keep sharing what we find along the way.

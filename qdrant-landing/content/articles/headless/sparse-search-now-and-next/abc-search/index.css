@@ -49,7 +49,10 @@ html[data-theme='dark'] .sp-as { --sp-bg: #0b0f19; }
 /* Controls: solid buttons, with Step as the primary one. */
 .sp-as .qi-group .qi-chip { padding: 8px 18px; border: 1.5px solid var(--qi-fg); border-radius: var(--qi-radius); background: var(--qi-surface); color: var(--qi-fg); font-size: 14px; font-weight: 600; line-height: 20px; }
 .sp-as .qi-group .qi-chip:hover:not(:disabled) { background: var(--qi-border); color: var(--qi-fg); border-color: var(--qi-fg); }
-.sp-as .qi-group .qi-chip:first-child { background: var(--qi-fg); color: var(--qi-surface); }
-.sp-as .qi-group .qi-chip:first-child:hover:not(:disabled) { background: var(--qi-fg); color: var(--qi-surface); opacity: 0.88; }
+.sp-as .qi-group .qi-chip--primary { background: var(--qi-fg); color: var(--qi-surface); }
+.sp-as .qi-group .qi-chip--primary:hover:not(:disabled) { background: var(--qi-fg); color: var(--qi-surface); opacity: 0.88; }
 .sp-as .qi-group .qi-chip[aria-pressed='true'] { background: var(--qi-fg); color: var(--qi-surface); }
 .sp-as .qi-group .qi-chip:disabled { opacity: 0.4; cursor: default; }
+
+.sp-as .qi-status { min-height: calc(3 * 1.45em); }
+.sp-as .qi-status code { font-family: var(--qi-mono); font-size: 13px; }

@@ -34,17 +34,17 @@ function el(name, attrs, text) {
 // next = mark next_min_id at d13, stretch = shade d9..d12, bound = show bound text, skip = love elements skipped.
 const FRAMES = [
   { mnw: true,
-    msg: 'In the mutable index every element carries one extra value, <code>max_next_weight</code>, which is the largest weight among the elements after it in the same list. For <code>d9</code> in <code>love</code> it is <code>0.3</code>, coming from <code>d15</code>, so it tells us the best the rest of the list can offer without reading it.' },
+    msg: 'Each element carries <b>max_next_weight</b>, the largest weight among the elements after it in its list. For <b>d9</b> in love it is 0.3, which comes from <b>d15</b>.' },
   { mnw: true, scored: true, pool: true,
-    msg: 'The first batch (<code>d1</code> to <code>d5</code>) is scored and the top-2 pool is full: <code>d2</code> has 9.0 and <code>d4</code> has 5.2, so the threshold is <code>5.2</code>. Now we ask whether the rest of the longest list can still change the top-2.' },
+    msg: 'The first batch (<b>d1</b> to <b>d5</b>) is scored and the top-2 pool is full, so the threshold is <b>5.2</b>. Can the rest of the longest list still change the top-2?' },
   { mnw: true, scored: true, pool: true, longest: true,
-    msg: '<code>love</code> is the longest list that remains (3 elements against 2 for <code>Qdrant</code>), so it is the one with the most to gain, and we move it to the front.' },
+    msg: '<b>love</b> is the longest remaining list (3 elements against 2), so it has the most to gain and goes first.' },
   { mnw: true, scored: true, pool: true, longest: true, next: true, stretch: true,
-    msg: '<code>next_min_id</code> is the smallest ID under the cursor of any other list, which is <code>d13</code> in <code>Qdrant</code>. The IDs from <code>d9</code> to <code>d12</code> are therefore covered by <code>love</code> alone, so their whole score would come from it.' },
+    msg: '<b>next_min_id</b> is the smallest ID under any other cursor: <b>d13</b>. The IDs from d9 to d12 are covered by <b>love</b> alone.' },
   { mnw: true, scored: true, pool: true, longest: true, next: true, stretch: true, bound: true,
-    msg: 'The best score a point in that stretch can reach is <code>max(weight, max_next_weight) × query weight</code>, which is <code>max(0.4, 0.3) × 1.0 = 0.4</code>. That is not higher than the threshold of <code>5.2</code>, so no point in the stretch can make it into the top-2.' },
+    msg: 'The best score possible there is <b>max(0.4, 0.3) × 1.0 = 0.4</b>, not higher than the threshold of <b>5.2</b>, so no point in the stretch can reach the top-2.' },
   { mnw: true, scored: true, pool: true, longest: true, next: true, stretch: true, bound: true, skip: true,
-    msg: 'We move the cursor of <code>love</code> ahead to <code>d13</code>, skipping <code>d9</code> and <code>d10</code> without reading them, and start the next batch there. Had the threshold been 0.2, the bound of 0.4 would have beaten it, and we would have scored the stretch as usual.' },
+    msg: 'The cursor of <b>love</b> moves ahead to <b>d13</b>, skipping d9 and d10 unread. With a threshold of 0.2, the bound of 0.4 would win and the stretch would be scored.' },
 ];
 
 export function mount(node) {
@@ -53,23 +53,22 @@ export function mount(node) {
     '<div class="qi-fig">',
     '  <div class="qi-controls">',
     '    <div class="qi-group">',
-    '      <button class="qi-chip" type="button" data-act="step">Step</button>',
-    '      <button class="qi-chip" type="button" data-act="play" aria-pressed="false"><span>Play</span></button>',
+    '      <button class="qi-chip" type="button" data-act="back">Back</button>',
+    '      <button class="qi-chip qi-chip--primary" type="button" data-act="step">Step</button>',
     '      <button class="qi-chip" type="button" data-act="reset">Reset</button>',
     '    </div>',
     '    <span class="qi-hint"></span>',
     '  </div>',
     '  <svg class="qi-svg" viewBox="0 0 900 386" role="img" aria-label="Pruning with max_next_weight: after the first batch the top-2 pool is full, the longest remaining list is love, the stretch of IDs only it covers has a best possible score of 0.4, which is below the threshold of 5.2, so its cursor skips ahead."></svg>',
-    '  <div class="mw-step"><span class="mw-step__num"></span><p class="mw-step__text" role="status" aria-live="polite"></p></div>',
+    '  <p class="qi-status" role="status" aria-live="polite"></p>',
     '</div>',
   ].join('');
 
   const svg = node.querySelector('svg');
-  const text = node.querySelector('.mw-step__text');
-  const num = node.querySelector('.mw-step__num');
+  const text = node.querySelector('.qi-status');
   const hint = node.querySelector('.qi-hint');
   const stepBtn = node.querySelector('[data-act="step"]');
-  const playBtn = node.querySelector('[data-act="play"]');
+  const backBtn = node.querySelector('[data-act="back"]');
   const resetBtn = node.querySelector('[data-act="reset"]');
 
   svg.appendChild(el('rect', { class: 'qi-frame', x: 0.5, y: 0.5, width: 899, height: 378, rx: 8 }));
@@ -129,7 +128,6 @@ export function mount(node) {
   svg.appendChild(pool);
 
   let i = 0;
-  let timer = null;
 
   function show(n) {
     i = n;
@@ -147,29 +145,15 @@ export function mount(node) {
       g.setAttribute('class', `mw__cell mw__cell--${rows[r].cls}${done ? ' is-done' : ''}${hot && !skipped ? ' is-hot' : ''}${skipped ? ' is-skip' : ''}`);
     }));
     text.innerHTML = f.msg;
-    num.textContent = i + 1;
     hint.textContent = `${i + 1} / ${FRAMES.length}`;
     stepBtn.disabled = i >= FRAMES.length - 1;
-    if (i >= FRAMES.length - 1) stop();
+    backBtn.disabled = i <= 0;
   }
 
-  function stop() {
-    if (timer) clearInterval(timer);
-    timer = null;
-    playBtn.setAttribute('aria-pressed', 'false');
-    playBtn.querySelector('span').textContent = i >= FRAMES.length - 1 ? 'Replay' : 'Play';
-  }
 
-  function start() {
-    if (i >= FRAMES.length - 1) show(0);
-    playBtn.setAttribute('aria-pressed', 'true');
-    playBtn.querySelector('span').textContent = 'Pause';
-    timer = setInterval(() => { if (i < FRAMES.length - 1) show(i + 1); }, 5000);
-  }
-
-  stepBtn.addEventListener('click', () => { stop(); if (i < FRAMES.length - 1) show(i + 1); });
-  playBtn.addEventListener('click', () => { if (timer) stop(); else start(); });
-  resetBtn.addEventListener('click', () => { stop(); show(0); });
+  stepBtn.addEventListener('click', () => { if (i < FRAMES.length - 1) show(i + 1); });
+  backBtn.addEventListener('click', () => { if (i > 0) show(i - 1); });
+  resetBtn.addEventListener('click', () => show(0));
 
   show(0);
   node.dispatchEvent(new CustomEvent('island:ready', { bubbles: true }));

@@ -45,15 +45,15 @@ const input = [...DOCS].map((_, i) => i);
 
 const FRAMES = [
   { pos: input, counts: false, labels: false, cut: false,
-    msg: 'Documents are numbered in the order they arrived, so the ones that contain <code>love</code> and the ones that contain <code>Qdrant</code> are mixed, and each term has to visit all 4 blocks.' },
+    msg: 'In this toy collection, documents are numbered in arrival order, so <b>love</b> and <b>Qdrant</b> documents are mixed and each term visits all 4 blocks.' },
   { pos: input, counts: true, labels: false, cut: false,
-    msg: 'Reordering splits the node in two halves and counts where each term occurs. <code>love</code> is in 5 documents of the first half and 3 of the second, so it prefers the first, and <code>Qdrant</code> is the other way around, so it prefers the second.' },
+    msg: 'Count each term in the two halves of the node: <b>love</b> is in 5 documents of the first half and 3 of the second, so it prefers the first. <b>Qdrant</b> prefers the second.' },
   { pos: input, counts: true, labels: true, cut: false,
-    msg: 'Every document is ranked by the preference of its terms: a document with <code>love</code> wants the first half, and a document with <code>Qdrant</code> wants the second. (A document with terms that disagree would end up near the cut.)' },
+    msg: 'Rank every document by the half its term prefers. A document whose terms disagree would end up near the cut.' },
   { pos: sorted, counts: false, labels: true, cut: true,
-    msg: 'We sort the node by this rank and cut it in the middle. Documents that share a term are now neighbors and have new IDs, so each term has to visit only 2 blocks.' },
+    msg: 'Sort by that rank and cut in the middle. Documents that share a term are now neighbors with new IDs, and each term visits only 2 blocks.' },
   { pos: sorted, counts: false, labels: false, cut: true,
-    msg: 'The real index repeats the same round inside each half, and keeps going until nodes are small (256 documents), with cuts placed at block boundaries.' },
+    msg: 'The real index repeats this inside each half until nodes are small (256 documents), with cuts at block boundaries.' },
 ];
 
 export function mount(node) {
@@ -62,8 +62,8 @@ export function mount(node) {
     '<div class="qi-fig">',
     '  <div class="qi-controls">',
     '    <div class="qi-group">',
-    '      <button class="qi-chip" type="button" data-act="step">Step</button>',
-    '      <button class="qi-chip" type="button" data-act="play" aria-pressed="false"><span>Play</span></button>',
+    '      <button class="qi-chip" type="button" data-act="back">Back</button>',
+    '      <button class="qi-chip qi-chip--primary" type="button" data-act="step">Step</button>',
     '      <button class="qi-chip" type="button" data-act="reset">Reset</button>',
     '    </div>',
     '    <span class="qi-hint"></span>',
@@ -77,7 +77,7 @@ export function mount(node) {
   const status = node.querySelector('.qi-status');
   const hint = node.querySelector('.qi-hint');
   const stepBtn = node.querySelector('[data-act="step"]');
-  const playBtn = node.querySelector('[data-act="play"]');
+  const backBtn = node.querySelector('[data-act="back"]');
   const resetBtn = node.querySelector('[data-act="reset"]');
 
   svg.appendChild(el('rect', { class: 'qi-frame', x: 0.5, y: 0.5, width: 819, height: 261, rx: 8 }));
@@ -126,7 +126,6 @@ export function mount(node) {
   });
 
   let i = 0;
-  let timer = null;
 
   function show(n) {
     i = n;
@@ -143,26 +142,13 @@ export function mount(node) {
     status.innerHTML = f.msg;
     hint.textContent = `${i + 1} / ${FRAMES.length}`;
     stepBtn.disabled = i >= FRAMES.length - 1;
-    if (i >= FRAMES.length - 1) stop();
+    backBtn.disabled = i <= 0;
   }
 
-  function stop() {
-    if (timer) clearInterval(timer);
-    timer = null;
-    playBtn.setAttribute('aria-pressed', 'false');
-    playBtn.querySelector('span').textContent = i >= FRAMES.length - 1 ? 'Replay' : 'Play';
-  }
 
-  function start() {
-    if (i >= FRAMES.length - 1) show(0);
-    playBtn.setAttribute('aria-pressed', 'true');
-    playBtn.querySelector('span').textContent = 'Pause';
-    timer = setInterval(() => { if (i < FRAMES.length - 1) show(i + 1); }, 5000);
-  }
-
-  stepBtn.addEventListener('click', () => { stop(); if (i < FRAMES.length - 1) show(i + 1); });
-  playBtn.addEventListener('click', () => { if (timer) stop(); else start(); });
-  resetBtn.addEventListener('click', () => { stop(); show(0); });
+  stepBtn.addEventListener('click', () => { if (i < FRAMES.length - 1) show(i + 1); });
+  backBtn.addEventListener('click', () => { if (i > 0) show(i - 1); });
+  resetBtn.addEventListener('click', () => show(0));
 
   show(0);
   node.dispatchEvent(new CustomEvent('island:ready', { bubbles: true }));
