@@ -32,15 +32,6 @@ profiles:
   location: Italy
   photo: /img/stars/nicola-procopio.jpg
   linkedin: https://www.linkedin.com/in/nicolaprocopio/
-- name: Miguel Otero Pedrido
-  role: Founder @ The Neural Maze
-  location: Spain
-  photo: /img/stars/miguel-otero.jpg
-  linkedin: https://www.linkedin.com/in/migueloteropedrido/
-- name: Benito Martin
-  role: Independent Consultant
-  location: Switzerland
-  photo: /img/stars/benito-martin.jpg
 - name: Eduardo Vasquez
   role: Data Scientist and MLOps Engineer
   location: Belgium
@@ -66,15 +57,6 @@ profiles:
   location: India
   photo: /img/stars/saurabh-rai.jpg
   linkedin: https://www.linkedin.com/in/srbhr/
-- name: Roan Weigert
-  role: DevRel AI Engineer @ APARAVI
-  location: United States
-  photo: /img/stars/roan-weigert.jpg
-  linkedin: https://www.linkedin.com/in/-roan/
-- name: Deepak Chawla
-  role: Founder @ HiDevs
-  location: India
-  photo: /img/stars/deepak-chawla.jpg
 - name: Faraz Gurramkonda
   role: AI Software Engineer @ Great Lakes Civil Services
   location: United States
@@ -125,4 +107,24 @@ profiles:
   location: Tunisia
   photo: /img/stars/hafedh-hichri.png
   linkedin: https://www.linkedin.com/in/hafedh-hichri/
+- name: Val Araújo
+  role: Software Engineer | Python & Applied AI
+  location: Brazil
+  photo: /img/stars/val-araujo.jpg
+  linkedin: https://www.linkedin.com/in/val-araujo-barbosa/
+- name: Oumayma Essarhi
+  role: Data Scientist
+  location: Morocco
+  photo: /img/stars/oumayma-essarhi.jpg
+  linkedin: https://www.linkedin.com/in/oumayma-essarhi/
+- name: Hrishikesh Yadav
+  role: Developer Advocate @ TwelveLabs
+  location: Germany
+  photo: /img/stars/hrishikesh-yadav.jpg
+  linkedin: https://www.linkedin.com/in/hrishikesh-yadav-aa748121a/
+- name: Aditya Gupta
+  role: Senior Technical Product Manager @ SDVerse
+  location: United States
+  photo: /img/stars/aditya-gupta.jpg
+  linkedin: https://www.linkedin.com/in/adityagupta1994/
 ---

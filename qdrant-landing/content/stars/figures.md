@@ -5,7 +5,7 @@ layout: cells
 items:
 - value: "23"
   label: Active Stars
-- value: "9"
+- value: "10"
   label: Countries
 - value: 10+
   label: Talks Given
