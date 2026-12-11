@@ -201,8 +201,9 @@
   align-items: center;
   block-size: 32px;
 }
+/* 10rem at most (the kit's max-w-40, 2026-12-09: a wordmark at twice the area needs the room). */
 .integrations-directory__logo {
-  --brand-logo-max-width: 9rem;
+  --brand-logo-max-width: 10rem;
   color: var(--foreground);
 }
 /* The name at the card heading's size (the kit's heading.card). */

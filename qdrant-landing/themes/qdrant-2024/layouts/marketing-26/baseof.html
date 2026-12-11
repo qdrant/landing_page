@@ -9,7 +9,8 @@
          announcement: { text, tag?, link? }                 optional, the announcement bar above the navbar
                                                              (partials/marketing-26/sections/announcement-bar.html)
          navbar: { sticky: bool, featured: map }             optional; featured as the navbar partial's
-         footer: { variant: full | minimal }                 optional
+         footer: { variant: full | minimal, newsletter: bool } optional; newsletter: false leaves out the
+                                                             full footer's sign-up, on a page that is the sign-up
          journeyTracking: bool   optional, Segment click, scroll, and section-view tracking (js/cjp-tracking.js)
 
        The shell itself is in partials/marketing-26/shell-start.html and shell-end.html, shared with the home page

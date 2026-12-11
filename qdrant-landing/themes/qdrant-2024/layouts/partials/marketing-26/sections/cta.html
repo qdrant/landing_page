@@ -12,13 +12,18 @@
                          "band" (one slim line between sections), or "command" (the title as a command at a prompt in
                          a terminal window, with a blinking caret, web.css .web-caret; approved by the design lead,
                          2026-12-04, for a closing line that speaks like a console)
+    command      string  optional, centered only: a command to run (an install line), under the buttons as the site's
+                         line to copy (components/copy-snippet.html), small and in mono, never a button's label (the
+                         kit's 1.8, design lead, 2026-12-09)
 */ -}}
 {{- if not .title }}{{ errorf "marketing-26/cta: title is required (page %s)" .page.File.Path }}{{ end -}}
 {{- if not .primary }}{{ errorf "marketing-26/cta: primary is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $layout := .layout | default "centered" -}}
 {{- if not (in (slice "centered" "panel" "band" "command") $layout) }}{{ errorf "marketing-26/cta: layout %q is not centered, panel, band, or command" $layout }}{{ end -}}
-{{- /* Large buttons in every layout, the band included, as the kit's. */ -}}
-{{- $size := "lg" -}}
+{{- /* The large button closes a page (centered, panel, command); a band sits in the page's content, where every
+       button is the medium 36px one (the kit's 1.9, design lead, 2026-12-10). */ -}}
+{{- $size := cond (eq $layout "band") "default" "lg" -}}
+{{- if and .command (ne $layout "centered") }}{{ errorf "marketing-26/cta: command is for the centered layout only (page %s)" .page.File.Path }}{{ end -}}
 {{- /* Never two primaries side by side: of the two, the one to sign up, then contact, then log in leads
        (lib/action-group.html, the kit's ActionGroup). */ -}}
 {{- $buttons := slice (dict "label" .primary.label "href" .primary.href "size" $size) -}}
@@ -64,6 +69,7 @@
     <h2 class="heading-statement cta__statement" id="{{ $titleId }}">{{ .title }}</h2>
     {{- with .description }}<p class="text-lead cta__description">{{ . }}</p>{{ end }}
     <div class="cta__actions">{{ $actions | safeHTML }}</div>
+    {{- with .command }}<div class="cta__command-line">{{ partial "marketing-26/components/copy-snippet.html" (dict "page" $.page "text" . "language" "shell") }}</div>{{ end }}
     {{- end }}
   </div>
 </section>

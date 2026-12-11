@@ -132,3 +132,10 @@
 .section-header__whole {
   white-space: nowrap;
 }
+
+/* A description of more than one paragraph: each its own, 16px apart (the kit, the review, 2026-12-09). */
+.section-header__paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+}

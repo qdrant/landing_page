@@ -12,6 +12,8 @@ title: Subscribe
 description: Subscribe
 type: marketing-26/subscribe
 outputs: [html, markdown]
+# The page is the sign-up, so the footer leaves out its own: one sign-up at a time (the kit, design lead, 2026-12-09).
+footer: { newsletter: false }
 cascade:
   # The section files: listed only here, never pages of their own.
   - target: { kind: page }

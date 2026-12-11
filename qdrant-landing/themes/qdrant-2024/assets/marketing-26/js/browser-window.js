@@ -31,9 +31,13 @@ class QdBrowserWindow extends HTMLElement {
 
   fit() {
     const fits = (Math.min(this.maxWidth, this.clientWidth) - SIDE * 2) / this.frameWidth;
-    const scale = Math.max(this.minScale, fits);
+    // Only a phone keeps the window at its smallest scale and lets it run off the screen's right edge. From 768px it
+    // fits its column, however small that makes it, so it never covers the rail or cuts a control at the screen's
+    // edge (the kit, the review, 2026-12-10).
+    const phone = document.documentElement.clientWidth < 768;
+    const scale = phone ? Math.max(this.minScale, fits) : fits;
     const bleed =
-      fits < this.minScale
+      phone && fits < this.minScale
         ? Math.max(0, document.documentElement.clientWidth - this.getBoundingClientRect().right)
         : 0;
     this.style.setProperty('--browser-window-scale', String(scale));

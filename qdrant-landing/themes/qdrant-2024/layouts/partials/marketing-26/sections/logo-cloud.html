@@ -42,12 +42,14 @@
     {{- end }}
 
     {{- if eq $layout "grid" }}
-    {{- /* Columns follow the number of logos (the kit, 2026-12-01): rows of 6 when they divide by 6 (3 on tablets), of 5
-         when by 5, else of 7 (4 on tablets). The grid never shows an empty cell: where a row comes up short at some
-         width, the last cell spans what the row has left (--span, --span-md, --span-lg). */}}
+    {{- /* Columns follow the number of logos (the kit, 2026-12-01): rows of 8 from xl when they divide by 8 (4 below, the
+         kit's 1.6, design lead, 2026-12-09: at 1024 an eighth of the row is too narrow for a wide wordmark), of 6 when
+         by 6 (3 on tablets), of 5 when by 5, else of 7 (4 on tablets). The grid never shows an empty cell: where a row
+         comes up short at some width, the last cell spans what the row has left (--span, --span-md, --span-lg); a
+         count that divides by 8 fills every row at every width. */}}
     {{- $cells := len .logos }}
-    {{- $lg := cond (eq (mod $cells 6) 0) 6 (cond (eq (mod $cells 5) 0) 5 7) }}
-    {{- $md := index (dict "6" 3 "5" 5 "7" 4) (string $lg) }}
+    {{- $lg := cond (eq (mod $cells 8) 0) 8 (cond (eq (mod $cells 6) 0) 6 (cond (eq (mod $cells 5) 0) 5 7)) }}
+    {{- $md := index (dict "8" 4 "6" 3 "5" 5 "7" 4) (string $lg) }}
     {{- $span := slice }}
     {{- range $cols := slice 2 $md $lg }}{{ $span = $span | append (add (mod (sub $cols (mod $cells $cols)) $cols) 1) }}{{ end }}
     <ul class="logo-cloud__grid web-grid" data-columns="{{ $lg }}">

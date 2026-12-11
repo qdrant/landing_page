@@ -63,7 +63,16 @@
 .logo-cloud__grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 
-  /* Rows of 7 from lg (4 on tablets), of 6 (3 on tablets), or of 5, by the number of cells (sections/logo-cloud.html). */
+  /* Rows of 8 from xl (4 below), of 7 from lg (4 on tablets), of 6 (3 on tablets), or of 5, by the number of cells
+     (sections/logo-cloud.html). */
+  &[data-columns="8"] {
+    @media (width >= 768px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    @media (width >= 1280px) {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
   &[data-columns="7"] {
     @media (width >= 768px) {
       grid-template-columns: repeat(4, minmax(0, 1fr));

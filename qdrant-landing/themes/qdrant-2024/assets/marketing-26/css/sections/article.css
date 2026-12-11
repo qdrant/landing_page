@@ -31,13 +31,15 @@
   border-radius: var(--qd-radius-full);
   background: var(--web-line-strong);
 }
+/* The post's image, like its thumbnail on the blog, has 4px corners, its tray 4px more (the kit's 1.10, design lead,
+   2026-12-09). */
 .article__hero {
-  border-radius: calc(var(--radius-xl) + 4px);
+  border-radius: calc(var(--radius-sm) + 4px);
 }
 .article__hero-plate {
   aspect-ratio: 21 / 9;
   overflow: hidden;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-sm);
 
   & > img {
     display: block;

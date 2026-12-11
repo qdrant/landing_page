@@ -57,3 +57,25 @@
     line-height: 1;
   }
 }
+
+/* A customer's logo as a section's media (visuals/customer-logo.html): white on dark, its own colors on light. */
+.customer-logo-visual {
+  display: contents;
+
+  & .customer-logo-visual__light {
+    max-inline-size: 100%;
+    color: var(--qd-color-neutral-0);
+  }
+  & .customer-logo-visual__color {
+    display: none;
+    max-inline-size: 100%;
+  }
+}
+[data-theme="light"] .customer-logo-visual {
+  & .customer-logo-visual__light {
+    display: none;
+  }
+  & .customer-logo-visual__color {
+    display: block;
+  }
+}

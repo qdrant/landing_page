@@ -1,0 +1,30 @@
+{{- /*
+  photo-strip: a row of team photos that drifts slowly sideways, like the logo marquee (web.css .web-marquee), faded
+  at both ends and reaching the rails, still on hover and for reduced motion. Kit: web/visuals/photo-strip.tsx (About,
+  design lead, 2026-12-09), 224px tall with the plates' corners.
+
+  Params:
+    page    Page    required
+    photos  slice   required, the photos' paths, each 900 by 541 like qdrant.tech's (/img/carousel/)
+    id      string  optional, the section's id
+
+  The photos carry no information of their own (the site's alt text is "Team logo"), so they're decorative: empty alt
+  text, the section hidden from screen readers, and no Markdown variant. The list is drawn twice, so a lap ends where
+  it began.
+*/ -}}
+{{- if not .photos }}{{ errorf "marketing-26/photo-strip: photos is required (page %s)" .page.File.Path }}{{ end -}}
+<div class="photo-strip section web-seam" data-spacing="compact" aria-hidden="true"{{ with .id }} id="{{ . }}"{{ end }}>
+  {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="section__inner">
+    <div class="photo-strip__marquee web-marquee web-bleed">
+      <ul class="photo-strip__track web-marquee-track">
+        {{- range slice 1 2 }}
+        {{- range $.photos }}
+        <li><img class="photo-strip__photo" src="{{ . }}" alt="" width="900" height="541" loading="lazy" decoding="async"></li>
+        {{- end }}
+        {{- end }}
+      </ul>
+    </div>
+  </div>
+</div>
+{{- /* */ -}}

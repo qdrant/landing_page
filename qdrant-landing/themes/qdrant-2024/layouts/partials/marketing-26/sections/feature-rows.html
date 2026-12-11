@@ -15,6 +15,8 @@
                          layouts/partials/marketing-26/patterns/ (approved patterns only: "depth-haze")
     surface      string  optional: "default" or "raised"
     id           string  optional
+    tight        string  optional: "start", "end", or "both", that side of the section at the compact 80px from lg too,
+                         where it continues the section next to it (layout.css; the kit's Resilience, 2026-12-10)
 
   A row starts with its icon on a tile only when it has one, never a number, and its title is one step under the
   section's H2 (heading-row: 20px, 24px from md, 32px from lg; the kit's feature-rows.tsx, design lead, 2026-12-01).
@@ -35,7 +37,7 @@
 {{- with $titleText }}{{ $titleId = printf "%s-title" (urlize .) }}{{ end -}}
 
 <section class="feature-rows section web-seam" data-spacing="default"{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}
-  {{- with .surface }} data-surface="{{ . }}"{{ end }}{{ with .id }} id="{{ . }}"{{ end }}>
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}{{ with .id }} id="{{ . }}"{{ end }}{{ with .tight }} data-tight="{{ . }}"{{ end }}>
   {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner feature-rows__inner">
     {{- with .header }}

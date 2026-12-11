@@ -5,13 +5,44 @@
 .changelog [hidden] {
   display: none;
 }
+/* The feed in a 768px column at the center of the page and, from lg, the months as contents on its right, sticky,
+   the two together at the center, 96px apart (the kit's 2.1, design lead, 2026-12-09). */
+.changelog__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 48rem);
+  justify-content: center;
+  align-items: start;
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 48rem) 16rem;
+    column-gap: var(--qd-spacing-96);
+  }
+}
+.changelog__aside {
+  display: none;
+
+  @media (width >= 1024px) {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    inset-block-start: var(--qd-spacing-32);
+    min-inline-size: 0;
+    max-block-size: calc(100vh - var(--qd-spacing-64));
+    overflow-y: auto;
+  }
+}
 .changelog__feed {
   display: flex;
   flex-direction: column;
+  grid-column: 1;
+  grid-row: 1;
   gap: var(--qd-spacing-48);
   inline-size: 100%;
-  max-inline-size: 48rem;
-  margin-inline: auto;
+  min-inline-size: 0;
+}
+.changelog__month-title {
+  scroll-margin-block-start: 6rem;
 }
 .changelog__filters {
   display: flex;

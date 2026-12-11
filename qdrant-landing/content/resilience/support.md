@@ -1,11 +1,14 @@
 ---
 section: feature-grid
+# The two cards (support.md) continue the capability rows, so the space around their seam is the compact 80px on
+# each side, 160px instead of 240px (the kit, design lead, 2026-12-10).
+tight: both
 weight: 60
 columns: 2
 items:
   - id: support
     tag: Tier-dependent
-    icon: phone
+    icon: life-buoy
     tone: blue
     title: Engineering Support
     points:
@@ -16,7 +19,7 @@ items:
     link: { label: See Support SLAs, href: "https://cloud.qdrant.io/sla" }
   - id: multi-az-placement
     tag: Premium-tier
-    icon: trophy
+    icon: globe
     tone: orange
     title: Multi-AZ Placement
     points:
@@ -25,4 +28,6 @@ items:
       - label: Guarantees
         text: An uptime SLA of up to 99.95% on the Premium tier with Multi-AZ enabled. Traffic reroutes across zones automatically, with no client-side changes.
     link: { label: Start Free, href: "https://cloud.qdrant.io/signup" }
+    # A card that ends in a call to action: its link as a button (the kit, 2026-12-10).
+    button: true
 ---

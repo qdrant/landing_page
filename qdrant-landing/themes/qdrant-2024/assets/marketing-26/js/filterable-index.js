@@ -20,6 +20,7 @@ class QdFilterableIndex extends HTMLElement {
     }));
     this.list = this.querySelector('ul[data-view]');
     this.count = this.querySelector('[data-count]');
+    this.countLabel = this.querySelector('[data-count-label]');
     this.empty = this.querySelector('[data-empty]');
     this.clearButtons = [...this.querySelectorAll('[data-clear]')];
     this.viewButtons = [...this.querySelectorAll('button[data-view]')];
@@ -67,6 +68,8 @@ class QdFilterableIndex extends HTMLElement {
     });
 
     this.count.textContent = String(shown);
+    // The count names what it counts, one or many (the kit's 1.6): "1 story", "12 stories".
+    this.countLabel.textContent = this.countLabel.dataset[shown === 1 ? 'one' : 'many'];
     this.list.hidden = shown === 0;
     this.empty.hidden = shown > 0;
     // The sidebar's clear button shows once a filter is on, as the kit's.

@@ -1,6 +1,8 @@
 {{- /*
   console-backup-schedule: the Qdrant Cloud Console's "Set up Backup Schedule" dialog, a dialog-looking card in a
-  faint frame at 75% (55% on phones), with the Honest Note over its bottom edge. The dialog is product UI, so its
+  faint frame at 75% (55% on phones), over the Honest Note. The note is in the frame's flow at its bottom, and the
+  dialog's area above it ends in a 56px fade into the frame, so however many lines the note takes (more on a narrow
+  frame), it never cuts a line of the dialog in half (the kit, the review, 2026-12-10). The dialog is product UI, so its
   accent is indigo (data-context="product"); one image for assistive tech, inert inside. The note is real text.
   A visual for a section's `visual` slot: 516 by 500, narrower on a phone.
   Kit: web/visuals/console.tsx (ConsoleBackupSchedule, BackupScheduleMockup), copy from the Resilience page's

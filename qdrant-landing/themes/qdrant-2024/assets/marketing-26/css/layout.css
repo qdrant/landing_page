@@ -24,6 +24,17 @@
   &[data-spacing="compact"] {
     padding-block: var(--qd-layout-section-padding-min);
   }
+  /* A side kept at the compact 80px from lg too, where a section continues the one next to it (a section's `tight`:
+     the kit's Resilience, design lead, 2026-12-10: its two cards continue the capability rows, 160px from the last row
+     instead of 240px). */
+  &[data-tight="start"],
+  &[data-tight="both"] {
+    padding-block-start: var(--qd-layout-section-padding-min);
+  }
+  &[data-tight="end"],
+  &[data-tight="both"] {
+    padding-block-end: var(--qd-layout-section-padding-min);
+  }
 }
 
 .section__inner {

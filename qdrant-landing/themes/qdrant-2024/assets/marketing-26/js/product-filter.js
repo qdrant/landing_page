@@ -10,7 +10,9 @@
  *     ([data-group-count]) follows; the empty text ([data-empty]) shows when nothing does;
  *   - each tab's count ([data-count]) is of the items its option keeps, within another row's choice when the row
  *     says so (data-counts-by);
- *   - with data-lead-node, the first item shown has the indigo node and the others the quiet one (the changelog).
+ *   - with data-lead-node, the first item shown has the indigo node and the others the quiet one (the changelog);
+ *   - a link to a group ([data-group-link="<the group's data-group>"]) hides with its group, and a list of them
+ *     ([data-groups-nav], the changelog's months) hides when fewer than two groups show.
  * The tabs are buttons with aria-pressed, so the keyboard needs nothing more.
  */
 class QdProductFilter extends HTMLElement {
@@ -52,17 +54,24 @@ class QdProductFilter extends HTMLElement {
       }
       if (show) first = false;
     });
+    let groupsShown = 0;
     this.groups.forEach((group) => {
       const count = group.querySelectorAll('[data-item]:not([hidden])').length;
       group.hidden = count === 0;
+      if (count > 0) groupsShown += 1;
       const label = group.querySelector('[data-group-count]');
       if (label) label.textContent = String(count);
+      const link = group.dataset.group && this.querySelector(`[data-group-link="${group.dataset.group}"]`);
+      if (link) link.hidden = count === 0;
     });
+    const nav = this.querySelector('[data-groups-nav]');
+    if (nav) nav.hidden = groupsShown < 2;
     if (this.empty) this.empty.hidden = shown > 0;
 
     this.rows.forEach((row) => {
       const name = row.dataset.filter;
-      const by = row.dataset.countsBy;
+      // Only a row that's there: a page may leave the other row out (the changelog's year, with one year).
+      const by = row.dataset.countsBy in chosen ? row.dataset.countsBy : undefined;
       row.querySelectorAll('button[data-value]').forEach((tab) => {
         const n = this.items.filter(
           (item) => keeps(item, name, tab.dataset.value) && (!by || keeps(item, by, chosen[by]))

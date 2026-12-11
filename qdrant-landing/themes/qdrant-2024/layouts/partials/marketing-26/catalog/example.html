@@ -1,6 +1,6 @@
 {{- /*
-  example: one catalog example (data/marketing-26/catalog.yaml): a section as a page uses it (`from`, a section file, with
-  optional `with` overrides), a section entry (`entry`), one of the catalog's blocks (`block`), or a line of text
+  example: one catalog example (data/marketing-26/catalog.yaml): a section as a page uses it (`from`, a section file, or
+  with `index`, that entry of a page's own `sections` list, like the benchmark page's; with optional `with` overrides), a section entry (`entry`), one of the catalog's blocks (`block`), or a line of text
   (`note`).
 
   Params:
@@ -14,6 +14,7 @@
     {{- $file := site.GetPage (printf "/%s" .page) -}}
     {{- if not $file }}{{ errorf "marketing-26 catalog: no content/%s.md" .page }}{{ end -}}
     {{- $entry = partial "marketing-26/lib/section-data.html" $file -}}
+    {{- if isset . "index" }}{{ $entry = index $entry.sections .index }}{{ end -}}
     {{- if ne $entry.section .section }}
       {{- errorf "marketing-26 catalog: content/%s.md is %q, not %q; update data/marketing-26/catalog.yaml" .page $entry.section .section -}}
     {{- end -}}

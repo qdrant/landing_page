@@ -15,7 +15,7 @@ groups:
   - rows:
       - { label: Replication Factor (Set in Console), values: [true, true, true] }
       - { label: Automatic Failover (with RF 2+), values: [true, true, true] }
-      - label: Multi-A-Z
+      - label: Multi-AZ
         values: ["Premium, Enabled at creation", Your Kubernetes placement, "Customer operated, no topology aware shard distribution"]
       - { label: Zero-downtime Upgrades, values: [Replicated, Replicated, Manual] }
       - { label: Auto Rebalance, values: [true, true, false] }

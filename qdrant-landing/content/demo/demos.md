@@ -6,6 +6,7 @@ label: Qdrant Demos
 filterTitle: Filter and Sort
 searchPlaceholder: Search demos...
 clearLabel: Clear Filters
+countLabel: [demo, demos]
 groups:
 - id: category
   label: Categories

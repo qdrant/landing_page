@@ -32,8 +32,9 @@
   align-items: flex-start;
   gap: var(--qd-spacing-16);
 
+  /* Facing the visual from xl, where the points sit beside it (the kit's feature grid 1.10). */
   &[data-toward="end"] {
-    @media (width >= 1024px) {
+    @media (width >= 1280px) {
       align-items: flex-end;
       text-align: end;
     }

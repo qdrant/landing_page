@@ -11,7 +11,10 @@
     layout    string  optional: "tracks" (default) or "schedule"
     tracks    slice   required for "tracks", maps of { title, text?, icon? (Lucide name) }
     sessions  slice   required for "schedule", maps of { company, logo? (the company's id in the kit's
-                      web/content/brand-logos.ts), speakers [string, or { line, photo? }], title, time?, track? }
+                      web/content/brand-logos.ts), speakers [string, or { line, photo? }], byline?, title,
+                      time?, track? }: byline is the speaker line as the page writes it when it joins two people
+                      ("Name, Role & Name, Role"), shown in place of the speakers' lines while each still gets a face
+                      (the kit's 1.5, the review, 2026-12-09)
     surface   string  optional: "default" or "raised"
     id        string  optional, the section's id
 
@@ -76,8 +79,10 @@
         <div class="event-agenda__talk">
           <h3 class="heading-card event-agenda__talk-title">{{ .title }}</h3>
           <p class="text-small">
-            {{- $last := sub (len .speakers) 1 }}
-            {{- range $i, $p := .speakers }}{{ if reflect.IsMap $p }}{{ $p = $p.line }}{{ end }}<span class="event-agenda__speaker">{{ $p }}{{ if lt $i $last }}<span class="visually-hidden">; </span>{{ end }}</span>{{ end -}}
+            {{- $lines := slice }}
+            {{- with .byline }}{{ $lines = slice . }}{{ else }}{{ range $session.speakers }}{{ $l := . }}{{ if reflect.IsMap . }}{{ $l = .line }}{{ end }}{{ $lines = $lines | append $l }}{{ end }}{{ end }}
+            {{- $last := sub (len $lines) 1 }}
+            {{- range $i, $p := $lines }}<span class="event-agenda__speaker">{{ $p }}{{ if lt $i $last }}<span class="visually-hidden">; </span>{{ end }}</span>{{ end -}}
           </p>
           {{- with .track }}<span class="event-agenda__track">{{ partial "marketing-26/components/badge.html" (dict "label" .) }}</span>{{ end }}
         </div>

@@ -29,6 +29,7 @@
   Example:
     {{ partial "marketing-26/sections/integrations-directory.html" (merge . (dict "page" $.Page)) }}
 */ -}}
+{{- $logos := partialCached "marketing-26/lib/brand-logos.html" . "brand-logos" -}}
 {{- if not .categories }}{{ errorf "marketing-26/integrations-directory: categories is required (page %s)" .page.RelPermalink }}{{ end -}}
 {{- if not .items }}{{ errorf "marketing-26/integrations-directory: items is required (page %s)" .page.RelPermalink }}{{ end -}}
 {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "integrations-directory") -}}
@@ -79,12 +80,17 @@
             {{- range $list }}
             <li class="integrations-directory__item" data-category="{{ .category }}" data-search="{{ lower (printf "%s %s %s" .name (.text | default "") .category) }}">
               <a class="integrations-directory__card web-plate" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
+                {{- /* A logo that spells the name in full stands for it: the logo takes twice the area, and the name stays
+                       for screen readers only (the kit's 1.6, design lead, 2026-12-09). */}}
+                {{- $wordmark := false }}
                 {{- with .logo }}
-                  {{- with partial "marketing-26/components/brand-logo.html" (dict "id" . "area" 1000 "max" 32 "decorative" true "class" "integrations-directory__logo") }}
+                  {{- $wordmark = (index $logos . | default dict).wordmark | default false }}
+                  {{- with partial "marketing-26/components/brand-logo.html" (dict "id" . "area" (cond $wordmark 2000 1000) "max" 32 "decorative" true "class" "integrations-directory__logo") }}
                 <span class="integrations-directory__logo-row">{{ . }}</span>
+                  {{- else }}{{ $wordmark = false }}
                   {{- end }}
                 {{- end }}
-                {{ printf `<%s class="heading-card integrations-directory__name">%s</%s>` $cardLevel (htmlEscape .name) $cardLevel | safeHTML }}
+                {{ printf `<%s class="heading-card integrations-directory__name%s">%s</%s>` $cardLevel (cond $wordmark " visually-hidden" "") (htmlEscape .name) $cardLevel | safeHTML }}
                 {{- with .text }}
                 <span class="text-small integrations-directory__text">{{ . }}</span>
                 {{- end }}

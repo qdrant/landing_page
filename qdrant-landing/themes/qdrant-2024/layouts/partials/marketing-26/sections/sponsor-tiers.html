@@ -62,7 +62,7 @@
           {{- end }}
           {{- range $fillers }}
           <li class="sponsor-tiers__cell sponsor-tiers__filler">
-            {{- if $slotHref }}<a class="sponsor-tiers__slot" href="{{ $slotHref }}">Your logo</a>{{ else }}<span class="sponsor-tiers__slot">Your logo</span>{{ end -}}
+            {{- if $slotHref }}<a class="sponsor-tiers__slot web-dashed" href="{{ $slotHref }}" tabindex="-1" aria-hidden="true">Your logo</a>{{ else }}<span class="sponsor-tiers__slot web-dashed" aria-hidden="true">Your logo</span>{{ end -}}
           </li>
           {{- end }}
         </ul>

@@ -8,7 +8,7 @@
 {{- range .sessions }}
 ### {{ .title }}
 
-{{ with .time }}{{ . }}, {{ end }}{{ .company }}: {{ $lines := slice }}{{ range .speakers }}{{ if reflect.IsMap . }}{{ $lines = $lines | append .line }}{{ else }}{{ $lines = $lines | append . }}{{ end }}{{ end }}{{ delimit $lines "; " }}{{ with .track }} ({{ . }}){{ end }}
+{{ with .time }}{{ . }}, {{ end }}{{ .company }}: {{ $lines := slice }}{{ $s := . }}{{ with .byline }}{{ $lines = slice . }}{{ else }}{{ range $s.speakers }}{{ if reflect.IsMap . }}{{ $lines = $lines | append .line }}{{ else }}{{ $lines = $lines | append . }}{{ end }}{{ end }}{{ end }}{{ delimit $lines "; " }}{{ with .track }} ({{ . }}){{ end }}
 {{ end }}
 {{- else }}
 {{- range $i, $t := .tracks }}

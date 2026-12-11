@@ -1,5 +1,10 @@
 ---
+# Each capability's icon says what it does, from its copy (the kit, design lead, 2026-12-10): Route for traffic
+# routed around unhealthy nodes, RefreshCw for rolling upgrades, DatabaseBackup, and in support.md LifeBuoy and Globe.
 section: feature-rows
+# The two cards (support.md) continue the capability rows, so the space around their seam is the compact 80px on
+# each side, 160px instead of 240px (the kit, design lead, 2026-12-10).
+tight: end
 weight: 50
 cardPattern: depth-haze
 header:
@@ -10,7 +15,7 @@ header:
 rows:
   - id: automatic-failover
     tag: All replicated clusters
-    icon: copy
+    icon: route
     tone: indigo
     title: Automatic Failover
     points:
@@ -22,7 +27,7 @@ rows:
     visual: { name: console-create-cluster }
   - id: zero-downtime-upgrades
     tag: All replicated clusters
-    icon: copy
+    icon: refresh-cw
     tone: blue
     title: Zero-Downtime Upgrades
     points:
@@ -34,7 +39,7 @@ rows:
     visual: { name: console-cluster-overview }
   - id: backup-recovery
     tag: All paid clusters
-    icon: dollar-sign
+    icon: database-backup
     tone: teal
     title: Backups and Disaster Recovery
     points:

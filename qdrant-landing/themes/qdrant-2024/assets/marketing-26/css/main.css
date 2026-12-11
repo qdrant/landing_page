@@ -90,6 +90,7 @@
 @import "./sections/cta.css" layer(sections);
 @import "./sections/logo-cloud.css" layer(sections);
 @import "./sections/stats.css" layer(sections);
+@import "./sections/photo-strip.css" layer(sections);
 @import "./sections/bento.css" layer(sections);
 @import "./sections/testimonials.css" layer(sections);
 @import "./sections/feature-tabs.css" layer(sections);

@@ -70,3 +70,13 @@
   padding: 6px var(--qd-spacing-8);
   border-block-end: 1px solid var(--web-line);
 }
+
+/* compact: a long row of tabs, like the filtered search benchmark's 11 datasets, at 12px, the smallest size the
+   website sets, still 24px tall for the pointer, with the same contrast and focus ring (the kit's tabClass, design
+   lead, 2026-12-09). */
+.tab-bar[data-size="compact"] .tab {
+  min-block-size: 24px;
+  padding: 4px 10px;
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+}

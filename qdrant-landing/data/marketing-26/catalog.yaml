@@ -737,6 +737,9 @@ sections:
         methodology: { label: "Benchmarks F.A.Q.", href: "https://qdrant.tech/benchmarks/#benchmarks-faq" }
         rawData: { label: "Download raw data", href: "https://qdrant.tech/benchmarks/results-1-100-thread-2024-06-15.json" }
         defaultPrecision: "0.95"
+    scatter:
+      # The filtered search benchmark, as its page passes it (the kit's scatter variant: the same data and notes).
+      from: { page: benchmarks/filtered-search-benchmark, index: 1, section: benchmark-chart }
 
   architecture-diagram:
     # architecture-diagram: the kit's variants, with the kit's copy word for word (web/content/platform.ts, hybridArchitecture).
@@ -1632,7 +1635,7 @@ sections:
       from: { page: demo/demos, section: filterable-index }
     # Catalog examples for filterable-index (partials/marketing-26/sections/filterable-index.html), keyed by the kit's variant ids. Copy word for
     # word from the pinned kit's web/registry/filterable-index.ts props (web/content/*.ts).
-    # countLabel and emptyText are the kit's own placeholders (the site has no copy for them).
+    # countLabel names what it counts (the kit's 1.6); emptyText is the kit's own placeholder (the site has no copy for it).
     grid:
       entry:
         section: "filterable-index"
@@ -1657,7 +1660,7 @@ sections:
             options: ["Customer support", "E-commerce discovery", "Generative AI", "Graph RAG", "Hybrid search", "Media search", "Multimodal search", "Patent and legal research", "RAG", "Real-time analytics", "Recommendations", "Semantic search", "Threat detection"]
         searchPlaceholder: "Search Customer Stories"
         clearLabel: "Clear Filters"
-        countLabel: "results"
+        countLabel: ["story", "stories"]
         emptyText: "No results"
         items:
           - name: "Alhena AI"
@@ -2547,7 +2550,7 @@ sections:
           - { company: "Adobe", logo: "events/adobe", speakers: ["Murthy Chandrapaty, Principal Engineer", "Ankush Gumber, Software Engineer"], title: "Using GraphRAG to Improve Enterprise Governance" }
           - { company: "Google DeepMind", logo: "events/google-deepmind", speakers: ["Paige Bailey, Developer Relations Lead"], title: "Literal Skill Issue: Are SKILLS.md Holding Your Agents Back?" }
           - { company: "Neo4j", logo: "events/neo4j", speakers: ["Stephen Chin, VP of Developer Relations"], title: "Free Your Agent's Mind...with Context Graphs" }
-          - { company: "Hubspot", logo: "events/hubspot", speakers: ["Oleg Tereshin, Sr Software Engineer", "Xin Liu, Tech Lead"], title: "Building the Infra Behind 20 Billion+ Vectors" }
+          - { company: "Hubspot", logo: "events/hubspot", speakers: ["Oleg Tereshin, Sr Software Engineer", "Xin Liu, Tech Lead"], byline: "Oleg Tereshin, Sr Software Engineer & Xin Liu, Tech Lead", title: "Building the Infra Behind 20 Billion+ Vectors" }
           - { company: "Slack", logo: "events/slack", speakers: ["Avirek Ghatia, Staff Software Engineer"], title: "Scaling to Billions: Lessons from Slack’s Semantic Search Indexing" }
           - { company: "Vultr", logo: "events/vultr", speakers: ["Gabriel Lebow, Sr GPU Solutions Engineer"], title: "Building Distributed, Enterprise-ready Agentic AI" }
           - { company: "LlamaIndex", speakers: ["Preston Carlson, AI Engineer"], title: "The Document Harness: What Your AI Misses in the 90%" }

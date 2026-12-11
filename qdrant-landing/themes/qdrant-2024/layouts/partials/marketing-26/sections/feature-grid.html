@@ -7,7 +7,9 @@
     page        Page    required
     items       slice   optional (required without a header), features: maps of; with none the section is its
                         heading alone, for a part that is text only (the kit, 2026-12-05)
-                          { title, text?, icon? (Lucide name), tone?, tag?, link? { label, href },
+                          { title, text?, icon? (Lucide name), tone?, tag?, link? { label, href }, button? bool
+                            (the link as a secondary button, for a card that ends in a call to action, the kit's
+                            1.10, 2026-12-10),
                             links? [{ label, href }] (several, in a row), href? (the title itself links), id?,
                             points? [{ label?, text, icon? }], wide? bool, visual? { name, ... },
                             visualPlacement? "side" | "center", cover? { name, ... } }
@@ -22,10 +24,16 @@
     tones       string  optional: an icon family for all (indigo by default) or "mixed" (each the next family)
     surface     string  optional: "default" or "raised"
     id          string  optional, the section's id
+    tight       string  optional: "start", "end", or "both", that side of the section at the compact 80px from lg too,
+                        where it continues the section next to it (layout.css; the kit's Resilience, 2026-12-10)
 
   A wide card takes the whole row. With a visual placed "center", its points sit around the visual, half on each
   side, each with its icon on a tile. A cover is a visual across the top of a card, before its marker: a demo's
   drawing (a diagram with width "full") or a drawing; framed in a hairline, 16px from the card's edges.
+
+  An item's title is one step under the section's heading: an h3 under the header, an h2 when the section has none, so
+  the page's headings never skip a level (the kit's 1.9, the review, 2026-12-09). In a card with points, the text and
+  points start under the title and only the link sits at the bottom (the kit's 1.10, the review, 2026-12-10).
 */ -}}
 {{- if and (not .items) (not .header) }}{{ errorf "marketing-26/feature-grid: items or a header is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $page := .page -}}
@@ -38,10 +46,12 @@
 {{- $toneList := slice "indigo" "teal" "blue" "purple" "green" "orange" "pink" -}}
 {{- $titleId := "" -}}
 {{- with .header }}{{ $titleId = printf "%s-title" (urlize .title) }}{{ end -}}
+{{- $h := cond (not .header) "h2" "h3" -}}
 
 <section class="feature-grid section web-seam" data-spacing="default"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }}
+  {{- with .tight }} data-tight="{{ . }}"{{ end }}
   {{- with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
   {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner feature-grid__inner"{{ if eq $appearance "index" }} data-appearance="index"{{ end }}>
@@ -64,7 +74,7 @@
           {{- else if ne $marker "none" }}
           <span class="feature-grid__number" data-size="row">{{ printf "%02d" (add $i 1) }}</span>
           {{- end }}
-          <h3 class="heading-card">{{ $title | safeHTML }}</h3>
+          {{ printf `<%s class="heading-card">%s</%s>` $h $title $h | safeHTML }}
         </div>
         <div class="feature-grid__index-body">
           {{- with $item.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
@@ -97,7 +107,13 @@
           {{- range $item.links }}{{ $html = printf "%s%s" $html (partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm")) }}{{ end }}
           {{- $link = printf `<div class="feature-grid__links">%s</div>` $html }}
         {{- else }}
-          {{- with $item.link }}{{ $link = partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
+          {{- with $item.link }}
+            {{- if $item.button }}
+              {{- $link = printf `<span class="feature-grid__button">%s</span>` (partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary")) }}
+            {{- else }}
+              {{- $link = partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}
+            {{- end }}
+          {{- end }}
         {{- end }}
         {{- /* A title that links itself, quiet until hovered (the kit's web-link-quiet). */}}
         {{- $title := $item.title | htmlEscape }}
@@ -113,7 +129,7 @@
         <div class="feature-grid__centered">
           <div class="feature-grid__centered-head">
             {{ $markerHTML }}{{ with $tag }}{{ . }}{{ end }}
-            <h3 class="heading-card">{{ $title | safeHTML }}</h3>
+            {{ printf `<%s class="heading-card">%s</%s>` $h $title $h | safeHTML }}
             {{- with $item.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
           </div>
           <div class="feature-grid__around">
@@ -133,7 +149,7 @@
             {{ $markerHTML }}
             <div class="feature-grid__text">
               {{- with $tag }}<span class="feature-grid__tag">{{ . }}</span>{{ end }}
-              <h3 class="heading-card">{{ $title | safeHTML }}</h3>
+              {{ printf `<%s class="heading-card">%s</%s>` $h $title $h | safeHTML }}
               {{- with $item.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
             </div>
             {{ partial "marketing-26/components/feature-points.html" (dict "points" $item.points) }}
@@ -146,9 +162,9 @@
         <div class="feature-grid__cover">{{ . }}</div>
         {{- end }}
         {{ $markerHTML }}
-        <div class="feature-grid__text">
+        <div class="feature-grid__text"{{ if $item.points }} data-points{{ end }}>
           {{- with $tag }}<span class="feature-grid__tag">{{ . }}</span>{{ end }}
-          <h3 class="heading-card">{{ $title | safeHTML }}</h3>
+          {{ printf `<%s class="heading-card">%s</%s>` $h $title $h | safeHTML }}
           {{- with $item.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}
         </div>
         {{- with $visual }}<div class="feature-grid__visual">{{ . }}</div>{{ end }}

@@ -21,9 +21,10 @@
   Legal text is never shortened or reworded; links appear as written. No images, no actions. The text is styled by
   the Prose rules in css/sections/article.css (.prose), the contents by its .contents rules.
 
-  Laid out like a blog post (the kit's 1.4, design lead, 2026-12-05): the title centered with no line under it, then the
-  text at 18px in a 600px column with the contents on its right, the two together at the center of the page, 96px
-  apart; the contents sticky from lg and above the text on smaller screens.
+  Laid out like a blog post (the kit's 1.5, design lead, 2026-12-09): the title on the text's left edge, in the text's
+  column, with no line under it (centered until then), then the text at 18px in a 600px column with the contents on its
+  right from the title down, the two together at the center of the page, 96px apart; the contents sticky from lg and
+  between the title and the text on smaller screens.
 */ -}}
 {{- $page := .page -}}
 {{- $title := .title | default $page.Title -}}
@@ -71,12 +72,12 @@
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }}>
   {{ partial "marketing-26/lib/rails.html" (dict) }}
-  <div class="section__inner legal__inner">
-    <header class="legal__header">
-      <h1 id="{{ $titleId }}" class="heading-page">{{ $title }}</h1>
-      {{- with .updated }}<p class="text-small">{{ . }}</p>{{ end }}
-    </header>
+  <div class="section__inner">
     <div class="legal__body">
+      <header class="legal__header">
+        <h1 id="{{ $titleId }}" class="heading-page">{{ $title }}</h1>
+        {{- with .updated }}<p class="text-small">{{ . }}</p>{{ end }}
+      </header>
       {{- with $entries }}
       <aside class="legal__aside">
         <qd-contents class="contents">

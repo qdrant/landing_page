@@ -11,7 +11,9 @@
 
   Params:
     page     Page    required
-    variant  string  optional: "full" (default) or "minimal"
+    variant     string  optional: "full" (default) or "minimal"
+    newsletter  bool    optional, false to leave out the full footer's sign-up: on a page that is the sign-up, like
+                        Subscribe, one sign-up at a time (the kit's subscribe page, design lead, 2026-12-09)
 */ -}}
 {{- if not .page }}{{ errorf "marketing-26/footer: page is required" }}{{ end -}}
 {{- $data := (index hugo.Data "marketing-26").site.footer -}}
@@ -62,7 +64,7 @@
           {{- end }}
         </ul>
       </div>
-      {{- with $data.newsletter }}
+      {{- with and (ne $.newsletter false) $data.newsletter }}
       <div class="footer__newsletter">
         <p class="footer__newsletter-title">{{ .title }}</p>
         {{- with .hubspot }}

@@ -1,8 +1,11 @@
 ---
-# The shared customer list (headless/customer-list), in the site's order.
+# The shared customer list (headless/customer-list), in the site's order. Sixteen of the site's seventeen, so the grid
+# fills two rows of eight: HRS Group, with no case study, is left out (the kit, design lead, 2026-12-09). Under the
+# wall's short heading, with See more customers on its right.
 section: logo-cloud
 weight: 30
 layout: grid
+intro: From First Prototypes to Household Names
 logos:
   - { name: AlphaSense, logo: alphasense }
   - { name: Deutsche Telekom, logo: telekom }
@@ -17,7 +20,6 @@ logos:
   - { name: GLG, logo: glg }
   - { name: Mozilla, logo: mozilla }
   - { name: Johnson & Johnson, logo: johnson-and-johnson }
-  - { name: HRS Group, logo: hrs-group }
   - { name: Kaufland, logo: kaufland }
   - { name: Deloitte, logo: deloitte }
   - { name: Hewlett Packard Enterprise, logo: hewlett-packard-enterprise }

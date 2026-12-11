@@ -1,0 +1,101 @@
+{{- /*
+  benchmark-chart-scatter: one dataset's scatter in the benchmark chart (sections/benchmark-chart.html, layout
+  "scatter"): each engine's RPS against its precision, one named dot per engine, from the kit's Scatter
+  (web/sections/benchmark-chart.tsx 1.6, design lead, 2026-12-09).
+
+  Params:
+    data        map     required, the chart's data (rps and precision under each stop)
+    dataset     string  required, the dataset's id
+    precision   string  required, the stop shown first
+    highlight   string  required, the engine drawn in amaranth
+    labels      map     required, { <metric id>: label }: the axes' titles (RPS and Precision)
+    stopLabels  map     optional, { <stop>: label }, for the tables' captions
+
+  The axes run a little past their ends, like the site's chart: precision from -0.05 to 1.05, RPS from 5% of its
+  maximum under 0, so a dot at 0 or at full precision sits off the axis line. The RPS maximum is round, about four
+  steps up from 0, and fits the dataset's highest value in either stop. Each dot carries its place for every stop
+  (data-places, percent from the left and the bottom); js/benchmark-chart.js moves the dots and places the names.
+*/ -}}
+{{- $data := .data -}}
+{{- $runs := index $data.results .dataset | default dict -}}
+{{- /* The highest RPS in any stop. */ -}}
+{{- $top := 0.0 -}}
+{{- range $stop, $run := $runs }}{{ range $engine, $v := (index $run "rps" | default dict) }}{{ $top = math.Max $top (float $v) }}{{ end }}{{ end -}}
+{{- /* A round maximum and its step, about four steps up from 0 (the kit's axis()). */ -}}
+{{- $raw := div (math.Max $top 1.0) 4.0 -}}
+{{- $pow := math.Pow 10 (math.Floor (div (math.Log $raw) (math.Log 10))) -}}
+{{- $n := div $raw $pow -}}
+{{- $mult := 10.0 -}}
+{{- if le $n 1.0 }}{{ $mult = 1.0 }}{{ else if le $n 2.0 }}{{ $mult = 2.0 }}{{ else if le $n 2.5 }}{{ $mult = 2.5 }}{{ else if le $n 5.0 }}{{ $mult = 5.0 }}{{ end -}}
+{{- $step := mul $mult $pow -}}
+{{- $max := mul (math.Ceil (div $top $step)) $step -}}
+{{- if eq $max 0.0 }}{{ $max = $step }}{{ end -}}
+{{- $yMin := mul $max -0.05 -}}
+{{- $yTicks := slice -}}
+{{- range seq 0 (int (math.Round (div $max $step))) }}{{ $yTicks = $yTicks | append (mul (float .) $step) }}{{ end -}}
+{{- $xTicks := slice 0.0 0.2 0.4 0.6 0.8 1.0 -}}
+{{- /* Percent from the left and from the bottom. */ -}}
+{{- $left := dict -}}
+{{- range $xTicks }}{{ $left = merge $left (dict (string .) (mul (div (add . 0.05) 1.1) 100)) }}{{ end -}}
+{{- $engines := slice -}}
+{{- range $stop, $run := $runs }}{{ range $engine, $v := (index $run "rps" | default dict) }}{{ if not (in $engines $engine) }}{{ $engines = $engines | append $engine }}{{ end }}{{ end }}{{ end -}}
+{{- /* Qdrant first, then the others by RPS at the first stop, so names are placed in the kit's order without JS too. */ -}}
+{{- $first := index $runs .precision | default dict -}}
+{{- $order := slice -}}
+{{- range $engines }}{{ $order = $order | append (dict "engine" . "amount" (cond (eq . $.highlight) 1e18 (float (index (index $first "rps" | default dict) . | default 0)))) }}{{ end -}}
+{{- $order = sort $order "amount" "desc" -}}
+
+<div class="benchmark-chart__scatter" data-scatter>
+  <span class="benchmark-chart__axis-title benchmark-chart__axis-title--y" aria-hidden="true">{{ index .labels "rps" | default "RPS" }}</span>
+  <div class="benchmark-chart__yticks" aria-hidden="true">
+    {{- range $yTicks }}
+    <span style="{{ printf "bottom: %.3f%%" (mul (div (sub . $yMin) (sub $max $yMin)) 100) | safeCSS }}">{{ lang.FormatNumber 0 . }}</span>
+    {{- end }}
+  </div>
+  <div class="benchmark-chart__plot" aria-hidden="true" data-plot>
+    {{- range $yTicks }}
+    <span class="benchmark-chart__grid-y" style="{{ printf "bottom: %.3f%%" (mul (div (sub . $yMin) (sub $max $yMin)) 100) | safeCSS }}"></span>
+    {{- end }}
+    {{- range $xTicks }}
+    <span class="benchmark-chart__grid-x" style="{{ printf "left: %.3f%%" (index $left (string .)) | safeCSS }}"></span>
+    {{- end }}
+    {{- range $order }}
+      {{- $engine := .engine }}
+      {{- $places := dict }}
+      {{- range $stop, $run := $runs }}
+        {{- $x := float (index (index $run "precision" | default dict) $engine | default 0) }}
+        {{- $y := float (index (index $run "rps" | default dict) $engine | default 0) }}
+        {{- $places = merge $places (dict $stop (slice (mul (div (add $x 0.05) 1.1) 100) (mul (div (sub $y $yMin) (sub $max $yMin)) 100))) }}
+      {{- end }}
+      {{- $at := index $places $.precision | default (slice 0 0) }}
+      {{- $style := printf "left: %.3f%%; bottom: %.3f%%" (index $at 0) (index $at 1) }}
+    <span class="benchmark-chart__dot"{{ if eq $engine $.highlight }} data-highlight{{ end }} data-engine="{{ $engine }}" data-places="{{ jsonify $places }}" style="{{ $style | safeCSS }}"></span>
+    <span class="benchmark-chart__name"{{ if eq $engine $.highlight }} data-highlight{{ end }} data-name="{{ $engine }}" style="{{ $style | safeCSS }}">{{ index $data.engines $engine | default $engine }}</span>
+    {{- end }}
+  </div>
+  <span></span>
+  <div class="benchmark-chart__xticks" aria-hidden="true">
+    {{- range $xTicks }}
+    <span style="{{ printf "left: %.3f%%" (index $left (string .)) | safeCSS }}">{{ printf "%.1f" . }}</span>
+    {{- end }}
+  </div>
+  <span></span>
+  <span class="benchmark-chart__axis-title benchmark-chart__axis-title--x" aria-hidden="true">{{ index .labels "precision" | default "Precision" }}</span>
+  {{- range $stop := $data.precisions }}
+    {{- $run := index $runs $stop | default dict }}
+  <table class="visually-hidden" data-bars data-metric="scatter" data-precision="{{ $stop }}"{{ if ne $stop $.precision }} hidden{{ end }}>
+    <caption>{{ index $.labels "rps" | default "RPS" }} against {{ index $.labels "precision" | default "precision" | lower }} on {{ $.dataset }}{{ with index ($.stopLabels | default dict) $stop }}, {{ . }}{{ end }}</caption>
+    <thead><tr><th scope="col">Engine</th><th scope="col">{{ index $.labels "precision" | default "Precision" }}</th><th scope="col">{{ index $.labels "rps" | default "RPS" }}</th></tr></thead>
+    <tbody>
+      {{- range $order }}
+      {{- $x := index (index $run "precision" | default dict) .engine }}
+      {{- $y := index (index $run "rps" | default dict) .engine }}
+      {{- if $y }}
+      <tr><th scope="row">{{ index $data.engines .engine | default .engine }}</th><td>{{ lang.FormatNumber 4 (float $x) | replaceRE `(\.\d*?)0+$` "$1" | replaceRE `\.$` "" }}</td><td>{{ lang.FormatNumber 2 (float $y) | replaceRE `(\.\d*?)0+$` "$1" | replaceRE `\.$` "" }}</td></tr>
+      {{- end }}
+      {{- end }}
+    </tbody>
+  </table>
+  {{- end }}
+</div>
+{{- /* */ -}}

@@ -70,6 +70,16 @@
     text-underline-offset: 4px;
   }
 }
+/* An answer with a blank line in it shows as separate paragraphs, 12px apart (the kit's 2.2, 2026-12-10). */
+.faq__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+
+  & > p {
+    margin: 0;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   @supports (interpolate-size: allow-keywords) {
     .faq__item {

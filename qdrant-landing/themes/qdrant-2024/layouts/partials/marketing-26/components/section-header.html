@@ -8,7 +8,8 @@
   Params:
     title        string  required
     kicker       string  optional
-    description  string  optional; may mark `code`, **bold**, and [links](href) (lib/inline.html)
+    description  string  optional; may mark `code`, **bold**, and [links](href) (lib/inline.html), and hold more
+                         than one paragraph, a blank line between them
     action       map     optional { label, href }: a secondary button
     actions      slice   optional, instead of action: maps of { label, href, variant?, size?, attrs? } for buttons
     actionsHTML  string  optional, instead of buttons: rendered HTML for the actions' place (a search field)
@@ -47,7 +48,18 @@
 {{- $titleText := replaceRE `(\S+-\S+)` `<span class="section-header__whole">$1</span>` (htmlEscape .title) -}}
 {{- $title := printf `<%s class="%s section-header__title"%s>%s</%s>` $level $titleClass (cond (isset . "id") (printf ` id="%s"` .id) "") $titleText $level -}}
 {{- $description := "" -}}
-{{- with .description }}{{ $description = printf `<p class="text-lead section-header__description">%s</p>` (partial "marketing-26/lib/inline.html" .) }}{{ end -}}
+{{- /* A description may hold more than one paragraph, a blank line between them, each its own paragraph 16px apart
+       (the kit's SectionHeader, the review, 2026-12-09). */ -}}
+{{- with .description }}
+  {{- $paras := split (replaceRE `\n{2,}` "\n\n" (strings.TrimSpace .)) "\n\n" }}
+  {{- if gt (len $paras) 1 }}
+    {{- $html := "" }}
+    {{- range $paras }}{{ $html = printf `%s<p class="text-lead section-header__description">%s</p>` $html (partial "marketing-26/lib/inline.html" .) }}{{ end }}
+    {{- $description = printf `<div class="section-header__paragraphs">%s</div>` $html }}
+  {{- else }}
+    {{- $description = printf `<p class="text-lead section-header__description">%s</p>` (partial "marketing-26/lib/inline.html" .) }}
+  {{- end }}
+{{- end -}}
 {{- $actions := "" -}}
 {{- if $buttons }}
   {{- $html := "" }}

@@ -133,3 +133,11 @@
   translate: 0 0.08em;
   background: var(--foreground);
 }
+
+/* Centered: a command under the buttons, a line to copy as wide as the kit's max-w-sm (24rem), its text on the left
+   (the kit's 1.8, design lead, 2026-12-09). */
+.cta__command-line {
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  text-align: start;
+}

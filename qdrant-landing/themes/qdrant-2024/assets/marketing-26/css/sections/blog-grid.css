@@ -64,3 +64,14 @@
     display: flex;
   }
 }
+
+/* Posts as close to the section's lines as to the rails (the kit's 1.6, design lead, 2026-12-09): the rails' gap
+   (24px on phones, 32px from md) instead of the section's padding, 1px less, like the rails, which are 1px lines
+   inside that gap, so the posts sit as far from each line's near edge as from the rails'. A grid with no header
+   starts there; the featured layout ends there. */
+.blog-grid.section[data-rails-pad="start"] {
+  padding-block-start: calc(var(--web-rail-gap) - 1px);
+}
+.blog-grid.section[data-rails-pad="end"] {
+  padding-block-end: calc(var(--web-rail-gap) - 1px);
+}

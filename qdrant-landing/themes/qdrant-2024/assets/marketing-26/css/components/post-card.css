@@ -23,14 +23,15 @@
     }
   }
 }
+/* A post's image has 4px corners, a step under the site's 8px plates (the kit's blog grid 1.6, design lead,
+   2026-12-09). */
 .post-card__frame {
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-sm);
 
   [data-size="row"] & {
     aspect-ratio: 4 / 3;
-    border-radius: var(--radius-lg);
   }
   & > img {
     display: block;

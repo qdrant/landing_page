@@ -7,3 +7,9 @@
 {{- with .secondary }}
 - [{{ .label }}]({{ .href }})
 {{- end }}
+{{- with .command }}
+
+```shell
+{{ . }}
+```
+{{- end }}

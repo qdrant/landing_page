@@ -94,10 +94,11 @@
   border-block-start: 1px solid var(--web-line);
 
   @media (width >= 768px) {
-    grid-template-columns: 5rem minmax(0, 1fr) 10rem;
+    /* The avatar column 84px, so two overlapping 48px faces stay inside it (the kit's 1.5, the review, 2026-12-09). */
+    grid-template-columns: 5.25rem minmax(0, 1fr) 10rem;
 
     [data-timed] > & {
-      grid-template-columns: 7rem 5rem minmax(0, 1fr) 10rem;
+      grid-template-columns: 7rem 5.25rem minmax(0, 1fr) 10rem;
     }
   }
 }

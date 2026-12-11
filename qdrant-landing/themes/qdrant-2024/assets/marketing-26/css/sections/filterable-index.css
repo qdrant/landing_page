@@ -353,11 +353,12 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
 }
 
 /* A demo's card: the screenshot on top (beside the text from md in the list), the title's link stretched over the
-   card, the GitHub link above it as its own target. */
+   card, the GitHub link above it as its own target, with its own focus ring: the card's ring shows only for the
+   title's link (the kit's 1.6, the review, 2026-12-09). */
 .filterable-index__demo {
   position: relative;
 
-  &:has(a:focus-visible) {
+  &:has(h3 > a:focus-visible) {
     box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
   }
   [data-view="list"] & {

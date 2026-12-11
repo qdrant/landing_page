@@ -9,6 +9,7 @@ label: "Explore What Leading Teams Build with Qdrant"
 filterTitle: "Filter and Sort"
 searchPlaceholder: "Search Customer Stories"
 clearLabel: "Clear Filters"
+countLabel: [story, stories]
 groups:
   - {"id":"industry","label":"Industry","options":["Customer support","Developer tools","E-commerce","Financial services","GovTech","Healthcare","Hospitality","Legal tech","Media and entertainment","Security","Technology","Telecommunications"]}
   - {"id":"product","label":"Product","options":["Hybrid","Qdrant Cloud","Qdrant Enterprise","Self-managed"]}

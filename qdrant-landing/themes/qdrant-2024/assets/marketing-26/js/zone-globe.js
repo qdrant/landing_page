@@ -162,7 +162,7 @@ const scene = {
       // Left of the point, kept inside the canvas when the globe is small (phones).
       ctx.font = `500 12px ${p.mono}`;
       const width = ctx.measureText('CLIENT REQUEST').width;
-      label(ctx, p, 'CLIENT REQUEST', Math.max(c.x - 8, width + 4), c.y - 14, { align: 'right' });
+      label(ctx, p, 'CLIENT REQUEST', Math.max(c.x - 8, width + 10), c.y - 14, { align: 'right', backing: true });
     }
 
     // The zones: bright with a ring, or gray with a dot while down.
@@ -195,7 +195,7 @@ const scene = {
         ZONES[n].label,
         side === 'left' ? x - 12 : side === 'right' ? x + 12 : x,
         side === 'below' ? y + 20 : y,
-        { color: isDown ? p.dim : p.label, align: side === 'left' ? 'right' : side === 'right' ? 'left' : 'center' },
+        { color: isDown ? p.dim : p.label, align: side === 'left' ? 'right' : side === 'right' ? 'left' : 'center', backing: true },
       );
     });
   },

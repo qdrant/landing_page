@@ -228,3 +228,122 @@
   flex-wrap: wrap;
   gap: var(--qd-spacing-8) var(--qd-spacing-24);
 }
+
+/* The scatter (lib/benchmark-chart-scatter.html, the kit's 1.6, design lead, 2026-12-09): the RPS title over its
+   ticks, the plot framed on its left and bottom in the stronger line with the ticks' lines in the hairline, the
+   precision ticks and title under it. 288px tall, 320px from md. */
+.benchmark-chart__scatter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--qd-spacing-12);
+  padding: 32px 20px 20px;
+
+  @media (width >= 768px) {
+    padding-inline: var(--qd-spacing-24);
+  }
+}
+.benchmark-chart__axis-title {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: var(--qd-line-height-150);
+  text-transform: uppercase;
+}
+.benchmark-chart__axis-title--y {
+  grid-column: 1 / -1;
+  margin-block-end: var(--qd-spacing-12);
+}
+.benchmark-chart__axis-title--x {
+  margin-block-start: var(--qd-spacing-12);
+  text-align: center;
+}
+.benchmark-chart__yticks,
+.benchmark-chart__plot {
+  position: relative;
+  block-size: 18rem;
+
+  @media (width >= 768px) {
+    block-size: 20rem;
+  }
+}
+.benchmark-chart__yticks {
+  inline-size: 3rem;
+
+  & > span {
+    position: absolute;
+    inset-inline-end: 0;
+    translate: 0 50%;
+  }
+}
+.benchmark-chart__yticks > span,
+.benchmark-chart__xticks > span {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.benchmark-chart__plot {
+  border-inline-start: 1px solid var(--web-line-strong);
+  border-block-end: 1px solid var(--web-line-strong);
+}
+.benchmark-chart__grid-y {
+  position: absolute;
+  inset-inline: 0;
+  border-block-start: 1px solid var(--web-line);
+}
+.benchmark-chart__grid-x {
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: 1px solid var(--web-line);
+}
+.benchmark-chart__xticks {
+  position: relative;
+  block-size: 1rem;
+  margin-block-start: var(--qd-spacing-8);
+
+  & > span {
+    position: absolute;
+    translate: -50% 0;
+  }
+}
+/* A dot 12px, Qdrant's amaranth and above the others, the rest the one neutral; its name 12px beside it, Qdrant's in
+   the text color, the others muted. Both glide to a new stop's place unless the reader asks for less motion. */
+.benchmark-chart__dot,
+.benchmark-chart__name {
+  position: absolute;
+
+  &[hidden] {
+    display: none;
+  }
+}
+.benchmark-chart__dot {
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: var(--qd-radius-full);
+  background: var(--web-chart-other);
+  translate: -50% 50%;
+
+  &[data-highlight] {
+    z-index: 1;
+    background: var(--web-chart-qdrant);
+  }
+}
+.benchmark-chart__name {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+  white-space: nowrap;
+  transform: translate(12px, 50%);
+
+  &[data-highlight] {
+    z-index: 1;
+    color: var(--foreground);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .benchmark-chart__dot,
+  .benchmark-chart__name {
+    transition: left 500ms ease-out, bottom 500ms ease-out;
+  }
+}

@@ -99,7 +99,10 @@
   max-inline-size: 60%;
   color: var(--muted-foreground);
 }
-/* An open slot: a dashed outline the size of a logo with "Your logo" in mono, a link to become a sponsor. */
+/* An open slot: an outline the size of a logo, its edge in the site's dashes (the kit's .web-dashed: 4px dashes 8px
+   apart in the stronger line, instead of the browser's) with "Your logo" in mono, a link to become a sponsor. The
+   slots repeat the heading's action, so they're for the pointer only: out of the tab order and hidden from screen
+   readers, which reach the action once, by its own name (the kit's 2.1, the review, 2026-12-09). */
 .sponsor-tiers__slot {
   display: flex;
   align-items: center;
@@ -107,7 +110,7 @@
   inline-size: 10rem;
   max-inline-size: 100%;
   block-size: 48px;
-  border: 1px dashed var(--web-line-strong);
+  border: 1px solid transparent;
   border-radius: var(--radius-lg);
   color: var(--muted-foreground);
   font-family: var(--qd-font-family-mono);

@@ -7,8 +7,11 @@
  * access), it copies through a hidden text field instead (the kit, 2026-12-05); only when both fail does it show the x.
  */
 
-// The older way to copy: select the text in a hidden field and copy it.
+// The older way to copy: select the text in a hidden field and copy it. The field takes focus to be selected, so
+// focus goes back to where it was (the button) once it's removed, and a keyboard user stays in place (the kit, the
+// review, 2026-12-09).
 function copyThroughField(text) {
+  const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   const field = document.createElement('textarea');
   field.value = text;
   field.setAttribute('readonly', '');
@@ -16,12 +19,14 @@ function copyThroughField(text) {
   field.style.opacity = '0';
   document.body.append(field);
   field.select();
+  field.setSelectionRange(0, text.length);
   try {
     return document.execCommand('copy');
   } catch {
     return false;
   } finally {
     field.remove();
+    focused?.focus({ preventScroll: true });
   }
 }
 function codeText(pre) {

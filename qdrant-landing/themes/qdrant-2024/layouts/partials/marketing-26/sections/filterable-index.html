@@ -28,7 +28,8 @@
     filterTitle        string  optional ("Filters" by default, the kit's)
     searchPlaceholder  string  optional, the search field's hint and label ("Search" by default, the kit's)
     clearLabel         string  optional ("Clear" by default, the kit's)
-    countLabel         string  optional, after the count ("results" by default, the kit's placeholder)
+    countLabel         slice   optional, what the count counts, [one, many], like ["story", "stories"]: a count names
+                               its items (the kit's 1.6, design lead, 2026-12-09); ["result", "results"] by default
     emptyText          string  optional, when nothing matches ("No results" by default, the kit's placeholder)
     label              string  optional, the section's name (the page header's title above it); without it the
                                filter title names the section
@@ -46,6 +47,8 @@
 {{- .page.Store.Set "marketing-26-filterable-index" $n -}}
 {{- $base := printf "filterable-index-%d" $n -}}
 {{- $items := .items -}}
+{{- $countLabel := .countLabel | default (slice "result" "results") -}}
+{{- if or (not (reflect.IsSlice $countLabel)) (ne (len $countLabel) 2) }}{{ errorf "marketing-26/filterable-index: countLabel is not [one, many] (page %s)" .page.File.Path }}{{ end -}}
 {{- $placeholder := .searchPlaceholder | default "Search" -}}
 {{- $clear := .clearLabel | default "Clear" -}}
 
@@ -92,7 +95,7 @@
           <input class="filterable-index__search-input" type="search" placeholder="{{ $placeholder }}" autocomplete="off">
         </label>
         <div class="filterable-index__summary">
-          <p class="text-small" aria-live="polite"><span class="filterable-index__count" data-count>{{ len $items }}</span> {{ .countLabel | default "results" }}</p>
+          <p class="text-small" aria-live="polite"><span class="filterable-index__count" data-count>{{ len $items }}</span> <span data-count-label data-one="{{ index $countLabel 0 }}" data-many="{{ index $countLabel 1 }}">{{ index $countLabel (cond (eq (len $items) 1) 0 1) }}</span></p>
           {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "tab-row") }}
           <div class="tab-list web-tray filterable-index__views" role="group" aria-label="View">
             <button class="tab filterable-index__view" type="button" aria-pressed="true" aria-label="Grid" data-view="grid">

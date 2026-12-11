@@ -1,0 +1,26 @@
+/* A row of team photos drifting sideways (partials/marketing-26/sections/photo-strip.html), from the kit's
+   web/visuals/photo-strip.tsx: web.css .web-marquee and .web-marquee-track draw the motion and the faded ends, here
+   240s a lap; the photos 224px tall with the plates' corners, 16px apart. */
+.photo-strip__marquee {
+  overflow: hidden;
+}
+.photo-strip__track {
+  display: flex;
+  inline-size: max-content;
+  gap: var(--qd-spacing-16);
+  margin: 0;
+  padding: 0 var(--qd-spacing-16) 0 0;
+  list-style: none;
+  animation-duration: 240s;
+
+  & > li {
+    flex-shrink: 0;
+  }
+}
+.photo-strip__photo {
+  display: block;
+  block-size: 14rem;
+  inline-size: auto;
+  border-radius: var(--radius-xl);
+  object-fit: cover;
+}

@@ -1000,12 +1000,21 @@
 /* ---- ConsoleBackupSchedule: a dialog-looking card at 75% (55% on phones), with the Honest Note over its
    bottom edge ------------------------------------------------------------------------------------------- */
 
-.console-backup {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: calc(var(--spacing) * 6);
+/* The frame a column: the dialog's area takes what the note leaves, 24px from the top, and fades out over its last
+   56px; the note sits at the bottom in the flow (the kit, the review, 2026-12-10: "An inset cuts cleanly"). */
+.console-frame:has(> .console-backup) {
   display: flex;
+  flex-direction: column;
+}
+.console-backup {
+  position: relative;
+  display: flex;
+  flex: 1;
   justify-content: center;
+  min-block-size: 0;
+  padding-block-start: calc(var(--spacing) * 6);
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
 }
 .console-backup__screen {
   padding: calc(var(--spacing) * 4);
@@ -1042,9 +1051,7 @@
 }
 /* The Figma's Note-Card: its left edge is teal-600 in both themes. */
 .console-backup__note {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
+  flex-shrink: 0;
   padding: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
   border-block-start: 1px solid var(--border);
   border-inline-start: 2px solid var(--qd-color-teal-600);

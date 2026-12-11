@@ -22,11 +22,17 @@
   the product's name in mono; any other title is the entry's heading. The newest year is chosen at first.
   js/product-filter.js filters in the browser; without it the filters stay hidden and every entry shows. Only real
   versions and dates.
+
+  From lg the months are listed on the feed's right, sticky, each a link to its month, like a blog post's contents
+  (js/contents.js marks the one in view); the two together at the center of the page, 96px apart. The list follows
+  the filters: the months of the chosen product and year, and none when only one is left. The year filter shows only
+  when there are two years or more (the kit's 2.1, design lead, 2026-12-09).
 */ -}}
 {{- if not .entries }}{{ errorf "marketing-26/changelog: entries is required (page %s)" .page.File.Path }}{{ end -}}
 {{- if not .products }}{{ errorf "marketing-26/changelog: products is required (page %s)" .page.File.Path }}{{ end -}}
 {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "product-filter") -}}
 {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "tab-row") -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "contents") -}}
 {{- $byId := dict -}}
 {{- range .products }}{{ $byId = merge $byId (dict .id .) }}{{ end -}}
 {{- range .entries }}{{ if not (index $byId .product) }}{{ errorf "marketing-26/changelog: entry %q has product %q, which is not in products (page %s)" .id .product $.page.File.Path }}{{ end }}{{ end -}}
@@ -50,16 +56,36 @@
   {{- with .id }} id="{{ . }}"{{ end }}>
   {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner">
-    <qd-product-filter class="changelog__feed" data-lead-node>
+    <qd-product-filter class="changelog__layout" data-lead-node>
+      {{- if gt (len $months) 1 }}
+      <aside class="changelog__aside" data-groups-nav>
+        <qd-contents class="contents">
+          <nav aria-label="Contents">
+            <ol class="contents__list">
+              {{- range $months }}
+              {{- $mid := printf "month-%s" (urlize (lower .)) }}
+              <li data-group-link="{{ $mid }}"><a class="contents__link" data-level="2" href="#{{ $mid }}">{{ . }}</a></li>
+              {{- end }}
+            </ol>
+          </nav>
+        </qd-contents>
+      </aside>
+      {{- end }}
+      <div class="changelog__feed">
       <div class="changelog__filters">
-        {{- partial "marketing-26/lib/filter-tabs.html" (dict "label" "Filter by product" "name" "product" "options" $productOptions "value" $product "countsBy" "year") }}
+        {{- partial "marketing-26/lib/filter-tabs.html" (dict "label" "Filter by product" "name" "product" "options" $productOptions "value" $product "countsBy" (cond (gt (len $years) 1) "year" "")) }}
+        {{- /* The year filter only once there's a year to choose: a toggle with one option reads as broken (the kit's
+               2.1, design lead, 2026-12-09). */}}
+        {{- if gt (len $years) 1 }}
         {{- partial "marketing-26/lib/filter-tabs.html" (dict "label" "Filter by year" "name" "year" "options" $yearOptions "value" $year) }}
+        {{- end }}
       </div>
       {{- with .emptyText }}<p class="text-body" data-empty hidden>{{ . }}</p>{{ end }}
       {{- $first := true }}
       {{- range $month := $months }}
-      <section class="changelog__month" data-group>
-        <h2 class="heading-card">{{ $month }}</h2>
+      {{- $mid := printf "month-%s" (urlize (lower $month)) }}
+      <section class="changelog__month" data-group="{{ $mid }}">
+        <h2 class="heading-card changelog__month-title" id="{{ $mid }}">{{ $month }}</h2>
         <ol class="changelog__timeline">
           {{- range $.entries }}
           {{- if eq ((time.AsTime .date).Format "January 2006") $month }}
@@ -97,6 +123,7 @@
         </ol>
       </section>
       {{- end }}
+      </div>
     </qd-product-filter>
   </div>
 </section>
