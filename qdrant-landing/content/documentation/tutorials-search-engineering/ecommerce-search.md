@@ -15,7 +15,7 @@ stack:
   - FastEmbed
 example_resources:
   - label: Open Notebook
-    url: https://colab.research.google.com/github/qdrant/examples/blob/ce5608cfb57e77ef35e52359cc350a8a328a05c1/ecommerce-search/ecommerce-search.ipynb
+    url: https://colab.research.google.com/github/qdrant/examples/blob/ba8e0de234b8aef96b0663de1a2c05af27ac7c66/ecommerce-search/ecommerce-search.ipynb
 keywords:
   - e-commerce search
   - score boosting
@@ -31,7 +31,7 @@ cta: "Try pickup-aware product search on a free Cloud cluster."
     eyebrow="E-commerce search tutorial"
     lead="A shopper wants a writing desk they can pick up nearby. Learn how to build a search system which will filter items by radius with a geo filter, rank available products by relevance and use score boosting to re-rank the results, so that popular options appear at the top."
     primary="Start the tutorial|#setup"
-    secondary="Open the notebook|https://colab.research.google.com/github/qdrant/examples/blob/ce5608cfb57e77ef35e52359cc350a8a328a05c1/ecommerce-search/ecommerce-search.ipynb"
+    secondary="Open the notebook|https://colab.research.google.com/github/qdrant/examples/blob/ba8e0de234b8aef96b0663de1a2c05af27ac7c66/ecommerce-search/ecommerce-search.ipynb"
 >}}
 
 {{< island
@@ -84,7 +84,7 @@ cta: "Try pickup-aware product search on a free Cloud cluster."
     compact=true
 >}}
 
-In the [companion notebook](https://colab.research.google.com/github/qdrant/examples/blob/ce5608cfb57e77ef35e52359cc350a8a328a05c1/ecommerce-search/ecommerce-search.ipynb), `wands_pickup` holds 1,123 points from BGE small and `amazon_pickup` holds 80,243 points from all-MiniLM-L6-v2, both with 384 dimensions and cosine distance. We keep them apart because the models place products in different spaces and the payloads differ, although one model would let a single collection with a `dataset` field work. Both fit in RAM on one shard, with about 2 MB and 120 MB of vectors. Create the payload indexes before uploading, then call `upload_collection`, which batches for you.
+In the [companion notebook](https://colab.research.google.com/github/qdrant/examples/blob/ba8e0de234b8aef96b0663de1a2c05af27ac7c66/ecommerce-search/ecommerce-search.ipynb), `wands_pickup` holds 1,123 points from BGE small and `amazon_pickup` holds 80,243 points from all-MiniLM-L6-v2, both with 384 dimensions and cosine distance. We keep them apart because the models place products in different spaces and the payloads differ, although one model would let a single collection with a `dataset` field work. Both fit in RAM on one shard, with about 2 MB and 120 MB of vectors. Create the payload indexes before uploading, then call `upload_collection`, which batches for you.
 
 <div style="height: 3.5rem" aria-hidden="true"></div>
 
@@ -175,20 +175,20 @@ Product catalogs are hierarchies, and every WANDS product sits at the end of a p
 
 The disk is a layout of the real category tree and no learned embedding, although research on [Poincaré embeddings](https://arxiv.org/abs/1705.08039) by Nickel and Kiela reported that hierarchies such as WordNet fit in far fewer dimensions in hyperbolic space than in Euclidean space. For an interactive walk through the geometry itself, see [Walk in Hyperbolic Space](https://walk-in-hyperbolic.space/).
 
-**What it means for this tutorial.** Qdrant collections use the `Dot`, `Cosine`, `Euclid`, or `Manhattan` distance, so the tutorial does not use hyperbolic vectors, but you can still use the hierarchy today by storing the category path as a keyword array in the payload and then filtering on a category or adding a term for it to a formula. If you want hyperbolic embeddings, one option is to retrieve candidates with a standard metric and rerank them on the client with the hyperbolic distance, which we have not tested here, so measure it on your own queries before relying on it.
-
-{{< im kind="end-section" note="Layout and counts come from the WANDS category hierarchy, keeping categories with at least 60 products and four levels. Positions are computed, not learned." >}}
+{{< im kind="end-section" >}}
 
 {{< im kind="section"
     id="next"
     eyebrow="Next steps"
-    title="Take It to a Real Catalog"
-    intro="The bucket also holds neural sparse, CLIP, and ColBERT representations, joined by `asin`. Inspect the README and each folder's `meta.json` before combining them, and account for missing vectors."
+    title="Work with Your Custom Data"
+    intro="The setup from Step 1 carries over to your own catalog, so only the data preparation changes."
     compact=true
     sub=true
 >}}
 
-For either dataset, get up-to-date stock and location data from your inventory system. Index offer-level coordinates and stock, deduplicate products when several stores carry them, and keep hard requirements in filters. Evaluate candidate recall, ranking metrics, and latency over representative held-out queries, and recalibrate weights after changing the embedding model, distance metric, or retrieval strategy.
+Start with one record for each offer, which is a product at one pickup location. Give each record a stable ID, the text to embed such as the name and description, and a flat payload with the fields that queries filter or boost on: stock, free returns, coordinates, and any price, rating, or popularity values. Keep relevance labels and operational fields out of the embedding text. Take stock and location from your inventory system, and deduplicate products that several stores carry.
+
+Choose an embedding model, and create the collection with its vector size and distance. Create the payload indexes before the upload, then embed in batches and send the vectors with `upload_collection`, using batch sizes of 64 to 256 and a few parallel workers for large catalogs. Check the point count, run a plain query, and add the geo filter and then each boost one at a time. Normalize popularity values before weighting them, evaluate over representative held-out queries, and recalibrate the weights whenever the embedding model, distance metric, or retrieval strategy changes. The companion notebook shows each of these steps on both datasets.
 
 {{< im kind="cells" cols=3 >}}
 
