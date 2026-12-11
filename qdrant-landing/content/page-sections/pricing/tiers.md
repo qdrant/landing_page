@@ -25,7 +25,6 @@ groups:
               - "High Availability, Backups, and Disaster Recovery"
               - Free Cloud Inference on All Qdrant-Hosted Models
               - "99.5% Uptime SLA"
-        note: Subscribe on Marketplace.
         cta: { label: Deploy on Cloud, href: "https://cloud.qdrant.io" }
         highlight: true
       - name: Premium Tier
