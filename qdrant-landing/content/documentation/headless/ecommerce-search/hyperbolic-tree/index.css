@@ -108,8 +108,7 @@
   letter-spacing: -0.01em;
 }
 
-.ech .ech-text,
-.ech .ech-note {
+.ech .ech-text {
   margin: 0;
   font-size: 14px;
   line-height: 1.5;

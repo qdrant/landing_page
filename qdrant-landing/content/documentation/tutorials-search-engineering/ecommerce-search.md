@@ -161,11 +161,10 @@ To evaluate the quality of the returned results we score the top five recommenda
     id="hyperbolic"
     eyebrow="Aside"
     title="Use the Category Path as a Filter or a Boost"
-    intro="Product catalogs are hierarchies, and every WANDS product sits at the end of a path such as Furniture / Office Furniture / Desks. Drag the disk to walk through that tree, and use its category path as a payload field."
     compact=true
 >}}
 
-A tree multiplies at every level, so its deepest levels hold most of the nodes, and in a flat plane those levels get squeezed together because the room around a point grows only with the square of the distance. In hyperbolic space the room grows exponentially toward the edge, which matches how a tree grows, and the Poincaré disk shows all of it in a finite picture in which the rim is infinitely far away and every step toward it makes things look smaller.
+Product catalogs are hierarchies, and every WANDS product sits at the end of a path such as Furniture / Office Furniture / Desks. A tree multiplies at every level, so its deepest levels hold most of the nodes, and in a flat plane those levels get squeezed together because the room around a point grows only with the square of the distance. In hyperbolic space the room grows exponentially toward the edge, which matches how a tree grows, and the Poincaré disk shows all of it in a finite picture in which the rim is infinitely far away and every step toward it makes things look smaller. That makes hyperbolic embeddings an interesting choice to test on catalogs with deep category trees, such as WANDS, or on the department and group structure of the Amazon slice. In [Qdrant's experiments](https://qdrant.tech/articles/hyperbolic-embeddings-qdrant/) on the Google Product Taxonomy, a 5-dimensional hyperbolic embedding recovered category parents better than a 50-dimensional Euclidean one, but only when the hierarchy is what you search on, so shoppers who type product names are usually better served by a flat model.
 
 {{< island
     path="content/documentation/headless/ecommerce-search/hyperbolic-tree"

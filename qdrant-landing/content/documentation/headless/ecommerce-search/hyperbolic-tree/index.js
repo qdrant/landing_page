@@ -140,8 +140,7 @@ export async function mount(node) {
     html('p', { class: 'ech-text', text: 'Every ring is one level deeper in the WANDS category tree. The rim is infinitely far away, so the crowded deep levels still fit. Drag to walk through it.' }),
     jump,
     readout,
-    html('div', { class: 'ech-legend' }, html('span', { class: 'ech-key' }, html('i', { class: 'ech-swatch' }), document.createTextNode('category')), html('span', { class: 'ech-key' }, html('i', { class: 'ech-swatch ech-swatch--q' }), document.createTextNode(`holds at least 5% of the products judged for “${data.q418.text}”`))),
-    html('p', { class: 'ech-note', text: 'This is a layout of the real category tree, not a learned embedding. Qdrant has no hyperbolic distance metric, so the picture explains the geometry only.' })
+    html('div', { class: 'ech-legend' }, html('span', { class: 'ech-key' }, html('i', { class: 'ech-swatch' }), document.createTextNode('category')), html('span', { class: 'ech-key' }, html('i', { class: 'ech-swatch ech-swatch--q' }), document.createTextNode(`holds at least 5% of the products judged for “${data.q418.text}”`)))
   );
   lab.append(stage, side);
 
