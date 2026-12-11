@@ -18,7 +18,7 @@
   "views": [
     {
       "label": "Random",
-      "subtitle": "4 KiB random reads on a local NVMe drive. Up and left is better",
+      "subtitle": "4 KiB random reads. Each dot is a measured concurrency level. Up and left is better",
       "where": {
         "pattern": "random"
       },
@@ -36,7 +36,7 @@
     },
     {
       "label": "Sequential",
-      "subtitle": "The same reads in order. Readahead lifts both local backends to one ceiling, and does nothing for object storage",
+      "subtitle": "The same reads in order. Readahead raises both local backends to about 1,259 MB/s",
       "where": {
         "pattern": "sequential"
       },
