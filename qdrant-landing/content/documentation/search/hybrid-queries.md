@@ -200,7 +200,7 @@ To fuse across shards, make the fusion the main query. A main query is a single 
 
 ## Return Prefetch Scores {version="1.21.0"}
 
-By default, the score of a returned point is its final score, after the query fused or rescored the results of the prefetches. To also get the score of each point in every prefetch, for example to debug a hybrid query or to pass the scores to a re-ranker, set `with_prefetch_scores` to `true`.
+By default, Qdrant returns only the final score after fusion or rescoring. To also get individual prefetch scores for debugging or reranking, set `with_prefetch_scores` to `true`.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/with-prefetch-scores/" >}}
 
@@ -238,9 +238,16 @@ Each element of `prefetch` has:
 - `score`: the score of the point in that prefetch, before the parent query fused or rescored it. For [DBSF](#distribution-based-score-fusion-dbsf), this is the raw score, before normalization.
 - `prefetch`: the results of the inner prefetches of that prefetch, in the same order. Qdrant leaves it out for prefetches without inner prefetches.
 
-An element is `null` if the point didn't come out of that prefetch. In the example, point 2 wasn't returned by the first prefetch. Qdrant doesn't compute missing scores, so a point that only the sparse prefetch found has `null` for the dense one. If a prefetch doesn't produce a score, because it has no `query` or it uses `order_by` or `sample`, the point gets `"score": null`. In gRPC, the `PrefetchResult` of a point that didn't come out of the prefetch has no `kind`, and a prefetch without a score sets `kind` to `unscored`. A query without prefetches returns no `prefetch` field.
+Qdrant doesn't compute missing prefetch scores:
 
-`with_prefetch_scores` works in `/points/query` and in each query of `/points/query/batch`. It isn't supported by `/points/query/groups`. During a rolling upgrade, points from older nodes may get `null` for nested prefetches.
+- If a prefetch doesn't return a point, its entry is `null`.
+- If a prefetch returns a point without a score (no `query`, `order_by`, or `sample`), its entry contains `"score": null`.
+
+In gRPC, these cases correspond to an unset `kind` and `kind: unscored`, respectively.
+
+Queries without prefetches omit the `prefetch` field.
+
+`with_prefetch_scores` is supported by `/points/query` and `/points/query/batch`, but not `/points/query/groups`. During rolling upgrades, points from older nodes may have `null` entries for nested prefetches.
 
 ## Grouping {version="1.11.0"}
 
