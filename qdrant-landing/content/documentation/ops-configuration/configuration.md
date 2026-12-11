@@ -407,7 +407,10 @@ storage:
     m: 16
 
     # Number of neighbours to consider during the index building. Larger the value - more accurate the search, more time required to build index.
-    ef_construct: 100
+    # If unset, derived from `indexing_effort`: 64 for `low`, 100 for `medium` (the default), 200 for `high`,
+    # 400 for `xhigh`.
+    # Setting it here makes it explicit for every new collection, so that `indexing_effort` no longer changes it.
+    # ef_construct: 100
 
     # Minimal size threshold (in KiloBytes) below which full-scan is preferred over HNSW search.
     # This measures the total size of vectors being queried against.
@@ -483,6 +486,10 @@ storage:
       # Allow usage of unindexed fields in filtered updates (eg. delete by payload).
       #unindexed_filtering_update: null
 
+      # Require filter-based reads (eg. search, scroll) to have a top-level `must` match condition
+      # on a tenant key, if the collection has a payload index with `is_tenant: true`.
+      #require_tenant_filter: null
+
       # Max HNSW value allowed in search parameters.
       #search_max_hnsw_ef: null
 
@@ -495,6 +502,21 @@ storage:
   # Maximum number of collections allowed to be created
   # If null - no limit.
   max_collections: null
+
+  # Limits on what a single request may create.
+  limits:
+    # Maximum number of shards a single request may create: the `shard_number` of a new
+    # collection, or the number of shards of a new shard key. Creating shards holds up all other
+    # collection operations until it is done, and after a restart the API only opens once it is
+    # done.
+    # If null - no limit.
+    max_shard_number: 1000
+
+    # Maximum number of vectors in a collection, dense and sparse together. Every vector has its
+    # own storage in each segment of each shard, which a new collection creates before other
+    # collection operations can continue.
+    # If null - no limit.
+    max_named_vectors: 1000
 
   # Cluster-wide resource quotas.
   #
@@ -635,6 +657,7 @@ service:
   # If disabled, snapshot recovery will only work with local files and uploads.
   # Disabling this can mitigate SSRF risks in environments where the Qdrant node
   # has access to internal resources that should not be reachable by users.
+  # Snapshot shard transfers between cluster peers keep working.
   # Default: true
   # enable_snapshot_url_recovery: true
 
@@ -671,6 +694,16 @@ cluster:
     # replaying a huge amount of operations.
     # If 0 - disable compaction
     compact_wal_entries: 128
+
+# Wait this many seconds after startup, before loading any data.
+# For debugging: gives time to inspect the storage of a node that fails on startup.
+# startup_delay_sec: 0
+
+# Process resource limits (like `ulimit`) applied at startup. Unix only.
+# resource_limits:
+#   # Raise the soft limit on open files (RLIMIT_NOFILE) to the hard limit,
+#   # like `ulimit -n $(ulimit -Hn)` does.
+#   raise_open_files_limit: false
 
 # Set to true to prevent service from sending usage statistics to the developers.
 # Read more: https://qdrant.tech/documentation/ops-configuration/usage-statistics
