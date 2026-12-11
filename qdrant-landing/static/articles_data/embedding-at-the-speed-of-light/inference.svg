@@ -50,7 +50,7 @@
   font-size: 14px;
   fill: #656b7f;
 }
-.se-row.is-1 .se-cell { fill: #6047ff; }
+.se-row.is-1 .se-cell { fill: #544dff; }
 .se-row.is-2 .se-cell { fill: #9c27b0; }
 .se-row.is-3 .se-cell { fill: #00838f; }
 .se-row.is-4 .se-cell { fill: #dc244c; }

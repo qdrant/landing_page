@@ -36,12 +36,12 @@
 <circle fill="#303547" cx="297.2" cy="59.0" r="3"/>
 <circle fill="#303547" cx="225.8" cy="100.7" r="3"/>
 <circle fill="#303547" cx="231.5" cy="115.6" r="3"/>
-<polyline fill="none" stroke="#6047ff" stroke-width="2" stroke-linejoin="round" points="225.8,100.7 257.4,103.0 277.2,86.9 290.6,71.8 312.1,68.1"/>
-<circle fill="#6047ff" cx="225.8" cy="100.7" r="4"/>
-<circle fill="#6047ff" cx="257.4" cy="103.0" r="4"/>
-<circle fill="#6047ff" cx="277.2" cy="86.9" r="4"/>
-<circle fill="#6047ff" cx="290.6" cy="71.8" r="4"/>
-<circle fill="#6047ff" cx="312.1" cy="68.1" r="4"/>
+<polyline fill="none" stroke="#544dff" stroke-width="2" stroke-linejoin="round" points="225.8,100.7 257.4,103.0 277.2,86.9 290.6,71.8 312.1,68.1"/>
+<circle fill="#544dff" cx="225.8" cy="100.7" r="4"/>
+<circle fill="#544dff" cx="257.4" cy="103.0" r="4"/>
+<circle fill="#544dff" cx="277.2" cy="86.9" r="4"/>
+<circle fill="#544dff" cx="290.6" cy="71.8" r="4"/>
+<circle fill="#544dff" cx="312.1" cy="68.1" r="4"/>
 <circle fill="none" stroke="#dc244c" stroke-width="1.6" cx="312.1" cy="68.1" r="9"/>
 <text x="270" y="182" fill="#303547" text-anchor="middle" font-size="13" font-weight="600" font-family="Geist Mono, ui-monospace, Menlo, monospace">Many venues match</text>
 <text x="270" y="200" fill="#656b7f" text-anchor="middle" font-size="12" font-family="Geist Mono, ui-monospace, Menlo, monospace">Walk the graph</text>

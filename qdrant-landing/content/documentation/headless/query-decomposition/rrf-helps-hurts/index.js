@@ -13,7 +13,7 @@ export function mount(node) {
   <path class="connector" d="M206 143H212.24Q218.24 143 218.24 137V99Q218.24 93 224.24 93H242"/>
   <path class="cutoff" d="M236 168H336"/>
   <g id="rrf-helps-hurts-desktop-helps-hop1-1" transform="translate(22 78)">
-    <rect width="78" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="78" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="39" y="23" style="font-size:12px;fill:#ffffff">A 0.500</text>
     <g transform="translate(69 7)">
       <circle r="5" fill="#ffffff"/>
@@ -33,7 +33,7 @@ export function mount(node) {
     </g>
   </g>
   <g id="rrf-helps-hurts-desktop-helps-hop2-1" transform="translate(128 78)">
-    <rect width="78" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="78" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="39" y="23" style="font-size:12px;fill:#ffffff">B 0.500</text>
     <g transform="translate(69 7)">
       <circle r="5" fill="#ffffff"/>
@@ -61,7 +61,7 @@ export function mount(node) {
     </g>
   </g>
   <g id="rrf-helps-hurts-desktop-helps-merged-2" transform="translate(242 128)">
-    <rect width="88" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="88" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="44" y="20" style="font-size:14px;fill:#ffffff">A 0.500</text>
     <g transform="translate(79 7)">
       <circle r="5" fill="#ffffff"/>
@@ -69,7 +69,7 @@ export function mount(node) {
     </g>
   </g>
   <g id="rrf-helps-hurts-desktop-helps-merged-3" transform="translate(242 178)">
-    <rect width="88" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="88" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="44" y="20" style="font-size:14px;fill:#ffffff">B 0.500</text>
     <g transform="translate(79 7)">
       <circle r="5" fill="#ffffff"/>
@@ -86,7 +86,7 @@ export function mount(node) {
   <path class="connector" d="M206 143H212.24Q218.24 143 218.24 137V99Q218.24 93 224.24 93H242"/>
   <path class="cutoff" d="M236 168H336"/>
   <g id="rrf-helps-hurts-desktop-hurts-hop1-1" transform="translate(22 78)">
-    <rect width="78" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="78" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="39" y="23" style="font-size:12px;fill:#ffffff">A 0.500</text>
     <g transform="translate(69 7)">
       <circle r="5" fill="#ffffff"/>
@@ -103,7 +103,7 @@ export function mount(node) {
     <rect class="vague" x="-2" y="-2" width="82" height="34" rx="9"/>
   </g>
   <g id="rrf-helps-hurts-desktop-hurts-hop2-1" transform="translate(128 78)">
-    <rect width="78" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="78" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="39" y="23" style="font-size:12px;fill:#ffffff">C 0.500</text>
     <g transform="translate(69 7)">
       <circle r="5" fill="#ffffff"/>
@@ -125,7 +125,7 @@ export function mount(node) {
     <rect class="vague" x="-2" y="-2" width="92" height="34" rx="9"/>
   </g>
   <g id="rrf-helps-hurts-desktop-hurts-merged-2" transform="translate(242 128)">
-    <rect width="88" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="88" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="44" y="20" style="font-size:14px;fill:#ffffff">A 0.500</text>
     <g transform="translate(79 7)">
       <circle r="5" fill="#ffffff"/>
@@ -133,7 +133,7 @@ export function mount(node) {
     </g>
   </g>
   <g id="rrf-helps-hurts-desktop-hurts-merged-3" transform="translate(242 178)">
-    <rect width="88" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="88" height="30" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="44" y="20" style="font-size:14px;fill:#ffffff">C 0.500</text>
     <g transform="translate(9 7)">
       <circle r="5" fill="#ffffff"/>
@@ -157,7 +157,7 @@ export function mount(node) {
   <path class="connector" d="M234 118H243.64Q249.64 118 249.64 112V84Q249.64 78 255.64 78H280"/>
   <path class="cutoff" d="M274 138H384"/>
   <g id="rrf-helps-hurts-mobile-helps-hop1-1" transform="translate(12 64)">
-    <rect width="88" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="88" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="44" y="19" style="font-size:14px;fill:#ffffff">A 0.500</text>
     <g transform="translate(79 7)">
       <circle r="5" fill="#ffffff"/>
@@ -177,7 +177,7 @@ export function mount(node) {
     </g>
   </g>
   <g id="rrf-helps-hurts-mobile-helps-hop2-1" transform="translate(146 64)">
-    <rect width="88" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="88" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="44" y="19" style="font-size:14px;fill:#ffffff">B 0.500</text>
     <g transform="translate(79 7)">
       <circle r="5" fill="#ffffff"/>
@@ -205,7 +205,7 @@ export function mount(node) {
     </g>
   </g>
   <g id="rrf-helps-hurts-mobile-helps-merged-2" transform="translate(280 104)">
-    <rect width="98" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="98" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="49" y="19" style="font-size:14px;fill:#ffffff">A 0.500</text>
     <g transform="translate(89 7)">
       <circle r="5" fill="#ffffff"/>
@@ -213,7 +213,7 @@ export function mount(node) {
     </g>
   </g>
   <g id="rrf-helps-hurts-mobile-helps-merged-3" transform="translate(280 144)">
-    <rect width="98" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="98" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="49" y="19" style="font-size:14px;fill:#ffffff">B 0.500</text>
     <g transform="translate(89 7)">
       <circle r="5" fill="#ffffff"/>
@@ -230,7 +230,7 @@ export function mount(node) {
   <path class="connector" d="M234 118H243.64Q249.64 118 249.64 112V84Q249.64 78 255.64 78H280"/>
   <path class="cutoff" d="M274 138H384"/>
   <g id="rrf-helps-hurts-mobile-hurts-hop1-1" transform="translate(12 64)">
-    <rect width="88" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="88" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="44" y="19" style="font-size:14px;fill:#ffffff">A 0.500</text>
     <g transform="translate(79 7)">
       <circle r="5" fill="#ffffff"/>
@@ -247,7 +247,7 @@ export function mount(node) {
     <rect class="vague" x="-2" y="-2" width="92" height="32" rx="9"/>
   </g>
   <g id="rrf-helps-hurts-mobile-hurts-hop2-1" transform="translate(146 64)">
-    <rect width="88" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="88" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="44" y="19" style="font-size:14px;fill:#ffffff">C 0.500</text>
     <g transform="translate(79 7)">
       <circle r="5" fill="#ffffff"/>
@@ -269,7 +269,7 @@ export function mount(node) {
     <rect class="vague" x="-2" y="-2" width="102" height="32" rx="9"/>
   </g>
   <g id="rrf-helps-hurts-mobile-hurts-merged-2" transform="translate(280 104)">
-    <rect width="98" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="98" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="49" y="19" style="font-size:14px;fill:#ffffff">A 0.500</text>
     <g transform="translate(89 7)">
       <circle r="5" fill="#ffffff"/>
@@ -277,7 +277,7 @@ export function mount(node) {
     </g>
   </g>
   <g id="rrf-helps-hurts-mobile-hurts-merged-3" transform="translate(280 144)">
-    <rect width="98" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#6047ff"/>
+    <rect width="98" height="28" rx="6" stroke="var(--qi-muted)" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="49" y="19" style="font-size:14px;fill:#ffffff">C 0.500</text>
     <g transform="translate(9 7)">
       <circle r="5" fill="#ffffff"/>

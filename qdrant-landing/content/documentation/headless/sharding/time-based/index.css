@@ -4,9 +4,9 @@
    read/write wiring. Violet is the design-system secondary (see Colors). */
 
 .qi-tbs {
-  --tbs-accent: #6047ff; /* secondary-500: arrows, selected shards */
+  --tbs-accent: #544dff; /* secondary-500: arrows, selected shards */
   --tbs-client: #c2c5ff; /* secondary-200: client diamond fill */
-  --tbs-client-text: #6047ff;
+  --tbs-client-text: #544dff;
   --tbs-point: #00838f; /* cyan-800 (--qi-cat-3): the points inside a shard */
 
   display: block;

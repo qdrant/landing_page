@@ -5,7 +5,7 @@
   .qi-axis { stroke: #abb1c7; stroke-width: 1.5; }
   .qi-sq__cell { stroke: rgba(17, 24, 36, 0.3); stroke-width: 1; }
   .qi-sq__cell--int { fill: #00838f; }
-  .qi-sq__band { fill: #6047ff; }
+  .qi-sq__band { fill: #544dff; }
   .qi-sq__guide { stroke: #abb1c7; stroke-width: 1.5; stroke-dasharray: 4 4; }
   .qi-sq__threshold { stroke: #dc244c; stroke-width: 1.5; stroke-dasharray: 4 4; }
   .qi-sq__threshold-label { fill: #dc244c; }

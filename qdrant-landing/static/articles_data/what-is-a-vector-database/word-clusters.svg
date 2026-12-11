@@ -9,7 +9,7 @@
       <path d="M0 0 L10 5 L0 10 Z" fill="#dc244c"/>
     </marker>
     <marker id="arrow-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#6047ff"/>
+      <path d="M0 0 L10 5 L0 10 Z" fill="#544dff"/>
     </marker>
   </defs>
   <g font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
@@ -28,7 +28,7 @@
     <circle cx="300" cy="78" r="3.5" fill="#dc244c"/>
     <text x="316" y="84" font-size="13.5" fill="#303547">“gorgeous”</text>
     <text x="316" y="60" font-size="12.5" fill="#656b7f">query</text>
-    <rect x="430" y="16" width="194" height="146" rx="6" fill="none" stroke="#6047ff" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <rect x="430" y="16" width="194" height="146" rx="6" fill="none" stroke="#544dff" stroke-width="1.2" stroke-dasharray="4 4"/>
     <text x="446" y="48" font-size="13.5" fill="#303547">dirty</text>
     <text x="500" y="48" font-size="13.5" fill="#303547">grisly</text>
     <text x="566" y="48" font-size="13.5" fill="#303547">awful</text>

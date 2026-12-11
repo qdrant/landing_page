@@ -4,7 +4,7 @@
    across themes (design-system palette, see Colors). */
 
 .qi-td {
-  --td-a: #6047ff; /* neon-blue-500 */
+  --td-a: #544dff; /* neon-blue-500 */
   --td-b: #388e3c; /* green-700 */
   --td-c: #ef6c00; /* warning-800 */
   --td-d: #dc244c; /* amaranth-500 */

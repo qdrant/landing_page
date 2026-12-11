@@ -119,7 +119,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</metadata>
   <rect x="580" y="24" width="200" height="100" rx="6" fill="#f0f3fa" stroke="#9c27b0" stroke-width="2"/>
   <text x="680" y="63" text-anchor="middle" dominant-baseline="central">Relevant</text>
   <text x="680" y="85" text-anchor="middle" dominant-baseline="central">knowledge</text>
-  <rect x="300" y="224" width="200" height="100" rx="6" fill="#f0f3fa" stroke="#6047ff" stroke-width="2"/>
+  <rect x="300" y="224" width="200" height="100" rx="6" fill="#f0f3fa" stroke="#544dff" stroke-width="2"/>
   <text x="400" y="252" text-anchor="middle" dominant-baseline="central">LLM</text>
   <text x="400" y="274" text-anchor="middle" dominant-baseline="central">Question</text>
   <text x="400" y="296" text-anchor="middle" dominant-baseline="central">+ context</text>

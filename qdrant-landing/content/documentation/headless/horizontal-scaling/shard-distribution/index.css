@@ -4,7 +4,7 @@
    themes (design-system palette, the same set tenant-defrag uses). */
 
 .qi-shd {
-  --shd-0: #6047ff; /* neon-blue-500 */
+  --shd-0: #544dff; /* neon-blue-500 */
   --shd-1: #388e3c; /* green-700 */
   --shd-2: #ef6c00; /* warning-800 */
 
