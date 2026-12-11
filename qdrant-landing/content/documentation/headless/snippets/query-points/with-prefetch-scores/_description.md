@@ -1,0 +1,1 @@
+This code snippet runs a hybrid query that fuses a BM25 text prefetch and a dense prefetch with Reciprocal Rank Fusion (RRF), and sets `with_prefetch_scores` to return the score of each point in every prefetch, not only the fused score. This is useful for debugging hybrid queries and for passing the individual scores to a re-ranker.

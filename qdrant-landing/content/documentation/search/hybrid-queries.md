@@ -198,6 +198,57 @@ The previous example puts the fusion inside a prefetch. In a multi-shard collect
 
 To fuse across shards, make the fusion the main query. A main query is a single operation, so it cannot be both a fusion and a formula. To keep a formula rescore over fused results, use a single shard.
 
+## Return Prefetch Scores {version="1.21.0"}
+
+By default, Qdrant returns only the final score after fusion or rescoring. To also get individual prefetch scores for debugging or reranking, set `with_prefetch_scores` to `true`.
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/with-prefetch-scores/" >}}
+
+Each returned point gets a `prefetch` array that mirrors the prefetches of the request: `prefetch[i]` in the response belongs to `prefetch[i]` in the request, at every nesting level.
+
+```json
+{
+  "result": {
+    "points": [
+      {
+        "id": 1,
+        "score": 0.6667,
+        "prefetch": [
+          { "score": 11.3 },
+          { "score": 0.88 }
+        ]
+      },
+      {
+        "id": 2,
+        "score": 0.25,
+        "prefetch": [
+          null,
+          { "score": 0.71 }
+        ]
+      }
+    ]
+  },
+  "status": "ok",
+  "time": 0.002
+}
+```
+
+Each element of `prefetch` has:
+
+- `score`: the score of the point in that prefetch, before the parent query fused or rescored it. For [DBSF](#distribution-based-score-fusion-dbsf), this is the raw score, before normalization.
+- `prefetch`: the results of the inner prefetches of that prefetch, in the same order. Qdrant leaves it out for prefetches without inner prefetches.
+
+Qdrant doesn't compute missing prefetch scores:
+
+- If a prefetch doesn't return a point, its entry is `null`.
+- If a prefetch returns a point without a score (no `query`, `order_by`, or `sample`), its entry contains `"score": null`.
+
+In gRPC, these cases correspond to an unset `kind` and `kind: unscored`, respectively.
+
+Queries without prefetches omit the `prefetch` field.
+
+`with_prefetch_scores` is supported by `/points/query` and `/points/query/batch`, but not `/points/query/groups`. During rolling upgrades, points from older nodes may have `null` entries for nested prefetches.
+
 ## Grouping {version="1.11.0"}
 
 It is possible to group results by a certain field. This is useful when you have multiple points for the same item, and you want to avoid redundancy of the same item in the results.
