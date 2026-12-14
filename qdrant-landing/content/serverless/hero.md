@@ -2,9 +2,9 @@
 section: hero
 weight: 10
 layout: centered
-kicker: Coming Soon
-title: Qdrant Serverless
-description: 'We''re bringing serverless to Qdrant Cloud. No clusters, no capacity planning, no scaling to manage: create a collection, load vectors, and search. Same Qdrant API. Tell us about your workload and we''ll reach out.'
+kicker: Early Access
+title: Serverless Vector Search for Multitenant Apps
+description: Give every tenant its own collection, and Qdrant manages the capacity. Create collections, load vectors, and search with the same Query API you use on Qdrant Cloud. Tell us about your workload to join early access.
 primary:
   label: Join the Waitlist
   href: "#form"

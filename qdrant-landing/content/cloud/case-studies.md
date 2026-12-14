@@ -1,6 +1,6 @@
 ---
 section: case-studies
-weight: 40
+weight: 95
 layout: cards
 header:
   kicker: In Production

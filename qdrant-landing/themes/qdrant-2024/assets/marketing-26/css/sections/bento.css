@@ -224,3 +224,11 @@
   flex-shrink: 0;
   color: var(--tone-fg);
 }
+
+/* The heading's button sits level with the top of the heading instead of its last line (the kit's 1.6, a proposal,
+   PMM 2026-12-04). */
+@media (width >= 768px) {
+  .bento .section-header[data-layout="action"] {
+    align-items: flex-start;
+  }
+}

@@ -54,6 +54,8 @@ import StyledFilteredRoute from 'qdrant-brand-kit/web/visuals/diagrams/styled/fi
 import StyledFulltext from 'qdrant-brand-kit/web/visuals/diagrams/styled/fulltext.tsx';
 import StyledRustClient from 'qdrant-brand-kit/web/visuals/diagrams/styled/rust-client.tsx';
 import StyledDeployTargets from 'qdrant-brand-kit/web/visuals/diagrams/styled/deploy-targets.tsx';
+// Private Cloud's "What You Operate" (a proposal, 2026-12-10): three drawings, by variant; the page shows "layers".
+import { PrivateOps } from 'qdrant-brand-kit/web/visuals/diagrams/styled/private-ops.tsx';
 
 // The names the partial accepts: the kit file's name (web/visuals/diagrams/<name>.tsx).
 const components = {
@@ -98,6 +100,9 @@ const styled = {
 };
 for (const [name, Styled] of Object.entries(styled)) {
   components[name] = () => Styled({ style: defaultStyle, tone: 'indigo' });
+}
+for (const variant of ['layers', 'resource', 'zones']) {
+  components[`styled/private-ops-${variant}`] = () => PrivateOps({ variant });
 }
 
 // Finds the first element in a component's output that carries a scene.

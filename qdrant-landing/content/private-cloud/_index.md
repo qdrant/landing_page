@@ -1,7 +1,8 @@
 ---
 # The Qdrant Private Cloud page on the marketing-26 design, at /private-cloud/. It follows the brand kit's web/pages/private-cloud.tsx, with its copy word for word from the kit's
-# web/content/private-cloud.ts and its diagrams from web/visuals/private-cloud.tsx. The logo grid ends in the Home
-# page's "See more customers" cell, so its rows are full.
+# web/content/private-cloud.ts (its v3, PMM 2026-12-09), sections.ts (deployChooser), and its diagrams from
+# web/visuals/private-cloud.tsx and web/visuals/diagrams/styled/private-ops.tsx. The kit's review switches (the chooser
+# block on or off, and the What You Operate drawing) are left out: the page shows what the kit's page opens on.
 
 # The title is the old page's; its description was a placeholder ("private-cloud"), so this one is the hero's.
 #
@@ -10,7 +11,7 @@
 # (partials/marketing-26/sections/<section>.html), and the rest of its front matter is that section's params.
 
 title: private-cloud
-description: Effortlessly deploy and manage your enterprise-ready vector search fully on-premise, enhancing security for AI-driven applications.
+description: Deploy and manage Qdrant clusters on premises or in your own cloud account through the Kubernetes API, air-gapped inside your network.
 type: marketing-26/private-cloud
 outputs: [html, markdown]
 cascade:

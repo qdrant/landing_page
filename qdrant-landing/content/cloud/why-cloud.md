@@ -9,7 +9,7 @@ rows:
   - label: Simplify Cluster Operations
     text: Upgrades, scaling, sharding, backups, and monitoring run continuously without operator action.
   - label: Audited Compliance
-    text: Certified under SOC 2 Type II, HIPAA, and GDPR. BAA and DPA available on request.
+    text: SOC 2 Type II and HIPAA certified, with reports in the Trust Center. A Data Processing Agreement covers GDPR.
   - label: No Vendor Lock-In
     text: The same Qdrant engine, data format, and APIs across self-hosted, hybrid, and managed Cloud. Cloud supports snapshot export to your own infrastructure.
   link:

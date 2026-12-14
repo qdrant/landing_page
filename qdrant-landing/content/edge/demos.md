@@ -1,16 +1,13 @@
 ---
-section: feature-grid
+section: carousel
 weight: 20
-columns: 2
-appearance: cards
-marker: none
 header:
   kicker: Demos
-  title: Same Qdrant, Device Or Cluster
-  description: 'The filters, hybrid queries and sync you run on a Qdrant server, running on robots, wearables, cameras and field hardware. Four applications on real footage: open one, search it, then read the code.'
+  title: Run the Same Qdrant Queries on a Device or a Cluster
+  description: 'Run the filters, hybrid queries, and sync you know from a Qdrant server on robots, wearables, cameras, and field hardware. Each demo runs on real footage: open one, search it, then read the code.'
 items:
 - title: Edge Mission Control
-  text: If you build robots, their memory can't depend on the Wi-Fi, so Qdrant Edge recalls every object seen, offline.
+  text: 'If you build robots, give them a memory that works offline: Qdrant Edge recalls every object the robot has seen.'
   tag: Runs in the browser
   links:
   - label: Live Demo
@@ -26,7 +23,7 @@ items:
     aspect: 16 / 9
     label: A robot's camera detects objects in a room and stores each one in its on-device memory, offline, then recalls one by searching that memory.
 - title: Smart Glasses
-  text: Wearable makers need to search what the camera saw without footage leaving the device.
+  text: Search the footage a wearable's camera captured while it stays on the device.
   tag: Runs in the browser
   links:
   - label: Live Demo
@@ -40,7 +37,7 @@ items:
     aspect: 16 / 9
     label: Smart glasses walk down a store aisle; frames are stored in an Edge Shard on the device and searched there, so no footage leaves the device.
 - title: Sentinel
-  text: Security teams can't watch every camera. Sentinel scores twelve feeds against normal and escalates the rest.
+  text: 'Give a security team the feeds worth watching: Sentinel scores twelve camera feeds against normal and escalates the ones that differ.'
   tag: Runs in the browser
   links:
   - label: Live Demo

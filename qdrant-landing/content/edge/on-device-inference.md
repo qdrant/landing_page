@@ -3,11 +3,11 @@ section: feature-tabs
 weight: 60
 header:
   kicker: On-Device Inference
-  title: Everything Runs On The Device
-  description: Dense, sparse, and multivector search, hybrid queries, and payload filtering run in your process on the device, with the same query primitives as Qdrant server.
+  title: Embed, Search, and Filter in Your Process on the Device
+  description: Run dense, sparse, and multivector search, hybrid queries, and payload filtering in your process on the device, with the same query primitives as Qdrant server.
 items:
 - title: Embed With FastEmbed
-  text: Generate vector embeddings directly on the device with FastEmbed, so both halves of a retrieval step run in the same process.
+  text: Generate vector embeddings directly on the device with FastEmbed, so embedding and search run in the same process.
   link:
     label: Read About On-Device Embeddings
     href: "/documentation/edge/edge-fastembed-embeddings/"
@@ -55,7 +55,7 @@ items:
       )
 
       shard = EdgeShard.create(SHARD_DIRECTORY, config)
-- title: Filter And Facet On Payload
+- title: Filter and Facet on Payload
   text: Store payload next to your vectors, filter on it at query time, and keep live facet counts per class.
   link:
     label: See It Running

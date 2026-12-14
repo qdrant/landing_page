@@ -1,0 +1,76 @@
+/* A carousel of items on plates (partials/marketing-26/sections/carousel.html), from the kit's Edge page
+   (web/pages/edge.tsx) on the design system's Carousel: 48px under the heading, the slides 16px apart, each a plate
+   (24px padding, rounded-xl) with the cover 3fr beside the text 2fr from lg, 32px apart; the round outline buttons
+   24px under the slides at the row's end. */
+.carousel__region {
+  display: block;
+  margin-block-start: var(--qd-spacing-48);
+}
+.carousel__track {
+  display: flex;
+  gap: var(--qd-spacing-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  &:focus-visible {
+    outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+    outline-offset: 2px;
+  }
+}
+.carousel__slide {
+  flex: 0 0 100%;
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+.carousel__plate {
+  display: grid;
+  align-items: center;
+  gap: var(--qd-spacing-32);
+  block-size: 100%;
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+.carousel__cover {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--web-line);
+  border-radius: var(--radius-lg);
+}
+.carousel__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-12);
+}
+.carousel__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-8) var(--qd-spacing-24);
+  padding-block-start: var(--qd-spacing-8);
+}
+.carousel__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--qd-spacing-8);
+  margin-block-start: var(--qd-spacing-24);
+
+  &[hidden] {
+    display: none;
+  }
+}
+.carousel__button {
+  border-radius: 9999px;
+  touch-action: manipulation;
+}

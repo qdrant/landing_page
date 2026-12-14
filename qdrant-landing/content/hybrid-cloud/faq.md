@@ -6,8 +6,8 @@ header:
   title: FAQs
 items:
 - question: Does Qdrant have access to my data in Hybrid Cloud?
-  answer: 'In Hybrid Cloud, your data plane runs inside your own Kubernetes environment. Qdrant Cloud receives operational metadata only: cluster health and resource usage, your Kubernetes configuration, and collection names and counts. No user data leaves your environment.'
-- question: What Kubernetes distributions does Hybrid Cloud support?
+  answer: In Hybrid Cloud, your data plane runs inside your own Kubernetes environment. Qdrant Cloud receives telemetry, metrics, and status information only. User data stays in your environment.
+- question: Which Kubernetes distributions does Hybrid Cloud support?
   answer: Hybrid Cloud requires a standard-compliant Kubernetes cluster. AWS EKS, Google GKE, and Azure AKS all qualify, as does any other conformant distribution.
 - question: Who is responsible for Kubernetes operations and storage in Hybrid Cloud?
   answer: You are responsible for the Kubernetes environment, storage provisioning, and load balancer. Qdrant is responsible for the control plane, the Kubernetes Operator, delivery of Qdrant container images to your cluster, and correct configuration and management of your Qdrant clusters.

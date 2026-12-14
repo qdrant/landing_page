@@ -17,7 +17,9 @@
     pills         slice   optional, short claims as outline badges
     note          map     optional { text, link?: { label, href }, after? }: one small line under the buttons; its
                           link is optional (the kit's Edge page's beta notice has none)
-    trust         slice   optional, proof points: maps of { label, icon? (Lucide name) }
+    trust         slice   optional, proof points: maps of { label, icon? (Lucide name), text?, links? }. With links
+                          ([{ label, href }]), the point reads "<text> <a>, <b>, or <c>" in place of its label (the
+                          kit's `node`, which the Cloud page uses for its marketplaces, 2026-12-10)
     snippet       map     optional { label?, text, agents? ["claude", "codex", "cursor"] }: one line to copy, like a
                           prompt for an agent; it sits above the title (components/copy-snippet.html)
     visual        map     optional { name, ... }: a visual from layouts/partials/marketing-26/visuals/
@@ -97,7 +99,16 @@
     {{- with .trust }}
     <ul class="hero__trust">
       {{- range . }}
-      <li>{{ with .icon }}{{ partial "marketing-26/icon.html" (dict "name" . "size" 16 "class" "hero__trust-icon") }}{{ end }}{{ .label }}</li>
+      <li>{{ with .icon }}{{ partial "marketing-26/icon.html" (dict "name" . "size" 16 "class" "hero__trust-icon") }}{{ end }}
+        {{- if .links }}
+        {{- $n := len .links }}
+        <span>{{ with .text }}{{ . }} {{ end }}
+          {{- range $i, $l := .links }}
+          {{- $ext := partial "marketing-26/lib/external-link.html" $l.href -}}
+          <a class="web-link" href="{{ $l.href }}"{{ $ext.attrs }}>{{ $l.label }}{{ $ext.note }}</a>
+          {{- if lt $i (sub $n 2) }}, {{ else if eq $i (sub $n 2) }}{{ if gt $n 2 }},{{ end }} or {{ end }}
+          {{- end }}</span>
+        {{- else }}{{ .label }}{{ end }}</li>
       {{- end }}
     </ul>
     {{- end }}

@@ -4,7 +4,7 @@
 section: cta
 weight: 90
 layout: centered
-title: Start Building On Qdrant Edge
+title: Start Building on Qdrant Edge
 description: Install the bindings, create a shard on local disk, and query it in the same process. Provision a Qdrant Cloud cluster when you want a central collection to synchronize with.
 primary:
   label: Get Started

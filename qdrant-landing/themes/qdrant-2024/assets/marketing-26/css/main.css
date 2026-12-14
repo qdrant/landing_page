@@ -81,6 +81,7 @@
 
 @import "./sections/navbar.css" layer(sections);
 @import "./sections/hero.css" layer(sections);
+@import "./sections/carousel.css" layer(sections);
 @import "./sections/feature-grid.css" layer(sections);
 @import "./sections/anchor-nav.css" layer(sections);
 @import "./sections/feature-rows.css" layer(sections);

@@ -60,6 +60,10 @@
   @media (width >= 1024px) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
 
+    /* Three fill the row instead of leaving a fourth column empty (the kit's 1.6, a proposal, 2026-12-09). */
+    &[data-count="3"] {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     &[data-count="5"] {
       grid-template-columns: repeat(6, minmax(0, 1fr));
 

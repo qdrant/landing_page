@@ -33,7 +33,7 @@ form:
     required: true
     placeholder: 'For example: a research assistant where each customer uploads their own documents and searches only their own data.'
   - name: is_your_workload_multitenant
-    label: Is your workload multi-tenant?
+    label: Is your workload multitenant?
     type: select
     options:
     - 'Yes'

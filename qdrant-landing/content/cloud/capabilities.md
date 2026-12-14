@@ -126,15 +126,15 @@ sections:
   items:
   - icon: shield-check
     title: Compliance
-    text: Reports available under NDA. SOC 2 Type II, HIPAA with BAA, and GDPR with DPA.
+    text: SOC 2 Type II and HIPAA certified. A DPA covers GDPR.
     href: "/documentation/cloud-security/"
   - icon: lock-open
     title: Encryption in Transit
-    text: End-to-end protection in flight. TLS 1.2+ on every API endpoint and replication channel.
+    text: Protect every API endpoint with TLS.
     href: "/documentation/cloud-security/"
   - icon: hard-drive
     title: Encryption at Rest
-    text: Storage protected by default; Premium adds customer-managed keys. AES-256 on storage volumes.
+    text: Encrypt every storage volume by default. Premium adds customer-managed keys in AWS KMS, GCP Cloud KMS, or Azure Key Vault.
     href: "/documentation/cloud-security/"
   - icon: waypoints
     title: Private VPC Links

@@ -3,7 +3,7 @@
 section: feature-rows
 weight: 20
 rows:
-  - title: Qdrant Private Cloud offers a dedicated, on-premise solution that guarantees supreme data privacy and sovereignty.
-    text: Designed for enterprise-grade demands, it provides a seamless management experience for your vector workloads, ensuring optimal performance and security for vector search and AI applications.
+  - title: Bring Vector Search to Data That Stays On-Premises
+    text: Private Cloud fits when policy keeps your data on premises or in an isolated account and a platform team runs Kubernetes. Your team operates the clusters, and Qdrant Enterprise Support Services are included.
     visual: { name: diagram, diagram: data-sovereignty, aspect: "552 / 400" }
 ---

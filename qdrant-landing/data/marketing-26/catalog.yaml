@@ -235,7 +235,28 @@ sections:
               # belongs in a normal card, as on the Resilience page.
               visual: { name: console-create-cluster }
       - label: Demo cards, each with a drawn cover, a tag, and several links
-        from: { page: edge/demos, section: feature-grid }
+        # Two of the Edge page's demos, as its grid showed them before the kit's carousel (2026-12-09).
+        entry:
+          section: feature-grid
+          columns: 2
+          appearance: cards
+          marker: none
+          header: { kicker: Demos, title: Run the Same Qdrant Queries on a Device or a Cluster }
+          items:
+            - title: Smart Glasses
+              text: Search the footage a wearable's camera captured while it stays on the device.
+              tag: Runs in the browser
+              links:
+                - { label: Live Demo, href: "https://smart-glasses-edge.vercel.app/" }
+                - { label: GitHub, href: "https://github.com/qdrant/qdrant-edge-demo" }
+              cover: { name: diagram, diagram: edge-smart-glasses, width: full, aspect: "16 / 9", label: "Smart glasses walk down a store aisle; frames are stored in an Edge Shard on the device and searched there, so no footage leaves the device." }
+            - title: Sentinel
+              text: "Give a security team the feeds worth watching: Sentinel scores twelve camera feeds against normal and escalates the ones that differ."
+              tag: Runs in the browser
+              links:
+                - { label: Live Demo, href: "https://sentinel-edge-demo.vercel.app/" }
+                - { label: GitHub, href: "https://github.com/qdrant/video-anomaly-edge" }
+              cover: { name: diagram, diagram: edge-sentinel, width: full, aspect: "16 / 9", label: "Twelve camera feeds are scored against normal; the feeds past normal are escalated into a queue, highest first." }
       - label: Cards with a static SVG drawing as their cover, 4 columns
         from: { page: edge/what-you-get, section: feature-grid }
       - label: "The kit's canvas diagrams, imported unmodified"
@@ -336,7 +357,7 @@ sections:
       entry:
         section: steps
         layout: row
-        header: { kicker: Getting Started, title: Set Up Your Hybrid Cluster in a Few Steps From the Console, description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console." }
+        header: { kicker: Getting Started, title: Set Up Your Hybrid Cloud Environment From the Qdrant Cloud Console, description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console." }
         steps:
           - { text: Open the Qdrant Cloud Console and start the Hybrid Cloud setup. }
           - { text: Run the generated install command to deploy the Qdrant Operator and Cloud Agent into your cluster. }
@@ -345,11 +366,14 @@ sections:
       entry:
         section: steps
         layout: list
-        header: { kicker: Getting Started, title: Set Up Your Hybrid Cluster in a Few Steps From the Console, description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console." }
+        header: { kicker: Getting Started, title: Set Up Your Hybrid Cloud Environment From the Qdrant Cloud Console, description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console." }
         steps:
           - { text: Open the Qdrant Cloud Console and start the Hybrid Cloud setup. }
           - { text: Run the generated install command to deploy the Qdrant Operator and Cloud Agent into your cluster. }
           - { text: Create a Qdrant cluster and select your Hybrid Cloud environment as the target. }
+    icon-flow:
+      # A proposal in the kit (PMM, 2026-12-09), on its Hybrid Cloud and Edge pages.
+      from: { page: hybrid-cloud/steps, section: steps }
   stats:
     cells:
       entry:
@@ -749,7 +773,7 @@ sections:
         layout: hybrid
         header:
           kicker: Qdrant Hybrid Cloud
-          title: A clear split between what you own and what Qdrant operates.
+          title: Know Which Parts You Own and Which Parts Qdrant Operates
           description: Manage every cluster from the central Qdrant Cloud control plane.
           action: { label: See the Quickstart, href: "https://qdrant.tech/documentation/hybrid-cloud/hybrid-cloud-setup/" }
         control: { title: Qdrant Cloud, label: Control plane }
@@ -769,12 +793,16 @@ sections:
           - data: [{ name: Load balancers }, { name: Block storage }]
         legend:
           - note: "01"
+            icon: arrow-up-right
             text: The Cloud Agent in your cluster opens outbound connections to api.cloud.qdrant.io and grpc.cloud.qdrant.io on port 443.
           - note: "02"
-            text: "Qdrant Cloud receives operational metadata only: cluster health and resource usage, your Kubernetes configuration, and collection names and counts."
+            icon: activity
+            text: Qdrant Cloud receives telemetry, metrics, and status information only.
           - note: "03"
+            icon: package
             text: Qdrant operates the control plane, the Kubernetes Operator, and the container registry that delivers Qdrant container images to your cluster.
           - note: "04"
+            icon: server
             text: You own the Kubernetes environment, the load balancers, and block storage.
         dataNote: "04"
         footnote: No user data leaves your environment.
@@ -1456,17 +1484,17 @@ sections:
         header:
           kicker: Qdrant Serverless
           title: Join the Waitlist
-          description: 'We''re bringing serverless to Qdrant Cloud. No clusters, no capacity planning, no scaling to manage: create a collection, load vectors, and search. Same Qdrant API. Tell us about your workload and we''ll reach out.'
-        benefitsTitle: When to Use It
-        benefitsDescription: Serverless is built for workloads where provisioned capacity isn't the best fit.
+          description: Give every tenant its own collection, and Qdrant manages the capacity. Create collections, load vectors, and search with the same Query API you use on Qdrant Cloud. Tell us about your workload to join early access.
+        benefitsTitle: Workloads That Fit Serverless
+        benefitsDescription: Serverless fits many small tenants and traffic that comes and goes.
         benefits:
         - title: Multitenant AI Applications
-          text: SaaS products where each customer has their own set of vectors that only they can access. Thousands of small, isolated tenants without running a cluster sized for their sum.
-        - title: Spiky or Idle Workloads
-          text: Applications with bursty, unpredictable, or infrequent traffic. Internal tools, agent memory, and long-tail features that don't justify dedicated compute.
-        - title: Fast Starts, Small Footprints
-          text: Prototypes and early products that need production-grade vector search from day one without capacity planning. Start small, grow without re-architecting.
-        aside: The right tool depends on your workload, which is what the waitlist form asks about.
+          text: Serve thousands of small, isolated tenants, each searching only its own vectors, on capacity that follows their combined traffic.
+        - title: Bursty or Occasional Traffic
+          text: Run internal tools, agent memory, and long-tail features on query capacity that follows your traffic. Stored data stays an ongoing cost.
+        - title: Prototypes That Grow Into Products
+          text: Give early products production vector search from the first day, on the same Query API as they grow.
+        aside: Tell us about your workload, and we'll suggest the deployment that fits.
         form:
           fields:
           - name: email
@@ -1492,7 +1520,7 @@ sections:
             required: true
             placeholder: 'For example: a research assistant where each customer uploads their own documents and searches only their own data.'
           - name: is_your_workload_multitenant
-            label: Is your workload multi-tenant?
+            label: Is your workload multitenant?
             type: select
             options:
             - 'Yes'

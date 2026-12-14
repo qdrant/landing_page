@@ -9,14 +9,20 @@ primary:
   label: Start Free
   href: https://cloud.qdrant.io/signup
 trust:
+- label: Marketplaces
+  icon: store
+  text: Subscribe on
+  links:
+  - label: AWS
+    href: https://aws.amazon.com/marketplace/pp/prodview-rtphb42tydtzg
+  - label: Google Cloud
+    href: https://console.cloud.google.com/marketplace/product/qdrant-public/qdrant
+  - label: Azure
+    href: https://marketplace.microsoft.com/en-us/product/qdrantsolutionsgmbh1698769709989.qdrant-db
 - label: Predictable P99 Latency
   icon: timer
 - label: Native Hybrid + Multimodal
   icon: layers
 - label: SOC 2 + HIPAA + GDPR
   icon: shield-check
-visual:
-  name: console-app
-  screen: create-cluster
-visualFrame: none
 ---

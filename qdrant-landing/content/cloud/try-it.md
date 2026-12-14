@@ -7,13 +7,13 @@ header:
 items:
 - icon: rocket
   title: Try Cloud Free
-  text: Spin up a permanently free cluster in under 90 seconds. No credit card, no minimum spend, around one million 768-dimension vectors.
+  text: Start a free cluster with 1 GB RAM, 0.5 vCPU, and 4 GB disk. No credit card. Reactivate a suspended free cluster within three weeks.
   link:
     label: Start Free
     href: https://cloud.qdrant.io/signup
 - icon: message-square
   title: Talk to a Solutions Engineer
-  text: For SOC 2 evidence, HIPAA BAA, sizing help, or enterprise procurement.
+  text: For SOC 2 evidence, sizing help, or enterprise procurement.
   link:
     label: Talk to the Team
     href: "/contact-us/"

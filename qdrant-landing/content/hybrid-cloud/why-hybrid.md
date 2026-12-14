@@ -3,12 +3,12 @@ section: feature-grid
 weight: 20
 header:
   kicker: Why Teams Choose Hybrid Cloud
-  title: Fully Managed, Without Access to Your Data
-  description: When data residency or compliance requirements mean vectors must stay inside your infrastructure, Hybrid Cloud delivers the managed-service experience with your data plane running entirely inside your own cloud account or on-premise datacenter.
+  title: Let Qdrant Manage the Clusters While Your Data Stays in Your Environment
+  description: Run the data plane in your own cloud account or on-premises data center and let Qdrant Cloud manage the clusters.
 items:
 - icon: layout-dashboard
-  title: Provision, scale, and monitor from one console.
-  text: Hybrid Cloud clusters are provisioned and managed from the same Qdrant Cloud Console used for fully managed clusters, giving you a single interface for every deployment type.
+  title: Provision, scale, and monitor from the Qdrant Cloud Console.
+  text: Provision and manage Hybrid Cloud clusters from the same Qdrant Cloud Console you use for fully managed clusters.
   link:
     label: Start Free on Managed Qdrant Cloud
     href: https://cloud.qdrant.io/signup
@@ -16,11 +16,11 @@ items:
   visual:
     name: console-pick-card
 - icon: shield-check
-  title: Vectors, indexes, and backups live inside your own infrastructure.
-  text: 'Qdrant operates the control plane; your data plane runs in your environment and Qdrant Cloud receives operational metadata only: cluster health, resource usage, and collection names and counts. No user data leaves your environment.'
+  title: Keep vectors, indexes, and backups inside your own infrastructure.
+  text: Your data plane runs in your environment. Qdrant Cloud receives telemetry, metrics, and status information only. User data stays in your environment.
 - icon: split
-  title: A clear split between what you own and what Qdrant operates.
-  text: You own the Kubernetes environment, the load balancers, and block storage. Qdrant operates the control plane, the Kubernetes Operator, and the container registry that delivers Qdrant container images to your cluster.
+  title: Know which parts you own and which parts Qdrant operates.
+  text: You run the Kubernetes environment, storage, and load balancer. Qdrant configures and manages your Qdrant clusters. The diagram below shows each part.
 - icon: container
   title: Deploy into EKS, GKE, AKS, or any other standard-compliant Kubernetes cluster.
   text: Hybrid Cloud supports any conformant Kubernetes distribution, so you bring the cluster you already operate.

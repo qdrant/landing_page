@@ -2,6 +2,8 @@
 # The enterprise cards, with no heading of their own (security.ts securityEnterprise); the compliance card
 # holds the home page's certification badges.
 section: bento
+# An anchor for the compliance card, which leads this section (the kit, 2026-12-04).
+id: compliance
 weight: 50
 layout: cards
 label: Enterprise Security

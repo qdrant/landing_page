@@ -12,7 +12,8 @@
     data      map     required { title, label? }: the data plane
     rows      slice   required, maps of { control? { name, detail? }, data? [{ name, detail? }],
                       links? [{ note, to: "control" | "data" }] }: parts side by side, and the links between them
-    legend    slice   required, maps of { note, text }: the numbered notes, in the page's words
+    legend    slice   required, maps of { note, text, icon? }: the numbered notes, in the page's words; a note's icon
+                      (a Lucide name) shows on its tag in place of its number (the kit's 1.5, a proposal)
     dataNote  string  optional, a note number on the data plane as a whole
     footnote  string  optional, a line at the foot of the data plane
     layout    string  optional: "hybrid" (default, the one layout)
@@ -31,8 +32,10 @@
 {{- $links := slice -}}
 {{- range $rows }}{{ range .links }}{{ if not (in (slice "control" "data") .to) }}{{ errorf "marketing-26/architecture-diagram: link %s goes to %q, not control or data" .note .to }}{{ end }}{{ $links = $links | append . }}{{ end }}{{ end -}}
 {{- $titleId := printf "%s-title" (.id | default (urlize .header.title)) -}}
+{{- $icons := dict -}}
+{{- range .legend }}{{ $note := .note }}{{ with .icon }}{{ $icons = merge $icons (dict $note .) }}{{ end }}{{ end -}}
 {{- $controlTitle := partial "marketing-26/lib/architecture-diagram-plane.html" (dict "plane" .control) -}}
-{{- $dataTitle := partial "marketing-26/lib/architecture-diagram-plane.html" (dict "plane" .data "note" .dataNote) -}}
+{{- $dataTitle := partial "marketing-26/lib/architecture-diagram-plane.html" (dict "plane" .data "note" .dataNote "icons" $icons) -}}
 
 <section class="architecture-diagram section web-seam" data-spacing="default" data-layout="{{ $layout }}"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
@@ -66,7 +69,7 @@
             {{- if eq .to "control" }}{{ partial "marketing-26/lib/architecture-diagram-arrow.html" "left" }}{{ end -}}
             <span class="architecture-diagram__line"></span>
             {{- if eq .to "data" }}{{ partial "marketing-26/lib/architecture-diagram-arrow.html" "right" }}{{ end -}}
-            <span class="architecture-diagram__link-note">{{ partial "marketing-26/lib/architecture-diagram-note.html" .note }}</span>
+            <span class="architecture-diagram__link-note">{{ partial "marketing-26/lib/architecture-diagram-note.html" (dict "note" .note "icons" $icons) }}</span>
           </div>
             {{- end }}
         </div>
@@ -96,7 +99,7 @@
           <div class="architecture-diagram__vlink" data-to="{{ .to }}">
             {{- if eq .to "control" }}{{ partial "marketing-26/lib/architecture-diagram-arrow.html" "up" }}{{ end -}}
             <span class="architecture-diagram__vline"></span>
-            {{- partial "marketing-26/lib/architecture-diagram-note.html" .note -}}
+            {{- partial "marketing-26/lib/architecture-diagram-note.html" (dict "note" .note "icons" $icons) -}}
             <span class="architecture-diagram__vline"></span>
             {{- if eq .to "data" }}{{ partial "marketing-26/lib/architecture-diagram-arrow.html" "down" }}{{ end -}}
           </div>
@@ -112,7 +115,7 @@
 
       <figcaption class="architecture-diagram__legend web-rule web-bleed">
         {{- range .legend }}
-        <p class="text-small architecture-diagram__legend-item">{{ partial "marketing-26/lib/architecture-diagram-note.html" .note }}<span>{{ .text }}</span></p>
+        <p class="text-small architecture-diagram__legend-item">{{ partial "marketing-26/lib/architecture-diagram-note.html" (dict "note" .note "icons" $icons) }}<span>{{ .text }}</span></p>
         {{- end }}
       </figcaption>
     </figure>

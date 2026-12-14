@@ -6,7 +6,9 @@
   Params:
     page    Page    required
     header  map     required { kicker?, title, description?, action? { label, href } }; the action is a button
-    steps   slice   required, maps of { label?, title?, text }; a label shows under the number only when given
+    steps   slice   required, maps of { label?, title?, text, icon?, link? { label, href } }; a label shows under the
+                    number only when given; icon (a Lucide name) takes the number's place on the tile, for stages
+                    that aren't a count (the kit's icon flow, 2.1, 2026-12-09); link is one arrow link under the text
     layout  string  optional: "row" (default, side by side on a line through the numbers) or "list" (down a line
                     beside the heading, which sticks from lg). The cells and pipeline layouts left the kit (design
                     lead, 2026-12-03)
@@ -35,10 +37,11 @@
     <ol class="steps__list" data-count="{{ $count }}"{{ if .header.kicker }} data-kicker{{ end }}>
       {{- range $i, $s := .steps }}
       <li class="steps__step">
-        <span class="steps__number web-tile-clear">{{ partial "marketing-26/components/icon-tile.html" (dict "number" (printf "%02d" (add $i 1)) "index" $i) }}</span>
+        <span class="steps__number web-tile-clear">{{ if $s.icon }}{{ partial "marketing-26/components/icon-tile.html" (dict "icon" $s.icon "index" $i) }}{{ else }}{{ partial "marketing-26/components/icon-tile.html" (dict "number" (printf "%02d" (add $i 1)) "index" $i) }}{{ end }}</span>
         {{- with $s.label }}<span class="steps__label">{{ . }}</span>{{ end }}
         {{- with $s.title }}<h3 class="heading-card">{{ . }}</h3>{{ end }}
         <p class="text-body"{{ if not $s.title }} data-lead{{ end }}>{{ $s.text }}</p>
+        {{- with $s.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href) }}{{ end }}
       </li>
       {{- end }}
     </ol>
