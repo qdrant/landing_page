@@ -254,8 +254,6 @@ Resulting in the following payload:
 }
 ```
 
-Each component of `key` adds a nesting level and counts toward the [100-level nesting limit](#create-point-with-payload) together with the payload.
-
 ### Overwrite payload
 
 Fully replace any existing payload with the given one.
