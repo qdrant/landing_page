@@ -37,6 +37,18 @@ HUGO_ENV = "staging"
         X-Content-Type-Options = "nosniff"
         X-Frame-Options = "DENY"
         Referrer-Policy = "no-referrer-when-downgrade"
+# Security advisories are for customers, not search engines or AI crawlers. The
+# edge function in netlify/edge-functions/agents.ts also answers crawlers with 403.
+[[headers]]
+    for = "/security/incidents/*"
+    [headers.values]
+        X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet, noimageindex"
+
+[[headers]]
+    for = "/security/incidents"
+    [headers.values]
+        X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet, noimageindex"
+
 # The Markdown Link header is per page, written to _headers by Hugo from
 # layouts/index.netlifyheaders, so it only points at /path.md aliases that exist.
 
