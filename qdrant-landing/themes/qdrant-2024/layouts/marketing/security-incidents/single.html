@@ -1,0 +1,34 @@
+{{ define "main" }}
+  {{ partial "marketing/site-header" . }}
+
+  <section class="security-incidents">
+    <div class="container">
+      <article class="security-incidents__inner">
+        {{ partial "marketing/breadcrumbs" . }}
+        <span class="security-incident-status security-incident-status_{{ urlize .Params.status }}">{{ .Params.status }}</span>
+        <h1 class="security-incidents__title">{{ .Title }}</h1>
+        <dl class="security-incident__dates">
+          <div><dt>Detected</dt><dd>{{ time.Format "January 2, 2006" .Params.detected }}</dd></div>
+          <div><dt>Last updated</dt><dd>{{ time.Format "January 2, 2006" .Params.updated }}</dd></div>
+        </dl>
+
+        {{ with .Params.updates }}
+          <aside class="security-incident__history">
+            <h2>Update History</h2>
+            <ul>
+              {{ range . }}
+                <li><strong>{{ time.Format "January 2, 2006" .date }}:</strong> {{ .text }}</li>
+              {{ end }}
+            </ul>
+          </aside>
+        {{ end }}
+
+        <div class="qdrant-post__content security-incident__content">
+          {{ .Content }}
+        </div>
+
+        <a class="security-incident__back" href="{{ .Parent.RelPermalink }}">&larr; All security advisories</a>
+      </article>
+    </div>
+  </section>
+{{ end }}

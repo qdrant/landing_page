@@ -1,0 +1,33 @@
+{{ define "main" }}
+  {{ partial "marketing/site-header" . }}
+
+  <section class="security-incidents">
+    <div class="container">
+      <div class="security-incidents__inner">
+        {{ partial "marketing/breadcrumbs" . }}
+        <h1 class="security-incidents__title">{{ .Title }}</h1>
+        <div class="security-incidents__intro">{{ .Content }}</div>
+
+        <h2 class="security-incidents__heading">All Advisories</h2>
+        {{ $pages := sort .RegularPages "Params.updated" "desc" }}
+        {{ with $pages }}
+          <ul class="security-incidents__list">
+            {{ range . }}
+              <li>
+                <a class="security-incidents__item" href="{{ .RelPermalink }}">
+                  <span class="security-incident-status security-incident-status_{{ urlize .Params.status }}">{{ .Params.status }}</span>
+                  <span class="security-incidents__item-title">{{ .Title }}</span>
+                  <span class="security-incidents__item-meta">
+                    Detected {{ time.Format "January 2, 2006" .Params.detected }} · Last updated {{ time.Format "January 2, 2006" .Params.updated }}
+                  </span>
+                </a>
+              </li>
+            {{ end }}
+          </ul>
+        {{ else }}
+          <p class="security-incidents__empty">There are no security advisories.</p>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+{{ end }}
