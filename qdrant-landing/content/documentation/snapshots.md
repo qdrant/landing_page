@@ -29,7 +29,7 @@ To create a new snapshot for an existing collection:
 
 By default, the request waits until Qdrant has written the snapshot to the `snapshot_path`, and returns its description. To create the snapshot in the background instead, set the `wait` query parameter to `false`. The request then returns right away with HTTP 202 and no snapshot description, and you can poll [List snapshot](#list-snapshot) to see when the snapshot is ready. As of 1.21.0, the gRPC create and delete requests have the same `wait` field.
 
-Use `wait=false` for large collections, where a request that waits can reach a client timeout while Qdrant keeps working, and a retry creates a duplicate snapshot. If the request doesn't wait, errors, such as a missing collection, only appear in the server log.
+Use `wait=false` for large collections, where a request that waits can reach a client timeout while Qdrant keeps working, and a retry creates a duplicate snapshot.
 
 ### Delete snapshot {version="1.0.0"}
 
