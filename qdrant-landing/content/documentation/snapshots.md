@@ -27,17 +27,15 @@ To create a new snapshot for an existing collection:
 
 {{< code-snippet path="/documentation/headless/snippets/snapshots/create-collection-snapshot/" >}}
 
-By default, the request waits until Qdrant has written the `tar` archive file into the `snapshot_path`, and then returns the description of the snapshot.
+By default, the request waits until Qdrant has written the snapshot to the `snapshot_path`, and returns its description. To create the snapshot in the background instead, set the `wait` query parameter to `false`. The request then returns right away with HTTP 202 and no snapshot description, and you can poll [List snapshot](#list-snapshot) to see when the snapshot is ready. As of 1.21.0, the gRPC create and delete requests have the same `wait` field.
 
-To start the snapshot in the background instead, set the `wait` query parameter to `false`. The request then returns right away, with HTTP 202 and a `null` result, and you can poll [List snapshot](#list-snapshot) to see when the snapshot is ready. As of 1.21.0, the gRPC create and delete requests have the same `wait` field. With `wait` set to `false`, `snapshot_description` is unset in the response to a create request.
-
-Use `wait=false` for large collections. A request that waits can reach a client timeout while Qdrant keeps creating the snapshot, and a client that retries ends up with duplicate snapshots. With `wait=false`, Qdrant doesn't return errors, such as a missing collection or missing permissions, to the client. They only appear in the server log.
+Use `wait=false` for large collections, where a request that waits can reach a client timeout while Qdrant keeps working, and a retry creates a duplicate snapshot. If the request doesn't wait, errors, such as a missing collection, only appear in the server log.
 
 ### Delete snapshot {version="1.0.0"}
 
 {{< code-snippet path="/documentation/headless/snippets/snapshots/delete-collection-snapshot/" >}}
 
-Delete requests take the same `wait` parameter. With `wait=false`, Qdrant deletes the snapshot in the background and returns right away.
+Delete requests take the same `wait` parameter.
 
 ## List snapshot
 
