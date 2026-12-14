@@ -6,7 +6,7 @@ short_description: "FastEmbed 0.10 runs on the Apple GPU, embeds batches up to t
 description: "FastEmbed 0.10 adds Core ML for Apple silicon, length-sorted batching, SMVE for multi-vector retrieval, and new models including mxbai-edge-colbert and papr-embed-code-1."
 preview_image: /blog/fastembed-0.10.x/hero.jpg
 social_preview_image: /blog/fastembed-0.10.x/preview/social_preview.jpg
-date: 2026-12-15
+date: 2026-12-14
 author: Dylan Couzon, Anush, George Panchuk
 author_profile: dylan-couzon
 featured: true
