@@ -22,11 +22,11 @@ tags:
 
 **Apple GPU Support:** One extra argument runs batches on the Apple GPU, about 4x faster than on the CPU.
 
-**Faster Batches:** Length-sorted batching makes batches 1.6x to 2.2x faster than in 0.9.1.
+**Faster Batches:** Texts of similar length are batched together, up to a token budget per batch. Batches embed 1.6 to 2.2 times as fast as in 0.9.1 on Linux CPUs, NVIDIA GPUs, and Macs.
 
 **Less Memory:** Batches need a quarter to half of the peak memory of 0.9.1.
 
-**Multi-Vector Retrieval:** SMVE turns ColBERT-style token vectors into one sparse vector that Qdrant can search, and MUVERA now supports centering.
+**Multi-Vector Retrieval:** SMVE turns ColBERT-style token vectors into one sparse vector that Qdrant can search, and MUVERA now supports centering, which most late-interaction models newer than colbertv2.0 need.
 
 **New Models:** mxbai-edge-colbert-v0-17m and papr-embed-code-1.
 
@@ -46,7 +46,7 @@ model = TextEmbedding(
 embeddings = list(model.embed(documents))
 ```
 
-Text embedding models, rerankers, miniCOIL, CLIP, and ResNet-50 run on the GPU. Other models warn and stay on the CPU.
+Text embedding models, rerankers, miniCOIL, CLIP, and ResNet-50 run on the GPU. Models without Core ML support warn and stay on the CPU.
 
 Calls with fewer than 4 texts stay on the CPU, where they're already fast. So do texts longer than 512 tokens, unless you compile more lengths, for example `coreml_lengths=[64, 256, 512, 2048]`. Each length adds memory and load time.
 
@@ -59,7 +59,7 @@ On two Macs, with the benchmark set from the next section:
 
 {{< chart id="fastembed-0.10/coreml-speedup" caption="Rerankers gain the most from Core ML." >}}
 
-Long texts cut to 512 tokens gain the most, up to 16x for bge-small-en-v1.5 on the M5 Ultra. Core ML uses more memory than the CPU, but Sentence Transformers on the Apple GPU used 1.6x as much on the M5 Ultra.
+Long texts cut to 512 tokens gain the most, up to 16x for bge-small-en-v1.5 on the M5 Ultra. Core ML needs more memory than the CPU, but less than Sentence Transformers on the Apple GPU, which used 1.6 times as much on the M5 Ultra.
 
 The first load compiles and caches the model, which takes a few seconds for a small model and about 30 seconds for a large one on an M2 Max. Later loads take 1 to 13 seconds.
 
@@ -82,7 +82,7 @@ We benchmarked 0.10 against 0.9.1 and Sentence Transformers 6.3 on about 60 mode
 
 Single queries are about as fast as in 0.9.1, and 2 to 3.8x faster than Sentence Transformers. On the M2 Max, FastEmbed misses some optimizations because Apple chips before the M4 expose their matrix units only to Apple's own library. On both Macs, Core ML makes batches about 4x faster still.
 
-Long documents save the most memory. Some took tens of gigabytes in 0.9.1. A few examples from the same runs:
+Long documents save the most. Some took tens of gigabytes in 0.9.1. A few examples from the same runs:
 
 - On the L4, bge-small embeds 2,244 FiQA documents per second, up from 637 in 0.9.1.
 - On the Xeon, SPLADE embeds FiQA documents 7.5 times faster, and its peak memory drops from 85 GB to 1.4 GB.
@@ -92,7 +92,7 @@ Long documents save the most memory. Some took tens of gigabytes in 0.9.1. A few
 
 FastEmbed now releases ONNX Runtime's memory after calls on long texts or images, instead of holding its biggest batch until the process exits. In the pull request's test, a jina-embeddings-v2-base-en job on long texts held 865 MB afterward instead of 7.6 GB.
 
-Image models decode large JPEGs at a reduced size when you pass file paths. 12 MP photos embed 1.4x to 1.8x faster, CLIP's peak memory on the CPU halves, and search rankings stay about the same.
+Image models decode large JPEGs at a reduced size when you pass file paths. 12 MP photos embed 1.4x to 1.8x faster, CLIP's peak memory on the CPU halves, and search rankings stay the same or almost the same.
 
 Thread counts now fit the machine: one per physical core within Docker's CPU limits on Linux, and one per performance core on M1 to M4 chips. In a container pinned to 4 CPUs, bge-small embeds up to 9.8x faster than with 0.9.1's default threads, and `parallel=0` starts 4 workers instead of one for every CPU on the host.
 
@@ -114,7 +114,7 @@ sparse_docs = [smve.process_document(vectors) for vectors in model.embed(documen
 sparse_query = smve.process_query(next(model.query_embed("What is a bond ladder?")))
 ```
 
-Most late-interaction models newer than colbertv2.0 produce anisotropic token vectors that crowd into a narrow cone, so SMVE maps them onto the same few sparse dimensions. Subtracting their mean, the center, spreads them out again. colbertv2.0 doesn't need one. MUVERA accepts a center now too.
+Most late-interaction models newer than colbertv2.0 produce anisotropic token vectors that crowd into a narrow cone, so SMVE maps them onto the same few sparse dimensions. Subtracting their mean, the center, spreads them out again. colbertv2.0 doesn't need one. MUVERA accepts a center now too, and needs it for the same models.
 
 ## New Models
 
@@ -128,7 +128,7 @@ Most late-interaction models newer than colbertv2.0 produce anisotropic token ve
 
 - FastEmbed 0.10 needs Python 3.11 or newer.
 - BM42 now masks padding, so re-embed your BM42 documents. BM42 and constella-zero load new files, so offline setups need to download them once.
-- Large JPEGs passed as file paths, and photos with an EXIF orientation tag, now produce different vectors.
+- Large JPEGs passed as file paths embed slightly differently, and photos with an EXIF orientation tag are now turned upright first, so their vectors change.
 - Default thread counts and `parallel=0` follow the CPUs your process may use, such as a container's limit. Values you pass still take precedence.
 - ONNX Runtime telemetry is off by default.
 
