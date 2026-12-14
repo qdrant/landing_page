@@ -28,7 +28,7 @@ docker run -p 6333:6333 -p 6334:6334 qdrant/qdrant
 CocoIndex keeps its own state, a record of what each run wrote plus cached function results, in a local [LMDB](http://www.lmdb.tech/doc/) database, so it doesn't need Postgres or any other database. Set the database path with the `COCOINDEX_DB` environment variable. The `cocoindex` CLI loads variables from a `.env` file in the current directory or a parent directory:
 
 ```bash
-echo "COCOINDEX_DB=./cocoindex.db" > .env
+echo "COCOINDEX_DB=./cocoindex.db" >> .env
 ```
 
 ## Connect to Qdrant
