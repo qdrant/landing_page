@@ -4,8 +4,8 @@ draft: false
 slug: fastembed-0.10.x
 short_description: "FastEmbed 0.10 runs on the Apple GPU, embeds batches up to twice as fast, and needs a fraction of the memory."
 description: "FastEmbed 0.10 adds Core ML for Apple silicon, length-sorted batching, SMVE for multi-vector retrieval, and new models including mxbai-edge-colbert and papr-embed-code-1."
-preview_image: /blog/fastembed-0.10.x/social_preview.jpg
-social_preview_image: /blog/fastembed-0.10.x/social_preview.jpg
+preview_image: /blog/fastembed-0.10.x/hero.jpg
+social_preview_image: /blog/fastembed-0.10.x/preview/social_preview.jpg
 date: 2026-12-15
 author: Dylan Couzon, Anush, George Panchuk
 author_profile: dylan-couzon
@@ -104,14 +104,20 @@ ColBERT-style models produce a vector per token, so search at scale needs a firs
 from fastembed import LateInteractionTextEmbedding
 from fastembed.postprocess import SMVE
 
-model = LateInteractionTextEmbedding("answerdotai/answerai-colbert-small-v1")
+model = LateInteractionTextEmbedding(
+    "answerdotai/answerai-colbert-small-v1",
+)
 
-# the center is the mean token vector, and a sample of a few hundred documents is enough
+# Estimate the mean token vector from a sample of documents.
 center = SMVE.compute_center(model.embed(documents[:500]))
 smve = SMVE.from_multivector_model(model, center=center)
 
-sparse_docs = [smve.process_document(vectors) for vectors in model.embed(documents)]
-sparse_query = smve.process_query(next(model.query_embed("What is a bond ladder?")))
+sparse_docs = [
+    smve.process_document(vectors)
+    for vectors in model.embed(documents)
+]
+query_vectors = next(model.query_embed("What is a bond ladder?"))
+sparse_query = smve.process_query(query_vectors)
 ```
 
 Most late-interaction models newer than colbertv2.0 produce anisotropic token vectors that crowd into a narrow cone, so SMVE maps them onto the same few sparse dimensions. Subtracting their mean, the center, spreads them out again. colbertv2.0 doesn't need one. MUVERA accepts a center now too, and needs it for the same models.
@@ -125,6 +131,8 @@ Most late-interaction models newer than colbertv2.0 produce anisotropic token ve
 **papr-ai/papr-embed-code-1-0.6b:** Papr's code embedding model, with a 1.12 GB int8 version. Queries need the instruction prefix from its model card. We tested it on code it never saw in [Does a Code-Tuned Embedding Model Pay Off?](/blog/papr-embed-code/).
 
 ## Upgrading from 0.9
+
+Upgrade FastEmbed directly with `pip install -U fastembed`.
 
 - FastEmbed 0.10 needs Python 3.11 or newer.
 - BM42 now masks padding, so re-embed your BM42 documents. BM42 and constella-zero load new files, so offline setups need to download them once.
