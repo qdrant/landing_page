@@ -391,3 +391,4 @@ https://qdrant.com/*  https://qdrant.tech/:splat  301!
 /vector-space-day-sf-26/agenda/    /events/  301!
 /vector-space-day-sf-26/           /events/  301!
 /vector-space-day-sf-26-recap/     /events/  301!
+/lp/lucene/                        /lp/elasticsearch/  301!
