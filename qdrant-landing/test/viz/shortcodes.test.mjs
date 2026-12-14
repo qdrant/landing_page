@@ -137,10 +137,12 @@ test('compact horizontal bars reuse the desktop chart data and views', () => {
   const [citations, scifact] = compact.split('<div data-viz-view="1" style="display:none">');
   const data = csvParse(readFileSync('assets/viz/coding-agent-retriever/ndcg.csv', 'utf8'));
   for (const [field, view] of [['new_citation_ndcg10', citations], ['scifact_ndcg10', scifact]]) {
-    const scores = [...view.matchAll(/class="viz-bars__value">([^<]+)<\/strong>/g)].map(([, score]) => score);
+    const scores = [...view.matchAll(/class="viz-bars__value">([^<]+)<\/span>/g)].map(([, score]) => score);
     assert.deepEqual(scores, data.map(row => row[field]));
     const widths = [...view.matchAll(/style="width: ([\d.]+)%/g)].map(([, width]) => Number(width));
     assert.deepEqual(widths, scores.map(score => Math.round(Number(score) * 1000) / 10));
+    assert.match(view, /<span>0<\/span><span>0\.5<\/span><span>1\.0<\/span>/);
+    assert.match(view, /class="visually-hidden"> \(Embedding model\)/);
   }
   assert.match(citations, /<div data-viz-view="0">/);
   assert.match(figure, /<svg class="viz-figure__svg"/);

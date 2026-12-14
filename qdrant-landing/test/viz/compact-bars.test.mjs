@@ -45,6 +45,6 @@ test('another horizontal chart can opt in and keep its original views and format
   const html = readFileSync(join(dir, `${viz(other)}.compact.html`), 'utf8');
   assert.equal(readFileSync(join(dir, svg), 'utf8'), readFileSync(svg, 'utf8'));
   assert.equal((html.match(/data-viz-view=/g) || []).length, spec.views.length);
-  assert.match(html, /viz-bars__value">[\d.,]+ MB\/s<\/strong>/);
-  assert.match(html, /viz-bars__value">[\d.,]+ µs<\/strong>/);
+  assert.match(html, /viz-bars__value">[\d.,]+ MB\/s<\/span>/);
+  assert.match(html, /viz-bars__value">[\d.,]+ µs<\/span>/);
 });

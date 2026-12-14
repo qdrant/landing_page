@@ -31,7 +31,7 @@ These dimensions are SVG units, not guaranteed on-screen font sizes. Inspect act
 
 Set `"compactBars": true` on a horizontal `columns-2panel` chart and run `npm run viz:charts -- <id>`. Commit the generated `assets/viz/<id>.compact.html` fragment with the spec. The generator uses the same CSV, colors, units, and zero-based scale as the desktop SVG. Values must fit the scale.
 
-At widths up to 767 px, the figure shows labels, values, and full-width bar tracks instead of the SVG. The compact layout shows the metric and range, so use the caption and surrounding prose for context. Both layouts share the same view buttons and caption. The desktop SVG and Markdown table do not change.
+At widths up to 767 px, the figure puts names above the bars and values at the bar ends. The compact layout shows the metric and scale instead of the SVG headings. Secondary labels stay available to screen readers. Use the caption and surrounding prose for context. Both layouts share the same view buttons and caption. The desktop SVG and Markdown table do not change.
 
 See `assets/viz/coding-agent-retriever/ndcg.json` for an example. Check every view at 320 px before opting in another chart.
 

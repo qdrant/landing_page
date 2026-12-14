@@ -18,7 +18,8 @@
     class    optional extra class on the <figure>
     views    optional slice of view labels; renders the toggle above the chart
     captions optional slice, one caption per view; the figcaption follows the view
-    compact  optional HTML plot for narrow screens, sharing the toggle and caption
+    compact       optional HTML plot for narrow screens, sharing the toggle and caption
+    compactMetric optional shared phone metric shown beside the toggle
 */ -}}
 {{- $caption := .caption -}}
 {{- $id := .id -}}
@@ -35,13 +36,19 @@
   points at the visible <figcaption>, so the text exists exactly once.
 */ -}}
 <figure class="viz-figure{{ with .class }} {{ . }}{{ end }}" data-viz>
+  {{- $metric := .compactMetric }}
   {{- with .views }}
+  {{- with $metric }}
+  <div class="viz-figure__controls">
+    <span class="viz-figure__metric" aria-hidden="true">{{ . }}</span>
+  {{- end }}
   <div class="viz-toggle" role="group" aria-label="Choose what the chart shows" data-viz-toggle>
     {{- range $i, $label := . }}
     <button type="button" class="viz-toggle__btn" data-viz-toggle-btn="{{ $i }}"
             aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ $label }}</button>
     {{- end }}
   </div>
+  {{- if $metric }}</div>{{ end }}
   {{- end }}
   <div class="viz-figure__scroll">
     <svg class="viz-figure__svg" viewBox="{{ .viewBox }}" role="img"

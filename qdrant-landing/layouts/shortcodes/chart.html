@@ -40,6 +40,7 @@
 {{- if le $width 720 }}{{ $classes = $classes | append "viz-figure--narrow" }}{{ end -}}
 {{- if $spec.mobileFit }}{{ $classes = $classes | append "viz-figure--mobile-fit" }}{{ end -}}
 {{- $compact := "" -}}
+{{- $compactMetric := "" -}}
 {{- if $spec.compactBars -}}
   {{- with resources.Get (printf "viz/%s.compact.html" $c.id) -}}
     {{- $compact = .Content | safeHTML -}}
@@ -47,5 +48,16 @@
   {{- else -}}
     {{- errorf "chart %s: generated compact layout missing; run npm run viz:charts -- %s" $c.id $c.id -}}
   {{- end -}}
+  {{- /* A single shared metric fits beside the toggle. Others label each plot. */ -}}
+  {{- $metrics := slice -}}
+  {{- range $spec.views -}}
+    {{- $panels := .panels | default $spec.panels -}}
+    {{- if eq (len $panels) 1 -}}
+      {{- $metrics = $metrics | append (index $panels 0).axis -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and (eq (len $metrics) (len $c.views)) (eq (len (uniq $metrics)) 1) -}}
+    {{- $compactMetric = index $metrics 0 -}}
+  {{- end -}}
 {{- end -}}
-{{- partial "viz-figure.html" (dict "svg" $res.Content "viewBox" (printf "0 0 %d %d" $width $height) "caption" $c.caption "id" (replace $c.id "/" "-") "class" (delimit $classes " ") "views" $c.views "captions" $c.captions "compact" $compact) -}}
+{{- partial "viz-figure.html" (dict "svg" $res.Content "viewBox" (printf "0 0 %d %d" $width $height) "caption" $c.caption "id" (replace $c.id "/" "-") "class" (delimit $classes " ") "views" $c.views "captions" $c.captions "compact" $compact "compactMetric" $compactMetric) -}}
