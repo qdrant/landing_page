@@ -18,6 +18,7 @@
     class    optional extra class on the <figure>
     views    optional slice of view labels; renders the toggle above the chart
     captions optional slice, one caption per view; the figcaption follows the view
+    compact  optional HTML plot for narrow screens, sharing the toggle and caption
 */ -}}
 {{- $caption := .caption -}}
 {{- $id := .id -}}
@@ -49,6 +50,9 @@
       {{ .svg | safeHTML }}
     </svg>
   </div>
+  {{- with .compact }}
+  <div class="viz-figure__compact">{{ . }}</div>
+  {{- end }}
   <figcaption class="viz-figure__caption" id="viz-cap-{{ $id }}"
     {{- with .captions }} data-viz-captions="{{ (jsonify .) }}"{{ end }}>{{ $caption }}</figcaption>
 </figure>

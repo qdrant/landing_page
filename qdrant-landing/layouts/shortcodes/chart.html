@@ -13,8 +13,9 @@
   the fix, including the exact command to regenerate.
 
   Usage: a "chart" shortcode taking id= and caption=, where id is the path to
-  a chart's three files: assets/viz/<id>.{json,csv,svg}. Add table="false"
-  when the post already shows the same table; the Markdown output then skips it.
+  assets/viz/<id>.{json,csv,svg}. Compact horizontal charts also generate a
+  .compact.html fragment. Add table="false" when the post already shows the
+  same table; the Markdown output then skips it.
 */ -}}
 {{- $c := partial "viz-chart-spec.html" . -}}
 {{- $spec := $c.spec -}}
@@ -38,4 +39,13 @@
 {{- $classes := slice "viz-figure--chart" -}}
 {{- if le $width 720 }}{{ $classes = $classes | append "viz-figure--narrow" }}{{ end -}}
 {{- if $spec.mobileFit }}{{ $classes = $classes | append "viz-figure--mobile-fit" }}{{ end -}}
-{{- partial "viz-figure.html" (dict "svg" $res.Content "viewBox" (printf "0 0 %d %d" $width $height) "caption" $c.caption "id" (replace $c.id "/" "-") "class" (delimit $classes " ") "views" $c.views "captions" $c.captions) -}}
+{{- $compact := "" -}}
+{{- if $spec.compactBars -}}
+  {{- with resources.Get (printf "viz/%s.compact.html" $c.id) -}}
+    {{- $compact = .Content | safeHTML -}}
+    {{- $classes = $classes | append "viz-figure--compact-bars" -}}
+  {{- else -}}
+    {{- errorf "chart %s: generated compact layout missing; run npm run viz:charts -- %s" $c.id $c.id -}}
+  {{- end -}}
+{{- end -}}
+{{- partial "viz-figure.html" (dict "svg" $res.Content "viewBox" (printf "0 0 %d %d" $width $height) "caption" $c.caption "id" (replace $c.id "/" "-") "class" (delimit $classes " ") "views" $c.views "captions" $c.captions "compact" $compact) -}}

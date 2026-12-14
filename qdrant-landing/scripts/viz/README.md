@@ -27,6 +27,14 @@ These are additional top-level fields on a normal chart spec, not a complete spe
 
 These dimensions are SVG units, not guaranteed on-screen font sizes. Inspect actual article widths and all views. These options do not add responsive plot reflow or remove the existing narrow-screen scrolling policy. Blog chart chrome and tooltips now follow the blog's light-only surface; theme-aware pages retain their existing explicit/system theme behavior. Series colors and values do not change with either policy.
 
+## Compact horizontal bars on phones
+
+Set `"compactBars": true` on a horizontal `columns-2panel` chart and run `npm run viz:charts -- <id>`. Commit the generated `assets/viz/<id>.compact.html` fragment with the spec. The generator uses the same CSV, colors, units, and zero-based scale as the desktop SVG. Values must fit the scale.
+
+At widths up to 767 px, the figure shows labels, values, and full-width bar tracks instead of the SVG. The compact layout shows the metric and range, so use the caption and surrounding prose for context. Both layouts share the same view buttons and caption. The desktop SVG and Markdown table do not change.
+
+See `assets/viz/coding-agent-retriever/ndcg.json` for an example. Check every view at 320 px before opting in another chart.
+
 ## Stacked columns
 
 `grouped-columns` charts can opt into `"stacked": true`. Each group then draws one bar, and the series stack bottom to top in CSV order instead of sitting side by side. `yMax` is required and must be at least the largest stack, otherwise generation fails rather than cutting off the top segment. Legend, hover rows, views, `textScale`, and `legendLayout` behave as for side-by-side columns.
