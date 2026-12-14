@@ -27,11 +27,17 @@ To create a new snapshot for an existing collection:
 
 {{< code-snippet path="/documentation/headless/snippets/snapshots/create-collection-snapshot/" >}}
 
-This is a synchronous operation for which a `tar` archive file will be generated into the `snapshot_path`.
+By default, the request waits until Qdrant has written the `tar` archive file into the `snapshot_path`, and then returns the description of the snapshot.
+
+To start the snapshot in the background instead, set the `wait` query parameter to `false`. The request then returns right away, with HTTP 202 and a `null` result, and you can poll [List snapshot](#list-snapshot) to see when the snapshot is ready. As of 1.21.0, the gRPC create and delete requests have the same `wait` field. With `wait` set to `false`, `snapshot_description` is unset in the response to a create request.
+
+Use `wait=false` for large collections. A request that waits can reach a client timeout while Qdrant keeps creating the snapshot, and a client that retries ends up with duplicate snapshots. With `wait=false`, Qdrant doesn't return errors, such as a missing collection or missing permissions, to the client. They only appear in the server log.
 
 ### Delete snapshot {version="1.0.0"}
 
 {{< code-snippet path="/documentation/headless/snippets/snapshots/delete-collection-snapshot/" >}}
+
+Delete requests take the same `wait` parameter. With `wait=false`, Qdrant deletes the snapshot in the background and returns right away.
 
 ## List snapshot
 
@@ -131,7 +137,7 @@ To recover from a URL, you specify an additional parameter in the request body:
 ## Snapshots for the whole storage {version="0.8.5"}
 
 Sometimes it might be handy to create snapshot not just for a single collection, but for the whole storage, including collection aliases.
-Qdrant provides a dedicated API for that as well. It is similar to collection-level snapshots, but does not require `collection_name`.
+Qdrant provides a dedicated API for that as well. It is similar to collection-level snapshots, but does not require `collection_name`. The create and delete requests take the same `wait` parameter.
 
 <aside role="alert">Full storage snapshots are only suitable for single-node deployments. <a href="/documentation/scaling/distributed_deployment/">Distributed</a> mode is not supported as it doesn't contain the necessary files for that.</aside>
 
