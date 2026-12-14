@@ -11,5 +11,5 @@ steps:
   - title: Ingest your data.
     text: Embed documents, conversation history, or images with your model of choice, and store them with payload fields your agent can filter on.
   - title: Connect your agent.
-    text: Point your [AI agent framework]() at the collection and query with filters or hybrid search as each step requires.
+    text: Point your [AI agent framework](/documentation/frameworks/) at the collection and query with filters or hybrid search as each step requires.
 ---

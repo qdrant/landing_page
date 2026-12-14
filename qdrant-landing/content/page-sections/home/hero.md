@@ -11,7 +11,8 @@ primary: { label: Start Free in Qdrant Cloud, href: "https://cloud.qdrant.io/sig
 secondary: { label: See How It Works, href: /qdrant-vector-database/ }
 snippet:
   label: Give this to your agent
-  text: set up qdrant with https://qdrant.tech/llms.txt
+  # The copied text is the body of content/documentation/headless/prompts/start-building.md.
+  prompt: start-building
   agents: [claude, codex, cursor]
 trust:
   - { label: 35k+ GitHub Stars, icon: star }
