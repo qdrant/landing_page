@@ -12,7 +12,7 @@ items:
   - icon:
       src: /img/healthcare/why-icon-image-play.svg
       alt: Media icon
-    text: '<strong>Multimodal-ready retrieval foundation:</strong> Support multimodal search patterns by indexing embeddings for text, images, and video, and retrieving relevant context for downstream applications and models. You can even run your inferencing pipeline with <a href="https://qdrant.tech/cloud-inference/">Qdrant Cloud Inference</a>.'
+    text: '<strong>Multimodal-ready retrieval foundation:</strong> Support multimodal search patterns by indexing embeddings for text, images, and video, and retrieving relevant context for downstream applications and models. You can even run your inferencing pipeline with <a href="/cloud-inference/">Qdrant Cloud Inference</a>.'
   - icon:
       src: /img/healthcare/why-icon-cloud.svg
       alt: Cloud icon

@@ -19,7 +19,7 @@ items:
     text: "Bazaarvoice keeps billions of vectors on Qdrant Hybrid Cloud in its own VPC: about 100x less storage than in PostgreSQL, with sub-100 ms queries at about 98% nearest-neighbor accuracy."
     link:
       label: Read the Bazaarvoice case study
-      href: https://qdrant.tech/blog/case-study-bazaarvoice/
+      href: /blog/case-study-bazaarvoice/
     wide: true
 columns: 3
 appearance: cards

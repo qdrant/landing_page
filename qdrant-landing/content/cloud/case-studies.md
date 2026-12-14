@@ -15,7 +15,7 @@ items:
   detail: 11M businesses · 21 countries
   link:
     label: Read Case Study
-    href: https://qdrant.tech/blog/case-study-tripadvisor/
+    href: /blog/case-study-tripadvisor/
 - company: Deutsche Telekom
   logo: telekom
   metric: 7x Faster
@@ -25,7 +25,7 @@ items:
   detail: 2M+ AI conversations served
   link:
     label: Read Case Study
-    href: https://qdrant.tech/blog/case-study-deutsche-telekom/
+    href: /blog/case-study-deutsche-telekom/
 - company: FAZ
   logo: faz
   metric: "<1s"
@@ -35,5 +35,5 @@ items:
   detail: 75 years of archived journalism
   link:
     label: Read Case Study
-    href: https://qdrant.tech/blog/case-study-faz/
+    href: /blog/case-study-faz/
 ---

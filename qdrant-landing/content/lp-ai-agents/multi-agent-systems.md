@@ -16,7 +16,7 @@ items:
     text: Deutsche Telekom built LMOS, a multi-agent platform, on Qdrant. It serves three countries and 2M+ conversations, and cut agent development time from 15 days to 2 days.
     link:
       label: Read the Deutsche Telekom case study
-      href: https://qdrant.tech/blog/case-study-deutsche-telekom/
+      href: /blog/case-study-deutsche-telekom/
     wide: true
 columns: 2
 appearance: cards

@@ -19,7 +19,7 @@ items:
     text: Sapu indexed 28 million PubMed abstracts in a single collection on Qdrant Cloud, and runs 10 million parallel queries per research workflow.
     link:
       label: Read the Sapu case study
-      href: https://qdrant.tech/blog/case-study-sapu/
+      href: /blog/case-study-sapu/
     wide: true
 columns: 3
 appearance: cards

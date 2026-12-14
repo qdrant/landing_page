@@ -16,7 +16,7 @@ items:
     text: GoPerfect runs hybrid search over 200M+ profiles stored as multivectors on Qdrant Cloud. Match accuracy rose from the recruiting industry's 30% baseline to 99.993% in internal benchmarks.
     link:
       label: Read the GoPerfect case study
-      href: https://qdrant.tech/blog/case-study-go-perfect/
+      href: /blog/case-study-go-perfect/
     wide: true
 columns: 2
 appearance: cards

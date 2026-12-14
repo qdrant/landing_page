@@ -19,7 +19,7 @@ items:
     text: Aracor started on self-hosted Qdrant. Moving to Qdrant Cloud streamlined its operations and freed the technical team for feature development.
     link:
       label: Read the Aracor case study
-      href: https://qdrant.tech/blog/case-study-aracor/
+      href: /blog/case-study-aracor/
     wide: true
 columns: 3
 appearance: cards
