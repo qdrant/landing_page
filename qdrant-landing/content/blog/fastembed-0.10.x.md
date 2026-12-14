@@ -132,6 +132,8 @@ Most late-interaction models newer than colbertv2.0 produce anisotropic token ve
 
 ## Upgrading from 0.9
 
+Upgrade FastEmbed directly with `uv pip install -U fastembed`.
+
 - FastEmbed 0.10 needs Python 3.11 or newer.
 - BM42 now masks padding, so re-embed your BM42 documents. BM42 and constella-zero load new files, so offline setups need to download them once.
 - Large JPEGs passed as file paths embed slightly differently, and photos with an EXIF orientation tag are now turned upright first, so their vectors change.
