@@ -770,9 +770,6 @@ function compactBars(c) {
   return c.panels.map((p) => {
     const max = p.yMax ?? c.yMax;
     if (!Number.isFinite(max) || max <= 0) throw new Error(`${c.id}: compactBars needs a positive yMax for ${p.y}`);
-    const labels = data.map(d => barLabel(c, p, d[p.y]));
-    // Reserve space after the plot for the longest score, including its unit.
-    const scoreRoom = Math.max(0, ...labels.map(label => label.length)) + 1;
     const rows = data.map((d, i) => {
       const raw = d[p.y];
       const value = Number(raw);
@@ -784,12 +781,12 @@ function compactBars(c) {
       const type = d[botCol(c)];
       return `  <li class="viz-bars__row">\n`
         + `    <span class="viz-bars__label">${esc(d[topCol(c)])}${type ? `<span class="visually-hidden"> (${esc(type)})</span>` : ''}</span>\n`
-        + `    <span class="viz-bars__measure"><span class="viz-bars__bar" aria-hidden="true" style="width: ${width}%; background-color: ${color}"></span>`
-        + `<span class="viz-bars__value">${esc(labels[i])}</span></span>\n`
+        + `    <span class="viz-bars__value">${esc(barLabel(c, p, raw))}</span>\n`
+        + `    <span class="viz-bars__track" aria-hidden="true"><span class="viz-bars__bar" style="width: ${width}%; background-color: ${color}"></span></span>\n`
         + `  </li>`;
     }).join('\n');
     const tick = value => max === 1 ? value.toFixed(1) : value.toLocaleString('en-US', { maximumSignificantDigits: 12 });
-    return `<div class="viz-bars__panel" style="--viz-score-room: ${scoreRoom}ch">\n`
+    return `<div class="viz-bars__panel">\n`
       + `<ul class="viz-bars__list" role="list" aria-label="${esc(p.title)}: ${esc(p.axis)}">\n${rows}\n</ul>\n`
       + `<div class="viz-bars__axis" aria-hidden="true"><span>0</span><span>${tick(max / 2)}</span><span>${tick(max)}</span></div>\n`
       + `<div class="viz-bars__metric" aria-hidden="true">${esc(p.axis)}</div>\n</div>`;

@@ -141,6 +141,7 @@ test('compact horizontal bars reuse the desktop chart data and views', () => {
     assert.deepEqual(scores, data.map(row => row[field]));
     const widths = [...view.matchAll(/style="width: ([\d.]+)%/g)].map(([, width]) => Number(width));
     assert.deepEqual(widths, scores.map(score => Math.round(Number(score) * 1000) / 10));
+    assert.equal((view.match(/class="viz-bars__track" aria-hidden="true"/g) || []).length, scores.length);
     assert.match(view, /<span>0<\/span><span>0\.5<\/span><span>1\.0<\/span>/);
     assert.match(view, /class="visually-hidden"> \(Embedding model\)/);
   }
