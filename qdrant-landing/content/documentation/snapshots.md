@@ -27,11 +27,15 @@ To create a new snapshot for an existing collection:
 
 {{< code-snippet path="/documentation/headless/snippets/snapshots/create-collection-snapshot/" >}}
 
-This is a synchronous operation for which a `tar` archive file will be generated into the `snapshot_path`.
+By default, the request waits until Qdrant has written the snapshot to the `snapshot_path`, and returns its description. To create the snapshot in the background instead, set the `wait` query parameter to `false`. The request then returns right away with HTTP 202 and no snapshot description, and you can poll [List snapshot](#list-snapshot) to see when the snapshot is ready. As of 1.21.0, the gRPC create and delete requests have the same `wait` field.
+
+Use `wait=false` for large collections, where a request that waits can reach a client timeout while Qdrant keeps working, and a retry creates a duplicate snapshot.
 
 ### Delete snapshot {version="1.0.0"}
 
 {{< code-snippet path="/documentation/headless/snippets/snapshots/delete-collection-snapshot/" >}}
+
+Delete requests take the same `wait` parameter.
 
 ## List snapshot
 
@@ -131,7 +135,7 @@ To recover from a URL, you specify an additional parameter in the request body:
 ## Snapshots for the whole storage {version="0.8.5"}
 
 Sometimes it might be handy to create snapshot not just for a single collection, but for the whole storage, including collection aliases.
-Qdrant provides a dedicated API for that as well. It is similar to collection-level snapshots, but does not require `collection_name`.
+Qdrant provides a dedicated API for that as well. It is similar to collection-level snapshots, but does not require `collection_name`. The create and delete requests take the same `wait` parameter.
 
 <aside role="alert">Full storage snapshots are only suitable for single-node deployments. <a href="/documentation/scaling/distributed_deployment/">Distributed</a> mode is not supported as it doesn't contain the necessary files for that.</aside>
 
