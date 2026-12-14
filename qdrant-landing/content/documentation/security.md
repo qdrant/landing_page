@@ -108,7 +108,7 @@ To rotate an API key without downtime:
 2. Switch clients to the new key.
 3. Perform another rolling restart of the peers, promoting the new key to `api_key` and removing `alt_api_key`.
 
-As of v1.21.0, you can also rotate keys without restarting peers, by reading them from a directory. Refer to [API Keys from a Directory](#api-keys-from-a-directory).
+As of v1.21.0, you can also rotate keys without restarting peers. Refer to [API Keys from a Directory](#api-keys-from-a-directory).
 
 <aside role="alert">JWT tokens are tied to the key they were signed with and are <strong>not</strong> automatically migrated. They must be re-created after switching to the new key. If you sign JWTs with a separate <a href="#sign-jwts-with-a-separate-secret"><code>jwt_secret</code></a>, rotating the API key doesn't affect them.</aside>
 
@@ -172,24 +172,19 @@ Admin and read-only API keys can be used simultaneously.
 
 ### API Keys from a Directory {version="1.21.0"}
 
-Instead of setting API keys in the configuration, Qdrant can read them from a directory, one key per file, the way Kubernetes and Vault mount secrets. Qdrant watches the directory and picks up changes while it runs, so you can add, rotate, and remove keys without restarting.
+Qdrant can read its API keys from a directory, one key per file, the way Kubernetes and Vault mount secrets. Qdrant picks up changes to the directory while it runs, so you can rotate keys without restarting peers.
 
 ```yaml
 service:
-  # Read-write keys, like `api_key`
+  # Read-write keys, instead of `api_key` and `alt_api_key`
   api_key_dir: /run/secrets/qdrant-api-keys
-  # Optional, read-only keys, like `read_only_api_key`
+  # Optional, read-only keys, instead of `read_only_api_key`
   read_only_api_key_dir: /run/secrets/qdrant-read-only-api-keys
 ```
 
-Or with environment variables:
+Or with the `QDRANT__SERVICE__API_KEY_DIR` and `QDRANT__SERVICE__READ_ONLY_API_KEY_DIR` environment variables.
 
-```bash
-export QDRANT__SERVICE__API_KEY_DIR=/run/secrets/qdrant-api-keys
-export QDRANT__SERVICE__READ_ONLY_API_KEY_DIR=/run/secrets/qdrant-read-only-api-keys
-```
-
-Each file holds one key, and the file name is the name of the key. Qdrant shows the name in its logs, the [audit log](#audit-logging), and telemetry, but never the key itself. Qdrant accepts every key in the directories. Only the key in the file `primary` is sent to peers, as described in [Keys in a Cluster](#keys-in-a-cluster). For example:
+Each file holds one key, with the whitespace around it removed. The file name is the name of the key, which Qdrant shows in its logs, the [audit log](#audit-logging), and telemetry, but never the key itself. Qdrant accepts every key in the directories. It sends only the key in the file `primary` to its peers:
 
 ```text
 /run/secrets/qdrant-api-keys/
@@ -199,9 +194,17 @@ Each file holds one key, and the file name is the name of the key. Qdrant shows 
 └── dashboard    # accepted for read-only access
 ```
 
-You can't combine the directories with `api_key`, `alt_api_key`, or `read_only_api_key`. If you set both, Qdrant doesn't start.
+Keep the following in mind:
 
-On Kubernetes, mount a Secret as a volume. Don't mount it with `subPath`, because Kubernetes doesn't update secrets mounted that way:
+- You can't combine the directories with `api_key`, `alt_api_key`, or `read_only_api_key`. If you set both, Qdrant doesn't start.
+- In a distributed deployment, mount the same keys on every peer. Qdrant doesn't start without a `primary` key. If `primary` disappears while Qdrant runs, Qdrant keeps sending the last `primary` key it had, and logs an error.
+- The [internal API](#enforce-authentication-on-internal-communication) accepts any read-write key, and never a read-only key.
+- If Qdrant can't read a directory at startup, it doesn't start. If it can't read a directory later, it keeps the keys it has and logs an error. A directory without any keys rejects every request.
+- Qdrant skips a file that is empty, larger than 64 KiB, or not printable ASCII, such as a key spread over several lines, and logs a warning. It ignores hidden files.
+- A key in both directories grants read-write access, and Qdrant logs a warning.
+- With [`jwt_rbac`](#granular-access-api-keys) enabled and no separate [JWT secret](#sign-jwts-with-a-separate-secret), every read-write key in the directory also verifies JWTs, and read-only keys never do. Sign tokens with the key without the whitespace around it, such as a trailing newline in the file. A token stops working once its key is removed from the directory.
+
+On Kubernetes, mount a Secret as a volume, without `subPath`: Kubernetes doesn't update a Secret mounted with `subPath`.
 
 ```bash
 kubectl create secret generic qdrant-api-keys --from-literal=primary=your_secret_api_key_here
@@ -223,33 +226,25 @@ volumes:
       secretName: qdrant-api-keys
 ```
 
-#### Key File Format
+On every update, Kubernetes writes the Secret to a new directory and switches its `..data` link to it in one step. Qdrant reads the keys through `..data`, so it always gets all keys of one update together.
 
-Whitespace around a key, such as the trailing newline that `echo your_key > primary` adds, is removed. Spaces inside a key are kept. Qdrant skips a file, and logs a warning that names it, if the file is:
+Kubernetes can take a minute or longer to update a mounted Secret. Qdrant picks up the change within a second after that, or within 30 seconds if it misses the change.
 
-- empty, or contains only whitespace,
-- larger than 64 KiB,
-- not printable ASCII (characters `0x20` to `0x7E`), which includes a key spread over several lines and a file that starts with a byte order mark.
+#### Rotate a Key Without Restarting
 
-Qdrant ignores hidden files, such as the `..data` link Kubernetes uses to update a secret, and follows symbolic links.
+To rotate the `primary` key on a cluster, update the keys three times:
 
-If a key is in both directories, it grants read-write access, and Qdrant logs a warning.
+1. Add the new key under another name, for example `next`.
+2. Put the new key in `primary`, and keep the old key under another name, for example `previous`. Switch clients, and the tokens they use, to the new key.
+3. Remove the old key.
 
-#### Keys in a Cluster
-
-Every peer sends the key in the file `primary` of its `api_key_dir` to the other peers. The [internal API](#enforce-authentication-on-internal-communication) accepts any read-write key in the directory, and never a read-only key. Mount the same keys on every peer.
-
-In a distributed deployment, Qdrant doesn't start if `api_key_dir` has no `primary` key. If the `primary` key disappears while Qdrant runs, Qdrant keeps sending the last `primary` key it had, and logs an error.
-
-Qdrant reloads the keys when the files change, and also reads the directories every 30 seconds in case it misses a change. If Qdrant can't read a directory at startup, it doesn't start. If it can't read a directory later, it keeps the keys it has and logs an error. A directory without any keys rejects every request.
-
-To see which keys a peer has loaded, call `GET /telemetry` with a key or token that has manage access. The `auth` object lists the names of the keys, never the keys themselves:
+Make each update only after every peer has loaded the one before. To check, call `GET /telemetry` on each peer with a key or token that has manage access. The `auth` object lists the names of the loaded keys, never the keys themselves:
 
 ```json
 "auth": {
   "source": "directory",
   "read_write_keys": ["next", "primary"],
-  "read_only_keys": ["dashboard"],
+  "read_only_keys": [],
   "peer_key": true,
   "last_reload": { "time": "2026-12-14T12:00:00Z" }
 }
@@ -257,35 +252,7 @@ To see which keys a peer has loaded, call `GET /telemetry` with a key or token t
 
 `peer_key` is `true` if the peer has a `primary` key to send. If the last read failed, `last_reload` has an `error` with the reason.
 
-#### Rotate a Key Without Restarting
-
-To rotate the `primary` key on a cluster, update the keys three times. Make each update only after every peer has loaded the previous one, which you can check in the telemetry of each peer:
-
-1. Add the new key under another name, for example `next`. Every peer now accepts it.
-2. Put the new key in `primary`, and keep the old key under another name, for example `previous`. Peers now send the new key, and still accept the old one. Switch clients to the new key.
-3. Remove the old key.
-
-Kubernetes doesn't update a mounted secret right away. It can take a minute or longer before Qdrant sees the change.
-
-<aside role="alert">Don't skip a step. A peer that sends the new key before every other peer has loaded it can't reach those peers until they do.</aside>
-
-#### Sign JWTs with Keys from a Directory
-
-If you enable [`jwt_rbac`](#granular-access-api-keys) and set neither [`jwt_secret`](#sign-jwts-with-a-separate-secret) nor `alt_jwt_secret`, Qdrant accepts JWTs signed with any read-write key in `api_key_dir`. Read-only keys never sign JWTs. Qdrant logs a warning for every read-write key shorter than 32 bytes.
-
-Sign tokens with the key as Qdrant reads it, with the surrounding whitespace removed. Many tools leave a trailing newline in the file. If you sign with the raw file contents, Qdrant rejects every token:
-
-```python
-import jwt
-
-# Remove the whitespace around the key like Qdrant does, or Qdrant rejects the token
-with open("/run/secrets/qdrant-api-keys/primary") as f:
-    secret = f.read().strip()
-
-token = jwt.encode({"access": "r"}, secret, algorithm="HS256")
-```
-
-A token stays valid only as long as the key that signed it is in the directory. When you remove a key, for example in the last step of a rotation, the tokens it signed stop working. Sign new tokens with the new `primary` key before you remove the old one. To keep tokens independent of API key rotation, set a separate [`jwt_secret`](#sign-jwts-with-a-separate-secret).
+<aside role="alert">Don't skip a step, or start the next one early. A peer that sends the new key before the other peers have loaded it can't reach them until they do.</aside>
 
 ### Granular Access API Keys {version="1.9.0"}
 
@@ -333,7 +300,7 @@ JWTs can be generated with the admin API key, or with the [`jwt_secret`](#sign-j
   }
   ```
 
-**Signing the token** - To confirm that the generated token is valid, it needs to be signed with the `api_key` set in the configuration, or with the `jwt_secret` if you set one. If you read API keys from a directory, sign it with one of its read-write keys, as described in [Sign JWTs with Keys from a Directory](#sign-jwts-with-keys-from-a-directory).
+**Signing the token** - To confirm that the generated token is valid, it needs to be signed with the `api_key` set in the configuration, or with the `jwt_secret` if you set one. If you read API keys from a directory, sign it with one of its read-write keys, as described in [API Keys from a Directory](#api-keys-from-a-directory).
 This means that someone who knows the admin API key can authorize the new token for use with the Qdrant instance.
 Qdrant can validate the signature because it knows the admin API key and can decode the token.
 
