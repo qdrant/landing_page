@@ -64,8 +64,8 @@ groups:
       - { label: Support Level, values: [Community, Community, Standard, Premium] }
       - { label: Support Response Times, values: [false, Best effort, "10x5", "24x7"] }
 actions:
-  - { label: Start Free, href: "https://cloud.qdrant.io" }
+  - { label: Get Started, href: "/documentation/quickstart/" }
   - { label: Start Free, href: "https://cloud.qdrant.io" }
   - { label: Deploy on Cloud, href: "https://cloud.qdrant.io" }
-  - { label: Deploy on Cloud, href: "/contact-us/" }
+  - { label: Talk to Our Engineers, href: "/contact-us/" }
 ---
