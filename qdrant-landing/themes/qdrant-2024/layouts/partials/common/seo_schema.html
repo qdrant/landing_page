@@ -3,7 +3,7 @@
   <meta name="robots" content="noindex" />
 {{ end }}
 {{ if .Params.description }}
-  <meta name="description" content="{{ .Params.Description }}" />
+  <meta name="description" content="{{ .Params.Description | plainify | strings.TrimSpace }}" />
 {{ else }}
   <meta name="description" content="{{ .Site.Params.Description }}" />
 {{ end }}
@@ -104,7 +104,8 @@
 {{ $url := urls.Parse .Site.BaseURL }}
 {{ $domain := index (split $url.Host ".") 0 }}
 
-{{ $title := .Title }}
+<!-- `seo_title` names the page for search and sharing when its title can't (a page whose title another page lists) -->
+{{ $title := .Params.seo_title | default .Title }}
 {{ if and ($.IsNode) (eq $.Section "") }}
 {{ else }}
   {{ $title = printf "%s - Qdrant" $title }}
@@ -123,8 +124,8 @@
 <meta name="twitter:title" content="{{ $title }}" />
 
 {{ if .Params.description }}
-  <meta property="og:description" content="{{ .Params.description }}" />
-  <meta name="twitter:description" content="{{ .Params.description }}" />
+  <meta property="og:description" content="{{ .Params.description | plainify | strings.TrimSpace }}" />
+  <meta name="twitter:description" content="{{ .Params.description | plainify | strings.TrimSpace }}" />
 {{ else }}
   <meta property="og:description" content="{{ .Site.Params.description }}" />
   <meta name="twitter:description" content="{{ .Site.Params.description }}" />

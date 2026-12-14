@@ -7,8 +7,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   {{ partial "marketing-26/theme-init.html" . }}
 
-  {{- /* Same rule as the rest of the site: no " - Qdrant" suffix when the title already says Qdrant. */}}
-  <title>{{ if findRE `(?i)qdrant` .Title }}{{ .Title }}{{ else }}{{ .Title }} - Qdrant{{ end }}</title>
+  {{- /* Same rule as the rest of the site: no " - Qdrant" suffix when the title already says Qdrant. `seo_title`, when
+         set, wins over the title (common/seo_schema.html does the same for Open Graph). */}}
+  {{- $title := .Params.seo_title | default .Title }}
+  <title>{{ if findRE `(?i)qdrant` $title }}{{ $title }}{{ else }}{{ $title }} - Qdrant{{ end }}</title>
 
   <link rel="icon" href="/favicon/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />

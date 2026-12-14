@@ -2,6 +2,8 @@
 draft: false
 id: 5
 title:
+# The browser tab's and the link previews' title (the kit's title for the page): `title` stays empty for /benchmarks/.
+seo_title: Filtered search benchmark
 description: '<b> Updated: Feb 2023 </b>'
 
 filter_data: /benchmarks/filter-result-2023-02-03.json
