@@ -83,7 +83,10 @@
   <span class="benchmark-chart__axis-title benchmark-chart__axis-title--x" aria-hidden="true">{{ index .labels "precision" | default "Precision" }}</span>
   {{- range $stop := $data.precisions }}
     {{- $run := index $runs $stop | default dict }}
-  <table class="visually-hidden" data-bars data-metric="scatter" data-precision="{{ $stop }}"{{ if ne $stop $.precision }} hidden{{ end }}>
+  {{- /* The wrapper hides the table, not the table itself: a caption sits outside its table's box, and Safari draws it
+         when only the table is clipped. */}}
+  <div class="visually-hidden" data-bars data-metric="scatter" data-precision="{{ $stop }}"{{ if ne $stop $.precision }} hidden{{ end }}>
+  <table>
     <caption>{{ index $.labels "rps" | default "RPS" }} against {{ index $.labels "precision" | default "precision" | lower }} on {{ $.dataset }}{{ with index ($.stopLabels | default dict) $stop }}, {{ . }}{{ end }}</caption>
     <thead><tr><th scope="col">Engine</th><th scope="col">{{ index $.labels "precision" | default "Precision" }}</th><th scope="col">{{ index $.labels "rps" | default "RPS" }}</th></tr></thead>
     <tbody>
@@ -96,6 +99,7 @@
       {{- end }}
     </tbody>
   </table>
+  </div>
   {{- end }}
 </div>
 {{- /* */ -}}
