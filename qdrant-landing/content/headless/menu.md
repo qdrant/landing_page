@@ -202,7 +202,7 @@ menuItems:
             icon: bug-bounty-program.svg
             url: /security/bug-bounty-program/
           - id: subMenu-3-6
-            name: Security Incidents
+            name: Incidents
             icon: security-incidents.svg
             url: /security/incidents/
   - id: menu-5
