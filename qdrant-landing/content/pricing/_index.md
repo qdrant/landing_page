@@ -5,8 +5,8 @@
 # no calculator section: the calculator is on cloud.qdrant.io, linked from the hero and the tiers.
 #
 # Its sections are the files in content/page-sections/pricing/ (`sectionsFrom`, since this folder holds the
-# comparison page, /pricing/comparison/, which keeps the old design), in the order of their weights
-# (partials/marketing-26/lib/page-sections.html). Each one's `section` names its partial
+# comparison page, /pricing/comparison/, whose sections are in content/page-sections/pricing-comparison/), in the order
+# of their weights (partials/marketing-26/lib/page-sections.html). Each one's `section` names its partial
 # (partials/marketing-26/sections/<section>.html), and the rest of its front matter is that section's params.
 
 title: "Pricing for Cloud and Vector Database Solutions  Qdrant"

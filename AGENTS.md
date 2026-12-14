@@ -125,7 +125,7 @@ project's own folders are listed there too. The catalog at
 `/marketing-26/catalog/` is built only on request, with
 `HUGO_PARAMS_CATALOG=true hugo serve`, and never in production. The pages on
 the new design (home, the blog and its posts, cloud, resilience,
-qdrant-vector-database, hybrid-cloud, private-cloud, edge, serverless, pricing,
+qdrant-vector-database, hybrid-cloud, private-cloud, edge, serverless, pricing and its comparison page,
 contact-us, security, changelog, roadmap, community, events, stars,
 qdrant-for-startups, partners, services, integrations, about-us, customers,
 brand-resources, demo, subscribe, subscribe-confirmation, observability, the
