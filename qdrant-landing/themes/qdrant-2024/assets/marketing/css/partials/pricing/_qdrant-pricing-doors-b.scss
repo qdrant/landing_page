@@ -265,6 +265,178 @@
     }
   }
 
+  &__footer {
+    display: flex;
+    justify-content: center;
+    margin: $spacer * 2 0 0;
+    text-align: center;
+  }
+
+  &__footer-link {
+    width: fit-content;
+    font-size: pxToRem(16);
+    font-weight: 500;
+  }
+
+  // Serverless tab: one compact panel instead of tier cards.
+  &__serverless {
+    width: 100%;
+    max-width: pxToRem(1110);
+    margin: 0 auto;
+    background-color: $neutral-98;
+    border: 0.5px solid $neutral-80;
+    border-radius: pxToRem(8);
+  }
+
+  &__serverless-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacer * 1.5;
+    padding: $spacer * 1.25 $spacer * 2;
+    border-bottom: 0.5px solid $neutral-80;
+  }
+
+  &__serverless-heading {
+    display: flex;
+    align-items: center;
+    gap: $spacer * 0.75;
+  }
+
+  &__serverless-badge {
+    padding: pxToRem(2) pxToRem(10);
+    font-size: pxToRem(14);
+    font-weight: 500;
+    line-height: 1.5;
+    color: $secondary-blue-30;
+    background-color: $secondary-blue-90;
+    border-radius: pxToRem(8);
+  }
+
+  &__serverless-tagline {
+    margin: pxToRem(4) 0 0;
+    font-size: pxToRem(16);
+    line-height: 1.5;
+    color: $neutral-30;
+  }
+
+  &__serverless-body {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  &__serverless-choices {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer * 1.25;
+    padding: $spacer * 1.25 $spacer * 2;
+    border-right: 0.5px solid $neutral-80;
+  }
+
+  &__serverless-choice-title {
+    margin: 0 0 $spacer * 0.5;
+    font-size: pxToRem(16);
+    font-weight: 600;
+    line-height: 1.4;
+    color: $neutral-20;
+
+    span {
+      font-weight: 400;
+      color: $neutral-50;
+    }
+  }
+
+  &__serverless-choice .qdrant-pricing-doors-b__feature-list {
+    gap: pxToRem(4);
+  }
+
+  &__serverless-pricing {
+    padding: $spacer * 1.25 $spacer * 2;
+    background-color: $secondary-blue-95;
+    border-radius: 0 0 pxToRem(8) 0;
+  }
+
+  &__serverless-prices {
+    margin: 0;
+  }
+
+  &__serverless-price-row {
+    display: flex;
+    justify-content: space-between;
+    gap: $spacer;
+    padding: pxToRem(6) 0;
+    font-size: pxToRem(14);
+    line-height: 1.5;
+    border-bottom: 0.5px solid $neutral-90;
+
+    dt {
+      font-weight: 400;
+      color: $neutral-30;
+    }
+
+    dd {
+      margin: 0;
+      color: $neutral-50;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    strong {
+      font-weight: 600;
+      color: $neutral-20;
+    }
+  }
+
+  &__serverless-offer {
+    margin: $spacer * 0.75 0 0;
+    font-size: pxToRem(14);
+    line-height: 1.5;
+    color: $neutral-30;
+
+    strong {
+      color: $secondary-blue-30;
+    }
+  }
+
+  &__serverless-note {
+    margin: 0;
+    padding: pxToRem(10) $spacer * 2;
+    font-size: pxToRem(13);
+    line-height: 1.5;
+    color: $neutral-50;
+    border-top: 0.5px solid $neutral-80;
+  }
+
+  @include media-breakpoint-down(lg) {
+    &__serverless-header {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__serverless-body {
+      grid-template-columns: 1fr;
+    }
+
+    &__serverless-choices {
+      border-right: 0;
+      border-bottom: 0.5px solid $neutral-80;
+    }
+
+    &__serverless-pricing {
+      border-radius: 0;
+    }
+  }
+
+  @include media-breakpoint-down(md) {
+    &__serverless-header,
+    &__serverless-choices,
+    &__serverless-pricing,
+    &__serverless-note {
+      padding-left: $spacer;
+      padding-right: $spacer;
+    }
+  }
+
   &__contact-link {
     align-self: flex-start;
     width: fit-content;
@@ -367,5 +539,26 @@
 
   @include media-breakpoint-down(md) {
     padding: 0 0 $spacer * 2;
+  }
+}
+
+// The doors tabs hide every [data-doors-tab] element with __doors--hidden. The
+// footer link and the Serverless panel set their own display, which would win
+// over that class at equal specificity, so hide them explicitly.
+.qdrant-pricing-doors-b__footer.qdrant-pricing-doors-b__doors--hidden,
+.qdrant-pricing-doors-b__serverless.qdrant-pricing-doors-b__doors--hidden {
+  display: none;
+}
+
+// __cta-button is full width for the tier cards and comes later in this file.
+// In the Serverless header the button sits next to the title instead.
+.qdrant-pricing-doors-b__cta-button.qdrant-pricing-doors-b__serverless-cta {
+  width: auto;
+  flex-shrink: 0;
+}
+
+@include media-breakpoint-down(lg) {
+  .qdrant-pricing-doors-b__cta-button.qdrant-pricing-doors-b__serverless-cta {
+    width: 100%;
   }
 }

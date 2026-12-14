@@ -1,0 +1,35 @@
+{{- /*
+  Formats a value from data/managed_cloud_pricing.json for display. Used by the
+  HTML page and by the Markdown output, so both show the same numbers.
+
+  Takes (dict "kind" <kind> "value" <value>):
+  - "cpu":    "500m" -> "0.5"
+  - "size":   "16Gi" -> "16 GiB"
+  - "hourly": millicents per hour -> "$0.0357"
+  - "monthly": millicents per hour -> "$26.03", at 730 hours a month
+  - "storageTier": "COST_OPTIMISED" -> "Cost-optimized"
+  An optional "decimals" overrides the precision of "hourly" (4) and "monthly" (2),
+  for per-GiB prices that would otherwise round to a cent.
+*/ -}}
+{{- $v := .value -}}
+{{- $out := "" -}}
+{{- $decimals := .decimals -}}
+{{- if eq .kind "cpu" -}}
+  {{- $s := string $v -}}
+  {{- if strings.HasSuffix $s "m" -}}
+    {{- $n := div (float (strings.TrimSuffix "m" $s)) 1000 -}}
+    {{- $out = strings.TrimSuffix "." (strings.TrimRight "0" (printf "%.3f" $n)) -}}
+  {{- else -}}
+    {{- $out = $s -}}
+  {{- end -}}
+{{- else if eq .kind "size" -}}
+  {{- $out = printf "%s GiB" (strings.TrimSuffix "Gi" (string $v)) -}}
+{{- else if eq .kind "hourly" -}}
+  {{- $out = printf "$%s" (lang.FormatNumberCustom ($decimals | default 4) (div (float $v) 100000)) -}}
+{{- else if eq .kind "monthly" -}}
+  {{- $out = printf "$%s" (lang.FormatNumberCustom ($decimals | default 2) (div (mul (float $v) 730) 100000)) -}}
+{{- else if eq .kind "storageTier" -}}
+  {{- $names := dict "COST_OPTIMISED" "Cost-optimized" "BALANCED" "Balanced" "PERFORMANCE" "Performance" -}}
+  {{- $out = index $names $v | default (title (lower (replace $v "_" " "))) -}}
+{{- end -}}
+{{- return $out -}}

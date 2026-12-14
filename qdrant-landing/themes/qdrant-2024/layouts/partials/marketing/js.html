@@ -26,6 +26,11 @@
   <script src="{{ $pricingTableJs.RelPermalink }}"></script>
 {{ end }}
 
+{{ if eq .Layout "managed-cloud" }}
+  {{ $managedCloudPricingJs := resources.Get "marketing/js/managed-cloud-pricing.js" | js.Build | minify | resources.Fingerprint "sha512" }}
+  <script src="{{ $managedCloudPricingJs.RelPermalink }}"></script>
+{{ end }}
+
 {{ if .IsHome }}
   {{ $homeAnimationsJs := resources.Get "marketing/js/home-animations.js" | js.Build | minify | resources.Fingerprint "sha512" }}
   <script src="{{ $homeAnimationsJs.RelPermalink }}"></script>

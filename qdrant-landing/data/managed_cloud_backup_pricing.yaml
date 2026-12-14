@@ -1,0 +1,32 @@
+# Backup storage list prices for /pricing/managed-cloud/, in millicents per GiB
+# per hour (the unit of data/managed_cloud_pricing.json). The public Cloud API
+# does not expose these, so they are maintained by hand.
+updated: 2026-12-04
+aws:
+  ap-northeast-1: 20
+  ap-northeast-2: 20
+  ap-south-1: 20
+  ap-southeast-1: 20
+  ap-southeast-2: 20
+  ca-central-1: 19
+  eu-central-1: 21
+  eu-west-1: 20
+  eu-west-2: 21
+  sa-east-1: 38
+  us-east-1: 19
+  us-east-2: 19
+  us-west-1: 20
+  us-west-2: 20
+gcp:
+  australia-southeast1: 38
+  europe-west3: 37
+  europe-west6: 41
+  us-central1: 33
+  us-east4: 33
+azure:
+  eastus: 7
+  germanywestcentral: 7
+  japaneast: 7
+  southeastasia: 7
+  uksouth: 7
+  westus2: 7

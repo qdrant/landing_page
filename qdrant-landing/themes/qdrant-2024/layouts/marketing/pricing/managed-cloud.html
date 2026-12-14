@@ -1,0 +1,162 @@
+{{ define "main" }}
+  {{ partial "marketing/site-header" . }}
+
+  {{ $data := site.Data.managed_cloud_pricing }}
+  {{ $fmt := "marketing/pricing/managed-cloud-format.html" }}
+  {{/* Provider ID in the data file -> logo in static/img/components/cloud-providers/. */}}
+  {{ $logos := dict "aws" "aws" "gcp" "google-cloud" "azure" "azure" }}
+
+  <section class="qdrant-pricing-comparison-hero">
+    <div class="qdrant-pricing-comparison-hero__background"></div>
+    <div class="container">
+      <div class="qdrant-pricing-comparison-hero__content">
+        <h1 class="qdrant-pricing-comparison-hero__title">{{ .Title }}</h1>
+        <p class="qdrant-pricing-comparison-hero__description">{{ .Description }}</p>
+        <div class="qdrant-pricing-comparison-hero__actions">
+          {{ with .Params.button }}
+            <a href="{{ .url }}" class="button button_contained button_md">{{ .text }}</a>
+          {{ end }}
+          {{ with .Params.link }}
+            <a href="{{ .url }}" class="link qdrant-pricing-comparison-hero__link">{{ .text }}</a>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="managed-cloud-pricing" data-managed-cloud-pricing>
+    <div class="container">
+      {{/* Hidden until managed-cloud-pricing.js runs. Without JavaScript, every region shows. */}}
+      <div class="managed-cloud-pricing__controls" data-mcp-controls hidden>
+        <div class="managed-cloud-pricing__providers" role="group" aria-label="Cloud provider">
+          {{ range $i, $p := $data.providers }}
+            <button
+              type="button"
+              class="managed-cloud-pricing__provider"
+              data-mcp-provider="{{ $p.id }}"
+              aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}"
+            >
+              {{ with index $logos $p.id }}
+                <img class="managed-cloud-pricing__logo" src="/img/components/cloud-providers/{{ . }}.svg" alt="" width="24" height="24" />
+              {{ end }}
+              <span>{{ $p.name }}</span>
+            </button>
+          {{ end }}
+        </div>
+        {{ range $i, $p := $data.providers }}
+          <label class="managed-cloud-pricing__region-picker" data-mcp-picker="{{ $p.id }}" {{ if ne $i 0 }}hidden{{ end }}>
+            <span>Region</span>
+            <select data-mcp-select="{{ $p.id }}">
+              {{ $geos := slice }}
+              {{ range $p.regions }}{{ if not (in $geos .geo) }}{{ $geos = $geos | append .geo }}{{ end }}{{ end }}
+              {{ range $geo := $geos }}
+                <optgroup label="{{ $geo }}">
+                  {{ range where $p.regions "geo" $geo }}
+                    <option value="{{ $p.id }}-{{ .id }}">{{ .name }} ({{ .id }})</option>
+                  {{ end }}
+                </optgroup>
+              {{ end }}
+            </select>
+          </label>
+        {{ end }}
+      </div>
+
+      {{ range $p := $data.providers }}
+        {{ range $r := $p.regions }}
+          {{ $hasGpu := gt (len (where $r.packages "gpu" "!=" nil)) 0 }}
+          <article
+            class="managed-cloud-pricing__region"
+            id="{{ $p.id }}-{{ $r.id }}"
+            data-mcp-region="{{ $p.id }}-{{ $r.id }}"
+            data-mcp-region-provider="{{ $p.id }}"
+          >
+            <h2 class="managed-cloud-pricing__region-title">
+              {{ with index $logos $p.id }}
+                <img class="managed-cloud-pricing__logo managed-cloud-pricing__logo_lg" src="/img/components/cloud-providers/{{ . }}.svg" alt="" width="32" height="32" />
+              {{ end }}
+              <span>{{ $p.name }}: {{ $r.name }}</span>
+              <span class="managed-cloud-pricing__region-id">{{ $r.id }}</span>
+              {{ if in ($.Params.nextGenerationRegions | default slice) (printf "%s-%s" $p.id $r.id) }}
+                <span class="managed-cloud-pricing__chip">Next generation instance types</span>
+              {{ end }}
+            </h2>
+            <div class="managed-cloud-pricing__table-wrapper">
+              <table class="managed-cloud-pricing__table">
+                <caption class="visually-hidden">Packages in {{ $p.name }} {{ $r.name }} ({{ $r.id }})</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Package</th>
+                    <th scope="col" class="num">vCPU</th>
+                    <th scope="col" class="num">RAM</th>
+                    <th scope="col" class="num">Disk</th>
+                    {{ if $hasGpu }}<th scope="col" class="num">GPU</th>{{ end }}
+                    <th scope="col" class="num">Per hour</th>
+                    <th scope="col" class="num">Per month</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {{ range $r.packages }}
+                    <tr{{ if eq .type "free" }} class="managed-cloud-pricing__row-free"{{ end }}>
+                      <th scope="row">{{ .name }}{{ if eq .type "free" }} <span class="managed-cloud-pricing__badge">Free tier</span>{{ end }}</th>
+                      <td class="num">{{ partial $fmt (dict "kind" "cpu" "value" .cpu) }}</td>
+                      <td class="num">{{ partial $fmt (dict "kind" "size" "value" .ram) }}</td>
+                      <td class="num">{{ partial $fmt (dict "kind" "size" "value" .disk) }}</td>
+                      {{ if $hasGpu }}<td class="num">{{ with .gpu }}{{ partial $fmt (dict "kind" "cpu" "value" .) }}{{ else }}-{{ end }}</td>{{ end }}
+                      {{ if eq .type "free" }}
+                        <td class="num">Free</td>
+                        <td class="num">Free</td>
+                      {{ else }}
+                        <td class="num">{{ partial $fmt (dict "kind" "hourly" "value" .pricePerHour) }}</td>
+                        <td class="num"><strong>{{ partial $fmt (dict "kind" "monthly" "value" .pricePerHour) }}</strong></td>
+                      {{ end }}
+                    </tr>
+                  {{ end }}
+                </tbody>
+              </table>
+            </div>
+            <ul class="managed-cloud-pricing__addons">
+              {{ with $r.diskPricePerHour }}
+                <li>
+                  Additional disk: {{ partial $fmt (dict "kind" "monthly" "value" .) }} per GiB per node per month
+                  ({{ partial $fmt (dict "kind" "hourly" "value" .) }} per GiB per hour).
+                </li>
+              {{ end }}
+              {{ with index site.Data.managed_cloud_backup_pricing $p.id $r.id }}
+                <li>
+                  Backup storage: {{ partial $fmt (dict "kind" "monthly" "value" . "decimals" 3) }} per GiB per month
+                  ({{ partial $fmt (dict "kind" "hourly" "value" . "decimals" 5) }} per GiB per hour).
+                </li>
+              {{ end }}
+              {{ $paidTiers := where $r.storageTiers "pricePerHour" ">" 0 }}
+              {{ if $paidTiers }}
+                <li>
+                  Storage performance tiers, per node:
+                  {{ range $i, $t := $r.storageTiers -}}
+                    {{- if $i }}, {{ end -}}
+                    {{ partial $fmt (dict "kind" "storageTier" "value" $t.type) }}
+                    {{ if $t.pricePerHour }}+{{ partial $fmt (dict "kind" "monthly" "value" $t.pricePerHour) }} per month{{ else }}included{{ end -}}
+                  {{ end }}.
+                </li>
+              {{ else }}
+                <li>Storage: {{ partial $fmt (dict "kind" "storageTier" "value" "COST_OPTIMISED") }} tier, included.</li>
+              {{ end }}
+            </ul>
+          </article>
+        {{ end }}
+      {{ end }}
+
+      <div class="managed-cloud-pricing__notes">
+        <ul>
+          {{ range .Params.notes }}
+            <li>{{ . | markdownify }}</li>
+          {{ end }}
+          <li>Prices last updated {{ time.Format "January 2, 2006" $data.updated }}.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {{ with (.Site.GetPage "/pricing/qdrant-pricing-cta") }}
+    {{ partial "marketing/cta-banner" . }}
+  {{ end }}
+{{ end }}

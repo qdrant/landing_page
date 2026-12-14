@@ -1,0 +1,4771 @@
+{
+  "updated": "2026-12-04",
+  "currency": "USD",
+  "providers": [
+    {
+      "id": "aws",
+      "name": "Amazon Web Services",
+      "regions": [
+        {
+          "id": "ap-south-1",
+          "name": "Mumbai",
+          "country": "IN",
+          "geo": "Asia Pacific",
+          "diskPricePerHour": 69,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            },
+            {
+              "type": "BALANCED",
+              "pricePerHour": 12329
+            },
+            {
+              "type": "PERFORMANCE",
+              "pricePerHour": 23288
+            }
+          ],
+          "packages": [
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 2222
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 2964
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 4444
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 5928
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 8888
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 11856
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 17776
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 23712
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 35552
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 47424
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 71104
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 94848
+            },
+            {
+              "name": "ax4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": "1000m",
+              "pricePerHour": 107269
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 142208
+            },
+            {
+              "name": "ax5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": "1000m",
+              "pricePerHour": 153401
+            },
+            {
+              "name": "mx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 189696
+            },
+            {
+              "name": "ax6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": "1000m",
+              "pricePerHour": 245479
+            },
+            {
+              "name": "gpx8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 284416
+            },
+            {
+              "name": "ax7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": "1000m",
+              "pricePerHour": 443715
+            },
+            {
+              "name": "ax8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": "1000m",
+              "pricePerHour": 887616
+            }
+          ]
+        },
+        {
+          "id": "ap-northeast-2",
+          "name": "Seoul",
+          "country": "KR",
+          "geo": "Asia Pacific",
+          "diskPricePerHour": 73,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            },
+            {
+              "type": "BALANCED",
+              "pricePerHour": 12329
+            },
+            {
+              "type": "PERFORMANCE",
+              "pricePerHour": 23288
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 4354
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 5651
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 8708
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 11302
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 17416
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 22604
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 34832
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 45208
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 69664
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 90416
+            },
+            {
+              "name": "ax4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": "1000m",
+              "pricePerHour": 119868
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 139328
+            },
+            {
+              "name": "ax5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": "1000m",
+              "pricePerHour": 171372
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 180832
+            },
+            {
+              "name": "ax6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": "1000m",
+              "pricePerHour": 274381
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 278656
+            },
+            {
+              "name": "mx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 361664
+            },
+            {
+              "name": "ax7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": "1000m",
+              "pricePerHour": 495961
+            },
+            {
+              "name": "gpx8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 557312
+            },
+            {
+              "name": "ax8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": "1000m",
+              "pricePerHour": 991736
+            }
+          ]
+        },
+        {
+          "id": "ap-southeast-1",
+          "name": "Singapore",
+          "country": "SG",
+          "geo": "Asia Pacific",
+          "diskPricePerHour": 73,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            },
+            {
+              "type": "BALANCED",
+              "pricePerHour": 12329
+            },
+            {
+              "type": "PERFORMANCE",
+              "pricePerHour": 23288
+            }
+          ],
+          "packages": [
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 4446
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 5632
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 8892
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 11264
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 17784
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 22528
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 35568
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 45056
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 71136
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 90112
+            },
+            {
+              "name": "ax4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": "1000m",
+              "pricePerHour": 136356
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 142272
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 180224
+            },
+            {
+              "name": "ax5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": "1000m",
+              "pricePerHour": 194901
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 284544
+            },
+            {
+              "name": "ax6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": "1000m",
+              "pricePerHour": 312176
+            },
+            {
+              "name": "mx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 360448
+            },
+            {
+              "name": "ax7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": "1000m",
+              "pricePerHour": 564139
+            },
+            {
+              "name": "gpx8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 569088
+            },
+            {
+              "name": "ax8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": "1000m",
+              "pricePerHour": 1128093
+            }
+          ]
+        },
+        {
+          "id": "ap-southeast-2",
+          "name": "Sydney",
+          "country": "AU",
+          "geo": "Asia Pacific",
+          "diskPricePerHour": 73,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            },
+            {
+              "type": "BALANCED",
+              "pricePerHour": 12329
+            },
+            {
+              "type": "PERFORMANCE",
+              "pricePerHour": 23288
+            }
+          ],
+          "packages": [
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 4446
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 5592
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 8892
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 11184
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 17784
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 22368
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 35568
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 44736
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 71136
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 89472
+            },
+            {
+              "name": "ax4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": "1000m",
+              "pricePerHour": 126723
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 142272
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 178944
+            },
+            {
+              "name": "ax5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": "1000m",
+              "pricePerHour": 181191
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 284544
+            },
+            {
+              "name": "ax6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": "1000m",
+              "pricePerHour": 290129
+            },
+            {
+              "name": "mx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 357888
+            },
+            {
+              "name": "ax7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": "1000m",
+              "pricePerHour": 524306
+            },
+            {
+              "name": "gpx8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 569088
+            },
+            {
+              "name": "ax8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": "1000m",
+              "pricePerHour": 1048428
+            }
+          ]
+        },
+        {
+          "id": "ap-northeast-1",
+          "name": "Tokyo",
+          "country": "JP",
+          "geo": "Asia Pacific",
+          "diskPricePerHour": 73,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            },
+            {
+              "type": "BALANCED",
+              "pricePerHour": 12329
+            },
+            {
+              "type": "PERFORMANCE",
+              "pricePerHour": 23288
+            }
+          ],
+          "packages": [
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 4586
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 5632
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 9172
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 11264
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 18344
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 22528
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 36688
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 45056
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 73376
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 90112
+            },
+            {
+              "name": "ax4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": "1000m",
+              "pricePerHour": 131539
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 146752
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 180224
+            },
+            {
+              "name": "ax5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": "1000m",
+              "pricePerHour": 188046
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 293504
+            },
+            {
+              "name": "ax6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": "1000m",
+              "pricePerHour": 301060
+            },
+            {
+              "name": "mx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 360448
+            },
+            {
+              "name": "ax7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": "1000m",
+              "pricePerHour": 544315
+            },
+            {
+              "name": "gpx8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 587008
+            },
+            {
+              "name": "ax8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": "1000m",
+              "pricePerHour": 1088446
+            }
+          ]
+        },
+        {
+          "id": "eu-central-1",
+          "name": "Frankfurt",
+          "country": "DE",
+          "geo": "Europe",
+          "diskPricePerHour": 72,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            },
+            {
+              "type": "BALANCED",
+              "pricePerHour": 12329
+            },
+            {
+              "type": "PERFORMANCE",
+              "pricePerHour": 23288
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 4260
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 5632
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 8520
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 11264
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 17040
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 22528
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 34080
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 45056
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 68160
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 90112
+            },
+            {
+              "name": "ax4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": "1000m",
+              "pricePerHour": 118201
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 136320
+            },
+            {
+              "name": "ax5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": "1000m",
+              "pricePerHour": 174151
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 180224
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 272640
+            },
+            {
+              "name": "ax6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": "1000m",
+              "pricePerHour": 278827
+            },
+            {
+              "name": "mx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 360448
+            },
+            {
+              "name": "ax7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": "1000m",
+              "pricePerHour": 503927
+            },
+            {
+              "name": "gpx8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 545280
+            },
+            {
+              "name": "ax8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": "1000m",
+              "pricePerHour": 1007855
+            }
+          ]
+        },
+        {
+          "id": "eu-west-1",
+          "name": "Ireland",
+          "country": "IE",
+          "geo": "Europe",
+          "diskPricePerHour": 67,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            },
+            {
+              "type": "BALANCED",
+              "pricePerHour": 12329
+            },
+            {
+              "type": "PERFORMANCE",
+              "pricePerHour": 23288
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 3982
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 5224
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 7964
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 10448
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 15928
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 20896
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 31856
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 41792
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 63712
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 83584
+            },
+            {
+              "name": "ax4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": "1000m",
+              "pricePerHour": 108752
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 127424
+            },
+            {
+              "name": "ax5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": "1000m",
+              "pricePerHour": 155254
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 167168
+            },
+            {
+              "name": "ax6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": "1000m",
+              "pricePerHour": 248628
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 254848
+            },
+            {
+              "name": "mx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 334336
+            },
+            {
+              "name": "ax7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": "1000m",
+              "pricePerHour": 449458
+            },
+            {
+              "name": "gpx8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 509696
+            },
+            {
+              "name": "ax8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": "1000m",
+              "pricePerHour": 899103
+            }
+          ]
+        },
+        {
+          "id": "eu-west-2",
+          "name": "London",
+          "country": "GB",
+          "geo": "Europe",
+          "diskPricePerHour": 73,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            },
+            {
+              "type": "BALANCED",
+              "pricePerHour": 12329
+            },
+            {
+              "type": "PERFORMANCE",
+              "pricePerHour": 23288
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 4112
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 5480
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 8224
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 10960
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 16448
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 21920
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 32896
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 43840
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 65792
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 87680
+            },
+            {
+              "name": "ax4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": "1000m",
+              "pricePerHour": 113939
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 131584
+            },
+            {
+              "name": "ax5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": "1000m",
+              "pricePerHour": 163035
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 175360
+            },
+            {
+              "name": "ax6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": "1000m",
+              "pricePerHour": 261041
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 263168
+            },
+            {
+              "name": "mx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 350720
+            },
+            {
+              "name": "ax7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": "1000m",
+              "pricePerHour": 471690
+            },
+            {
+              "name": "gpx8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 526336
+            },
+            {
+              "name": "ax8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": "1000m",
+              "pricePerHour": 943381
+            }
+          ]
+        },
+        {
+          "id": "ca-central-1",
+          "name": "Canada",
+          "country": "CA",
+          "geo": "North America",
+          "diskPricePerHour": 67,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            },
+            {
+              "type": "BALANCED",
+              "pricePerHour": 12329
+            },
+            {
+              "type": "PERFORMANCE",
+              "pricePerHour": 23288
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 3965
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 5113
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 7930
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 10226
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 15860
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 20452
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 31720
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 40904
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 63440
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 81808
+            },
+            {
+              "name": "ax4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": "1000m",
+              "pricePerHour": 108192
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 126880
+            },
+            {
+              "name": "ax5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": "1000m",
+              "pricePerHour": 154698
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 163616
+            },
+            {
+              "name": "ax6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": "1000m",
+              "pricePerHour": 247702
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 253760
+            },
+            {
+              "name": "mx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 327232
+            },
+            {
+              "name": "ax7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": "1000m",
+              "pricePerHour": 447606
+            },
+            {
+              "name": "gpx8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 507520
+            },
+            {
+              "name": "ax8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": "1000m",
+              "pricePerHour": 895212
+            }
+          ]
+        },
+        {
+          "id": "us-west-1",
+          "name": "N. California",
+          "country": "US",
+          "geo": "North America",
+          "diskPricePerHour": 73,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            },
+            {
+              "type": "BALANCED",
+              "pricePerHour": 12329
+            },
+            {
+              "type": "PERFORMANCE",
+              "pricePerHour": 23288
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 4150
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 5188
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 8300
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 10376
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 16600
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 20752
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 33200
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 41504
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 66400
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 83008
+            },
+            {
+              "name": "ax4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": "1000m",
+              "pricePerHour": 116903
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 132800
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 166016
+            },
+            {
+              "name": "ax5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": "1000m",
+              "pricePerHour": 167111
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 265600
+            },
+            {
+              "name": "ax6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": "1000m",
+              "pricePerHour": 267712
+            },
+            {
+              "name": "mx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 332032
+            },
+            {
+              "name": "ax7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": "1000m",
+              "pricePerHour": 483733
+            },
+            {
+              "name": "gpx8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 531200
+            },
+            {
+              "name": "ax8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": "1000m",
+              "pricePerHour": 967466
+            }
+          ]
+        },
+        {
+          "id": "us-east-1",
+          "name": "N. Virginia",
+          "country": "US",
+          "geo": "North America",
+          "diskPricePerHour": 61,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            },
+            {
+              "type": "BALANCED",
+              "pricePerHour": 12329
+            },
+            {
+              "type": "PERFORMANCE",
+              "pricePerHour": 23288
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 3566
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 4668
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 7132
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 9336
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 14264
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 18672
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 28528
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 37344
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 57056
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 74688
+            },
+            {
+              "name": "ax4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": "1000m",
+              "pricePerHour": 97450
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 114112
+            },
+            {
+              "name": "ax5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": "1000m",
+              "pricePerHour": 139321
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 149376
+            },
+            {
+              "name": "ax6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": "1000m",
+              "pricePerHour": 223062
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 228224
+            },
+            {
+              "name": "mx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 298752
+            },
+            {
+              "name": "ax7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": "1000m",
+              "pricePerHour": 403142
+            },
+            {
+              "name": "gpx8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 456448
+            },
+            {
+              "name": "ax8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": "1000m",
+              "pricePerHour": 806284
+            }
+          ]
+        },
+        {
+          "id": "us-east-2",
+          "name": "Ohio",
+          "country": "US",
+          "geo": "North America",
+          "diskPricePerHour": 61,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            },
+            {
+              "type": "BALANCED",
+              "pricePerHour": 12329
+            },
+            {
+              "type": "PERFORMANCE",
+              "pricePerHour": 23288
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 3566
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 4668
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 7132
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 9336
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 14264
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 18672
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 28528
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 37344
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 57056
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 74688
+            },
+            {
+              "name": "ax4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": "1000m",
+              "pricePerHour": 97451
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 114112
+            },
+            {
+              "name": "ax5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": "1000m",
+              "pricePerHour": 139321
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 149376
+            },
+            {
+              "name": "ax6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": "1000m",
+              "pricePerHour": 223062
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 228224
+            },
+            {
+              "name": "mx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 298752
+            },
+            {
+              "name": "ax7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": "1000m",
+              "pricePerHour": 403142
+            },
+            {
+              "name": "gpx8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 456448
+            },
+            {
+              "name": "ax8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": "1000m",
+              "pricePerHour": 806284
+            }
+          ]
+        },
+        {
+          "id": "us-west-2",
+          "name": "Oregon",
+          "country": "US",
+          "geo": "North America",
+          "diskPricePerHour": 73,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            },
+            {
+              "type": "BALANCED",
+              "pricePerHour": 12329
+            },
+            {
+              "type": "PERFORMANCE",
+              "pricePerHour": 23288
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 3566
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 4668
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 7132
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 9336
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 14264
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 18672
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 28528
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 37344
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 57056
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 74688
+            },
+            {
+              "name": "ax4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": "1000m",
+              "pricePerHour": 97450
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 114112
+            },
+            {
+              "name": "ax5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": "1000m",
+              "pricePerHour": 139321
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 149376
+            },
+            {
+              "name": "ax6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": "1000m",
+              "pricePerHour": 223062
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 228224
+            },
+            {
+              "name": "mx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 298752
+            },
+            {
+              "name": "ax7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": "1000m",
+              "pricePerHour": 403142
+            },
+            {
+              "name": "gpx8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 456448
+            },
+            {
+              "name": "ax8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": "1000m",
+              "pricePerHour": 806284
+            }
+          ]
+        },
+        {
+          "id": "sa-east-1",
+          "name": "São Paulo",
+          "country": "BR",
+          "geo": "South America",
+          "diskPricePerHour": 120,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            },
+            {
+              "type": "BALANCED",
+              "pricePerHour": 12329
+            },
+            {
+              "type": "PERFORMANCE",
+              "pricePerHour": 23288
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 5669
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 7448
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 11338
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 14895
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 22677
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 29790
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 45354
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 59581
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 90707
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 119162
+            },
+            {
+              "name": "ax4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": "1000m",
+              "pricePerHour": 165629
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 181414
+            },
+            {
+              "name": "ax5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": "1000m",
+              "pricePerHour": 236771
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 238323
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 362829
+            },
+            {
+              "name": "ax6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": "1000m",
+              "pricePerHour": 379057
+            },
+            {
+              "name": "mx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 476646
+            },
+            {
+              "name": "ax7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": "1000m",
+              "pricePerHour": 685119
+            },
+            {
+              "name": "gpx8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": null,
+              "pricePerHour": 725658
+            },
+            {
+              "name": "ax8",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "64000m",
+              "ram": "256Gi",
+              "disk": "1024Gi",
+              "gpu": "1000m",
+              "pricePerHour": 1370423
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gcp",
+      "name": "Google Cloud Platform",
+      "regions": [
+        {
+          "id": "australia-southeast1",
+          "name": "Sydney",
+          "country": "AU",
+          "geo": "Asia Pacific",
+          "diskPricePerHour": 79,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 4404
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 5941
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 8808
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 11882
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 17616
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 23764
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 35232
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 47528
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 70464
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 95056
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 140928
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 190112
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 281856
+            }
+          ]
+        },
+        {
+          "id": "europe-west3",
+          "name": "Frankfurt",
+          "country": "DE",
+          "geo": "Europe",
+          "diskPricePerHour": 76,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 3998
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 5392
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 7996
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 10784
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 15992
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 21568
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 31984
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 43136
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 63968
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 86272
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 127936
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 172544
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 255872
+            }
+          ]
+        },
+        {
+          "id": "europe-west6",
+          "name": "Zurich",
+          "country": "CH",
+          "geo": "Europe",
+          "diskPricePerHour": 84,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 4066
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 5485
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 8132
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 10970
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 16264
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 21940
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 32528
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 43880
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 65056
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 87760
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 130112
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 175520
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 260224
+            }
+          ]
+        },
+        {
+          "id": "us-central1",
+          "name": "Iowa",
+          "country": "US",
+          "geo": "North America",
+          "diskPricePerHour": 71,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 3104
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 4187
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 6208
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 8374
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 12416
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 16748
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 24832
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 33496
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 49644
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 66992
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 99328
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 133984
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 198656
+            }
+          ]
+        },
+        {
+          "id": "us-east4",
+          "name": "N. Virginia",
+          "country": "US",
+          "geo": "North America",
+          "diskPricePerHour": 76,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            }
+          ],
+          "packages": [
+            {
+              "name": "free2",
+              "type": "free",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "1Gi",
+              "disk": "4Gi",
+              "gpu": null,
+              "pricePerHour": 0
+            },
+            {
+              "name": "gpx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "2Gi",
+              "disk": "8Gi",
+              "gpu": null,
+              "pricePerHour": 3494
+            },
+            {
+              "name": "mx1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "500m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 4712
+            },
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 6988
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 9424
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 13976
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 18848
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 27952
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 37696
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 55904
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 75392
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 111808
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 150784
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 223616
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "azure",
+      "name": "Microsoft Azure",
+      "regions": [
+        {
+          "id": "southeastasia",
+          "name": "Singapore",
+          "country": "SG",
+          "geo": "Asia Pacific",
+          "diskPricePerHour": 72,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            }
+          ],
+          "packages": [
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 8892
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 11248
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 17784
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 22496
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 35568
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 44992
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 71136
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 89984
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 142272
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 179968
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 284544
+            }
+          ]
+        },
+        {
+          "id": "japaneast",
+          "name": "Tokyo",
+          "country": "JP",
+          "geo": "Asia Pacific",
+          "diskPricePerHour": 72,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            }
+          ],
+          "packages": [
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 9170
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 11254
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 18340
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 22508
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 36680
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 45016
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 73360
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 90032
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 146720
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 180064
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 293440
+            }
+          ]
+        },
+        {
+          "id": "germanywestcentral",
+          "name": "Frankfurt",
+          "country": "DE",
+          "geo": "Europe",
+          "diskPricePerHour": 72,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            }
+          ],
+          "packages": [
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 8520
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 11248
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 17040
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 22496
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 34080
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 44992
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 68160
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 89984
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 136320
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 179968
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 272640
+            }
+          ]
+        },
+        {
+          "id": "uksouth",
+          "name": "London",
+          "country": "GB",
+          "geo": "Europe",
+          "diskPricePerHour": 73,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            }
+          ],
+          "packages": [
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 8220
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 10976
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 16440
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 21952
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 32880
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 43904
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 65760
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 87808
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 131520
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 175616
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 263040
+            }
+          ]
+        },
+        {
+          "id": "eastus",
+          "name": "Virginia",
+          "country": "US",
+          "geo": "North America",
+          "diskPricePerHour": 60,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            }
+          ],
+          "packages": [
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 7132
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 9328
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 14264
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 18656
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 28528
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 37312
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 57056
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 74624
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 114112
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 149248
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 228224
+            }
+          ]
+        },
+        {
+          "id": "westus2",
+          "name": "Washington",
+          "country": "US",
+          "geo": "North America",
+          "diskPricePerHour": 60,
+          "storageTiers": [
+            {
+              "type": "COST_OPTIMISED",
+              "pricePerHour": 0
+            }
+          ],
+          "packages": [
+            {
+              "name": "gpx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "4Gi",
+              "disk": "16Gi",
+              "gpu": null,
+              "pricePerHour": 7132
+            },
+            {
+              "name": "mx2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "1000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 9332
+            },
+            {
+              "name": "gpx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "8Gi",
+              "disk": "32Gi",
+              "gpu": null,
+              "pricePerHour": 14264
+            },
+            {
+              "name": "mx3",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "2000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 18664
+            },
+            {
+              "name": "gpx4",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "16Gi",
+              "disk": "64Gi",
+              "gpu": null,
+              "pricePerHour": 28528
+            },
+            {
+              "name": "core1",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "4000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 37328
+            },
+            {
+              "name": "core2",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "32Gi",
+              "disk": "128Gi",
+              "gpu": null,
+              "pricePerHour": 57056
+            },
+            {
+              "name": "mx5",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "8000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 74656
+            },
+            {
+              "name": "gpx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "64Gi",
+              "disk": "256Gi",
+              "gpu": null,
+              "pricePerHour": 114112
+            },
+            {
+              "name": "mx6",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "16000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 149312
+            },
+            {
+              "name": "gpx7",
+              "type": "paid",
+              "tier": "STANDARD",
+              "cpu": "32000m",
+              "ram": "128Gi",
+              "disk": "512Gi",
+              "gpu": null,
+              "pricePerHour": 228224
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
