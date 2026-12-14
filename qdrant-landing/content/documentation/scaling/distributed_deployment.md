@@ -138,6 +138,8 @@ When you create a collection, Qdrant splits the collection into `shard_number` s
 
 {{< code-snippet path="/documentation/headless/snippets/create-collection/with-shard-number/" >}}
 
+As of 1.21.0, a single request can create at most 1000 shards by default. Qdrant rejects a request with a higher `shard_number` with a 400 error. To raise the limit, or to remove it by setting it to `null`, set `storage.limits.max_shard_number` in the [configuration](/documentation/ops-configuration/configuration/#configuration-options).
+
 To ensure all nodes in your cluster are evenly utilized, the number of shards must be a multiple of the number of nodes you are currently running in your cluster.
 
 > Aside: Advanced use cases such as multitenancy may require an uneven distribution of shards. See [Multitenancy](/documentation/deploy-and-scale/multitenant-search/).
@@ -223,6 +225,8 @@ In this mode, the `shard_number` means the number of shards per shard key, where
 ```
 
 Then you will have `1 * 10 * 2 = 20` total physical shards in the collection.
+
+As of 1.21.0, the limit set by `storage.limits.max_shard_number` applies to each shard key. Qdrant checks the `shard_number` of a new shard key, not the total number of shards in the collection.
 
 Physical shards require a large amount of resources, so make sure your custom sharding key has a low cardinality.
 
