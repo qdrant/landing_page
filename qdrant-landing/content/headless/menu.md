@@ -201,6 +201,10 @@ menuItems:
             name: Bug Bounty
             icon: bug-bounty-program.svg
             url: /security/bug-bounty-program/
+          - id: subMenu-3-6
+            name: Incidents
+            icon: security-incidents.svg
+            url: /security/incidents/
   - id: menu-5
     name: Pricing
     url: /pricing/

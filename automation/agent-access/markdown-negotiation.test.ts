@@ -1,9 +1,9 @@
-// Checks the Accept parsing and the page allowlist in netlify/edge-functions/agents.ts.
+// Checks the Accept parsing, the page allowlist, and the blocked pages in netlify/edge-functions/agents.ts.
 //
 //   node --experimental-strip-types automation/agent-access/markdown-negotiation.test.ts
 
 import assert from "node:assert/strict";
-import { MARKDOWN_PAGES, prefersMarkdown } from "../../netlify/edge-functions/agents.ts";
+import { BLOCKED_PAGES, MARKDOWN_PAGES, prefersMarkdown } from "../../netlify/edge-functions/agents.ts";
 
 const cases: [string | null, boolean][] = [
   [null, false],
@@ -39,4 +39,16 @@ const paths: [string, boolean][] = [
 for (const [path, expected] of paths) {
   assert.equal(MARKDOWN_PAGES.test(path), expected, `path: ${path}`);
 }
-console.log(`ok: ${cases.length + paths.length} cases`);
+
+const blocked: [string, boolean][] = [
+  ["/security/incidents/", true],
+  ["/security/incidents", true],
+  ["/security/incidents/qdrant-cloud-december-2026/", true],
+  ["/security/", false],
+  ["/security/bug-bounty-program/", false],
+  ["/security/incidents-faq/", false],
+];
+for (const [path, expected] of blocked) {
+  assert.equal(BLOCKED_PAGES.test(path), expected, `blocked: ${path}`);
+}
+console.log(`ok: ${cases.length + paths.length + blocked.length} cases`);

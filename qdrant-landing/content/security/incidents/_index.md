@@ -1,0 +1,30 @@
+---
+title: Security Incidents
+description: Security advisories for Qdrant products and Qdrant Cloud, with the status of each investigation, what we know, and what you should do.
+keywords: qdrant security incident, qdrant security advisory, qdrant cloud incident
+type: marketing/security-incidents
+# Kept out of search engines and AI crawlers: sitemapExclude adds a robots
+# noindex tag and leaves these pages out of the sitemap and llms.txt, HTML is the
+# only output, netlify.toml sends X-Robots-Tag, and netlify/edge-functions/agents.ts
+# answers crawlers and AI agents with a 403.
+sitemapExclude: true
+outputs: [html]
+build:
+  render: always
+  list: always
+  publishResources: true
+cascade:
+  - type: marketing/security-incidents
+    sitemapExclude: true
+    outputs: [html]
+  # list: local keeps the advisories out of site-wide lists such as the RSS feed;
+  # only the incidents index lists them.
+  - build:
+      render: always
+      list: local
+      publishResources: true
+---
+
+We publish an advisory here for every security incident that affects Qdrant Cloud or other Qdrant products. Each advisory says who is affected, what we've done, and what you should do, and we update it as our investigation goes on. When a change requires action from you, we also email you directly.
+
+To report a vulnerability, see our [Bug Bounty Program](/security/bug-bounty-program/). For questions about an advisory, contact [Qdrant Support](/documentation/support/).
