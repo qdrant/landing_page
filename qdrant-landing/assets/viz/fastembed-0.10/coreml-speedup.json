@@ -1,0 +1,18 @@
+{
+  "title": "Core ML on the Apple GPU",
+  "subtitle": "Batches, times faster than FastEmbed 0.10 on the CPU, geometric mean over models and input types",
+  "kind": "grouped-columns",
+  "group": "Model type",
+  "series": "Machine",
+  "y": "Times faster than the CPU",
+  "yLabel": "times faster than the CPU",
+  "yMax": 7,
+  "colors": [
+    1,
+    0
+  ],
+  "width": 980,
+  "height": 480,
+  "textScale": 1.8,
+  "legendLayout": "row"
+}

@@ -1,0 +1,25 @@
+Input,Machine,Times faster than 0.9.1,Description
+FiQA docs,Intel Xeon (CPU),5.0,FiQA documents
+FiQA docs,NVIDIA L4 (GPU),3.4,FiQA documents
+FiQA docs,Apple M5 Ultra (CPU),2.5,FiQA documents
+FiQA docs,Apple M2 Max (CPU),2.9,FiQA documents
+Wikipedia,Intel Xeon (CPU),3.7,"Wikipedia, 8 languages"
+Wikipedia,NVIDIA L4 (GPU),3.1,"Wikipedia, 8 languages"
+Wikipedia,Apple M5 Ultra (CPU),2.4,"Wikipedia, 8 languages"
+Wikipedia,Apple M2 Max (CPU),2.7,"Wikipedia, 8 languages"
+Mixed lengths,Intel Xeon (CPU),2.7,Mixed lengths
+Mixed lengths,NVIDIA L4 (GPU),2.4,Mixed lengths
+Mixed lengths,Apple M5 Ultra (CPU),1.8,Mixed lengths
+Mixed lengths,Apple M2 Max (CPU),2.1,Mixed lengths
+Short texts,Intel Xeon (CPU),1.8,Short texts
+Short texts,NVIDIA L4 (GPU),1.7,Short texts
+Short texts,Apple M5 Ultra (CPU),1.6,Short texts
+Short texts,Apple M2 Max (CPU),1.9,Short texts
+Long texts,Intel Xeon (CPU),1.7,Long texts
+Long texts,NVIDIA L4 (GPU),1.4,Long texts
+Long texts,Apple M5 Ultra (CPU),1.1,Long texts
+Long texts,Apple M2 Max (CPU),1.4,Long texts
+Long docs,Intel Xeon (CPU),1.6,"Long documents, 8 languages"
+Long docs,NVIDIA L4 (GPU),1.4,"Long documents, 8 languages"
+Long docs,Apple M5 Ultra (CPU),1.0,"Long documents, 8 languages"
+Long docs,Apple M2 Max (CPU),1.4,"Long documents, 8 languages"
