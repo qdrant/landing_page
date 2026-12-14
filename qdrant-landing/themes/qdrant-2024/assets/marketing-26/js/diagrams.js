@@ -101,9 +101,8 @@ const styled = {
 for (const [name, Styled] of Object.entries(styled)) {
   components[name] = () => Styled({ style: defaultStyle, tone: 'indigo' });
 }
-for (const variant of ['layers', 'resource', 'zones']) {
-  components[`styled/private-ops-${variant}`] = () => PrivateOps({ variant });
-}
+// Private Cloud's What You Operate: the kit kept one drawing, its layers (2026-12-11), and takes no props.
+components['styled/private-ops'] = () => PrivateOps();
 
 // Finds the first element in a component's output that carries a scene.
 function findScene(node) {
