@@ -69,7 +69,7 @@ The first load compiles and caches the model, which takes a few seconds for a sm
 
 A batch is padded to its longest text, so one long document among short ones turns most of the work into padding. FastEmbed now sorts texts (and reranker pairs) by length before batching and returns the results in your order. Each batch holds about 2,048 padded tokens by default, so long documents run in small batches and a very long text gets its own. Change the budget with `max_batch_tokens`, or set it to 0 to turn it off.
 
-We benchmarked 0.10 against 0.9.1 and Sentence Transformers 6.3 on about 60 models and 20 input types, from FiQA and Wikipedia in eight languages to long documents, photos, and document pages.
+We benchmarked 0.9.1 against 0.10 and Sentence Transformers 6.3 on about 60 models and 20 input types, synthetic and real: FiQA questions and documents, Wikipedia paragraphs in eight languages, long documents, photos, and document pages.
 
 | Machine | Batches vs 0.9.1 | Peak memory vs 0.9.1 (median) | Batches vs Sentence Transformers |
 | --- | --- | --- | --- |
