@@ -6,8 +6,9 @@
     page    Page    required
     logos   slice   required, maps of { name, logo? (an id in the kit's web/assets/logos/customers), brand? (a
                     partner's or an integration's id in the kit's web/content/brand-logos.ts, "partners/aws"), href?
-                    (the customer's case study: in the grid its cell becomes a link, marked with an arrow) }; without
-                    a logo the name stands in, set as text
+                    (the customer's case study: in the grid its cell becomes a link, marked with an arrow), linkLabel?
+                    (the link's accessible name, "<name> case study" by default) }; without a logo the name stands in,
+                    set as text
     layout  string  optional: "row" (default, one row with an optional label), "grid" (a hairline cell grid that
                     reaches the rails, only logos in its cells), "wall" (a denser hairline grid, six across, whose
                     logos turn to their own colors on hover), or "marquee" (one row that drifts slowly sideways,
@@ -46,10 +47,13 @@
          kit's 1.6, design lead, 2026-12-09: at 1024 an eighth of the row is too narrow for a wide wordmark), of 6 when
          by 6 (3 on tablets), of 5 when by 5, else of 7 (4 on tablets). The grid never shows an empty cell: where a row
          comes up short at some width, the last cell spans what the row has left (--span, --span-md, --span-lg); a
-         count that divides by 8 fills every row at every width. */}}
+         count that divides by 8 fills every row at every width. Two to four logos (not in the kit, which sizes the
+         grid for ten or more; 2026-12-14) take one equal column each from md, so a short row isn't seven columns with
+         one wide last cell; on phones they keep two. */}}
     {{- $cells := len .logos }}
     {{- $lg := cond (eq (mod $cells 8) 0) 8 (cond (eq (mod $cells 6) 0) 6 (cond (eq (mod $cells 5) 0) 5 7)) }}
     {{- $md := index (dict "8" 4 "6" 3 "5" 5 "7" 4) (string $lg) }}
+    {{- if le $cells 4 }}{{ $lg = $cells }}{{ $md = $cells }}{{ end }}
     {{- $span := slice }}
     {{- range $cols := slice 2 $md $lg }}{{ $span = $span | append (add (mod (sub $cols (mod $cells $cols)) $cols) 1) }}{{ end }}
     <ul class="logo-cloud__grid web-grid" data-columns="{{ $lg }}">
@@ -57,7 +61,7 @@
       <li class="logo-cloud__cell"{{ if eq $i (sub $cells 1) }} style="--span: {{ index $span 0 }}; --span-md: {{ index $span 1 }}; --span-lg: {{ index $span 2 }}"{{ end }}>
         {{- $mark := partial "marketing-26/lib/logo-mark.html" $logo }}
         {{- with $logo.href }}
-        <a class="logo-cloud__link" href="{{ . }}" aria-label="{{ $logo.name }} case study">
+        <a class="logo-cloud__link" href="{{ . }}" aria-label="{{ $logo.linkLabel | default (printf "%s case study" $logo.name) }}">
           <span class="logo-cloud__glow" aria-hidden="true"></span>
           {{- partial "marketing-26/icon.html" (dict "name" "arrow-up-right" "size" 14 "class" "logo-cloud__arrow") -}}
           <span class="logo-cloud__mark">{{ $mark }}</span>
