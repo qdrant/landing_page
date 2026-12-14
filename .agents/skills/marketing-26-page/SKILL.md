@@ -106,6 +106,16 @@ Under `qdrant-landing/themes/qdrant-2024/` unless the path says otherwise:
 
    - Copy is given to you, word for word. Never invent copy, numbers, dates,
      names, or links. A missing link is `#`, and you tell the user.
+   - Links to the site itself are relative, even where the kit writes them as
+     full URLs: `https://qdrant.tech/blog/case-study-bayer/` becomes
+     `/blog/case-study-bayer/`, in `href`s, `link`s, Markdown links, and HTML
+     in the copy. This changes only the address, not the words. Other
+     Qdrant hosts (`cloud.qdrant.io`, `skills.qdrant.tech`) stay full, and so
+     do URLs written as text, such as the site's address in legal copy, and
+     prompts for agents (`set up qdrant with https://qdrant.tech/llms.txt`).
+     Where a field must hold a full URL (structured data, such as an event's
+     `link`), the template makes it full with `absURL`; the content stays
+     relative.
    - Existing section files are not regenerated from the kit without asking:
      see "Copying a kit page's content word for word".
    - Icons are Lucide names. Images always have `alt` (`""` only for
@@ -170,7 +180,8 @@ Studio's version. Report what you ran and the result.
 A long page's copy is safest generated, not retyped: copy the kit's `web/content/<page>.ts` (and the shared files it
 draws from, such as `conversion.ts` or `platform.ts`) to a temporary folder, import them with Node (24+ strips the
 types, but not under `node_modules`), write the exports as JSON, and turn that into the page's section files in
-`content/<name>/`, converting the kit's PascalCase icon names to Lucide's kebab case. Say in the
+`content/<name>/`, converting the kit's PascalCase icon names to Lucide's kebab case and its full
+`https://qdrant.tech/...` links to relative paths (step 3). Say in the
 `_index.md` comment which kit files it came from. `content/cloud/` was made this way.
 
 **Ask before changing content that is already in the repository.** The pages' Markdown is the site's content once
