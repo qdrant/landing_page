@@ -18,7 +18,7 @@
           <li class="main-menu__item">
             {{ if .url }}
               <a
-                class="menu-link {{- if eq (lower .name) $partition }}active{{- end -}}"
+                class="menu-link{{ if eq (lower .name) $partition }} active{{ end }}"
                 href="{{ .url }}"
                 {{ if (eq $index 4) }}target="_blank"{{ end }}
               >
