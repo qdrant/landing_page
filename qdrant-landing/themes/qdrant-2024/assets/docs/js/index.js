@@ -1,3 +1,4 @@
+import { keepContextState } from './nav-context-keys.js';
 import scrollHandler from './scroll-handler';
 import { initTabSync } from './tab-sync';
 import { XXL_BREAKPOINT } from './constants';
@@ -165,7 +166,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const target = anchor.getAttribute('href');
     anchor.addEventListener('click', function (e) {
       e.preventDefault();
-      history.pushState(null, null, target);
+      history.pushState(keepContextState(), null, target);
       scrollIntoViewWithOffset(target.replace('#', ''), offset);
     });
   });

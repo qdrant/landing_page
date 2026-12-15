@@ -1,5 +1,8 @@
 {{/* The sidebar of one part of the documentation (develop, deploy, ecosystem)
-     as seen from `context`. */}}
+     as seen from `context`. A Learn page also renders it into a <template> for
+     the part the reader came from (see documentation/learn/context.html), and
+     passes `root`, because a Learn page such as /learn/examples/ is not inside
+     the /documentation tree that the depth rule below finds. */}}
 {{ $partition := .partition }}
 {{ $currentNode := .context }}
       {{ $pathSegments := split (trim $currentNode.RelPermalink "/") "/" }}
@@ -23,6 +26,7 @@
         {{ $subject = $currentNode.Parent.Parent.Parent }}
         <!-- not top-level, `/documentation/essentials/day-0/introduction/overview` -->
       {{ end }}
+      {{ with .root }}{{ $subject = . }}{{ end }}
 
 
       <nav class="docs-menu__links">
@@ -31,7 +35,7 @@
             {{ if (eq .Params.type "delimiter") }}
               <h3 class="docs-menu__links-title">{{ .Title }}</h3>
             {{ else if and (eq .Params.type "reference") .Params.expand ((site.GetPage .Params.reference).IsSection) }}
-              {{ partial "documentation/sidebar-section.html" (dict "section" (site.GetPage .Params.reference) "current" $currentNode "label" .Params.nav_title) }}
+              {{ partial "documentation/sidebar-section.html" (dict "section" (site.GetPage .Params.reference) "current" $currentNode "label" .Params.nav_title "partition" $partition) }}
             {{ else if eq .Params.type "reference" }}
               {{ if .Params.expand }}{{ errorf "expand: true on %s needs a section as its reference target" .Path }}{{ end }}
               {{ $page := site.GetPage .Params.reference }}
@@ -81,7 +85,7 @@
               {{ end }}
 
               {{ if and (.IsSection) (not .Params.hideInSidebar) }}
-                {{ partial "documentation/sidebar-section.html" (dict "section" . "current" $currentNode) }}
+                {{ partial "documentation/sidebar-section.html" (dict "section" . "current" $currentNode "partition" $partition) }}
               {{ end }}
             {{ end }}
           {{ end }}

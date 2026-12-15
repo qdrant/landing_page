@@ -4,7 +4,7 @@ nav_title: "Video Anomaly Detection"
 short_description: "Architect a real-time video anomaly detection system on Qdrant Edge with Twelve Labs video intelligence and NVIDIA Metropolis VSS."
 description: "Part 1 tutorial: design a real-time video anomaly detection pipeline using Qdrant Edge vector search, Twelve Labs embeddings, and NVIDIA Metropolis VSS."
 weight: 40
-partition: ecosystem
+partition: learn
 aliases:
   - /articles/video-anomaly-edge/
   - /articles/video-anomaly-edge-part-1/

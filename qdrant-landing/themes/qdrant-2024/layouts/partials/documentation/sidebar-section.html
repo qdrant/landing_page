@@ -1,8 +1,10 @@
 {{/* One sidebar dropdown: a section and its pages. Used for real sections and
      for `type: reference` entries with `expand: true`, which list a section
-     that lives in another part without moving it. `label` overrides the
-     heading, and `current` is the page being rendered. */}}
+     hosted in another part (for example a Learn tutorial category) without moving it.
+     `label` overrides the heading, `current` is the page being rendered, and
+     `partition` is the part whose sidebar this is. */}}
 {{ $currentNode := .current }}
+{{ $menu := .partition }}
 {{ $label := .label }}
 {{ with .section }}
 {{ $label = $label | default (.Params.nav_title | default .Title) }}
@@ -24,6 +26,17 @@
                   {{ end }}
                   {{ range .RegularPages }}
                     {{ if eq .File.UniqueID $currentNode.File.UniqueID }}
+                      {{ $isActive = true }}
+                    {{ end }}
+                  {{ end }}
+                {{ end }}
+
+                {{/* A reference child lists a page that lives elsewhere; keep the group open on it.
+                     Develop, Deploy, and Ecosystem skip a reference to a page whose own section
+                     is in their sidebar, which already lists the page there. */}}
+                {{ range where .RegularPages "Params.type" "reference" }}
+                  {{ with site.GetPage .Params.reference }}
+                    {{ if and (eq .File.UniqueID $currentNode.File.UniqueID) (or (eq $menu "learn") (ne (partial "common/get-partition.html" (dict "page" .Parent)) $menu)) }}
                       {{ $isActive = true }}
                     {{ end }}
                   {{ end }}
@@ -80,6 +93,7 @@
                             </li>
                           {{ else if eq .Params.type "reference" }}
                             {{ $page := site.GetPage .Params.reference }}
+                            {{ if or (eq $menu "learn") (ne (partial "common/get-partition.html" (dict "page" $page.Parent)) $menu) }}
                             <li
                               class="docs-menu__links-submenu-item{{ if eq $page.File.UniqueID $currentNode.File.UniqueID }}
                                 active
@@ -87,6 +101,7 @@
                             >
                               <a href="{{ $page.Permalink }}"{{ if eq $page.File.UniqueID $currentNode.File.UniqueID }} aria-current="page"{{ end }}>{{ .Params.nav_title | default $page.Params.nav_title | default $page.Title }}</a>
                             </li>
+                            {{ end }}
                           {{ else if and (not .Params.hideInSidebar) (not .Params.nav_parent) }}
                             {{/* `nav_title` shortens the sidebar label; `nav_parent` (the parent's file name) nests a page under another page. */}}
                             {{ $children := where $sectionPages "Params.nav_parent" .File.ContentBaseName }}
