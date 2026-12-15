@@ -40,7 +40,7 @@ Define the source of the data.
 
 ```python
 import dlt
-from dlt.destinations.qdrant import qdrant_adapter
+from dlt.destinations.impl.qdrant.qdrant_adapter import qdrant_adapter
 
 movies = [
     {
