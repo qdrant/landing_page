@@ -19,7 +19,10 @@ rows:
           "query": [0.2, 0.1, 0.9, 0.7],
           "filter": {
             "must": [
-              { "key": "category", "match": { "value": "electronics" } },
+              {
+                "key": "category",
+                "match": { "value": "electronics" }
+              },
               { "key": "price", "range": { "lte": 500 } },
               {
                 "key": "store_location",
@@ -28,7 +31,10 @@ rows:
                   "radius": 1000.0
                 }
               },
-              { "key": "description", "match": { "text": "wireless noise cancelling" } }
+              {
+                "key": "description",
+                "match": { "text": "wireless noise cancelling" }
+              }
             ]
           },
           "with_payload": true,
