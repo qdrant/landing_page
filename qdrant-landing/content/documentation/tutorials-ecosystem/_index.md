@@ -5,9 +5,6 @@ description: "Step-by-step tutorials connecting Qdrant to cloud platforms, strea
 weight: 1350
 is_empty: true
 hideInSidebar: true
-aliases:
-  - how-to
-  - tutorials
 partition: ecosystem
 ---
 <!-- Migrate Integration Tutorials here, gradually -->
