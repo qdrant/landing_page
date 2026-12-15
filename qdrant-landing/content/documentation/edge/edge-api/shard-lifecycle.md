@@ -97,9 +97,11 @@ pub fn info(&self) -> OperationResult<ShardInfo>
 | `segments_count` | `int` | Number of segments in the shard. |
 | `points_count` | `int` | Approximate number of points stored. |
 | `indexed_vectors_count` | `int` | Approximate number of vectors that have been added to a vector index. |
-| `payload_schema` | map of field name to `PayloadIndexInfo` | The shard's payload indexes. |
+| `payload_schema` | map of field name to `PayloadIndexInfo` | The payload indexes of the shard. A field is listed if at least one segment indexes it. |
 
 An `indexed_vectors_count` well below `points_count` means segments are still waiting to be optimized. Refer to [`optimize`](/documentation/edge/edge-api/configuration/#optimize).
+
+*Rust only.* `fully_indexed_fields()`, from the `EdgeShardRead` trait, returns only the fields that every segment indexes with the same schema.
 
 ## Flush Pending Changes
 
