@@ -1083,6 +1083,8 @@ seo_schema_json:
   - schema/product-schema.json
 ```
 
+Pages with docs breadcrumbs also get a `BreadcrumbList` built from the same trail as the visible breadcrumbs, in `themes/qdrant-2024/layouts/partials/documentation/breadcrumb-trail.html`. Change a trail there.
+
 If you want to add a new schema, create a new JSON file in the `qdrant-landing/assets/schema` directory and add the path to the `seo_schema_json` parameter.
 
 When use `seo_schema` and `seo_schema_json` together, `seo_schema` will be used additionally to `seo_schema_json` adding the second <script> tag with the `seo_schema` value.
