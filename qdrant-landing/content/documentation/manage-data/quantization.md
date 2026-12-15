@@ -407,6 +407,8 @@ The memory usage and speed of the search process can be tuned by choosing a [mem
   In this scenario, the number of disk reads may play a significant role in the search speed.
   In a system with high disk latency, the re-scoring step may become a bottleneck.
 
+  To decide when a growing collection needs this mode and how to measure what rescoring reads from disk, see [When Your Collection Outgrows RAM](/documentation/search-tuning/when-your-collection-outgrows-ram/).
+
   Consider disabling `rescore` to improve the search speed:\
 {{< code-snippet path="/documentation/headless/snippets/query-points/with-disabled-rescoring/" >}}
 

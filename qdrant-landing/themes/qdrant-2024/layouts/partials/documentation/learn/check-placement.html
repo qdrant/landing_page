@@ -14,8 +14,8 @@
     {{- errorf "Learning content must be hosted in Learn: set `partition: learn` on %s" .Path -}}
   {{- end -}}
 {{- end -}}
-{{- /* Every tutorial category is listed in a Develop, Deploy, or Ecosystem
-       sidebar by an expanded reference. */ -}}
+{{- /* Every guide topic and tutorial category is listed in a Develop, Deploy,
+       or Ecosystem sidebar by an expanded reference. */ -}}
 {{- $listed := slice -}}
 {{- /* Same conditions as sidebar-nav.html: a visible, expanded reference in a
        Develop, Deploy, or Ecosystem sidebar whose target is a section. */ -}}
@@ -26,7 +26,7 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- range partialCached "documentation/learn/tutorial-sections.html" "tutorial-sections" -}}
+{{- range $topics -}}
   {{- if not (in $listed .RelPermalink) -}}
     {{- errorf "%s is not listed in any docs sidebar: add a `type: reference` file with `expand: true` in Develop, Deploy, or Ecosystem" .Path -}}
   {{- end -}}

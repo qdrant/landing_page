@@ -346,9 +346,9 @@ A reference file lists a page from another part of the docs in this sidebar, wit
 
 #### Learning Content: Hosted in Learn, Listed Everywhere
 
-Guides and tutorials are hosted in Learn (`partition: learn`). Develop, Deploy, and Ecosystem list tutorial categories with expanded reference files named `ref-<part>-tutorials-<category>.md`. To show a category in another sidebar, add a reference file; do not move the pages. Integration tutorials go in Ecosystem, operations tutorials in Deploy, and the rest in Develop.
+Guides and tutorials are hosted in Learn (`partition: learn`). Develop, Deploy, and Ecosystem list guide topics and tutorial categories with expanded reference files named `ref-<part>-<guides|tutorials>-<topic>.md`. To show a topic or category in another sidebar, add a reference file; do not move the pages. Guides on search design, evaluation, and tuning go in Develop, deployment and operations guides in Deploy, and industry guides (`guide_group: industry`) in Ecosystem. Integration tutorials go in Ecosystem, operations tutorials in Deploy, and the rest in Develop.
 
-A section is a tutorial category when its `_index.md` sets `learning_kind: examples`. A tutorial outside the tutorial folders joins a category through a reference file in that category with `learning_kind: reference`; set `partition: learn` on the tutorial itself. The build fails, naming the file, when a tutorial is not hosted in Learn or a category is in no sidebar.
+A section is a tutorial category when its `_index.md` sets `learning_kind: examples`. A tutorial outside the tutorial folders joins a category through a reference file in that category with `learning_kind: reference`; set `partition: learn` on the tutorial itself. The build fails, naming the file, when a guide or tutorial is not hosted in Learn, or a topic or category is in no sidebar.
 
 A Learn page opened from a Develop, Deploy, or Ecosystem sidebar or page keeps that sidebar; direct visits and crawlers get the Learn sidebar (`documentation/learn/context.html`, `assets/docs/js/nav-intent.js`, and `assets/docs/js/learn-context.js`). A script that writes `history.state` on a docs page must keep the tab with `keepContextState()` from `assets/docs/js/nav-context-keys.js`.
 
@@ -383,6 +383,7 @@ Choose the directory that matches the guide:
 | Search Tuning | `search-tuning/` |
 | Deploy and Scale | `deploy-and-scale/` |
 | Operate and Maintain | `operate-and-maintain/` |
+| E-commerce Search (industry) | `ecommerce-search/` |
 
 1. Fill in the title, `short_description` (card summary), `description` (search/social summary), and Markdown body. Keep the guide directly inside its topic directory.
 2. Set `date` to the publication date, remove or update any copied `publishDate`, and choose a unique positive `weight` within the topic. Lower weights appear first; gaps such as 10, 20, 30 make later insertions easier.
@@ -397,7 +398,7 @@ The topic's `_index.md` cascades `partition: learn` and `learning_kind: guides` 
 
 Set `guide_series: true` only on pages that form an ordered series. The section's `guide_series_title` names the series, and `weight` sets the order of the numbered cards and the previous/next links. Standalone guides do not need this flag.
 
-To add a new topic, copy an existing topic's `_index.md` into a new directory under `content/documentation/`. Update its title, descriptions, weight, icon, banner links, and `guide-cards` section path. Retain `partition: learn`, `learning_kind: guides`, their `cascade` defaults, and `layout: guides`. The overview and sidebar discover the new topic automatically; `layout: guides` also generates its Markdown directory.
+To add a new topic, copy an existing topic's `_index.md` into a new directory under `content/documentation/`. Update its title, descriptions, weight, icon, banner links, and `guide-cards` section path. Retain `partition: learn`, `learning_kind: guides`, their `cascade` defaults, and `layout: guides`. The overview and sidebar discover the new topic automatically; `layout: guides` also generates its Markdown directory. Set `guide_group: industry` on an industry topic, and add a reference file for the topic in a docs sidebar.
 
 When moving an existing page into a guide topic, preserve its original date, add its former URL to `aliases`, add a wildcard redirect in `static/_redirects` (`/old-path/* /new-path/:splat 301!`), and update internal links. The wildcard covers HTML and Markdown, and `301!` takes precedence over Hugo's generated alias files. Put specific page redirects before broader section redirects.
 
