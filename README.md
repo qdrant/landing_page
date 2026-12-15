@@ -1033,6 +1033,10 @@ Run `qcloud cluster create`.
 
 ## SEO
 
+### Redirects
+
+When a page moves, add its old URL to the page's `aliases`. In the Netlify build, `automation/alias-redirects.sh` turns each alias into a forced 301 in the published `_redirects`, at the `# @alias-redirects` line of `static/_redirects`. An alias covers the HTML URL only. Write a rule by hand for anything else, such as a moved section or an old Markdown URL.
+
 ### Structured data (Schema.org, JSON-LD)
 
 Structured data is a standardized format for providing information about a page and classifying the page content. It is used by search engines to understand the content of the page and to display rich snippets in search results.
