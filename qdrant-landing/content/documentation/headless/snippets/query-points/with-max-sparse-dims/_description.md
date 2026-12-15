@@ -1,0 +1,1 @@
+This code snippet demonstrates how to run an approximate sparse search by setting the `max_sparse_dims` parameter. Qdrant keeps only the given number of query dimensions with the highest absolute weight and drops the rest, which speeds up queries on long sparse vectors. It cannot be combined with `exact`.
