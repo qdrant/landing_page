@@ -72,6 +72,7 @@ build:
 
 ## Integration Tutorials
 
+- [Tutorials & Examples](/learn/examples/index.md): Every tutorial and example, filterable by category and stack.
 - [Essential Examples](/documentation/tutorials-build-essentials/index.md) — Hands-on tutorials for agentic RAG, multimodal search, data ingestion, and automation integrations.
 - [Build Prototypes](/documentation/examples/index.md) — End-to-end code samples for RAG pipelines, hybrid search, multitenancy, recommendations, and multimodal search.
 
