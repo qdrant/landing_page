@@ -36,7 +36,7 @@ Classic HNSW builds the graph by inserting points one at a time, searching the g
 ![PiPNN in three steps: points split into two overlapping groups, all pairs compared inside a group, and the best edges kept to form one graph.](/blog/pipnn-faster-index-builds/overview.png)
 {{< /island >}}
 
-In our [benchmarks](/articles/faster-indexing-at-scale-with-pipnn/), PiPNN built the graph 5 to 8 times faster than classic HNSW, with slightly higher recall and query latency on par or better. And that's just on CPUs: with [GPU indexing](/documentation/ops-configuration/running-with-GPU/), PiPNN builds the graph even faster.
+In our [benchmarks](/articles/faster-indexing-at-scale-with-pipnn/), PiPNN built the graph 5 to 8 times faster than classic HNSW, with slightly higher recall and query latency on par or better. And that's just on CPUs: with [GPU indexing](/documentation/ops-configuration/running-with-gpu/), PiPNN builds the graph even faster.
 
 ### Choosing the Indexing Algorithm
 
