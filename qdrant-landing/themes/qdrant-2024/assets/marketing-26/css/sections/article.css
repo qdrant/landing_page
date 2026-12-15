@@ -112,6 +112,59 @@
   color: var(--web-indigo);
 }
 
+/* The author's card after the post's text: a plate with the Avatar beside the name and role, the bio, and the social
+   links, laid out as the profile grid's card (profile-grid.css). The kit has no author card yet. It sits inside
+   .prose, so its list is scoped under .article__author to step out of the post's bullets. */
+.article__author {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  padding: var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+  font-size: var(--qd-font-size-16);
+}
+.article__author-head {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-16);
+}
+.article__author-name {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+.article__author-title {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-weight: var(--web-heading-weight, var(--qd-font-weight-semibold));
+}
+.article__author .article__author-links {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  margin-inline-start: -8px;
+  padding: 0;
+  list-style: none;
+
+  & > li {
+    padding: 0;
+  }
+}
+/* 32px targets around the 16px marks (WCAG 2.5.8), the mark's left edge lined up with the text's. */
+.article__author-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--radius-md);
+  color: var(--muted-foreground);
+
+  &:hover {
+    color: var(--web-link);
+  }
+}
+
 /* "On this page": the headings on a hairline, the current one in indigo. */
 .contents nav {
   display: flex;
@@ -247,7 +300,9 @@
     border-block-start: 1px solid var(--web-line);
   }
   /* Images: in a tray, as the kit's figures. */
-  & img {
+  /* The post's own images, which have no class, as its links; a component's image inside the text, like the author
+     card's Avatar, keeps its own shape. */
+  & img:not([class]) {
     max-inline-size: 100%;
     block-size: auto;
     border-radius: var(--radius-lg);

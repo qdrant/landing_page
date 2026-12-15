@@ -60,15 +60,39 @@
         <div class="prose" data-size="lead">
           {{- $content | safeHTML }}
           {{- /* The author's bio, for posts that opt in with author_profile (common/blog-author-profile.html, read from
-                 the original post), as the old pages and the Markdown output end. The kit has no author card, so it
-                 is text, as the rest of the post. */}}
+                 the original post), as the old pages and the Markdown output end. The kit has no author card yet, so
+                 this is a simple one from the kit's material (2026-12-15): a plate, the design system's Avatar
+                 beside the name and role, the bio, and the kit's social marks as links, as the profile grid's
+                 LinkedIn link. Replace it when the kit adds an author card. */}}
           {{- with partial "common/blog-author-profile.html" $post }}
+          {{- $name := .name }}
+          {{- $photo := "" }}{{ with .image }}{{ $photo = relURL . }}{{ end }}
           <h2 id="about-the-author">About the Author</h2>
-          <p><strong>{{ .name }}</strong>{{ with .role }} | {{ . }}{{ end }}</p>
-          <p>{{ .bio }}</p>
-          {{- if or .linkedin .x }}
-          <p>{{ with .linkedin }}<a href="{{ . }}" target="_blank" rel="noopener nofollow">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>{{ end }}{{ if and .linkedin .x }} | {{ end }}{{ with .x }}<a href="{{ . }}" target="_blank" rel="noopener nofollow">X<span class="visually-hidden"> (opens in a new tab)</span></a>{{ end }}</p>
-          {{- end }}
+          <div class="article__author web-plate">
+            <div class="article__author-head">
+              {{ partial "marketing-26/components/avatar.html" (dict "name" .name "src" $photo "size" "lg") }}
+              <div class="article__author-name">
+                <p class="article__author-title">{{ .name }}</p>
+                {{- with .role }}
+                <p class="text-small">{{ . }}</p>
+                {{- end }}
+              </div>
+            </div>
+            <p class="article__author-bio">{{ .bio }}</p>
+            {{- if or .linkedin .x }}
+            <ul class="article__author-links">
+              {{- range $link := slice (dict "href" .linkedin "label" "LinkedIn" "icon" "linkedin") (dict "href" .x "label" "X" "icon" "x") }}
+              {{- with $link.href }}
+              <li>
+                <a class="article__author-link" href="{{ . }}" target="_blank" rel="noopener nofollow" aria-label="{{ $name }} on {{ $link.label }} (opens in a new tab)">
+                  {{- partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/social/%s.svg" $link.icon) "label" $link.label "width" "16px" "height" "16px") -}}
+                </a>
+              </li>
+              {{- end }}
+              {{- end }}
+            </ul>
+            {{- end }}
+          </div>
           {{- end }}
         </div>
         <ul class="article__share web-rule">
