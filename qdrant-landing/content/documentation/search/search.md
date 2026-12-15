@@ -283,7 +283,11 @@ A failed query returns an empty `points` array and an `error` with a `code` (`po
 }
 ```
 
-Only errors specific to one query fail just that query: a referenced point that doesn't exist (in the query or its prefetches), an invalid text query, or a query that can't be converted into a shard request. Authorization, strict mode, missing collections (including `lookup_from`), inference, vector resolution, shard, and transport errors, and timeouts still fail the whole batch. `on_error` is supported only by the `query/batch` endpoint.
+Only query-specific errors fail individual queries: missing referenced points, invalid text queries, or failures to convert a query into a shard request.
+
+Authorization, strict mode, missing collections, inference, vector resolution, shard, and transport errors, as well as timeouts, still fail the entire batch.
+
+`on_error` is supported only by `query/batch`.
 
 ## Query by ID
 
