@@ -44,14 +44,15 @@ The Qdrant Kubernetes Operator will manage the Qdrant databases within your Kube
 
 The Prometheus Agent will collect metrics from the Qdrant databases and the Qdrant control plane components and also forward them to the Qdrant Cloud platform for monitoring and alerting purposes
 
-The components manage workloads only inside the Kubernetes namespace that you chose during the onboarding process, and they hold a smaller set of cluster-wide permissions next to it:
+The components act only inside the Kubernetes namespace that you chose during the onboarding process, but the permissions that Kubernetes grants them reach further. Besides their namespaced permissions, they hold the following cluster-wide ones:
 
 * The Operator reads nodes and volume snapshot contents, reads and patches persistent volumes, and creates volume attribute classes.
-* The Cloud Agent installs and upgrades the other components through the built-in Helm controller, so it also reads namespaces, pods, services, and storage and snapshot classes across the cluster, and it manages CRDs, ClusterRoles, ClusterRoleBindings, admission webhook configurations, and ingress classes.
-* The Prometheus Agent reads nodes, pods, services, and endpoints to discover its scrape targets.
+* The Cloud Agent installs and upgrades the other components through the built-in Helm controller. Across the cluster, it reads nodes, namespaces, pods, services, endpoints, events, and storage and snapshot classes. It manages CRDs, ClusterRoles, ClusterRoleBindings, RoleBindings, admission webhook configurations, ingress classes, the Qdrant custom resources, network policies, ingresses, persistent volume claims, and volume snapshots. It also patches persistent volumes and creates volume attribute classes.
+* The Prometheus Agent reads nodes, including their metrics endpoints, as well as pods, services, and endpoints, to discover its scrape targets.
 
-Environments onboarded before September 2026 may grant the Cloud Agent broader cluster-wide permissions. To see what your environment holds, run `kubectl get role -n <your-qdrant-namespace>` and `kubectl get clusterrole | grep qdrant`.
+The cluster exporter and kube-state-metrics need only namespace permissions.
 
+Environments onboarded before September 2026 may grant the Cloud Agent and the Prometheus Agent broader cluster-wide permissions. To see what your environment holds, run `kubectl get role -n <your-qdrant-namespace>` and `kubectl get rolebindings,clusterrolebindings -A -o wide | grep <your-qdrant-namespace>`, which lists every role bound to the service accounts of your namespace.
 The Cloud Agent and the Prometheus Agent only send telemetry data, metrics and status information to the Qdrant Cloud platform. They do not send any user data or sensitive information. The data includes:
 
 * The health status and resource usage (CPU, memory, disk and network) of the Qdrant databases and Qdrant control plane components.
