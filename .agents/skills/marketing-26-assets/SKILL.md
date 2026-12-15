@@ -2,8 +2,9 @@
 name: marketing-26-assets
 description: How icons, images, logos, and fonts work on the 2026 qdrant.tech marketing design (marketing-26) - Lucide icons inlined by one icon partial with line widths by size, icon tiles, the kit's SVG logos, social marks, and badges, the no-raster-images rule, and the self-hosted Mona Sans woff2 subsets. Use when adding an icon, logo, social mark, badge, illustration, product screen, or font to a marketing-26 page or component, choosing an icon name or tone, debugging a missing icon, or when the user mentions icons, Lucide, icon tiles, images, SVG, or fonts for the new design.
 metadata:
-  version: "0.2-draft"
+  version: "0.3-draft"
   related:
+    - marketing-26-kit-update
     - marketing-26-component
     - marketing-26-page
 ---
@@ -11,7 +12,8 @@ metadata:
 # Icons, images, and fonts on marketing-26
 
 Written from scratch: never reuse the old icon files in `static/`, the old
-`svg.html` partial, or old image paths.
+`svg.html` partial, or old image paths. The kit's other rules are in
+`../marketing-26-component/references/studio-kit.md`.
 
 ## Icons
 
@@ -53,27 +55,33 @@ A feature's icon sits on a tile tinted with a color family:
 ```
 
 `tone` is `indigo` (default), `teal`, `blue`, `purple`, `green`, `orange`, or
-`pink`, never amaranth (the kit dropped cyan). `error`, red, is only for what's
+`pink`, never amaranth or cyan. `error`, red, is only for what's
 wrong or against (an X), never a family to cycle through. `index` cycles
 through the families in the kit's order, for a set of features of equal weight.
 `size` is `xs` (24px, beside a list item), `sm`, `md` (default), or `lg`.
 
 ## Images
 
-**No PNG, JPG, WebP, or photos** (the kit's rule, decided 2026-11-26). A graphic
-is SVG, HTML, or a canvas drawing:
+**Graphics are SVG, HTML, or canvas** (the kit's rule, decided 2026-11-26):
 
 - Logos, social marks, and badges come from the kit as SVG, never redrawn or
   recolored. They are mounted under `assets/brand-kit/`.
 - Product screens are rebuilt in HTML from our components, inside
   `data-context="product"`. Illustrations become diagrams. Both go in a
   section's `visual` slot, in a frame that hugs them.
-- The exceptions are blog post thumbnails (JPG), authors' GitHub avatars,
-  and people's photos on community pages (the profile grid's, the community
-  wall's, and the team grid's `photo`; the Stars members' are local files in
-  the theme's `static/img/stars/`).
-  An image partial with a CDN and `srcset` will be added when the first of
-  those is needed; do not add raster images before then.
+
+**Raster images (JPG, PNG, WebP) only for:**
+
+- People's photos: the profile grid, team grid, community wall, event
+  speakers, and blog post author cards. A person's photo always goes through
+  the slot its section offers, which shows the initials if it fails.
+- Team photos on About (`visuals/photo.html`).
+- Blog post thumbnails, and authors' GitHub avatars (`components/authors.html`).
+
+They are plain files, in `qdrant-landing/static/` (`authors/`) or the theme's
+`static/img/` (`about-us/`, `stars/`), given with their width and height so the page
+doesn't shift. There is no image-processing partial; ask before adding one, or
+before using a raster image anywhere else.
 
 | Need | Partial |
 |---|---|
@@ -87,8 +95,8 @@ is SVG, HTML, or a canvas drawing:
 - Mona Sans (weight and optical size; "Mona Sans Display" is the same file at
   optical size 72) and Mona Sans Mono, under the SIL Open Font License.
 - woff2 subsets of the kit's fonts in `assets/marketing-26/fonts/`, made by
-  `automation/marketing-26/build-fonts.sh` and committed. Run it after a kit
-  bump if the kit's fonts changed.
+  `automation/marketing-26/build-fonts.sh` and committed. Run it again when
+  the kit's fonts change (`marketing-26-kit-update`).
 - Declared in `partials/marketing-26/fonts.html` with fingerprinted URLs and a
   preload, after the stylesheet. The kit's own `@font-face` rules are made inert
   in `css.html` (its TTFs are not shipped); our rules repeat their descriptors
@@ -96,5 +104,10 @@ is SVG, HTML, or a canvas drawing:
 - ss05 and ss06 are switched on by the kit's `typography.css`. No other
   families.
 
-The cloud providers' logos (AWS, Google Cloud, Azure) live with the kit's product screens, `product/assets/logos`, mounted at
-`assets/brand-kit/product/assets/logos/` (since the kit moved them out of `web/assets/logos` on 2026-11-30).
+The cloud providers' logos for product screens (AWS, Google Cloud, Azure) are in the kit's `product/assets/logos`,
+mounted at `assets/brand-kit/product/assets/logos/`.
+
+## Check
+
+The shared checks in `../marketing-26-component/references/studio-kit.md`.
+For an icon, also both themes, since it takes the text color.

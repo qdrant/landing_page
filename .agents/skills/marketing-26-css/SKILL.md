@@ -2,8 +2,9 @@
 name: marketing-26-css
 description: Rules for writing CSS for the 2026 qdrant.tech marketing design (marketing-26) - plain CSS built with Hugo css.Build, cascade layers, the brand kit's tokens and web.css imported unmodified, kit-bridge.css, theming through data-theme, sections with rails and seams, container queries, and the Baseline browser policy. Use when writing or reviewing CSS under themes/qdrant-2024/assets/marketing-26/, bumping or reading the brand kit's tokens, styling a marketing-26 section or component, deciding whether a modern CSS feature may be used, or when the user mentions @layer, tokens, color-scheme, theming, Tailwind, or container queries in the new design.
 metadata:
-  version: "0.2-draft"
+  version: "0.3-draft"
   related:
+    - marketing-26-kit-update
     - marketing-26-component
     - marketing-26-page
 ---
@@ -110,8 +111,8 @@ Use the kit's names. Find them in
   ask instead of inventing one.
 - `kit-bridge.css` supplies what the kit's CSS reads from its Tailwind setup
   (`--spacing`, `--text-sm`, `--radius-*`, `--font-*`) and mirrors the role
-  blocks of the kit's `design-system/styles/globals.css`. Keep it in step with
-  the kit when the kit is bumped.
+  blocks of the kit's `design-system/styles/globals.css`, so it changes when
+  the kit's does (`marketing-26-kit-update`).
 
 ## Theming
 
@@ -166,12 +167,9 @@ anchor positioning, `@scope`, container style queries, `text-wrap: pretty`,
 
 Not available: `@custom-media`, CSS `@function` and `@mixin`.
 
-## Selectors
+## Selectors, motion, and accessibility
 
-- State from ARIA and data attributes.
-
-## Motion and accessibility
-
+- State from ARIA and data attributes, never presentational classes.
 - Non-essential motion inside `@media (prefers-reduced-motion: no-preference)`.
 - A visible focus style on everything interactive, indigo
   (`--qd-ui-focus-color`, `--ring`).
@@ -180,4 +178,6 @@ Not available: `@custom-media`, CSS `@function` and `@mixin`.
 
 ## Check
 
-Build and look at the catalog (`HUGO_PARAMS_CATALOG=true hugo serve`) in both themes at 1440px and 390px.
+The shared checks in `../marketing-26-component/references/studio-kit.md`.
+For CSS, step 2 matters most: compare section heights and text positions with
+the Studio, as "Reading the kit's Tailwind classes" describes.

@@ -60,10 +60,10 @@
         <div class="prose" data-size="lead">
           {{- $content | safeHTML }}
           {{- /* The author's bio, for posts that opt in with author_profile (common/blog-author-profile.html, read from
-                 the original post), as the old pages and the Markdown output end. The kit has no author card yet, so
-                 this is a simple one from the kit's material (2026-12-15): a plate, the design system's Avatar
-                 beside the name and role, the bio, and the kit's social marks as links, as the profile grid's
-                 LinkedIn link. Replace it when the kit adds an author card. */}}
+                 the original post), as the old pages and the Markdown output end.
+                 KIT-PENDING: the kit has no author card yet (2026-12-15); use the kit's when it adds one. Until then
+                 a simple card from the kit's material: a plate, the design system's Avatar beside the name and
+                 role, the bio, and the kit's social marks as links, as the profile grid's LinkedIn link. */}}
           {{- with partial "common/blog-author-profile.html" $post }}
           {{- $name := .name }}
           {{- $photo := "" }}{{ with .image }}{{ $photo = relURL . }}{{ end }}

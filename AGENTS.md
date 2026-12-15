@@ -123,18 +123,18 @@ mounts its CSS and SVGs under `assets/brand-kit/` and Lucide icons under
 `assets/lucide/`. Defining those mounts replaced Hugo's default mounts, so the
 project's own folders are listed there too. The catalog at
 `/marketing-26/catalog/` is built only on request, with
-`HUGO_PARAMS_CATALOG=true hugo serve`, and never in production. The pages on
-the new design (home, the blog and its posts, cloud, resilience,
-qdrant-vector-database, hybrid-cloud, private-cloud, edge, serverless, pricing and its comparison page,
-contact-us, security, changelog, roadmap, community, events, stars,
-qdrant-for-startups, partners, services, integrations, about-us, customers,
-brand-resources, demo, subscribe, subscribe-confirmation, observability, the
-filtered search benchmark, the paid landing pages under `/lp/` except lucene,
-the RAG evaluation guide, and the legal pages except credits) are at their real URLs,
-each a folder in `content/` with one file per section. Pages whose folder holds
-other pages (home, blog, pricing, security, events) keep their section files in
-`content/page-sections/`.
-Read the `marketing-26-*` skills before changing anything in it.
+`HUGO_PARAMS_CATALOG=true hugo serve`, and never in production. Pages on the
+new design are at their real URLs, each a folder in `content/` with one file
+per section. To list them, run this in `qdrant-landing/`; pages inside a
+listed section, such as blog posts, get the type through its `cascade`:
+
+```bash
+grep -l "type: marketing-26/" content/*/_index.md content/*/*/index.md
+```
+
+Pages whose folder holds other pages (home, blog, pricing, security, events)
+keep their section files in `content/page-sections/`. Read the `marketing-26-*`
+skills before changing anything in it.
 
 ## Every page has two outputs
 

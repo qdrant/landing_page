@@ -1,18 +1,19 @@
 ---
 name: marketing-26-page
-description: How to create or change a marketing page on the 2026 qdrant.tech design (marketing-26) by composing section partials from front matter data, and how the page shell works (baseof, head, theme, Markdown output). Use when building a new landing or product page, moving a marketing page to the new design, implementing a Qdrant Studio page or a Figma frame as a page, editing the sections of a page whose type starts with marketing-26/, changing the marketing-26 baseof or head, or when the user mentions marketing-26, the new marketing design, the brand kit, Qdrant Studio, or page sections.
+description: How to add, change, or move a marketing page on the 2026 qdrant.tech design (marketing-26) by composing section partials from front matter data, how to bring a page's copy from the brand kit or compare it with the kit, and how the page shell works (baseof, head, theme, navbar and footer options, Markdown output). Use when adding a new page (from a kit page, a Qdrant Studio design, or a Figma frame), moving an old marketing page to the new design, editing the sections or copy of a page whose type starts with marketing-26/, comparing a page with the kit or the Studio, changing the marketing-26 baseof or head, or when the user mentions marketing-26, the new marketing design, the brand kit, Qdrant Studio, or page sections.
 metadata:
-  version: "0.2-draft"
+  version: "0.3-draft"
   related:
     - marketing-26-component
     - marketing-26-css
     - marketing-26-assets
+    - marketing-26-kit-update
 ---
 
-# Building a page on the 2026 marketing design
+# Pages on the 2026 marketing design
 
-Draft. The partials and checks named here are being built. When one does not
-exist yet, tell the user instead of inventing a replacement.
+If a partial or check named here doesn't exist, say so instead of inventing a
+replacement.
 
 marketing-26 is written from scratch. Never reuse, copy, or call anything from
 the old marketing design: no `partials/marketing/`, no `assets/marketing/`, no
@@ -25,11 +26,12 @@ The look comes from the brand kit (Qdrant Studio). Read
 
 ## The one rule: compose, don't create
 
-A page is a folder of section files, each one's front matter naming a section
-partial and filling in its parameters. You pick existing section partials. You do not write CSS, HTML, or JS for a page.
-When no section fits, stop and propose a change to a section (a new parameter
-or slot) or a new section, with the `marketing-26-component` skill, as its own
-change. There are no page-only sections.
+A page is data: section files whose front matter names a section partial and
+fills in its parameters. You pick existing sections. You don't write CSS,
+HTML, or JS for a page. When no section fits, stop and propose a change to a
+section (a new parameter or slot) or a new section, with the
+`marketing-26-component` skill, as its own change. There are no page-only
+sections.
 
 ## Where things live
 
@@ -38,36 +40,59 @@ Under `qdrant-landing/themes/qdrant-2024/` unless the path says otherwise:
 | Piece | Path |
 |---|---|
 | Page templates | `layouts/marketing-26/baseof.html`, `single.html`, `list.html` |
-| Shell partials | `layouts/partials/marketing-26/head.html`, `theme-init.html`, `scripts.html` |
-| Sections | `layouts/partials/marketing-26/sections/<name>.html` |
-| Components | `layouts/partials/marketing-26/components/<name>.html` |
-| Page sections | `layouts/partials/marketing-26/sections.html` renders them, from `lib/page-sections.html` (the page folder's section files, by weight) and `lib/section-data.html` (one file's front matter, keys as written) |
+| Shell partials | `layouts/partials/marketing-26/head.html`, `theme-init.html`, `scripts.html`, `shell-start.html`, `shell-end.html` |
+| Sections | `layouts/partials/marketing-26/sections/<name>.html`. Each one's header comment is its contract |
+| Page sections | `layouts/partials/marketing-26/sections.html` renders them, from `lib/page-sections.html` (which files) and `lib/section-data.html` (one file's front matter, keys as written) |
 | Markdown output | `qdrant-landing/layouts/marketing-26/single.markdown.md` and `list.markdown.md`, through `qdrant-landing/layouts/partials/markdown-page/marketing-26.md`, with one partial per section in `qdrant-landing/layouts/partials/marketing-26/markdown/<name>.md` |
 | Navbar and footer data | `qdrant-landing/data/marketing-26/site.yaml` |
-| Catalog | `layouts/marketing-26/catalog/single.html`, at `/marketing-26/catalog/`, built only with `HUGO_PARAMS_CATALOG=true hugo serve`, never in production (`qdrant-landing/content/marketing-26/_content.gotmpl`) |
-| Pages | The pages on this design are at their real URLs, each a folder `qdrant-landing/content/<name>/`: an `_index.md` and one front-matter-only file per section (see step 3). So far the home page (`content/_index.md`), `/blog/` and every post (the blog's cascade gives each post the `article` section, type `marketing-26/blog-post`; their Markdown output stays the old blog's, `layouts/marketing-26/blog-post/single.markdown.md`), `/cloud/`, `/resilience/`, `/qdrant-vector-database/`, `/hybrid-cloud/`, `/private-cloud/`, `/edge/`, `/serverless/`, `/pricing/`, `/contact-us/`, `/security/` (and `/security/bug-bounty-program/`, one `legal` section in its own `sections`), `/changelog/`, `/roadmap/`, `/community/`, `/events/`, `/stars/`, `/qdrant-for-startups/`, `/partners/`, `/services/`, `/integrations/`, `/about-us/`, `/customers/`, `/brand-resources/`, `/demo/`, `/subscribe/`, `/subscribe-confirmation/`, `/benchmarks/filtered-search-benchmark/` (its own `sections` in front matter; the rest of `/benchmarks/` stays old), and the legal pages (`/legal/privacy-policy/`, `/legal/terms_and_conditions/`, `/legal/impressum/`, `/legal/recruitment-privacy-policy/`: one `legal` section rendering the page's own text; `/legal/credits/` stays old). The kit's `about` page is `/about-us/`. The kit's `contact` and `startups` pages are `/contact-us/` and `/qdrant-for-startups/`. `/pricing/comparison/` keeps the old design (its own `type: marketing/pricing`). A page whose folder holds other pages (the home page, at the site's root, the blog, with its posts, pricing, security, and events) keeps its section files in `content/page-sections/<page>/`, named by its `sectionsFrom` |
+| Catalog | `/marketing-26/catalog/`, built only with `HUGO_PARAMS_CATALOG=true hugo serve`, never in production |
+| Pages | `qdrant-landing/content/<name>/`, at their real URLs |
 
-## Steps
+To list the pages already on this design:
+`grep -l "type: marketing-26/" qdrant-landing/content/*/_index.md qdrant-landing/content/*/*/index.md`.
 
-1. **Find the sections.** List `layouts/partials/marketing-26/sections/` and
-   read each header comment: it is the contract. Their names match the kit's
-   sections. If the design is a kit page (`web/pages/<page>.tsx` in
-   `node_modules/qdrant-brand-kit/`), it already tells you which sections, in
-   what order, and its copy is in `web/content/<page>.ts`.
-2. **Opt the section in.** In `content/<section>/_index.md`:
+### How a page lists its sections
+
+`lib/page-sections.html` takes the first of these:
+
+1. **`sections:` in the page's front matter**, a list of section entries. For
+   pages that are one or two sections around their own text: blog posts (the
+   blog's cascade gives each the `article` section), the legal pages, and the
+   Bug Bounty page (one `legal` section rendering the page's own Markdown).
+2. **`sectionsFrom: /page-sections/<page>`**, when the page's folder holds
+   other pages, so its section files can't live in it: the home page, the
+   blog, pricing, security, and events. Their section files are in
+   `content/page-sections/<page>/`.
+3. **Otherwise, the page's own folder**: an `_index.md` and one
+   front-matter-only `.md` per section, in the order of their `weight`. The
+   usual case.
+
+## Adding a page
+
+1. **Check that it's ready.** A kit page is ready when the kit's page list
+   (`studio/lib/web-pages.ts` in `node_modules/qdrant-brand-kit/`) doesn't
+   label it a draft and its source (`web/pages/<page>.tsx`) isn't marked
+   "DRAFT" or "proposal". Build a draft only when the user asks for that
+   draft by name.
+2. **Choose the URL.** The kit's page names aren't always the site's URLs: the
+   kit's `about` is `/about-us/`, `contact` is `/contact-us/`, and `startups`
+   is `/qdrant-for-startups/`. If an old-design page already lives at the URL,
+   this is a move: also follow "Moving an old page".
+3. **Find the sections.** A kit page's `web/pages/<page>.tsx` tells you which
+   sections, in what order, and with which variants. Every one must exist in
+   `layouts/partials/marketing-26/sections/`. If one is missing, port it first
+   with `marketing-26-component`, as its own change.
+4. **Opt the section in.** In `content/<name>/_index.md`:
 
    ```yaml
-   type: marketing-26/<section>
+   type: marketing-26/<name>
    cascade:
-     type: marketing-26/<section>
+     type: marketing-26/<name>
    ```
 
    Both lines, or the pages inside fall back to `layouts/_default/`.
-3. **Write the page as data**, the way the old design keeps its pages: a
-   folder with an `_index.md` and one front-matter-only `.md` per section,
-   named by its role (`hero.md`, `demos.md`, `faq.md`), never by the section
-   type, since a page can use one section several times. Parameter names
-   follow the kit's props. `_index.md` (copy the rest from an existing page's):
+5. **Write the page as data.** `_index.md` (copy the rest from an existing
+   page's, and say in its comment which kit files it follows):
 
    ```yaml
    ---
@@ -81,6 +106,8 @@ Under `qdrant-landing/themes/qdrant-2024/` unless the path says otherwise:
    ---
    ```
 
+   One file per section, named by its role (`hero.md`, `demos.md`, `faq.md`),
+   never by the section type, since a page can use a section several times.
    `hero.md`:
 
    ```yaml
@@ -97,64 +124,127 @@ Under `qdrant-landing/themes/qdrant-2024/` unless the path says otherwise:
    ```
 
    - `section` names the partial, `weight` sets the order (steps of 10, so a
-     section can go between two others), and the rest is the section's params.
-     The cascade makes the section files listed only by their page, never
-     pages of their own.
-   - Section params keep their case (`visualFrame`):
-     `partials/marketing-26/lib/section-data.html` reads each file's front
-     matter as written, because Hugo lowercases `.Params` keys.
-
-   - Copy is given to you, word for word. Never invent copy, numbers, dates,
-     names, or links. A missing link is `#`, and you tell the user.
+     section can go between two others), and the rest are the section's
+     parameters, named after the kit's props. The cascade keeps section files
+     from becoming pages of their own.
+   - Parameters keep their case (`visualFrame`): `lib/section-data.html` reads
+     each file's front matter as written, because Hugo lowercases `.Params`.
+   - Icons are Lucide names, and images have `alt` (`""` only for decorative
+     ones). See `marketing-26-assets`.
+   - No `theme` key: the page follows the reader's theme. Sections may set
+     `surface: raised`.
+6. **Fill in the copy.** It's given to you, word for word: from the user, or
+   from the kit (see "Copying a kit page's content"). Never invent copy,
+   numbers, dates, names, or links. A missing link is `#`, and you tell the
+   user.
    - Links to the site itself are relative, even where the kit writes them as
      full URLs: `https://qdrant.tech/blog/case-study-bayer/` becomes
      `/blog/case-study-bayer/`, in `href`s, `link`s, Markdown links, and HTML
-     in the copy. This changes only the address, not the words. Other
-     Qdrant hosts (`cloud.qdrant.io`, `skills.qdrant.tech`) stay full, and so
-     do URLs written as text, such as the site's address in legal copy, and
-     prompts for agents (`set up qdrant with https://qdrant.tech/llms.txt`).
+     in the copy. Only the address changes, not the words. Other Qdrant hosts
+     (`cloud.qdrant.io`, `skills.qdrant.tech`) stay full, and so do URLs
+     written as text (the site's address in legal copy, prompts for agents).
      Where a field must hold a full URL (structured data, such as an event's
      `link`), the template makes it full with `absURL`; the content stays
      relative.
-   - Existing section files are not regenerated from the kit without asking:
-     see "Copying a kit page's content word for word".
-   - Icons are Lucide names. Images always have `alt` (`""` only for
-     decorative ones). See `marketing-26-assets`.
-   - No `theme` key: the page follows the reader's theme. Sections may set
-     `surface: raised`.
-4. **Check the Markdown output.** Open `public/<url>/index.md` after a build.
-   It must read well without the visuals: headings, copy, links, no HTML.
-5. **Moving an old page?** Keep the URL. If it changes, add `aliases`. Keep
-   the old page's titles, descriptions, and keywords. Wire its forms to the
-   same HubSpot forms (region, portal, form id from the old page) through the
-   section's `hubspot` (`contact`, `newsletter`, `signup-form`). Take the
-   page's entries out of `partials/marketing/css.html` and `js.html`, but ask
-   before deleting its old templates and styles: the user keeps them for now.
+7. **Set the shell options** in `_index.md` if the page needs them (see "The
+   page shell"): a paid landing page's navbar and minimal footer, journey
+   tracking, an announcement.
+8. **Wire the forms** through the section's `hubspot` parameter (`contact`,
+   `newsletter`, `signup-form`): region, portal, and form id, from the user or
+   from the old page.
+9. **Indexing.** Pages are indexed. Set `noindex: true` or
+   `sitemapExclude: true` only when the user asks.
+10. **Links to the page.** Adding it to the navbar or the footer changes
+    `data/marketing-26/site.yaml`, which follows the kit's `web/content/site.ts`.
+    Do it only when the kit's menus have the page or the user asks.
+11. **Check it** (the end of this skill).
 
-## How the shell works
+## Changing a page
 
-You rarely change these, but you must not break them.
+- Edit the section files. To add a section, add a file with a `weight`
+  between its neighbors'. To remove one, delete its file.
+- Copy in the repository is the site's content: people edit it, and it can
+  differ from the kit on purpose. Change only what you were asked to.
+- If a change needs something no section can do, that's a section change
+  (`marketing-26-component`), not a page change.
+
+## Moving an old page
+
+- Keep the URL. If it has to change, add `aliases` in the new page's front
+  matter.
+- Keep the old page's title, description, and keywords unless the user gives
+  new ones.
+- Wire the forms to the same HubSpot forms as the old page.
+- Take the page's entries out of `partials/marketing/css.html` and `js.html`.
+- The old design's templates and styles stay until the old design is removed
+  as a whole. Ask before deleting any of them.
+
+## Copying a kit page's content
+
+A long page's copy is safest generated, not retyped: copy the kit's
+`web/content/<page>.ts` (and the shared files it draws from, such as
+`conversion.ts` or `platform.ts`) to a temporary folder, import them with Node
+(24+ strips the types, but not under `node_modules`), write the exports as
+JSON, and turn that into the page's section files. Convert the kit's PascalCase
+icon names to Lucide's kebab case, and its full `https://qdrant.tech/...` links
+to relative paths. `content/cloud/` was made this way.
+
+**Ask before changing content that already exists.**
+
+- **A new page, or a new section on a page:** convert the kit's content
+  without asking.
+- **An existing section file or `_index.md`:** never overwrite it with the
+  kit's content, even when the kit's copy changed. Show the user what would
+  change (the fields, with old and new text) and ask. Update only what they
+  agree to. If the user already said the kit's copy should be applied to the
+  pages being worked on, apply it, then list what changed.
+
+## Comparing a page with the kit
+
+To answer "is our copy different from the kit's?" or "what changed?":
+
+1. Get the text of both. The Studio's page is
+   `https://qdrant-brand-studio.netlify.app/pages/<page>` (the kit's latest
+   `main`, which can be ahead of our pin); its copy is in `web/content/` too.
+   Render both pages with Playwright and take the text inside the page's
+   `<main>`. Open accordions and switch tabs first: the Studio renders closed
+   accordion panels and hidden tabs out of the page. Leave out the navbar and
+   footer.
+2. Compare by line or sentence, ignoring case set by CSS (the Studio's
+   uppercase labels) and screen reader text such as "(opens in a new tab)".
+3. For each difference, find out whether it's on purpose:
+   `git log` and `git blame` on the section file show who changed it, and
+   why.
+4. Report the differences by section, with who changed our side. Don't change
+   anything unless the user asks.
+
+## The page shell
+
+You rarely change it, but you must not break it.
 
 - `baseof.html` writes `<html lang="en" data-web data-context="marketing">`,
-  calls `marketing-26/head.html`, renders `main`, the navbar and footer
-  sections, then `marketing-26/scripts.html`. It calls
+  renders the navbar, `main`, and the footer, and calls
   `common/analytics/head.html` and `common/analytics/body.html`, or the page
   ships without tracking and consent.
-- The navbar and footer are not section files. A page sets them in its `_index.md` with
-  `navbar: { variant: full | minimal, sticky: true }` and
-  `footer: { variant: full | minimal }` (minimal for paid landing pages).
-  `noindex: true` adds a robots noindex meta.
+- Front matter it reads, in `_index.md` (the full list is in `baseof.html`'s
+  comment):
+  - `navbar`: one bar for every page. `paid: true` gives the paid header (no
+    menus, one ask) with `start: { label, href }`; `featured` puts a release
+    card in the first menu.
+  - `footer`: `variant: full` (default) or `minimal` (paid landing pages);
+    `newsletter: false` drops the full footer's sign-up, on a page that is the
+    sign-up.
+  - `announcement: { text, tag?, link? }`: one line before the navbar.
+  - `journeyTracking: true`: Segment click, scroll, and section-view tracking.
+  - `noindex: true`: a robots `noindex` meta.
 - **Theme.** Dark by default. The reader's saved choice wins, then the OS
-  setting (`prefers-color-scheme: light` gives light), then dark.
-  `theme-init.html` is the one inline script allowed: it runs first in
-  `<head>` and sets `data-theme` on `<html>` before the first paint, so there
-  is no flash of the wrong theme. The choice is saved in `localStorage` under
-  `theme` (`light`, `dark`, or `auto`), the same key the documentation uses,
-  so a reader's choice carries across the site. Without JS the page is dark.
+  setting, then dark. `theme-init.html`, the one inline script, sets
+  `data-theme` on `<html>` before the first paint. The choice is saved in
+  `localStorage` under `theme` (`light`, `dark`, or `auto`), the key the
+  documentation uses too. Without JS the page is dark.
 - The viewport meta never contains `maximum-scale` or `user-scalable=no`.
-- `baseof.html` starts `<body>` with a "Skip to content" link to `main`, and
-  the page has one `h1` (the hero's or page header's title) with headings in
-  order after it. Component-level accessibility is in `marketing-26-component`.
+- `<body>` starts with a "Skip to content" link to `main`. A page has one `h1`
+  (the hero's or the page header's title), with headings in order after it.
 - One stylesheet per page (`marketing-26/css/main.css`), plus shortcode CSS
   only on pages that use the shortcode.
 
@@ -162,33 +252,12 @@ You rarely change these, but you must not break them.
 
 - No `<script>` in templates or content except `theme-init.html`. Scripts are
   requested by the components that need them.
-- No `.Section` checks to gate anything (it is the top-level section only).
+- No `.Section` checks to gate anything (it's the top-level section only).
 - Writing style from `AGENTS.md`: American English, Oxford commas, straight
   quotes, no em dashes, no directional language ("below", "above").
 
-## Before you say it is done
+## Check
 
-```bash
-./install-and-build.sh                 # grep the unpiped output for ERROR
-```
-
-Then screenshot the page at 1440px and 390px, in both themes, next to the
-Studio's version. Report what you ran and the result.
-
-## Copying a kit page's content word for word
-
-A long page's copy is safest generated, not retyped: copy the kit's `web/content/<page>.ts` (and the shared files it
-draws from, such as `conversion.ts` or `platform.ts`) to a temporary folder, import them with Node (24+ strips the
-types, but not under `node_modules`), write the exports as JSON, and turn that into the page's section files in
-`content/<name>/`, converting the kit's PascalCase icon names to Lucide's kebab case and its full
-`https://qdrant.tech/...` links to relative paths (step 3). Say in the
-`_index.md` comment which kit files it came from. `content/cloud/` was made this way.
-
-**Ask before changing content that is already in the repository.** The pages' Markdown is the site's content once
-it exists: people edit it, and it can differ from the kit on purpose. So:
-
-- **A new page, or a new section on a page:** convert the kit's content to section files without asking.
-- **An existing section file or `_index.md`:** never overwrite it with the kit's content, not even when the kit's copy
-  has changed or a generator would rewrite it. Show the user what would change (the fields and their old and new
-  text) and ask first. Update only what they agree to. When the user has already said that the kit's copy should be
-  applied (to that page, or to the pages being worked on), skip the question and apply it, then list what changed.
+The shared checks in `../marketing-26-component/references/studio-kit.md`,
+on the page and next to the Studio's version of it. For a moved page, also
+check that its old URL, title, and forms still work.

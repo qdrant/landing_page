@@ -66,8 +66,25 @@ A reminder, not a substitute for `web/guidelines.ts`:
   text.
 - Icons are Lucide only, on a tinted tile, never amaranth.
 - Calls to action are buttons, never links.
-- No PNG, JPG, or photos: graphics are SVG, HTML, or canvas (blog thumbnails
-  and author avatars are the exceptions).
+- Graphics are SVG, HTML, or canvas. Raster images only for the exceptions in
+  `marketing-26-assets` (people's photos, blog thumbnails).
 - Never invent copy, numbers, dates, names, or links.
 - Patterns and effects only when the design lead approved them. Anything the
   kit marks "exploring" or "proposal" is not part of the design yet.
+
+## Checking your work
+
+Every marketing-26 skill ends with these checks. Report what you ran and what
+you saw.
+
+1. Build in `qdrant-landing/` with `hugo` and read the output unpiped: grep it
+   for `ERROR`, because `--quiet` hides failures behind exit code 0. Hugo
+   0.160.1 and Dart Sass on `PATH` (`AGENTS.md`).
+2. Look at what changed in both themes at 1440px and 390px, next to the
+   Studio's version of the same page or section. For a section, use the catalog
+   (`HUGO_PARAMS_CATALOG=true hugo serve`, `/marketing-26/catalog/`).
+3. Open the page's Markdown output (`<url>/index.md`): headings, copy, and
+   links, no HTML.
+4. Use the keyboard on anything interactive, and check that nothing scrolls
+   sideways at 320px.
+

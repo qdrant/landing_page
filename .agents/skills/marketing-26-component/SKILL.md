@@ -1,12 +1,13 @@
 ---
 name: marketing-26-component
-description: How to add or change a section or component partial for the 2026 qdrant.tech marketing design (marketing-26) by recreating it from Qdrant Studio in plain Hugo, CSS, and minimal JS - its contract, CSS, optional behavior, accessibility (reproducing what Base UI gives the Studio's components, with native HTML and custom elements), Markdown variant, catalog entry, and visual check against the Studio. Also use when making a marketing-26 component keyboard or screen reader accessible, or when the user mentions ARIA, keyboard navigation, focus, or WCAG for the new design. Use when a page needs a section or UI element the marketing-26 catalog does not have, when editing a partial under layouts/partials/marketing-26/, when recreating a Studio section or design system component (hero, feature grid, button, card, tabs), when deciding whether something needs JS or React, or when the user mentions a new component, section, block, or brand kit element for the new marketing pages.
+description: How to add or change a section or component partial for the 2026 qdrant.tech marketing design (marketing-26) by recreating it from Qdrant Studio in plain Hugo, CSS, and minimal JS - its contract, CSS, optional behavior, accessibility (reproducing what Base UI gives the Studio's components, with native HTML and custom elements), Markdown variant, catalog entry, and visual check against the Studio. Also use when making a marketing-26 component keyboard or screen reader accessible, or when the user mentions ARIA, keyboard navigation, focus, or WCAG for the new design. Use when a page needs a section or UI element the marketing-26 catalog does not have, when editing a partial under layouts/partials/marketing-26/, when recreating a Studio section or design system component (hero, feature grid, button, card, tabs), when deciding whether something needs JS or React, when the kit lacks something a page needs or has a bug to work around (a temporary stand-in), or when the user mentions a new component, section, block, or brand kit element for the new marketing pages.
 metadata:
-  version: "0.2-draft"
+  version: "0.3-draft"
   related:
     - marketing-26-page
     - marketing-26-css
     - marketing-26-assets
+    - marketing-26-kit-update
 ---
 
 # Adding a section or component to marketing-26
@@ -60,7 +61,7 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `components/hubspot-form.html` | A HubSpot form in the design system's look |
 | `components/customer-logo.html` | A customer logo from the kit, mono by default, `balance` to size by area, `version: color` for its color file (nothing when it has none) |
 | `components/copy-snippet.html` | One line to copy: a command (`language` colors it) or a prompt for `agents`; its button is the copy button |
-| `components/copy-button.html` | The website's copy button (the kit's CopyButton): every piece of code a visitor might run or paste has one. Copies `text`, else the visible `<pre>` in the nearest `[data-copy-root]`; a check in teal (`--web-success`) for two seconds, a hidden-textarea fallback where the Clipboard API fails, an x in the error color when the copy fails, announced politely (`js/copy-button.js`). Never inside a `partialCached` partial. `js/copy-snippet.js` is no longer used |
+| `components/copy-button.html` | The website's copy button (the kit's CopyButton): every piece of code a visitor might run or paste has one. Copies `text`, else the visible `<pre>` in the nearest `[data-copy-root]`; a check in teal (`--web-success`) for two seconds, a hidden-textarea fallback where the Clipboard API fails, an x in the error color when the copy fails, announced politely (`js/copy-button.js`). Never inside a `partialCached` partial |
 | `components/code-panel.html` | Code in a window frame, colored by the kit's tokenizer (`<qd-code>`), with the copy button |
 | `lib/code-lines.html` | Code as one span per line for a `<pre class="web-code">` (the kit's Code `block` mode): long lines wrap instead of scrolling, the wrapped part hanging two characters in. Every code plate uses it |
 | `components/brand-logo.html`, `lib/brand-logos.html` | A partner's, an integration's, or an investor's logo by its id in the kit's `web/content/brand-logos.ts` (`partners/aws`, `integrations/n8n`, `investors/avp`), in the text color, at an even optical size (`area`, `max`). Renders nothing for an unknown id, so the caller shows the name; `lib/brand-logos.html` (partialCached) lists the ids |
@@ -87,56 +88,55 @@ Check before you build. Under `layouts/partials/marketing-26/`:
 | `visuals/console-app.html` | Cloud Console screens in the browser window (`<qd-console-app>`, `js/console-app.js`): `create-cluster` (settings and summary, with the kit's form rules) and `metrics` (charts drawn at build time, hover and keyboard readout). A hand port of the kit's `product/console`, data in `data/marketing-26/console.yaml`; links to other screens are inert. The older static `console-*.html` visuals still serve the Resilience preview |
 | `visuals/vector-planet.html` | The Home hero's planet (the kit's `VectorPlanet`, drawn by `js/diagrams.js`), sized to reach past its column from lg |
 | `patterns/pixel-drift.html` | The kit's Pixel drift (an exploration), filling a parent the caller positions; `open` for the version without its own fade (the bento's tall tile) |
-| `sections/navbar.html`, `lib/navbar-panel.html`, `sections/footer.html` | Rendered by the baseof; data in `data/marketing-26/site.yaml`. The footer (`full`, `minimal`; no signature): the badges under a mono "Compliance" label and the newsletter (its heading over the field, no paragraph, no card) split by a hairline at the center. The navbar takes `featured` (a release card in the first panel), `openMenu` (a menu open from the start, for previews), and `id` (an id prefix for a second navbar on a page); one bar (the kit dropped the minimal one), sticky below lg, with the phone menu a full-screen modal `<dialog>`; the catalog shows its variants as blocks |
+| `sections/navbar.html`, `lib/navbar-panel.html`, `sections/footer.html` | Rendered by the baseof; data in `data/marketing-26/site.yaml`. The footer (`full`, `minimal`; no signature): the badges under a mono "Compliance" label and the newsletter (its heading over the field, no paragraph, no card) split by a hairline at the center. The navbar takes `featured` (a release card in the first panel), `openMenu` (a menu open from the start, for previews), and `id` (an id prefix for a second navbar on a page); one bar, sticky below lg, with the phone menu a full-screen modal `<dialog>`; the catalog shows its variants as blocks |
 | `sections/hero.html` | `centered`, `split`, `wide` (title 60% beside text and actions 40% from xl, then the media across the container); pills, note, trust, visual; `media: code` (a code panel filling the slot, the kit's Split with code) |
 | `sections/feature-grid.html` | `cards`, `cells`, `index` (heading held on the left, rows on the right); markers (numbers 40px in the text color in cards and cells; `marker: none`); `items: []` for a heading-only band; no header for a bare grid; wide cards with a side or centered visual; title links, several links; a `cover` across a card's top (a demo's diagram or a drawing) |
 | `sections/feature-rows.html` | Alternating rows with framed visuals and an optional card pattern; titles in `heading-row` (one step under the H2), no numbers; a row's `title` is optional and its `text` splits into paragraphs on blank lines (About's story beside `visuals/photo.html`); a row's link is a secondary button |
 | `sections/anchor-nav.html` | Sticky in-page tabs with scroll-spy (`js/anchor-nav.js`) |
 | `sections/comparison-table.html`, `lib/comparison-cell.html` | `plans`, `versus`, `matrix`; a cell is a check, a dash, `{ text, link }`, or words |
-| `sections/with-without.html` | When to use a product and when not to: two plates of checks (teal) and x marks (the error color, red), a note and an action under them. One layout: the kit discarded `diff` |
+| `sections/with-without.html` | When to use a product and when not to: two plates of checks (teal) and x marks (the error color, red), a note and an action under them. One layout |
 | `sections/signup-form.html` | `application` (benefits on hairlines, each icon's tile where the waitlist has its number), `waitlist` (numbered reasons on hairlines, each number centered on its title's first line), or, with no benefits, the heading beside the form, sticky from lg; the form (or the HubSpot plate) in a tray, 96px from the content beside it from lg |
 | `components/site-form.html` | The site's forms on a plate in a tray (the kit's `SiteForm`, `.site-form-tray`): the design system's Input, Textarea, NativeSelect, and Checkbox drawn natively; `radio` (tab pills in a tray, none chosen at first) and `choices` (checkboxes; a required group is checked on submit by `js/site-form.js`, so pass `page`). Not wired, as the kit's (`method="dialog"` submits nowhere, required fields still checked); a page connects it to the site's HubSpot form through its section's `hubspot` |
 | `sections/case-studies.html` | `cards` (a customer logo instead of the name with `logo`; the figure and its label one 24px heading), `featured` (the media 9:8 from lg from a `visual`; without one the media column is left out, since the kit's placeholder never ships; the story's `logo` a customer logo id, 30px; logo and summary at the top, figures and link at the bottom; no quote). Figures and logos in the text color |
-| `sections/faq.html` | `split` (default), `categories` (the heading and a menu of the categories, sticky from lg, following the scroll through `js/contents.js`; every category's questions under an h3), on `<details>` (`lib/faq-questions.html`). `narrow` was removed |
+| `sections/faq.html` | `split` (default), `categories` (the heading and a menu of the categories, sticky from lg, following the scroll through `js/contents.js`; every category's questions under an h3), on `<details>` (`lib/faq-questions.html`) |
 | `sections/cta.html` | `centered`, `panel`, `band`, `command` (the title at a prompt in a terminal window with a blinking caret); two actions go through `lib/action-group.html` |
 | `sections/logo-cloud.html` | `row`, `grid` (columns from the logo count, the last cell spans), `wall` (six across, own colors on hover), `marquee`; `label`, `intro` (an h2 in the h6 style), `action` above the logos; a customer `logo` or a partner's or integration's `brand` |
 | `sections/stats.html` | `cells`, `cards` (a card's `value` is optional); figures in the text color |
 | `sections/bento.html`, `lib/bento-cards.html` | `checklist` (the checklist tile beside captioned visual tiles); `cards`: 4 to 6 cards arranged by count on six columns, media on the large ones, a bare 20px icon beside each title; a card's `tag`, `link`, and own `visual`; the header optional for cards (`label` names the section instead), `media: false` for no placeholder |
-| `sections/testimonials.html` | `single` (a square opening quote mark in indigo), `wall`, `metric` (quote beside its result in a hairline grid); the large quote H6 then H5 from lg, one weight under the headings. The kit dropped `lead` |
-| `sections/feature-tabs.html` | `vertical`, `top` (`js/tabs.js`); the kit dropped `window` (2026-11-30) |
+| `sections/testimonials.html` | `single` (a square opening quote mark in indigo), `wall`, `metric` (quote beside its result in a hairline grid); the large quote H6 then H5 from lg, one weight under the headings |
+| `sections/feature-tabs.html` | `vertical`, `top` (`js/tabs.js`) |
 | `sections/article.html` | A blog post (the kit's Article): header, hero, the page's own content as Prose, sticky "On this page" (`js/contents.js`), share links, the author's bio; from lg the 600px text column and the contents centered together, 96px apart; bullets in the text color |
 | `layouts/marketing-26/_markup/render-codeblock.html`, `lib/code-language.html` | Code fences on marketing-26 pages: a plate with the language's name in its title bar; the kit's tokenizer for its languages, Hugo's highlighter mapped to the same roles for the rest. Consecutive fences become one plate with a tab per language (`<qd-code-group>`, `js/code-group.js`): the old design's language switcher, synced across the page and remembered under `preferred-lang`, the documentation's key |
 | `layouts/marketing-26/_shortcodes/code-snippet.html` | The `code-snippet` shortcode on marketing-26 pages: the documentation's snippet files, order, and deployment types, rendered through the code fence hook so they join into one tabbed plate; deployment type pills (`<qd-code-snippet>`). The Markdown output keeps `layouts/shortcodes/code-snippet.markdown.md` |
 | `layouts/marketing-26/_shortcodes/quote.html` | The `quote` shortcode on marketing-26 pages, as the kit's Prose quote |
-| `sections/steps.html` | `row`, `list` (heading sticks from lg; the steps start level with the title). Each step's number on an icon tile in tone order (`icon-tile` `number`, 01 indigo, 02 teal, 03 blue), 8px clear of the line (`web-tile-clear`); a `label` only when given. `cells` and `pipeline` were removed |
+| `sections/steps.html` | `row`, `list` (heading sticks from lg; the steps start level with the title). Each step's number on an icon tile in tone order (`icon-tile` `number`, 01 indigo, 02 teal, 03 blue), 8px clear of the line (`web-tile-clear`); a `label` only when given |
 | `sections/group.html` | Sections kept in one element, so a sticky one (the anchor nav) sticks only while the group is on screen; its Markdown renders its children |
 | `components/code-tabs.html`, `visuals/code-tabs.html` | The same code in several forms, tab pills in the code panel's bar (the kit's `CodeTabs`) |
 | `sections/blog-grid.html` | The site's own posts from a content section, selected as the live blog selects them: `featured` (the posts beside the lead one between hairlines), `grid` (paginated; columns 24px apart, rows 48px) |
-| `sections/announcement-bar.html` | One line before the navbar: `release` (mono tag in an outline badge) or `plain`; the whole bar is the link, on the raised surface. Rendered only as a section for now; the baseof has no hook for it yet |
+| `sections/announcement-bar.html` | One line before the navbar: `release` (mono tag in an outline badge) or `plain`; the whole bar is the link, on the raised surface. A page sets it with `announcement` in its front matter, and the shell renders it before the navbar |
 | `sections/page-header.html` | The opener of an index or inner page: `simple` (up to two actions) or `search` (centered, the site's search field); compact, with rails |
 | `sections/not-found.html` | The 404 page: big mono code, the message as H1, a help line with links, two large buttons |
 | `sections/code-showcase.html`, `lib/code-showcase-language.html` | `split` (the response beside the code from lg), `aside` (heading at the start); language tabs on a plate with the file name in the bar (`js/tabs.js`), code colored by `<qd-code>` |
-| `sections/install-command.html` | `terminal` (centered heading over a terminal window, with what runs once it's up), `inline` (heading and arrow links beside one plate per command); each command copyable, line breaks kept (`js/copy-snippet.js`) |
+| `sections/install-command.html` | `terminal` (centered heading over a terminal window, with what runs once it's up), `inline` (heading and arrow links beside one plate per command); each command copyable with the copy button, line breaks kept |
 | `sections/sdk-grid.html`, `lib/sdk-grid-*.html` | `grid` (a hairline `web-grid`, the cells sharing their rows by subgrid), `tabs` (one tab per language on a plate); each name after its language's `marks`, brandmarks on 32px bordered tiles (`lib/sdk-grid-name.html`, `lib/brand-mark.html`, which reads the pinned kit's `diagrams/kit/brand-data.ts` at build time) |
 | `sections/benchmark-chart.html`, `lib/benchmark-chart-switch.html` | `bars`: dataset tabs, metric and precision switches (radios, `js/benchmark-chart.js`), every combination drawn at build time as a ranked list, Qdrant in amaranth (`--web-chart-qdrant`), the rest `--web-chart-other`; `header` optional, `switchLabels`, `stopLabels` (named stops, as the filtered search benchmark's runs), facts, units, and threads only when given, `notes` as prose under the chart (`lib/prose.html`); a table per dataset in Markdown |
 | `sections/architecture-diagram.html`, `lib/architecture-diagram-*.html` | `hybrid`: control and data planes as plates, parts as plain tiles (no nodes on their edges), numbered links whose tags are tinted by number (`web-tone-tag`: 01 indigo, 02 teal, 03 blue, 04 purple), a legend; HTML, stacking below lg |
 | `sections/security-compliance.html`, `lib/security-compliance-trust.html` | `grid` (controls in a hairline grid, then the Trust Center line), `split` (a checklist beside the Trust Center); badges through mono-image |
-| `sections/pricing-tiers.html`, `lib/pricing-tiers-features.html` | `grid` (tiers in a hairline grid, the highlighted one marked, group tab pills, `js/tabs.js`), `enterprise` (wide cards with labeled lists); the calculator line. A tier's head, button, and list are subgrid rows, so buttons and lists line up. The kit dropped `rows` |
+| `sections/pricing-tiers.html`, `lib/pricing-tiers-features.html` | `grid` (tiers in a hairline grid, the highlighted one marked, group tab pills, `js/tabs.js`), `enterprise` (wide cards with labeled lists); the calculator line. A tier's head, button, and list are subgrid rows, so buttons and lists line up |
 | `sections/pricing-calculator.html`, `lib/pricing-calculator-estimate.html` | `aside`, `stacked` (both in one tray, 4px apart): the RAM and disk estimate (the kit's formula, ported line for line); the server renders the default estimate, `<qd-pricing-calculator>` (`js/pricing-calculator.js`) updates it and announces it politely |
 | `sections/promo-banner.html` | `split` (text and a button beside a cover in a tray; the kit's placeholder outside production only, a production build fails without a visual), `slim` (the kicker's icon on a 40px tile, the title with its line under it in small text, the primary button, in a plate); split's media 7 to 4 from lg |
-| `sections/newsletter.html` | One email field and a Subscribe button in the band, its one layout (a hairline grid reaching the rails, the line at the reading measure, the form centered in its cell from lg); not wired, or the site's HubSpot form with `hubspot`. The `card` layout and `layout` prop were removed |
+| `sections/newsletter.html` | One email field and a Subscribe button in the band, its one layout (a hairline grid reaching the rails, the line at the reading measure, the form centered in its cell from lg); not wired, or the site's HubSpot form with `hubspot` |
 | `sections/contact.html` | The contact page: the H1 intro and option plates with icon tiles, 96px from the site form from lg (`components/site-form.html`), or the site's HubSpot form with `hubspot`; `titleAs: h2` where the form closes another page (Partners, Services, Integrations); `pattern: [space]` behind it (Subscribe) |
 | `sections/resource-cards.html`, `lib/resource-cards-*.html` | Articles, courses, guides, videos as whole-card links, each kind with its own icon and tone: `grid`, `list` |
 | `sections/filterable-index.html` | A directory: sticky checkbox facets, search, live count, grid or list toggle (`<qd-filterable-index>`, `js/filterable-index.js`); everything shows without JS. A customer card shows its `logo` (customer logo id) at an even optical size in a 32px row, in color on light and the text color on dark; an item with an `image` is a demo card (screenshot, title link stretched over the card, `text`, `tag`, `github`). Search matches title, line, and tag |
 | `sections/integrations-directory.html` | Category tab pills with counts (one scrolling line on phones), a search, and cards always grouped under their category's heading and count (no tag on the cards), each with its `logo` from the brand logos (`<qd-integrations-directory>`, `js/integrations-directory.js`); everything shows without JS |
-| `sections/events-list.html`, `lib/events-list-event.html`, `lib/events-list-events.html` | Upcoming and past events in rows reaching the rails, the date on an indigo icon tile, a `video` or `map-pin` icon by the place, a cube on the group kicker (the `cards` layout and `layout` prop were removed). `from: events` reads a section's pages as events (front matter `start`, `end`, `type`, `title`, `description`, `place`, `link`), split into upcoming and past by the build date; `/events/` uses it |
+| `sections/events-list.html`, `lib/events-list-event.html`, `lib/events-list-events.html` | Upcoming and past events in rows reaching the rails, the date on an indigo icon tile, a `video` or `map-pin` icon by the place, a cube on the group kicker. `from: events` reads a section's pages as events (front matter `start`, `end`, `type`, `title`, `description`, `place`, `link`), split into upcoming and past by the build date; `/events/` uses it |
 | `sections/legal.html` | `policy`: laid out like a blog post: the H1 centered with no line under it, the kit's blocks (or the page's content) as Prose at 18px in a 600px column, the sticky Contents beside it from lg, the two centered 96px apart (`js/contents.js`; reuses `.prose` and `.contents` from `article.css`) |
 | `sections/changelog.html` | `feed`, its one layout (the site's changelog in a centered 48rem column, nodes colored by product, version titles in mono beside a bare product tag: `entries` of several `products` by month, with a product and a year filter, `js/product-filter.js`; `/changelog/`, entries in `content/changelog/feed.md`) |
 | `sections/roadmap.html` | What the teams build now and next: a product filter with counts, then `stages` in order (no header; plans after the first stage on dashed plates), each a grid of plans (product, area, title, line, link); `products` with tones, `emptyText` (`js/product-filter.js`; without JS every plan shows). `/roadmap/`, plans in `content/roadmap/plans.md` |
 | `sections/team-grid.html`, `lib/team-grid-photo.html` | `grid` (cards with a square photo slot; a `photo` round at 78%, centered), `compact` (hairline grid, round 48px photo); initials, or a GitHub picture for logins in the kit's `authors.ts` |
 | `sections/profile-grid.html` | `grid`: community profiles on plates, a badge for distinguished profiles, 3 or 4 columns (photo slot styles from `team-grid.css`); `photo`, `location`, `linkedin`, bio optional |
-| `sections/partner-directory.html`, `lib/partner-directory-partner.html` | One layout: a row per category, its partners in hairline cells reaching the right rail (`web-grid-end`, `web-cells-end`); a partner's `logo` from the brand logos in place of its name in a 40px row (the name alone without one, beside the logo with `mark: true`). `grid` and `layout` were removed |
-| `sections/about-story.html` | Unused: the kit removed it (About is built from hero, feature rows with `visuals/photo.html`, and feature grid). Kept for now, out of the catalog |
+| `sections/partner-directory.html`, `lib/partner-directory-partner.html` | One layout: a row per category, its partners in hairline cells reaching the right rail (`web-grid-end`, `web-cells-end`); a partner's `logo` from the brand logos in place of its name in a 40px row (the name alone without one, beside the logo with `mark: true`) |
 | `visuals/photo.html`, `visuals/logo-file.html`, `visuals/color-swatch.html`, `visuals/type-specimen.html` | About and Brand Resources: a raster photo at its own proportions, 34rem at most; a kit logo file on a 2:1 panel (`dark`, `light`, `pattern`), published unfingerprinted at `/brand-kit/brand-assets/logo/<file>` so download links match; a palette swatch; a Mona Sans specimen |
 | `lib/prose.html`, `markdown/_prose.md` | Running text from content blocks (`h2`, `h3`, `p`, `list`, `note`, `quote`), the kit's Prose; the benchmark chart's `notes` |
 | `sections/values.html` | `numbered` (hairline cells, a node and a mono number), `icons` (plates with icon tiles) |
@@ -207,8 +207,8 @@ Every partial starts with a comment an agent can rely on:
   named by purpose (`.cursor/rules/css-naming-by-purpose.mdc`). Variants and
   states as data or ARIA attributes: `data-layout="split"`,
   `data-surface="raised"`, `aria-selected="true"`.
-- Icons through `marketing-26/icon.html`, images through
-  `marketing-26/image.html`.
+- Icons through `marketing-26/icon.html`. Raster images only where
+  `marketing-26-assets` allows them, through the section's own slot.
 - The `visual` slot (product screens, diagrams) takes an image or a named
   partial from `layouts/partials/marketing-26/visuals/`. Its frame hugs it.
 - Never invent copy. Placeholder copy exists only in the catalog.
@@ -244,7 +244,7 @@ scrolling, calculators):
 
 Some kit code is plain logic inside a thin React wrapper. It is imported from
 the pinned kit as it is, so a kit bump brings its changes, instead of being
-ported:
+ported. What to check in them on a bump is in `marketing-26-kit-update`:
 
 - `js/diagrams.js` imports the canvas diagrams
   (`web/visuals/diagrams/*.tsx`) and the vector planet, reads each one's scene
@@ -277,16 +277,17 @@ read. It also sets `JSX: automatic`, since `js.Build` ignores the kit's
 tsconfig. Use this for logic only. Never render kit components this way, and
 never import a kit file that brings in CSS or a long list of other modules.
 
-**React** is allowed only for the complicated interactive pieces, such as
-charts, calculators, and filterable lists, and only with the user's approval.
+**React** (a policy: no page uses it yet) is allowed only for the complicated
+interactive pieces, such as charts, calculators, and filterable lists, and only
+with the user's approval. Everything interactive today is a light-DOM custom
+element.
 It renders inside an island: the section partial outputs the static frame and
 a fallback (a table or image), and a module mounts the React part into it when
 it scrolls into view. Cards, grids, and everything around the island stay Hugo
 partials. Pages without such an island ship no React.
 
-Inside an island, build from the kit's own shadcn components (pulled from
-its shadcn registry, if the design team publishes one) rather than recreating
-them, so the island gets the kit's exact look and Base UI's accessibility.
+Inside an island, build from the kit's own shadcn components rather than
+recreating them, so the island gets the kit's exact look and Base UI's accessibility.
 Tailwind is compiled for the island's sources only, into a stylesheet that
 loads with the island, with Tailwind's reset (preflight) turned off so it does
 not touch the rest of the page. The island uses the same `--qd-*` tokens as
@@ -372,7 +373,25 @@ writing the template.
    name, role, and state are announced, and that state changes are announced.
 4. Check it at 320px wide and at 200% zoom.
 
+## Temporary stand-ins
+
+Sometimes a page needs something the kit doesn't have yet, or the kit has a
+bug we can't wait for. Then:
+
+1. Build the smallest stand-in from what exists: kit material (`web-plate`,
+   tokens) and our components, never a new look. Put it where it's used, not
+   in a new shared component.
+2. Start its comment with `KIT-PENDING:`, then say what the kit lacks or gets
+   wrong, the date, and what replaces it:
+   `KIT-PENDING: the kit has no author card yet (2026-12-15); use the kit's when it adds one.`
+   `marketing-26-kit-update` finds these with `grep -rn "KIT-PENDING"` and
+   replaces them when the kit catches up.
+3. Tell the user, so the design team can add it to the kit or fix the bug
+   there. Never patch a kit file.
+
 ## Done means
+
+The shared checks in `references/studio-kit.md`, and:
 
 1. The catalog shows every variant, matching the Studio in both themes at
    1440px and 390px.
