@@ -27,8 +27,6 @@ KH_VECTORSTORE = {
 
 - Restart Kotaemon for the changes to take effect.
 
-The reference for all the Qdrant client options can be found [here](https://python-client.qdrant.tech/qdrant_client.qdrant_client)
-
 ## Further reading
 
 - [Kotaemon Documentation](https://cinnamon.github.io/kotaemon/)
