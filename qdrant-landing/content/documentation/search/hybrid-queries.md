@@ -110,7 +110,7 @@ To weight prefetches differently, pass `weights` in a `dbsf` query, one non-nega
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-dbsf-weights/" >}}
 
-Without `weights`, or with all weights set to `1.0`, this is the same as `"fusion": "dbsf"`. A weight of `0` removes a prefetch's influence, though its points can still be returned with score 0. A weight count that doesn't match the prefetch count, or a negative or non-finite weight, returns a 400 error. In a distributed cluster, every node must run 1.21.0 or later.
+Without `weights`, or with all weights set to `1.0`, this is the same as `"fusion": "dbsf"`. A weight of `0` removes a prefetch's influence, though its points can still be returned with score 0. It returns an error when a weight count doesn't match the prefetch count, or there's negative or non-finite weight.
 
 ### Choosing a Fusion Method
 
