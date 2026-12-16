@@ -1,22 +1,31 @@
 {{- /*
   filterable-index: a directory's body: groups of checkbox filters on the left (sticky from lg; below lg they open in
   a sheet from the bottom, from a Filters button beside the count, the kit's 1.8), then a search field, the result
-  count, a grid or list toggle, and every card on one page (no pagination). Kit: web/sections/filterable-index.tsx, spec at
+  count, an optional sort, a grid or list toggle, and every card on one page (no pagination). Each group starts
+  folded to one row, its name and a chevron, and shows how many of its options are on (the kit's 1.9, design lead,
+  2026-12-16, as on the live page; every group was open until then). Kit: web/sections/filterable-index.tsx, spec at
   https://qdrant-brand-studio.netlify.app/web/docs/filterable-index.
 
   The server renders every card. <qd-filterable-index> (js/filterable-index.js) adds the behavior: options in one group
   widen the results (any of them), groups narrow them (all groups), the search matches name, title, line, and tag, and the count,
   announced through a polite live region, follows both. Each option shows how many entries have it, over all entries.
   The clear button shows once a filter is on and clears the filters and the search; an empty result offers it too. The
-  view toggle is two buttons with aria-pressed. Below lg the Filters button (with how many are on, "Filters (2)") opens
+  view toggle is two buttons with aria-pressed. With `sorts`, the results can be ordered (the kit's 1.9): by name, or
+  by a filter group's option order (sizes run small to large), then the name, entries without the facet last; the
+  first sort is the default. From lg a small menu in the toolbar, by the count, names the sort in use ("Sort by:
+  Company name (A-Z)") and closes on a choice; below lg the sort leads the sheet, folded like a group, with the sort in
+  use beside its name. Below lg the Filters button (with how many are on, "Filters (2)") opens
   the design system's Sheet from the bottom, a modal <dialog>: the same groups, moved into it while it's open, stacked
   and scrolling, with Clear and "Show N results" (which closes it) pinned under them. Without JS every card shows and
-  the controls stay hidden, since they would do nothing. The filters, the search (q), and the sort are kept in the
-  page's URL, so a filtered view can be shared and comes back on reload and on back and forward.
+  the controls stay hidden, since they would do nothing. The filters, the search (q), and a sort other than the default
+  are kept in the page's URL, so a filtered view can be shared and comes back on reload and on back and forward; a
+  group's `alias` and the old page's sort values (?company_size=1-50&sort=name-asc) still work.
 
-  Two kinds of card (the kit's 2.0, 2026-12-05). A customer's card: its logo (a customer logo id) at an even optical
-  size in a 32px row, in its colors on light and in the text color (white) on dark, its name where it has no logo; its
-  title one weight under the headings; its tag in the footer. A demo's card, for an item with an `image`: the screenshot
+  Two kinds of card (the kit's 2.0, 2026-12-05). A customer's card: its logo (a customer logo id) at the results'
+  optical size, its ink counted (about 2,600px² with its ink at half weight, 16 to 32px tall, with the kit's hand trims;
+  the kit's CARD_LOGO, 1.9), in its colors on light and in the text color (white) on dark, its name where it has no
+  logo; its title set like a paragraph (16px, regular, in the paragraph's color, indigo on hover, the kit's 1.9), so the
+  logo leads; its tag in the footer. A demo's card, for an item with an `image`: the screenshot
   on top, its title as the link stretched over the card, its line, then its tag and a GitHub link in the footer; in the
   list the screenshot sits beside the text from md.
 
@@ -32,9 +41,6 @@
     page               Page    required
     groups             slice   required, maps of { id, label, options (slice of strings), alias? (the group's name in
                                the old page's links, like "company_size" for "size", so shared links keep working) }
-    sort               bool    optional: a Sort select over the filters (by name, or by a group in its options'
-                               order). KIT-PENDING: the kit's directory has no sort (2026-12-16), and the old customers
-                               page had one that shared links name (?sort=name-asc); use the kit's when it adds one.
     items              slice   required, maps of { name, title, href, facets (map of group id to a slice of options),
                                logo? (customer logo id), meta?, tag? (in the card's footer; the first `industry`
                                facet otherwise), image? (a demo's screenshot, a URL), text? (its line), github? (its
@@ -49,6 +55,9 @@
     countLabel         slice   optional, what the count counts, [one, many], like ["story", "stories"]: a count names
                                its items (the kit's 1.6, design lead, 2026-12-09); ["result", "results"] by default
     emptyText          string  optional, when nothing matches ("No results" by default, the kit's placeholder)
+    sorts              slice   optional, ways to order the results, maps of { id, label, by ("name" or a group's id),
+                               order? ("asc" by default, or "desc") }; the first is the default
+    sortLabel          string  optional, what the sort is called ("Sort by" by default, the kit's)
     label              string  optional, the section's name (the page header's title above it); without it the
                                filter title names the section
     id                 string  optional, the section's id
@@ -69,6 +78,9 @@
 {{- if or (not (reflect.IsSlice $countLabel)) (ne (len $countLabel) 2) }}{{ errorf "marketing-26/filterable-index: countLabel is not [one, many] (page %s)" .page.File.Path }}{{ end -}}
 {{- $placeholder := .searchPlaceholder | default "Search" -}}
 {{- $clear := .clearLabel | default "Clear" -}}
+{{- $sorts := .sorts | default slice -}}
+{{- $sortLabel := .sortLabel | default "Sort by" -}}
+{{- range $sorts }}{{ if not (and .id .label .by) }}{{ errorf "marketing-26/filterable-index: a sort needs id, label, and by (page %s)" $.page.RelPermalink }}{{ end }}{{ end -}}
 
 {{- $anyHero := false }}{{ range $items }}{{ if .hero }}{{ $anyHero = true }}{{ end }}{{ end -}}
 <section class="filterable-index section" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }}
@@ -79,32 +91,22 @@
     {{- partial "marketing-26/components/section-header.html" (dict "id" (printf "%s-title" $base) "kicker" .kicker "title" .title "description" .description) }}
   </div>
   {{- end }}
-  <qd-filterable-index class="filterable-index__inner">
+  <qd-filterable-index class="filterable-index__inner"{{ with $sorts }} data-sorts="{{ jsonify . }}"{{ end }}>
     <aside class="filterable-index__filters" aria-labelledby="{{ $base }}-filters">
       <div class="filterable-index__filters-head">
         <h2 class="kicker" id="{{ $base }}-filters">{{ .filterTitle | default "Filters" }}</h2>
         {{ partial "marketing-26/components/button.html" (dict "label" $clear "variant" "ghost" "size" "xs" "attrs" (dict "data-clear" "" "hidden" "")) }}
       </div>
       <div class="filterable-index__groups">
-        {{- if .sort }}
-        <div class="filterable-index__group">
-          <label class="text-small filterable-index__legend" for="{{ $base }}-sort">Sort</label>
-          <span class="site-form__select">
-            <select class="site-form__control" id="{{ $base }}-sort" data-sort>
-              <option value="">Default</option>
-              <option value="name-asc">Name (A-Z)</option>
-              <option value="name-desc">Name (Z-A)</option>
-              {{- range .groups }}
-              <option value="{{ .id }}-asc">{{ .label }}</option>
-              {{- end }}
-            </select>
-            {{ partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 14 "class" "site-form__chevron") }}
-          </span>
-        </div>
-        {{- end }}
         {{- range $g := .groups }}
-        <fieldset class="filterable-index__group"{{ with $g.alias }} data-alias="{{ . }}"{{ end }}>
-          <legend class="text-small filterable-index__legend">{{ $g.label }}</legend>
+        <details class="filterable-index__group">
+          <summary class="text-small filterable-index__group-head">
+            <span class="filterable-index__group-label">{{ $g.label }}</span>
+            <span class="filterable-index__group-on" data-group-on hidden></span>
+            {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 16) }}
+          </summary>
+          <fieldset class="filterable-index__fieldset"{{ with $g.alias }} data-alias="{{ . }}"{{ end }}>
+          <legend class="visually-hidden">{{ $g.label }}</legend>
           <ul class="filterable-index__options">
             {{- range $o := $g.options }}
               {{- $count := 0 }}
@@ -121,7 +123,8 @@
             </li>
             {{- end }}
           </ul>
-        </fieldset>
+          </fieldset>
+        </details>
         {{- end }}
       </div>
     </aside>
@@ -140,6 +143,21 @@
           {{ partial "marketing-26/components/button.html" (dict "label" $filterTitle "variant" "secondary" "size" "sm" "class" "filterable-index__sheet-open"
               "attrs" (dict "aria-haspopup" "dialog" "aria-controls" (printf "%s-sheet" $base) "data-sheet-open" "" "data-title" $filterTitle)) }}
           <p class="text-small filterable-index__summary-count" aria-live="polite"><span class="filterable-index__count" data-count>{{ len $items }}</span> <span data-count-label data-one="{{ index $countLabel 0 }}" data-many="{{ index $countLabel 1 }}">{{ index $countLabel (cond (eq (len $items) 1) 0 1) }}</span></p>
+          {{- with $sorts }}
+          {{- $first := index . 0 }}
+          {{- /* From lg: the design system's DropdownMenu with radio items, as a native popover (js/filterable-index.js). */}}
+          <button class="button filterable-index__sort-open" data-variant="secondary" data-size="sm" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="{{ $base }}-sort-menu" data-sort-open>
+            <span class="filterable-index__sort-name">{{ $sortLabel }}:</span><span data-sort-current>{{ $first.label }}</span>
+            {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 14) -}}
+          </button>
+          <div class="filterable-index__sort-menu" id="{{ $base }}-sort-menu" popover role="menu" aria-label="{{ $sortLabel }}" data-theme="dark" data-sort-menu>
+            {{- range $i, $s := . }}
+            <button class="filterable-index__sort-item" type="button" role="menuitemradio" aria-checked="{{ cond (eq $i 0) "true" "false" }}" tabindex="-1" data-sort="{{ $s.id }}">
+              <span>{{ $s.label }}</span>{{ partial "marketing-26/icon.html" (dict "name" "check" "size" 14) }}
+            </button>
+            {{- end }}
+          </div>
+          {{- end }}
           {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "tab-row") }}
           <div class="tab-list web-tray filterable-index__views" role="group" aria-label="View">
             <button class="tab filterable-index__view" type="button" aria-pressed="true" aria-label="Grid" data-view="grid">
@@ -156,7 +174,7 @@
           {{- $tag := .tag }}
           {{- if not $tag }}{{ with index (.facets | default dict) "industry" }}{{ $tag = index . 0 }}{{ end }}{{ end }}
           {{- $ext := partial "marketing-26/lib/external-link.html" .href }}
-        <li class="filterable-index__item" data-name="{{ lower .name }}" data-search="{{ lower (printf "%s %s %s %s" .name .title (.text | default "") (.tag | default "")) }}" data-facets="{{ jsonify (.facets | default dict) }}">
+        <li class="filterable-index__item" data-name="{{ .name }}" data-search="{{ lower (printf "%s %s %s %s" .name .title (.text | default "") (.tag | default "")) }}" data-facets="{{ jsonify (.facets | default dict) }}">
           {{- if or .detail .hero }}
           <a class="filterable-index__card filterable-index__benchmark web-plate" href="{{ .href }}"{{ $ext.attrs }}{{ if .detail }} data-detail="{{ $base }}-detail-{{ $i }}"{{ end }}>
             {{- with .hero }}<span class="filterable-index__hero" data-grid-only>{{ partial "marketing-26/lib/hero-graph.html" (dict "hero" . "page" $.page) }}</span>{{ end }}
@@ -193,7 +211,8 @@
             <span class="filterable-index__name">
               {{- $mono := "" }}{{ $color := "" }}
               {{- with .logo }}
-                {{- $args := dict "id" . "name" $item.name "balance" true "area" 1000 "min" 14 "max" 32 }}
+                {{- /* The kit's CARD_LOGO, shared with the results (lib/stats-card.html): optical, its ink counted. */}}
+                {{- $args := dict "id" . "name" $item.name "optical" (dict "area" 2600 "max" 32) }}
                 {{- $color = partial "marketing-26/components/customer-logo.html" (merge $args (dict "version" "color" "class" "filterable-index__logo filterable-index__logo--light")) }}
                 {{- /* The mono logo in the text color: on dark only when there is a color file for light. */}}
                 {{- $mono = partial "marketing-26/components/customer-logo.html" (merge $args (dict "class" (cond (ne $color "") "filterable-index__logo filterable-index__logo--dark" "filterable-index__logo"))) }}
@@ -272,7 +291,33 @@
         <h2 class="filterable-index__sheet-title" id="{{ $base }}-sheet-title">{{ .filterTitle | default "Filters" }}</h2>
         {{ partial "marketing-26/components/button.html" (dict "icon" "x" "label" "Close" "variant" "ghost" "size" "icon-sm" "class" "filterable-index__sheet-close" "attrs" (dict "data-sheet-close" "")) }}
       </div>
-      <div class="filterable-index__sheet-body" data-sheet-body></div>
+      <div class="filterable-index__sheet-body" data-sheet-body>
+        {{- with $sorts }}
+        {{- $first := index . 0 }}
+        {{- /* Below lg the sort leads the sheet, folded like a group, with the sort in use beside its name; the groups
+               follow it while the sheet is open. */}}
+        <details class="filterable-index__group" data-sort-group>
+          <summary class="text-small filterable-index__group-head">
+            <span class="filterable-index__group-label">{{ $sortLabel }}</span>
+            <span class="filterable-index__group-value" data-sort-current>{{ $first.label }}</span>
+            {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 16) }}
+          </summary>
+          <fieldset class="filterable-index__fieldset">
+          <legend class="visually-hidden">{{ $sortLabel }}</legend>
+          <ul class="filterable-index__options">
+            {{- range $i, $s := . }}
+            <li>
+              <label class="text-small filterable-index__option"{{ if eq $i 0 }} data-checked{{ end }}>
+                <span class="filterable-index__radio"><input type="radio" name="{{ $base }}-sort" value="{{ $s.id }}"{{ if eq $i 0 }} checked{{ end }}></span>
+                <span class="filterable-index__option-label">{{ $s.label }}</span>
+              </label>
+            </li>
+            {{- end }}
+          </ul>
+          </fieldset>
+        </details>
+        {{- end }}
+      </div>
       <div class="filterable-index__sheet-foot">
         {{ partial "marketing-26/components/button.html" (dict "label" $clear "variant" "ghost" "size" "sm" "attrs" (dict "data-clear" "" "data-clear-sheet" "")) }}
         {{ partial "marketing-26/components/button.html" (dict "label" (printf "Show %d %s" (len $items) (index $countLabel (cond (eq (len $items) 1) 0 1))) "size" "sm" "decided" true "attrs" (dict "data-sheet-close" "" "data-sheet-count" "")) }}

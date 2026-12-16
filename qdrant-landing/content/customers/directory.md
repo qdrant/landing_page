@@ -7,11 +7,19 @@ section: filterable-index
 weight: 40
 label: "Explore What Leading Teams Build with Qdrant"
 filterTitle: "Filter and Sort"
-# The old page's sort, and its names for three groups (alias), so links shared from it keep working.
-sort: true
 searchPlaceholder: "Search Customer Stories"
 clearLabel: "Clear Filters"
 countLabel: [story, stories]
+# The live page's sort, its labels word for word (the kit's customers.ts, 1.9); the first is the default. Its ids are
+# the old page's sort values, and three groups keep their old names (alias), so links shared from it keep working.
+sortLabel: "Sort by"
+sorts:
+  - { id: name-asc, label: "Company name (A-Z)", by: name }
+  - { id: name-desc, label: "Company name (Z-A)", by: name, order: desc }
+  - { id: industry-asc, label: "Industry (A-Z)", by: industry }
+  - { id: product-asc, label: "Product (A-Z)", by: product }
+  - { id: size-asc, label: "Size (A-Z)", by: size }
+  - { id: geography-asc, label: "Geography (A-Z)", by: geography }
 groups:
   - {"id":"industry","label":"Industry","options":["Customer support","Developer tools","E-commerce","Financial services","GovTech","Healthcare","Hospitality","Legal tech","Media and entertainment","Security","Technology","Telecommunications"]}
   - {"id":"product","label":"Product","options":["Hybrid","Qdrant Cloud","Qdrant Enterprise","Self-managed"]}

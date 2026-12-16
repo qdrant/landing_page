@@ -13,8 +13,10 @@
                      `area`, `min`, and `max` change those, as the filterable index's 1,000px² between 14 and 32px)
     optical  map     optional { area, max }: size it optically (the kit, design lead, 2026-12-15): every logo about the
                      same area, and a logo with more ink than most (a solid wordmark) a little less, so none looks
-                     louder at the same height. The height is sqrt(area / (ratio x sqrt(ink / 0.35))), ink from
-                     lib/customer-logo-ink.html, between 16px and max
+                     louder at the same height. The height is sqrt(area / (ratio x sqrt(ink / 0.35))) x scale, ink from
+                     lib/customer-logo-ink.html and the logo's hand trim from lib/customer-logo-scale.html (1 without
+                     one), between 16px and max: the trim applies before the limits, so a logo past the slot still
+                     comes down (the kit's 1.9)
     class    string  optional, extra classes
     version  string  optional: "mono" (default) or "color", the logo's own colors from <id>.svg as an image, at the
                      same size, for light backgrounds (the kit's version "color"); renders nothing when the logo has
@@ -34,7 +36,8 @@
   {{- if $.optical }}
     {{- $ink := index (partialCached "marketing-26/lib/customer-logo-ink.html" .) $.id | default 0.35 -}}
     {{- $density := math.Sqrt (div $ink 0.35) -}}
-    {{- $px := math.Round (math.Sqrt (div (float $.optical.area) (mul (div $w $h) $density))) -}}
+    {{- $scale := index (partialCached "marketing-26/lib/customer-logo-scale.html" "customer-logos") $.id | default 1.0 -}}
+    {{- $px := math.Round (mul (math.Sqrt (div (float $.optical.area) (mul (div $w $h) $density))) $scale) -}}
     {{- $height = printf "%dpx" (int (math.Min $.optical.max (math.Max 16 $px))) -}}
   {{- else if $.balance }}
     {{- $px := math.Round (math.Sqrt (div (float ($.area | default 2000)) (div $w $h))) -}}

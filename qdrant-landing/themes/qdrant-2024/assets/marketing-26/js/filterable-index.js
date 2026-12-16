@@ -5,12 +5,18 @@
  * Without this script every card shows and the controls stay hidden. With it (data-enhanced):
  *   - options in one group widen the results (any of them), groups narrow them (all groups), and the search matches
  *     name and title; the count follows, in a polite live region;
- *   - the Sort select, where the section has one, orders the cards by name or by a group, in its options' order;
- *   - the filters, the search (q), and the sort live in the URL (replaceState, so the back button leaves the page):
+ *   - the filters, the search (q), and a sort other than the default live in the URL (replaceState, so the back
+ *     button leaves the page):
  *     a link to a filtered view opens it, and reload, back, and forward bring it back. A group's old name
  *     (data-alias) and comma lists still work, for links shared from the old page (?company_size=1-50&sort=name-asc);
  *   - the clear buttons (one shown once a filter is on, one in the empty state) clear the filters and the search;
  *   - the view buttons switch the cards between grid and list, with aria-pressed;
+ *   - each folded group (a <details>) shows how many of its options are on beside its name;
+ *   - with sorts (data-sorts, the kit's 1.9), the cards are put in the chosen order: by name, or by a filter group's
+ *     option order, then the name, entries without the facet last; the first sort applies on load. From lg the
+ *     toolbar's menu (a native popover with menuitemradio buttons, the design system's DropdownMenu) picks it, with the
+ *     arrow keys, Home and End, and closes on a choice; below lg the sheet's radio buttons do. Both name the sort in
+ *     use;
  *   - below lg the Filters button opens the filters in a sheet from the bottom (a modal <dialog>, the kit's 1.8): the
  *     groups move into it while it's open and back when it closes, so there is one set of checkboxes; the button
  *     says how many are on, the sheet's Clear is disabled while nothing is, and its "Show N results" closes it. The
@@ -34,13 +40,11 @@ class QdFilterableIndex extends HTMLElement {
     this.empty = this.querySelector('[data-empty]');
     this.clearButtons = [...this.querySelectorAll('[data-clear]')];
     this.viewButtons = [...this.querySelectorAll('button[data-view]')];
-    this.sort = this.querySelector('select[data-sort]');
     // A group's old name to its id.
     this.alias = Object.fromEntries([...this.querySelectorAll('fieldset[data-alias]')].map((set) => [set.dataset.alias, set.querySelector('input').name]));
 
     this.boxes.forEach((box) => box.addEventListener('change', () => this.update()));
     this.input.addEventListener('input', () => this.update());
-    this.sort?.addEventListener('change', () => this.update());
     window.addEventListener('popstate', () => {
       this.read();
       this.update();
@@ -52,7 +56,6 @@ class QdFilterableIndex extends HTMLElement {
           box.checked = false;
         });
         this.input.value = '';
-        if (this.sort) this.sort.value = '';
         this.update();
         // The clicked button may hide or disable itself; keep focus in the directory (in the sheet, on its first
         // option).
@@ -67,6 +70,7 @@ class QdFilterableIndex extends HTMLElement {
     );
     this.setupDetails();
     this.setupSheet();
+    this.setupSort();
     this.setAttribute('data-enhanced', '');
     this.read();
     this.update();
@@ -81,10 +85,11 @@ class QdFilterableIndex extends HTMLElement {
       box.checked = (chosen[box.name] ?? []).includes(box.value);
     });
     this.input.value = params.get('q') ?? '';
-    if (!this.sort) return;
+    if (this.sorts.length === 0) return;
+    // The sort's id, a group's old name taken: ?sort=company_size-asc is size-asc. Unknown or none, the default.
     const [field, dir] = (params.get('sort') ?? '').split(/-(?=(?:asc|desc)$)/);
-    const value = `${this.alias[field] ?? field}-${dir}`;
-    this.sort.value = [...this.sort.options].some((option) => option.value === value) ? value : '';
+    const id = `${this.alias[field] ?? field}-${dir}`;
+    this.sortBy(this.sorts.some((s) => s.id === id) ? id : this.sorts[0].id, false);
   }
 
   // The URL from the controls; other parameters stay.
@@ -96,19 +101,8 @@ class QdFilterableIndex extends HTMLElement {
       if (box.checked) url.searchParams.append(box.name, box.value);
     });
     if (this.input.value.trim()) url.searchParams.set('q', this.input.value.trim());
-    if (this.sort?.value) url.searchParams.set('sort', this.sort.value);
+    if (this.current && this.current !== this.sorts[0]?.id) url.searchParams.set('sort', this.current);
     if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
-  }
-
-  // The cards in the chosen order: by name, or by a group, in the order of its options; ties keep the page's order.
-  order() {
-    const [field, dir] = this.sort.value.split('-');
-    const rank = Object.fromEntries(this.boxes.filter((box) => box.name === field).map((box, i) => [box.value, i]));
-    const key = ({ el, facets }) => (field === 'name' ? el.dataset.name : (rank[facets[field]?.[0]] ?? Infinity));
-    const sorted = field
-      ? [...this.items].sort((a, b) => (dir === 'desc' ? -1 : 1) * (field === 'name' ? key(a).localeCompare(key(b)) : key(a) - key(b) || 0))
-      : this.items;
-    sorted.forEach(({ el }) => this.list.append(el));
   }
 
   setupDetails() {
@@ -162,6 +156,91 @@ class QdFilterableIndex extends HTMLElement {
     });
   }
 
+  setupSort() {
+    this.sorts = JSON.parse(this.dataset.sorts || '[]');
+    if (this.sorts.length === 0) return;
+    // Each group's options in their order, from the checkboxes.
+    this.optionOrder = {};
+    this.boxes.forEach((box) => (this.optionOrder[box.name] ??= []).push(box.value));
+    this.sortRadios = [...this.querySelectorAll('input[type="radio"]')];
+    this.sortRadios.forEach((radio) => radio.addEventListener('change', () => radio.checked && this.sortBy(radio.value)));
+
+    const open = this.querySelector('[data-sort-open]');
+    const menu = this.querySelector('[data-sort-menu]');
+    if (open && menu) {
+      this.sortItems = [...menu.querySelectorAll('[data-sort]')];
+      const place = () => {
+        const box = open.getBoundingClientRect();
+        menu.style.insetBlockStart = `${box.bottom + 4}px`;
+        menu.style.insetInlineStart = `${Math.max(8, box.right - menu.offsetWidth)}px`;
+      };
+      open.addEventListener('click', () => menu.togglePopover());
+      menu.addEventListener('toggle', (event) => {
+        const shown = event.newState === 'open';
+        open.setAttribute('aria-expanded', String(shown));
+        if (shown) {
+          place();
+          (this.sortItems.find((item) => item.getAttribute('aria-checked') === 'true') ?? this.sortItems[0]).focus({ preventScroll: true });
+        } else if (menu.contains(document.activeElement) || document.activeElement === document.body) {
+          open.focus();
+        }
+      });
+      // It stays under its button while the page scrolls or the window resizes, as the kit's menu does.
+      const follow = () => menu.matches(':popover-open') && place();
+      addEventListener('resize', follow);
+      addEventListener('scroll', follow, { passive: true });
+      this.sortItems.forEach((item) =>
+        item.addEventListener('click', () => {
+          this.sortBy(item.dataset.sort);
+          menu.hidePopover();
+        })
+      );
+      menu.addEventListener('keydown', (event) => {
+        const at = this.sortItems.indexOf(document.activeElement);
+        const last = this.sortItems.length - 1;
+        const to = { ArrowDown: at < last ? at + 1 : 0, ArrowUp: at > 0 ? at - 1 : last, Home: 0, End: last }[event.key];
+        if (to !== undefined) {
+          event.preventDefault();
+          this.sortItems[to].focus({ preventScroll: true });
+        }
+        if (event.key === 'Tab') menu.hidePopover();
+      });
+    }
+  }
+
+  // Puts the cards in the order of sort `id`, has both controls name it, and, unless `write` is false (when the URL
+  // set it), keeps it in the URL.
+  sortBy(id, write = true) {
+    const sort = this.sorts.find((s) => s.id === id);
+    if (!sort) return;
+    this.current = id;
+    const sign = sort.order === 'desc' ? -1 : 1;
+    const byName = (a, b) => a.el.dataset.name.localeCompare(b.el.dataset.name, 'en', { sensitivity: 'base' });
+    const order = this.optionOrder[sort.by] ?? [];
+    const rank = (item) => {
+      const i = order.indexOf(item.facets[sort.by]?.[0] ?? '');
+      return i < 0 ? Infinity : i;
+    };
+    const sorted = [...this.items].sort((a, b) => {
+      if (sort.by === 'name') return sign * byName(a, b);
+      const ra = rank(a);
+      const rb = rank(b);
+      if (ra !== rb) return ra === Infinity ? 1 : rb === Infinity ? -1 : sign * (ra - rb);
+      return byName(a, b);
+    });
+    this.list.append(...sorted.map((item) => item.el));
+    // Both controls name the sort in use.
+    this.querySelectorAll('[data-sort-current]').forEach((el) => {
+      el.textContent = sort.label;
+    });
+    this.sortItems?.forEach((item) => item.setAttribute('aria-checked', String(item.dataset.sort === id)));
+    this.sortRadios.forEach((radio) => {
+      radio.checked = radio.value === id;
+      radio.closest('label')?.toggleAttribute('data-checked', radio.checked);
+    });
+    if (write) this.write();
+  }
+
   // The summaries of the cards the filters show, in their order.
   browsable() {
     return [...this.querySelectorAll('a[data-detail]')]
@@ -200,6 +279,15 @@ class QdFilterableIndex extends HTMLElement {
       box.closest('label')?.toggleAttribute('data-checked', box.checked);
     });
     const groups = Object.entries(selected);
+    // Each folded group says how many of its options are on.
+    this.querySelectorAll('.filterable-index__groups details').forEach((group) => {
+      const on = group.querySelectorAll('input[type="checkbox"]:checked').length;
+      const badge = group.querySelector('[data-group-on]');
+      if (!badge) return;
+      badge.hidden = on === 0;
+      badge.textContent = String(on);
+      badge.setAttribute('aria-label', `${on} on`);
+    });
 
     let shown = 0;
     this.items.forEach(({ el, search, facets }) => {
@@ -210,7 +298,6 @@ class QdFilterableIndex extends HTMLElement {
       if (on) shown += 1;
     });
 
-    if (this.sort) this.order();
     this.write();
     this.count.textContent = String(shown);
     // The count names what it counts, one or many (the kit's 1.6): "1 story", "12 stories".
@@ -218,7 +305,7 @@ class QdFilterableIndex extends HTMLElement {
     this.list.hidden = shown === 0;
     this.empty.hidden = shown > 0;
     // The sidebar's clear button shows once a filter is on, as the kit's.
-    this.clearButtons[0].hidden = groups.length === 0 && !this.sort?.value;
+    this.clearButtons[0].hidden = groups.length === 0;
     // The sheet: the button says how many filters are on, Clear waits for something to clear, and the closing button
     // says how many results it shows.
     const active = this.boxes.filter((box) => box.checked).length;

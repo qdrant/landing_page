@@ -42,26 +42,70 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
   gap: var(--qd-spacing-16);
   min-block-size: var(--qd-spacing-24);
 }
-/* The groups in a column, a hairline over each, in the column beside the results or in the sheet. */
+/* The groups in a column, a hairline over each and one under the last, in the column beside the results or in the
+   sheet. Each folds to one row (the kit's 1.9, its Collapsible): its name, how many of its options are on, and a
+   chevron that turns over when it opens. The sort leads the sheet in the same fold, with the sort in use beside its
+   name. */
 .filterable-index__groups {
   display: flex;
   flex-direction: column;
+  border-block-end: 1px solid var(--web-line);
 }
 .filterable-index__group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--qd-spacing-12);
-  margin: 0;
-  padding: 20px 0;
-  border: 0;
   border-block-start: 1px solid var(--web-line);
 }
-.filterable-index__legend {
-  float: inline-start; /* so the fieldset's flex gap applies under it */
-  inline-size: 100%;
-  padding: 0;
+.filterable-index__group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  padding-block: var(--qd-spacing-16);
   color: var(--foreground);
   font-weight: var(--qd-font-weight-medium);
+  list-style: none;
+  cursor: pointer;
+  outline: none;
+  transition: color 150ms;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+  &:hover,
+  &:focus-visible {
+    color: var(--web-link);
+  }
+  & > .icon {
+    flex-shrink: 0;
+    color: var(--muted-foreground);
+    transition: rotate 200ms;
+  }
+  [open] > & > .icon {
+    rotate: 180deg;
+  }
+}
+.filterable-index__group-label {
+  flex: 1;
+}
+/* How many of a group's options are on: a small mono count on a pill. */
+.filterable-index__group-on {
+  padding-inline: 6px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  font-variant-numeric: tabular-nums;
+  line-height: 1rem; /* the kit's text-xs sets it */
+}
+/* The sort in use, beside the sort's name in the sheet. */
+.filterable-index__group-value {
+  color: var(--muted-foreground);
+  font-weight: var(--qd-font-weight-regular);
+}
+.filterable-index__fieldset {
+  margin: 0;
+  padding: 0 0 20px;
+  border: 0;
+  min-inline-size: 0;
 }
 .filterable-index__options {
   display: flex;
@@ -82,6 +126,36 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
 }
 .filterable-index__option-label {
   flex: 1;
+}
+/* The design system's RadioGroupItem, drawn around the real input: a 16px ring in the input border, filled with the
+   check color and a dot in the primary foreground when chosen. */
+.filterable-index__radio {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--qd-ui-radio-size, 1rem);
+  block-size: var(--qd-ui-radio-size, 1rem);
+
+  & input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    border: 1px solid var(--input);
+    border-radius: 50%;
+    background: var(--qd-ui-input-bg);
+    appearance: none;
+    cursor: pointer;
+
+    &:checked {
+      border-color: var(--qd-ui-check-color);
+      background: radial-gradient(circle, var(--primary-foreground) 0 3.5px, var(--qd-ui-check-color) 4px);
+    }
+    &:focus-visible {
+      outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+      outline-offset: var(--qd-ui-focus-offset);
+    }
+  }
 }
 .filterable-index__option-count {
   font-family: var(--qd-font-family-mono);
@@ -207,6 +281,77 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
 .filterable-index__summary-count {
   @media (width < 1024px) {
     margin-inline-start: auto;
+  }
+}
+
+/* The sort from lg, by the count: a small secondary button that names the sort in use, and the design system's
+   DropdownMenu under it, its end on the button's (a native popover; js/filterable-index.js places it). Below lg the
+   sort is in the sheet. */
+.filterable-index__sort-open {
+  display: none;
+
+  @media (width >= 1024px) {
+    display: inline-flex;
+  }
+  & .icon {
+    color: var(--muted-foreground);
+  }
+}
+.filterable-index__sort-name {
+  color: var(--muted-foreground);
+}
+.filterable-index__sort-menu {
+  position: fixed;
+  inset: auto;
+  min-inline-size: 12rem;
+  margin: 0;
+  padding: var(--qd-ui-menu-padding);
+  border: 0;
+  border-radius: var(--qd-ui-menu-radius);
+  background: var(--qd-ui-menu-bg);
+  box-shadow:
+    var(--qd-ui-menu-shadow),
+    inset var(--qd-ui-menu-highlight),
+    0 0 0 1px var(--qd-ui-menu-border-color);
+  backdrop-filter: blur(var(--qd-ui-menu-blur)) saturate(1.5);
+  color: var(--popover-foreground);
+  font-family: var(--qd-font-family-sans);
+
+  &:popover-open {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.filterable-index__sort-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--qd-ui-menu-item-height);
+  padding-block: var(--qd-spacing-4);
+  padding-inline: var(--qd-ui-menu-item-padding-x) var(--qd-spacing-32);
+  border: 0;
+  border-radius: var(--qd-ui-menu-item-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+  text-align: start;
+  white-space: nowrap;
+  cursor: default;
+  outline: none;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+  & .icon {
+    position: absolute;
+    inset-inline-end: var(--qd-spacing-8);
+    visibility: hidden;
+  }
+  &[aria-checked="true"] .icon {
+    visibility: visible;
   }
 }
 
@@ -372,6 +517,17 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
     font-size: var(--qd-font-size-16);
   }
 }
+/* A customer story's title set like a paragraph, so the logo above it leads (the kit's 1.9, design lead, 2026-12-16;
+   18px in the text color until then): 16px at the paragraph's line height and in its color, indigo on hover, in the
+   grid and the list. A demo's title keeps the heading's size. */
+a.filterable-index__card > .filterable-index__title {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-16);
+  line-height: var(--qd-line-height-150);
+}
+a.filterable-index__card:hover > .filterable-index__title {
+  color: var(--web-link);
+}
 .filterable-index__meta {
   display: flex;
   flex-wrap: wrap;
@@ -403,9 +559,10 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
 
 /* A customer's logo at an even optical size in the 32px row (components/customer-logo.html balance): in its colors on
    light, in the text color on dark, where most color files lose their dark parts (design lead, 2026-12-05). */
+/* As wide as the card allows: the optical size keeps a wide wordmark short (the kit's 1.9; 9rem at most until then). */
 .filterable-index__logo {
-  --customer-logo-max-width: 9rem;
-  max-inline-size: 9rem;
+  --customer-logo-max-width: 100%;
+  max-inline-size: 100%;
   inline-size: auto;
 }
 :root:not([data-theme="light"]) .filterable-index__logo--light,

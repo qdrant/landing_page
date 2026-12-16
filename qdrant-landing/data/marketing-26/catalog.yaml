@@ -1847,6 +1847,14 @@ sections:
         clearLabel: "Clear Filters"
         countLabel: ["story", "stories"]
         emptyText: "No results"
+        sortLabel: "Sort by"  # the kit's 1.9 (web/content/customers.ts, customerDirectory.sorts)
+        sorts:
+          - { id: "name-asc", label: "Company name (A-Z)", by: "name" }
+          - { id: "name-desc", label: "Company name (Z-A)", by: "name", order: "desc" }
+          - { id: "industry-asc", label: "Industry (A-Z)", by: "industry" }
+          - { id: "product-asc", label: "Product (A-Z)", by: "product" }
+          - { id: "size-asc", label: "Size (A-Z)", by: "size" }
+          - { id: "geography-asc", label: "Geography (A-Z)", by: "geography" }
         items:
           - name: "Alhena AI"
             title: "How Alhena AI unified its AI stack and improved ecommerce conversions with Qdrant"
