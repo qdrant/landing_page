@@ -110,11 +110,12 @@ export function mountCanvasScene(canvas, scene, { eager = false } = {}) {
  * KIT-PENDING, keep on kit updates: the pacer. The kit's runtime (runLoop, imported unmodified) calls a scene on every
  * animation frame while it's on screen in a visible tab. Every scene here, canvas or shader, draws through a pacer
  * that adds what the runtime doesn't have (the owner asked for these, 2026-12-16):
- *   - the visitor is away: no drawing, and no CSS animation (data-away), while the window has lost focus and the
- *     page has had no input for a second (they work in another app), or after two minutes with no input at all. A
- *     scene slows to a stop over EASE rather than freezing, keeps its last frame, and gets back up to speed the same
- *     way with the first input; a pulse in mid-run finishes it first. Input: pointer moves and presses, the wheel,
- *     scrolling, keys, touches.
+ *   - the visitor is away: no drawing, and no CSS animation (data-away), while the page is hidden (another tab, a
+ *     minimized or covered window) or after two minutes with no input. A window that's visible but not focused (an
+ *     app beside it, DevTools) is not away: someone may be reading it, so only the two minutes count there (the
+ *     owner, 2026-12-16; it was a second before). A scene slows to a stop over EASE rather than freezing, keeps its
+ *     last frame, and gets back up to speed the same way with the first input; a pulse in mid-run finishes it first.
+ *     Input: pointer moves and presses, the wheel, scrolling, keys, touches, and coming back to the tab or window.
  *   - frames run late: a scene drops to 30 frames a second while the page's frames come slower than 45 a second, or
  *     while the scene's own drawing takes more than 8ms of a frame, for a second; it goes back to every frame after
  *     5 seconds at 55 or more with its drawing under 4ms. Fast machines keep the full look.
@@ -126,28 +127,20 @@ export function mountCanvasScene(canvas, scene, { eager = false } = {}) {
  * an empty canvas. Remove a part only when the kit's runtime does the same, or the look it protects changes.
  */
 const IDLE_MS = 120_000;
-const AWAY_MS = 1_000;
 let lastInput = performance.now();
-let focused = document.hasFocus();
 const input = () => {
   lastInput = performance.now();
 };
-for (const type of ['pointermove', 'pointerdown', 'wheel', 'scroll', 'keydown', 'touchstart']) {
+for (const type of ['pointermove', 'pointerdown', 'wheel', 'scroll', 'keydown', 'touchstart', 'focus']) {
   addEventListener(type, input, { capture: true, passive: true });
 }
-addEventListener('focus', () => {
-  focused = true;
-  input();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') input();
 });
-addEventListener('blur', () => {
-  focused = false;
-});
-const away = () => {
-  const quiet = performance.now() - lastInput;
-  return quiet > IDLE_MS || (!focused && quiet > AWAY_MS);
-};
+const hidden = () => document.visibilityState === 'hidden';
+const away = () => hidden() || performance.now() - lastInput > IDLE_MS;
 // The page's CSS animations (the kit's marquees, beams and pulses) pause with the scenes: scene.css pauses every
-// animation under data-away on <html>, checked once a second.
+// animation under data-away on <html>, checked once a second and whenever the page is hidden or shown.
 //
 // Except a pulse in mid-run: the kit's pulses run for a moment, then rest for most of their cycle (the compliance
 // tile's for 2s of 8, the footer status's for 1s of 6), and one stopped halfway looks broken. So a running pulse is
@@ -174,9 +167,10 @@ const finishing = new Map(); // a pulse marked data-finishing, and the timer tha
 let wasAway = false;
 // Once a page: this file is bundled into more than one script (page-space.js, diagrams.js), each with its own copy.
 const WATCHING = Symbol.for('qdrant.scene.away');
-if (!globalThis[WATCHING]) globalThis[WATCHING] = setInterval(() => {
+function check() {
   const now = away();
-  if (now && !wasAway) {
+  // A hidden page shows nothing, so its pulses stop where they are.
+  if (now && !wasAway && !hidden()) {
     for (const pulse of document.querySelectorAll(PULSES)) {
       // subtree: the footer status's pulse runs on its ::after.
       const wait = Math.max(0, ...pulse.getAnimations({ subtree: true }).map(untilRest));
@@ -199,7 +193,11 @@ if (!globalThis[WATCHING]) globalThis[WATCHING] = setInterval(() => {
   }
   wasAway = now;
   document.documentElement.toggleAttribute('data-away', now);
-}, 1000);
+}
+if (!globalThis[WATCHING]) {
+  globalThis[WATCHING] = setInterval(check, 1000);
+  document.addEventListener('visibilitychange', check);
+}
 
 const GAP = 0.25;
 const EASE = 0.6; // seconds a scene takes to slow to a stop when the visitor goes away, and to get back up to speed
