@@ -7,8 +7,8 @@ description: "We applied the Jev generalized classifier to reranking, query unde
 date: 2026-10-08T00:00:00Z
 author: Andrei Cristea & Chadha Sridi
 featured: true
-preview_image: /blog/jevjitsu/preview_image.jpg
-social_preview_image: /blog/jevjitsu/preview_image.jpg
+preview_image: /blog/jevjitsu/hero.jpg
+social_preview_image: /blog/jevjitsu/preview/social_preview.jpg
 tags:
   - jev
   - classification
