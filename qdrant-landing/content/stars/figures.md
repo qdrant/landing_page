@@ -3,7 +3,7 @@ section: stats
 weight: 20
 layout: cells
 items:
-- value: "23"
+- value: "24"
   label: Active Stars
 - value: "10"
   label: Countries
