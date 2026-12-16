@@ -33,16 +33,13 @@ const LABELS = ['Irrelevant', 'Partial', 'Exact'];
 const MAX_DISTANCE_M = 15000;
 const DISTANCE_SCALE_M = 5000;
 const SHOWN = 8;
-const RETURNS_MAX = 0.5;
-const GEO_MAX = 5;
+// The same ranges and steps as the weight sliders of the idea maps.
+const RETURNS_MAX = 0.3;
+const GEO_MAX = 0.5;
 const PRESETS = [
   ['Similarity only', 0, 0],
   ['Tutorial weights', 0.08, 0.15],
-  ['Proximity stress test', 0.08, 5],
 ];
-// Slider position t in [0, 1] maps to weight max * t^2, so small weights stay easy to pick.
-const toWeight = (t, max) => max * t * t;
-const toSlider = (w, max) => Math.sqrt(w / max);
 
 function html(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -124,10 +121,10 @@ export async function mount(node) {
 
   const bar = html('div', { class: 'ecs-bar' });
   const mkSlider = (label, key, max, ariaLabel) => {
-    const input = html('input', { type: 'range', min: '0', max: '1', step: '0.005', 'aria-label': ariaLabel });
+    const input = html('input', { type: 'range', min: '0', max: String(max), step: '0.01', 'aria-label': ariaLabel });
     const value = html('span', { class: 'ecs-val' });
     input.addEventListener('input', () => {
-      state[key] = toWeight(Number(input.value), max);
+      state[key] = Number(input.value);
       render();
     });
     const group = html('div', { class: 'ecs-slider' }, html('span', { class: 'ecs-label', text: label }), html('div', { class: 'ecs-slider-row' }, input, value));
@@ -149,6 +146,24 @@ export async function mount(node) {
   });
   presetGroup.append(presetChips);
   bar.append(presetGroup, returnsCtl.group, geoCtl.group);
+
+  const formula = html('div', { class: 'ecs-formula' });
+  const formulaRule = html('div', { class: 'ecs-formula-rule' });
+  formulaRule.append(
+    html('span', { class: 'ecs-f-k', text: 'score' }),
+    document.createTextNode(' = '),
+    html('span', { class: 'ecs-f-s0', text: 'similarity' }),
+    document.createTextNode(' + '),
+    html('span', { class: 'ecs-f-s1', text: 'returns weight × free returns' }),
+    document.createTextNode(' + '),
+    html('span', { class: 'ecs-f-s2', text: 'proximity weight × decay' })
+  );
+  const formulaLive = html('div', { class: 'ecs-formula-live' });
+  formula.append(
+    formulaRule,
+    html('div', { class: 'ecs-formula-note', text: 'free returns is 1 or 0, and decay = 0.5 ^ ((distance / 5 km) ^ 2), which is 1 at the shopper and 0.5 at 5 km.' }),
+    formulaLive
+  );
 
   const body = html('div', { class: 'ecs-body' });
   const left = html('div', { class: 'ecs-pane' });
@@ -209,7 +224,7 @@ export async function mount(node) {
   right.append(metrics);
   body.append(left, right);
   const status = html('div', { class: 'ecs-sr', role: 'status', 'aria-live': 'polite' });
-  lab.append(bar, body, status);
+  lab.append(bar, formula, body, status);
 
   /* ---- render --------------------------------------------------------------- */
   const fmt = (v, p = 4) => v.toFixed(p);
@@ -250,6 +265,13 @@ export async function mount(node) {
       tip.textContent = `Result ${i + 1}: ${(s.p.d / 1000).toFixed(1)} km`;
     });
 
+    const lead = top[0];
+    formulaLive.replaceChildren(
+      html('span', { class: 'ecs-f-lead', text: 'Result 1:' }),
+      document.createTextNode(` ${fmt(lead.p.sim)} + ${state.returns.toFixed(2)} × ${lead.p.ret} + ${state.geo.toFixed(2)} × ${lead.p.decay.toFixed(4)} = `),
+      html('strong', { text: fmt(lead.score) })
+    );
+
     const top5 = scored.slice(0, 5);
     const ndcg = idealDcg ? dcg(top5.map((s) => s.p.label)) / idealDcg : 0;
     const exact = top5.filter((s) => s.p.label === 2).length;
@@ -262,8 +284,8 @@ export async function mount(node) {
       metric(`${fresh} of 5`, 'top 5 products not in the similarity-only top 5')
     );
 
-    returnsCtl.input.value = String(toSlider(state.returns, RETURNS_MAX));
-    geoCtl.input.value = String(toSlider(state.geo, GEO_MAX));
+    returnsCtl.input.value = String(state.returns);
+    geoCtl.input.value = String(state.geo);
     returnsCtl.value.textContent = state.returns.toFixed(2);
     geoCtl.value.textContent = state.geo.toFixed(2);
     presetButtons.forEach((b, k) => b.setAttribute('aria-pressed', String(Math.abs(PRESETS[k][1] - state.returns) < 0.005 && Math.abs(PRESETS[k][2] - state.geo) < 0.005)));
