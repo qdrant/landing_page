@@ -3,6 +3,8 @@
        marketing type). Params: the Page. */ -}}
 {{- /* The page's space on every page: the stars, the cursor frame, and the sections' dust patterns (js/page-space.js). */ -}}
 {{- partial "marketing/require-js.html" (dict "page" . "name" "page-space") -}}
+{{- /* The endless CSS animations (marquees, beams, pulses) pause while they're off screen (js/pause-offscreen.js). */ -}}
+{{- partial "marketing/require-js.html" (dict "page" . "name" "pause-offscreen") -}}
 {{- /* The cookie consent banner's look and the footer's Cookie Consent button (js/cookie-consent.js). */ -}}
 {{- partial "marketing/require-js.html" (dict "page" . "name" "cookie-consent") -}}
 {{- if .Params.journeyTracking }}{{ partial "marketing/require-js.html" (dict "page" . "name" "cjp-tracking") }}{{ end -}}
