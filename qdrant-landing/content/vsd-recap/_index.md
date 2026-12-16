@@ -1,4 +1,6 @@
 ---
+# Retired at the website relaunch: static/_redirects sends this URL elsewhere, so it stays out of sitemap.xml and llms.txt.
+sitemapExclude: true
 title: Vector Space Day SF 2026 Recap
 type: marketing/vsd-recap
 description: Watch session recordings, meet the speakers, and relive Vector Space Day 2026 in San Francisco.

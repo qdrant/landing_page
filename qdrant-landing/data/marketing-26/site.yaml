@@ -10,13 +10,14 @@ navbar:
     - label: Products
       groups:
         - title: Deploy
-          # Two columns: the cloud offers (Managed, Hybrid, Private), then the open-source engine, Edge and Serverless;
-          # plain links like every group (the kit, design lead, 2026-12-15).
+          # One column, the open-source engine first, then the cloud offers, Edge, and Serverless; the updates are
+          # the second column. Not the kit's order or its two columns (the site's own, 2026-12-16): keep on kit updates.
+          columns: 1
           items:
+            - { label: Qdrant Vector Search Engine, href: /qdrant-vector-database/, icon: database }
             - { label: Qdrant Managed Cloud, href: /cloud/, icon: cloud }
             - { label: Qdrant Hybrid Cloud, href: /hybrid-cloud/, icon: layers }
             - { label: Qdrant Private Cloud, href: /private-cloud/, icon: shield-check }
-            - { label: Qdrant Vector Search Engine, href: /qdrant-vector-database/, icon: database }
             - { label: Qdrant Edge, href: /edge/, tag: Beta, icon: cpu }
             - { label: Qdrant Serverless, href: /serverless/, tag: Waitlist, icon: zap }
         - title: Updates
@@ -24,24 +25,6 @@ navbar:
           items:
             - { label: Changelog, href: /changelog/, icon: scroll-text }
             - { label: Roadmap, href: /roadmap/, icon: route }
-    - label: Solutions
-      # Hidden for now (design lead, 2026-11-23). Kept so the copy stays in one place.
-      hidden: true
-      groups:
-        - title: Use Cases
-          items:
-            - { label: RAG, href: /rag/, icon: book-open }
-            - { label: Recommendation Systems, href: /recommendations/, icon: thumbs-up }
-            - { label: Advanced Search, href: /advanced-search/, icon: search }
-            - { label: Data Analysis & Anomaly Detection, href: /data-analysis-anomaly-detection/, icon: chart-scatter }
-            - { label: AI Agents, href: /ai-agents/, icon: bot }
-        - title: Industries
-          items:
-            - { label: E-commerce, href: /e-commerce/, icon: shopping-cart }
-            - { label: Legal Tech, href: /legal-tech/, icon: scale }
-            - { label: Hospitality & Travel, href: /hospitality-and-travel/, icon: plane }
-            - { label: HR Tech, href: /hr-tech/, icon: users }
-            - { label: Healthcare Tech, href: /healthcare/, icon: heart-pulse }
     - label: Developers
       groups:
         - title: Build
@@ -75,6 +58,8 @@ navbar:
             - { label: Security, href: /security/, icon: lock }
             - { label: Trust Center, href: "https://qdrant.to/trust-center", icon: badge-check }
             - { label: Bug Bounty, href: /security/bug-bounty-program/, icon: bug }
+            # Not in the kit: the old header linked this page, and nothing else on the new design does.
+            - { label: Incidents, href: /security/incidents/, icon: siren }
     - label: Pricing
       href: /pricing/
   login: { label: Log in, href: "https://cloud.qdrant.io/login" }

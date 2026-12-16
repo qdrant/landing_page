@@ -6,7 +6,8 @@ layout: split
 # customer logos come up into the first screen.
 pattern: []
 close: true
-title: Vector Search in the Shape You Want
+# Not the kit's title ("Vector Search in the Shape You Want"): the site's own, 2026-12-16. Keep it on kit updates.
+title: Vector Search for Any Workload
 description: Tune speed, accuracy, and cost for each workload, and deploy Qdrant anywhere.
 primary: { label: Start Free, href: "https://cloud.qdrant.io/signup" }
 secondary: { label: Talk to Our Team, href: /contact-us/ }

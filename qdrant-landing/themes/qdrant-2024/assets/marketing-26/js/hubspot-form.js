@@ -107,6 +107,17 @@ function announceSubmitted(root) {
   setTimeout(() => observer.disconnect(), 10000);
 }
 
+// A form's own rich text title comes from HubSpot as an <h1>, a second one on the page (the page's title is the
+// first, and the site form's look hides this one). It becomes an <h2>.
+function demoteTitles(element) {
+  element.querySelectorAll('.hs-richtext h1').forEach((h1) => {
+    const h2 = document.createElement('h2');
+    for (const { name, value } of h1.attributes) h2.setAttribute(name, value);
+    h2.append(...h1.childNodes);
+    h1.replaceWith(h2);
+  });
+}
+
 class QdHubspotForm extends HTMLElement {
   connectedCallback() {
     if (this.hasAttribute('data-rendered')) return;
@@ -138,10 +149,14 @@ class QdHubspotForm extends HTMLElement {
         if (!element) return;
         addHoneypot(element);
         syncConsent(element);
+        demoteTitles(element);
         if (look === 'site-form') {
           asButton(element, 'primary', 'lg');
           asSiteForm(element, half);
-          new MutationObserver(() => asSiteForm(element, half)).observe(element, { childList: true, subtree: true });
+          new MutationObserver(() => {
+            demoteTitles(element);
+            asSiteForm(element, half);
+          }).observe(element, { childList: true, subtree: true });
         } else {
           asButton(element, submitVariant || 'secondary');
         }

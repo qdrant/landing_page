@@ -42,9 +42,6 @@ items:
         qcloud cluster list
         qcloud cluster describe $QDRANT_CLUSTER_ID
 
-        # Snapshot the collection (in-cluster) before risky index / schema changes
-        qcloud cluster snapshot create products
-
         # Query data via REST when scripting outside the SDK
         curl -sS "https://abcd-1234.eu-central.aws.cloud.qdrant.io:6333/collections/products/points/scroll" \
           -H "api-key: $QDRANT_DATA_API_KEY" \

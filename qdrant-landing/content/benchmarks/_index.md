@@ -7,6 +7,11 @@
 # Its sections are the files in content/page-sections/benchmarks/ (`sectionsFrom`, since this folder holds the benchmark
 # pages), in the order of their weights. The pages in this folder keep the old design through the cascade, except the
 # ones that set their own type (the filtered search benchmark and the ANN benchmarks report).
+# The old introduction, filtered search introduction, and FAQ pages, removed at the relaunch: this page covers them.
+aliases:
+  - /benchmarks/benchmarks-intro/
+  - /benchmarks/filtered-search-intro/
+  - /benchmarks/benchmark-faq/
 title: Vector Search Benchmarks
 type: marketing-26/benchmarks
 outputs: [html, markdown]

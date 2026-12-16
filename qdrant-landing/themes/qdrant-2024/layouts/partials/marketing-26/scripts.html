@@ -37,3 +37,19 @@
 <script src="{{ .RelPermalink }}"></script>
   {{- end }}
 {{- end }}
+{{- /* MathJax, on pages that write display math ($$ ... $$): the old design loaded it on every page
+       (marketing/js.html), with the same delimiters. */}}
+{{- if strings.Contains .RawContent "$$" }}
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+    },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+{{- end }}

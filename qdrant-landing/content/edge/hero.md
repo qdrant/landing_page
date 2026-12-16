@@ -19,15 +19,19 @@ visual:
   title: python
   language: python
   code: |-
-    pip install qdrant-edge-py
-
+    # pip install qdrant-edge-py
     from qdrant_edge import (
         Distance, EdgeConfig, EdgeShard,
         EdgeVectorParams, Query, QueryRequest,
     )
 
     config = EdgeConfig(
-        vectors={"text": EdgeVectorParams(size=384, distance=Distance.Cosine)}
+        vectors={
+            "text": EdgeVectorParams(
+                size=384,
+                distance=Distance.Cosine,
+            ),
+        },
     )
     shard = EdgeShard.create("./edge", config)
 

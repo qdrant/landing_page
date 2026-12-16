@@ -84,6 +84,11 @@ qd-live-count {
     gap: var(--qd-spacing-40);
     text-align: center;
   }
+  /* The column's width (up to the measure), not its text's: a centered flex item is as wide as its text to a
+     hundredth of a pixel, and Safari then breaks a one-line note (Pricing's calculator link) in two. */
+  & .hero__note {
+    inline-size: 100%;
+  }
   & .hero__visual {
     justify-self: auto;
     max-inline-size: 56rem;

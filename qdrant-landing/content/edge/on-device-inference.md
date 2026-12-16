@@ -17,21 +17,21 @@ items:
     code: |-
       from fastembed import ImageEmbedding, TextEmbedding
 
-      TEXT_MODEL_NAME='Qdrant/clip-ViT-B-32-text'
-      VISION_MODEL_NAME='Qdrant/clip-ViT-B-32-vision'
-      MODELS_DIR="./qdrant-edge-directory/models"
+      TEXT_MODEL_NAME = "Qdrant/clip-ViT-B-32-text"
+      VISION_MODEL_NAME = "Qdrant/clip-ViT-B-32-vision"
+      MODELS_DIR = "./qdrant-edge-directory/models"
 
       ImageEmbedding(
           model_name=VISION_MODEL_NAME,
-          cache_dir=MODELS_DIR
+          cache_dir=MODELS_DIR,
       )
 
       TextEmbedding(
           model_name=TEXT_MODEL_NAME,
-          cache_dir=MODELS_DIR
+          cache_dir=MODELS_DIR,
       )
 - title: Run Hybrid Search
-  text: Prefetch dense and BM25 sparse results inside the same shard and fuse them with Reciprocal Rank Fusion, in-process and offline.
+  text: Prefetch dense and BM25 full-text results inside the same shard and fuse them with Reciprocal Rank Fusion, in-process and offline.
   link:
     label: On-Device BM25
     href: "/documentation/edge/edge-bm25/"
@@ -41,19 +41,23 @@ items:
     language: python
     code: |-
       from qdrant_edge import (
-          EdgeConfig,
-          EdgeShard,
-          EdgeSparseVectorParams,
-          Modifier,
+          Language,
+          SnowballLanguage,
+          SnowballParams,
+          TextIndexParams,
+          UpdateOperation,
       )
 
-      config = EdgeConfig(
-          sparse_vectors={"text":
-      EdgeSparseVectorParams(modifier=Modifier.Idf)}
-      ,
-      )
-
-      shard = EdgeShard.create(SHARD_DIRECTORY, config)
+      shard.update(UpdateOperation.create_field_index(
+          "title",
+          TextIndexParams(
+              scoring=True,
+              stemmer=SnowballParams(
+                  language=SnowballLanguage.English,
+              ),
+              stopwords=Language.English,
+          ),
+      ))
 - title: Filter and Facet on Payload
   text: Store payload next to your vectors, filter on it at query time, and keep live facet counts per class.
   link:

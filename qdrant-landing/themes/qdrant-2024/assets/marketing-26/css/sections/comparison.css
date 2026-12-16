@@ -184,12 +184,21 @@ qd-tabs[data-enhanced] .comparison__phone-title {
   background: var(--web-tray);
   color: var(--foreground);
 }
+/* The marks, drawn to be told apart at a glance and by more than color (WCAG 1.4.1, 1.4.11): 20px rather than the
+   icon's 16px, the check in a heavier stroke, the dash in the full secondary text color (it was 60% of it, under 3:1
+   on the page). Not the kit's sizes (the site's own, 2026-12-16): keep on kit updates. */
+.comparison__check,
+.comparison__dash {
+  inline-size: 20px;
+  block-size: 20px;
+}
 .comparison__check {
   /* Indigo, like every icon on the site (the kit, 2026-12-15; teal, the sign of success, from 2026-12-04). */
   color: var(--web-indigo);
+  stroke-width: 3;
 }
 .comparison__dash {
-  color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+  color: var(--muted-foreground);
 }
 .comparison__link {
   text-decoration: underline;
