@@ -11,6 +11,20 @@
 # (partials/marketing-26/lib/page-sections.html). Each one's `section` names its partial
 # (partials/marketing-26/sections/<section>.html), and the rest of its front matter is that section's params.
 
+# The use case and industry pages, removed at the relaunch: their URLs come here. (/rag/rag-evaluation-guide/ stays.)
+aliases:
+  - /use-cases/
+  - /solutions/
+  - /rag/
+  - /recommendations/
+  - /advanced-search/
+  - /data-analysis-anomaly-detection/
+  - /ai-agents/
+  - /e-commerce/
+  - /legal-tech/
+  - /hospitality-and-travel/
+  - /hr-tech/
+  - /healthcare/
 title: Qdrant - Vector Search Engine
 description: Qdrant is an Open-Source Vector Search Engine written in Rust. It provides fast and scalable vector similarity search service with convenient API.
 sectionsFrom: /page-sections/home

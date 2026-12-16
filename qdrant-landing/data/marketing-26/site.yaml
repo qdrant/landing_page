@@ -24,24 +24,6 @@ navbar:
           items:
             - { label: Changelog, href: /changelog/, icon: scroll-text }
             - { label: Roadmap, href: /roadmap/, icon: route }
-    - label: Solutions
-      # Hidden for now (design lead, 2026-11-23). Kept so the copy stays in one place.
-      hidden: true
-      groups:
-        - title: Use Cases
-          items:
-            - { label: RAG, href: /rag/, icon: book-open }
-            - { label: Recommendation Systems, href: /recommendations/, icon: thumbs-up }
-            - { label: Advanced Search, href: /advanced-search/, icon: search }
-            - { label: Data Analysis & Anomaly Detection, href: /data-analysis-anomaly-detection/, icon: chart-scatter }
-            - { label: AI Agents, href: /ai-agents/, icon: bot }
-        - title: Industries
-          items:
-            - { label: E-commerce, href: /e-commerce/, icon: shopping-cart }
-            - { label: Legal Tech, href: /legal-tech/, icon: scale }
-            - { label: Hospitality & Travel, href: /hospitality-and-travel/, icon: plane }
-            - { label: HR Tech, href: /hr-tech/, icon: users }
-            - { label: Healthcare Tech, href: /healthcare/, icon: heart-pulse }
     - label: Developers
       groups:
         - title: Build
