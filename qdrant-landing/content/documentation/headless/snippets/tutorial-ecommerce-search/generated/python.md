@@ -338,6 +338,30 @@ async def main() -> None:
     if not omitted:
         print("Both candidate budgets returned the same top results for this request.")
 
+    # Inputs: client, query_vector, and COLLECTION, SHOPPER_LOCATION, TOP_K, EXACT,
+    # and make_eligibility_filter() from the Step 2 snippet.
+    approximate = (
+        await client.query_points(
+            collection_name=COLLECTION,
+            query=query_vector,
+            query_filter=make_eligibility_filter(SHOPPER_LOCATION),
+            limit=TOP_K,
+        )
+    ).points
+    exact_top = (
+        await client.query_points(
+            collection_name=COLLECTION,
+            query=query_vector,
+            query_filter=make_eligibility_filter(SHOPPER_LOCATION),
+            search_params=EXACT,
+            limit=TOP_K,
+        )
+    ).points
+    overlap = {point.id for point in approximate} & {point.id for point in exact_top}
+    print(f"Recall@{TOP_K} against exact search under the same filter: {len(overlap) / TOP_K:.2f}")
+
+    # Inputs: label_by_id (product ID to WANDS label), filtered (all eligible offers from
+    # the Step 2 snippet), combined (the top five from the Step 4 snippet), and TOP_K.
     GRADE = {"Exact": 2, "Partial": 1, "Irrelevant": 0}
 
     def dcg(grades: list[int]) -> float:
@@ -353,7 +377,6 @@ async def main() -> None:
     for policy, hits in [
         ("semantic + eligibility", filtered[:TOP_K]),
         ("combined", combined),
-        ("proximity weight 5", overweighted),
     ]:
         grades = [GRADE[label_by_id[point.id]] for point in hits]
         audit_rows.append(

@@ -7,7 +7,7 @@
  * bonus, and (3) a decay function turns distance into a bonus that fades
  * smoothly. Every map has its own shopper pin (drag it, or focus the map and use
  * the arrow keys) and its own controls, and changing one map never changes
- * another. The decay map animates its scale until the reader touches it.
+ * another.
  *
  * Real data: product names and the similarity to the query "writing desk"
  * (BGE small English v1.5), from static/articles_data/ecommerce-search/wands-418.json.
@@ -206,7 +206,7 @@ export async function mount(node) {
   const B = panel('boost', 'Score Boosting Reorders Offers', 'Map where free returns and proximity reorder the offers inside a 15-kilometer radius');
   const C = panel('decay', 'Decay Function Fades the Bonus', 'Map where a decay function turns distance into a bonus');
 
-  const sA = slider('Radius', 3, 30, 1, RADIUS, 'Pickup radius in kilometers');
+  const sA = slider('Radius', 2, 20, 0.5, RADIUS, 'Pickup radius in kilometers');
   const aInfo = html('span', { class: 'eci-info' });
   A.extra.append(sA.row, aInfo);
   A.radius = RADIUS;
@@ -274,9 +274,9 @@ export async function mount(node) {
     // The best text match is ringed: red when the filter removes it, teal when it stays.
     const best = items[0];
     el('circle', { class: `eci-best${dist(A, best) > A.radius ? '' : ' is-kept'}`, cx: X(A, best.x), cy: Y(A, best.y), r: 9 }, A.rankLayer);
-    sA.out.textContent = `${A.radius} km`;
+    sA.out.textContent = `${A.radius.toFixed(1)} km`;
     sA.input.value = String(A.radius);
-    sA.input.setAttribute('aria-valuetext', `${A.radius} kilometers`);
+    sA.input.setAttribute('aria-valuetext', `${A.radius.toFixed(1)} kilometers`);
     aInfo.textContent = `${n} of ${items.length} offers eligible`;
   }
 
@@ -341,14 +341,6 @@ export async function mount(node) {
   renderAll();
 
   // Each map takes its own pin drag and its own arrow keys.
-  const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let playing = motion;
-  let raf = 0;
-  let t0 = 0;
-  function stop() {
-    playing = false;
-    cancelAnimationFrame(raf);
-  }
   for (const p of panels) {
     let dragging = false;
     const setPin = (x, y) => {
@@ -361,7 +353,6 @@ export async function mount(node) {
       setPin((((event.clientX - box.left) / box.width) * p.W - p.W / 2) / p.ppk, (p.W / 2 - ((event.clientY - box.top) / box.height) * p.W) / p.ppk);
     };
     p.svg.addEventListener('pointerdown', (event) => {
-      if (p === C) stop();
       dragging = true;
       p.svg.setPointerCapture(event.pointerId);
       at(event);
@@ -376,7 +367,6 @@ export async function mount(node) {
       const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
       if (!d) return;
       event.preventDefault();
-      if (p === C) stop();
       setPin(p.pin.x + d[0], p.pin.y + d[1]);
     });
   }
@@ -393,32 +383,9 @@ export async function mount(node) {
     renderB();
   });
   sC.input.addEventListener('input', () => {
-    stop();
     C.scale = Number(sC.input.value);
     renderC();
   });
-
-  // The decay scale breathes until the reader takes over; reduced motion keeps it still.
-  const frame = (t) => {
-    if (!playing) return;
-    if (!t0) t0 = t;
-    C.scale = Math.round((6.5 + 3.5 * Math.sin(((t - t0) / 8000) * 2 * Math.PI - Math.PI / 2 + 0.6)) * 2) / 2;
-    renderC();
-    raf = requestAnimationFrame(frame);
-  };
-  if (motion && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting && playing && !raf) raf = requestAnimationFrame(frame);
-        else if (!e.isIntersecting) {
-          cancelAnimationFrame(raf);
-          raf = 0;
-          t0 = 0;
-        }
-      }
-    });
-    io.observe(node);
-  } else playing = false;
 
   let w = 0;
   new ResizeObserver(() => {
@@ -428,4 +395,5 @@ export async function mount(node) {
       renderAll();
     }
   }).observe(grid);
+  node.dispatchEvent(new CustomEvent('island:ready', { bubbles: true }));
 }
