@@ -10,13 +10,14 @@ navbar:
     - label: Products
       groups:
         - title: Deploy
-          # Two columns: the cloud offers (Managed, Hybrid, Private), then the open-source engine, Edge and Serverless;
-          # plain links like every group (the kit, design lead, 2026-12-15).
+          # One column, the open-source engine first, then the cloud offers, Edge, and Serverless; the updates are
+          # the second column. Not the kit's order or its two columns (the site's own, 2026-12-16): keep on kit updates.
+          columns: 1
           items:
+            - { label: Qdrant Vector Search Engine, href: /qdrant-vector-database/, icon: database }
             - { label: Qdrant Managed Cloud, href: /cloud/, icon: cloud }
             - { label: Qdrant Hybrid Cloud, href: /hybrid-cloud/, icon: layers }
             - { label: Qdrant Private Cloud, href: /private-cloud/, icon: shield-check }
-            - { label: Qdrant Vector Search Engine, href: /qdrant-vector-database/, icon: database }
             - { label: Qdrant Edge, href: /edge/, tag: Beta, icon: cpu }
             - { label: Qdrant Serverless, href: /serverless/, tag: Waitlist, icon: zap }
         - title: Updates

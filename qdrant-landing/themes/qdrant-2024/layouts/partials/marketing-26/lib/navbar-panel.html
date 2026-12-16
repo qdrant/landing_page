@@ -4,7 +4,8 @@
 
   Each group is a mono label over its columns, with a hairline between groups. A column holds up to five
   links, as wide as its longest label; a group of six or more splits into columns of even length, filled top
-  to bottom, so a panel grows across rather than down. Every group, Products too, is a list of plain links (the kit,
+  to bottom, so a panel grows across rather than down; a group's `columns` sets the count instead (Products is one
+  column of six). Every group, Products too, is a list of plain links (the kit,
   design lead, 2026-12-15). A featured card (the first menu's, when the navbar has one) closes
   the panel: a release or event on a plate, the whole card a link.
 
@@ -21,7 +22,7 @@
     <div class="navbar__group">
       {{- with .title }}<p class="navbar__group-label">{{ . }}</p>{{ end }}
         {{- $n := len $items }}
-        {{- $count := math.Ceil (div (float $n) 5) | int }}
+        {{- $count := .columns | default (math.Ceil (div (float $n) 5)) | int }}
         {{- $size := math.Ceil (div (float $n) (math.Max $count 1)) | int }}
       <div class="navbar__columns">
         {{- range $c := seq 0 (sub $count 1) }}
