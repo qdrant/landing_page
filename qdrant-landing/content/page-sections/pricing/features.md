@@ -10,7 +10,7 @@ groups:
       - { label: Cloud Inference, values: [false, true, true, true] }
       - label: Cloud Providers
         values: [Depends on chosen infrastructure, "AWS, Azure, GCP", "AWS, Azure, GCP", "AWS, Azure, GCP"]
-      - { label: Uptime SLA, values: [false, false, "99.5", "Single AZ: 99.9, Multi AZ: 99.95"] }
+      - { label: Uptime SLA, values: [false, false, "99.5%", "Single AZ: 99.9%, Multi AZ: 99.95%"] }
       - label: Automation
         values: [false, "API, Terraform, Pulumi, CLI", "API, Terraform, Pulumi, CLI", "API, Terraform, Pulumi, CLI"]
       - { label: Vertical Up & Downscaling, values: [No resource usage safe guards, false, true, true] }

@@ -220,6 +220,13 @@
   box-shadow: 0 0 0 var(--qd-spacing-4) color-mix(in oklab, var(--web-indigo) 20%, transparent);
 }
 
+/* A formula (MathJax, partials/marketing-26/scripts.html) wider than the column scrolls inside it. */
+.prose mjx-container {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 /* The text: the kit's Prose. Blocks 20px apart; long words and URLs break rather than overflow. */
 .prose {
   display: flex;
