@@ -1,0 +1,18 @@
+/* A status as a pill in its color family, led by a dot of it (components/status-chip.html; the kit's resource
+   chip). The pill's colors come from web.css's web-tone-tag and web-tone-<family>. */
+.status-chip {
+  display: inline-flex;
+  inline-size: fit-content;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+}
+.status-chip__dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 9999px;
+  background: var(--tone-fg);
+}

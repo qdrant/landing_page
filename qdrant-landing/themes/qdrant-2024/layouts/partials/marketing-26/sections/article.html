@@ -24,11 +24,42 @@
     density   string  optional: "post" (default) or "paper" (16px text in a 760px column, the title at the section
                       heading's size; the kit's proposal for a benchmark report)
     back      map     optional { label, href }: a link back, above the title
+    tag       map     optional { label, tone }: a status chip over the title (components/status-chip.html)
+    facts     slice   optional, maps of { label, value }: facts in place of the byline and date, as a security
+                      advisory's dates
+    history   map     optional { title, items: [{ date, text }] }: a plate of dated updates before the text, the
+                      newest first; `text` may mark `code`, **bold**, and [links](href)
+    share     bool    optional: false leaves out the share links (true by default, as the kit's post)
+
+    from      string  optional: "advisory" reads them from a security advisory's own front matter
+                      (content/security/incidents/): `status` as the tag (blue, as the index's chips), `detected` and
+                      `updated` as the facts, `updates` ({ date, text }) as the history, "Update History"; and leaves
+                      out the share links. One entry in the incidents' cascade then serves every advisory.
 */ -}}
 {{- $page := .page -}}
 {{- $density := .density | default "post" -}}
 {{- if not (in (slice "post" "paper") $density) }}{{ errorf "marketing-26/article: density %q is not post or paper" $density }}{{ end -}}
 {{- $blocks := .blocks -}}
+{{- $tag := .tag -}}
+{{- $facts := .facts -}}
+{{- $history := .history -}}
+{{- $shareable := cond (isset . "share") .share true -}}
+{{- with .from }}
+  {{- if ne . "advisory" }}{{ errorf "marketing-26/article: from %q is not advisory (page %s)" . $page.File.Path }}{{ end -}}
+  {{- $p := $page.Params -}}
+  {{- if not (and $p.status $p.detected $p.updated) }}{{ errorf "marketing-26/article: an advisory needs status, detected, and updated (page %s)" $page.File.Path }}{{ end -}}
+  {{- $tag = dict "label" $p.status "tone" "blue" -}}
+  {{- $facts = slice
+      (dict "label" "Detected" "value" (time.Format "January 2, 2006" $p.detected))
+      (dict "label" "Last updated" "value" (time.Format "January 2, 2006" $p.updated)) -}}
+  {{- with $p.updates }}
+    {{- $items := slice }}
+    {{- range . }}{{ $items = $items | append (dict "date" (time.Format "January 2, 2006" .date) "text" .text) }}{{ end }}
+    {{- $history = dict "title" "Update History" "items" $items -}}
+  {{- end }}
+  {{- $shareable = false -}}
+{{- end -}}
+{{- with $history }}{{ if not .title }}{{ errorf "marketing-26/article: history.title is required (page %s)" $page.File.Path }}{{ end }}{{ end -}}
 {{- $post := $page -}}
 {{- with .source | default $page.Params.source }}{{ with site.GetPage . }}{{ $post = . }}{{ end }}{{ end -}}
 {{- $hero := partial "marketing-26/lib/post-image.html" (dict "post" $post "use" "title") -}}
@@ -53,6 +84,7 @@
   <div class="section__inner article__inner">
     <header class="article__header" data-web-stars>
       {{- with .back }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "class" "article__back") }}{{ end }}
+      {{- with $tag }}{{ partial "marketing-26/components/status-chip.html" (dict "label" .label "tone" .tone) }}{{ end }}
       <h1 id="article-title" class="{{ cond (eq $density "paper") "heading-section" "heading-page" }}">{{ .title | default $page.Title }}</h1>
       {{- if $blocks }}
       {{- if or .authors .date }}
@@ -62,6 +94,13 @@
         {{- with .date }}<span class="article__date">{{ . }}</span>{{ end }}
       </div>
       {{- end }}
+      {{- else if $facts }}
+      <dl class="text-small article__meta article__facts">
+        {{- range $i, $fact := $facts }}
+        {{- if $i }}<span class="article__dot" aria-hidden="true"></span>{{ end }}
+        <div class="article__fact"><dt class="article__fact-label">{{ $fact.label }}</dt><dd>{{ $fact.value }}</dd></div>
+        {{- end }}
+      </dl>
       {{- else }}
       <div class="text-small article__meta">
         {{- with $page.Params.author }}
@@ -85,6 +124,16 @@
         <aside class="article__note web-plate" role="status" aria-label="Archived content">
           {{ partial "marketing-26/icon.html" (dict "name" "info" "size" 20 "class" "article__note-icon") }}
           <div>{{ partial "common/retirement-notice.html" $post | markdownify }}</div>
+        </aside>
+        {{- end }}
+        {{- with $history }}
+        <aside class="article__history web-plate" aria-labelledby="article-history-title">
+          <h2 id="article-history-title" class="article__history-title">{{ .title }}</h2>
+          <ul class="article__history-list">
+            {{- range .items }}
+            <li><strong>{{ .date }}:</strong> {{ partial "marketing-26/lib/inline.html" .text }}</li>
+            {{- end }}
+          </ul>
         </aside>
         {{- end }}
         <div class="prose"{{ if eq $density "post" }} data-size="lead"{{ end }}>
@@ -125,7 +174,7 @@
           </div>
           {{- end }}
         </div>
-        {{- if not $blocks }}
+        {{- if and (not $blocks) $shareable }}
         <ul class="article__share">
           {{- range $share }}
           <li>{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "external" true) }}</li>
@@ -145,7 +194,7 @@
             </ol>
           </nav>
         </qd-contents>
-        {{- if not $blocks }}
+        {{- if and (not $blocks) $shareable }}
         <ul class="article__share article__share--aside">
           {{- range $share }}
           <li>{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "external" true) }}</li>

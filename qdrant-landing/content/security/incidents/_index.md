@@ -5,9 +5,11 @@ keywords: qdrant security incident, qdrant security advisory, qdrant cloud incid
 # The index on the marketing-26 design (the brand kit's web/pages/security-incidents.tsx, copy from
 # web/content/security-incidents.ts): the page header, split, then every advisory as a row of the resource list. Its
 # sections are the files in content/page-sections/security-incidents/ (`sectionsFrom`, since this folder holds the
-# advisories), in the order of their weights. The advisories keep the old design through the cascade. A page people
-# come to for a task, so no pattern and no closing call to action. The body under the front matter is the old index's
-# intro, kept as the header's description.
+# advisories), in the order of their weights. A page people come to for a task, so no pattern and no closing call to
+# action. The body under the front matter is the old index's intro, kept as the header's description.
+# Each advisory is laid out as a blog post through the cascade (the article section, `from: advisory`): its status
+# as a chip over the title, its dates in place of the byline, its Update History on a plate before the text, and the
+# link back to this index over the title. Its own front matter (status, detected, updated, updates) stays as it is.
 type: marketing-26/security-incidents
 sectionsFrom: /page-sections/security-incidents
 # Kept out of search engines and AI crawlers: sitemapExclude adds a robots
@@ -21,9 +23,15 @@ build:
   list: always
   publishResources: true
 cascade:
-  - type: marketing/security-incidents
-    sitemapExclude: true
+  - sitemapExclude: true
     outputs: [html]
+  - target: { kind: page }
+    type: marketing-26/security-incidents
+    params:
+      sections:
+        - section: article
+          from: advisory
+          back: { label: All security advisories, href: /security/incidents/ }
   # list: local keeps the advisories out of site-wide lists such as the RSS feed;
   # only the incidents index lists them.
   - build:

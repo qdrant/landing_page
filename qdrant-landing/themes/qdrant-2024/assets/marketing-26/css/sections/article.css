@@ -91,6 +91,46 @@
     flex-direction: column;
   }
 }
+/* A security advisory's facts in place of the byline: each label in mono capitals, as the index's rows
+   (resource-cards.css). */
+.article__fact {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 6px;
+}
+.article__fact-label {
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  text-transform: uppercase;
+}
+/* A security advisory's dated updates before the text, on a plate (the old page's Update History). */
+.article__history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  font-size: var(--qd-font-size-16);
+  line-height: var(--qd-line-height-150);
+}
+.article__history-title {
+  font-size: var(--qd-font-size-16);
+  font-weight: var(--font-weight-medium);
+}
+.article__history-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+  color: var(--muted-foreground);
+
+  & strong {
+    color: var(--foreground);
+    font-weight: var(--font-weight-medium);
+  }
+  & a {
+    color: var(--web-link);
+  }
+}
 /* A note above the text (a retired post's notice), the kit's note block. */
 .article__note {
   display: flex;

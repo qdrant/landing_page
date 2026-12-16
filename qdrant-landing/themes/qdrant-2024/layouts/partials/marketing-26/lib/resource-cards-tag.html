@@ -1,11 +1,11 @@
 {{- /*
   resource-cards-tag: a resource's tag in mono capitals, its type in the text color and its topic after a slash
   (the kit's Tag in web/sections/resource-cards.tsx), or with `chip` the type as a status chip: the product tags' pill
-  (web-tone-tag) in that color family, led by a dot of it (design lead, 2026-12-15).
+  (web-tone-tag) in that color family, led by a dot of it (components/status-chip.html; design lead, 2026-12-15).
   Params: the resource (map { type, topic?, chip? }).
 */ -}}
 {{- if .chip }}
-<span class="resource-cards__chip web-tone-tag web-tone-{{ .chip }}"><span class="resource-cards__chip-dot" aria-hidden="true"></span>{{ .type }}</span>
+{{ partial "marketing-26/components/status-chip.html" (dict "label" .type "tone" .chip) }}
 {{- else }}
 <span class="text-xsmall resource-cards__tag"><span class="resource-cards__type">{{ .type }}</span>
   {{- with .topic }}<span aria-hidden="true">/</span><span>{{ . }}</span>{{ end }}</span>

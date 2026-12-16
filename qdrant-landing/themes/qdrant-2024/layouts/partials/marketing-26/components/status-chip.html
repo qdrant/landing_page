@@ -1,0 +1,16 @@
+{{- /*
+  status-chip: a status as a pill in a color family, led by a dot of it: the product tags' pill (web-tone-tag), as
+  the kit draws a resource's status (web/sections/resource-cards.tsx, `chip`; Security Incidents, design lead,
+  2026-12-15). The text says the status, so the color is never the only sign.
+
+  Params:
+    label  string  required, the status ("Investigation ongoing")
+    tone   string  required, a color family of web.css's web-tone-* ("blue", "teal", "orange", ...)
+
+  Example:
+    {{ partial "marketing-26/components/status-chip.html" (dict "label" "Investigation ongoing" "tone" "blue") }}
+*/ -}}
+{{- if not .label }}{{ errorf "marketing-26/status-chip: label is required" }}{{ end -}}
+{{- if not .tone }}{{ errorf "marketing-26/status-chip: tone is required (%q)" .label }}{{ end -}}
+<span class="status-chip web-tone-tag web-tone-{{ .tone }}"><span class="status-chip__dot" aria-hidden="true"></span>{{ .label }}</span>
+{{- /* */ -}}

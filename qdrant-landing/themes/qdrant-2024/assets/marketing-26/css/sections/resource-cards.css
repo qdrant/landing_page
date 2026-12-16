@@ -142,23 +142,6 @@
 .resource-cards__fact-value {
   color: inherit;
 }
-/* A status chip in place of the tag. */
-.resource-cards__chip {
-  display: inline-flex;
-  inline-size: fit-content;
-  align-items: center;
-  gap: var(--qd-spacing-8);
-  padding: 2px 10px;
-  border-radius: 9999px;
-  font-size: var(--text-sm);
-  font-weight: var(--font-weight-medium);
-}
-.resource-cards__chip-dot {
-  inline-size: 6px;
-  block-size: 6px;
-  border-radius: 9999px;
-  background: var(--tone-fg);
-}
 /* compact: the title alone, 24px above the cards. */
 .resource-cards[data-compact] .resource-cards__inner {
   gap: var(--qd-spacing-24);
