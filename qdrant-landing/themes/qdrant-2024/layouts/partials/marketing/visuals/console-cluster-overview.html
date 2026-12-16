@@ -1,0 +1,31 @@
+{{- /*
+  console-cluster-overview: a cluster's overview in the Qdrant Cloud Console (its details, Update Cluster, its nodes
+  with their usage, Access the Cluster and Use the API): the app laid out 1100 by 810 and scaled to 50%, set in from
+  the frame's top-left corner and cropped by its right and bottom edges. Product UI, so its accent is indigo
+  (data-context="product"); one image for assistive tech, inert inside. A visual for a section's `visual` slot: 516
+  by 460, narrower on a phone.
+  Kit: web/visuals/resilience.tsx (ConsoleClusterOverview: ProductInset around ProductApp start { screen: "cluster",
+  cluster: "ultimate-cluster-name", tab: "overview" }), drawn with the Console port's lib/console-cluster-overview.html
+  (data/marketing/console.yaml). CSS: css/visuals/console.css and console-app.css. Its cut edges never slice a
+  control and fade into the frame (<qd-clean-cut>, js/clean-cut.js: the kit's web/visuals/clean-cut.ts in
+  ProductInset).
+
+  Params:
+    page  Page  required
+
+  Example:
+    {{ partial "marketing/visuals/console-cluster-overview.html" (dict "page" .page) }}
+*/ -}}
+{{- partial "marketing/require-js.html" (dict "page" .page "name" "clean-cut") -}}
+{{- $n := .page.Store.Get "consoleStillCount" | default 0 -}}
+{{- .page.Store.Set "consoleStillCount" (add $n 1) -}}
+<qd-clean-cut class="console-frame" style="--console-app-width: 1100px; --console-app-h: 810px; --console-zoom: 0.5">
+  <div class="console-window" data-cut-box role="img" aria-label="Qdrant Cloud console: a cluster's overview" data-context="product">
+    <div class="console-inset__app" inert>
+      <div class="console-app console-app--menu" data-screen="cluster">
+      {{- partial "marketing/lib/console-cluster-overview.html" (dict "id" (printf "console-still-%d" $n)) }}
+      </div>
+    </div>
+  </div>
+</qd-clean-cut>
+{{- /* */ -}}
