@@ -1,9 +1,17 @@
-<!doctype html>
-<html>
-{{- partial "common/head.html" . -}}
-
-<body>
-{{ partial "marketing/site-header" . }}
-{{ partial "marketing/not-found" . }}
-</body>
-</html>
+{{- /* The 404 page, on the marketing-26 design: the page shell (partials/marketing-26/shell-start.html and
+       shell-end.html, as layouts/marketing-26/baseof.html) around the not-found section. Its copy is in
+       content/headless/not-found.md, a headless page that is never published. Hugo renders the 404 from this
+       template alone, so it can't take a marketing-26 type. */ -}}
+{{- $copy := site.GetPage "/headless/not-found" -}}
+{{- if not $copy }}{{ errorf "404.html: no content/headless/not-found.md" }}{{ end -}}
+{{ partial "marketing-26/shell-start.html" . }}
+      {{ partial "marketing-26/sections/not-found.html" (dict
+        "page" .
+        "code" $copy.Params.code
+        "hint" $copy.Params.hint
+        "title" $copy.Title
+        "help" $copy.Params.help
+        "primary" $copy.Params.primary
+        "secondary" $copy.Params.secondary
+      ) }}
+{{ partial "marketing-26/shell-end.html" . -}}

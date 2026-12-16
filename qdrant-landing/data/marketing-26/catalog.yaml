@@ -2782,11 +2782,13 @@ sections:
 
   not-found:
     # The 404 page's catalog example (partials/marketing-26/sections/not-found.html), the kit's copy from
-    # web/content/listings.ts (notFoundPage), word for word.
+    # web/content/listings.ts (notFoundPage), word for word. The real 404 (layouts/404.html) reads the same copy
+    # from content/headless/not-found.md.
     stars:
       entry:
         section: not-found
         code: "404"
+        hint: Move the pointer to fly.
         title: Oops! We can't find the page you were looking for.
         help:
           - "Looking for documentation? Start at the "
