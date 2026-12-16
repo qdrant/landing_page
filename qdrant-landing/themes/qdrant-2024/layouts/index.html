@@ -1,9 +1,9 @@
-{{- /* The home page, on the marketing-26 design: the page shell (partials/marketing-26/shell-start.html and
-       shell-end.html, as layouts/marketing-26/baseof.html) around the sections of content/_index.md.
+{{- /* The home page, on the marketing design: the page shell (partials/marketing/shell-start.html and
+       shell-end.html, as layouts/marketing/baseof.html) around the sections of content/_index.md.
 
-       Not through `type: marketing-26/home`: a type on the home page moves the template lookup's root for every page
-       under it, so every page without a type of its own (the documentation) would take marketing-26's render hooks
+       Not through `type: marketing/home`: a type on the home page moves the template lookup's root for every page
+       under it, so every page without a type of its own (the documentation) would take marketing's render hooks
        and shortcodes. With no `define`, this template takes no baseof. */ -}}
-{{ partial "marketing-26/shell-start.html" . }}
-      {{ partial "marketing-26/sections.html" . }}
-{{ partial "marketing-26/shell-end.html" . -}}
+{{ partial "marketing/shell-start.html" . }}
+      {{ partial "marketing/sections.html" . }}
+{{ partial "marketing/shell-end.html" . -}}

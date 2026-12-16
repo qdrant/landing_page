@@ -1,8 +1,8 @@
 ---
-# The ANN benchmarks report on the marketing-26 design, at /benchmarks/ann-benchmarks/: the kit's web/pages/benchmark-report.tsx
+# The ANN benchmarks report on the marketing design, at /benchmarks/ann-benchmarks/: the kit's web/pages/benchmark-report.tsx
 # with its singleNodeReport (web/content/single-node-benchmark.ts), word for word. Its figures come from the published
 # results files, static/benchmarks/results-1-100-thread-2024-06-15.json and filter-result-2023-02-03.json, and Figure 1's
-# data is data/marketing-26/single-node-benchmark.json. The description is the report's entry in the benchmarks page's
+# data is data/marketing/single-node-benchmark.json. The description is the report's entry in the benchmarks page's
 # log. The older pages it summarizes (/benchmarks/single-node-speed-benchmark/, its 2022 version, and
 # /benchmarks/filtered-search-benchmark/) redirect here (the kit, Head of Growth, 2026-12-15); their files stay, not
 # rendered.
@@ -12,7 +12,7 @@ aliases:
   - /benchmarks/filtered-search-benchmark/
 title: "ANN Benchmarks: Single Node Speed and Filtered Search"
 description: "Our original ANN benchmarks in one report. Qdrant, Elasticsearch, Milvus, Redis and Weaviate on the same single server, each at its best setting for a given precision: requests per second with 100 parallel clients, latency with one client, and indexing time. Redis had the lower single-client latency on two of the four datasets. Also covers the 2023 filtered search run on 11 datasets."
-type: marketing-26/benchmarks
+type: marketing/benchmarks
 outputs: ["html", "markdown"]
 sections:
 - section: article

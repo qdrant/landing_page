@@ -1,5 +1,5 @@
 ---
-# The Bug Bounty page on the marketing-26 design (the type and journey tracking come from content/security/_index.md).
+# The Bug Bounty page on the marketing design (the type and journey tracking come from content/security/_index.md).
 # It follows the brand kit's web/pages/bug-bounty.tsx: one long read, set as the legal section, with its contents
 # beside it. The kit's web/content/bug-bounty.ts is this page's text, word for word; the legal section renders this
 # file's own Markdown, so the text stays editable here. Its H1 is the legal section's title (the kit's

@@ -4,7 +4,7 @@
   "@type": "FAQPage",
   "@id": "{{- .Permalink -}}#faq",
   "mainEntity": [
-    {{- /* An old marketing page's faq.md lists `questions`; a marketing-26 FAQ section, `items`. */ -}}
+    {{- /* An old marketing page's faq.md lists `questions`; a marketing FAQ section, `items`. */ -}}
     {{- range $i, $q := $faq.Params.questions | default $faq.Params.items -}}
     {{- if $i -}},{{- end }}
     {

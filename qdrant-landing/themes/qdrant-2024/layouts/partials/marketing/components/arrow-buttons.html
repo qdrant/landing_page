@@ -1,0 +1,25 @@
+{{- /*
+  arrow-buttons: the website's previous and next buttons, for every row that steps through items (the kit's
+  ArrowButtons, web/lib/card-slider.tsx; design lead, 2026-12-14): the cards' surface (web-plate: its fill, edge, and
+  shadow, and the page's radius), square, 40px, with Lucide's arrows, the card gap apart. They sit at the top, in the
+  section's heading on its right (section-header's actionsHTML), never under the row. The script of the row around
+  them (js/card-slider.js, js/carousel.js) runs them and turns each off at its end where the row doesn't loop; without
+  it they're hidden, since the row still scrolls and swipes.
+
+  Params:
+    label  string  required, what they move through, for their names: "results" gives "Previous results"
+    class  string  optional, extra classes
+
+  Example:
+    {{ partial "marketing/components/arrow-buttons.html" (dict "label" "results") }}
+*/ -}}
+{{- if not .label }}{{ errorf "marketing/arrow-buttons: label is required" }}{{ end -}}
+<div class="arrow-buttons{{ with .class }} {{ . }}{{ end }}" data-arrow-buttons hidden>
+  <button type="button" class="arrow-buttons__button web-plate" data-step="-1" aria-label="Previous {{ .label }}">
+    {{- partial "marketing/icon.html" (dict "name" "arrow-left" "size" 16) -}}
+  </button>
+  <button type="button" class="arrow-buttons__button web-plate" data-step="1" aria-label="Next {{ .label }}">
+    {{- partial "marketing/icon.html" (dict "name" "arrow-right" "size" 16) -}}
+  </button>
+</div>
+{{- /* */ -}}

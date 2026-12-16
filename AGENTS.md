@@ -59,19 +59,19 @@ holds the per-output-format variants while the theme holds the HTML ones.
 | `lib/` | Part-neutral code: `analytics/`, `code-blocks/`, `copy-markdown/`, `heading-anchors/`, `vendor/` (third-party wrappers), and `_tools.scss` (shared Sass values) | `lib/`, `node_modules` |
 | `shortcodes/` | One folder per shortcode with its own styles or script | `shortcodes/`, `lib/`, `node_modules` |
 | `docs/` | The documentation part: `css/` and `js/` | `docs/`, `lib/`, `node_modules` |
-| `marketing-26/` | The 2026 marketing design: `css/`, `js/`, `fonts/`. See `marketing-26/README.md` | `marketing-26/`, `lib/`, `node_modules`, `brand-kit/` (mounted) |
+| `marketing/` | The 2026 marketing design: `css/`, `js/`, `fonts/`. See `marketing/README.md` | `marketing/`, `lib/`, `node_modules`, `brand-kit/` (mounted) |
 
-Dependencies point toward `lib/`. `marketing-26/` and `docs/` never import from
-each other or from `shortcodes/`. The old marketing design (`assets/marketing/`,
-`partials/marketing/`, `layouts/marketing/`) was removed in December 2026: every
-marketing page is on marketing-26. See `assets/README.md`.
+Dependencies point toward `lib/`. `marketing/` and `docs/` never import from
+each other or from `shortcodes/`. The design before this one was removed in
+December 2026, and its successor (named `marketing-26` until then) took over the
+`marketing` name. See `assets/README.md`.
 
 The documentation part is the `documentation`, `learn`, `course`, and `articles`
 sections (everything reached from the docs header); the marketing part is
 everything else, including the blog. `layouts/partials/common/is-docs-part.html`
 decides, and `css.html`, `js.html`, and `js-head.html` load
 `partials/documentation/` for the documentation part and nothing for the rest,
-since marketing-26 pages load their own assets from their own shell.
+since marketing pages load their own assets from their own shell.
 
 `themes/qdrant-2024/layouts/partials/` is split the same way, into three
 directories and nothing else:
@@ -80,14 +80,14 @@ directories and nothing else:
 |---|---|
 | `common/` | Partials both parts use: the page head and the `css.html`, `js.html`, and `js-head.html` dispatchers, the `lib/` component partials, and shared pieces such as `logo`, `svg`, `pagination`, and `table-of-contents` |
 | `documentation/` | Partials only documentation pages use |
-| `marketing-26/` | The 2026 marketing design: the head, `sections/`, `components/`, `lib/` |
+| `marketing/` | The 2026 marketing design: the head, `sections/`, `components/`, `lib/` |
 
 Call a partial by its full path, for example `partial "common/logo.html"`. A
 partial that starts serving both parts moves to `common/`. The project-level
 `qdrant-landing/layouts/partials/` (Markdown output, snippets, charts) is a
 separate override layer and keeps its own layout.
 
-Marketing pages get their templates through `type: marketing-26/<section>`, set
+Marketing pages get their templates through `type: marketing/<section>`, set
 in the section's `_index.md` and repeated under `cascade` for the pages inside.
 A new marketing section needs both lines, or its pages fall back to
 `layouts/_default/`, which has no header, footer, or styles. A page that sets
@@ -105,30 +105,29 @@ its root element with `data-shortcode="<name>"`, and
 `partials/common/shortcode-assets/` finds the markers in `.Content`. See
 `assets/shortcodes/README.md`.
 
-## The 2026 marketing design (marketing-26)
+## The marketing design
 
 New marketing pages use the brand kit's design, written from scratch in plain
 Hugo, CSS, and small ES modules. A section opts in with
-`type: marketing-26/<section>` in its `_index.md` (and under `cascade`), which
-gives its pages `layouts/marketing-26/baseof.html` and none of the old marketing
-CSS or partials. The kit,
+`type: marketing/<section>` in its `_index.md` (and under `cascade`), which
+gives its pages `layouts/marketing/baseof.html`. The kit,
 [qdrant/qdrant-brand-kit](https://github.com/qdrant/qdrant-brand-kit), is an npm
 git dependency pinned in `themes/qdrant-2024/package.hugo.json`; `config.toml`
 mounts its CSS and SVGs under `assets/brand-kit/` and Lucide icons under
 `assets/lucide/`. Defining those mounts replaced Hugo's default mounts, so the
 project's own folders are listed there too. The catalog at
-`/marketing-26/catalog/` is built only on request, with
+`/marketing/catalog/` is built only on request, with
 `HUGO_PARAMS_CATALOG=true hugo serve`, and never in production. Pages on the
 new design are at their real URLs, each a folder in `content/` with one file
 per section. To list them, run this in `qdrant-landing/`; pages inside a
 listed section, such as blog posts, get the type through its `cascade`:
 
 ```bash
-grep -l "type: marketing-26/" content/*/_index.md content/*/*/index.md
+grep -l "type: marketing/" content/*/_index.md content/*/*/index.md
 ```
 
 Pages whose folder holds other pages (home, blog, pricing, security, events)
-keep their section files in `content/page-sections/`. Read the `marketing-26-*`
+keep their section files in `content/page-sections/`. Read the `marketing-*`
 skills before changing anything in it.
 
 ## Every page has two outputs

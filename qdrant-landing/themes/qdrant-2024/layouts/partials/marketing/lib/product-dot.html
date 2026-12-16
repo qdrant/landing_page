@@ -1,0 +1,7 @@
+{{- /*
+  product-dot: kept for callers from before 2026-12-05, when the kit drew a product as a colored dot; it now renders
+  the product's mark, the website's hexagon in its color (lib/product-mark.html). Use product-mark.html.
+
+  Params: the tone (string): indigo, teal, blue, purple, green, orange, pink, or amaranth
+*/ -}}
+{{- partial "marketing/lib/product-mark.html" . -}}

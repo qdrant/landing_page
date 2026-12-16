@@ -1,9 +1,9 @@
 ---
-# The Resilience page on the marketing-26 design, at /resilience/.
+# The Resilience page on the marketing design, at /resilience/.
 #
 # Its sections are the other files in this folder, in the order of their weights
-# (partials/marketing-26/lib/page-sections.html). Each one's `section` names its partial
-# (partials/marketing-26/sections/<section>.html), and the rest of its front matter is that section's params.
+# (partials/marketing/lib/page-sections.html). Each one's `section` names its partial
+# (partials/marketing/sections/<section>.html), and the rest of its front matter is that section's params.
 
 title: 'Qdrant Cloud Resilience: Replication, Failover, and Multi-AZ'
 description: Replication, automatic failover, rolling upgrades, and backups on Qdrant Cloud. Add Multi-AZ on Premium for zone-level resilience and an uptime SLA of up to 99.95%.
@@ -13,7 +13,7 @@ journeyTracking: true
 
 # The brand kit's Resilience page (qdrant-brand-kit web/pages/resilience.tsx), with its copy word for word
 # (web/content/resilience.ts). Where the kit has no link target ("#") or no answer, the old page's are used.
-type: marketing-26/resilience
+type: marketing/resilience
 outputs: [html, markdown]
 cascade:
   # The section files: listed only here, never pages of their own.

@@ -1,5 +1,5 @@
 ---
-# The 404 page's copy (themes/qdrant-2024/layouts/404.html, partials/marketing-26/sections/not-found.html), as the
+# The 404 page's copy (themes/qdrant-2024/layouts/404.html, partials/marketing/sections/not-found.html), as the
 # kit's web/content/listings.ts (notFoundPage). The title is the page's H1.
 title: Oops! We can't find the page you were looking for.
 code: "404"

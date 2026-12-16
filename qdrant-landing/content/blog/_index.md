@@ -1,17 +1,17 @@
 ---
-# The blog's index on the marketing-26 design. It follows the brand kit's web/pages/blog.tsx: the page opens on its
+# The blog's index on the marketing design. It follows the brand kit's web/pages/blog.tsx: the page opens on its
 # posts under the kit's heading, with the search beside it, and no header band or newsletter (the footer has the
 # sign-up). The posts are listed as the old blog listed them (sections/blog-grid.html), with their preview images.
 #
 # Its sections are the files in content/page-sections/blog/ (`sectionsFrom`, since this folder holds the posts), in
-# the order of their weights (partials/marketing-26/lib/page-sections.html). Each one's `section` names its partial
-# (partials/marketing-26/sections/<section>.html), and the rest of its front matter is that section's params.
+# the order of their weights (partials/marketing/lib/page-sections.html). Each one's `section` names its partial
+# (partials/marketing/sections/<section>.html), and the rest of its front matter is that section's params.
 #
 # Every post shows as the kit's blog post (web/pages/blog-post.tsx): the article section, through the cascade. Its
-# Markdown output is the old blog's (layouts/marketing-26/blog-post/single.markdown.md).
+# Markdown output is the old blog's (layouts/marketing/blog-post/single.markdown.md).
 
 title: Qdrant Blog
-type: marketing-26/blog
+type: marketing/blog
 short_description: "News, releases, customer stories, and engineering posts from the Qdrant team on vector search, RAG, and AI agents."
 description: A place to learn how to become an expert traveler through vector space. Subscribe and we will update you on features and news.
 sectionsFrom: /page-sections/blog
@@ -81,7 +81,7 @@ aliases: # There is no need to add aliases for future new tags and categories!
   - /categories/vector-space-talk
 cascade:
   - target: { kind: page }
-    type: marketing-26/blog-post
+    type: marketing/blog-post
     params:
       sections: [{ section: article }]
 ---

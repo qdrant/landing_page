@@ -1,7 +1,7 @@
 ---
 # The kit's `featured`, for launch the ANN benchmarks (PMM 2026-12-15): its header, facts, and results, with the
 # charts of web/pages/benchmarks-hub.tsx (FrontierChart, DatasetBars) and their labels. The data is
-# data/marketing-26/single-node-benchmark.json. The kit's held OpenSearch benchmark (`heldFeatured`) isn't cleared for
+# data/marketing/single-node-benchmark.json. The kit's held OpenSearch benchmark (`heldFeatured`) isn't cleared for
 # publication and isn't here.
 section: feature-tabs
 weight: 30

@@ -7,7 +7,7 @@ directories and nothing else:
 |---|---|---|
 | `lib/` | nobody in particular | Part-neutral code: analytics and consent, code blocks, heading anchors, third-party wrappers, shared Sass values |
 | `shortcodes/` | the shortcode | Styles and scripts for content shortcodes, loaded only where a shortcode is used |
-| `marketing-26/` | the 2026 marketing design | Pages whose `type` starts with `marketing-26/`; see `marketing-26/README.md` |
+| `marketing/` | the 2026 marketing design | Pages whose `type` starts with `marketing/`; see `marketing/README.md` |
 | `docs/` | the documentation part | The `documentation`, `learn`, `course`, and `articles` sections |
 
 ## Dependencies point toward `lib/`
@@ -16,11 +16,11 @@ directories and nothing else:
 |---|---|
 | `lib/` | `lib/`, `node_modules` |
 | `shortcodes/` | `shortcodes/`, `lib/`, `node_modules` |
-| `marketing-26/` | `marketing-26/`, `lib/`, `node_modules`, and the brand kit under `assets/brand-kit/` |
+| `marketing/` | `marketing/`, `lib/`, `node_modules`, and the brand kit under `assets/brand-kit/` |
 | `docs/` | `docs/`, `lib/`, `node_modules` |
 
-`marketing-26/` and `docs/` never import from each other. The old marketing
-design's `marketing/` directory was removed in December 2026.
+`marketing/` and `docs/` never import from each other. The design before this one was removed in
+December 2026, and `marketing-26/` was renamed `marketing/`.
 
 Nothing imports from `shortcodes/` except shortcodes. Templates load shortcode
 assets; see `shortcodes/README.md`.
@@ -29,7 +29,7 @@ assets; see `shortcodes/README.md`.
 
 | Assets | Template |
 |---|---|
-| `marketing-26/` | `layouts/partials/marketing-26/{css,fonts,scripts}.html` |
+| `marketing/` | `layouts/partials/marketing/{css,fonts,scripts}.html` |
 | `docs/` | `layouts/partials/documentation/{css,js,js-head}.html` |
 | `lib/analytics/` | `layouts/partials/common/analytics/{head,body}.html` |
 | `lib/code-blocks/` | `layouts/partials/common/code-blocks/{css,js}.html` |

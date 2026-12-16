@@ -1,5 +1,5 @@
 ---
-# The benchmarks page on the marketing-26 design, at /benchmarks/. It follows the brand kit's web/pages/benchmarks-hub.tsx
+# The benchmarks page on the marketing design, at /benchmarks/. It follows the brand kit's web/pages/benchmarks-hub.tsx
 # (out of draft 2026-12-15), with its copy word for word from the kit's web/content/benchmarks-hub.ts: the featured
 # benchmark, the benchmark log, datasets and tooling, the FAQ, and the closing call to action. The description, keywords,
 # preview image, and schema are the old page's.
@@ -13,7 +13,7 @@ aliases:
   - /benchmarks/filtered-search-intro/
   - /benchmarks/benchmark-faq/
 title: Vector Search Benchmarks
-type: marketing-26/benchmarks
+type: marketing/benchmarks
 outputs: [html, markdown]
 sectionsFrom: /page-sections/benchmarks
 description: The first comparative benchmark and benchmarking framework for vector search engines.

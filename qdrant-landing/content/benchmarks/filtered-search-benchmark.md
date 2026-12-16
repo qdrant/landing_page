@@ -13,7 +13,7 @@ description: '<b> Updated: Feb 2023 </b>'
 filter_data: /benchmarks/filter-result-2023-02-03.json
 date: 2023-02-13
 weight: 4
-# The page on the marketing-26 design, at /benchmarks/filtered-search-benchmark/. The other benchmark pages and the
+# The page on the marketing design, at /benchmarks/filtered-search-benchmark/. The other benchmark pages and the
 # /benchmarks/ list stay on the old design, which still reads this file's title, description, filter_data, and body,
 # so they stay as they were (the title stays empty, as on the site). The new page follows the brand kit's
 # web/pages/filtered-search-benchmark.tsx: its sections are listed here, with the kit's copy word for word from
@@ -22,7 +22,7 @@ weight: 4
 # and Filter search. Like the site, it plots each engine's RPS against its precision in one scatter (the kit's
 # content/filtered-search-benchmark.ts, design lead, 2026-12-09), so the data holds those two. The notes repeat this
 # file's body, word for word.
-type: marketing-26/benchmarks
+type: marketing/benchmarks
 outputs: [html, markdown]
 sections:
   - section: page-header
