@@ -4,6 +4,8 @@ short_description: "Run similarity, hybrid, and multimodal search in Qdrant with
 description: "Search Qdrant with similarity, hybrid, and multimodal queries — apply payload filters, combine query stages, and tune relevance and latency for production AI."
 weight: 210
 partition: develop
+sitemap:
+  disable: true
 ---
 
 # Search

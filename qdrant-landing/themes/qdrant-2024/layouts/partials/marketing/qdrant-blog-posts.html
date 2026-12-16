@@ -1,26 +1,7 @@
 <section class="qdrant-blog-posts">
   <div class="container">
     <div class="qdrant-blog-posts__articles row gx-4 gx-md-5">
-      {{ $all := ($.Site.GetPage "blog" .Section).Pages.ByPublishDate.Reverse }}
-
-
-      <!-- Remove first 4 featured posts from $all -->
-      {{ $featured := where $all ".Params.featured" true }}
-      {{ $notFeatured := where $all ".Params.featured" false }}
-
-
-      <!-- All but first 4 featured posts -->
-      {{ $oldFeatured := after 4 $featured }}
-
-
-      <!-- Concatenate old featured post with all non-featured -->
-      {{ $allBut4Featured := $oldFeatured | append $notFeatured }}
-
-
-      <!-- Sort by publish date again -->
-      {{ $allBut4Featured := $allBut4Featured.ByPublishDate.Reverse }}
-
-      {{ $paginator := .Paginate $allBut4Featured 9 }}
+      {{ $paginator := partial "marketing/blog-paginator.html" . }}
       {{ range $paginator.Pages }}
         {{ .Scratch.Set "scope" "list" }}
 
