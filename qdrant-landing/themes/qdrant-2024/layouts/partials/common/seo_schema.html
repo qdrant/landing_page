@@ -132,8 +132,74 @@
 
 
 <!-- Preview Image -->
-<!-- Every page shares the site's preview image, `preview_image` in config.toml. -->
 {{ $image := .Site.Params.preview_image }}
+
+{{ if .Params.preview_image }}
+  {{ $image := .Params.preview_image }}
+{{ end }}
+
+{{ $slug := .Params.slug }}
+
+
+<!-- Check image exist in `static` path -->
+{{ with .File }}
+  {{ $preview_image_base :=  path.Join "static" .Dir $slug }}
+  {{ $preview_image := printf "%s-social-preview.png" $preview_image_base }}
+  {{ $preview_image_exists := fileExists $preview_image }}
+
+  {{ if not $preview_image_exists }}
+    {{ $preview_image = printf "%s-social-preview.jpg" $preview_image_base }}
+    {{ $preview_image_exists = fileExists $preview_image }}
+  {{ end }}
+
+  {{ if not $preview_image_exists }}
+    {{ $preview_image =  path.Join "static" .Dir $slug "preview" "social_preview.jpg" }}
+    {{ $preview_image_exists = fileExists $preview_image }}
+  {{ end }}
+
+  {{ if not $preview_image_exists }}
+    {{ $preview_image =  path.Join "static" .Dir $slug "preview" "social_preview.png" }}
+    {{ $preview_image_exists = fileExists $preview_image }}
+  {{ end }}
+
+  {{ if not $preview_image_exists }}
+    {{ $preview_image =  path.Join "static" .Dir .ContentBaseName "preview" "social_preview.jpg" }}
+    {{ $preview_image_exists = fileExists $preview_image }}
+  {{ end }}
+
+  {{ if not $preview_image_exists }}
+    {{ $preview_image =  path.Join "static" .Dir .ContentBaseName "preview" "social_preview.png" }}
+    {{ $preview_image_exists = fileExists $preview_image }}
+  {{ end }}
+
+  {{ if not $preview_image_exists }}
+    {{ $preview_image_base =  path.Join "static" .Dir .ContentBaseName }}
+    {{ $preview_image = printf "%s-social-preview.png" $preview_image_base }}
+    {{ $preview_image_exists = fileExists $preview_image }}
+  {{ end }}
+
+  {{ if not $preview_image_exists }}
+    {{ $preview_image = printf "%s-social-preview.jpg" $preview_image_base }}
+    {{ $preview_image_exists = fileExists $preview_image }}
+  {{ end }}
+
+  {{ if not $preview_image_exists }}
+    <!-- If there are no image for document, check preview for the section -->
+    {{ $preview_image_base =  path.Join "static" .Dir }}
+    {{ $preview_image =  path.Join $preview_image_base "social-preview.png" }}
+    {{ $preview_image_exists = fileExists $preview_image }}
+  {{ end }}
+
+  {{ if $preview_image_exists }}
+    {{ $preview_image = strings.TrimPrefix "static/" $preview_image }}
+    {{ $preview_image = strings.TrimPrefix "/static" $preview_image }}
+    {{ $image = $preview_image }}
+  {{ end }}
+{{ end }}
+
+{{ if .Params.social_preview_image }}
+  {{ $image = .Params.social_preview_image }}
+{{ end }}
 
 
 <meta name="image" property="og:image" content="{{ $image | absURL }}" />
