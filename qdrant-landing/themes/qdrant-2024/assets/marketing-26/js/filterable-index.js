@@ -92,8 +92,25 @@ class QdFilterableIndex extends HTMLElement {
     this.sortBy(this.sorts.some((s) => s.id === id) ? id : this.sorts[0].id, false);
   }
 
-  // The URL from the controls; other parameters stay.
+  // The URL from the controls; other parameters stay. Safari throws when a page calls replaceState more than 100
+  // times in 10 seconds (a held Backspace in the search can), so a refused write never breaks the directory: it is
+  // tried again once things are quiet, with the controls as they are then.
   write() {
+    clearTimeout(this.retry);
+    try {
+      this.writeNow();
+    } catch {
+      this.retry = setTimeout(() => {
+        try {
+          this.writeNow();
+        } catch {
+          // Still refused: the directory works, its URL is behind until the next change.
+        }
+      }, 1000);
+    }
+  }
+
+  writeNow() {
     const url = new URL(window.location.href);
     const names = new Set(this.boxes.map((box) => box.name));
     [...names, ...Object.keys(this.alias), 'q', 'sort'].forEach((key) => url.searchParams.delete(key));
@@ -298,7 +315,6 @@ class QdFilterableIndex extends HTMLElement {
       if (on) shown += 1;
     });
 
-    this.write();
     this.count.textContent = String(shown);
     // The count names what it counts, one or many (the kit's 1.6): "1 story", "12 stories".
     this.countLabel.textContent = this.countLabel.dataset[shown === 1 ? 'one' : 'many'];
@@ -314,6 +330,8 @@ class QdFilterableIndex extends HTMLElement {
     if (this.sheetClear) this.sheetClear.disabled = active === 0 && !query;
     const count = this.sheetCount?.querySelector('span');
     if (count) count.textContent = `Show ${shown} ${this.countLabel.dataset[shown === 1 ? 'one' : 'many']}`;
+    // Last, after the page shows the result.
+    this.write();
   }
 }
 
