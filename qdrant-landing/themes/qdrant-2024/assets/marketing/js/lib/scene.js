@@ -111,8 +111,9 @@ export function mountCanvasScene(canvas, scene, { eager = false } = {}) {
  * animation frame while it's on screen in a visible tab. Every scene here, canvas or shader, draws through a pacer
  * that adds what the runtime doesn't have (the owner asked for these, 2026-12-16):
  *   - the visitor is away: no drawing, and no CSS animation (data-away), while the window has lost focus and the
- *     page has had no input for a second (they work in another app), or after 30 seconds with no input at all. The
- *     scene keeps its last frame and carries on with the first input. Input: pointer moves and presses, the wheel,
+ *     page has had no input for a second (they work in another app), or after two minutes with no input at all. A
+ *     scene slows to a stop over EASE rather than freezing, keeps its last frame, and gets back up to speed the same
+ *     way with the first input; a pulse in mid-run finishes it first. Input: pointer moves and presses, the wheel,
  *     scrolling, keys, touches.
  *   - frames run late: a scene drops to 30 frames a second while the page's frames come slower than 45 a second, or
  *     while the scene's own drawing takes more than 8ms of a frame, for a second; it goes back to every frame after
@@ -124,7 +125,7 @@ export function mountCanvasScene(canvas, scene, { eager = false } = {}) {
  * A frame right after setup (a resize or theme change clears the canvas) always draws, so a paused scene never shows
  * an empty canvas. Remove a part only when the kit's runtime does the same, or the look it protects changes.
  */
-const IDLE_MS = 30_000;
+const IDLE_MS = 120_000;
 const AWAY_MS = 1_000;
 let lastInput = performance.now();
 let focused = document.hasFocus();
@@ -147,11 +148,64 @@ const away = () => {
 };
 // The page's CSS animations (the kit's marquees, beams and pulses) pause with the scenes: scene.css pauses every
 // animation under data-away on <html>, checked once a second.
-setInterval(() => document.documentElement.toggleAttribute('data-away', away()), 1000);
+//
+// Except a pulse in mid-run: the kit's pulses run for a moment, then rest for most of their cycle (the compliance
+// tile's for 2s of 8, the footer status's for 1s of 6), and one stopped halfway looks broken. So a running pulse is
+// marked data-finishing, which scene.css leaves running, until it reaches its rest. The rest is read from the kit's
+// keyframes: where they stop changing. Pausing stays with CSS: a pause() from script would make the browser ignore
+// animation-play-state from then on, and with it the kit's off-screen pause (data-web-offscreen).
+const PULSES = '.web-seal-pulse, .web-status-pulse';
+const looks = (keyframe) => {
+  const { offset, computedOffset, easing, composite, ...look } = keyframe;
+  return JSON.stringify(Object.entries(look).sort());
+};
+// Milliseconds until a running animation reaches the rest at the end of its cycle; 0 when it's there, or not running.
+function untilRest(animation) {
+  if (animation.playState !== 'running' || animation.playbackRate !== 1) return 0;
+  const { localTime, delay, duration } = animation.effect.getComputedTiming();
+  if (animation.effect.getTiming().direction !== 'normal' || !(duration > 0) || localTime < delay) return 0;
+  const frames = animation.effect.getKeyframes();
+  let rest = frames.length - 1;
+  while (rest > 0 && looks(frames[rest - 1]) === looks(frames.at(-1))) rest--;
+  const into = (localTime - delay) % duration;
+  return Math.max(0, frames[rest].computedOffset * duration - into);
+}
+const finishing = new Map(); // a pulse marked data-finishing, and the timer that takes the mark off
+let wasAway = false;
+// Once a page: this file is bundled into more than one script (page-space.js, diagrams.js), each with its own copy.
+const WATCHING = Symbol.for('qdrant.scene.away');
+if (!globalThis[WATCHING]) globalThis[WATCHING] = setInterval(() => {
+  const now = away();
+  if (now && !wasAway) {
+    for (const pulse of document.querySelectorAll(PULSES)) {
+      // subtree: the footer status's pulse runs on its ::after.
+      const wait = Math.max(0, ...pulse.getAnimations({ subtree: true }).map(untilRest));
+      if (!wait) continue;
+      pulse.toggleAttribute('data-finishing', true);
+      finishing.set(
+        pulse,
+        setTimeout(() => {
+          pulse.removeAttribute('data-finishing');
+          finishing.delete(pulse);
+        }, wait),
+      );
+    }
+  } else if (!now && wasAway) {
+    for (const [pulse, timer] of finishing) {
+      clearTimeout(timer);
+      pulse.removeAttribute('data-finishing');
+    }
+    finishing.clear();
+  }
+  wasAway = now;
+  document.documentElement.toggleAttribute('data-away', now);
+}, 1000);
 
 const GAP = 0.25;
+const EASE = 0.6; // seconds a scene takes to slow to a stop when the visitor goes away, and to get back up to speed
 function pacer() {
-  let paused = 0; // seconds taken out of the scene's time
+  let time = 0; // the scene's own time, in seconds
+  let rate = 1; // how fast that time runs: 1, easing down to 0 while the visitor is away
   let lastFrame = -1;
   let lastDraw = -1;
   let fresh = true; // set up since the last draw: the canvas may be empty
@@ -170,15 +224,22 @@ function pacer() {
         if (dt > 0 && dt < 0.1) interval += (dt - interval) * 0.1;
       }
       lastFrame = t;
+      const gone = away();
       if (!fresh) {
-        if (away()) return;
+        if (gone && rate === 0) return;
         if (slow && lastDraw >= 0 && t - lastDraw < 1 / 30 - 0.004) return;
       }
-      if (lastDraw >= 0 && t - lastDraw > GAP) paused += t - lastDraw - 1 / 60;
+      if (lastDraw < 0) time = t;
+      else {
+        // A gap over GAP (off screen, a hidden tab, a pause here) counts as one frame, so the scene doesn't race on.
+        const step = t - lastDraw > GAP ? 1 / 60 : t - lastDraw;
+        rate = gone ? Math.max(0, rate - step / EASE) : Math.min(1, rate + step / EASE);
+        time += step * rate;
+      }
       lastDraw = t;
       fresh = false;
       const start = performance.now();
-      draw(t - paused);
+      draw(time);
       cost += (performance.now() - start - cost) * 0.1;
       const late = interval > 1 / 45 || cost > 8;
       const fine = interval < 1 / 55 && cost < 4;
