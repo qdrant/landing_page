@@ -3,7 +3,7 @@ title: "Qdrant 1.21 - Faster Indexing & Approximate Sparse Search"
 draft: false
 slug: qdrant-1.21.x
 short_description: "Version 1.21 of Qdrant brings faster index builds with PiPNN and approximate sparse search."
-description: "Version 1.21 of Qdrant brings faster index builds with PiPNN, an indexing effort setting, approximate sparse search, per-prefetch scores, weighted DBSF, and partial results in batch queries."
+description: "Version 1.21 of Qdrant brings faster index builds with PiPNN, an indexing effort setting, approximate sparse search, per-shard rescoring, per-prefetch scores, weighted DBSF, and partial results in batch queries."
 preview_image: /blog/qdrant-1.21.x/social_preview.jpg
 social_preview_image: /blog/qdrant-1.21.x/social_preview.jpg
 date: 2026-12-15T00:00:00-01:00
@@ -21,6 +21,8 @@ tags:
 **Faster Indexing:** PiPNN, the new default indexing algorithm, builds the HNSW graph 5 to 8 times faster than classic HNSW, with slightly higher recall. A new indexing effort setting lets you trade build speed for search accuracy. Plus, faster indexing for full-text and multi-valued payload fields.
 
 **Approximate Sparse Search:** Cut long sparse queries down to their highest-weight dimensions. In our benchmarks, the slowest queries ran up to 2.6 times faster, while keeping 95% or more of the exact top 10 results.
+
+**Faster Rescoring:** With quantization, new collections now rescore candidates per shard instead of per segment, so searches rescore fewer original vectors.
 
 **Query API Improvements:** Retrieve the score of each prefetch in a hybrid query, weight prefetches in DBSF fusion, and keep the results of a batch when one of its queries fails.
 
@@ -108,9 +110,28 @@ You set the parameter per search request, so you can use it without reindexing. 
 
 In our [benchmarks](/articles/sparse-query-cutting/) on 2 million documents, with long documents as queries, a moderate cut kept 95% or more of the exact top 10 results for each of the four models we tested. At the same time, the slowest queries (p95 and p99) ran 1.4 to 2.6 times faster. In hybrid search, cutting only the sparse side gave the same results.
 
-## Query API Improvements
+## Faster Rescoring with Quantization
 
 ![Section 4](/blog/qdrant-1.21.x/section-4.png)
+
+With [quantization](/documentation/manage-data/quantization/), Qdrant first searches a compressed copy of the vectors before optionally [rescoring](/documentation/manage-data/quantization/#rescoring-and-oversampling-results) the best candidates with the original vectors for better accuracy. Until now, rescoring happened per [segment](/documentation/manage-data/storage/): each segment of a shard rescored the full number of candidates, so a shard with many segments rescored many more vectors than needed.
+
+Version 1.21 switches to rescoring per shard instead of per segment. Each segment now rescores just its share of the candidates, which is faster. The gain is largest when the original vectors are on disk and a shard has many segments.
+
+Rescoring per shard is the default for new collections. Collections created before version 1.21 keep rescoring per segment. You can switch an existing collection to the new default without rebuilding anything, and the change applies to the next search. To switch, set `rescoring_strategy` to `auto`:
+
+```http
+PATCH /collections/{collection_name}
+{
+  "rescoring_strategy": "auto"
+}
+```
+
+Rescoring fewer vectors can cause a drop in recall. If you see that, raise the [`oversampling` search parameter](/documentation/manage-data/quantization/#searching-with-quantization) to rescore more candidates.
+
+## Query API Improvements
+
+![Section 5](/blog/qdrant-1.21.x/section-5.png)
 
 Several improvements to the [Query API](/documentation/search/hybrid-queries/) make hybrid and batch queries more flexible: per-prefetch scores in query results, weighted DBSF fusion, and partial results in batch queries.
 
@@ -184,7 +205,7 @@ POST /collections/{collection_name}/points/query/batch
 
 ## What Else Is New
 
-![Section 5](/blog/qdrant-1.21.x/section-5.png)
+![Section 6](/blog/qdrant-1.21.x/section-6.png)
 
 - **Enforce Tenant Filters:** In a [multitenant collection](/documentation/manage-data/multitenancy/#enforce-tenant-filters), a read without a tenant filter can return the points of every tenant. With the new [`require_tenant_filter` strict mode option](/documentation/ops-configuration/administration/#require-a-tenant-filter), Qdrant rejects filter-based reads that don't match on a tenant key.
 - **Geo Distance to the Nearest Point:** When a payload field holds several geo points, the [`geo_distance` formula](/documentation/search/search-relevance/#score-boosting) now uses the distance to the nearest one, for example the closest branch of a store chain.
@@ -197,7 +218,7 @@ For a full list of all changes in version 1.21, see the [changelog](https://gith
 
 ## Upgrading to Version 1.21
 
-![Section 6](/blog/qdrant-1.21.x/section-6.png)
+![Section 7](/blog/qdrant-1.21.x/section-7.png)
 
 On Qdrant Cloud, navigate to the Cluster Details screen and select Version 1.21 from the dropdown menu. The upgrade process may take a few moments.
 
@@ -213,6 +234,6 @@ Need help with your upgrade? The [Qdrant Advisor agent skill](/documentation/age
 
 ## Engage
 
-![Section 7](/blog/qdrant-1.21.x/section-7.png)
+![Section 8](/blog/qdrant-1.21.x/section-8.png)
 
 We would love to hear your thoughts on this release. If you have any questions or feedback, join our [Discord](https://discord.gg/qdrant) or create an issue on [GitHub](https://github.com/qdrant/qdrant/issues).
