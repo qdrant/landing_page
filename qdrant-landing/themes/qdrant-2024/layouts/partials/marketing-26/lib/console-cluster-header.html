@@ -1,0 +1,44 @@
+{{- /*
+  console-cluster-header: the top of a cluster's page in the Console port, as the kit's ClusterScreen draws it
+  (product/console/cluster.tsx): the cluster's name and status, its labels, Scale Cluster, Cluster UI and More
+  actions, then the cluster's tabs with the current one in indigo. For lib/console-metrics.html and
+  lib/console-cluster-overview.html. The name is a paragraph in the kit's h1 look (the page keeps one H1).
+
+  Still, as the kit's go to other Console screens and this port has none: the actions and the tabs other than the
+  current one, drawn as the kit draws them, with aria-disabled; the tabs are plain buttons, as in the Web UI port.
+
+  Params:
+    cluster  map     required, a cluster from data/marketing-26/console.yaml (name, status, labels)
+    tab      string  required, the current tab's value ("overview", "metrics")
+*/ -}}
+{{- $d := index hugo.Data "marketing-26" "console" -}}
+{{- $c := .cluster -}}
+{{- $tab := .tab -}}
+{{- $inert := dict "aria-disabled" "true" "data-inert" "" -}}
+<div class="console-app__cluster-header">
+  <div class="console-app__cluster-id">
+    <div class="console-app__cluster-name">
+      <p class="console-app__heading">{{ $c.name }}</p>
+      {{ partial "marketing-26/lib/console-status.html" (dict "label" $c.status "tone" (cond (eq $c.status "HEALTHY") "success" "neutral")) }}
+    </div>
+    <div class="console-app__labels">
+      {{ partial "marketing-26/icon.html" (dict "name" "tag" "size" 14 "label" "Labels" "class" "console-app__muted") }}
+      {{- range $c.labels }}
+      <span class="console-app__label-badge">{{ . }}</span>
+      {{- end }}
+    </div>
+  </div>
+  <div class="console-app__cluster-actions">
+    {{ partial "marketing-26/components/button.html" (dict "label" "Scale Cluster" "variant" "outline" "size" "sm" "icon" "arrow-up-down" "iconEnd" true "attrs" $inert) }}
+    {{ partial "marketing-26/components/button.html" (dict "label" "Cluster UI" "size" "sm" "icon" "square-code" "iconEnd" true "attrs" $inert) }}
+    {{ partial "marketing-26/components/button.html" (dict "label" "More actions" "variant" "ghost" "size" "icon-sm" "icon" "ellipsis" "attrs" $inert) }}
+  </div>
+</div>
+
+<div class="console-app__tabs" role="group" aria-label="Cluster">
+  {{- range $d.clusterTabs }}
+  {{- $on := eq .value $tab }}
+  <button class="console-app__tab" type="button"{{ if $on }} aria-current="true"{{ else }} aria-disabled="true"{{ end }}>{{ .label }}</button>
+  {{- end }}
+</div>
+{{- /* */ -}}

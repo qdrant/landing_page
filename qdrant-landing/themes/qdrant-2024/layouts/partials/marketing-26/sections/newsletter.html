@@ -34,7 +34,7 @@
 {{- $button := partial "marketing-26/components/button.html" (dict "label" (.submit | default "Subscribe") "type" "submit" "variant" "secondary" "decided" true) -}}
 {{- $form := "" -}}
 {{- with .hubspot }}
-  {{- $form = printf `<div class="newsletter__form">%s</div>` (partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $base) "region" .region "portalId" .portalId "formId" .formId "submit" ($.submit | default "Subscribe"))) -}}
+  {{- $form = printf `<div class="newsletter__form">%s</div>` (partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $base) "region" .region "portalId" .portalId "formId" .formId "submit" ($.submit | default "Subscribe") "stack" true)) -}}
 {{- else }}
 {{- $form = printf `<form class="newsletter__form" method="dialog"><label class="visually-hidden" for="%s-email">Email</label><input class="newsletter__input" id="%s-email" type="email" name="email" required placeholder="%s" autocomplete="email">%s</form>`
       $base $base (htmlEscape (.placeholder | default "Enter your email")) $button -}}

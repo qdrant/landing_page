@@ -59,7 +59,7 @@
       <div class="footer__newsletter web-plate">
         <p class="footer__card-title">{{ .title }}</p>
         {{- with .hubspot }}
-          {{- partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" "footer-newsletter" "region" .region "portalId" .portalId "formId" .formId "submit" "Subscribe") }}
+          {{- partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" "footer-newsletter" "region" .region "portalId" .portalId "formId" .formId "submit" "Subscribe" "submitVariant" "primary") }}
         {{- end }}
       </div>
       {{- end }}

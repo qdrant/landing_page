@@ -71,6 +71,12 @@
 .hubspot-form[data-look="site-form"] .hs-form-required {
   color: var(--muted-foreground);
 }
+/* A group's label is its legend (FieldLegend, variant label): its line 1.625 (text-xs/relaxed), its marker a space
+   after it. */
+.hubspot-form[data-look="site-form"] :is(.hs-fieldtype-radio, .hs-fieldtype-checkbox) > label {
+  gap: var(--qd-spacing-4);
+  line-height: 1.625;
+}
 
 /* Input, Textarea, and NativeSelect: the input tokens, 14px (the input font size from md, line 1.625). */
 .site-form__control,
@@ -271,6 +277,10 @@ textarea.site-form__control,
   /* A field's help text, between its label and its control. */
   & .hs-field-desc {
     margin: 0;
+    /* 4px under the label when the control follows it (FieldDescription's nth-last-2:-mt-1). */
+    &:has(+ .input) {
+      margin-block-start: calc(var(--qd-spacing-4) * -1);
+    }
     padding: 0;
     color: var(--muted-foreground);
     font-size: var(--qd-font-size-12);
@@ -286,20 +296,19 @@ textarea.site-form__control,
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  /* reCAPTCHA's field, empty when the form has none on the page. */
-  & .hs-recaptcha:not(:has(iframe)) {
-    display: none;
-  }
-  /* The consent text, the privacy note, and the button: full rows, 24px after the fields as in the site form. */
+  /* The consent text, the fine print, and the button: full rows, 24px after what precedes them, as the site form's
+     note and button after its fields (the grid's 20px and 4px more). */
   & .legal-consent-container,
   & .hs-submit {
     grid-column: 1 / -1;
+  }
+  & :is(.legal-consent-container, .hs-submit, fieldset > .hs-richtext, form > div:not([class]):has(> .hs-richtext)) {
+    margin-block-start: var(--qd-spacing-4);
   }
   & .legal-consent-container {
     display: flex;
     flex-direction: column;
     gap: var(--qd-spacing-12);
-    margin-block-start: 4px;
     /* .text-xsmall, the site form's note */
     color: var(--muted-foreground);
     font-size: var(--qd-font-size-12);
@@ -310,7 +319,7 @@ textarea.site-form__control,
     }
   }
   /* A group of radios or checkboxes, 12px apart (RadioGroup's gap). */
-  & .inputs-list {
+  & .inputs-list:not(.tab-list) {
     display: flex;
     flex-direction: column;
     gap: var(--qd-spacing-12);
@@ -318,9 +327,21 @@ textarea.site-form__control,
     padding: 0;
     list-style: none;
   }
+  /* Any of several options (checkboxes): two columns from sm, as the site form's choices. */
+  @media (width >= 640px) {
+    & .hs-fieldtype-checkbox .inputs-list:has(> li + li) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  /* One of several options (radios): the site form's tab pills, which js/hubspot-form.js makes of HubSpot's list
+     (components/tabs.css draws them); each option's list item steps aside. */
+  & .tab-list > li {
+    display: contents;
+  }
   /* A checkbox's or radio's label holds its input: the label is the horizontal field, the check drawn over a
      checkbox. */
-  & :is(.hs-form-booleancheckbox-display, .hs-form-checkbox-display, .hs-form-radio-display) {
+  & :is(.hs-form-booleancheckbox-display, .hs-form-checkbox-display, .hs-form-radio-display):not(.tab) {
     position: relative;
     display: flex;
     align-items: center;

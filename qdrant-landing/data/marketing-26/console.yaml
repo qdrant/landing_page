@@ -1,8 +1,10 @@
 # The Qdrant Cloud Console's example content, for the marketing-26 port of the kit's product library
 # (visuals/console-app.html: the create-cluster screen, a cluster's Metrics tab and a Hybrid Cloud environment;
-# visuals/console-pick-card.html: the cluster list on a card). Copied from the pinned kit's product/content/console.ts
-# (labels verbatim from the live Console, values illustrative): keep it in step when the kit is bumped, with
-# product/console/{shell,create-cluster,cluster,metrics,hybrid,clusters}.tsx for the screens' rules.
+# visuals/console-pick-card.html: the cluster list on a card; the Resilience page's still screens,
+# visuals/console-create-cluster.html, console-cluster-overview.html and console-backup-schedule.html). Copied from
+# the pinned kit's product/content/console.ts (labels verbatim from the live Console, values illustrative): keep it in
+# step when the kit is bumped, with product/console/{shell,create-cluster,cluster,metrics,hybrid,clusters,backups}.tsx
+# for the screens' rules.
 
 account:
   name: John Doe’s Account
@@ -197,14 +199,45 @@ createStart:
 # (region == environment.name), the pick card the ones in `pickCardRows`. Disk, RAM, vCPU and GPU are per node.
 # Under a name the list shows the type: Hybrid for provider hybrid, Dedicated otherwise (`clusterType`).
 clusters:
-  - { name: ultimate-cluster-name, version: v1.19.2, status: HEALTHY, provider: aws, region: us-east-1, nodes: 1, disk: 8, ram: 2, vcpu: 0.5, gpu: 0 }
-  - { name: specific-gecko-rose, version: v1.20.0, status: HEALTHY, provider: aws, region: eu-central-1, nodes: 3, disk: 16, ram: 2, vcpu: 0.5, gpu: 0 }
-  - { name: complex-cluster, version: v1.20.0, status: UNKNOWN, provider: hybrid, region: hc-environment, nodes: 2, disk: 16, ram: 4, vcpu: 0.5, gpu: 1 }
-  - { name: test-cluster, version: v1.20.0, status: HEALTHY, provider: google-cloud, region: europe-west3, nodes: 3, disk: 16, ram: 4, vcpu: 0.5, gpu: 1 }
-  - { name: hc-testing, version: v1.20.0, status: HEALTHY, provider: hybrid, region: hc-environment, nodes: 1, disk: 16, ram: 4, vcpu: 1, gpu: 0 }
-  - { name: my-cluster, version: v1.19.2, status: UNKNOWN, provider: azure, region: eastus, nodes: 3, disk: 32, ram: 8, vcpu: 2, gpu: 0 }
-  - { name: environment-wt, version: v1.20.0, status: HEALTHY, provider: hybrid, region: hc-environment, nodes: 1, disk: 16, ram: 2, vcpu: 0.5, gpu: 0 }
-  - { name: hybrid-cloud, version: v1.19.2, status: UNKNOWN, provider: azure, region: germanywestcentral, nodes: 2, disk: 16, ram: 4, vcpu: 1, gpu: 0 }
+  - { name: ultimate-cluster-name, id: 417e7581-4aad-4627-8bf5-66c4fda3b364, labels: [cost_center:search, env:production], version: v1.19.2, status: HEALTHY, provider: aws, region: us-east-1, nodes: 1, disk: 8, ram: 2, vcpu: 0.5, gpu: 0 }
+  - { name: specific-gecko-rose, id: c36da2c8-4304-4c3f-b8c3-c8024ad4cbaf, labels: [cost_center:search, env:production], version: v1.20.0, status: HEALTHY, provider: aws, region: eu-central-1, nodes: 3, disk: 16, ram: 2, vcpu: 0.5, gpu: 0 }
+  - { name: complex-cluster, id: 8d0b6c1e-2f4a-4b7e-9c55-0e3f1a7b2d90, labels: [cost_center:platform, env:production], version: v1.20.0, status: UNKNOWN, provider: hybrid, region: hc-environment, nodes: 2, disk: 16, ram: 4, vcpu: 0.5, gpu: 1 }
+  - { name: test-cluster, id: 5a7e3f20-91c4-4d8b-a6f2-3b9e0c4d7f15, labels: [cost_center:search, env:testing], version: v1.20.0, status: HEALTHY, provider: google-cloud, region: europe-west3, nodes: 3, disk: 16, ram: 4, vcpu: 0.5, gpu: 1 }
+  - { name: hc-testing, id: b2f4c6d8-0a1e-4c3b-8d5f-7e9a1b3c5d70, labels: [cost_center:platform, env:testing], version: v1.20.0, status: HEALTHY, provider: hybrid, region: hc-environment, nodes: 1, disk: 16, ram: 4, vcpu: 1, gpu: 0 }
+  - { name: my-cluster, id: e1d3c5b7-9f2a-4e6c-b8d0-2a4c6e8f0b13, labels: [cost_center:recommendations, env:production], version: v1.19.2, status: UNKNOWN, provider: azure, region: eastus, nodes: 3, disk: 32, ram: 8, vcpu: 2, gpu: 0 }
+  - { name: environment-wt, id: f0e2d4c6-b8a1-4c3e-9f5d-1b3d5f7a9c24, labels: [cost_center:platform, env:testing], version: v1.20.0, status: HEALTHY, provider: hybrid, region: hc-environment, nodes: 1, disk: 16, ram: 2, vcpu: 0.5, gpu: 0 }
+  - { name: hybrid-cloud, id: a9c7e5d3-1b2f-4a8e-b6d4-c2e0f8a6b435, labels: [cost_center:search, env:production], version: v1.19.2, status: UNKNOWN, provider: azure, region: germanywestcentral, nodes: 2, disk: 16, ram: 4, vcpu: 1, gpu: 0 }
+
+# A cluster's Overview tab (product/content/console.ts; product/console/cluster.tsx, OverviewTab): the cluster the
+# Resilience page opens, Update Cluster (shown when its version isn't latestVersion), Access the Cluster and Use the
+# API. Each row's icon on a circle of its tone (product/lib/parts.tsx, iconTones).
+overviewCluster: ultimate-cluster-name
+latestVersion: v1.20.2
+# The endpoint's provider domain (endpointOf): https://<id>.<region>-0.<domain>.cloud.qdrant.io
+providerDomains: { aws: aws, google-cloud: gcp, azure: azure, hybrid: hybrid }
+# Illustrative usage per node, as fractions of the node's disk, RAM and vCPUs (cluster.tsx, `usage`).
+nodeUsage: [[0.021, 0.198, 0.09], [0.022, 0.146, 0.1], [0.015, 0.144, 0.09]]
+accessTheCluster:
+  - { title: Manage Collections, description: Create and view collections., icon: rectangle-ellipsis, tone: teal }
+  - { title: Access Cluster, description: Start working with your data., icon: lock-keyhole-open, tone: blue }
+  - { title: Try Sample Datasets, description: Explore ready-made datasets., icon: file-spreadsheet, tone: indigo }
+  - { title: Explore Tutorials, description: Learn Qdrant with interactive examples., icon: book-text, tone: orange }
+useTheApi: Use the Qdrant API to add, query, and manage vector data effortlessly.
+
+# "Set up Backup Schedule" (product/content/console.ts; product/console/backups.tsx, BackupScheduleCard), opened
+# without a cluster, so it asks for one. `perDay` is how many backups a frequency makes in a day, for the note
+# that counts the backups the schedule keeps.
+backupFrequencies:
+  - { value: 30m, label: Every 30 minutes, perDay: 48 }
+  - { value: hourly, label: Hourly, perDay: 24 }
+  - { value: daily, label: Daily, perDay: 1 }
+  - { value: weekly, label: Weekly, perDay: 0.14285714285714285 }
+  - { value: monthly, label: Monthly, perDay: 0.03333333333333333 }
+backupFrequency: daily
+backupName: daily-backup
+backupNameHelp: Use 4 to 72 letters, digits, hyphens or underscores. Every backup this schedule creates is named after it.
+backupStartTime: "1:00 AM (UTC)"
+backupRetention: "30"
 
 # A Hybrid Cloud environment (product/content/console.ts, `hybridEnvironment` and `hybridTabs`; product/console/hybrid.tsx).
 environment:

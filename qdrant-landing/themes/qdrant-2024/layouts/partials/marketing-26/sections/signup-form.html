@@ -17,7 +17,8 @@
     id                   string  optional, the section's id (the Serverless hero's button links to "form")
     hubspot              map     optional { region, portalId, formId }: the site's HubSpot form in the plate instead of
                                  the kit's fields, which aren't wired (components/hubspot-form.html); HubSpot draws
-                                 the form's own fields, and `form` keeps its submit text and the Markdown's fields
+                                 the form's own fields, and `form` keeps its title, its submit text, which fields share a row,
+                                 and the Markdown's fields
 
   Without benefits or the text around them, the heading takes the left column beside the form, sticky from lg (the
   Serverless page, where the reasons to join are the section above). Without `hubspot` the form isn't wired (see
@@ -36,7 +37,7 @@
       "kicker" .header.kicker "title" .header.title "description" .header.description) -}}
 {{- $form := "" -}}
 {{- with .hubspot }}
-  {{- $form = printf `<div class="site-form-tray web-tray"><div class="site-form web-plate">%s</div></div>` (partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $formId) "region" .region "portalId" .portalId "formId" .formId "submit" $.form.submit "look" "site-form")) | safeHTML -}}
+  {{- $form = partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $formId) "region" .region "portalId" .portalId "formId" .formId "submit" $.form.submit "look" "site-form" "form" $.form) -}}
 {{- else }}
   {{- $form = partial "marketing-26/components/site-form.html" (dict "id" $formId "page" .page "form" .form) -}}
 {{- end -}}

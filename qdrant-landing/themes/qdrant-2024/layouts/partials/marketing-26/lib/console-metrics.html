@@ -19,68 +19,11 @@
 {{- $c := $d.cluster -}}
 {{- $inert := dict "aria-disabled" "true" "data-inert" "" -}}
 
-<aside class="console-app__sidebar">
-  <div class="console-app__sidebar-header">
-    <span class="console-app__sidebar-logo">{{ partial "marketing-26/components/logo.html" (dict "height" "24px") }}</span>
-    <button class="button console-app__account" data-variant="outline" data-size="sm" type="button" aria-disabled="true" data-inert>
-      <span>{{ $d.account.name }}</span>{{ partial "marketing-26/icon.html" (dict "name" "chevrons-up-down" "size" 14) }}
-    </button>
-  </div>
-  <nav class="console-app__nav" aria-label="Console">
-    <ul class="console-app__menu">
-      {{- range $d.consoleNav }}
-      <li>
-        <button class="console-app__menu-button" type="button" aria-disabled="true"{{ if eq .label "Clusters" }} data-active aria-current="page"{{ end }}>
-          {{- partial "marketing-26/icon.html" (dict "name" .icon "size" 16) -}}
-          <span>{{ .label }}</span>
-        </button>
-      </li>
-      {{- end }}
-    </ul>
-  </nav>
-  <div class="console-app__sidebar-footer">
-    <div class="console-app__user">
-      <div class="console-app__user-text">
-        <span>{{ $d.account.user }}</span>
-        <span class="console-app__muted">{{ $d.account.email }}</span>
-      </div>
-      {{ partial "marketing-26/icon.html" (dict "name" "chevrons-up-down" "size" 14 "class" "console-app__muted") }}
-    </div>
-    <button class="console-app__menu-button" type="button" aria-disabled="true">
-      {{- partial "marketing-26/icon.html" (dict "name" "circle-help" "size" 16) -}}
-      <span>Get Support</span>
-    </button>
-  </div>
-</aside>
+{{ partial "marketing-26/lib/console-sidebar.html" (dict "active" "Clusters") }}
 
 <div class="console-app__main">
   <div class="console-app__cluster" data-screen="metrics">
-    <div class="console-app__cluster-header">
-      <div class="console-app__cluster-id">
-        <div class="console-app__cluster-name">
-          <p class="console-app__heading">{{ $c.name }}</p>
-          <span class="console-app__status"><span class="console-app__status-dot" aria-hidden="true"></span>{{ $c.status }}</span>
-        </div>
-        <div class="console-app__labels">
-          {{ partial "marketing-26/icon.html" (dict "name" "tag" "size" 14 "label" "Labels" "class" "console-app__muted") }}
-          {{- range $c.labels }}
-          <span class="console-app__label-badge">{{ . }}</span>
-          {{- end }}
-        </div>
-      </div>
-      <div class="console-app__cluster-actions">
-        {{ partial "marketing-26/components/button.html" (dict "label" "Scale Cluster" "variant" "outline" "size" "sm" "icon" "arrow-up-down" "iconEnd" true "attrs" $inert) }}
-        {{ partial "marketing-26/components/button.html" (dict "label" "Cluster UI" "size" "sm" "icon" "square-code" "iconEnd" true "attrs" $inert) }}
-        {{ partial "marketing-26/components/button.html" (dict "label" "More actions" "variant" "ghost" "size" "icon-sm" "icon" "ellipsis" "attrs" $inert) }}
-      </div>
-    </div>
-
-    <div class="console-app__tabs" role="group" aria-label="Cluster">
-      {{- range $d.clusterTabs }}
-      {{- $on := eq .value "metrics" }}
-      <button class="console-app__tab" type="button"{{ if $on }} aria-current="true"{{ else }} aria-disabled="true"{{ end }}>{{ .label }}</button>
-      {{- end }}
-    </div>
+    {{ partial "marketing-26/lib/console-cluster-header.html" (dict "cluster" $c "tab" "metrics") }}
 
     <div class="console-app__tab-content">
       <section class="console-app__card" aria-labelledby="{{ $id }}-banner" data-cc-banner>

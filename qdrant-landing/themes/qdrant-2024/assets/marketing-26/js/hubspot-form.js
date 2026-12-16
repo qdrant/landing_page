@@ -7,8 +7,12 @@
  *   - a honeypot field that disables the submit button when a bot fills it;
  *   - the explicit consent text instead of the legitimate-interest one, for countries that require it, when
  *     the form has a country field and both disclaimers.
- * In the site-form look (data-look="site-form"), the submit becomes the design system's large primary Button
- * (css/components/button.css); site-form.css styles the rest from HubSpot's own classes.
+ * The submit becomes the design system's Button (css/components/button.css): large and primary in the site-form look
+ * (data-look="site-form"), of data-submit-variant in the inline one. In the site-form look the fields named in
+ * data-half share a row (data-half on the field, as the site form's), and a choice of one (radios) becomes the
+ * website's tab pills (components/tabs.css), as the kit's site form draws it. HubSpot draws a field again when its
+ * dependent fields change, so these marks are put back when it does. site-form.css styles the rest from HubSpot's
+ * own classes.
  * HubSpot injects a base stylesheet with each form, outside any cascade layer, so it would beat every rule of
  * the site's. It is moved into the "hubspot" layer, the first (css/main.css), where it only fills in.
  * Once the form is sent, HubSpot replaces it with its thank-you message: it becomes a status message and takes the
@@ -62,12 +66,25 @@ function layerHubspotStyles() {
   }
 }
 
-function asButton(form) {
+function asButton(form, variant, size) {
   const submit = form.querySelector('.hs-button[type="submit"]');
   if (!submit) return;
   submit.classList.add('button');
-  submit.dataset.variant = 'primary';
-  submit.dataset.size = 'lg';
+  submit.dataset.variant = variant;
+  if (size) submit.dataset.size = size;
+}
+
+// The site form's layout and radio pills on HubSpot's markup (site-form.css).
+function asSiteForm(form, half) {
+  for (const name of half) {
+    form.querySelector(`.hs-form-field.hs_${CSS.escape(name)}`)?.setAttribute('data-half', '');
+  }
+  for (const list of form.querySelectorAll('.hs-fieldtype-radio .inputs-list:not(.tab-list)')) {
+    list.classList.add('tab-list', 'web-tray', 'site-form__pills');
+    list.dataset.wrap = '';
+    for (const label of list.querySelectorAll('.hs-form-radio-display')) label.classList.add('tab', 'site-form__pill');
+    for (const input of list.querySelectorAll('input[type="radio"]')) input.classList.add('visually-hidden');
+  }
 }
 
 // HubSpot adds the message after its onFormSubmitted callback, so wait for it to appear.
@@ -94,7 +111,8 @@ class QdHubspotForm extends HTMLElement {
   connectedCallback() {
     if (this.hasAttribute('data-rendered')) return;
     this.setAttribute('data-rendered', '');
-    const { region, portalId, formId, pageUrl, submit, look } = this.dataset;
+    const { region, portalId, formId, pageUrl, submit, look, submitVariant } = this.dataset;
+    const half = (this.dataset.half || '').split(' ').filter(Boolean);
 
     if (!window.hbspt?.forms) {
       const message = document.createElement('p');
@@ -120,7 +138,13 @@ class QdHubspotForm extends HTMLElement {
         if (!element) return;
         addHoneypot(element);
         syncConsent(element);
-        if (look === 'site-form') asButton(element);
+        if (look === 'site-form') {
+          asButton(element, 'primary', 'lg');
+          asSiteForm(element, half);
+          new MutationObserver(() => asSiteForm(element, half)).observe(element, { childList: true, subtree: true });
+        } else {
+          asButton(element, submitVariant || 'secondary');
+        }
       },
       onFormSubmitted: () => announceSubmitted(this),
     });

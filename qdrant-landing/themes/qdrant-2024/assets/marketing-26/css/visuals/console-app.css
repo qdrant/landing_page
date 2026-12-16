@@ -1,8 +1,9 @@
-/* The Qdrant Cloud Console (partials/marketing-26/visuals/console-app.html), from the kit's product library
-   (product/console/create-cluster.tsx, cluster.tsx, metrics.tsx, shell.tsx, product/lib/parts.tsx, on the design
-   system's card, field, input, select, slider, switch, badge and tabs). Product UI: it sits in data-context="product"
-   (indigo), inside a browser window (browser-window.css), laid out at 1200px and scaled there. The old, still Console
-   screens are another component (console.css), so every class here is under console-app. */
+/* The Qdrant Cloud Console (partials/marketing-26/visuals/console-app.html, and the still screens of
+   visuals/console-*.html), from the kit's product library (product/console/create-cluster.tsx, cluster.tsx,
+   metrics.tsx, hybrid.tsx, clusters.tsx, backups.tsx, shell.tsx, product/lib/parts.tsx, on the design system's card,
+   field, input, select, slider, switch, badge, item, progress, table and tabs). Product UI: it sits in
+   data-context="product" (indigo), inside a browser window (browser-window.css) or a still screen's frame
+   (console.css), laid out at its own width and scaled there. Every class here is under console-app. */
 .console-app {
   --console-tint: color-mix(in oklab, var(--qd-color-indigo-400) 16%, transparent);
   --console-accent-border: var(--qd-color-indigo-400);
@@ -1447,6 +1448,267 @@
   min-inline-size: 0;
 }
 
+/* A cluster's Overview tab (product/console/cluster.tsx, OverviewTab): the details, Update Cluster and the nodes
+   beside a 20rem column with Access the Cluster and Use the API. */
+.console-app__overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  align-items: start;
+  gap: var(--qd-spacing-16);
+  padding-block-start: var(--qd-spacing-8);
+}
+.console-app__overview-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  min-inline-size: 0;
+}
+.console-app__overview-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.console-app__overview-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--qd-spacing-16) var(--qd-spacing-40);
+}
+.console-app__overview-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-24);
+}
+/* A provider's logo in a detail: 16px (the kit's CloudLogo, size-4). */
+.console-app__logo--small {
+  inline-size: 16px;
+  block-size: 16px;
+  object-fit: contain;
+}
+/* A card that holds a table edge to edge (gap-0 py-0). */
+.console-app__card--flush {
+  gap: 0;
+  padding-block: 0;
+  overflow: hidden;
+}
+/* A card header with an action at its end (the design system's CardHeader with CardAction), and the description
+   under a title. */
+.console-app__card-header--action {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-auto-rows: min-content;
+  align-items: start;
+  gap: var(--qd-spacing-4);
+}
+.console-app__card-action {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  justify-self: end;
+}
+/* Update Cluster's action: under the description, as the kit's CardAction moves it in a header under 36rem (the
+   header is its own container, 468px here). */
+.console-app__card-action.console-app__update {
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: start;
+  padding-block-start: var(--qd-spacing-8);
+}
+.console-app__card-description {
+  margin-block-start: var(--qd-spacing-4);
+  color: var(--muted-foreground);
+
+  .console-app__card-header--action > & {
+    margin-block-start: 0;
+  }
+}
+.console-app__card-title--large {
+  font-size: var(--qd-font-size-18);
+  line-height: 1.75rem;
+}
+/* A card's buttons with no rule over them (CardFooter without border-t). */
+.console-app__card-actions {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--qd-spacing-16);
+}
+.console-app__inline-link {
+  color: var(--console-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* Update Cluster: the version select under its label, beside Update. */
+.console-app__update {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--qd-spacing-8);
+}
+.console-app__update-version {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+}
+/* A Label outside a Field: leading-none. */
+.console-app__plain-label {
+  font-size: var(--qd-font-size-12);
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 1;
+}
+.console-app__select--version {
+  inline-size: 7rem;
+}
+/* The nodes: the design system's table as it is, the head in the caption face, 16px in at the ends. */
+.console-app__nodes {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+
+  & tr {
+    border-block-end: 1px solid var(--qd-ui-divider-color, var(--border));
+  }
+  & tbody tr:last-child {
+    border-block-end: 0;
+  }
+  & th {
+    block-size: 40px;
+    padding-inline: var(--qd-spacing-8);
+    font-family: var(--qd-ui-caption-font, inherit);
+    font-weight: var(--qd-font-weight-medium);
+    letter-spacing: var(--qd-ui-caption-tracking, 0.08em);
+    text-align: start;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  & td {
+    padding: var(--qd-spacing-8);
+    vertical-align: middle;
+  }
+  & :is(th, td):first-child {
+    padding-inline-start: var(--qd-spacing-16);
+  }
+  & :is(th, td):last-child {
+    padding-inline-end: var(--qd-spacing-16);
+    text-align: end;
+  }
+}
+.console-app__node {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+}
+.console-app__node-icon {
+  flex-shrink: 0;
+  color: var(--qd-color-teal-400);
+}
+.console-app__node-text {
+  display: flex;
+  flex-direction: column;
+}
+.console-app__node-name {
+  font-weight: var(--qd-font-weight-medium);
+}
+.console-app__meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+  min-inline-size: 5rem;
+}
+/* Progress: a 4px track, the value in the secondary blue. */
+.console-app__progress {
+  display: flex;
+  inline-size: 100%;
+  block-size: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--muted);
+}
+.console-app__progress-indicator {
+  block-size: 100%;
+  background: var(--qd-color-blue-400);
+}
+/* Access the Cluster: rows (the design system's Item) with an icon on a circle of its own color. */
+.console-app__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+}
+.console-app__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-12);
+  inline-size: calc(100% + 2 * var(--qd-spacing-12));
+  margin-inline: calc(-1 * var(--qd-spacing-12));
+  padding: var(--qd-spacing-12);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  text-align: start;
+}
+.console-app__item-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-self: flex-start;
+  align-items: center;
+  justify-content: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--qd-radius-full);
+  translate: 0 2px;
+
+  &[data-tone="teal"] {
+    background: color-mix(in oklab, var(--qd-color-teal-500) 16%, transparent);
+    color: var(--qd-color-teal-400);
+  }
+  &[data-tone="blue"] {
+    background: color-mix(in oklab, var(--qd-color-blue-500) 16%, transparent);
+    color: var(--qd-color-blue-400);
+  }
+  &[data-tone="indigo"] {
+    background: color-mix(in oklab, var(--qd-color-indigo-400) 16%, transparent);
+    color: var(--qd-color-indigo-400);
+  }
+  &[data-tone="orange"] {
+    background: color-mix(in oklab, var(--qd-color-orange-500) 16%, transparent);
+    color: var(--qd-color-orange-400);
+  }
+}
+.console-app__item-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+  min-inline-size: 0;
+}
+.console-app__item-title {
+  font-weight: var(--qd-font-weight-medium);
+  line-height: 1.375;
+}
+
+/* Set up Backup Schedule (product/console/backups.tsx, BackupScheduleCard): 32rem wide. */
+.console-app__backup {
+  inline-size: 32rem;
+  max-inline-size: 100%;
+  overflow: hidden;
+}
+.console-app__backup-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+}
+.console-app__field-description {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: 1.5;
+}
+.console-app__backup-note {
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+}
+/* A select with nothing chosen: its value in the muted color (Base UI's data-placeholder). */
+.console-app__select-trigger[data-placeholder] {
+  color: var(--muted-foreground);
+}
+
 /* Light: the indigo, teal, blue and chart steps for a light surface. Written out, as the theme attribute is on <html>. */
 [data-theme="light"] .console-app {
   --console-tint: color-mix(in oklab, var(--qd-color-indigo-600) 10%, transparent);
@@ -1489,6 +1751,29 @@
 }
 [data-theme="light"] .console-app__stat-icon {
   color: var(--qd-color-blue-600);
+}
+
+[data-theme="light"] .console-app__node-icon {
+  color: var(--qd-color-teal-600);
+}
+[data-theme="light"] .console-app__progress-indicator {
+  background: var(--qd-color-blue-600);
+}
+[data-theme="light"] .console-app__item-icon[data-tone="teal"] {
+  background: var(--qd-color-teal-50);
+  color: var(--qd-color-teal-600);
+}
+[data-theme="light"] .console-app__item-icon[data-tone="blue"] {
+  background: var(--qd-color-blue-50);
+  color: var(--qd-color-blue-600);
+}
+[data-theme="light"] .console-app__item-icon[data-tone="indigo"] {
+  background: var(--qd-color-indigo-50);
+  color: var(--qd-color-indigo-600);
+}
+[data-theme="light"] .console-app__item-icon[data-tone="orange"] {
+  background: var(--qd-color-orange-50);
+  color: var(--qd-color-orange-600);
 }
 
 @media (prefers-reduced-motion: reduce) {

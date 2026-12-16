@@ -17,7 +17,7 @@
                          Partners, Services, Integrations); the options' titles one level under it
     hubspot      map     optional { region, portalId, formId }: the site's HubSpot form instead of the kit's fields
                          (components/hubspot-form.html); HubSpot draws the form's own fields, and `form` keeps its
-                         title, its submit text, and the Markdown's fields
+                         title, its submit text, which fields share a row, and the Markdown's fields
     id           string  optional, the section's id
     pattern      slice   optional, background patterns behind the section (lib/section-patterns.html): "space" (the
                          kit's Subscribe page)
@@ -54,12 +54,7 @@
       {{- end }}
     </div>
     {{- with .hubspot }}
-    <div class="site-form-tray web-tray">
-    <div class="site-form web-plate"{{ with $.form.title }} role="group" aria-labelledby="{{ $base }}-form-title"{{ end }}>
-      {{- with $.form.title }}<h3 class="heading-card" id="{{ $base }}-form-title">{{ . }}</h3>{{ end }}
-      {{ partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $base) "region" .region "portalId" .portalId "formId" .formId "submit" $.form.submit "look" "site-form") }}
-    </div>
-    </div>
+    {{ partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" (printf "%s-form" $base) "region" .region "portalId" .portalId "formId" .formId "submit" $.form.submit "look" "site-form" "form" $.form) }}
     {{- else }}
     {{ partial "marketing-26/components/site-form.html" (dict "id" $base "page" .page "form" .form) }}
     {{- end }}

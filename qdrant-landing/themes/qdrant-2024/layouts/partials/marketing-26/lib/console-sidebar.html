@@ -1,9 +1,10 @@
 {{- /*
   console-sidebar: the Console's side menu, as the kit's shell draws it (product/console/shell.tsx): the logo and the
   account switcher, the menu with the current screen's item on the indigo tint, and the user and Get Support at the
-  foot. For a screen in the shell with its side menu (lib/console-hybrid.html). Every item and the account switcher
-  are still (aria-disabled): the kit's go to other Console screens, which this port doesn't have. Example data:
-  data/marketing-26/console.yaml. (lib/console-metrics.html draws the same menu with Clusters current.)
+  foot. For a screen in the shell with its side menu (lib/console-hybrid.html; console-metrics.html and
+  console-cluster-overview.html with Clusters current). Every item and the account switcher are still
+  (aria-disabled): the kit's go to other Console screens, which this port doesn't have. Example data:
+  data/marketing-26/console.yaml.
 
   Params:
     active  string  required, the label of the current item ("Hybrid Cloud")
