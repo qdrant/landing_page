@@ -3,6 +3,8 @@
        marketing-26 type). Params: the Page. */ -}}
 {{- /* The page's space on every page: the stars, the cursor frame, and the sections' dust patterns (js/page-space.js). */ -}}
 {{- partial "marketing-26/require-js.html" (dict "page" . "name" "page-space") -}}
+{{- /* The cookie consent banner's look and the footer's Cookie Consent button (js/cookie-consent.js). */ -}}
+{{- partial "marketing-26/require-js.html" (dict "page" . "name" "cookie-consent") -}}
 {{- if .Params.journeyTracking }}{{ partial "marketing-26/require-js.html" (dict "page" . "name" "cjp-tracking") }}{{ end -}}
 {{- $navbar := .Params.navbar | default dict -}}
 <!doctype html>

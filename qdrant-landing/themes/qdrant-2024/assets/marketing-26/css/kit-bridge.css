@@ -99,6 +99,9 @@
    - color-scheme, so form controls and scrollbars follow the theme.
    - The outline badge's fill: the kit's Badge is bg-input/20 on light and bg-input/30 on dark.
    - An unchecked checkbox's fill: the kit's Checkbox is dark:bg-input/30, transparent on light.
+   - A switch's track and thumb (the kit's Switch, design-system/components/ui/switch.tsx; the cookie consent
+     preference center draws it, components/cookie-consent.css): unchecked bg-input/80 on dark, bg-input on light;
+     the thumb is the foreground (unchecked) or primary-foreground (checked) on dark, the background on light.
    - A logo wall's hover (the kit's logo-cloud.tsx, 2026-12-01): the "light" version (white) on dark; on light the
      color file (--logo-wall-color: 1) or, without one, the "dark" version (neutral-900). */
 :root,
@@ -106,6 +109,9 @@
   color-scheme: dark;
   --badge-outline-fill: color-mix(in oklab, var(--input) 30%, transparent);
   --check-fill: color-mix(in oklab, var(--input) 30%, transparent);
+  --switch-track: color-mix(in oklab, var(--input) 80%, transparent);
+  --switch-thumb: var(--foreground);
+  --switch-thumb-checked: var(--primary-foreground);
   --logo-wall-hover: var(--qd-color-neutral-0);
   --logo-wall-color: 0;
 }
@@ -113,6 +119,9 @@
   color-scheme: light;
   --badge-outline-fill: color-mix(in oklab, var(--input) 20%, transparent);
   --check-fill: transparent;
+  --switch-track: var(--input);
+  --switch-thumb: var(--background);
+  --switch-thumb-checked: var(--background);
   --logo-wall-hover: var(--qd-color-neutral-900);
   --logo-wall-color: 1;
 }

@@ -12,8 +12,11 @@
    - sections: one file per section.
    - utilities: a few single-purpose classes. The only layer that may use !important. */
 /* hubspot: the base stylesheet HubSpot's forms script injects with each form, which js/hubspot-form.js moves into
-   this layer, first, so that the site's rules win over it. */
-@layer hubspot, reset, kit, base, layout, components, shortcodes, sections, utilities;
+   this layer, first, so that the site's rules win over it.
+   onetrust: the stylesheet OneTrust injects for the cookie consent banner and preference center, which
+   js/cookie-consent.js moves into this layer. It comes after reset and base, so their element defaults don't strip
+   the widget's own layout, and before components, where components/cookie-consent.css restyles it. */
+@layer hubspot, reset, kit, base, onetrust, layout, components, shortcodes, sections, utilities;
 
 @import "./reset.css" layer(reset);
 
@@ -50,6 +53,7 @@
 @import "./components/logo.css" layer(components);
 @import "./components/mono-image.css" layer(components);
 @import "./components/hubspot-form.css" layer(components);
+@import "./components/cookie-consent.css" layer(components);
 @import "./components/type.css" layer(components);
 @import "./components/section-header.css" layer(components);
 @import "./components/feature.css" layer(components);
