@@ -99,11 +99,11 @@ The next steps need a Qdrant server and six inputs: `client`, `query_vector`, `i
 - `free_returns` marks whether the shopper can return it for free.
 - `pickup_location` is where the shopper can collect it, one of eight points around Warsaw. A few products have none.
 
-Embed each product as its name, a period, and its description with `BAAI/bge-small-en-v1.5` in FastEmbed, which gives 384 dimensions. You can write this preparation yourself or hand it to a coding agent.
+Embed each product as its name, a period, and its description with `BAAI/bge-small-en-v1.5` in FastEmbed, which gives 384 dimensions. Then create the collection with cosine distance, create the payload indexes before the upload, and upload the points.
+
+You can write the data preparation yourself or hand it to a coding agent.
 
 {{< prompt "prepare-the-wands-collection" >}}
-
-Then create the collection with cosine distance, create the payload indexes before the upload, and upload the points.
 
 <div style="height: 3.5rem" aria-hidden="true"></div>
 
