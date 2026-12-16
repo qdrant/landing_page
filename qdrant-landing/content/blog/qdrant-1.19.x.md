@@ -4,8 +4,8 @@ draft: false
 slug: qdrant-1.19.x
 short_description: "Version 1.19 of Qdrant introduces the TurboQuant datatype, a new storage format that reduces disk usage by up to nine times."
 description: "Version 1.19 of Qdrant introduces the TurboQuant datatype for major storage savings, unified memory tier configuration, replica read affinity, and full-text search enhancements."
-preview_image: /blog/qdrant-1.19.x/hero.jpg
-social_preview_image: /blog/qdrant-1.19.x/preview/social_preview.jpg
+preview_image: /blog/qdrant-1.19.x/social_preview.jpg
+social_preview_image: /blog/qdrant-1.19.x/social_preview.jpg
 date: 2026-08-05T00:00:00-01:00
 author: Andrey Vasnetsov
 featured: true
