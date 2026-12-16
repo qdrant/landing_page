@@ -220,7 +220,7 @@
 {{ if .Params.canonicalUrl }}
   <link rel="canonical" href="{{ .Params.canonicalUrl }}" />
 {{ else if and .IsSection (eq .Section "blog") }}
-  {{ $paginator := partial "marketing/blog-paginator.html" . }}
+  {{ $paginator := partial "common/blog-paginator.html" . }}
   <link rel="canonical" href="{{ $paginator.URL | absURL }}" />
 {{ else }}
   <link rel="canonical" href="{{ .Permalink }}" />
