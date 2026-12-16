@@ -97,7 +97,7 @@ The next steps need a Qdrant server and six inputs: `client`, `query_vector`, `i
 
 - `in_stock` is false when the product ID is divisible by 7.
 - `free_returns` is true when it is divisible by 3.
-- `pickup_location` is the point at the ID modulo 8 in the list (52.233, 21.020), (52.238, 21.035), (52.247, 20.985), (52.258, 21.096), (52.312, 21.043), (52.126, 21.034), (52.409, 21.014), (52.227, 20.909), and is left out when the ID is divisible by 37.
+- `pickup_location` is one of eight points around Warsaw, left out when the ID is divisible by 37.
 
 Embed each product as its name, a period, and its description with `BAAI/bge-small-en-v1.5` in FastEmbed, which gives 384 dimensions. You can write this preparation yourself or hand it to a coding agent.
 
