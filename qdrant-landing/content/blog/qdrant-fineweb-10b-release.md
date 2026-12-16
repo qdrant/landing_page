@@ -4,8 +4,8 @@ draft: false # TODO: flip to false when ready to publish
 slug: qdrant-fineweb-10b-release
 short_description: "Qdrant releases Qdrant-FineWeb-10B, a 10-billion vector benchmark dataset, alongside Supernova, an open-source internet-scale benchmarking engine."
 description: "Qdrant and Vultr release Qdrant-FineWeb-10B, the largest open-source vector search benchmark, plus Supernova, an open-source framework for embedding generation, ground truth, and evaluation at billion-vector scale."
-preview_image: /blog/qdrant-fineweb-10b-release/hero.jpg
-social_preview_image: /blog/qdrant-fineweb-10b-release/preview/social_preview.jpg
+preview_image: /blog/qdrant-fineweb-10b-release/Blog-Hero.png # TODO: add preview image to static/blog/qdrant-fineweb-10b-release/
+social_preview_image: /blog/qdrant-fineweb-10b-release/Blog-Hero.png # TODO: add social preview image
 date: 2026-09-01
 author: Qdrant Labs
 featured: true
