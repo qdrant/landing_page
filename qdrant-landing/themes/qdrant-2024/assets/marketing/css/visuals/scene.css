@@ -137,3 +137,11 @@ qd-space {
     display: block;
   }
 }
+
+/* While the visitor is away (js/lib/scene.js: the window lost focus with no input, or 30 seconds with no input), the
+   page's CSS animations pause with its scenes, and carry on where they stopped. KIT-PENDING, keep on kit updates. */
+:root[data-away] *,
+:root[data-away] *::before,
+:root[data-away] *::after {
+  animation-play-state: paused !important;
+}

@@ -99,7 +99,7 @@ export function sceneCanvas(host) {
  * 2026-12-17: after load the home planet showed seconds late). Returns the cleanup.
  */
 export function mountCanvasScene(canvas, scene, { eager = false } = {}) {
-  const start = () => mountScene(canvas, pausingClock(scene), { read: readPalette });
+  const start = () => mountScene(canvas, paced(scene), { read: readPalette });
   if (!eager) return afterLoad(canvas, start);
   canvas.dataset.eager = '';
   canvas.dataset.live = '';
@@ -107,23 +107,100 @@ export function mountCanvasScene(canvas, scene, { eager = false } = {}) {
 }
 
 /*
- * KIT-PENDING, keep on kit updates: a scene's clock stops while the scene doesn't draw. The kit's runtime passes the
- * time since the scene started, which keeps running while the scene is off screen or the tab is hidden; a scene that
- * eases toward a time-based target then races to catch up on its return (the Home planet spun several times after
- * the reader scrolled back up, vector-planet.tsx's yaw, pin bb62f6a, 2026-12-16; the kit's Studio does it too). Here
- * any gap between frames over 250ms is taken out of the time the scene sees, so it carries on where it stopped.
- * Remove this when the kit's runtime or its scenes stop counting the time they were paused.
+ * KIT-PENDING, keep on kit updates: the pacer. The kit's runtime (runLoop, imported unmodified) calls a scene on every
+ * animation frame while it's on screen in a visible tab. Every scene here, canvas or shader, draws through a pacer
+ * that adds what the runtime doesn't have (the owner asked for these, 2026-12-16):
+ *   - the visitor is away: no drawing, and no CSS animation (data-away), while the window has lost focus and the
+ *     page has had no input for a second (they work in another app), or after 30 seconds with no input at all. The
+ *     scene keeps its last frame and carries on with the first input. Input: pointer moves and presses, the wheel,
+ *     scrolling, keys, touches.
+ *   - frames run late: a scene drops to 30 frames a second while the page's frames come slower than 45 a second, or
+ *     while the scene's own drawing takes more than 8ms of a frame, for a second; it goes back to every frame after
+ *     5 seconds at 55 or more with its drawing under 4ms. Fast machines keep the full look.
+ *   - the clock stops while the scene doesn't draw: the runtime passes the time since the scene started, which keeps
+ *     running off screen, in a hidden tab, and while paused here; a scene that eases toward a time-based target then
+ *     races to catch up (the Home planet spun several times after the reader scrolled back up, vector-planet.tsx's
+ *     yaw, pin bb62f6a; the kit's Studio does it too). A gap between draws over 250ms is taken out of its time.
+ * A frame right after setup (a resize or theme change clears the canvas) always draws, so a paused scene never shows
+ * an empty canvas. Remove a part only when the kit's runtime does the same, or the look it protects changes.
  */
+const IDLE_MS = 30_000;
+const AWAY_MS = 1_000;
+let lastInput = performance.now();
+let focused = document.hasFocus();
+const input = () => {
+  lastInput = performance.now();
+};
+for (const type of ['pointermove', 'pointerdown', 'wheel', 'scroll', 'keydown', 'touchstart']) {
+  addEventListener(type, input, { capture: true, passive: true });
+}
+addEventListener('focus', () => {
+  focused = true;
+  input();
+});
+addEventListener('blur', () => {
+  focused = false;
+});
+const away = () => {
+  const quiet = performance.now() - lastInput;
+  return quiet > IDLE_MS || (!focused && quiet > AWAY_MS);
+};
+// The page's CSS animations (the kit's marquees, beams and pulses) pause with the scenes: scene.css pauses every
+// animation under data-away on <html>, checked once a second.
+setInterval(() => document.documentElement.toggleAttribute('data-away', away()), 1000);
+
 const GAP = 0.25;
-function pausingClock(scene) {
-  let paused = 0;
-  let last = -1;
+function pacer() {
+  let paused = 0; // seconds taken out of the scene's time
+  let lastFrame = -1;
+  let lastDraw = -1;
+  let fresh = true; // set up since the last draw: the canvas may be empty
+  let interval = 1 / 60; // the page's frame interval, smoothed
+  let cost = 0; // this scene's drawing, in ms, smoothed
+  let slow = false;
+  let since = 0; // when the current late or fine stretch began, in seconds
+  return {
+    setUp() {
+      fresh = true;
+    },
+    // Calls draw(t) with the scene's own time, or skips the frame.
+    frame(t, draw) {
+      if (lastFrame >= 0) {
+        const dt = t - lastFrame;
+        if (dt > 0 && dt < 0.1) interval += (dt - interval) * 0.1;
+      }
+      lastFrame = t;
+      if (!fresh) {
+        if (away()) return;
+        if (slow && lastDraw >= 0 && t - lastDraw < 1 / 30 - 0.004) return;
+      }
+      if (lastDraw >= 0 && t - lastDraw > GAP) paused += t - lastDraw - 1 / 60;
+      lastDraw = t;
+      fresh = false;
+      const start = performance.now();
+      draw(t - paused);
+      cost += (performance.now() - start - cost) * 0.1;
+      const late = interval > 1 / 45 || cost > 8;
+      const fine = interval < 1 / 55 && cost < 4;
+      if (slow ? !fine : !late) since = t;
+      else if (t - since > (slow ? 5 : 1)) {
+        slow = !slow;
+        since = t;
+      }
+    },
+  };
+}
+
+function paced(scene) {
+  const pace = pacer();
   return {
     ...scene,
+    setup(size, palette, canvas) {
+      pace.setUp();
+      return scene.setup(size, palette, canvas);
+    },
     draw(ctx, state, t, pointer, size) {
-      if (last >= 0 && t - last > GAP) paused += t - last - 1 / 60;
-      last = t;
-      scene.draw(ctx, state, t - paused, pointer, size);
+      pace.frame(t, (time) => scene.draw(ctx, state, time, pointer, size));
     },
   };
 }
@@ -255,11 +332,13 @@ function mount(gl, canvas, fragment, colors) {
   const uDpr = at('u_dpr');
   let size = { width: 0, height: 0, dpr: 1 };
 
+  const pace = pacer();
   const stop = runLoop(
     canvas,
     {
       animate: true,
       setup(next, palette) {
+        pace.setUp();
         size = next;
         gl.viewport(0, 0, canvas.width, canvas.height);
         colors.forEach((key, i) => {
@@ -268,16 +347,19 @@ function mount(gl, canvas, fragment, colors) {
         });
       },
       frame(t, pointer) {
-        gl.uniform2f(uRes, canvas.width, canvas.height);
-        gl.uniform1f(uTime, t);
-        gl.uniform1f(uDpr, size.dpr);
-        if (pointer.inside) gl.uniform2f(uPointer, pointer.x * size.dpr, canvas.height - pointer.y * size.dpr);
-        else gl.uniform2f(uPointer, -1, -1);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        pace.frame(t, (time) => drawShader(time, pointer));
       },
     },
     readPalette,
   );
+  function drawShader(t, pointer) {
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, t);
+    gl.uniform1f(uDpr, size.dpr);
+    if (pointer.inside) gl.uniform2f(uPointer, pointer.x * size.dpr, canvas.height - pointer.y * size.dpr);
+    else gl.uniform2f(uPointer, -1, -1);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
   return () => {
     stop();
     if (!gl.isContextLost()) {
