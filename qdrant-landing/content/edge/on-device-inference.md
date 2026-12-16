@@ -31,7 +31,7 @@ items:
           cache_dir=MODELS_DIR,
       )
 - title: Run Hybrid Search
-  text: Prefetch dense and BM25 full-text results inside the same shard and fuse them with Reciprocal Rank Fusion, in-process and offline.
+  text: Prefetch dense and BM25 sparse results inside the same shard and fuse them with Reciprocal Rank Fusion, in-process and offline.
   link:
     label: On-Device BM25
     href: "/documentation/edge/edge-bm25/"
@@ -41,23 +41,21 @@ items:
     language: python
     code: |-
       from qdrant_edge import (
-          Language,
-          SnowballLanguage,
-          SnowballParams,
-          TextIndexParams,
-          UpdateOperation,
+          EdgeConfig,
+          EdgeShard,
+          EdgeSparseVectorParams,
+          Modifier,
       )
 
-      shard.update(UpdateOperation.create_field_index(
-          "title",
-          TextIndexParams(
-              scoring=True,
-              stemmer=SnowballParams(
-                  language=SnowballLanguage.English,
+      config = EdgeConfig(
+          sparse_vectors={
+              "text": EdgeSparseVectorParams(
+                  modifier=Modifier.Idf,
               ),
-              stopwords=Language.English,
-          ),
-      ))
+          },
+      )
+
+      shard = EdgeShard.create(SHARD_DIRECTORY, config)
 - title: Filter and Facet on Payload
   text: Store payload next to your vectors, filter on it at query time, and keep live facet counts per class.
   link:
