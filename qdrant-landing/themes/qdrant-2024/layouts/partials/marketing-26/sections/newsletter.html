@@ -1,7 +1,7 @@
 {{- /*
   newsletter: one email field and a Subscribe button, with a title and a line. Kit: web/sections/newsletter.tsx, spec
   at https://qdrant-brand-studio.netlify.app/web/docs/newsletter. One layout, the band (the kit's 2.0, 2026-12-04):
-  the title and line in one cell, the form centered in the other, in a hairline grid that reaches the rails.
+  the title and line in one cell, the form centered in the other, on two cards (web.css .web-grid; a hairline grid reaching the rails until 2026-12-14).
 
   The field's label ("Email", the kit's) is for screen readers; the placeholder shows the hint. Not wired, as the kit's:
   method "dialog" outside a dialog submits nowhere, and the browser still checks the address. A page connects it with
@@ -40,8 +40,7 @@
       $base $base (htmlEscape (.placeholder | default "Enter your email")) $button -}}
 {{- end -}}
 
-<section class="newsletter section web-seam" data-spacing="compact" data-layout="band"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $base }}-title">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="newsletter section" data-spacing="compact" data-layout="band"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $base }}-title">
   <div class="section__inner">
     <div class="newsletter__band web-grid">
       <div class="newsletter__cell">{{ $text | safeHTML }}</div>

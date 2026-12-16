@@ -1,5 +1,5 @@
 {{- /*
-  backers: a company's investors in a hairline cell grid that reaches the rails, and a funding line of links to the
+  backers: a company's investors on cards (a hairline cell grid until 2026-12-14), and a funding line of links to the
   rounds' stories. Kit: web/sections/backers.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/backers.
 
   Params:
@@ -23,14 +23,11 @@
 {{- end -}}
 {{- if not .header.title }}{{ errorf "marketing-26/backers: header.title is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $n := len .investors -}}
-{{- $smPads := mod $n 2 -}}
-{{- $mdPads := mod (sub 3 (mod $n 3)) 3 -}}
 {{- $titleId := printf "%s-title" (.id | default (urlize .header.title)) -}}
 
-<section class="backers section web-seam" data-spacing="default"
+<section class="backers section" data-spacing="default"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner backers__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
@@ -43,9 +40,6 @@
         {{- with .brand }}{{ $mark = partial "marketing-26/components/brand-logo.html" (dict "id" . "area" 2400 "max" 40 "class" "backers__logo") }}{{ end }}
         <li class="backers__cell">{{ if $mark }}{{ $mark }}{{ else }}<span class="backers__name">{{ .name }}</span>{{ end }}</li>
         {{- end }}
-        {{- /* Empty cells complete the last row: on phones (two columns), then from md (three). */}}
-        {{- range $smPads }}<li class="backers__filler" data-until="md" aria-hidden="true"></li>{{ end }}
-        {{- range $mdPads }}<li class="backers__filler" data-from="md" aria-hidden="true"></li>{{ end }}
       </ul>
       {{- with .links }}
       <ul class="backers__links">

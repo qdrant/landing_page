@@ -69,6 +69,17 @@
   flex-direction: column;
   justify-content: flex-end;
   gap: var(--qd-spacing-24);
+
+  /* split-top: the text level with the title's top. */
+  [data-top] > & {
+    justify-content: flex-start;
+  }
+}
+/* action-top: the actions level with the title's top. */
+.section-header[data-layout="action"][data-top] {
+  @media (width >= 768px) {
+    align-items: flex-start;
+  }
 }
 .section-header__title {
   [data-align="center"] &,
@@ -77,6 +88,9 @@
   }
 }
 .section-header__description {
+  &[data-lines] {
+    white-space: pre-line;
+  }
   [data-align="center"] & {
     max-inline-size: var(--web-measure-centered);
     margin-inline: auto;

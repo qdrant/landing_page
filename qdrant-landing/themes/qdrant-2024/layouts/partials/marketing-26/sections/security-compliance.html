@@ -13,9 +13,7 @@
                         or "split" (a checklist on the left, the Trust Center on the right from lg)
     features    slice   grid: maps of { icon (Lucide name), title, text, tag? (a tier, only where the site says so),
                         link? { label, href } }
-    checklist   slice   split: strings, each with a teal check
-    tones       string  optional (grid), the icons' family: indigo (default), teal, blue, ..., or "mixed" (each the
-                        next family)
+    checklist   slice   split: strings, each with an indigo check
     surface     string  optional: "default" or "raised"
     id          string  optional, the section's id
 
@@ -34,10 +32,9 @@
 {{- $titleId := printf "%s-title" (.id | default (urlize .header.title)) -}}
 {{- $trust := partial "marketing-26/lib/security-compliance-trust.html" (dict "badges" .badges "compliance" .compliance "row" (eq $layout "grid")) -}}
 
-<section class="security-compliance section web-seam" data-spacing="default" data-layout="{{ $layout }}"
+<section class="security-compliance section" data-spacing="default" data-layout="{{ $layout }}"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner security-compliance__inner">
     {{- if eq $layout "split" }}
     <div class="security-compliance__lead">

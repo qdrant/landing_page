@@ -23,5 +23,4 @@ items:
 columns: 2
 appearance: cards
 marker: icon
-tones: mixed
 ---

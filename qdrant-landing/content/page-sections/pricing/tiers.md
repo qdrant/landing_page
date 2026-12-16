@@ -1,6 +1,6 @@
 ---
-# The tiers with the Managed / On-Premise toggle and the calculator line (conversion.ts pricingTiers).
-# The calculator itself is on cloud.qdrant.io.
+# The tiers with the Managed / On-Premise toggle (conversion.ts pricingTiers), right after the hero. The calculator
+# is a link in the hero's note, to the one on cloud.qdrant.io.
 section: pricing-tiers
 weight: 20
 layout: grid
@@ -52,8 +52,4 @@ groups:
           - { label: "Benefits:", items: [Custom SLAs, Full Isolation] }
         cta: { label: Talk to Our Engineers, href: "/contact-us/" }
         highlight: true
-calculator:
-  text: Not sure how large your cluster needs to be?
-  prefix: Try our
-  link: { label: Pricing Calculator, href: "https://cloud.qdrant.io/calculator" }
 ---

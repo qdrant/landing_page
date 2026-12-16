@@ -74,8 +74,7 @@
 {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "benchmark-chart") -}}
 {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "tab-row") -}}
 
-<section class="benchmark-chart section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with $titleId }} aria-labelledby="{{ . }}"{{ else }} aria-label="Benchmark"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="benchmark-chart section" data-spacing="default" data-layout="{{ $layout }}"{{ with $titleId }} aria-labelledby="{{ . }}"{{ else }} aria-label="Benchmark"{{ end }}>
   <div class="section__inner benchmark-chart__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "kicker" .kicker "title" .title "description" .description) }}

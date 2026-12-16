@@ -17,7 +17,10 @@
     pills         slice   optional, short claims as outline badges
     note          map     optional { text, link?: { label, href }, after? }: one small line under the buttons; its
                           link is optional (the kit's Edge page's beta notice has none)
-    trust         slice   optional, proof points: maps of { label, icon? (Lucide name), text?, links? }. With links
+    trust         slice   optional, proof points: maps of { label, icon? (Lucide name), text?, links?, live? }. live:
+                          "github-stars" (the repository's stars, read from the GitHub API, linked to it) or
+                          "downloads" (all-time downloads as a running counter): the label shows until the script
+                          (js/live-count.js) has the number (the kit's GitHubStars and DownloadsCounter, the home). With links
                           ([{ label, href }]), the point reads "<text> <a>, <b>, or <c>" in place of its label (the
                           kit's `node`, which the Cloud page uses for its marketplaces, 2026-12-10)
     snippet       map     optional { label?, text or prompt, agents? ["claude", "codex", "cursor"] }: one line to
@@ -33,6 +36,10 @@
     pattern       slice   optional, background patterns behind the hero (lib/section-patterns.html): "space"
     spacious      bool    optional: from lg, 120px above (the section maximum) and 80px below (the minimum) instead
                           of the section's padding, for more room around the hero (the kit's Home hero, 2026-12-01)
+    close         bool    optional: from lg, 40px above the content and 72px under it, so what follows comes up
+                          into the first screen (the kit's home hero, design lead, 2026-12-11)
+    beam          string  optional: "prompt", a light that runs around the snippet's edge to draw the eye (web.css
+                          .web-beam; the kit's home, a proposal from PMM, 2026-12-04); still for reduced motion
 
   Left out from the kit: the "image" media (a placeholder for review only; a page passes a visual instead).
 
@@ -60,7 +67,7 @@
 
 {{- $visual := partial "marketing-26/lib/visual.html" (dict "page" .page "visual" .visual) -}}
 
-<section class="hero section" data-spacing="default" data-layout="{{ $layout }}"{{ if .spacious }} data-spacious{{ end }} aria-labelledby="hero-title">
+<section class="hero section" data-web-stars data-spacing="default" data-layout="{{ $layout }}"{{ if .spacious }} data-spacious{{ end }}{{ if .close }} data-close{{ end }} aria-labelledby="hero-title">
   {{- partial "marketing-26/lib/section-patterns.html" (dict "page" .page "patterns" .pattern) }}
   <div class="section__inner hero__inner">
     <div class="hero__body">
@@ -74,7 +81,8 @@
             {{- errorf "marketing-26/hero: no prompt %q in documentation/headless/prompts/ (page %s)" . $.page.File.Path }}
           {{- end }}
         {{- end }}
-        <div class="hero__snippet">{{ partial "marketing-26/components/copy-snippet.html" (dict "page" $.page "text" $text "label" .label "agents" .agents "attrs" (cond $.page.IsHome (merge $metric (dict "data-metric-label" "Copy agent prompt")) dict)) }}</div>
+        {{- $copy := partial "marketing-26/components/copy-snippet.html" (dict "page" $.page "text" $text "label" .label "agents" .agents "attrs" (cond $.page.IsHome (merge $metric (dict "data-metric-label" "Copy agent prompt")) dict)) }}
+        <div class="hero__snippet">{{ if eq $.beam "prompt" }}<span class="web-beam web-beam--prompt">{{ $copy }}</span>{{ else }}{{ $copy }}{{ end }}</div>
         {{- end }}
         {{- partial "marketing-26/components/section-header.html" (dict
             "level" "h1" "id" "hero-title" "align" (cond (eq $layout "centered") "center" "left") "layout" (cond (eq $layout "wide") "split" "stacked")
@@ -119,6 +127,12 @@
           <a class="web-link" href="{{ $l.href }}"{{ $ext.attrs }}>{{ $l.label }}{{ $ext.note }}</a>
           {{- if lt $i (sub $n 2) }}, {{ else if eq $i (sub $n 2) }}{{ if gt $n 2 }},{{ end }} or {{ end }}
           {{- end }}</span>
+        {{- else if eq .live "github-stars" }}
+        {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "live-count") }}
+        <a class="hero__trust-link" href="https://github.com/qdrant/qdrant"><qd-live-count kind="github-stars">{{ .label }}</qd-live-count></a>
+        {{- else if eq .live "downloads" }}
+        {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "live-count") }}
+        <qd-live-count kind="downloads">{{ .label }}</qd-live-count>
         {{- else }}{{ .label }}{{ end }}</li>
       {{- end }}
     </ul>

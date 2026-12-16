@@ -20,5 +20,4 @@ items:
     text: Track request volume, pending operations, and hardware usage per collection, so you can see which workload is consuming resources and allocate capacity deliberately.
 columns: 3
 appearance: cells
-tones: mixed
 ---

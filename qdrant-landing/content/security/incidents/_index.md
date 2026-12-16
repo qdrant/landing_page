@@ -2,7 +2,14 @@
 title: Security Incidents
 description: Security advisories for Qdrant products and Qdrant Cloud, with the status of each investigation, what we know, and what you should do.
 keywords: qdrant security incident, qdrant security advisory, qdrant cloud incident
-type: marketing/security-incidents
+# The index on the marketing-26 design (the brand kit's web/pages/security-incidents.tsx, copy from
+# web/content/security-incidents.ts): the page header, split, then every advisory as a row of the resource list. Its
+# sections are the files in content/page-sections/security-incidents/ (`sectionsFrom`, since this folder holds the
+# advisories), in the order of their weights. The advisories keep the old design through the cascade. A page people
+# come to for a task, so no pattern and no closing call to action. The body under the front matter is the old index's
+# intro, kept as the header's description.
+type: marketing-26/security-incidents
+sectionsFrom: /page-sections/security-incidents
 # Kept out of search engines and AI crawlers: sitemapExclude adds a robots
 # noindex tag and leaves these pages out of the sitemap and llms.txt, HTML is the
 # only output, netlify.toml sends X-Robots-Tag, and netlify/edge-functions/agents.ts

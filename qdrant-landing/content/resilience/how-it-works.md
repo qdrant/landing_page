@@ -7,7 +7,6 @@ header:
   action: { label: Configure a Replicated Cluster (Docs), href: /documentation/cloud/configure-cluster/ }
 columns: 3
 appearance: cells
-tones: blue
 items:
   - { icon: copy, title: Replication, text: "Equal copies of every shard, kept across your nodes." }
   # Failover takes Route, as Automatic Failover does under Capabilities (the kit, design lead, 2026-12-10).

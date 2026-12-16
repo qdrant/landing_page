@@ -3,80 +3,77 @@
   https://qdrant-brand-studio.netlify.app/web/docs/footer. Rendered by the baseof, not listed in `sections:`.
   Copy and links: data/marketing-26/site.yaml (footer).
 
-  Full: the brand block (logo, tagline, social marks), four link columns, then the certification badges under a mono
-  "Compliance" label and the newsletter (its heading over the email field, no paragraph and no card), two halves split
-  by a hairline at the container's center (the kit's 2.0, design lead, 2026-12-05), and the legal bar. The signature
-  variant, a proposal, left the kit. Minimal: the legal bar only, for landing pages with the minimal
-  navbar. It follows the page theme; the link columns stack two by two on phones.
+  Full, the home's footer on every page (the kit, design lead, 2026-12-14): the brand (the logo, and the social marks as
+  outline icons under it) and the link columns in one card across the container, then the newsletter sign-up and the
+  certification badges in cards under it, the cards' gap apart, then the legal bar with the copyright and the live status
+  link. Each card 40px inside. Minimal: the legal bar only, for landing pages. It follows the page theme; the link
+  columns stack two by two on phones, the brand across the row. The stars show over it (data-web-stars).
 
   Params:
-    page     Page    required
+    page        Page    required
     variant     string  optional: "full" (default) or "minimal"
     newsletter  bool    optional, false to leave out the full footer's sign-up: on a page that is the sign-up, like
-                        Subscribe, one sign-up at a time (the kit's subscribe page, design lead, 2026-12-09)
+                        Subscribe, one sign-up at a time (the kit's subscribe page, design lead, 2026-12-09); the badges
+                        then take the row
 */ -}}
 {{- if not .page }}{{ errorf "marketing-26/footer: page is required" }}{{ end -}}
 {{- $data := (index hugo.Data "marketing-26").site.footer -}}
 {{- $variant := .variant | default "full" -}}
 {{- if not (in (slice "full" "minimal") $variant) }}{{ errorf "marketing-26/footer: variant %q is not full or minimal" $variant }}{{ end -}}
 {{- $full := eq $variant "full" -}}
+{{- $newsletter := and (ne .newsletter false) $data.newsletter -}}
 
 {{- $legal := partial "marketing-26/lib/footer-legal.html" (dict "page" .page "data" $data) -}}
 
-<footer class="footer section web-seam" data-variant="{{ $variant }}" data-spacing="{{ cond $full "compact" "none" }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<footer class="footer web-footer section" data-web-stars data-variant="{{ $variant }}">
   <div class="section__inner footer__inner">
     {{- if $full }}
-    <div class="footer__top">
+    <nav class="footer__nav web-plate" aria-label="Footer">
       <div class="footer__brand">
-        {{- partial "marketing-26/components/logo.html" (dict "height" "32px") }}
-        {{- with $data.tagline }}<p class="footer__tagline">{{ . }}</p>{{ end }}
-        <ul class="footer__social">
+        {{- partial "marketing-26/components/logo.html" (dict "height" "28px") }}
+        <ul class="footer__social" aria-label="Follow Us">
           {{- range $data.social }}
+          {{- $ext := partial "marketing-26/lib/external-link.html" .href }}
           <li>
-            <a class="footer__social-link" href="{{ .href }}" aria-label="{{ .name }}{{ (partial "marketing-26/lib/external-link.html" .href).label }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
-              {{- partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/social/%s.svg" .file) "label" .name "width" .width "height" .height) -}}
+            <a class="footer__social-link" href="{{ .href }}" aria-label="{{ .name }}{{ $ext.label }}"{{ $ext.attrs }}>
+              {{- partial "marketing-26/lib/social-icon.html" .file -}}
             </a>
           </li>
           {{- end }}
         </ul>
       </div>
-      <nav class="footer__nav" aria-label="Footer">
-        {{- range $data.columns }}
-        <div class="footer__column">
-          <p class="footer__heading">{{ .title }}</p>
-          <ul class="footer__links">
-            {{- range .links }}
-            <li><a class="footer__link" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>{{ .label }}{{ (partial "marketing-26/lib/external-link.html" .href).note }}</a></li>
-            {{- end }}
-          </ul>
-        </div>
-        {{- end }}
-      </nav>
-    </div>
-
-    <div class="footer__middle web-rule web-bleed">
-      <div class="footer__compliance">
-        <p class="footer__label">{{ $data.badgesLabel | default "Compliance" }}</p>
-        <ul class="footer__badges">
-          {{- range $data.badges }}
-          <li>{{ partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/badges/%s.svg" .file) "label" .name "width" "48px" "height" "48px") }}</li>
+      {{- range $data.columns }}
+      <div class="footer__column">
+        <p class="footer__heading">{{ .title }}</p>
+        <ul class="footer__links">
+          {{- range .links }}
+          <li><a class="footer__link" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>{{ .label }}{{ (partial "marketing-26/lib/external-link.html" .href).note }}</a></li>
           {{- end }}
         </ul>
       </div>
-      {{- with and (ne $.newsletter false) $data.newsletter }}
-      <div class="footer__newsletter">
-        <p class="footer__newsletter-title">{{ .title }}</p>
+      {{- end }}
+    </nav>
+
+    <div class="footer__cards"{{ if not $newsletter }} data-alone{{ end }}>
+      {{- with $newsletter }}
+      <div class="footer__newsletter web-plate">
+        <p class="footer__card-title">{{ .title }}</p>
         {{- with .hubspot }}
           {{- partial "marketing-26/components/hubspot-form.html" (dict "page" $.page "id" "footer-newsletter" "region" .region "portalId" .portalId "formId" .formId "submit" "Subscribe") }}
         {{- end }}
       </div>
       {{- end }}
+      <div class="footer__compliance web-plate">
+        <p class="footer__card-title">{{ $data.badgesTitle | default "Security and compliance" }}</p>
+        <ul class="footer__badges" aria-label="{{ $data.badgesLabel | default "Compliance" }}">
+          {{- range $data.badges }}
+          <li>{{ partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/badges/%s.svg" .file) "label" .name "width" "52px" "height" "52px") }}</li>
+          {{- end }}
+        </ul>
+      </div>
     </div>
-
-    <div class="footer__legal web-rule web-bleed">{{ $legal }}</div>
-    {{- else }}
-    {{ $legal }}
     {{- end }}
+
+    {{ $legal }}
   </div>
 </footer>

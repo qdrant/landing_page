@@ -31,8 +31,7 @@
 {{- $first := index .tabs 0 -}}
 {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "tabs") -}}
 
-<section class="code-showcase section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="code-showcase section" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
   <div class="section__inner code-showcase__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId

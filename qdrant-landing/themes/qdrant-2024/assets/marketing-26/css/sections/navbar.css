@@ -113,7 +113,8 @@
 }
 
 /* A panel opens centered under the whole bar, whichever menu opened it (design lead, 2026-11-23), 8px below it,
-   with the tray's double border: the outer frame and its 6px band, and the panel inside with its own line. */
+   in exactly the tray's material: the outer frame's line the tray's (--web-tray-edge) and its 4px band the tray's
+   (--web-tray) over the page's color, as a tray sits on the page; the panel inside is a card (the kit, 2026-12-15). */
 .navbar__panel {
   display: none;
   position: absolute;
@@ -124,9 +125,9 @@
   max-inline-size: calc(100vw - 2 * var(--qd-spacing-16));
   padding: 4px;
   border-radius: calc(var(--radius-xl) + 4px);
-  background: linear-gradient(var(--web-tray), var(--web-tray)), var(--popover);
+  background: linear-gradient(var(--web-tray), var(--web-tray)), var(--background);
   box-shadow:
-    0 0 0 1px var(--web-line),
+    0 0 0 1px var(--web-tray-edge),
     0 1px 3px 0 rgb(0 0 0 / 0.1),
     0 1px 2px -1px rgb(0 0 0 / 0.1);
   color: var(--popover-foreground);
@@ -174,7 +175,7 @@ qd-mega-menu:not([data-enhanced]) .navbar__item:is(:hover, :focus-within) > .nav
   padding: var(--qd-spacing-8);
   border: 1px solid var(--web-line);
   border-radius: var(--radius-xl);
-  background: var(--popover);
+  background: var(--card);
 }
 .navbar__groups {
   display: flex;
@@ -216,9 +217,7 @@ qd-mega-menu:not([data-enhanced]) .navbar__item:is(:hover, :focus-within) > .nav
 }
 
 /* An item: its icon, bare and neutral, turning to the text color on hover; its label; an optional tag. */
-.navbar__link,
-.navbar__feature,
-.navbar__highlight-link {
+.navbar__link {
   display: flex;
   border-radius: var(--radius-md);
   color: var(--foreground);
@@ -229,8 +228,7 @@ qd-mega-menu:not([data-enhanced]) .navbar__item:is(:hover, :focus-within) > .nav
     box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
   }
 }
-.navbar__link,
-.navbar__feature {
+.navbar__link {
   &:hover,
   &:focus-visible {
     background: var(--muted);
@@ -241,7 +239,7 @@ qd-mega-menu:not([data-enhanced]) .navbar__item:is(:hover, :focus-within) > .nav
   gap: var(--qd-spacing-12);
   padding: var(--qd-spacing-12);
   font-size: var(--text-sm);
-  line-height: 1.625;
+  line-height: 1.25rem; /* text-sm's own: the kit's `text-sm` on the link replaces the menu link's text-xs/relaxed */
 }
 .navbar__link-icon {
   color: var(--muted-foreground);
@@ -254,81 +252,6 @@ qd-mega-menu:not([data-enhanced]) .navbar__item:is(:hover, :focus-within) > .nav
 .navbar__link-label {
   flex: 1;
   white-space: nowrap;
-}
-
-/* The menu's special section (design lead, 2026-11-24): two columns of 22rem, filled column by column, so the rows
-   line up across columns however long a description is. */
-.navbar__features {
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-columns: repeat(2, 22rem);
-  grid-template-rows: repeat(var(--rows, 3), auto);
-  column-gap: var(--qd-spacing-8);
-  row-gap: 2px;
-
-  & > li {
-    display: flex;
-  }
-}
-.navbar__feature {
-  inline-size: 100%;
-  align-items: flex-start;
-  gap: var(--qd-spacing-16);
-  padding: var(--qd-spacing-12);
-}
-.navbar__feature-text {
-  display: flex;
-  min-inline-size: 0;
-  flex-direction: column;
-  gap: var(--qd-spacing-4);
-  padding-block-start: 2px;
-}
-.navbar__feature-label {
-  display: flex;
-  align-items: center;
-  gap: var(--qd-spacing-8);
-  font-size: var(--qd-font-size-15);
-  line-height: 1.375;
-  font-weight: var(--font-weight-medium);
-}
-.navbar__feature-description {
-  color: var(--muted-foreground);
-  font-size: var(--qd-font-size-13);
-  line-height: 1.375;
-}
-
-/* A menu's highlight (design lead, 2026-11-24): the item as a compact tile at the top of its group's column, a
-   simple plate with a much quieter edge than a card's, whose label and arrow turn indigo on hover. */
-.navbar__highlight {
-  display: flex;
-  flex-shrink: 0;
-  block-size: 44px;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  border-color: color-mix(in oklab, var(--foreground) 6%, transparent);
-}
-.navbar__highlight-link {
-  inline-size: 100%;
-  align-items: center;
-  gap: 6px;
-  padding: var(--qd-spacing-12);
-  font-size: var(--text-sm);
-  font-weight: var(--font-weight-medium);
-
-  &:is(:hover, :focus-visible) {
-    background: var(--muted);
-    color: var(--web-link);
-  }
-}
-.navbar__highlight-icon {
-  inline-size: 1em;
-  block-size: 1em;
-  color: var(--muted-foreground);
-  transition: color 150ms;
-
-  .navbar__highlight-link:is(:hover, :focus-visible) > & {
-    color: var(--web-link);
-  }
 }
 
 /* The featured card, closing the first menu's panel (the kit's "Full with featured card"): a release on a plate,
@@ -533,9 +456,6 @@ a.navbar__sheet-summary {
   flex-direction: column;
   gap: var(--qd-spacing-4);
 }
-.navbar__sheet-highlight {
-  padding-block: var(--qd-spacing-4);
-}
 /* An item: its 18px icon, its label at 16px, an optional tag. */
 .navbar__sheet-link {
   display: flex;
@@ -546,37 +466,7 @@ a.navbar__sheet-summary {
   font-size: var(--qd-font-size-16);
   line-height: 1.5rem; /* the kit's text-base sets it */
 }
-/* A feature group's item: its tile (40px), its label at 16px with its tag, and its description. */
-.navbar__sheet-feature {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--qd-spacing-12);
-  padding-block: 10px;
-  border-radius: var(--radius-md);
-}
-.navbar__sheet-feature-text {
-  display: flex;
-  flex: 1;
-  min-inline-size: 0;
-  flex-direction: column;
-  gap: 2px;
-}
-.navbar__sheet-feature-label {
-  display: flex;
-  align-items: center;
-  gap: var(--qd-spacing-8);
-  color: var(--foreground);
-  font-size: var(--qd-font-size-16);
-  line-height: 1.5rem; /* the kit's text-base sets it */
-  font-weight: var(--font-weight-medium);
-}
-.navbar__sheet-feature-description {
-  color: var(--muted-foreground);
-  font-size: var(--qd-font-size-14);
-  line-height: 1.375;
-}
-.navbar__sheet-link,
-.navbar__sheet-feature {
+.navbar__sheet-link {
   &:hover {
     color: var(--foreground);
   }

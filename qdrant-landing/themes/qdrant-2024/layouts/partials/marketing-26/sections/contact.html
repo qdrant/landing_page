@@ -32,9 +32,8 @@
 {{- if not (in (slice "h1" "h2") $level) }}{{ errorf "marketing-26/contact: titleAs %q is not h1 or h2 (page %s)" $level .page.RelPermalink }}{{ end -}}
 {{- $optionLevel := cond (eq $level "h1") "h2" "h3" -}}
 
-<section class="contact section web-seam" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $base }}-title"{{ with .pattern }} data-pattern{{ end }}>
+<section class="contact section" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $base }}-title"{{ with .pattern }} data-pattern{{ end }}>
   {{- partial "marketing-26/lib/section-patterns.html" (dict "page" .page "patterns" .pattern) }}
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner contact__inner">
     <div class="contact__intro">
       {{ partial "marketing-26/components/section-header.html" (dict "id" (printf "%s-title" $base) "level" $level

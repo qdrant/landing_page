@@ -13,6 +13,7 @@
                         "categories" (the same, with a plain menu of the categories under the heading, sticky from lg
                         and following the scroll, js/contents.js; every category's questions on the right under its
                         sub-heading). The narrow layout was removed (design lead, 2026-12-04)
+    id          string  optional, the section's id
 */ -}}
 {{- if not .header }}{{ errorf "marketing-26/faq: header is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $layout := .layout | default "split" -}}
@@ -26,8 +27,7 @@
       "kicker" .kicker "title" .title "description" .description "action" .action) }}
 {{- end -}}
 
-<section class="faq section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="faq section" data-spacing="default" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
   <div class="section__inner faq__inner">
     {{- if eq $layout "categories" }}
       {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "contents") }}

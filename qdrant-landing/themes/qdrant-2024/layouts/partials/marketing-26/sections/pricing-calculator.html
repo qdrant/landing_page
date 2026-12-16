@@ -38,10 +38,9 @@
 {{- with .header.action }}{{ $actions = $actions | append (dict "label" .label "href" .href) }}{{ end -}}
 {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "pricing-calculator") -}}
 
-<section class="pricing-calculator section web-seam" data-spacing="default" data-layout="{{ $layout }}"
+<section class="pricing-calculator section" data-spacing="default" data-layout="{{ $layout }}"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner pricing-calculator__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId

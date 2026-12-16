@@ -5,7 +5,7 @@
   Behavior (js/anchor-nav.js): the part nearest the top of the screen is the active tab (scroll-spy), a click
   marks its tab at once and scrolls there with an ease (ease-in-out quart, 600 to 1100ms by distance), stopping
   just under the nav; reduced motion jumps. Without JS the links jump to their parts (scroll-margin keeps them
-  clear of the nav). It draws the page's rails itself, with its junctions on its own bottom line.
+  clear of the nav). Its bottom line marks its edge; sticky, its background is the page's at 85% with a blur.
 
   Params:
     page    Page    required
@@ -16,8 +16,7 @@
 {{- if not .items }}{{ errorf "marketing-26/anchor-nav: items is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $sticky := cond (isset . "sticky") .sticky true -}}
 {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "anchor-nav") -}}
-<section class="anchor-nav section web-seam-bottom" data-spacing="none"{{ if $sticky }} data-sticky{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict "seam" "bottom") }}
+<section class="anchor-nav section" data-spacing="none"{{ if $sticky }} data-sticky{{ end }}>
   <div class="section__inner">
     <qd-anchor-nav>
       <nav class="anchor-nav__nav" aria-label="{{ .label | default "On this page" }}">

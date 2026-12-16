@@ -43,10 +43,9 @@
   {{- $closing = $html }}
 {{- end -}}
 
-<section class="about-story section web-seam" data-spacing="default" aria-labelledby="{{ $titleId }}"
+<section class="about-story section" data-spacing="default" aria-labelledby="{{ $titleId }}"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner about-story__inner">
     {{- with .header }}
     {{- partial "marketing-26/components/section-header.html" (dict

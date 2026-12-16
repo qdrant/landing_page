@@ -4,21 +4,19 @@
   Copy and links: data/marketing-26/site.yaml (navbar).
 
   From lg, each menu opens a panel of columns, centered under the whole bar: a mono group label over items
-  with a bare, neutral Lucide icon and an optional tag. A group with `feature` shows its items on icon tiles
-  with descriptions. A menu's `highlight` is a tile at the top of its group's column. Below lg, the bar always
+  with a bare, neutral Lucide icon and an optional tag; every group, Products too, is a list of plain links (the kit,
+  design lead, 2026-12-15). Below lg, the bar always
   sticks to the top (the kit, 2026-12-01), and the menus fold into a full-screen menu: the bar's top row again,
   one accordion per menu (the only part that scrolls), and Contact Us and Log in pinned to the bottom.
 
   Behavior: <qd-mega-menu> (js/navbar.js) opens panels on click and hover, closes them on Escape, outside
   click, or focus leaving, and keeps aria-expanded in step. Without JS the panels open on hover and focus
-  (CSS). The phone menu is a modal <dialog> (the kit's Sheet: focus kept inside, the page behind inert,
+  (CSS). The panels and the phone menu carry data-web-outside: the kit renders them in a portal, outside the page, so
+  the page's cursor frame and dust leave them alone (js/page-space.js). The phone menu is a modal <dialog> (the kit's Sheet: focus kept inside, the page behind inert,
   Escape closes it and focus returns to the menu button), opened by invoker commands (commandfor), which
   js/navbar.js stands in for in browsers without them.
 
-  Left out from the kit for now: the products' hexagon marks (exploring; Lucide icons on tiles instead), and the
-  highlight tile's Pixel drift pattern (exploring, and it would load the pattern's engine on every page). The
-  logo links to "/", as the kit's on qdrant.tech (its useSiteHome only differs inside the studio). The kit dropped
-  the minimal bar (2026-12-01).
+  The logo links to "/", as the kit's on qdrant.tech (its useSiteHome only differs inside the studio).
 
   Params:
     page      Page    required
@@ -66,7 +64,7 @@
               {{- $menu.label -}}
               {{- partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 12 "class" "navbar__chevron") -}}
             </button>
-            <div class="navbar__panel" id="{{ $panelId }}">
+            <div class="navbar__panel" id="{{ $panelId }}" data-web-outside>
               {{- partial "marketing-26/lib/navbar-panel.html" (dict "menu" $menu "featured" (cond (eq $i 0) $featured nil)) }}
             </div>
           </li>
@@ -96,7 +94,7 @@
   </div>
 
   {{- /* The phone menu (the kit's MobileMenu): a modal dialog filling the screen, in three parts. */}}
-  <dialog class="navbar__sheet" id="{{ $sheetId }}" aria-labelledby="{{ $sheetId }}-title">
+  <dialog class="navbar__sheet" id="{{ $sheetId }}" aria-labelledby="{{ $sheetId }}-title" data-web-outside>
     <h2 class="visually-hidden" id="{{ $sheetId }}-title">Menu</h2>
     {{- /* The bar's row: 64px tall, the logo 28px tall and 24px in, so it doesn't move when the menu opens; the
            close button on the right, where the menu button was. */}}
@@ -109,7 +107,6 @@
     <nav class="navbar__sheet-body" aria-label="Main">
       <ul class="navbar__sheet-list">
         {{- range $menus }}
-          {{- $highlight := .highlight }}
         <li>
           {{- if .groups }}
           <details class="navbar__sheet-menu" name="{{ $prefix }}-sheet-menu">
@@ -119,48 +116,16 @@
             </summary>
             <div class="navbar__sheet-groups">
               {{- range .groups }}
-                {{- $group := . }}
-                {{- $items := .items }}
-                {{- $isHome := false }}
-                {{- if $highlight }}
-                  {{- $isHome = gt (len (where $items "href" $highlight.href)) 0 }}
-                  {{- $items = where $items "href" "!=" $highlight.href }}
-                {{- end }}
               <div class="navbar__sheet-group">
                 {{- with .title }}<p class="navbar__group-label">{{ . }}</p>{{ end }}
-                {{- /* The menu's highlight as on desktop: its tile at the top of its group, out of the list. */}}
-                {{- if $isHome }}
-                <div class="navbar__sheet-highlight">
-                  <div class="navbar__highlight web-plate web-plate-simple">
-                    <a class="navbar__highlight-link" href="{{ $highlight.href }}"{{ (partial "marketing-26/lib/external-link.html" $highlight.href).attrs }}>
-                      {{- $highlight.label -}}
-                      {{- partial "marketing-26/icon.html" (dict "name" "arrow-up-right" "size" 14 "class" "web-icon-text navbar__highlight-icon" "stroke" 2.75) -}}
-                    {{ (partial "marketing-26/lib/external-link.html" $highlight.href).note }}</a>
-                  </div>
-                </div>
-                {{- end }}
                 <ul class="navbar__sheet-links">
-                  {{- range $i, $item := $items }}
+                  {{- range .items }}
                   <li>
-                    {{- if $group.feature }}
-                    {{- /* A feature group's item as on desktop, smaller: its tile, its label, and its description. */}}
-                    <a class="navbar__sheet-feature" href="{{ $item.href }}"{{ (partial "marketing-26/lib/external-link.html" $item.href).attrs }}>
-                      {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon "index" $i "size" "md") -}}
-                      <span class="navbar__sheet-feature-text">
-                        <span class="navbar__sheet-feature-label">
-                          {{- $item.label -}}
-                          {{- with $item.tag }}{{ partial "marketing-26/components/badge.html" (dict "label" .) }}{{ end -}}
-                        </span>
-                        {{- with $item.description }}<span class="navbar__sheet-feature-description">{{ . }}</span>{{ end -}}
-                      </span>
-                    {{ (partial "marketing-26/lib/external-link.html" $item.href).note }}</a>
-                    {{- else }}
-                    <a class="navbar__sheet-link" href="{{ $item.href }}"{{ (partial "marketing-26/lib/external-link.html" $item.href).attrs }}>
-                      {{- partial "marketing-26/icon.html" (dict "name" $item.icon "size" 18 "class" "navbar__link-icon") -}}
-                      <span class="navbar__link-label">{{ $item.label }}</span>
-                      {{- with $item.tag }}{{ partial "marketing-26/components/badge.html" (dict "label" .) }}{{ end -}}
-                    {{ (partial "marketing-26/lib/external-link.html" $item.href).note }}</a>
-                    {{- end }}
+                    <a class="navbar__sheet-link" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
+                      {{- partial "marketing-26/icon.html" (dict "name" .icon "size" 18 "class" "navbar__link-icon") -}}
+                      <span class="navbar__link-label">{{ .label }}</span>
+                      {{- with .tag }}{{ partial "marketing-26/components/badge.html" (dict "label" .) }}{{ end -}}
+                    {{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>
                   </li>
                   {{- end }}
                 </ul>

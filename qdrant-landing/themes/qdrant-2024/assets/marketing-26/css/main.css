@@ -52,6 +52,7 @@
 @import "./components/type.css" layer(components);
 @import "./components/section-header.css" layer(components);
 @import "./components/feature.css" layer(components);
+@import "./components/arrow-buttons.css" layer(components);
 @import "./components/customer-logo.css" layer(components);
 @import "./components/copy-snippet.css" layer(components);
 @import "./components/copy-button.css" layer(components);
@@ -65,11 +66,13 @@
 @import "./components/search-field.css" layer(components);
 @import "./components/site-form.css" layer(components);
 @import "./components/prose.css" layer(components);
+@import "./components/hero-graph.css" layer(components);
 
 /* Visuals for sections' visual slots (product screens, diagrams, canvas scenes) and card patterns. */
 @import "./visuals/console.css" layer(sections);
 @import "./visuals/cluster-diagram.css" layer(sections);
 @import "./visuals/scene.css" layer(sections);
+@import "./page-space.css" layer(sections);
 @import "./visuals/browser-window.css" layer(sections);
 @import "./visuals/console-app.css" layer(sections);
 @import "./visuals/product-card.css" layer(sections);
@@ -77,7 +80,10 @@
 @import "./visuals/web-ui.css" layer(sections);
 @import "./visuals/deployment-options.css" layer(sections);
 @import "./visuals/logo-tiles.css" layer(sections);
+@import "./visuals/enterprise-tiles.css" layer(sections);
 @import "./visuals/brand.css" layer(sections);
+@import "./visuals/benchmark-figure.css" layer(sections);
+@import "./visuals/vector-search.css" layer(sections);
 
 @import "./sections/navbar.css" layer(sections);
 @import "./sections/hero.css" layer(sections);

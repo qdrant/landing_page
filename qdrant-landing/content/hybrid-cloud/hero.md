@@ -1,5 +1,7 @@
 ---
 section: hero
+# The hero's dust shape, its own on the website (the kit, design lead, 2026-12-14). Infinity: two loops joined, your environment and Qdrant's.
+pattern: [flow-infinity-dust]
 weight: 10
 layout: centered
 kicker: Hybrid Cloud Deployment

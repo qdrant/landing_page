@@ -6,7 +6,8 @@
   Params:
     page    Page    required
     layout  string  optional: "cards" (default, result cards) or "featured" (one large story with a logo)
-    header  map     optional { kicker?, title, description?, action? { label, href } }
+    header  map     optional { kicker?, title, description?, action? { label, href }, layout? (section-header's,
+                    "action-top" for the action level with the title's top) }
     items   slice   cards: maps of { company, logo? (a customer logo id: the card shows the logo, not the name),
                     metric, metricLabel?, text, link { label, href }, category?, detail? }
     story   map     featured: { company, logo? (a customer logo id, shown 30px tall instead of the name), summary?,
@@ -25,12 +26,11 @@
 {{- $titleId := "" -}}
 {{- with .header }}{{ $titleId = printf "%s-title" (urlize .title) }}{{ end -}}
 
-<section class="case-studies section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="case-studies section" data-spacing="default" data-layout="{{ $layout }}"{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
   <div class="section__inner case-studies__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict
-          "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
+          "layout" (.layout | default (cond (isset . "action") "action" "stacked")) "id" $titleId
           "kicker" .kicker "title" .title "description" .description "action" .action) }}
     {{- end }}
 
@@ -53,7 +53,7 @@
         </div>
         <div class="case-studies__bottom">
           {{- with .metrics }}
-          <dl class="case-studies__metrics web-cells">
+          <dl class="case-studies__metrics">
             {{- range . }}
             <div class="case-studies__metric"><dt class="text-xsmall">{{ .label }}</dt><dd>{{ .value }}</dd></div>
             {{- end }}

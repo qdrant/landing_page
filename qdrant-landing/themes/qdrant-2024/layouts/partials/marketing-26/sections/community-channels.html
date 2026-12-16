@@ -9,10 +9,8 @@
                      section's one primary button
     items    slice   required, 3-6 maps of { title, text, icon? (Lucide name), mark? (github, discord, x, linkedin,
                      or youtube: a social mark from the kit, instead of an icon), link? { label, href } }
-    layout   string  optional: "cards" (default, plates in three columns from lg) or "list" (rows in a hairline list
-                     that reaches the rails, the link at the row's end)
-    tones    string  optional: "mixed" (default, each tile the next family) or one family (indigo, teal, blue,
-                     purple, green, orange, pink)
+    layout   string  optional: "cards" (default, plates in three columns from lg) or "list" (rows, the link at the
+                     row's end; a hairline list until 2026-12-14)
     surface  string  optional: "default" or "raised"
     id       string  optional, the section's id
 
@@ -27,8 +25,6 @@
 {{- if not .header.title }}{{ errorf "marketing-26/community-channels: header.title is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $layout := .layout | default "cards" -}}
 {{- if not (in (slice "cards" "list") $layout) }}{{ errorf "marketing-26/community-channels: layout %q is not cards or list (page %s)" $layout .page.File.Path }}{{ end -}}
-{{- $tones := .tones | default "mixed" -}}
-{{- $toneList := slice "indigo" "teal" "blue" "purple" "green" "orange" "pink" -}}
 {{- /* The kit's social marks in their own proportions (as in its footer.tsx). */ -}}
 {{- $marks := dict
     "github" (dict "label" "GitHub" "width" "20px" "height" "19.5px")
@@ -40,27 +36,25 @@
 {{- $actions := slice -}}
 {{- with .header.action }}{{ $actions = slice (dict "label" .label "href" .href "variant" "primary") }}{{ end -}}
 
-<section class="community-channels section web-seam" data-spacing="default" data-layout="{{ $layout }}"
+<section class="community-channels section" data-spacing="default" data-layout="{{ $layout }}"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner community-channels__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "layout" "action"
           "kicker" .kicker "title" .title "description" .description "actions" $actions) }}
     {{- end }}
-    <ul class="community-channels__items{{ if eq $layout "list" }} web-bleed{{ end }}">
+    <ul class="community-channels__items">
       {{- range $i, $item := .items }}
-        {{- $tone := cond (eq $tones "mixed") (index $toneList (mod $i (len $toneList))) $tones }}
       <li class="community-channels__item{{ if eq $layout "cards" }} web-plate web-plate-simple{{ end }}">
         {{- with $item.mark }}
           {{- $mark := index $marks . }}
           {{- if not $mark }}{{ errorf "marketing-26/community-channels: mark %q is not github, discord, x, linkedin, or youtube (page %s)" . $.page.File.Path }}{{ end }}
-        <span class="icon-tile web-icon-tile web-tone-{{ $tone }}" data-size="md">
+        <span class="icon-tile web-icon-tile web-tone-indigo" data-size="md">
           {{- partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/social/%s.svg" .) "label" $mark.label "width" $mark.width "height" $mark.height) -}}
         </span>
         {{- else }}
-          {{- with $item.icon }}{{ partial "marketing-26/components/icon-tile.html" (dict "icon" . "tone" $tone) }}{{ end }}
+          {{- with $item.icon }}{{ partial "marketing-26/components/icon-tile.html" (dict "icon" .) }}{{ end }}
         {{- end }}
         <div class="community-channels__text">
           <h3 class="heading-card">{{ $item.title }}</h3>

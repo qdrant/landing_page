@@ -138,6 +138,12 @@ diff:
 | `lib/brand-logos.html`, `lib/brand-mark.html`, `lib/github-logins.html` | `brand-logos.ts`, `diagrams/kit/brand-data.ts`, `authors.ts` (read at build time; check the format still parses) |
 | `data/marketing-26/site.yaml` | `web/content/site.ts` |
 | `css/visuals/drawing.css` | `CardSvg` in the drawings |
+| `js/page-space.js`, `css/page-space.css` | `web/lib/page.tsx`, `web/visuals/dust-stars.tsx`, `dust-cursor.tsx` (the stars and the cursor frame on every page) |
+| `lib/status-link.html`, `js/status-link.js` | `web/lib/status-link.tsx` |
+| `lib/social-icon.html` | `web/lib/social-icons.tsx` |
+| `lib/customer-logo-ink.html` | `web/content/customer-logo-ink.ts` (read at build time; check the format still parses) |
+| `components/arrow-buttons.html`, `js/card-slider.js` | `web/lib/card-slider.tsx` (`CarouselButtons`, the slider) |
+| `visuals/photo.html` | `web/visuals/team-photo.tsx` (the crop) |
 
 Comments that say "ported by hand", "keep it in step", or "on a kit bump"
 mark more of them:

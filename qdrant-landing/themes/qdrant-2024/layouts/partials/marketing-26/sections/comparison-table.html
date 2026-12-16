@@ -26,8 +26,7 @@
 {{- $span := add (len $columns) 1 -}}
 {{- $titleId := printf "%s-title" (urlize .header.title) -}}
 
-<section class="comparison section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="comparison section" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
   <div class="section__inner comparison__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict
@@ -70,7 +69,7 @@
       </div>
       {{- end }}
     </qd-tabs>
-    <div class="comparison__scroll web-bleed">
+    <div class="comparison__scroll">
       <table class="comparison__table">
         <thead class="comparison__head">
           <tr>

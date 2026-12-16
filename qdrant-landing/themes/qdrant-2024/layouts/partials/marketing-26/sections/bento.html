@@ -10,19 +10,30 @@
     label   string  optional, for cards with no header: an H2 only screen readers read, so the cards' H3s don't
                     fall under the section before
     layout  string  optional: "checklist" (default) or "cards"
-    list    map     required for checklist { title?, items: [string] }: the tall tile's checklist
-    tiles   slice   required for checklist, maps of { title, visual? { name, ... } }: the first takes two columns
-                    from lg
+    list    map     required for checklist { title?, items: [string], link? { label, href } (an arrow link under the
+                    checklist), visual? { name, ... } (under the checklist, or with visualFirst at the tile's top and
+                    the title and checklist at its bottom), visualFirst? bool, pattern? (a background pattern id,
+                    lib/section-patterns.html; with visualFirst, over the tile's top 60%, faded out downward, in place
+                    of the Pixel drift), patternHold? (how far down the pattern stays full, 30 by default, in %) }
+    tiles   slice   required for checklist, maps of { title, visual? { name, ... }, text?, items? [string],
+                    link? { label, href }, href? }. A tile with text, items, or a link is a rich tile: its visual on
+                    top, then its title (a link with href), text, items, and an arrow link, as the kit's homes'
+                    Enterprise tiles. With three tiles the first takes two columns from lg; with four they make a
+                    two-by-two grid (the kit's wide rich tile, its visual beside its text, is left out)
+    compact bool    optional, checklist only: tighter tiles for the home (the kit's compact, a proposal from PMM,
+                    2026-12-04): less padding, the checklist's items 4px apart with a bare indigo check and the
+                    small muted text, its link and the tiles' links 14px, and each rich tile's visual in the same
+                    128px slot so the titles line up
     cards   slice   required for cards, 4-6 maps of { title, text? (may mark `code` and [links](href)), icon? (Lucide
-                    name), tone?, tag? (a line in mono caps above the title), link? { label, href } (an arrow link
+                    name; indigo like every icon), tag? (a line in mono caps above the title), link? { label, href } (an arrow link
                     under the text), visual? { name, ... } (the card's own visual in its media slot) }
     media   bool    optional, for cards: false leaves a large card's slot empty unless the card has its own visual
                     (no placeholder); true by default
-    tones   string  optional, for cards: "mixed" (default, each icon the next family) or one family
     id      string  optional, the section's id (also keeps the title's id unique when one page repeats a title)
 
   The tall tile's empty bottom holds the Pixel drift pattern, faded up into the list and full to the tile's bottom
-  edge, where there's no text to quiet it for (the kit's PixelDriftOpenLayer, design lead, 2026-12-01).
+  edge, where there's no text to quiet it for (the kit's PixelDriftOpenLayer, design lead, 2026-12-01), unless its
+  visual comes first.
 
   cards, on six columns from lg (the kit's arrangements, design lead 2026-11-24); the large cards hold media:
     4: wide and narrow, then narrow and wide (the wide ones have media)
@@ -44,31 +55,70 @@
 {{- $page := .page -}}
 {{- $titleId := printf "%s-title" (.id | default (urlize .header.title)) -}}
 
-<section class="bento section web-seam" data-spacing="default" aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="bento section" data-spacing="default"{{ if .compact }} data-compact{{ end }} aria-labelledby="{{ $titleId }}">
   <div class="section__inner bento__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "layout" "action" "id" $titleId
           "kicker" .kicker "title" .title "description" .description "action" .action) }}
     {{- end }}
-    <div class="bento__grid">
-      <div class="bento__list web-plate">
+    {{- $compact := .compact }}
+    <div class="bento__grid" data-tiles="{{ len .tiles }}">
+      {{- with .list }}
+      {{- $listVisual := partial "marketing-26/lib/visual.html" (dict "page" $page "visual" .visual) }}
+      <div class="bento__list web-plate"{{ if .visualFirst }} data-visual-first{{ end }}>
+        {{- if not .visualFirst }}
         <span class="bento__pattern">{{ partial "marketing-26/patterns/pixel-drift.html" (dict "page" $page "open" true) }}</span>
-        {{- with .list.title }}<h3 class="heading-card">{{ . }}</h3>{{ end }}
+        {{- else }}
+        {{- with .pattern }}
+        <span class="bento__top-pattern web-tile-pattern" style="--hold: {{ $.list.patternHold | default 30 }}%">{{ partial "marketing-26/lib/section-patterns.html" (dict "page" $page "patterns" (slice .)) }}</span>
+        {{- end }}
+        <div class="bento__list-visual">{{ $listVisual }}</div>
+        {{- end }}
+        {{- with .title }}<h3 class="heading-card bento__list-title">{{ . }}</h3>{{ end }}
         <ul class="bento__checks">
-          {{- range .list.items }}
+          {{- range .items }}
           <li>
-            <span class="bento__check web-icon-tile web-tone-teal">{{ partial "marketing-26/icon.html" (dict "name" "check" "size" 12) }}</span>
+            {{- if $compact }}
+            <span class="bento__check-bare">{{ partial "marketing-26/icon.html" (dict "name" "check" "size" 14) }}</span>
+            <span class="text-small">{{ . }}</span>
+            {{- else }}
+            <span class="bento__check web-icon-tile web-tone-indigo">{{ partial "marketing-26/icon.html" (dict "name" "check" "size" 12) }}</span>
             <span class="text-body bento__check-text">{{ . }}</span>
+            {{- end }}
           </li>
           {{- end }}
         </ul>
+        {{- if and $listVisual (not .visualFirst) }}<div class="bento__list-visual">{{ $listVisual }}</div>{{ end }}
+        {{- with .link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" (cond $compact "sm" "default") "class" "bento__link") }}{{ end }}
       </div>
+      {{- end }}
       {{- range .tiles }}
+      {{- if or .text .items .link }}
+      <div class="bento__tile bento__tile--rich web-plate">
+        {{- with .visual }}<div class="bento__rich-visual">{{ partial "marketing-26/lib/visual.html" (dict "page" $page "visual" .) }}</div>{{ end }}
+        <div class="bento__rich-body">
+          <h3 class="heading-card">{{ if .href }}<a class="web-link-quiet" href="{{ .href }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+          {{- if or .text .items }}
+          <div class="bento__rich-text">
+            {{- with .text }}<p class="text-small">{{ . }}</p>{{ end }}
+            {{- with .items }}
+            <ul class="bento__rich-items">
+              {{- range . }}
+              <li><span class="bento__check-bare">{{ partial "marketing-26/icon.html" (dict "name" "check" "size" 14) }}</span><span class="text-small bento__check-text">{{ . }}</span></li>
+              {{- end }}
+            </ul>
+            {{- end }}
+          </div>
+          {{- end }}
+          {{- with .link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" (cond $compact "sm" "default") "class" "bento__link") }}{{ end }}
+        </div>
+      </div>
+      {{- else }}
       <div class="bento__tile web-plate">
         <div class="bento__visual">{{ partial "marketing-26/lib/visual.html" (dict "page" $page "visual" .visual) }}</div>
         <p class="text-small bento__caption">{{ .title }}</p>
       </div>
+      {{- end }}
       {{- end }}
     </div>
   </div>

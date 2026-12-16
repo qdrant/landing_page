@@ -1,6 +1,7 @@
 {{- /*
-  footer-legal: the footer's legal bar, the copyright and the legal links (footer.html, both variants).
-  "Cookie Consent" is a button that opens the consent banner (js/cookie-consent.js).
+  footer-legal: the footer's legal bar (footer.html, both variants): the copyright and the status page's live status
+  link (lib/status-link.html), then the legal links. "Cookie Consent" is a button that opens the consent banner
+  (js/cookie-consent.js).
 
   Params:
     page  Page  required
@@ -9,7 +10,10 @@
   {{- $data := .data }}
   {{- $consent := false }}
   <div class="footer__legal-bar">
-    <p>&copy; {{ now.Year }} {{ $data.copyright }}</p>
+    <div class="footer__legal-start">
+      <p>&copy; {{ now.Year }} {{ $data.copyright }}</p>
+      {{- with $data.status }}{{ partial "marketing-26/lib/status-link.html" (dict "page" $.page "href" .href) }}{{ end }}
+    </div>
     <ul class="footer__legal-links">
       {{- range $data.legal }}
       <li>

@@ -1,0 +1,49 @@
+{{- /*
+  monitoring-graph: the home's Observability tile, its tools as points on a monitoring graph (the kit's
+  MonitoringSteps, web/visuals/home-relaunch.tsx, ported by hand: keep the points in step on a kit bump). A value line
+  rising to the right, straight from point to point, in indigo at 1.5px with 6px indigo squares at its points, over an
+  indigo fill that fades out downward (web.css, --web-glow-deep and --web-glow-mid), and a faint dotted line beside it
+  for comparison. Prometheus, Grafana, and Datadog sit on the line as their marks on 56px tiles of the elevated
+  surface. It fills a compact bento tile's 128px visual slot and reaches out over its 20px padding, so the lines meet
+  the tile's edges.
+
+  The kit measures the box and draws in pixels; here the lines are drawn in a 100-wide box stretched to the width
+  (their strokes kept at their pixel width), and the squares and tiles are placed in percent, so it needs no script.
+
+  Params:
+    page  Page  required
+*/ -}}
+{{- /* Points as [x in % of the width, y in px of the 128px height], the kit's graphPoints. */ -}}
+{{- $tools := slice
+      (dict "file" "prometheus" "name" "Prometheus" "x" 24 "y" 88)
+      (dict "file" "grafana" "name" "Grafana" "x" 50 "y" 56)
+      (dict "file" "datadog" "name" "Datadog" "x" 76 "y" 28) -}}
+{{- $value := slice (slice 0 66) (slice 11 80) (slice 24 88) (slice 37 62) (slice 50 56) (slice 62 70) (slice 76 28) (slice 89 20) (slice 100 32) -}}
+{{- $compare := slice (slice 0 48) (slice 20 74) (slice 44 58) (slice 60 76) (slice 84 36) (slice 100 50) -}}
+{{- $squares := slice (slice 11 80) (slice 37 62) (slice 62 70) (slice 89 20) -}}
+{{- $line := slice }}{{ range $i, $p := $value }}{{ $line = $line | append (printf "%s%v,%v" (cond (eq $i 0) "M" "L") (index $p 0) (index $p 1)) }}{{ end -}}
+{{- $dots := slice }}{{ range $i, $p := $compare }}{{ $dots = $dots | append (printf "%s%v,%v" (cond (eq $i 0) "M" "L") (index $p 0) (index $p 1)) }}{{ end -}}
+{{- $id := "monitoring-graph-fill" -}}
+<div class="monitoring-graph">
+  <svg class="monitoring-graph__lines" viewBox="0 0 100 128" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="{{ $id }}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color: var(--web-glow-deep)"/>
+        <stop offset="0.35" style="stop-color: var(--web-glow-mid)"/>
+        <stop offset="0.8" stop-color="var(--web-indigo)" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path class="monitoring-graph__compare" d="{{ delimit $dots " " }}" vector-effect="non-scaling-stroke"/>
+    <path d="{{ delimit $line " " }} L100,128 L0,128 Z" fill="url(#{{ $id }})"/>
+    <path class="monitoring-graph__value" d="{{ delimit $line " " }}" vector-effect="non-scaling-stroke"/>
+  </svg>
+  {{- range $squares }}
+  <span class="monitoring-graph__point" style="left: {{ index . 0 }}%; top: {{ index . 1 }}px" aria-hidden="true"></span>
+  {{- end }}
+  <ul aria-label="Monitoring tools: Prometheus, Grafana, and Datadog">
+    {{- range $tools }}
+    <li class="monitoring-graph__tool web-elevated" style="left: {{ .x }}%; top: {{ .y }}px">{{ partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/logos/integrations/%s.svg" .file) "label" .name "width" "28px" "height" "28px") }}</li>
+    {{- end }}
+  </ul>
+</div>
+{{- /* */ -}}

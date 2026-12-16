@@ -6,8 +6,7 @@
 {{ define "main" }}
   {{ partial "marketing-26/require-js.html" (dict "page" . "name" "catalog") }}
 
-  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-title">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <section class="catalog section" data-spacing="compact" aria-labelledby="catalog-title">
     <div class="section__inner catalog__stack">
       <h1 id="catalog-title" class="catalog__title">Hugo port of qdrant-brand-kit</h1>
       <p class="catalog__note">
@@ -40,8 +39,7 @@
   {{- $examples := (index hugo.Data "marketing-26").catalog.sections }}
   {{- $kitURL := "https://qdrant-brand-studio.netlify.app/web" }}
   {{- range partialCached "marketing-26/catalog/kit-registry.html" . "kit-registry" }}
-  <section class="catalog section web-seam catalog__band catalog__category" data-spacing="compact" aria-labelledby="catalog-cat-{{ .id }}">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <section class="catalog section catalog__band catalog__category" data-spacing="compact" aria-labelledby="catalog-cat-{{ .id }}">
     <div class="section__inner">
       <h2 id="catalog-cat-{{ .id }}" class="kicker catalog__category-title">{{ .label }}</h2>
     </div>
@@ -54,8 +52,7 @@
       {{- range .variants }}
         {{- if index $mine .id }}{{ $ported = $ported | append . }}{{ else }}{{ $missing = $missing | append . }}{{ end }}
       {{- end }}
-  <section class="catalog section web-seam catalog__band catalog__kit-section" data-spacing="compact" aria-labelledby="catalog-{{ .id }}">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <section class="catalog section catalog__band catalog__kit-section" data-spacing="compact" aria-labelledby="catalog-{{ .id }}">
     <div class="section__inner catalog__stack">
       <div class="catalog__section-head">
         <h3 id="catalog-{{ .id }}" class="catalog__heading">{{ .name }}</h3>
@@ -72,15 +69,13 @@
     </div>
   </section>
       {{- range $ported }}
-  <div class="catalog section web-seam catalog__band catalog__variant" data-spacing="compact">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="catalog section catalog__band catalog__variant" data-spacing="compact">
     <p class="section__inner catalog__variant-name"><span class="kicker">{{ $section.name }}</span> {{ .name }}{{ if .proposal }} {{ partial "marketing-26/components/badge.html" (dict "label" "Proposal" "mono" true) }}{{ end }}</p>
   </div>
         {{ partial "marketing-26/catalog/example.html" (dict "page" $ "example" (index $mine .id)) }}
       {{- end }}
       {{- range $mine.more }}
-  <div class="catalog section web-seam catalog__band catalog__variant" data-spacing="compact">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <div class="catalog section catalog__band catalog__variant" data-spacing="compact">
     <p class="section__inner catalog__variant-name"><span class="kicker">{{ $section.name }}</span> {{ .label }} {{ partial "marketing-26/components/badge.html" (dict "label" "Not a kit variant" "mono" true) }}</p>
   </div>
         {{ partial "marketing-26/catalog/example.html" (dict "page" $ "example" .) }}
@@ -104,8 +99,7 @@
     {{- end }}
   {{- end }}
 
-  <section class="catalog section web-seam catalog__band catalog__category" data-spacing="compact" aria-labelledby="catalog-cat-components">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <section class="catalog section catalog__band catalog__category" data-spacing="compact" aria-labelledby="catalog-cat-components">
     <div class="section__inner">
       <h2 id="catalog-cat-components" class="kicker catalog__category-title">Shared components</h2>
       <p class="text-small catalog__unported">Not sections, so not on the kit's canvas: the design system's pieces and the parts sections are built from.</p>

@@ -1,10 +1,16 @@
 /* The About and Brand Resources visuals (partials/marketing-26/visuals/photo.html, logo-file.html, color-swatch.html,
    type-specimen.html), from the kit's web/pages/about.tsx and brand-resources.tsx. */
 .photo-visual {
-  display: block;
   inline-size: 34rem;
   max-inline-size: 100%;
-  block-size: auto;
+  overflow: hidden;
+
+  & img {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: auto;
+  }
 }
 /* A logo on the background it's made for, the same in both themes. */
 .logo-file {

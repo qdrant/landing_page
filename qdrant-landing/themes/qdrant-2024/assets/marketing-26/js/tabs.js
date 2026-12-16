@@ -8,7 +8,18 @@
  *   - aria-selected follows the state; an element marked data-tabs-title shows the selected panel's data-title
  *     (the window layout's title bar);
  *   - each panel is focusable (tabindex 0, as Base UI's Tabs.Panel), so Tab from the tab list reaches the shown
- *     panel even when it holds nothing focusable, like a diagram; hidden panels leave the Tab order with `hidden`.
+ *     panel even when it holds nothing focusable, like a diagram; hidden panels leave the Tab order with `hidden`;
+ *   - every selection sends a qd-tabs-select event ({ detail: { index } }) from this element, for a stage that
+ *     follows the tabs (js/diagram-stages.js).
+ *
+ * Opt-in, from the feature tabs' params (the kit's FeatureTabs, 2026-12-15):
+ *   - data-autoplay="ms": the tabs advance on their own, with a progress line on the active tab (in its
+ *     [data-tabs-progress] slot, or the tab itself; "line" lays it over the row's hairline), pause while the pointer
+ *     is over this element, and stop for good once the reader picks one; data-countdown shrinks the line instead of
+ *     filling it; data-autoplay-delay="ms" holds every tab unlit (data-waiting) before the first one lights up. Still,
+ *     with no wait, for reduced motion.
+ *   - a stepper (the section's [data-tabs-stepper]: a "N / M" counter and arrow buttons, components/arrow-buttons.html)
+ *     steps to the previous and next tab, looping, with each button named after the tab it goes to.
  */
 class QdTabs extends HTMLElement {
   connectedCallback() {
@@ -24,7 +35,7 @@ class QdTabs extends HTMLElement {
     const vertical = list?.getAttribute('aria-orientation') === 'vertical';
 
     this.tabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => this.select(i));
+      tab.addEventListener('click', () => this.pick(i));
       tab.addEventListener('keydown', (event) => {
         const next = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
         let to = null;
@@ -37,24 +48,117 @@ class QdTabs extends HTMLElement {
         }
         if (to === null) return;
         event.preventDefault();
-        this.select(to);
+        this.pick(to);
         this.tabs[to].focus();
       });
     });
 
+    // The stepper sits in the section's heading, outside this element.
+    const stepper = this.closest('section')?.querySelector('[data-tabs-stepper]');
+    if (stepper) {
+      this.counter = stepper.querySelector('[data-tabs-counter]');
+      this.steps = [...stepper.querySelectorAll('[data-step]')];
+      this.steps.forEach((button) =>
+        button.addEventListener('click', () => this.pick(this.step(Number(button.dataset.step)))),
+      );
+      stepper.hidden = false;
+      stepper.querySelector('[data-arrow-buttons]')?.removeAttribute('hidden');
+    }
+
     const start = Math.max(0, this.tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'));
     this.select(start);
     this.setAttribute('data-enhanced', '');
+    this.autoplay();
+  }
+
+  disconnectedCallback() {
+    clearTimeout(this.timer);
+    clearTimeout(this.wait);
+  }
+
+  // The tab `by` steps from the selected one, looping.
+  step(by) {
+    return (this.index + by + this.tabs.length) % this.tabs.length;
+  }
+
+  // The reader picked a tab: it holds, and the autoplay stops for good.
+  pick(index) {
+    this.held = true;
+    this.select(index);
+    this.update();
+  }
+
+  autoplay() {
+    this.ms = Number(this.dataset.autoplay) || 0;
+    if (!this.ms || this.tabs.length < 2) return;
+    this.still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.addEventListener('pointerenter', () => {
+      this.hover = true;
+      this.update();
+    });
+    this.addEventListener('pointerleave', () => {
+      this.hover = false;
+      this.update();
+    });
+    const delay = Number(this.dataset.autoplayDelay) || 0;
+    if (delay && !this.still) {
+      this.toggleAttribute('data-waiting', true);
+      this.wait = setTimeout(() => {
+        this.removeAttribute('data-waiting');
+        this.update();
+      }, delay);
+      return;
+    }
+    this.update();
+  }
+
+  // Runs or stops the autoplay's timer and the progress line on the active tab.
+  update() {
+    if (!this.ms) return;
+    if (this.held) {
+      clearTimeout(this.wait);
+      this.removeAttribute('data-waiting');
+    }
+    const playing = !this.held && !this.hover && !this.still && !this.hasAttribute('data-waiting');
+    clearTimeout(this.timer);
+    this.progress?.remove();
+    this.progress = null;
+    this.toggleAttribute('data-playing', playing);
+    if (!playing) return;
+    const tab = this.tabs[this.index];
+    const slot = [...tab.querySelectorAll('[data-tabs-progress]')][0] ?? tab;
+    const bar = document.createElement('span');
+    bar.setAttribute('aria-hidden', 'true');
+    bar.className = 'web-tab-progress feature-tabs__progress';
+    if (this.hasAttribute('data-countdown')) bar.classList.add('web-tab-progress--shrink');
+    if (slot.dataset.tabsProgress === 'line') bar.classList.add('web-tab-progress--line');
+    bar.style.animationDuration = `${this.ms}ms`;
+    slot.append(bar);
+    this.progress = bar;
+    this.timer = setTimeout(() => {
+      this.select(this.step(1));
+      this.update();
+    }, this.ms);
   }
 
   select(index) {
+    // Tabs may share one panel (a stage that follows them), which then always shows.
+    const shown = this.panels[index];
     this.tabs.forEach((tab, i) => {
       const on = i === index;
       tab.setAttribute('aria-selected', String(on));
       tab.tabIndex = on ? 0 : -1;
-      if (this.panels[i]) this.panels[i].hidden = !on;
+      if (this.panels[i]) this.panels[i].hidden = this.panels[i] !== shown;
     });
     if (this.titleEl && this.panels[index]?.dataset.title) this.titleEl.textContent = this.panels[index].dataset.title;
+    this.index = index;
+    if (this.counter) this.counter.textContent = `${index + 1} / ${this.tabs.length}`;
+    this.steps?.forEach((button) => {
+      const to = this.tabs[this.step(Number(button.dataset.step))];
+      const name = to?.dataset.tabName ?? to?.textContent.trim();
+      button.setAttribute('aria-label', `${Number(button.dataset.step) < 0 ? 'Previous' : 'Next'}: ${name}`);
+    });
+    this.dispatchEvent(new CustomEvent('qd-tabs-select', { detail: { index } }));
   }
 }
 

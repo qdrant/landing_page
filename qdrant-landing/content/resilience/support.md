@@ -9,7 +9,6 @@ items:
   - id: support
     tag: Tier-dependent
     icon: life-buoy
-    tone: blue
     title: Engineering Support
     points:
       - label: Mechanics
@@ -20,7 +19,6 @@ items:
   - id: multi-az-placement
     tag: Premium-tier
     icon: globe
-    tone: orange
     title: Multi-AZ Placement
     points:
       - label: Mechanics

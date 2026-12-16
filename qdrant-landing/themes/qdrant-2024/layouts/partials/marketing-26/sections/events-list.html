@@ -3,7 +3,7 @@
   the title, a line, the place, and a link out. Kit: web/sections/events-list.tsx, spec at
   https://qdrant-brand-studio.netlify.app/web/docs/events-list.
 
-  One event per row between hairlines that reach the rails (the kit's 2.0, 2026-12-05: the cards layout and the layout
+  One event per row (between hairlines that reached the rails until 2026-12-14) (the kit's 2.0, 2026-12-05: the cards layout and the layout
   prop are gone): the date on an icon tile's material in indigo, the year beside the type, the place after a map pin or,
   for an online event ("Virtual", "Online"), a video camera; from md the date, the text, the place (14rem), and an
   arrow side by side, a row without a link keeping the arrow's column.
@@ -45,8 +45,7 @@
 {{- $labelId := "" -}}
 {{- if .header }}{{ $labelId = printf "%s-title" $base }}{{ else }}{{ with index $groups 0 }}{{ if .title }}{{ $labelId = printf "%s-%s" $base .key }}{{ end }}{{ end }}{{ end -}}
 
-<section class="events-list section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }}{{ with $labelId }} aria-labelledby="{{ . }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="events-list section" data-spacing="default" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }}{{ with $labelId }} aria-labelledby="{{ . }}"{{ end }}>
   <div class="section__inner events-list__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "id" (printf "%s-title" $base)

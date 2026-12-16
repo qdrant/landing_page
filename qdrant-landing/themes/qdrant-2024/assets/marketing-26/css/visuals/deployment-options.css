@@ -71,11 +71,12 @@
   gap: var(--qd-spacing-8);
   color: var(--web-scene-label);
 }
-/* The Qdrant brandmark leading a label that names Qdrant, in amaranth (the kit's BrandMark, 2026-12-01). */
+/* The Qdrant brandmark leading a label that names Qdrant, in amaranth (the kit's BrandMark, 2026-12-01), even on a page
+   whose diagrams draw Qdrant's parts in indigo (--web-scene-brand, 2026-12-15). */
 .deployment-options__mark {
   display: inline-flex;
   flex-shrink: 0;
-  color: var(--web-scene-accent);
+  color: var(--web-scene-brand);
 }
 .deployment-options__column {
   display: flex;

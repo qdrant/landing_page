@@ -3,7 +3,6 @@ section: feature-grid
 weight: 50
 appearance: cards
 marker: icon
-tones: mixed
 header:
   title: Perks That Take Your Work Further
   description: Every Star gets the full package on day one. Full reward tiers, eligibility, and submission steps are in the official handbook.

@@ -1,7 +1,7 @@
 ---
 section: cta
 weight: 110
-layout: centered
+layout: closing
 title: Considering a Production Deployment?
 description: Solutions engineering pairs with teams on sizing, migration planning, and compliance.
 primary:

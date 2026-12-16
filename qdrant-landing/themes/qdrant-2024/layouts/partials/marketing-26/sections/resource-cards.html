@@ -6,18 +6,23 @@
     grid  three columns from lg, two from md; the facts under a hairline at the card's foot
     list  one resource per row; from md the icon, the text, the facts (16rem), and the chevron side by side
 
-  Each kind has its own icon and color, the same everywhere (the kit's rule): Article file-text indigo, Course
-  graduation-cap teal, Guide book-open blue, Video play purple; any other kind a file in indigo. Facts are the site's;
-  never estimate a reading time.
+  Each kind has its own icon, the same everywhere, indigo like every icon (the kit, 2026-12-15): Article file-text,
+  Course graduation-cap, Guide book-open, Video play; any other kind a file. A card's chevron turns into an arrow when
+  the card is hovered, as a text link's does (web.css .web-arrow-card). Facts are the site's; never estimate a reading
+  time.
 
   Params:
     page    Page    required
     items   slice   required, maps of { type, icon? (a Lucide icon for the tag, when its type isn't one the section
-                    knows), topic?, title, text?, meta (slice of { label?, value }), href }
+                    knows), chip? (a color family: the type as a status chip, the product tags' pill led by a dot, in
+                    place of the mono tag; Security Incidents, design lead, 2026-12-15), topic?, title, text?, meta
+                    (slice of { label?, value }), href }
     layout  string  optional: "grid" (default) or "list"
     header  map     optional { kicker?, title, description?, action? { label, href } }; with an action, the
                     header's action layout (the button to the right from md)
     level   string  optional: "h2" (default) or "h1", when the header is the page's heading
+    compact bool    optional: the header's title alone, one step smaller (the feature row's size) and 24px above the
+                    cards, for a list under a page header (Security Incidents' "All Advisories", design lead, 2026-12-15)
     id      string  optional, the section's id
 
   Example:
@@ -26,35 +31,33 @@
 {{- if not .items }}{{ errorf "marketing-26/resource-cards: items is required (page %s)" .page.RelPermalink }}{{ end -}}
 {{- $layout := .layout | default "grid" -}}
 {{- if not (in (slice "grid" "list") $layout) }}{{ errorf "marketing-26/resource-cards: layout %q is not grid or list" $layout }}{{ end -}}
-{{- $kinds := dict
-      "Article" (dict "icon" "file-text" "tone" "indigo")
-      "Course" (dict "icon" "graduation-cap" "tone" "teal")
-      "Guide" (dict "icon" "book-open" "tone" "blue")
-      "Video" (dict "icon" "play" "tone" "purple") -}}
+{{- $kinds := dict "Article" "file-text" "Course" "graduation-cap" "Guide" "book-open" "Video" "play" -}}
 {{- $level := .level | default "h2" -}}
 {{- $cardLevel := cond (or (eq $level "h1") .header) "h3" "h2" -}}
 {{- $titleId := "" -}}
 {{- with .header }}{{ $titleId = printf "resource-cards-%s-title" (urlize .title) }}{{ end -}}
 
-<section class="resource-cards section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }}{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="resource-cards section" data-spacing="default" data-layout="{{ $layout }}"{{ if .compact }} data-compact{{ end }}{{ with .id }} id="{{ . }}"{{ end }}{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
   <div class="section__inner resource-cards__inner">
-    {{- with .header }}
+    {{- if and .header .compact }}
+    {{ printf `<%s class="heading-row resource-cards__compact-title" id="%s">%s</%s>` $level $titleId (htmlEscape .header.title) $level | safeHTML }}
+    {{- else if .header }}
+      {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "level" $level
           "layout" (cond (isset . "action") "action" "stacked")
           "kicker" .kicker "title" .title "description" .description "action" .action) }}
+      {{- end }}
     {{- end }}
     <ul class="resource-cards__list">
       {{- range .items }}
         {{- if not .href }}{{ errorf "marketing-26/resource-cards: %q needs an href" .title }}{{ end }}
-        {{- $kind := index $kinds .type | default (dict "icon" "file" "tone" "indigo") }}
-        {{- with .icon }}{{ $kind = dict "icon" . "tone" $kind.tone }}{{ end }}
+        {{- $icon := .icon | default (index $kinds .type) | default "file" }}
       <li class="resource-cards__item">
-        <a class="resource-cards__card web-plate" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
+        <a class="resource-cards__card web-plate web-plate-link web-arrow-card" href="{{ .href }}"{{ (partial "marketing-26/lib/external-link.html" .href).attrs }}>
           {{- if eq $layout "grid" }}
           <span class="resource-cards__top">
-            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $kind.icon "tone" $kind.tone "size" "sm") }}
-            {{- partial "marketing-26/icon.html" (dict "name" "chevron-right" "size" 16 "class" "resource-cards__chevron") }}
+            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $icon "size" "sm") }}
+            <svg class="resource-cards__chevron web-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="web-arrow-shaft" d="M6 12h11.5" /><path class="web-arrow-head" d="m9 18 6-6-6-6" /></svg>
           </span>
           {{ partial "marketing-26/lib/resource-cards-tag.html" . }}
           <span class="resource-cards__text">
@@ -63,14 +66,14 @@
           </span>
           {{ partial "marketing-26/lib/resource-cards-facts.html" . }}
           {{- else }}
-          {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $kind.icon "tone" $kind.tone) }}
+          {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $icon) }}
           <span class="resource-cards__text">
             {{ partial "marketing-26/lib/resource-cards-tag.html" . }}
             {{ printf `<%s class="heading-card">%s</%s>` $cardLevel (htmlEscape .title) $cardLevel | safeHTML }}
             {{- with .text }}<span class="text-small resource-cards__line">{{ . }}</span>{{ end }}
           </span>
           {{ partial "marketing-26/lib/resource-cards-facts.html" . }}
-          {{- partial "marketing-26/icon.html" (dict "name" "chevron-right" "size" 16 "class" "resource-cards__chevron") }}
+          <svg class="resource-cards__chevron web-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="web-arrow-shaft" d="M6 12h11.5" /><path class="web-arrow-head" d="m9 18 6-6-6-6" /></svg>
           {{- end }}
         {{ (partial "marketing-26/lib/external-link.html" .href).note }}</a>
       </li>

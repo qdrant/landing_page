@@ -28,7 +28,10 @@
 {{- range findRE `\w+` $orderBlock }}
   {{- $file := index $files . -}}
   {{- if not $file }}{{ errorf "marketing-26/catalog/kit-registry: %q in the kit's registry index has no import" . }}{{ end -}}
-  {{- $src := os.ReadFile (printf "%s%s.ts" $root $file) -}}
+  {{- /* A registry file is .ts, or .tsx when its entry draws a preview (hero and bento since 2026-12-15). */ -}}
+  {{- $path := printf "%s%s.ts" $root $file -}}
+  {{- if not (fileExists $path) }}{{ $path = printf "%s%s.tsx" $root $file }}{{ end -}}
+  {{- $src := os.ReadFile $path -}}
   {{- $id := index (findRESubmatch `(?m)^  id: "([^"]+)"` $src 1) 0 1 -}}
   {{- $name := index (findRESubmatch `(?m)^  name: "([^"]+)"` $src 1) 0 1 -}}
   {{- $category := index (findRESubmatch `(?m)^  category: "([^"]+)"` $src 1) 0 1 -}}

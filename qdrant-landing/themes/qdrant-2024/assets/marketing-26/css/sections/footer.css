@@ -1,32 +1,55 @@
-/* The footer (partials/marketing-26/sections/footer.html). Values from the kit's web/sections/footer.tsx. */
+/* The footer (partials/marketing-26/sections/footer.html). Values from the kit's web/sections/footer.tsx: the home's
+   footer on every page since 2026-12-14, in cards. */
 .footer {
-  padding-block-end: var(--qd-spacing-32);
+  /* A section like the others: its cards the section padding under its top (64px). After a call to action with a
+     graphic, whose own room under its text holds that space, right at its top (web.css .web-cta-visual + .web-footer,
+     repeated in cta.css for our markup). 24px under the legal bar. */
+  padding-block: var(--qd-layout-section-padding-max) var(--qd-spacing-24);
+
+  &[data-variant="minimal"] {
+    padding-block: 0 var(--qd-spacing-32);
+  }
 }
 .footer__inner {
   display: flex;
   flex-direction: column;
-  gap: var(--qd-spacing-48);
 }
 
-.footer__top {
+/* The brand and the link columns in one card, 40px inside. On phones two by two, the brand across the row; at lg
+   spread across the card, each at least 160px wide; from xl five columns that hug their content, the room left shared
+   between them, at least 48px apart. */
+.footer__nav {
   display: grid;
-  gap: var(--qd-spacing-48);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--qd-spacing-32) var(--qd-spacing-24);
+  padding: var(--qd-spacing-40);
 
   @media (width >= 1024px) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    display: flex;
+    justify-content: space-between;
+  }
+  @media (width >= 1280px) {
+    display: grid;
+    grid-template-columns: repeat(5, max-content);
+    justify-content: space-between;
+    column-gap: var(--qd-spacing-48);
   }
 }
 .footer__brand {
+  grid-column: 1 / -1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--qd-spacing-24);
+
+  @media (width >= 1024px) {
+    min-inline-size: 10rem;
+  }
+  @media (width >= 1280px) {
+    grid-column: auto;
+  }
 }
-.footer__tagline {
-  color: var(--muted-foreground);
-  font-size: var(--qd-font-size-16);
-  line-height: var(--qd-line-height-150);
-}
+/* The social marks: outline icons, 20px, 16px apart, in the muted text color. */
 .footer__social {
   display: flex;
   align-items: center;
@@ -41,34 +64,33 @@
     color: var(--foreground);
   }
 }
-
-/* Link columns: two per row on phones, four from md. */
-.footer__nav {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--qd-spacing-32);
-
-  @media (width >= 768px) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+.social-icon {
+  inline-size: 20px;
+  block-size: 20px;
+  flex-shrink: 0;
 }
 .footer__column {
   display: flex;
   flex-direction: column;
-  gap: var(--qd-spacing-12);
+  gap: 1.25rem;
+
+  @media (width >= 1024px) {
+    min-inline-size: 10rem;
+  }
+  @media (width >= 1280px) {
+    min-inline-size: 0;
+  }
 }
-.footer__heading {
-  color: var(--muted-foreground);
-  font-family: var(--qd-font-family-mono);
-  font-size: var(--qd-font-size-12);
-  line-height: 1rem; /* the kit's text-xs sets it */
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+.footer__heading,
+.footer__card-title {
+  color: var(--foreground);
+  font-weight: var(--qd-font-weight-medium);
 }
+/* The links 24px apart. */
 .footer__links {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--qd-spacing-24);
   font-size: var(--qd-font-size-14);
   line-height: 1.25rem; /* the kit's text-sm sets it */
 }
@@ -83,69 +105,59 @@
   }
 }
 
-/* The badges and the newsletter (the kit's 2.0, design lead, 2026-12-05): no card, two halves split by a hairline at
-   the container's very center that runs from the line above to the legal bar's; stacked under lg, the newsletter
-   under a line that reaches the rails. */
-.footer__middle {
+/* The sign-up and the badges, each in its own card, the cards' gap under the links: side by side from md, half the
+   row each; from xl the sign-up across three of five columns and the badges across two; on phones stacked. */
+.footer__cards {
   display: grid;
+  gap: var(--web-card-gap);
+  margin-block-start: var(--web-card-gap);
 
-  @media (width >= 1024px) {
+  @media (width >= 768px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  @media (width >= 1280px) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  &[data-alone] .footer__compliance {
+    grid-column: 1 / -1;
+  }
 }
+.footer__newsletter,
 .footer__compliance {
   display: flex;
   flex-direction: column;
-  gap: var(--qd-spacing-16);
-  padding-block: var(--qd-spacing-40);
-
-  @media (width >= 1024px) {
-    padding-inline-end: var(--web-rail-gap);
-  }
-}
-.footer__label {
-  color: var(--muted-foreground);
-  font-family: var(--qd-font-family-mono);
-  font-size: var(--qd-font-size-12);
-  line-height: 1rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-.footer__badges {
-  display: flex;
-  align-items: center;
-  gap: var(--qd-spacing-24);
-  color: var(--muted-foreground);
+  gap: 1.25rem;
+  padding: var(--qd-spacing-40);
 }
 .footer__newsletter {
-  display: flex;
-  flex-direction: column;
-  gap: var(--qd-spacing-16);
-  margin-inline: calc(-1 * var(--web-rail-gap));
-  padding: var(--qd-spacing-40) var(--web-rail-gap);
-  border-block-start: 1px solid var(--web-line);
-
-  @media (width >= 1024px) {
-    margin-inline: 0;
-    padding-inline-end: 0;
-    border-block-start: 0;
-    border-inline-start: 1px solid var(--web-line);
+  @media (width >= 1280px) {
+    grid-column: span 3;
   }
   & .hubspot-form {
     max-inline-size: 28rem;
   }
 }
-.footer__newsletter-title {
-  color: var(--foreground);
-  font-weight: var(--qd-font-weight-medium);
+.footer__compliance {
+  @media (width >= 1280px) {
+    grid-column: span 2;
+  }
+}
+/* The badges 52px, 24px apart. */
+.footer__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-24);
+  color: var(--muted-foreground);
 }
 
-/* The legal bar. */
+/* The legal bar: the copyright and the status link, then the legal links; 24px above it in the full footer, 32px in the
+   minimal one. */
 .footer__legal-bar {
   display: flex;
   flex-direction: column;
   gap: var(--qd-spacing-16);
-  padding-block-start: var(--qd-spacing-32);
+  padding-block-start: var(--qd-spacing-24);
   color: var(--muted-foreground);
   font-size: var(--qd-font-size-14);
   line-height: 1.25rem; /* the kit's text-sm sets it */
@@ -154,6 +166,9 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+  }
+  .footer[data-variant="minimal"] & {
+    padding-block-start: var(--qd-spacing-32);
   }
 
   & .footer__link {
@@ -164,8 +179,43 @@
     }
   }
 }
+.footer__legal-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-12) var(--qd-spacing-24);
+}
 .footer__legal-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--qd-spacing-8) var(--qd-spacing-24);
+  gap: var(--qd-spacing-8) var(--qd-spacing-32);
+
+  .footer[data-variant="minimal"] & {
+    column-gap: var(--qd-spacing-24);
+  }
+}
+
+/* The status link (lib/status-link.html): the state's hexagon and its label, no box or line, like the legal links. */
+.status-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  color: inherit;
+  transition: color 150ms;
+
+  &:hover {
+    color: var(--foreground);
+  }
+}
+.status-link__mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+
+  & .web-hex {
+    display: block;
+    inline-size: 7px;
+    block-size: 8px;
+    overflow: visible;
+  }
 }

@@ -41,8 +41,7 @@
   {{- $form = partial "marketing-26/components/site-form.html" (dict "id" $formId "page" .page "form" .form) -}}
 {{- end -}}
 
-<section class="signup-form section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="signup-form section" data-spacing="default" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
   {{- if $headingOnly }}
   <div class="section__inner signup-form__columns">
     <div class="signup-form__sticky">{{ $header }}</div>

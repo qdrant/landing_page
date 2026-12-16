@@ -1,7 +1,8 @@
 /* The shared parts of a feature (the kit's web/lib/feature-parts.tsx and arrow-link.tsx), used by the
    sections that show features. */
 
-/* Lines after a feature's text, each on a row with a hairline between them, with an optional bold label. */
+/* Lines after a feature's text, each on its own row, 32px apart (a hairline between them until 2026-12-14), with an
+   optional bold label. */
 .feature-points {
   display: flex;
   flex-direction: column;
@@ -15,9 +16,6 @@
   }
   & > p:last-child {
     padding-block-end: 0;
-  }
-  & > p + p {
-    border-block-start: 1px solid var(--web-line);
   }
 }
 .feature-points__label {

@@ -25,10 +25,9 @@
 {{- $badge := .badge | default "Distinguished" -}}
 {{- $titleId := printf "%s-title" (.id | default (printf "profile-grid-%s" (urlize .header.title))) -}}
 
-<section class="profile-grid section web-seam" data-spacing="default" aria-labelledby="{{ $titleId }}"
+<section class="profile-grid section" data-spacing="default" aria-labelledby="{{ $titleId }}"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner profile-grid__inner">
     {{- with .header }}
     {{- $link := "" }}

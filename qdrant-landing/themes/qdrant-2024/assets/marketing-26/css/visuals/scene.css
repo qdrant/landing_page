@@ -55,9 +55,8 @@ qd-pixel-drift {
 }
 
 /* The kit's canvas diagrams (visuals/diagram.html, js/diagrams.js) in the kit's DiagramFrame: their own width and
-   shape, narrower on phones, with a see-through scene background so the plate behind them shows, over the default
-   style's field (Plated, design lead, 2026-12-01): a quiet grid of 1px squares every 16px in the scene's line color,
-   at 60% (round 2px dots until then). */
+   shape, narrower on phones, with a see-through scene background so the plate behind them shows. No grid behind
+   them (the kit, design lead, 2026-12-14: no dot grid anywhere; 1px squares every 16px before). */
 .diagram {
   --web-scene-bg: transparent;
   position: relative;
@@ -68,17 +67,9 @@ qd-pixel-drift {
   @media (width < 640px) {
     aspect-ratio: var(--diagram-aspect-phone, var(--diagram-aspect, 4 / 3));
   }
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: conic-gradient(at 1px 1px, transparent 75%, var(--web-scene-line) 0) 8px 8px / 16px 16px;
-    opacity: 0.6;
-    pointer-events: none;
-  }
 }
-qd-diagram {
+qd-diagram,
+qd-diagram-stage {
   position: absolute;
   inset: 0;
   display: block;
@@ -91,6 +82,12 @@ qd-diagram {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+}
+/* The hero's pattern reaches half the hero's height below it, so it carries on behind the next sections, under their
+   cards, fading out over the lower part of that reach (web.css, design lead, 2026-12-14). */
+:is(.hero, .page-header) > .section-patterns {
+  inset-block-end: -50%;
+  mask-image: linear-gradient(to bottom, #000 80%, transparent);
 }
 .section-patterns > *,
 qd-space {

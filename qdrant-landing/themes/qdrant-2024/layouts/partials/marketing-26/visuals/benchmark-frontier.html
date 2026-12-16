@@ -1,0 +1,95 @@
+{{- /*
+  benchmark-frontier: requests per second against precision, one panel per dataset, each engine's best configurations
+  joined by a line (the kit's FrontierChart, web/visuals/benchmarks-hub.tsx: the ANN report's Figure 1 and the
+  benchmarks page's featured chart, PMM 2026-12-15). Qdrant in indigo, drawn last so it sits on top, with a dot at
+  each point; the other engines neutral, told apart by dash pattern and named in the legend. Plain SVG sized like a
+  diagram (552px, narrower on phones). The numbers are also a table, hidden on screen, for screen readers and agents.
+
+  Params:
+    page   Page    required
+    data   string  optional, the data file in data/marketing-26/ ("single-node-benchmark" by default): its `frontier`,
+                   a map of dataset name to a list of { engine, qdrant, points: [[precision, requests per second]] },
+                   each point faster than any more precise one (the kit's content/single-node-benchmark.ts, from
+                   static/benchmarks/results-1-100-thread-2024-06-15.json)
+    label  string  required, what the chart shows, with its numbers (the SVG's accessible name and the table's caption)
+
+  Example (front matter):
+    visual: { name: benchmark-frontier, label: "Four line charts, ..." }
+*/ -}}
+{{- if not .label }}{{ errorf "marketing-26/benchmark-frontier: label is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $file := .data | default "single-node-benchmark" -}}
+{{- $frontier := (index hugo.Data "marketing-26" $file).frontier -}}
+{{- if not $frontier }}{{ errorf "marketing-26/benchmark-frontier: no frontier in data/marketing-26/%s" $file }}{{ end -}}
+{{- $dashes := dict "Weaviate" "" "Elasticsearch" "6 3" "Redis" "2 3" "Milvus" "8 3 2 3" -}}
+{{- $engines := slice "Weaviate" "Elasticsearch" "Redis" "Milvus" -}}
+{{- $w := 504.0 -}}{{- $gap := 24.0 -}}
+{{- $pw := div (sub $w $gap) 2 -}}{{- $ph := 190.0 -}}
+{{- $h := add (mul $ph 2) 30 -}}
+<figure class="benchmark-figure" data-size="diagram">
+  <svg viewBox="0 0 {{ $w }} {{ $h }}" role="img" aria-label="{{ .label }}" class="benchmark-figure__svg">
+    {{- $i := 0 }}
+    {{- range $name, $series := $frontier }}
+    {{- $ox := mul (mod $i 2) (add $pw $gap) }}
+    {{- $oy := mul (math.Floor (div $i 2.0)) (add $ph 10) }}
+    {{- $xs := slice }}{{ $ys := slice }}
+    {{- range $series }}{{ range .points }}{{ $xs = $xs | append (index . 0) }}{{ $ys = $ys | append (index . 1) }}{{ end }}{{ end }}
+    {{- $xMin := div (math.Floor (mul (math.Min $xs) 50)) 50 }}
+    {{- $yMax := mul (math.Ceil (div (math.Max $ys) 500.0)) 500 }}
+    {{- $left := add $ox 52 }}{{ $right := sub (add $ox $pw) 6 }}
+    {{- $top := add $oy 22 }}{{ $bottom := sub (add $oy $ph) 22 }}
+    {{- $count := add (int (div $yMax 500)) 1 }}
+    {{- $yTicks := slice }}
+    {{- range seq 0 (sub $count 1) }}{{ $v := mul . 500 }}{{ if or (le $count 6) (eq (mod $v 1000) 0) }}{{ $yTicks = $yTicks | append $v }}{{ end }}{{ end }}
+    <g>
+      <text x="{{ $ox }}" y="{{ add $oy 10 }}" class="benchmark-figure__title">{{ $name }}</text>
+      {{- range $v := $yTicks }}
+      {{- $y := sub $bottom (mul (div $v $yMax) (sub $bottom $top)) }}
+      <line x1="{{ $left }}" x2="{{ $right }}" y1="{{ $y }}" y2="{{ $y }}" class="{{ if eq $v 0 }}benchmark-figure__axis{{ else }}benchmark-figure__grid{{ end }}" />
+      <text x="{{ sub $left 6 }}" y="{{ add $y 3 }}" text-anchor="end" class="benchmark-figure__tick">{{ lang.FormatNumber 0 $v }}</text>
+      {{- end }}
+      <text transform="translate({{ add $ox 8 }} {{ div (add $top $bottom) 2 }}) rotate(-90)" text-anchor="middle" class="benchmark-figure__tick">REQUESTS/S</text>
+      {{- range $v := slice $xMin (div (add $xMin 1) 2) 1.0 }}
+      <text x="{{ add $left (mul (div (sub $v $xMin) (sub 1 $xMin)) (sub $right $left)) }}" y="{{ add $bottom 14 }}" text-anchor="{{ cond (eq $v 1.0) "end" (cond (eq $v $xMin) "start" "middle") }}" class="benchmark-figure__tick">{{ printf "%.2f" $v }}</text>
+      {{- end }}
+      {{- /* The other engines first, Qdrant last, on top. */}}
+      {{- range $s := (where $series "qdrant" false) | append (where $series "qdrant" true) }}
+      {{- $points := slice }}
+      {{- range $s.points }}
+        {{- $points = $points | append (printf "%.2f,%.2f" (add $left (mul (div (sub (index . 0) $xMin) (sub 1 $xMin)) (sub $right $left))) (sub $bottom (mul (div (index . 1) $yMax) (sub $bottom $top)))) }}
+      {{- end }}
+      <g>
+        <polyline points="{{ delimit $points " " }}" fill="none" stroke-linejoin="round" class="benchmark-figure__line" data-qdrant="{{ $s.qdrant }}"{{ with and (not $s.qdrant) (index $dashes $s.engine) }} stroke-dasharray="{{ . }}"{{ end }} />
+        {{- if $s.qdrant }}
+        {{- range $j, $p := $s.points }}
+        {{- $xy := split (index $points $j) "," }}
+        <circle cx="{{ index $xy 0 }}" cy="{{ index $xy 1 }}" r="2.4" class="benchmark-figure__dot"><title>{{ $s.engine }}: {{ lang.FormatNumber 0 (index $p 1) }} requests/s at precision {{ index $p 0 }}</title></circle>
+        {{- end }}
+        {{- end }}
+      </g>
+      {{- end }}
+    </g>
+    {{- $i = add $i 1 }}
+    {{- end }}
+    <text x="{{ div $w 2 }}" y="{{ sub $h 4 }}" text-anchor="middle" class="benchmark-figure__tick">PRECISION</text>
+  </svg>
+  <figcaption class="benchmark-figure__legend">
+    <span class="benchmark-figure__key"><svg aria-hidden="true" width="24" height="8"><line x1="0" x2="24" y1="4" y2="4" class="benchmark-figure__line" data-qdrant="true" /></svg>Qdrant</span>
+    {{- range $engines }}
+    <span class="benchmark-figure__key"><svg aria-hidden="true" width="24" height="8"><line x1="0" x2="24" y1="4" y2="4" class="benchmark-figure__line" data-qdrant="false"{{ with index $dashes . }} stroke-dasharray="{{ . }}"{{ end }} /></svg>{{ . }}</span>
+    {{- end }}
+    <span>Up and right is better</span>
+  </figcaption>
+  <table class="visually-hidden">
+    <caption>{{ .label }}</caption>
+    <thead><tr><th scope="col">Dataset</th><th scope="col">Engine</th><th scope="col">Best requests/s at precision 0.95 or higher</th></tr></thead>
+    <tbody>
+      {{- range $name, $series := $frontier }}
+      {{- range $series }}
+      {{- $best := 0 }}{{ range .points }}{{ if ge (index . 0) 0.95 }}{{ $best = math.Max $best (index . 1) }}{{ end }}{{ end }}
+      <tr><th scope="row">{{ $name }}</th><td>{{ .engine }}</td><td>{{ lang.FormatNumber 0 $best }}</td></tr>
+      {{- end }}
+      {{- end }}
+    </tbody>
+  </table>
+</figure>
+{{- /* */ -}}

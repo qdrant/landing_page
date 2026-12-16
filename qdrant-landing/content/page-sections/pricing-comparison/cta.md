@@ -3,7 +3,7 @@
 # old comparison page showed too. Keep the two in step.
 section: cta
 weight: 40
-layout: centered
+layout: closing
 title: Engines Ready. Awaiting Your Command.
 description: Cloud Quickstart - spin up a cluster in seconds.
 primary: { label: Start Building for Free, href: "https://cloud.qdrant.io" }

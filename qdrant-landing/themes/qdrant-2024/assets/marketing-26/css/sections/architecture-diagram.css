@@ -210,7 +210,7 @@
   background: var(--web-line-strong);
 }
 
-/* The legend: the numbered notes under a rule that reaches the rails, two columns from md. */
+/* The legend: the numbered notes under the diagram (under a rule until 2026-12-14), two columns from md. */
 .architecture-diagram__legend {
   display: grid;
   gap: var(--qd-spacing-16) var(--qd-layout-column-gap);

@@ -124,6 +124,11 @@
 .promo-banner__line-text {
   max-inline-size: none;
 }
+/* slim: the button aligned to the bottom of the text beside it from md (the kit, design lead, 2026-12-10). */
 .promo-banner__link {
   flex-shrink: 0;
+
+  @media (width >= 768px) {
+    align-self: flex-end;
+  }
 }

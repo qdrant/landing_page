@@ -9,8 +9,6 @@
     items    slice   required, 3-6 maps of { title, text, icon? (Lucide name, for "icons") }
     layout   string  optional: "numbered" (default, cells with a node and a mono number) or "icons" (plates with
                      icon tiles)
-    tones    string  optional, for "icons": "mixed" (default, each tile the next family) or one family (indigo,
-                     teal, blue, purple, green, orange, pink)
     surface  string  optional: "default" or "raised"
     id       string  optional, the section's id (also keeps the title's id unique when one page repeats a title)
 
@@ -25,15 +23,13 @@
 {{- if not .header.title }}{{ errorf "marketing-26/values: header.title is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $layout := .layout | default "numbered" -}}
 {{- if not (in (slice "numbered" "icons") $layout) }}{{ errorf "marketing-26/values: layout %q is not numbered or icons (page %s)" $layout .page.File.Path }}{{ end -}}
-{{- $tones := .tones | default "mixed" -}}
 {{- $n := len .items -}}
 {{- $columns := cond (eq $n 4) 4 (cond (eq (mod $n 3) 0) 3 2) -}}
 {{- $titleId := printf "%s-title" (.id | default (urlize .header.title)) -}}
 
-<section class="values section web-seam" data-spacing="default"
+<section class="values section" data-spacing="default"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner values__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
@@ -57,11 +53,7 @@
       {{- range $i, $item := .items }}
       <li class="values__card web-plate web-plate-simple">
         {{- if $item.icon }}
-          {{- if eq $tones "mixed" }}
-            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon "index" $i) }}
-          {{- else }}
-            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon "tone" $tones) }}
-          {{- end }}
+            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon) }}
         {{- end }}
         <div class="values__text">
           <h3 class="heading-card">{{ $item.title }}</h3>

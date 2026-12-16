@@ -1,6 +1,17 @@
 {{- /* article as Markdown: the post as the blog's own Markdown output gives it (partials/markdown-page/blog-single.md):
        the title, the byline, then the post's text with its shortcodes in their Markdown form. */ -}}
 {{- $page := .page -}}
+{{- if .blocks -}}
+# {{ .title | default $page.Title }}
+{{ with .back }}
+[{{ .label }}]({{ .href }})
+{{ end }}{{ with .authors }}
+By {{ . }}{{ with $.date }}, {{ . }}{{ end }}
+{{ else }}{{ with .date }}
+{{ . }}
+{{ end }}{{ end }}
+{{ partial "marketing-26/markdown/_prose.md" .blocks }}
+{{- else -}}
 {{- $post := $page -}}
 {{- with $page.Params.source }}{{ with site.GetPage . }}{{ $post = . }}{{ end }}{{ end -}}
 {{- $content := $page.RenderShortcodes -}}
@@ -19,3 +30,4 @@
 
 {{ with .linkedin }}[LinkedIn]({{ . }}){{ end }}{{ if and .linkedin .x }} | {{ end }}{{ with .x }}[X]({{ . }}){{ end }}
 {{ end -}}
+{{- end }}

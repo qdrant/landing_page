@@ -1,5 +1,7 @@
 ---
 section: hero
+# The hero's dust shape, its own on the website (the kit, design lead, 2026-12-14). Corner: a quarter circle in the top-right corner, beside the heading and clear of the diagram under it.
+pattern: [flow-corner-dust]
 weight: 10
 layout: centered
 title: Run Qdrant Private Cloud in Your Own Kubernetes Cluster

@@ -9,6 +9,10 @@
     gap: var(--qd-layout-heading-to-content-max);
   }
 }
+/* The closing line beside the heading, in two lines at most 40 characters wide, balancing the two-line heading. */
+.feature-rows[data-closing] .section-header__description {
+  max-inline-size: 40ch;
+}
 .feature-rows__rows {
   display: flex;
   flex-direction: column;

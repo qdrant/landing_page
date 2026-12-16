@@ -40,13 +40,13 @@
   {{- $searchHTML = partial "marketing-26/components/search-field.html" (dict "page" $page "placeholder" .placeholder "section" .section "partition" .partition) -}}
 {{- end -}}
 
-{{- /* Posts sit as close to the section's lines as to the rails (the kit's 1.6, design lead, 2026-12-09): a grid with
-       no header (the blog's all posts) starts the rails' gap under its top line, and the featured layout ends the
-       rails' gap above the line under it, instead of the section's padding (css/sections/blog-grid.css). */ -}}
-{{- $railsPad := "" -}}
-{{- if and (eq $layout "grid") (not .header) }}{{ $railsPad = "start" }}{{ else if eq $layout "featured" }}{{ $railsPad = "end" }}{{ end -}}
-<section class="blog-grid section web-seam" data-spacing="default" data-layout="{{ $layout }}"{{ with $railsPad }} data-rails-pad="{{ . }}"{{ end }}{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+{{- /* The featured post and all posts read as one listing (the kit, design lead, 2026-12-09): a grid with no header
+       (the blog's all posts) starts the frame's gap under its top, and the featured layout ends the frame's gap above
+       its bottom, instead of the section's padding (css/sections/blog-grid.css). An h1 heading carries the page's
+       stars (data-web-stars), as a hero does. */ -}}
+{{- $close := "" -}}
+{{- if and (eq $layout "grid") (not .header) }}{{ $close = "start" }}{{ else if eq $layout "featured" }}{{ $close = "end" }}{{ end -}}
+<section class="blog-grid section" data-spacing="default" data-layout="{{ $layout }}"{{ with $close }} data-close="{{ . }}"{{ end }}{{ if eq .level "h1" }} data-web-stars{{ end }}{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
   <div class="section__inner blog-grid__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "level" ($.level | default "h2")

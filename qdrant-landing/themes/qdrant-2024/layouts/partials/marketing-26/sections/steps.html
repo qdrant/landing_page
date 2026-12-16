@@ -25,8 +25,7 @@
 {{- $titleId := printf "%s-title" (urlize .header.title) -}}
 {{- $count := len .steps -}}
 
-<section class="steps section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="steps section" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
   <div class="section__inner steps__inner">
     {{- with .header }}
     <div class="steps__head">

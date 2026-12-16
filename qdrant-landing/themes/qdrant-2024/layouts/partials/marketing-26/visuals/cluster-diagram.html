@@ -48,7 +48,6 @@
 {{- $down := -1 -}}
 {{- range $i, $n := $nodes }}{{ if and (lt $down 0) (index $n "down") }}{{ $down = $i }}{{ end }}{{ end -}}
 <div class="cluster-diagram" aria-hidden="true">
-  <span class="cluster-diagram__grid"></span>
   <div class="cluster-diagram__body">
     {{- if eq $kind "replicas" }}
     {{- /* The request's row held empty from md, where the cards sit in a row, so this diagram is as tall as one with a

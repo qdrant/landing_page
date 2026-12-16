@@ -4,15 +4,13 @@
   [links](href)), and an optional arrow link; the large ones (all six with six cards) with media. The icon is bare,
   without a tile, in its color family, at the title's 20px (the kit's bento.tsx, design lead, 2026-12-01).
 
-  Params: the bento's own (page, header?, label?, cards, media?, tones?, id?, surface?).
+  Params: the bento's own (page, header?, label?, cards, media?, id?, surface?).
 */ -}}
 {{- if not .cards }}{{ errorf "marketing-26/bento: cards is required for the cards layout (page %s)" .page.File.Path }}{{ end -}}
 {{- $n := len .cards -}}
 {{- if or (lt $n 4) (gt $n 6) }}{{ errorf "marketing-26/bento: the cards layout takes 4 to 6 cards, not %d; use the feature grid for more (page %s)" $n .page.File.Path }}{{ end -}}
 {{- $page := .page -}}
-{{- $tones := .tones | default "mixed" -}}
 {{- $placeholders := cond (isset . "media") .media true -}}
-{{- $toneList := slice "indigo" "teal" "blue" "purple" "green" "orange" "pink" -}}
 {{- /* Each card's columns of six from lg, whether it spans two rows, where its media sits (top: above its text; side:
        beside it from lg, under it before; below: under it), and on md whether it takes the whole row ("full") or
        pairs up ("half"), where the arrangement says so. */ -}}
@@ -28,10 +26,9 @@
 {{- $labelId := "" -}}
 {{- if and (not .header) .label }}{{ $labelId = printf "%s-label" ($.id | default (urlize .label)) }}{{ end -}}
 
-<section class="bento section web-seam" data-spacing="default" data-layout="cards" data-count="{{ $n }}"
+<section class="bento section" data-spacing="default" data-layout="cards" data-count="{{ $n }}"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }}{{ with or $titleId $labelId }} aria-labelledby="{{ . }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner bento__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "layout" "action" "id" $titleId
@@ -43,7 +40,6 @@
     <ul class="bento__cards">
       {{- range $i, $card := .cards }}
         {{- $place := index $places $i }}
-        {{- $tone := $card.tone | default (cond (eq $tones "mixed") (index $toneList (mod $i (len $toneList))) $tones) }}
         {{- /* On md, two columns: the first card, and the last when the rest don't pair up, take the whole row, unless
                the arrangement says otherwise. */}}
         {{- $fullOnMd := or (eq $i 0) (and (eq $i (sub $n 1)) (eq (mod (sub $n 1) 2) 1)) }}
@@ -66,7 +62,7 @@
         <div class="bento__card-text">
           {{- with $card.tag }}<p class="text-xsmall bento__card-tag">{{ . }}</p>{{ end }}
           <div class="bento__card-title">
-            {{- with $card.icon }}<span class="bento__card-icon web-tone-{{ $tone }}">{{ partial "marketing-26/icon.html" (dict "name" . "size" 20) }}</span>{{ end }}
+            {{- with $card.icon }}<span class="bento__card-icon web-tone-indigo">{{ partial "marketing-26/icon.html" (dict "name" . "size" 20) }}</span>{{ end }}
             <h3 class="heading-card">{{ $card.title }}</h3>
           </div>
           {{- with $card.text }}<p class="text-small">{{ partial "marketing-26/lib/inline.html" . }}</p>{{ end }}

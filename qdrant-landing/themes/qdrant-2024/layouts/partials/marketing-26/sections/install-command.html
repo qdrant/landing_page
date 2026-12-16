@@ -41,8 +41,7 @@
   {{- $commands = $commands | append $html }}
 {{- end -}}
 
-<section class="install-command section web-seam" data-spacing="{{ cond (eq $layout "inline") "compact" "default" }}" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="install-command section" data-spacing="{{ cond (eq $layout "inline") "compact" "default" }}" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
   <div class="section__inner install-command__inner">
     {{- if eq $layout "inline" }}
     <div class="install-command__intro">

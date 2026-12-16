@@ -13,6 +13,8 @@
 title: private-cloud
 description: Deploy and manage Qdrant clusters on premises or in your own cloud account through the Kubernetes API, air-gapped inside your network.
 type: marketing-26/private-cloud
+# Qdrant's parts in the diagrams in indigo, its brandmark amaranth (the kit, design lead, 2026-12-15).
+diagramAccent: indigo
 outputs: [html, markdown]
 cascade:
   # The section files: listed only here, never pages of their own.

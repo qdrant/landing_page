@@ -1,10 +1,12 @@
 /* A carousel of items on plates (partials/marketing-26/sections/carousel.html), from the kit's Edge page
    (web/pages/edge.tsx) on the design system's Carousel: 48px under the heading, the slides 16px apart, each a plate
-   (24px padding, rounded-xl) with the cover 3fr beside the text 2fr from lg, 32px apart; the round outline buttons
-   24px under the slides at the row's end. */
+   (24px padding, rounded-xl) with the cover 3fr beside the text 2fr from lg, 32px apart; the arrow buttons in the
+   heading on its right. */
+/* The heading inside the carousel, so its arrows sit in it on its right; the slides 48px under it. */
 .carousel__region {
-  display: block;
-  margin-block-start: var(--qd-spacing-48);
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-48);
 }
 .carousel__track {
   display: flex;
@@ -59,18 +61,4 @@
   flex-wrap: wrap;
   gap: var(--qd-spacing-8) var(--qd-spacing-24);
   padding-block-start: var(--qd-spacing-8);
-}
-.carousel__controls {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--qd-spacing-8);
-  margin-block-start: var(--qd-spacing-24);
-
-  &[hidden] {
-    display: none;
-  }
-}
-.carousel__button {
-  border-radius: 9999px;
-  touch-action: manipulation;
 }

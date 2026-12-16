@@ -1,5 +1,7 @@
 ---
 section: hero
+# The hero's dust shape, its own on the website (the kit, design lead, 2026-12-14). Helix: two strands twisting across the section, behind the text and the code.
+pattern: [flow-helix-dust]
 weight: 10
 layout: split
 kicker: Edge Vector Search

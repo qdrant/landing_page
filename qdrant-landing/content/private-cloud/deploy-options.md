@@ -6,7 +6,6 @@ weight: 60
 columns: 3
 appearance: cards
 marker: icon
-tones: mixed
 header:
   title: Qdrant Deploys Anywhere
   description: Every option runs the same Qdrant engine, so you can move between them as your needs change.

@@ -4,7 +4,6 @@ weight: 30
 columns: 3
 appearance: cells
 marker: icon
-tones: mixed
 header:
   title: Keep Search Running Online or Offline
   action:

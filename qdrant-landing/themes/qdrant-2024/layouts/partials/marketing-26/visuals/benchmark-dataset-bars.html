@@ -1,0 +1,79 @@
+{{- /*
+  benchmark-dataset-bars: one small panel per dataset, a bar per engine in the report's order, each panel on its own
+  scale with the value beside each bar (the kit's DatasetBars, web/visuals/benchmarks-hub.tsx: the benchmarks page's
+  latency and indexing charts, PMM 2026-12-15). Qdrant in indigo, the other engines neutral. Plain SVG sized like a
+  diagram (552px, narrower on phones). The numbers are also a table, hidden on screen, for screen readers and agents.
+
+  Params:
+    page      Page    required
+    data      string  optional, the data file in data/marketing-26/ ("single-node-benchmark" by default)
+    measure   string  required, the key in that file: a map of dataset name to a list of { engine, value }, like
+                      `latency` or `indexing`
+    unit      string  required, the values' unit, in the legend ("ms", "Minutes")
+    decimals  int     optional, the values' decimals (0 by default)
+    label     string  required, what the chart shows, with its numbers (the SVG's accessible name and the table's
+                      caption)
+    flag      map     optional { engine, note }: an engine whose values are doubtful, marked with * and the reason in
+                      the legend
+
+  Example (front matter):
+    visual: { name: benchmark-dataset-bars, measure: latency, unit: ms, decimals: 2, label: "Bar charts, ..." }
+*/ -}}
+{{- if not .label }}{{ errorf "marketing-26/benchmark-dataset-bars: label is required (page %s)" .page.File.Path }}{{ end -}}
+{{- if not .unit }}{{ errorf "marketing-26/benchmark-dataset-bars: unit is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $file := .data | default "single-node-benchmark" -}}
+{{- $data := index hugo.Data "marketing-26" $file .measure -}}
+{{- if not $data }}{{ errorf "marketing-26/benchmark-dataset-bars: no %q in data/marketing-26/%s" .measure $file }}{{ end -}}
+{{- $decimals := .decimals | default 0 -}}
+{{- $fmt := printf "%%.%df" (int $decimals) -}}
+{{- $flag := .flag -}}
+{{- $w := 504.0 -}}{{- $gap := 24.0 -}}
+{{- $pw := div (sub $w $gap) 2 -}}
+{{- $labelW := 76.0 -}}{{- $barH := 12 -}}{{- $step := 19 -}}
+{{- $rows := 0 -}}{{- $names := slice -}}
+{{- range $name, $values := $data }}{{ $rows = math.Max $rows (len $values) }}{{ $names = $names | append $name }}{{ end -}}
+{{- $ph := add 22 (mul $rows $step) -}}
+{{- $h := sub (mul (math.Ceil (div (len $names) 2.0)) (add $ph 14)) 14 -}}
+<figure class="benchmark-figure" data-size="diagram">
+  <svg viewBox="0 0 {{ $w }} {{ $h }}" role="img" aria-label="{{ .label }}" class="benchmark-figure__svg">
+    {{- range $i, $name := $names }}
+    {{- $values := index $data $name }}
+    {{- $ox := mul (mod $i 2) (add $pw $gap) }}
+    {{- $oy := mul (math.Floor (div $i 2.0)) (add $ph 14) }}
+    {{- $max := 0.0 }}{{ range $values }}{{ $max = math.Max $max .value }}{{ end }}
+    {{- $left := add $ox $labelW 6 }}{{ $right := sub (add $ox $pw) 46 }}
+    <g>
+      <text x="{{ $ox }}" y="{{ add $oy 10 }}" class="benchmark-figure__title">{{ $name }}</text>
+      {{- range $j, $e := $values }}
+      {{- $y := add $oy 22 (mul $j $step) }}
+      {{- $q := eq $e.engine "Qdrant" }}
+      {{- $bw := math.Max 2 (mul (div $e.value $max) (sub $right $left)) }}
+      {{- $flagged := and $flag (eq $flag.engine $e.engine) }}
+      <g>
+        <text x="{{ add $ox $labelW }}" y="{{ add $y 10 }}" text-anchor="end" class="benchmark-figure__label" data-qdrant="{{ $q }}">{{ $e.engine }}</text>
+        <rect x="{{ $left }}" y="{{ $y }}" width="{{ printf "%.2f" $bw }}" height="{{ $barH }}" rx="2" class="benchmark-figure__bar" data-qdrant="{{ $q }}"><title>{{ $e.engine }}: {{ printf $fmt (float $e.value) }} {{ $.unit }}</title></rect>
+        <text x="{{ printf "%.2f" (add $left $bw 5) }}" y="{{ add $y 10 }}" class="benchmark-figure__value">{{ printf $fmt (float $e.value) }}{{ if $flagged }}*{{ end }}</text>
+      </g>
+      {{- end }}
+    </g>
+    {{- end }}
+  </svg>
+  <figcaption class="benchmark-figure__legend">
+    <span class="benchmark-figure__key"><span class="benchmark-figure__swatch" data-qdrant="true" aria-hidden="true"></span>Qdrant</span>
+    <span class="benchmark-figure__key"><span class="benchmark-figure__swatch" data-qdrant="false" aria-hidden="true"></span>Other engines</span>
+    <span>{{ .unit }}, lower is better</span>
+    {{- with $flag }}
+    <span>* {{ .note }}</span>
+    {{- end }}
+  </figcaption>
+  <table class="visually-hidden">
+    <caption>{{ .label }}</caption>
+    <thead><tr><th scope="col">Dataset</th>{{ range index $data (index $names 0) }}<th scope="col">{{ .engine }}</th>{{ end }}</tr></thead>
+    <tbody>
+      {{- range $name := $names }}
+      <tr><th scope="row">{{ $name }}</th>{{ range index $data $name }}<td>{{ printf $fmt (float .value) }}</td>{{ end }}</tr>
+      {{- end }}
+    </tbody>
+  </table>
+</figure>
+{{- /* */ -}}

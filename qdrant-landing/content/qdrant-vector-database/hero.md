@@ -2,11 +2,9 @@
 section: hero
 weight: 10
 layout: centered
-title: Qdrant. Efficient, Scalable, Fast.
-description: Qdrant is the most advanced vector search with highest RPS, minimal latency, fast indexing, high control with accuracy, and so much more.
-primary: { label: Get Started, href: "https://cloud.qdrant.io/signup" }
-secondary: { label: Talk to Sales, href: /contact-us/ }
-# A query searched through the HNSW index's layers; taller on phones, so the three layers stay readable.
-visual: { name: diagram, diagram: hnsw-layers, width: 1200, aspect: "4 / 1", phoneAspect: "3 / 2" }
-visualFrame: none
+# The vector flow in dust behind the hero (the kit's pattern flow-swell-dust); text only, no visual.
+pattern: [flow-swell-dust]
+title: The Composable Vector Search Engine
+description: "Applications and agents must retrieve the right data.\nQdrant is vector-first and composable: combine its building blocks into the retrieval each question needs."
+primary: { label: Start Free, href: "https://cloud.qdrant.io/signup" }
 ---

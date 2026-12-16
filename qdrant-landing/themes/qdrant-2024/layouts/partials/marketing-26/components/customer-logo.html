@@ -11,6 +11,10 @@
     balance  bool    optional: size by area instead of height, as the kit's logo cloud does, so a wide wordmark
                      is shorter than a square mark and none looks louder (about 2,000px², between 16 and 40px tall;
                      `area`, `min`, and `max` change those, as the filterable index's 1,000px² between 14 and 32px)
+    optical  map     optional { area, max }: size it optically (the kit, design lead, 2026-12-15): every logo about the
+                     same area, and a logo with more ink than most (a solid wordmark) a little less, so none looks
+                     louder at the same height. The height is sqrt(area / (ratio x sqrt(ink / 0.35))), ink from
+                     lib/customer-logo-ink.html, between 16px and max
     class    string  optional, extra classes
     version  string  optional: "mono" (default) or "color", the logo's own colors from <id>.svg as an image, at the
                      same size, for light backgrounds (the kit's version "color"); renders nothing when the logo has
@@ -27,7 +31,12 @@
   {{- $w := float (index (index $box 0) 3) -}}
   {{- $h := float (index (index $box 0) 4) -}}
   {{- $height := $.height | default "28px" -}}
-  {{- if $.balance }}
+  {{- if $.optical }}
+    {{- $ink := index (partialCached "marketing-26/lib/customer-logo-ink.html" .) $.id | default 0.35 -}}
+    {{- $density := math.Sqrt (div $ink 0.35) -}}
+    {{- $px := math.Round (math.Sqrt (div (float $.optical.area) (mul (div $w $h) $density))) -}}
+    {{- $height = printf "%dpx" (int (math.Min $.optical.max (math.Max 16 $px))) -}}
+  {{- else if $.balance }}
     {{- $px := math.Round (math.Sqrt (div (float ($.area | default 2000)) (div $w $h))) -}}
     {{- $height = printf "%dpx" (int (math.Min ($.max | default 40) (math.Max ($.min | default 16) $px))) -}}
   {{- end -}}

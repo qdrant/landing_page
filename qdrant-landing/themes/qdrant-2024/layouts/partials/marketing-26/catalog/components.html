@@ -3,8 +3,7 @@
   badges, icons, logos, plates, type, snippets, code panels, customer logos, patterns, search, post cards, authors,
   pagination). They are not sections, so the kit's canvas has no place for them. Called with the catalog page.
 */ -}}
-  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-buttons">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <section class="catalog section" data-spacing="compact" aria-labelledby="catalog-buttons">
     <div class="section__inner catalog__stack">
       <h2 id="catalog-buttons" class="catalog__heading">Button</h2>
       {{- range slice "default" "sm" "lg" }}
@@ -24,8 +23,7 @@
     </div>
   </section>
 
-  <section class="catalog section web-seam" data-spacing="compact" data-surface="raised" aria-labelledby="catalog-badges">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <section class="catalog section" data-spacing="compact" data-surface="raised" aria-labelledby="catalog-badges">
     <div class="section__inner catalog__stack">
       <h2 id="catalog-badges" class="catalog__heading">Badge, icon, icon tile (raised surface)</h2>
       <div class="catalog__row">
@@ -49,8 +47,7 @@
     </div>
   </section>
 
-  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-material">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <section class="catalog section" data-spacing="compact" aria-labelledby="catalog-material">
     <div class="section__inner catalog__stack">
       <h2 id="catalog-material" class="catalog__heading">Logo, marks, plate, type</h2>
       <div class="catalog__row">
@@ -80,8 +77,7 @@
     </div>
   </section>
 
-  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-code">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <section class="catalog section" data-spacing="compact" aria-labelledby="catalog-code">
     <div class="section__inner catalog__stack">
       <h2 id="catalog-code" class="catalog__heading">Copy snippet, code panel</h2>
       <div class="catalog__stack catalog__snippets">
@@ -104,8 +100,7 @@
     </div>
   </section>
 
-  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-logos">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <section class="catalog section" data-spacing="compact" aria-labelledby="catalog-logos">
     <div class="section__inner catalog__stack">
       <h2 id="catalog-logos" class="catalog__heading">Customer logos, patterns</h2>
       {{- $customers := slice "hubspot" "bayer" "tripadvisor" "opentable" "telekom" "canva" "discord" "disney" }}
@@ -128,8 +123,7 @@
     </div>
   </section>
 
-  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-posts">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <section class="catalog section" data-spacing="compact" aria-labelledby="catalog-posts">
     <div class="section__inner catalog__stack">
       <h2 id="catalog-posts" class="catalog__heading">Search field, post cards, authors, pagination</h2>
       {{ partial "marketing-26/components/search-field.html" (dict "page" . "placeholder" "What are you Looking for?") }}
@@ -166,8 +160,7 @@
 
   {{- /* HubSpot's markup after a submit, drawn statically (no <qd-hubspot-form>, so its script never runs), to review
      the feedback styles without sending a form: css/components/hubspot-form.css and site-form.css. */}}
-  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-hubspot">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <section class="catalog section" data-spacing="compact" aria-labelledby="catalog-hubspot">
     <div class="section__inner catalog__stack">
       <h2 id="catalog-hubspot" class="catalog__heading">HubSpot form states</h2>
       <p class="text-small catalog__unported">HubSpot's own markup, drawn statically: invalid fields, their messages, and the rollup by the button; then the thank-you message that replaces a sent form (its inline style is HubSpot's, overridden).</p>
@@ -196,8 +189,7 @@
     </div>
   </section>
 
-  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-code-tabs">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <section class="catalog section" data-spacing="compact" aria-labelledby="catalog-code-tabs">
     <div class="section__inner catalog__stack">
       <h2 id="catalog-code-tabs" class="catalog__heading">Code tabs</h2>
       <div class="catalog__plate web-tray catalog__fit"><div class="web-plate catalog__fit-plate">
@@ -209,8 +201,7 @@
     </div>
   </section>
 
-  <section class="catalog section web-seam" data-spacing="compact" aria-labelledby="catalog-product">
-    {{ partial "marketing-26/lib/rails.html" (dict) }}
+  <section class="catalog section" data-spacing="compact" aria-labelledby="catalog-product">
     <div class="section__inner catalog__stack">
       <h2 id="catalog-product" class="catalog__heading">Product screens in a browser window</h2>
       <p class="text-small catalog__unported">The kit's product app (React there), ported by hand: interactive within each screen; links to other screens are inert.</p>

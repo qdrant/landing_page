@@ -106,12 +106,7 @@
   }
 }
 
-/* list: rows between hairlines that reach the rails, the last one closed. */
-.events-list__list {
-  [data-layout="list"] & > :last-child {
-    border-block-end: 1px solid var(--web-line);
-  }
-}
+/* list: one event per row (between hairlines reaching the rails until 2026-12-14). */
 /* A row: the date and the text; the place under the text; from md, the place (14rem) and the arrow beside them. */
 [data-layout="list"] .events-list__event {
   display: grid;

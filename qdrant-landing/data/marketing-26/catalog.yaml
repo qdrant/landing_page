@@ -45,6 +45,27 @@ sections:
       from: { page: resilience/capabilities-nav, section: anchor-nav }
 
   hero:
+    # The kit's "Split with the hero chart": the home's hero with the workload chart (ShapeHero) in place of the
+    # planet, no plate. Ours is the chart's plain version (visuals/shape-radial.html), with the Vector Search Engine
+    # page's workloads; the kit's hexagon shape, interactive and bare, and the vector flow behind it aren't ported.
+    chart:
+      from: { page: page-sections/home/hero, section: hero }
+      with:
+        visualFrame: none
+        visual:
+          name: shape-radial
+          def:
+            axes: [Accuracy, Latency, Throughput, Cost, Footprint, Freshness]
+            presets:
+              - name: RAG & Assistants
+                values: [1, 0.75, 0.35, 0.35, 0.35, 0.75]
+                config: ['"prefetch": [{ "using": "bm25", … }, { "using": "text", … }]', '"query": [[0.1, 0.2, …], [0.2, 0.1, …]],', '"using": "colbert"']
+              - name: Product Search
+                values: [0.75, 1, 1, 0.75, 0.35, 0.75]
+                config: ['"prefetch": [{ "using": "bm25", … }, { "using": "text", … }]', '"query": { "rrf": {} },', '"filter": { "must": { "key": "brand", "match": … } }']
+              - name: Agent Memory
+                values: [0.75, 1, 0.75, 0.35, 0.35, 1]
+                config: ['"query": { "formula": { "sum": ["$score", { "exp_decay": {', '"x": { "datetime_key": "update_time" }, … } }] } },', '"filter": { "must": { "key": "user_id", "match": … } }']
     home:
       from: { page: page-sections/home/hero, section: hero }
     product:
@@ -151,6 +172,9 @@ sections:
         title: Qdrant Blog
         description: A place to learn how to become an expert traveler through vector space. Subscribe and we will update you on features and news.
         search: { placeholder: What are you Looking for? }
+    # The kit's web/content/security-incidents.ts (securityIncidentsHeader): the page that uses it.
+    split:
+      from: { page: page-sections/security-incidents/header, section: page-header }
 
   logo-cloud:
     row:
@@ -209,8 +233,57 @@ sections:
       from: { page: page-sections/home/deployment, section: feature-grid }
     cells:
       from: { page: resilience/how-it-works, section: feature-grid }
+    # The vector search page's former Feature Overview (its copy before the kit's 2026-12-15 page replaced it).
     index:
-      from: { page: qdrant-vector-database/features, section: feature-grid }
+      entry:
+        section: feature-grid
+        appearance: index
+        marker: icon
+        tones: mixed
+        header:
+          title: Feature Overview
+          description: Built as a dedicated similarity search engine, Qdrant provides unique features to provide unparalleled performance and efficiency in managing your vector data workloads.
+        items:
+          - icon: gauge
+            title: Advanced Compression
+            text: Scalar, Product, and unique Binary Quantization features significantly reduce memory usage and improve search performance (40x) for high-dimensional vectors.
+            link: { label: Quantization, href: "/documentation/manage-data/quantization/#binary-quantization" }
+          - icon: cloud
+            title: Distributed, Cloud-Native Design
+            text: Managed cloud services on AWS, GCP, and Azure for scalable, maintenance-free vector search. Advanced sharding available.
+            link: { label: Cloud Options, href: /cloud/ }
+          - icon: rocket
+            title: Easy to Use API
+            text: Offers OpenAPI v3 specification for generating client libraries in almost any programming language.
+            link: { label: Learn More, href: "/documentation/interfaces/#api-reference" }
+          - icon: building
+            title: Enterprise-grade Security
+            text: Includes robust access management, backup options, and disaster recovery. Dedicated Enterprise Solutions available.
+            link: { label: Enterprise Solutions, href: /enterprise-solutions/ }
+          - icon: puzzle
+            title: Integrations
+            text: Qdrant supports a wide range of integrations for all leading embeddings and frameworks.
+            link: { label: See Integrations, href: /documentation/frameworks/ }
+          - icon: users
+            title: Multitenancy Support
+            text: Ability to segment a single collection for organized and efficient retrieval, data isolation, and privacy. Vital for applications needing distinct vector dataset management.
+            link: { label: Multitenancy, href: /documentation/manage-data/multitenancy/ }
+          - icon: hard-drive
+            title: Memory Maps and IO Uring
+            text: Effective on-disk storage options and low level hardware optimization.
+            link: { label: Learn More, href: /articles/io_uring/ }
+          - icon: target
+            title: Fast and Precise Matching
+            text: Unparalleled speed and accuracy, powered by a bespoke modification of the HNSW algorithm for Approximate Nearest Neighbor Search.
+            link: { label: Learn More, href: /documentation/search/search/ }
+          - icon: funnel
+            title: Payloads & Advanced Filtering
+            text: Vector payload supports a large variety of data types and query conditions, including string matching, numerical ranges, geo-locations, and more.
+            link: { label: Learn More, href: /documentation/manage-data/payload/ }
+          - icon: chart-scatter
+            title: Sparse Vector Support
+            text: Efficient handling of sparse vectors for enhanced text retrieval and memory-efficient data representation for high-dimensional data sets.
+            link: { label: Learn More, href: /articles/sparse-vectors/ }
     more:
       - label: Mixed tones, and a wide card with its visual beside the text
         entry:
@@ -270,8 +343,11 @@ sections:
             - { title: benchmark, visual: { name: diagram, diagram: benchmark, aspect: "1 / 1" } }
 
   feature-rows:
-    alternating:
+    # The home's "Why Qdrant?": the header split with its closing line and button, then the rows.
+    closing:
       from: { page: page-sections/home/why-qdrant, section: feature-rows }
+    alternating:
+      from: { page: hybrid-cloud/what-you-get, section: feature-rows }
     media-left:
       entry:
         section: feature-rows
@@ -294,8 +370,23 @@ sections:
             visual: { name: console-cluster-overview }
 
   bento:
+    # The home's compact Enterprise tiles, the kit's "enterprise" variant.
+    enterprise:
+      from: { page: page-sections/home/enterprise, section: bento }
     checklist:
-      from: { page: page-sections/home/tooling, section: bento }
+      entry:
+        section: bento
+        id: bento-checklist
+        header:
+          title: Enterprise-Ready Tooling
+          description: Deploy on any cloud, hybrid, or edge environment with full data control.
+          action: { label: Talk to Our Team, href: /contact-us/ }
+        list:
+          items: [Multitenancy and Granular RBAC, Private Networking, Zero-Downtime Upgrades, Backups and Point-in-Time Restore, Vector-Scoped API Keys]
+        tiles:
+          - { title: SOC 2 and GDPR, visual: { name: compliance-badges } }
+          - { title: "Prometheus, Grafana, and Datadog", visual: { name: logo-chips, logos: [{ file: prometheus, name: Prometheus }, { file: grafana, name: Grafana }, { file: datadog, name: Datadog }] } }
+          - { title: SSO With SAML and OIDC, visual: { name: logo-chips, logos: [{ file: okta, name: Okta }, { file: google, name: Google }] } }
     # bento: the kit's cards variants (web/registry/bento.ts), copy from web/content/sections.ts (Cloud's composable
     # search). The media slots show the kit's placeholder, as in the kit. Each has its own id, so the three titles' ids
     # stay unique on the catalog page.
@@ -347,9 +438,20 @@ sections:
 
   feature-tabs:
     vertical:
-      from: { page: page-sections/home/performance, section: feature-tabs }
+      from: { page: edge/on-device-inference, section: feature-tabs }
     top:
-      from: { page: page-sections/home/solutions, section: feature-tabs }
+      from: { page: cloud/stack, section: feature-tabs }
+    stack:
+      from: { page: qdrant-vector-database/engine-core, section: feature-tabs }
+    more:
+      - label: Vertical, compact, with the setup's facts under the tabs and the media (the benchmarks page)
+        from: { page: page-sections/benchmarks/featured, section: feature-tabs }
+      - label: Vertical with a stage, Previous and Next in the heading, and autoplay after a wait (the vector search page)
+        from: { page: qdrant-vector-database/deploy, section: feature-tabs }
+      - label: Tabs on top with a stage beside the text, and a countdown (the vector search page)
+        from: { page: qdrant-vector-database/building-blocks, section: feature-tabs }
+      - label: Tabs on top with each tab's figure beside the text, and a countdown (the vector search page)
+        from: { page: qdrant-vector-database/research, section: feature-tabs }
 
   # The kit's registry examples, with the Hybrid Cloud page's steps.
   steps:
@@ -385,12 +487,21 @@ sections:
           - { value: 9k, label: Members, href: /community/ }
           - { value: "100+", label: employees }
 
+    slider:
+      from: { page: page-sections/home/results, section: stats }
     results:
-      from: { page: page-sections/home/use-cases, section: stats }
+      from: { page: customers/featured, section: stats }
 
   testimonials:
-    single:
+    lead:
       from: { page: page-sections/home/testimonial, section: testimonials }
+    single:
+      entry:
+        section: testimonials
+        layout: single
+        quotes:
+          - quote: Qdrant's technical architecture and performance capabilities have proven to be exactly what we need as we scale our AI-powered features across the platform.
+            company: Canva
     wall:
       entry:
         section: testimonials
@@ -930,14 +1041,22 @@ sections:
       from: { page: cloud/faq, section: faq }
 
   cta:
-    centered:
+    closing:
+      # The kit's registry props: its closingCta (web/content/site.ts).
       entry:
         section: cta
-        layout: centered
-        title: CTA, centered, to close a page
-        description: A closing statement with room around it.
-        primary: { label: Primary action, href: "#" }
-        secondary: { label: Secondary action, href: "#" }
+        layout: closing
+        title: Engines Ready. Awaiting Your Command.
+        description: Cloud Quickstart - spin up a cluster in seconds.
+        primary: { label: Start Free in Qdrant Cloud, href: "https://cloud.qdrant.io/signup" }
+    closing-dust:
+      entry:
+        section: cta
+        layout: closing
+        backdrop: dust
+        title: Engines Ready. Awaiting Your Command.
+        description: Cloud Quickstart - spin up a cluster in seconds.
+        primary: { label: Start Free in Qdrant Cloud, href: "https://cloud.qdrant.io/signup" }
 
     panel:
       from: { page: resilience/get-started, section: cta }
@@ -946,7 +1065,7 @@ sections:
         section: cta
         layout: band
         title: CTA, band
-        description: One slim line between sections.
+        description: One slim card between sections.
         primary: { label: Primary action, href: "#" }
         secondary: { label: Secondary action, href: "#" }
     command:
@@ -1657,10 +1776,30 @@ sections:
               - label: "Includes"
                 value: "videos, code notebooks, projects, certification"
             href: "/course/multi-vector-search/"
+    more:
+      # The kit's web/content/security-incidents.ts (securityAdvisories), word for word.
+      - label: List, compact, with a status chip (Security Incidents' advisories)
+        entry:
+          section: resource-cards
+          layout: list
+          compact: true
+          header: { title: All Advisories }
+          items:
+            - type: Investigation ongoing
+              chip: blue
+              icon: shield-exclamation-point
+              title: Security Incident Affecting Qdrant Cloud
+              meta:
+                - { label: Detected, value: "December 3, 2026" }
+                - { label: Last updated, value: "December 14, 2026" }
+              href: /security/incidents/qdrant-cloud-december-2026/
 
   filterable-index:
     demos:
       from: { page: demo/demos, section: filterable-index }
+    more:
+      - label: Benchmark cards, with a heading, each card's chart and figure, and its summary in a dialog (the benchmarks page)
+        from: { page: page-sections/benchmarks/log, section: filterable-index }
     # Catalog examples for filterable-index (partials/marketing-26/sections/filterable-index.html), keyed by the kit's variant ids. Copy word for
     # word from the pinned kit's web/registry/filterable-index.ts props (web/content/*.ts).
     # countLabel names what it counts (the kit's 1.6); emptyText is the kit's own placeholder (the site has no copy for it).
@@ -2256,6 +2395,29 @@ sections:
   article:
     post:
       block: article
+    more:
+      # The kit's web/content/single-node-benchmark.ts (singleNodeReport), its opening blocks word for word.
+      - label: Paper, a benchmark report from blocks, with a way back and a table (the ANN benchmarks report)
+        entry:
+          section: article
+          title: "ANN Benchmarks: Single Node Speed and Filtered Search"
+          authors: Qdrant
+          date: Single node run June 15, 2024 · Filtered search run February 13, 2023 · First published August 23, 2022
+          density: paper
+          back: { label: All benchmarks, href: /benchmarks/#log }
+          tocTitle: Contents
+          blocks:
+            - { type: h2, id: abstract, text: Abstract }
+            - { type: p, text: "We compare five search engines, Qdrant, Elasticsearch, Milvus, Redis, and Weaviate, on approximate nearest neighbor search on one server. Each engine ran several configurations on four datasets, and for each precision we report the best configuration: requests per second with 100 parallel clients, latency with one client, and the time to upload and index the data. At a precision of 0.95, Qdrant served the most requests per second on all four datasets, 1.1 to 1.6x the next engine. Redis had the lowest single-client latency on two of the four datasets, and Milvus indexed fastest on two. The runs used engine versions from June 2024, and every engine has shipped releases since. Section 7 adds our 2023 filtered search run on 11 datasets." }
+            - { type: h2, id: results, text: Headline results }
+            - type: table
+              caption: Table 1. Requests per second at precision 0.95 or higher, 100 parallel clients, best configuration per engine.
+              head: [Dataset, Qdrant, Weaviate, Elasticsearch, Redis, Milvus]
+              rows:
+                - [dbpedia-openai-1M, "1,261", "1,142", "717", "709", "219"]
+                - [deep-image-96, "1,502", "1,079", "895", "690", "581"]
+                - [gist-960, "710", "496", "275", "160", "282"]
+                - [glove-100, "873", "467", "487", "258", "537"]
 
   legal:
     # Catalog examples for legal (partials/marketing-26/sections/legal.html), keyed by the kit's variant ids, with the

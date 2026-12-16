@@ -9,7 +9,7 @@
   }
 }
 
-/* grid: a hairline cell grid (web.css .web-grid draws the lines and reaches the rails), one, two, then three
+/* grid: a grid of cards (web.css .web-grid; a hairline cell grid until 2026-12-14), one, two, then three
    columns. */
 .sdk-grid__cells {
   grid-template-columns: minmax(0, 1fr);
@@ -28,6 +28,7 @@
 .sdk-grid__cell {
   display: grid;
   grid-row: span 3;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: subgrid;
   row-gap: 20px;
   min-inline-size: 0;
@@ -55,10 +56,13 @@
 .sdk-grid__install {
   display: flex;
   align-items: center;
+  min-inline-size: 0;
   min-block-size: var(--qd-spacing-40);
 
-  /* The install line takes the cell's width (the kit's max-w-none on CopySnippet). */
+  /* The install line takes the cell's width (the kit's max-w-none on CopySnippet), and may shrink below its text, so a
+     long command truncates inside the card (the kit, design lead, 2026-12-15). */
   & > .copy-snippet {
+    min-inline-size: 0;
     max-inline-size: none;
   }
 }

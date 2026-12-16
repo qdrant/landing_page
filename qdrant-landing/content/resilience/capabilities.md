@@ -16,7 +16,6 @@ rows:
   - id: automatic-failover
     tag: All replicated clusters
     icon: route
-    tone: indigo
     title: Automatic Failover
     points:
       - label: Mechanics
@@ -28,7 +27,6 @@ rows:
   - id: zero-downtime-upgrades
     tag: All replicated clusters
     icon: refresh-cw
-    tone: blue
     title: Zero-Downtime Upgrades
     points:
       - label: Mechanics
@@ -40,7 +38,6 @@ rows:
   - id: backup-recovery
     tag: All paid clusters
     icon: database-backup
-    tone: teal
     title: Backups and Disaster Recovery
     points:
       - label: Mechanics

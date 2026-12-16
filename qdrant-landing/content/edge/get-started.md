@@ -3,7 +3,7 @@
 # (the kit, design lead, 2026-12-09). Get Started is the site's own label for the Quickstart (the hero's).
 section: cta
 weight: 90
-layout: centered
+layout: closing
 title: Start Building on Qdrant Edge
 description: Install the bindings, create a shard on local disk, and query it in the same process. Provision a Qdrant Cloud cluster when you want a central collection to synchronize with.
 primary:

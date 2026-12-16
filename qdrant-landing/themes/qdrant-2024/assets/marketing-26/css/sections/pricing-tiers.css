@@ -127,7 +127,7 @@
 .pricing-tiers__check {
   flex-shrink: 0;
   margin-block-start: 2px;
-  color: var(--web-success); /* teal, the sign of success (design lead, 2026-12-04) */
+  color: var(--web-indigo); /* like every icon on the site (the kit, 2026-12-15; teal from 2026-12-04) */
 }
 
 /* enterprise: wide cards, two side by side from lg. */

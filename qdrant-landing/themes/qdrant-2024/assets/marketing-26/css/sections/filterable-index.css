@@ -434,3 +434,252 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
     box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
   }
 }
+
+/* header (the kit's proposal, PMM 2026-12-07): a heading over the filters and results, the grid's gap above them. */
+.filterable-index__header {
+  margin-block-end: var(--qd-spacing-40);
+
+  @media (width >= 1024px) {
+    margin-block-end: var(--qd-spacing-48);
+  }
+}
+
+/* A benchmark's card (the kit's BenchmarkCard, proposal, PMM 2026-12-10): the chart, the name, the figure and its
+   line, the footer. In the list, the name beside the figure from md and no chart. */
+.filterable-index__benchmark {
+  text-align: start;
+}
+[data-view="list"] [data-grid-only] {
+  display: none;
+}
+.filterable-index__bench-name {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: var(--qd-font-size-18);
+  font-weight: var(--qd-font-weight-medium);
+  letter-spacing: -0.025em;
+  line-height: 1.75rem;
+
+  .filterable-index__hero + & {
+    font-size: var(--qd-font-size-16);
+    line-height: 1.5rem;
+  }
+  [data-view="list"] & {
+    font-size: var(--qd-font-size-18);
+
+    @media (width >= 768px) {
+      flex-shrink: 0;
+      inline-size: 11rem;
+    }
+  }
+}
+.filterable-index__bench-title {
+  flex: 1;
+  font-size: var(--qd-font-size-18);
+  line-height: 1.375;
+  transition: color 150ms;
+
+  a:hover > & {
+    color: var(--web-link);
+  }
+  &[data-quiet],
+  [data-view="list"] & {
+    color: var(--muted-foreground);
+    font-size: var(--qd-font-size-16);
+  }
+}
+.filterable-index__stat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+  margin: 0;
+
+  [data-view="list"] & {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--qd-spacing-12);
+  }
+}
+.filterable-index__stat-figure {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: 1.875rem;
+  font-weight: var(--qd-font-weight-medium);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  transition: color 150ms;
+
+  [data-view="list"] & {
+    font-size: var(--qd-font-size-24);
+  }
+  [data-view="list"] a:hover & {
+    color: var(--web-link);
+  }
+  [data-size="dialog"] & {
+    font-size: var(--qd-font-size-48);
+  }
+}
+.filterable-index__stat-label {
+  color: color-mix(in oklab, var(--foreground) 85%, transparent);
+  font-size: var(--qd-font-size-16);
+  line-height: 1.375;
+
+  [data-view="list"] & {
+    font-size: var(--qd-font-size-14);
+  }
+  [data-size="dialog"] & {
+    font-size: var(--qd-font-size-18);
+  }
+}
+.filterable-index__benchmark .filterable-index__meta {
+  color: color-mix(in oklab, var(--foreground) 70%, transparent);
+}
+
+/* The summary dialog: the design system's Dialog (max 42rem, 24px inside, 32px from md), over the overlay. */
+.filterable-index__dialog {
+  inline-size: calc(100% - 2rem);
+  max-inline-size: 42rem;
+  max-block-size: calc(100dvh - 2rem);
+  margin: auto;
+  padding: var(--qd-spacing-24);
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--popover);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
+    inset 0 1px 0 var(--qd-ui-top-light),
+    0 24px 48px -12px rgb(0 0 0 / 0.4);
+  color: var(--popover-foreground);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qd-spacing-24);
+  }
+  &::backdrop {
+    background: var(--qd-ui-overlay);
+  }
+  @media (width >= 768px) {
+    padding: var(--qd-spacing-32);
+  }
+}
+.filterable-index__dialog-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  padding-inline-end: var(--qd-spacing-32);
+}
+.filterable-index__dialog-kicker {
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.filterable-index__dialog-title {
+  font-size: var(--qd-font-size-20);
+}
+.filterable-index__dialog-text {
+  color: var(--foreground);
+}
+.filterable-index__dialog-close {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--qd-spacing-8));
+  inset-inline-end: calc(-1 * var(--qd-spacing-8));
+  display: grid;
+  place-items: center;
+  inline-size: var(--qd-spacing-32);
+  block-size: var(--qd-spacing-32);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--accent);
+    color: var(--foreground);
+  }
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+}
+.filterable-index__dialog-hero {
+  display: grid;
+  gap: 20px;
+
+  @media (width >= 640px) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+.filterable-index__dialog-summary {
+  color: color-mix(in oklab, var(--foreground) 85%, transparent);
+}
+.filterable-index__dialog-facts {
+  display: grid;
+  margin: 0;
+  border-block-start: 1px solid var(--web-line);
+  border-inline-start: 1px solid var(--web-line);
+
+  @media (width >= 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qd-spacing-4);
+    padding: var(--qd-spacing-12) var(--qd-spacing-16);
+    border-block-end: 1px solid var(--web-line);
+    border-inline-end: 1px solid var(--web-line);
+  }
+  dt {
+    font-family: var(--qd-font-family-mono);
+    text-transform: uppercase;
+  }
+  dd {
+    margin: 0;
+    color: var(--foreground);
+  }
+}
+.filterable-index__dialog-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--qd-spacing-8);
+
+  svg {
+    flex-shrink: 0;
+    margin-block-start: 2px;
+    color: var(--web-indigo);
+  }
+}
+.filterable-index__dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-16);
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--web-line);
+
+  > :last-child {
+    margin-inline-start: auto;
+  }
+}
+.filterable-index__dialog-step {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+
+  &[hidden] {
+    display: none;
+  }
+}
+.filterable-index__dialog-at {
+  min-inline-size: 3.5rem;
+  font-family: var(--qd-font-family-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}

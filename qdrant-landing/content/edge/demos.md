@@ -1,5 +1,6 @@
 ---
 section: carousel
+itemLabel: demo
 weight: 20
 header:
   kicker: Demos

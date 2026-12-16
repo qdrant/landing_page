@@ -36,10 +36,9 @@
 {{- range .sessions }}{{ if .time }}{{ $timed = true }}{{ end }}{{ end -}}
 {{- $titleId := printf "%s-title" (.id | default (urlize .header.title)) -}}
 
-<section class="event-agenda section web-seam" data-spacing="default" data-layout="{{ $layout }}"
+<section class="event-agenda section" data-spacing="default" data-layout="{{ $layout }}"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner event-agenda__inner">
     <div class="event-agenda__head">
       {{- with .header }}

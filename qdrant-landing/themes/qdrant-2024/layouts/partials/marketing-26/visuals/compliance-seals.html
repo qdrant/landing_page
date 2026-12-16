@@ -1,0 +1,21 @@
+{{- /*
+  compliance-seals: the home's Compliance tile (the kit's ComplianceBadgesAll, web/visuals/home-relaunch.tsx, ported
+  by hand: keep it in step on a kit bump): SOC 2, HIPAA, and GDPR in the text color, each 52px on a 76px round tile on
+  the elevated surface (web.css, .web-elevated). Behind them, one line across the whole tile in the scene's label
+  color at 28%, with a short indigo pulse running along it every 8 seconds (web.css, .web-seal-pulse; none for
+  reduced motion), and the layered indigo light from the tile's top-right corner (patterns/glow-corner.html). It fills
+  a compact bento tile's 128px visual slot and reaches out over its 20px padding.
+
+  Params:
+    page  Page  required
+*/ -}}
+<div class="compliance-seals">
+  <span class="compliance-seals__glow" aria-hidden="true">{{ partial "marketing-26/patterns/glow-corner.html" (dict "page" .page) }}</span>
+  <span class="compliance-seals__line" aria-hidden="true"><span class="compliance-seals__rule"></span><span class="compliance-seals__pulse web-seal-pulse"></span></span>
+  <ul class="compliance-seals__badges" aria-label="Compliance">
+    {{- range slice (dict "file" "soc-2" "label" "SOC 2 Type II") (dict "file" "hipaa" "label" "HIPAA") (dict "file" "gdpr" "label" "GDPR") }}
+    <li class="compliance-seals__badge web-elevated">{{ partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/badges/%s.svg" .file) "label" .label "width" "52px" "height" "52px") }}</li>
+    {{- end }}
+  </ul>
+</div>
+{{- /* */ -}}

@@ -30,8 +30,7 @@
   {{- else if .block }}
     {{- partial (printf "marketing-26/catalog/blocks/%s.html" .block) (dict "page" $page) -}}
   {{- else if .note }}
-<div class="catalog section web-seam catalog__band" data-spacing="compact">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<div class="catalog section catalog__band" data-spacing="compact">
   <div class="section__inner"><p class="text-small catalog__unported">{{ .note }}</p></div>
 </div>
   {{- end -}}

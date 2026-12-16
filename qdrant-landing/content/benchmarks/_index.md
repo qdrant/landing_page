@@ -1,6 +1,16 @@
 ---
+# The benchmarks page on the marketing-26 design, at /benchmarks/. It follows the brand kit's web/pages/benchmarks-hub.tsx
+# (out of draft 2026-12-15), with its copy word for word from the kit's web/content/benchmarks-hub.ts: the featured
+# benchmark, the benchmark log, datasets and tooling, the FAQ, and the closing call to action. The description, keywords,
+# preview image, and schema are the old page's.
+#
+# Its sections are the files in content/page-sections/benchmarks/ (`sectionsFrom`, since this folder holds the benchmark
+# pages), in the order of their weights. The pages in this folder keep the old design through the cascade, except the
+# ones that set their own type (the filtered search benchmark and the ANN benchmarks report).
 title: Vector Search Benchmarks
-type: marketing/benchmarks
+type: marketing-26/benchmarks
+outputs: [html, markdown]
+sectionsFrom: /page-sections/benchmarks
 description: The first comparative benchmark and benchmarking framework for vector search engines.
 keywords:
   - vector databases comparative benchmark

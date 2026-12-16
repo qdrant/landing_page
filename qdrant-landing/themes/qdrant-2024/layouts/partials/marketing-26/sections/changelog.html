@@ -51,10 +51,9 @@
 {{- $months := slice -}}
 {{- range .entries }}{{ $m := (time.AsTime .date).Format "January 2006" }}{{ if not (in $months $m) }}{{ $months = $months | append $m }}{{ end }}{{ end -}}
 
-<section class="changelog section web-seam" data-spacing="default" aria-label="Changelog"
+<section class="changelog section" data-spacing="default" aria-label="Changelog"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner">
     <qd-product-filter class="changelog__layout" data-lead-node>
       {{- if gt (len $months) 1 }}

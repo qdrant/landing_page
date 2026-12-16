@@ -32,11 +32,10 @@
 {{- $base := .id | default (printf "pricing-%s-%s" $layout (urlize (cond (isset . "header") .header.title (delimit $labels " ")))) -}}
 {{- $titleId := printf "%s-title" $base -}}
 
-<section class="pricing-tiers section web-seam" data-spacing="default" data-layout="{{ $layout }}"
+<section class="pricing-tiers section" data-spacing="default" data-layout="{{ $layout }}"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }}
   {{- if .header }} aria-labelledby="{{ $titleId }}"{{ else }} aria-label="{{ delimit $labels ", " }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner pricing-tiers__inner">
     {{- with .header }}
       {{- $actions := slice }}

@@ -8,11 +8,15 @@
     page    Page    required
     header  map     required { kicker?, title, description? }
     items   slice   required, maps of { title, text?, tag?, links? [{ label, href }], cover? { name, ... } }
+    itemLabel string optional, what the slides are, for the arrow buttons' names ("demo": "Previous demo"); "slide"
+                     by default
     id      string  optional, the section's id
 
   A plate holds the cover (3fr) beside the text (2fr) from lg, the cover on top below. The slides are a scroll-snap
-  row, so a reader can swipe them; <qd-carousel> (js/carousel.js) runs the buttons, looping from the last slide to the
-  first, and keeps the slides that aren't shown out of the tab order. Without JS the row still scrolls. No autoplay.
+  row, so a reader can swipe them; <qd-carousel> (js/carousel.js) runs the arrow buttons, which sit in the heading on
+  its right (components/arrow-buttons.html; the kit, design lead, 2026-12-14: under the row before), looping from the
+  last slide to the first, and keeps the slides that aren't shown out of the tab order. Without JS the buttons stay
+  hidden and the row still scrolls. No autoplay.
 */ -}}
 {{- if not .header.title }}{{ errorf "marketing-26/carousel: header.title is required (page %s)" .page.File.Path }}{{ end -}}
 {{- if not .items }}{{ errorf "marketing-26/carousel: items is required (page %s)" .page.File.Path }}{{ end -}}
@@ -20,14 +24,14 @@
 {{- $titleId := printf "%s-title" (urlize .header.title) -}}
 {{- $n := len .items -}}
 {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "carousel") -}}
-<section class="carousel section web-seam" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="carousel section" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
   <div class="section__inner carousel__inner">
-    {{- with .header }}
-    {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
-        "kicker" .kicker "title" .title "description" .description) }}
-    {{- end }}
     <qd-carousel class="carousel__region" role="region" aria-roledescription="carousel" aria-labelledby="{{ $titleId }}">
+    {{- with .header }}
+    {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "layout" "action"
+        "kicker" .kicker "title" .title "description" .description
+        "actionsHTML" (partial "marketing-26/components/arrow-buttons.html" (dict "label" ($.itemLabel | default "slide")))) }}
+    {{- end }}
       <ul class="carousel__track" tabindex="0" aria-label="{{ .header.title }}">
         {{- range $i, $item := .items }}
         <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ $n }}">
@@ -49,10 +53,6 @@
         </li>
         {{- end }}
       </ul>
-      <div class="carousel__controls" hidden>
-        {{ partial "marketing-26/components/button.html" (dict "label" "Previous slide" "variant" "outline" "size" "icon-sm" "icon" "chevron-left" "class" "carousel__button" "attrs" (dict "data-step" "-1")) }}
-        {{ partial "marketing-26/components/button.html" (dict "label" "Next slide" "variant" "outline" "size" "icon-sm" "icon" "chevron-right" "class" "carousel__button" "attrs" (dict "data-step" "1")) }}
-      </div>
     </qd-carousel>
   </div>
 </section>

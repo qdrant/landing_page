@@ -1,8 +1,10 @@
 ---
 section: cta
-weight: 110
-layout: centered
-title: Engines Ready. Awaiting Your Command.
-description: Cloud Quickstart - spin up a cluster in seconds.
-primary: { label: Start Free in Qdrant Cloud, href: "https://cloud.qdrant.io/signup" }
+weight: 80
+layout: closing
+# The vector flow in dust behind it (the kit's home, ctaBackdrop "dust").
+backdrop: dust
+title: Start for Free on Qdrant Cloud
+primary: { label: Start Free, href: "https://cloud.qdrant.io/signup" }
+secondary: { label: Talk to Our Team, href: /contact-us/ }
 ---

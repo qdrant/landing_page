@@ -1,0 +1,141 @@
+{{- /*
+  hero-graph: a benchmark card's small chart (the kit's HeroChart, web/lib/hero-graph.tsx, proposal, PMM 2026-12-10):
+  its caption in mono capitals over an SVG in one viewBox for every kind (300 x 168), so the cards line up. Qdrant, or
+  the change measured, in indigo (the kit's proposal, PMM 2026-12-15); everything else neutral. The SVG's accessible
+  name says its numbers. Drawn at build time.
+
+  Ported kinds (what the benchmarks page uses): "hbars" (ranked horizontal bars with a value at each end, an optional
+  log scale and a dashed marker), "vbars" (grouped vertical bars with a legend), and "scatter" (named points with an
+  optional log2 x axis). The kit's other kinds (lines, slope, pairs, interval, waffle, blocks, curves, panel) stop the
+  build until a page needs them.
+
+  Params:
+    hero  map   required, the kit's HeroGraph: { caption, chart { kind, ... }, stat?, label? }
+    page  Page  optional, for error messages
+*/ -}}
+{{- $c := .hero.chart -}}
+{{- $where := "" }}{{ with .page }}{{ $where = printf " (page %s)" .File.Path }}{{ end -}}
+{{- $W := 300.0 -}}{{- $H := 168.0 -}}
+{{- $fs := 13.0 -}}{{- $cw := mul $fs 0.55 -}}{{- $mw := mul $fs 0.62 -}}
+{{- $ln10 := math.Log 10 -}}
+{{- $svg := "" -}}
+{{- $describe := "" -}}
+
+{{- if eq $c.kind "hbars" -}}
+  {{- $n := len $c.bars -}}
+  {{- $longLabel := 0 }}{{ $longValue := 0 }}{{ $max := 0.0 }}{{ $min := 0.0 }}
+  {{- range $i, $b := $c.bars }}
+    {{- $longLabel = math.Max $longLabel (strings.RuneCount $b.label) }}
+    {{- $longValue = math.Max $longValue (strings.RuneCount $b.display) }}
+    {{- $max = math.Max $max $b.value }}
+    {{- $min = cond (eq $i 0) (float $b.value) (math.Min $min $b.value) }}
+  {{- end }}
+  {{- with $c.marker }}{{ $max = math.Max $max .value }}{{ end }}
+  {{- $labelW := math.Min 110 (add (mul $longLabel $cw) 4) }}
+  {{- $x0 := add $labelW 6 }}
+  {{- $x1 := sub $W (mul $longValue $mw) 8 }}
+  {{- $top := 6.0 }}
+  {{- $rowH := math.Min 32 (div (sub $H (cond (isset $c "marker") 34 22) $top) $n) }}
+  {{- $barH := math.Min 16 (mul $rowH 0.62) }}
+  {{- $lo := 0.0 }}{{ $hi := $max }}
+  {{- if $c.log }}
+    {{- $floor := div (math.Pow 10 (math.Floor (div (math.Log $min) $ln10))) 2 }}
+    {{- $lo = div (math.Log $floor) $ln10 }}{{ $hi = div (math.Log $max) $ln10 }}
+  {{- end }}
+  {{- $parts := slice }}
+  {{- range $i, $b := $c.bars }}
+    {{- $y := add $top (mul $i $rowH) }}
+    {{- $f := cond $c.log (div (math.Log $b.value) $ln10) (float $b.value) }}
+    {{- $x := add $x0 (mul (div (sub $f $lo) (sub $hi $lo)) (sub $x1 $x0)) }}
+    {{- $q := cond (eq $b.qdrant true) "q" "o" }}
+    {{- $parts = $parts | append (printf `<text x="%.2f" y="%.2f" text-anchor="end" class="hero-graph__%s">%s</text><rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="2" class="hero-graph__fill-%s"/><text x="%.2f" y="%.2f" class="hero-graph__t hero-graph__mono">%s</text>`
+        $labelW (add $y (div $barH 2) 4) (cond (eq $q "q") "t" "m") (htmlEscape $b.label)
+        $x0 $y (math.Max 3 (sub $x $x0)) $barH $q
+        (add (math.Max (add $x0 3) $x) 5) (add $y (div $barH 2) 4) (htmlEscape $b.display)) }}
+  {{- end }}
+  {{- with $c.marker }}
+    {{- $f := cond $c.log (div (math.Log .value) $ln10) (float .value) }}
+    {{- $x := add $x0 (mul (div (sub $f $lo) (sub $hi $lo)) (sub $x1 $x0)) }}
+    {{- $parts = $parts | append (printf `<line x1="%.2f" x2="%.2f" y1="%.2f" y2="%.2f" stroke-dasharray="2 2" class="hero-graph__stroke-t"/><text x="%.2f" y="%.2f" text-anchor="middle" class="hero-graph__m hero-graph__small">%s</text>`
+        $x $x (sub $top 4) (add $top (mul $n $rowH) (mul -1 $rowH) $barH 4) $x (add $top (mul $n $rowH) 10) (htmlEscape .label)) }}
+  {{- end }}
+  {{- $foot := "" }}
+  {{- if $c.better }}{{ $foot = printf "%s is better" (cond (eq $c.better "lower") "Lower" "Higher") }}{{ with $c.note }}{{ $foot = printf "%s · %s" $foot . }}{{ end }}{{ else }}{{ $foot = $c.note | default "" }}{{ end }}
+  {{- with $foot }}{{ $parts = $parts | append (printf `<text x="0" y="%.2f" class="hero-graph__m hero-graph__small">%s</text>` (sub $H 2) (htmlEscape .)) }}{{ end }}
+  {{- $svg = delimit $parts "" }}
+  {{- $items := slice }}{{ range $c.bars }}{{ $items = $items | append (printf "%s %s" .label .display) }}{{ end }}
+  {{- $describe = printf "%s%s%s." (delimit $items ", ") (cond (isset $c "better") (printf "; %s is better" $c.better) "") (cond (eq $c.log true) "; log scale" "") }}
+
+{{- else if eq $c.kind "vbars" -}}
+  {{- $top := 34.0 }}{{ $bottom := sub $H 36 }}
+  {{- $max := 0.0 }}{{ range $c.groups }}{{ range .values }}{{ $max = math.Max $max .value }}{{ end }}{{ end }}
+  {{- $ng := len $c.groups }}{{ $ns := len $c.series }}
+  {{- $gw := div $W $ng }}
+  {{- $bw := math.Min 30 (div (sub $gw 18) $ns) }}
+  {{- $parts := slice }}
+  {{- /* The legend, laid out from the right edge. */}}
+  {{- $widths := slice }}{{ range $c.series }}{{ $widths = $widths | append (add (mul (strings.RuneCount .name) $cw) 16) }}{{ end }}
+  {{- range $i, $s := $c.series }}
+    {{- $rest := 0.0 }}{{ range $j, $w := $widths }}{{ if ge $j $i }}{{ $rest = add $rest $w }}{{ end }}{{ end }}
+    {{- $x := sub $W $rest }}
+    {{- $parts = $parts | append (printf `<circle cx="%.2f" cy="8" r="4" class="hero-graph__fill-%s"/><text x="%.2f" y="12" class="hero-graph__m hero-graph__legend">%s</text>` (add $x 4) (cond (eq $s.qdrant true) "q" "o") (add $x 11) (htmlEscape $s.name)) }}
+  {{- end }}
+  {{- $parts = $parts | append (printf `<line x1="0" x2="%.2f" y1="%.2f" y2="%.2f" class="hero-graph__stroke-l"/>` $W $bottom $bottom) }}
+  {{- range $gi, $g := $c.groups }}
+    {{- $gx := add (mul $gi $gw) (div (sub $gw (mul $bw $ns) (mul 4 (sub $ns 1))) 2) }}
+    {{- range $si, $v := $g.values }}
+      {{- $bx := add $gx (mul $si (add $bw 4)) }}
+      {{- $y := sub $bottom (mul (div $v.value $max) (sub $bottom $top)) }}
+      {{- $q := eq (index $c.series $si).qdrant true }}
+      {{- $parts = $parts | append (printf `<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" rx="2" class="hero-graph__fill-%s"/><text x="%.2f" y="%.2f" text-anchor="middle" class="hero-graph__%s hero-graph__mono hero-graph__small">%s</text>`
+          $bx $y $bw (math.Max 2 (sub $bottom $y)) (cond $q "q" "o") (add $bx (div $bw 2)) (sub $y 4) (cond $q "t" "m") (htmlEscape $v.display)) }}
+    {{- end }}
+    {{- $parts = $parts | append (printf `<text x="%.2f" y="%.2f" text-anchor="middle" class="hero-graph__m">%s</text>` (add (mul $gi $gw) (div $gw 2)) (add $bottom 15) (htmlEscape $g.label)) }}
+  {{- end }}
+  {{- $foot := printf "%s is better" (cond (eq $c.better "lower") "Lower" "Higher") }}{{ with $c.note }}{{ $foot = printf "%s · %s" $foot . }}{{ end }}
+  {{- $parts = $parts | append (printf `<text x="0" y="%.2f" class="hero-graph__m hero-graph__small">%s</text>` (sub $H 2) (htmlEscape $foot)) }}
+  {{- $svg = delimit $parts "" }}
+  {{- $groups := slice }}
+  {{- range $c.groups }}{{ $vals := slice }}{{ range $i, $v := .values }}{{ $vals = $vals | append (printf "%s %s" (index $c.series $i).name $v.display) }}{{ end }}{{ $groups = $groups | append (printf "%s: %s" .label (delimit $vals ", ")) }}{{ end }}
+  {{- $describe = delimit $groups "; " }}
+
+{{- else if eq $c.kind "scatter" -}}
+  {{- $left := 36.0 }}{{ $right := sub $W 14 }}{{ $top := 28.0 }}{{ $bottom := sub $H 32 }}
+  {{- $ln2 := math.Log 2 }}
+  {{- $xlo := math.Min $c.xTicks }}{{ $xhi := math.Max $c.xTicks }}
+  {{- $ylo := math.Min $c.yTicks }}{{ $yhi := math.Max $c.yTicks }}
+  {{- if $c.logX }}{{ $xlo = div (math.Log $xlo) $ln2 }}{{ $xhi = div (math.Log $xhi) $ln2 }}{{ end }}
+  {{- $parts := slice }}
+  {{- range $c.yTicks }}
+    {{- $y := sub $bottom (mul (div (sub . $ylo) (sub $yhi $ylo)) (sub $bottom $top)) }}
+    {{- $parts = $parts | append (printf `<line x1="%.2f" x2="%.2f" y1="%.2f" y2="%.2f" class="hero-graph__stroke-g"/><text x="%.2f" y="%.2f" text-anchor="end" class="hero-graph__m hero-graph__mono hero-graph__small">%v</text>` $left $right $y $y (sub $left 5) (add $y 3) .) }}
+  {{- end }}
+  {{- range $c.xTicks }}
+    {{- $f := cond $c.logX (div (math.Log .) $ln2) (float .) }}
+    {{- $parts = $parts | append (printf `<text x="%.2f" y="%.2f" text-anchor="middle" class="hero-graph__m hero-graph__mono hero-graph__small">%vx</text>` (add $left (mul (div (sub $f $xlo) (sub $xhi $xlo)) (sub $right $left))) (add $bottom 14) .) }}
+  {{- end }}
+  {{- $parts = $parts | append (printf `<line x1="%.2f" x2="%.2f" y1="%.2f" y2="%.2f" class="hero-graph__stroke-l"/>` $left $right $bottom $bottom) }}
+  {{- range $c.points }}
+    {{- $f := cond $c.logX (div (math.Log .x) $ln2) (float .x) }}
+    {{- $x := add $left (mul (div (sub $f $xlo) (sub $xhi $xlo)) (sub $right $left)) }}
+    {{- $y := sub $bottom (mul (div (sub .y $ylo) (sub $yhi $ylo)) (sub $bottom $top)) }}
+    {{- $q := eq .qdrant true }}
+    {{- $dx := cond (eq .pos "left") -7 (cond (eq .pos "right") 7 0) }}
+    {{- $dy := cond (eq .pos "above") -8 (cond (eq .pos "below") 16 4) }}
+    {{- $anchor := cond (eq .pos "left") "end" (cond (eq .pos "right") "start" "middle") }}
+    {{- $parts = $parts | append (printf `<circle cx="%.2f" cy="%.2f" r="4" class="hero-graph__fill-%s"/><text x="%.2f" y="%.2f" text-anchor="%s" class="hero-graph__%s hero-graph__small">%s</text>`
+        $x $y (cond $q "q" "o") (add $x $dx) (add $y $dy) $anchor (cond $q "t" "m") (htmlEscape .label)) }}
+  {{- end }}
+  {{- $parts = $parts | append (printf `<text x="%.2f" y="%.2f" class="hero-graph__m hero-graph__small">%s</text><text x="0" y="8" class="hero-graph__m hero-graph__small">%s</text>` $left (sub $H 2) (htmlEscape $c.xLabel) (htmlEscape $c.yLabel)) }}
+  {{- $svg = delimit $parts "" }}
+  {{- $items := slice }}{{ range $c.points }}{{ $items = $items | append (printf "%s: %v, %v" .label .x .y) }}{{ end }}
+  {{- $describe = delimit $items "; " }}
+
+{{- else -}}
+  {{- errorf "marketing-26/hero-graph: chart kind %q is not ported yet (hbars, vbars, scatter)%s" $c.kind $where -}}
+{{- end -}}
+<figure class="hero-graph">
+  <figcaption class="hero-graph__caption">{{ .hero.caption }}</figcaption>
+  <svg viewBox="0 0 {{ $W }} {{ $H }}" role="img" aria-label="{{ .hero.caption }}. {{ $describe }}" class="hero-graph__svg">{{ $svg | safeHTML }}</svg>
+</figure>
+{{- /* */ -}}

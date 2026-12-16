@@ -12,10 +12,9 @@
     surface  string  optional: "default" or "raised"
     id       string  optional, the section's id
 
-  Each category a row between the page's lines (the kit's 2.0, design lead, 2026-12-05: the tagged grid and the layout
-  prop are gone, and the cards became cells): its title and line on the left, its partners in hairline cells that reach
-  the right rail and the row's lines (web.css .web-grid-end), the last row on the section's bottom line
-  (.web-cells-end); on phones the cells reach both rails under the title. Each partner's logo stands in place of its
+  Each category a row (the kit's 2.0, design lead, 2026-12-05: the tagged grid and the layout prop are gone): its title
+  and line on the left, its partners on cards on the right (web.css .web-grid; hairline cells between the page's lines
+  until 2026-12-14), under the title on phones. Each partner's logo stands in place of its
   name (lib/partner-directory-partner.html).
 
 */ -}}
@@ -23,30 +22,25 @@
 {{- if not .groups }}{{ errorf "marketing-26/partner-directory: groups is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $titleId := printf "%s-title" (.id | default (printf "partner-directory-%s" (urlize .header.title))) -}}
 
-<section class="partner-directory section web-seam" data-spacing="default" aria-labelledby="{{ $titleId }}"
+<section class="partner-directory section" data-spacing="default" aria-labelledby="{{ $titleId }}"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner partner-directory__inner">
     {{- with .header }}
     {{- partial "marketing-26/components/section-header.html" (dict
         "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
         "kicker" .kicker "title" .title "description" .description "action" .action) }}
     {{- end }}
-    <div class="partner-directory__groups web-cells-end">
+    <div class="partner-directory__groups">
       {{- range $group := .groups }}
-      <div class="partner-directory__group web-rule web-bleed">
+      <div class="partner-directory__group">
         <div class="partner-directory__group-head">
           <h3 class="heading-card">{{ $group.title }}</h3>
           <p class="text-small">{{ $group.text }}</p>
         </div>
-        <ul class="partner-directory__cells web-grid web-grid-end">
+        <ul class="partner-directory__cells web-grid">
           {{- range $group.partners }}
           <li class="partner-directory__cell">{{ partial "marketing-26/lib/partner-directory-partner.html" (dict "partner" .) }}</li>
-          {{- end }}
-          {{- /* An empty cell fills the last row from md, so the grid's line color doesn't show through a gap. */}}
-          {{- if eq (mod (len $group.partners) 2) 1 }}
-          <li class="partner-directory__pad" aria-hidden="true"></li>
           {{- end }}
         </ul>
       </div>

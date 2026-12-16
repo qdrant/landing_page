@@ -17,13 +17,24 @@
   on top, its title as the link stretched over the card, its line, then its tag and a GitHub link in the footer; in the
   list the screenshot sits beside the text from md.
 
+  A third kind, a benchmark's card (the kit's proposal for the benchmarks page, PMM 2026-12-08 and 2026-12-10), for an
+  item with a `detail` or a `hero`: its small chart (lib/hero-graph.html) as the card's picture, its name, then its
+  headline figure and one line on what it measures in place of its title (the title, quieter, when it has no figure),
+  and its category and meta in the footer. With a `detail`, the card opens the entry's summary in a dialog (the same
+  fields for every entry: its title, chart and figure, summary, facts, a note, and its source as the way out), and
+  Previous and Next step through the entries the filters show, wrapping around; arrow keys do the same. Without JS
+  the card is a link to its href.
+
   Params:
     page               Page    required
     groups             slice   required, maps of { id, label, options (slice of strings) }
     items              slice   required, maps of { name, title, href, facets (map of group id to a slice of options),
                                logo? (customer logo id), meta?, tag? (in the card's footer; the first `industry`
                                facet otherwise), image? (a demo's screenshot, a URL), text? (its line), github? (its
-                               code) }
+                               code), detail? { summary, facts (slice of { label, value }), source? { label, href },
+                               note? }, hero? (the kit's HeroGraph: { caption, chart, stat?, label? }) }
+    header             map     optional { kicker?, title, description? }: a heading over the filters and results, for
+                               a directory inside a longer page (the kit's proposal, PMM 2026-12-07)
     layout             string  optional: "grid" (default, the kit's only variant; the reader can switch to a list)
     filterTitle        string  optional ("Filters" by default, the kit's)
     searchPlaceholder  string  optional, the search field's hint and label ("Search" by default, the kit's)
@@ -52,10 +63,15 @@
 {{- $placeholder := .searchPlaceholder | default "Search" -}}
 {{- $clear := .clearLabel | default "Clear" -}}
 
-<section class="filterable-index section web-seam" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }}
-  {{- with .label }} aria-label="{{ . }}"{{ else }} aria-labelledby="{{ $base }}-filters"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+{{- $anyHero := false }}{{ range $items }}{{ if .hero }}{{ $anyHero = true }}{{ end }}{{ end -}}
+<section class="filterable-index section" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }}
+  {{- if .header }} aria-labelledby="{{ $base }}-title"{{ else }}{{ with .label }} aria-label="{{ . }}"{{ else }} aria-labelledby="{{ $base }}-filters"{{ end }}{{ end }}>
   <div class="section__inner">
+  {{- with .header }}
+  <div class="filterable-index__header">
+    {{- partial "marketing-26/components/section-header.html" (dict "id" (printf "%s-title" $base) "kicker" .kicker "title" .title "description" .description) }}
+  </div>
+  {{- end }}
   <qd-filterable-index class="filterable-index__inner">
     <aside class="filterable-index__filters" aria-labelledby="{{ $base }}-filters">
       <div class="filterable-index__filters-head">
@@ -107,13 +123,30 @@
       </div>
 
       <ul class="filterable-index__cards" data-view="grid">
-        {{- range $item := $items }}
+        {{- range $i, $item := $items }}
           {{- if not .href }}{{ errorf "marketing-26/filterable-index: %q needs an href" .name }}{{ end }}
           {{- $tag := .tag }}
           {{- if not $tag }}{{ with index (.facets | default dict) "industry" }}{{ $tag = index . 0 }}{{ end }}{{ end }}
           {{- $ext := partial "marketing-26/lib/external-link.html" .href }}
         <li class="filterable-index__item" data-search="{{ lower (printf "%s %s %s %s" .name .title (.text | default "") (.tag | default "")) }}" data-facets="{{ jsonify (.facets | default dict) }}">
-          {{- if .image }}
+          {{- if or .detail .hero }}
+          <a class="filterable-index__card filterable-index__benchmark web-plate" href="{{ .href }}"{{ $ext.attrs }}{{ if .detail }} data-detail="{{ $base }}-detail-{{ $i }}"{{ end }}>
+            {{- with .hero }}<span class="filterable-index__hero" data-grid-only>{{ partial "marketing-26/lib/hero-graph.html" (dict "hero" . "page" $.page) }}</span>{{ end }}
+            <span class="filterable-index__bench-name">{{ .name }}</span>
+            {{- if and .hero .hero.stat }}
+            <span class="filterable-index__stat">
+              <span class="filterable-index__stat-figure">{{ .hero.stat }}</span>
+              {{- with .hero.label }}<span class="filterable-index__stat-label">{{ . }}</span>{{ end }}
+            </span>
+            {{- else }}
+            <h3 class="heading-card filterable-index__bench-title"{{ if $anyHero }} data-quiet{{ end }}>{{ .title }}</h3>
+            {{- end }}
+            <span class="text-xsmall filterable-index__meta">
+              {{- with $tag }}<span class="filterable-index__facet">{{ . }}</span>{{ end }}
+              {{- with .meta }}<span class="filterable-index__meta-end">{{ . }}</span>{{ end -}}
+            </span>
+          {{ $ext.note }}</a>
+          {{- else if .image }}
           <div class="filterable-index__card filterable-index__demo web-plate">
             <img class="filterable-index__shot" src="{{ .image }}" alt="" loading="lazy" decoding="async" width="800" height="296">
             <div class="filterable-index__demo-body">
@@ -156,6 +189,53 @@
         <p class="text-body">{{ .emptyText | default "No results" }}</p>
         {{ partial "marketing-26/components/button.html" (dict "label" $clear "variant" "secondary" "attrs" (dict "data-clear" "")) }}
       </div>
+      {{- /* Each entry's summary, opened by its card (js/filterable-index.js). */}}
+      {{- range $i, $item := $items }}
+      {{- with .detail }}
+      {{- $id := printf "%s-detail-%d" $base $i }}
+      <dialog class="filterable-index__dialog" id="{{ $id }}" aria-labelledby="{{ $id }}-title" aria-describedby="{{ $id }}-text">
+        <div class="filterable-index__dialog-head">
+          {{- $kicker := slice }}{{ with index ($item.facets | default dict) "industry" }}{{ $kicker = $kicker | append (index . 0) }}{{ end }}{{ with $item.meta }}{{ $kicker = $kicker | append . }}{{ end }}
+          {{- with $kicker }}<p class="text-xsmall filterable-index__dialog-kicker">{{ delimit . " · " }}</p>{{ end }}
+          <h2 class="heading-card filterable-index__dialog-title" id="{{ $id }}-title">{{ $item.name }}</h2>
+          <p class="text-body filterable-index__dialog-text" id="{{ $id }}-text">{{ $item.title }}</p>
+          <button class="filterable-index__dialog-close" type="button" aria-label="Close" data-close>{{ partial "marketing-26/icon.html" (dict "name" "x" "size" 16) }}</button>
+        </div>
+        {{- with $item.hero }}
+        <div class="filterable-index__dialog-hero">
+          {{ partial "marketing-26/lib/hero-graph.html" (dict "hero" . "page" $.page) }}
+          {{- with .stat }}
+          <p class="filterable-index__stat" data-size="dialog">
+            <span class="filterable-index__stat-figure">{{ . }}</span>
+            {{- with $item.hero.label }}<span class="filterable-index__stat-label">{{ . }}</span>{{ end }}
+          </p>
+          {{- end }}
+        </div>
+        {{- end }}
+        <p class="text-body filterable-index__dialog-summary">{{ .summary }}</p>
+        <dl class="filterable-index__dialog-facts">
+          {{- range .facts }}
+          <div><dt class="text-xsmall">{{ .label }}</dt><dd class="text-small">{{ .value }}</dd></div>
+          {{- end }}
+        </dl>
+        {{- with .note }}
+        <p class="text-small filterable-index__dialog-note">{{ partial "marketing-26/icon.html" (dict "name" "info" "size" 16) }}{{ . }}</p>
+        {{- end }}
+        <div class="filterable-index__dialog-foot">
+          <div class="filterable-index__dialog-step" data-step hidden>
+            {{ partial "marketing-26/components/button.html" (dict "icon" "chevron-left" "label" "Previous benchmark" "variant" "ghost" "size" "icon-sm" "attrs" (dict "data-prev" "")) }}
+            <span class="text-xsmall filterable-index__dialog-at" aria-live="polite" data-at></span>
+            {{ partial "marketing-26/components/button.html" (dict "icon" "chevron-right" "label" "Next benchmark" "variant" "ghost" "size" "icon-sm" "attrs" (dict "data-next" "")) }}
+          </div>
+          {{- with .source }}
+          {{ partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary") }}
+          {{- else }}
+          <span class="text-xsmall">No public link yet</span>
+          {{- end }}
+        </div>
+      </dialog>
+      {{- end }}
+      {{- end }}
     </div>
   </qd-filterable-index>
   </div>

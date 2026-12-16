@@ -13,5 +13,4 @@ items:
     text: Qdrant Cloud monitors cluster health for you on Managed Cloud and Hybrid Cloud, memory, disk, node status, and CPU balance, and emails you automatically when something needs attention.
 columns: 3
 appearance: cells
-tones: mixed
 ---

@@ -1,5 +1,7 @@
 ---
 section: hero
+# The hero's dust shape, its own on the website (the kit, design lead, 2026-12-14). An arc around the centered heading.
+pattern: [flow-arc-centered-dust]
 weight: 10
 layout: centered
 kicker: Early Access

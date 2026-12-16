@@ -21,10 +21,9 @@
 {{- if not (in (slice "grid" "compact") $layout) }}{{ errorf "marketing-26/team-grid: layout %q is not grid or compact" $layout }}{{ end -}}
 {{- $titleId := printf "%s-title" (.id | default (printf "team-grid-%s-%s" (urlize .header.title) $layout)) -}}
 
-<section class="team-grid section web-seam" data-spacing="default" aria-labelledby="{{ $titleId }}"
+<section class="team-grid section" data-spacing="default" aria-labelledby="{{ $titleId }}"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner team-grid__inner">
     {{- with .header }}
     {{- partial "marketing-26/components/section-header.html" (dict

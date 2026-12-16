@@ -17,5 +17,4 @@ items:
 columns: 4
 appearance: cells
 marker: icon
-tones: mixed
 ---

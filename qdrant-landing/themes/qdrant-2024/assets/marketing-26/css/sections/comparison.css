@@ -73,7 +73,6 @@ qd-tabs[data-enhanced] .comparison__phone-title {
 .comparison__scroll {
   display: none;
   overflow-x: auto;
-  border-block: 1px solid var(--web-line);
 
   @media (width >= 768px) {
     .comparison:not([data-layout="versus"]) & {
@@ -185,8 +184,8 @@ qd-tabs[data-enhanced] .comparison__phone-title {
   color: var(--foreground);
 }
 .comparison__check {
-  /* Teal, the sign of success, like every check on the site (--web-success, design lead, 2026-12-04). */
-  color: var(--web-success);
+  /* Indigo, like every icon on the site (the kit, 2026-12-15; teal, the sign of success, from 2026-12-04). */
+  color: var(--web-indigo);
 }
 .comparison__dash {
   color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);

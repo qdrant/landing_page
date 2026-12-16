@@ -10,7 +10,7 @@ class QdCarousel extends HTMLElement {
   connectedCallback() {
     this.track = this.querySelector('.carousel__track');
     this.slides = [...this.querySelectorAll('.carousel__slide')];
-    const controls = this.querySelector('.carousel__controls');
+    const controls = this.querySelector('[data-arrow-buttons]');
     if (!this.track || this.slides.length < 2 || !controls) return;
     controls.hidden = false;
     controls.addEventListener('click', (event) => {

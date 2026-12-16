@@ -56,7 +56,6 @@ sections:
     href: "/documentation/search/explore/"
   appearance: index
   marker: icon
-  tones: teal
 - section: feature-grid
   id: qdrant-cloud-capabilities-tab-1
   header:
@@ -88,7 +87,6 @@ sections:
     text: SIMD acceleration across x86 and ARM. io_uring keeps disk throughput high on Cloud volumes.
   appearance: index
   marker: icon
-  tones: green
 - section: feature-grid
   id: qdrant-cloud-capabilities-tab-2
   header:
@@ -117,7 +115,6 @@ sections:
     href: "/documentation/support/"
   appearance: index
   marker: icon
-  tones: purple
 - section: feature-grid
   id: qdrant-cloud-capabilities-tab-3
   header:
@@ -150,7 +147,6 @@ sections:
     href: "/documentation/cloud-account-setup/user-management/"
   appearance: index
   marker: icon
-  tones: blue
 - section: feature-grid
   id: qdrant-cloud-capabilities-tab-4
   header:
@@ -183,5 +179,4 @@ sections:
     href: "/documentation/ops-configuration/usage-statistics/"
   appearance: index
   marker: icon
-  tones: orange
 ---

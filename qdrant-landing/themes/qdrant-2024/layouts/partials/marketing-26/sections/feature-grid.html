@@ -7,7 +7,7 @@
     page        Page    required
     items       slice   optional (required without a header), features: maps of; with none the section is its
                         heading alone, for a part that is text only (the kit, 2026-12-05)
-                          { title, text?, icon? (Lucide name), tone?, tag?, link? { label, href }, button? bool
+                          { title, text?, icon? (Lucide name), tag?, link? { label, href }, button? bool
                             (the link as a secondary button, for a card that ends in a call to action, the kit's
                             1.10, 2026-12-10),
                             links? [{ label, href }] (several, in a row), href? (the title itself links), id?,
@@ -16,12 +16,15 @@
     header      map     optional { kicker?, title, description?, action? { label, href } }; left out when the
                         grid continues the section before it
     columns     int     optional: 2, 3 (default), or 4
-    appearance  string  optional: "cards" (default, each on a plate), "cells" (a hairline grid), or "index" (the
-                        heading held on the left, sticky from lg, the features as rows of a hairline list on the right:
-                        marker and title, then the text and link beside them; columns, wide cards and visuals don't apply)
+    appearance  string  optional: "cards" (default, each on a plate), "cells" (a grid of cards, web.css .web-grid; a
+                        hairline grid until 2026-12-14), "index" (the heading held on the left, sticky from lg, the
+                        features as rows of a hairline list on the right: marker and title, then the text and link
+                        beside them; columns, wide cards and visuals don't apply), or "listing" (the kit's proposal for
+                        the benchmarks page, PMM 2026-12-08: the features grouped by their tag into columns, each a list
+                        of compact rows on plates: a small icon, the name in mono, and its points joined by dots; the
+                        whole row links to the item's href)
     marker      string  optional: "icon" (default), "number" (01, 02... in mono: 40px in the text color in cards and
                         cells, read like a large icon; 14px and muted in the index's rows; 2026-12-01), or "none"
-    tones       string  optional: an icon family for all (indigo by default) or "mixed" (each the next family)
     surface     string  optional: "default" or "raised"
     id          string  optional, the section's id
     tight       string  optional: "start", "end", or "both", that side of the section at the compact 80px from lg too,
@@ -40,20 +43,17 @@
 {{- $columns := .columns | default 3 | int -}}
 {{- if not (in (slice 2 3 4) $columns) }}{{ errorf "marketing-26/feature-grid: columns %d is not 2, 3, or 4" $columns }}{{ end -}}
 {{- $appearance := .appearance | default "cards" -}}
-{{- if not (in (slice "cards" "cells" "index") $appearance) }}{{ errorf "marketing-26/feature-grid: appearance %q is not cards, cells, or index" $appearance }}{{ end -}}
+{{- if not (in (slice "cards" "cells" "index" "listing") $appearance) }}{{ errorf "marketing-26/feature-grid: appearance %q is not cards, cells, index, or listing" $appearance }}{{ end -}}
 {{- $marker := .marker | default "icon" -}}
-{{- $tones := .tones | default "indigo" -}}
-{{- $toneList := slice "indigo" "teal" "blue" "purple" "green" "orange" "pink" -}}
 {{- $titleId := "" -}}
 {{- with .header }}{{ $titleId = printf "%s-title" (urlize .title) }}{{ end -}}
 {{- $h := cond (not .header) "h2" "h3" -}}
 
-<section class="feature-grid section web-seam" data-spacing="default"
+<section class="feature-grid section" data-spacing="default"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }}
   {{- with .tight }} data-tight="{{ . }}"{{ end }}
   {{- with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner feature-grid__inner"{{ if eq $appearance "index" }} data-appearance="index"{{ end }}>
     {{- if eq $appearance "index" }}
     {{- with .header }}
@@ -64,13 +64,12 @@
     {{- end }}
     <ul class="feature-grid__index">
       {{- range $i, $item := .items }}
-        {{- $tone := $item.tone | default (cond (eq $tones "mixed") (index $toneList (mod $i (len $toneList))) $tones) }}
         {{- $title := $item.title | htmlEscape }}
         {{- with $item.href }}{{ $ext := partial "marketing-26/lib/external-link.html" . }}{{ $title = printf `<a class="web-link-quiet" href="%s"%s>%s%s</a>` (htmlEscape .) (string $ext.attrs) $title (string $ext.note) }}{{ end }}
       <li class="feature-grid__index-row"{{ with $item.id }} id="{{ . }}"{{ end }}>
         <div class="feature-grid__index-title">
           {{- if and (eq $marker "icon") $item.icon }}
-            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon "tone" $tone) }}
+            {{- partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon) }}
           {{- else if ne $marker "none" }}
           <span class="feature-grid__number" data-size="row">{{ printf "%02d" (add $i 1) }}</span>
           {{- end }}
@@ -83,6 +82,43 @@
       </li>
       {{- end }}
     </ul>
+    {{- else if eq $appearance "listing" }}
+    {{- with .header }}
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    {{- $tags := slice }}
+    {{- range .items }}{{ if not (in $tags (.tag | default "")) }}{{ $tags = $tags | append (.tag | default "") }}{{ end }}{{ end }}
+    <div class="feature-grid__listing"{{ if gt (len $tags) 1 }} data-columns{{ end }}>
+      {{- range $tag := $tags }}
+        {{- $groupItems := slice }}
+        {{- range $.items }}{{ if eq (.tag | default "") $tag }}{{ $groupItems = $groupItems | append . }}{{ end }}{{ end }}
+      <div class="feature-grid__listing-group">
+        {{- with $tag }}
+        {{ printf `<%s class="feature-grid__listing-title">%s<span class="feature-grid__listing-count">%d</span></%s>` $h (htmlEscape .) (len $groupItems) $h | safeHTML }}
+        {{- end }}
+        <ul class="feature-grid__listing-rows">
+          {{- range $groupItems }}
+            {{- $tag := cond (isset . "href") "a" "div" }}
+            {{- $ext := partial "marketing-26/lib/external-link.html" (.href | default "") }}
+          <li>
+            {{ printf `<%s class="feature-grid__listing-row web-plate%s"%s>` $tag (cond (isset . "href") " web-plate-link" "") (cond (isset . "href") (printf ` href="%s"%s` (htmlEscape (.href | default "")) (string $ext.attrs)) "") | safeHTML }}
+              {{- partial "marketing-26/icon.html" (dict "name" (.icon | default "circle") "size" 16 "class" "feature-grid__listing-icon") }}
+              <span class="feature-grid__listing-text">
+                <span class="feature-grid__listing-name">{{ .title }}</span>
+                {{- with .points }}
+                <span class="feature-grid__listing-facts">
+                  {{- range $i, $p := . }}<span class="feature-grid__listing-fact">{{ if $i }}<span aria-hidden="true">·</span>{{ end }}{{ $p.text }}</span>{{ end -}}
+                </span>
+                {{- end }}
+              </span>
+            {{ if .href }}{{ $ext.note }}{{ end }}{{ printf "</%s>" $tag | safeHTML }}
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
     {{- else }}
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict
@@ -92,10 +128,9 @@
     {{- if .items }}
     <ul class="feature-grid__items{{ if eq $appearance "cells" }} web-grid{{ end }}" data-appearance="{{ $appearance }}" data-columns="{{ $columns }}">
       {{- range $i, $item := .items }}
-        {{- $tone := $item.tone | default (cond (eq $tones "mixed") (index $toneList (mod $i (len $toneList))) $tones) }}
         {{- $markerHTML := "" }}
         {{- if and (eq $marker "icon") $item.icon }}
-          {{- $markerHTML = partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon "tone" $tone) }}
+          {{- $markerHTML = partial "marketing-26/components/icon-tile.html" (dict "icon" $item.icon) }}
         {{- else if eq $marker "number" }}
           {{- $markerHTML = printf `<span class="feature-grid__number">%02d</span>` (add $i 1) | safeHTML }}
         {{- end }}
@@ -135,10 +170,10 @@
           <div class="feature-grid__around">
             <div class="feature-grid__around-visual">{{ $visual }}</div>
             <div class="feature-grid__around-side" data-side="start">
-              {{- range first $half $points }}{{ partial "marketing-26/lib/feature-point.html" (dict "point" . "tone" $tone "toward" true) }}{{ end }}
+              {{- range first $half $points }}{{ partial "marketing-26/lib/feature-point.html" (dict "point" . "toward" true) }}{{ end }}
             </div>
             <div class="feature-grid__around-side" data-side="end">
-              {{- range after $half $points }}{{ partial "marketing-26/lib/feature-point.html" (dict "point" . "tone" $tone) }}{{ end }}
+              {{- range after $half $points }}{{ partial "marketing-26/lib/feature-point.html" (dict "point" .) }}{{ end }}
             </div>
           </div>
           {{ $link | safeHTML }}

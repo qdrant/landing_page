@@ -3,7 +3,7 @@
 section: hero
 weight: 10
 layout: centered
-pattern: [space]
+pattern: []
 title: Our story
 description: In 2021, André Zayarni and Andrey Vasnetsov collaborated on a project aimed at leveraging vector similarity search to build a matching engine for unstructured data objects.
 ---

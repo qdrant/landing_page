@@ -241,8 +241,7 @@
   border-block-end: 1px solid var(--web-line);
   scroll-margin-block-start: 96px;
 
-  /* On phones the last row has no line under it: the next section's seam ends the list (marketing designer,
-     2026-12-01). */
+  /* On phones the last row has no line under it (marketing designer, 2026-12-01). */
   @media (width < 768px) {
     &:last-child {
       border-block-end: 0;
@@ -265,4 +264,100 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--qd-spacing-12);
+}
+
+/* listing (the kit's proposal for the benchmarks page, PMM 2026-12-08): the features grouped by their tag into
+   columns, two from md when there's more than one group, each a list of compact rows on plates 8px apart. */
+.feature-grid__listing {
+  display: grid;
+  gap: var(--qd-spacing-40);
+
+  &[data-columns] {
+    @media (width >= 768px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 1024px) {
+    gap: var(--qd-spacing-48);
+  }
+}
+.feature-grid__listing-group {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+}
+.feature-grid__listing-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--qd-spacing-8);
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  line-height: 1.43;
+  font-weight: var(--font-weight-medium);
+}
+.feature-grid__listing-count {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-normal);
+  font-variant-numeric: tabular-nums;
+}
+.feature-grid__listing-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+
+  & > li {
+    display: flex;
+  }
+}
+.feature-grid__listing-row {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: var(--qd-spacing-12);
+  padding: var(--qd-spacing-12) var(--qd-spacing-16);
+  border-radius: var(--radius-lg);
+  color: inherit;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+}
+.feature-grid__listing-icon {
+  flex-shrink: 0;
+  margin-block-start: 2px;
+  color: var(--muted-foreground);
+}
+.feature-grid__listing-text {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+}
+.feature-grid__listing-name {
+  overflow: hidden;
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  .feature-grid__listing-row:is(:hover, :focus-visible) & {
+    color: var(--web-link);
+  }
+}
+.feature-grid__listing-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  color: var(--muted-foreground);
+  font-size: var(--text-xs);
+  line-height: 1.33;
+}
+.feature-grid__listing-fact {
+  display: inline-flex;
+  gap: 6px;
 }

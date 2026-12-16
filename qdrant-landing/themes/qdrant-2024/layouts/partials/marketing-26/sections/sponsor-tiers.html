@@ -32,11 +32,10 @@
 {{- $slotHref := "" -}}
 {{- with .header }}{{ with .action }}{{ $slotHref = .href }}{{ end }}{{ end -}}
 
-<section class="sponsor-tiers section web-seam" data-spacing="default"
+<section class="sponsor-tiers section" data-spacing="default"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }}
   {{- with $titleId }} aria-labelledby="{{ . }}"{{ else }} aria-label="Sponsors"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner sponsor-tiers__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId

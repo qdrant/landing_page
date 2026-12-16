@@ -14,7 +14,7 @@
   gap: var(--qd-spacing-32);
 }
 
-/* The investors in a hairline cell grid that reaches the rails (web.css .web-grid): two columns, three from md. */
+/* The investors on cards (web.css .web-grid; a hairline cell grid until 2026-12-14): two columns, three from md. */
 .backers__grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 
@@ -45,30 +45,4 @@
   font-weight: var(--qd-font-weight-medium);
   letter-spacing: -0.025em;
   text-align: center;
-}
-.backers__filler {
-  &[data-from="md"] {
-    display: none;
-  }
-  @media (width >= 768px) {
-    &[data-until="md"] {
-      display: none;
-    }
-    &[data-from="md"] {
-      display: block;
-    }
-  }
-}
-
-/* The funding line: links in a column on phones, in a wrapping row at the grid's right edge from sm (the kit, 2026-12-05). */
-.backers__links {
-  display: flex;
-  flex-direction: column;
-  gap: var(--qd-spacing-12);
-
-  @media (width >= 640px) {
-    flex-flow: row wrap;
-    justify-content: flex-end;
-    column-gap: var(--qd-spacing-32);
-  }
 }

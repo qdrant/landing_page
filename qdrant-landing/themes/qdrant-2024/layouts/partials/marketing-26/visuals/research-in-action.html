@@ -1,0 +1,146 @@
+{{- /*
+  research-in-action: the vector search page's research figures, one per research row (the kit's *InAction
+  components and RelevanceFeedbackTypes in web/visuals/home-relaunch.tsx), each a small chart drawn in HTML and SVG
+  on the item's plate, 552px wide:
+
+    compression         TurboQuant's storage at 16 and 8 bits against float32 (CompressionInAction)
+    pipnn               PiPNN's index build time against the default HNSW builder (PipnnInAction)
+    gridstore           write latency with and without compaction, and Gridstore's free-block bitmask
+                        (GridstoreInAction)
+    query-cut           a sparse query's dimensions, the long tail cut, and the measured result (QueryCutInAction)
+    relevance-feedback  three kinds of relevance feedback on one retrieved list (RelevanceFeedbackTypes)
+
+  Ported by hand from the pinned kit (keep the figures, captions, and links in step on a kit bump): the kit's module
+  pulls in three.js and the product's code panels, which marketing-26 doesn't load. The kit's loops (bars that shrink
+  or fill, lines that draw, the cut that sweeps, marks that land) are Web Animations that js/research-in-action.js runs
+  from each element's data-loop keyframes; still for reduced motion, which shows each figure's measured state.
+
+  Params:
+    page    Page    required
+    figure  string  required, one of the names above
+*/ -}}
+{{- $figures := slice "compression" "pipnn" "gridstore" "query-cut" "relevance-feedback" -}}
+{{- if not (in $figures .figure) }}{{ errorf "marketing-26/research-in-action: figure %q is not one of %s (page %s)" .figure (delimit $figures ", ") .page.RelPermalink }}{{ end -}}
+{{- partial "marketing-26/require-js.html" (dict "page" .page "name" "research-in-action") -}}
+<qd-research-in-action class="in-action" data-figure="{{ .figure }}"
+{{- if eq .figure "gridstore" }} role="img" aria-label="A store that compacts shows write latency spikes at each compaction; Gridstore reuses free blocks in place, so its latency stays smooth. Illustrative."{{ end }}
+{{- if eq .figure "query-cut" }} role="img" aria-label="A sparse query keeps its strongest dimensions and cuts the long tail. Measured on 2 million embeddings from four sparse models: 95% recall@10 or more, and the slowest searches 1.4x to 2.6x faster than exact search."{{ end }}
+{{- if eq .figure "relevance-feedback" }} role="img" aria-label="Three kinds of relevance feedback on the same retrieved list: pseudo-relevance marks the top results, binary feedback marks some relevant and some not, rescored feedback gives each a graded score."{{ end }}>
+{{- if eq .figure "compression" }}
+  {{- /* Each bar starts at the float32 size, shrinks to its measured size, holds, and grows back. */}}
+  <p class="in-action__label">100K vectors × 1,536 dimensions · Qdrant 1.20 benchmark</p>
+  {{- range (slice (dict "label" "float32" "mb" 585 "note" "recall 94.8") (dict "label" "turbo16" "mb" 293 "note" "recall 95.0") (dict "label" "turbo8" "mb" 147 "note" "recall 95.4")) }}
+  {{- $w := printf "%.4f%%" (mul (div (float .mb) 585) 100) }}
+  <div class="in-action__row">
+    <div class="in-action__row-head"><span class="in-action__name">{{ .label }}</span><span class="in-action__value">{{ .mb }} MB · {{ .note }}</span></div>
+    <div class="in-action__track"><div class="in-action__bar" style="width: {{ $w }}" data-loop='[{"width":"100%"},{"width":"{{ $w }}","offset":0.25},{"width":"{{ $w }}","offset":0.85},{"width":"100%"}]' data-timing='{"duration":6000,"easing":"ease-in-out"}'></div></div>
+  </div>
+  {{- end }}
+  <p class="in-action__note">A quarter of the storage, with recall level with float32. At 4 bits, 8x smaller, recall was 93.0 vs 96.3 on dbpedia-openai-ada.</p>
+  <div class="in-action__links">
+    {{- partial "marketing-26/components/arrow-link.html" (dict "label" "Read the 1.20 Benchmark" "href" "/blog/qdrant-1.20-performance/" "size" "sm") }}
+    {{- partial "marketing-26/components/arrow-link.html" (dict "label" "See All TurboQuant Results" "href" "/articles/turboquant-quantization/" "size" "sm") }}
+  </div>
+{{- else if eq .figure "pipnn" }}
+  {{- /* Every bar fills like a build timer at one speed (84 s of build in 4.2 s), so PiPNN's stops in proportion to
+         its measured time. */}}
+  <p class="in-action__label">Index build time · about 1M vectors · Ryzen 5 9600X</p>
+  {{- range (slice (dict "label" "glove-100" "hnsw" 38.4 "pipnn" 6.9 "recall" "81.22% vs 80.51%") (dict "label" "sift-128" "hnsw" 26.5 "pipnn" 5.4 "recall" "99.07% vs 98.56%") (dict "label" "cohere-1M" "hnsw" 84.0 "pipnn" 16.2 "recall" "97.83% vs 97.32%")) }}
+  {{- $p := printf "%.4f%%" (mul (div .pipnn 84.0) 100) }}
+  {{- $h := printf "%.4f%%" (mul (div .hnsw 84.0) 100) }}
+  <div class="in-action__row">
+    <div class="in-action__row-head"><span class="in-action__name">{{ .label }}</span><span class="in-action__value">{{ .pipnn }} s vs {{ .hnsw }} s · recall@10 {{ .recall }}</span></div>
+    <div class="in-action__track"><div class="in-action__bar" style="width: {{ $p }}" data-loop='[{"width":"0%"},{"width":"{{ $p }}","offset":{{ div (mul .pipnn 50) 6000.0 }}},{"width":"{{ $p }}"}]' data-timing='{"duration":6000,"easing":"linear"}'></div></div>
+    <div class="in-action__bar in-action__bar--quiet" style="width: {{ $h }}" data-loop='[{"width":"0%"},{"width":"{{ $h }}","offset":{{ div (mul .hnsw 50) 6000.0 }}},{"width":"{{ $h }}"}]' data-timing='{"duration":6000,"easing":"linear"}'></div>
+  </div>
+  {{- end }}
+  <p class="in-action__note">PiPNN (top bar) against the default HNSW builder (bottom bar), same graph settings.</p>
+  <div class="in-action__links">
+    {{- partial "marketing-26/components/arrow-link.html" (dict "label" "Read the PiPNN Results" "href" "/blog/pipnn-faster-index-builds/" "size" "sm") }}
+    {{- partial "marketing-26/components/arrow-link.html" (dict "label" "See How PiPNN Works" "href" "/articles/faster-indexing-at-scale-with-pipnn/" "size" "sm") }}
+  </div>
+{{- else if eq .figure "gridstore" }}
+  {{- /* The lines draw left to right on a loop; the blocks free and refill (js: each tick the next write takes the
+         oldest free block and an update or delete frees another, so three stay free). Lines and blocks are illustrative. */}}
+  {{- range (slice
+      (dict "label" "A store that compacts · spikes at each compaction" "points" "0.0,54.6 8.68,53.61 17.36,52.62 26.03,51.64 34.71,50.65 43.39,49.66 52.07,48.67 60.75,47.68 69.42,46.69 78.1,54.11 86.78,53.12 95.46,52.13 104.14,51.14 112.81,50.15 121.49,10.66 130.17,9.68 138.85,8.69 147.53,54.6 156.2,53.61 164.88,52.62 173.56,51.64 182.24,50.65 190.92,49.66 199.59,48.67 208.27,47.68 216.95,46.69 225.63,54.11 234.31,53.12 242.98,52.13 251.66,51.14 260.34,50.15 269.02,10.66 277.69,9.68 286.37,8.69 295.05,54.6 303.73,53.61 312.41,52.62 321.08,51.64 329.76,50.65 338.44,49.66 347.12,48.67 355.8,47.68 364.47,46.69 373.15,54.11 381.83,53.12 390.51,52.13 399.19,51.14 407.86,50.15 416.54,49.16 425.22,9.68 433.9,8.69 442.58,16.1 451.25,53.61 459.93,52.62 468.61,51.64 477.29,50.65 485.97,49.66 494.64,48.67 503.32,47.68 512.0,46.69")
+      (dict "label" "Gridstore · no compaction pass" "points" "0.0,54.6 8.68,53.61 17.36,52.62 26.03,51.64 34.71,50.65 43.39,49.66 52.07,48.67 60.75,47.68 69.42,46.69 78.1,54.11 86.78,53.12 95.46,52.13 104.14,51.14 112.81,50.15 121.49,49.16 130.17,48.18 138.85,47.19 147.53,54.6 156.2,53.61 164.88,52.62 173.56,51.64 182.24,50.65 190.92,49.66 199.59,48.67 208.27,47.68 216.95,46.69 225.63,54.11 234.31,53.12 242.98,52.13 251.66,51.14 260.34,50.15 269.02,49.16 277.69,48.18 286.37,47.19 295.05,54.6 303.73,53.61 312.41,52.62 321.08,51.64 329.76,50.65 338.44,49.66 347.12,48.67 355.8,47.68 364.47,46.69 373.15,54.11 381.83,53.12 390.51,52.13 399.19,51.14 407.86,50.15 416.54,49.16 425.22,48.18 433.9,47.19 442.58,54.6 451.25,53.61 459.93,52.62 468.61,51.64 477.29,50.65 485.97,49.66 494.64,48.67 503.32,47.68 512.0,46.69")) }}
+  <div class="in-action__row">
+    <p class="in-action__label">{{ .label }}</p>
+    <svg viewBox="0 0 512 70" class="in-action__svg" aria-hidden="true">
+      <line x1="0" y1="69" x2="512" y2="69" stroke="var(--web-line)" />
+      <polyline points="{{ .points }}" pathLength="1" fill="none" stroke="var(--web-indigo)" stroke-width="2" stroke-linejoin="round" data-loop='[{"strokeDasharray":"1","strokeDashoffset":1},{"strokeDasharray":"1","strokeDashoffset":0,"offset":0.6},{"strokeDasharray":"1","strokeDashoffset":0}]' data-timing='{"duration":5000,"easing":"ease-out"}' />
+    </svg>
+  </div>
+  {{- end }}
+  <div class="in-action__row">
+    <p class="in-action__label">Fixed-size blocks · bitmask of used and free</p>
+    <div class="in-action__blocks" data-blocks>
+      {{- range $i, $b := (slice 1 1 0 1 1 1 0 1 1 1 1 0 1 1 1 1) }}
+      <div class="in-action__block"><div class="in-action__cell"{{ if not $b }} data-free{{ end }}></div><span class="in-action__bit">{{ $b }}</span></div>
+      {{- end }}
+    </div>
+  </div>
+  <p class="in-action__note">An update or delete frees a block (0), and the next write reuses it in place. Lines and blocks are illustrative.</p>
+{{- else if eq .figure "query-cut" }}
+  {{- /* The cut sweeps in from the end and each tail bar it passes drops out (indigo to the line color), holds, then
+         resets. Bar weights 0.08 + 0.92 e^(-i/5), illustrative; the two figures are measured. */}}
+  {{- $heights := slice 90.0 74.99 62.7 52.64 44.4 37.66 32.14 27.62 23.92 20.89 18.41 16.37 14.71 13.35 12.24 11.32 10.58 9.96 9.46 9.05 8.72 8.44 8.22 8.03 7.88 7.76 7.66 7.57 }}
+  {{- $drops := slice 0.4 0.4 0.4 0.4 0.4 0.4 0.4 0.4 0.4 0.3989 0.3779 0.3569 0.3359 0.3149 0.2939 0.2729 0.2519 0.2309 0.2099 0.1889 0.1679 0.1469 0.126 0.105 0.084 0.063 0.042 0.021 }}
+  {{- $bw := div 512.0 28 }}
+  <p class="in-action__label">Sparse query dimensions · keep the strongest</p>
+  <svg viewBox="0 0 512 104" class="in-action__svg" aria-hidden="true">
+    {{- range $i, $h := $heights }}
+    {{- $x := printf "%.2f" (add (mul $i $bw) 1) }}
+    {{- $y := printf "%.2f" (sub 90 $h) }}
+    {{- if lt $i 9 }}
+    <rect x="{{ $x }}" y="{{ $y }}" width="{{ printf "%.2f" (sub $bw 3) }}" height="{{ $h }}" rx="1" fill="var(--web-indigo)" />
+    {{- else }}
+    {{- $t := index $drops $i }}
+    <rect x="{{ $x }}" y="{{ $y }}" width="{{ printf "%.2f" (sub $bw 3) }}" height="{{ $h }}" rx="1" fill="var(--web-line)" data-loop='[{"fill":"var(--web-indigo)"},{"fill":"var(--web-indigo)","offset":{{ $t }}},{"fill":"var(--web-line)","offset":{{ add $t 0.04 }}},{"fill":"var(--web-line)","offset":0.9},{"fill":"var(--web-indigo)"}]' data-timing='{"duration":6000,"easing":"ease-in-out"}' />
+    {{- end }}
+    {{- end }}
+    <g data-loop='[{"transform":"translateX(348.43px)"},{"transform":"translateX(0px)","offset":0.4},{"transform":"translateX(0px)","offset":0.9},{"transform":"translateX(348.43px)"}]' data-timing='{"duration":6000,"easing":"ease-in-out"}'>
+      <line x1="163.57" y1="0" x2="163.57" y2="104" stroke="var(--web-indigo)" stroke-dasharray="4 4" />
+      <text x="170.57" y="102" class="in-action__cut">cut</text>
+    </g>
+  </svg>
+  <div class="in-action__stats">
+    <div class="in-action__stat"><span class="heading-card">95%+</span><span class="in-action__note">recall@10 kept</span></div>
+    <div class="in-action__stat"><span class="heading-card">1.4x to 2.6x</span><span class="in-action__note">faster slowest searches than exact search</span></div>
+  </div>
+  <p class="in-action__note">On 2 million embeddings from four sparse models. Bar weights are illustrative.</p>
+{{- else }}
+  {{- /* The same retrieved list, marked three ways: teal for relevant, indigo for judged not relevant. The marks land
+         one result at a time, top down, hold, then clear. */}}
+  {{- $off := "color-mix(in oklab, var(--web-line) 60%, transparent)" }}
+  {{- $teal := "var(--web-tone-teal-fg)" }}
+  {{- $t := printf "color-mix(in oklab, %s 100%%, transparent)" $teal }}
+  {{- $t40 := printf "color-mix(in oklab, %s 40%%, transparent)" $teal }}
+  {{- $t20 := printf "color-mix(in oklab, %s 20%%, transparent)" $teal }}
+  {{- $i35 := "color-mix(in oklab, var(--web-indigo) 35%, transparent)" }}
+  <p class="in-action__label">Retrieved results · three kinds of feedback</p>
+  <div class="in-action__columns">
+    {{- range (slice
+        (dict "name" "Pseudo-relevance" "by" "Top-K, assumed relevant" "icon" "list-ordered" "fills" (slice $t $t $t $off $off))
+        (dict "name" "Binary feedback" "by" "A user or a classifier" "icon" "user" "fills" (slice $off $i35 $off $t $off))
+        (dict "name" "Rescored feedback" "by" "A feedback model" "icon" "network" "fills" (slice $t40 $t $i35 $t20 $off))) }}
+    <div class="in-action__column">
+      <p class="in-action__column-name">{{ .name }}</p>
+      <div class="in-action__marks">
+        {{- range $i, $f := .fills }}
+        {{- if eq $f $off }}
+        <div class="in-action__mark" style="background: {{ $f | safeCSS }}"></div>
+        {{- else }}
+        <div class="in-action__mark" style="background: {{ $f | safeCSS }}" data-loop='[{"background":"{{ $off }}"},{"background":"{{ $off }}","offset":{{ add 0.08 (mul 0.1 $i) }}},{"background":"{{ $f }}","offset":{{ add 0.14 (mul 0.1 $i) }}},{"background":"{{ $f }}","offset":0.9},{"background":"{{ $off }}"}]' data-timing='{"duration":5000,"easing":"ease-out"}'></div>
+        {{- end }}
+        {{- end }}
+      </div>
+      <div class="in-action__by">{{ partial "marketing-26/icon.html" (dict "name" .icon "size" 16 "class" "in-action__by-icon") }}{{ .by }}</div>
+    </div>
+    {{- end }}
+  </div>
+  <p class="in-action__note">Teal marks relevant results, indigo marks results judged not relevant. Schematic, after the article by Evgeniya Sukhodolskaya.</p>
+{{- end }}
+</qd-research-in-action>
+{{- /* */ -}}

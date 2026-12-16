@@ -24,8 +24,7 @@
 {{- if not .title }}{{ errorf "marketing-26/not-found: title is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $titleId := printf "%s-title" (urlize .title) -}}
 
-<section class="not-found section web-seam" data-spacing="default" aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="not-found section" data-web-stars data-spacing="default" aria-labelledby="{{ $titleId }}">
   <div class="section__inner not-found__inner" data-width="narrow">
     <p class="not-found__code" aria-hidden="true">{{ .code | default "404" }}</p>
     <div class="not-found__message">

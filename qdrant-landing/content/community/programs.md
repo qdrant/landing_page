@@ -3,7 +3,6 @@ section: feature-grid
 weight: 20
 appearance: cards
 marker: icon
-tones: mixed
 header:
   title: Discover our Programs
 items:

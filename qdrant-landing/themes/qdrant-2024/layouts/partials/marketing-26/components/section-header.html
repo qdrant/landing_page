@@ -12,21 +12,31 @@
                          than one paragraph, a blank line between them
     action       map     optional { label, href }: a secondary button
     actions      slice   optional, instead of action: maps of { label, href, variant?, size?, attrs? } for buttons
-    actionsHTML  string  optional, instead of buttons: rendered HTML for the actions' place (a search field)
-    layout       string  optional: "stacked" (default), "split", or "action"
+    actionsHTML  string  optional: rendered HTML for the actions' place (a search field), or after the buttons (the
+                         feature tabs' stepper)
+    layout       string  optional: "stacked" (default), "split", or "action"; or "split-top" and "action-top", the
+                         text or the actions level with the title's top instead of its last line (the kit's
+                         proposals, PMM, 2026-12-10)
     align        string  optional: "left" (default) or "center" (stacked only)
     level        string  optional: "h2" (default) or "h1" (the page's heading, in the page heading size)
     id           string  optional, the title's id, for a section's aria-labelledby
+    superHeading bool    optional: a heading over content made of headed blocks (the feature rows), 128px above it,
+                         the sections' gap, instead of 48px, so the headings under it read as its children (web.css
+                         .web-super-heading; the kit, design lead, 2026-12-14)
+    size         string  optional: "lead" (default, the 18px lead) or "body" (16px; the page header's split layout)
 
   Example:
     {{ partial "marketing-26/components/section-header.html" (dict "title" "FAQs" "level" "h2" "id" "faq-title") }}
 */ -}}
 {{- if not .title }}{{ errorf "marketing-26/section-header: title is required" }}{{ end -}}
 {{- $layout := .layout | default "stacked" -}}
-{{- if not (in (slice "stacked" "split" "action") $layout) }}{{ errorf "marketing-26/section-header: layout %q is not stacked, split, or action" $layout }}{{ end -}}
+{{- if not (in (slice "stacked" "split" "action" "split-top" "action-top") $layout) }}{{ errorf "marketing-26/section-header: layout %q is not stacked, split, action, split-top, or action-top" $layout }}{{ end -}}
+{{- $top := hasSuffix $layout "-top" -}}
+{{- $layout = strings.TrimSuffix "-top" $layout -}}
 {{- $align := .align | default "left" -}}
 {{- $level := .level | default "h2" -}}
 {{- $titleClass := cond (eq $level "h1") "heading-page" "heading-section" -}}
+{{- $leadClass := cond (eq .size "body") "text-body" "text-lead" -}}
 {{- /* A heading with no text beside or under it (only a kicker or an action) takes more width (the kit, design lead,
        2026-12-05): its title wraps at its own measure, about 45 characters (--web-measure-title), and a split one
        becomes the action layout, the title on the left and the actions pinned right. */ -}}
@@ -54,10 +64,11 @@
   {{- $paras := split (replaceRE `\n{2,}` "\n\n" (strings.TrimSpace .)) "\n\n" }}
   {{- if gt (len $paras) 1 }}
     {{- $html := "" }}
-    {{- range $paras }}{{ $html = printf `%s<p class="text-lead section-header__description">%s</p>` $html (partial "marketing-26/lib/inline.html" .) }}{{ end }}
+    {{- range $paras }}{{ $html = printf `%s<p class="%s section-header__description">%s</p>` $html $leadClass (partial "marketing-26/lib/inline.html" .) }}{{ end }}
     {{- $description = printf `<div class="section-header__paragraphs">%s</div>` $html }}
   {{- else }}
-    {{- $description = printf `<p class="text-lead section-header__description">%s</p>` (partial "marketing-26/lib/inline.html" .) }}
+    {{- /* A "\n" inside the paragraph starts a new line (the kit, 2026-12-11). */}}
+    {{- $description = printf `<p class="%s section-header__description"%s>%s</p>` $leadClass (cond (strings.Contains (strings.TrimSpace .) "\n") " data-lines" "") (partial "marketing-26/lib/inline.html" .) }}
   {{- end }}
 {{- end -}}
 {{- $actions := "" -}}
@@ -66,12 +77,12 @@
   {{- range $buttons }}
     {{- $html = printf "%s%s" $html (partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" (.variant | default "primary") "size" (.size | default "default") "attrs" .attrs "decided" true)) }}
   {{- end }}
-  {{- $actions = printf `<div class="section-header__actions">%s</div>` $html -}}
+  {{- $actions = printf `<div class="section-header__actions">%s%s</div>` $html (.actionsHTML | default "") -}}
 {{- else if .actionsHTML }}
   {{- $actions = printf `<div class="section-header__actions">%s</div>` .actionsHTML -}}
 {{- end -}}
 
-<div class="section-header" data-layout="{{ $layout }}" data-align="{{ $align }}" data-level="{{ $level }}"{{ if $wide }} data-wide{{ end }}>
+<div class="section-header{{ if .superHeading }} web-super-heading{{ end }}" data-layout="{{ $layout }}" data-align="{{ $align }}" data-level="{{ $level }}"{{ if $wide }} data-wide{{ end }}{{ if $top }} data-top{{ end }}>
   {{- if eq $layout "split" }}
   <div class="section-header__lead">{{ $kicker | safeHTML }}{{ $title | safeHTML }}</div>
   <div class="section-header__aside">{{ $description | safeHTML }}{{ $actions | safeHTML }}</div>

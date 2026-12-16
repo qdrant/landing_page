@@ -18,8 +18,7 @@
 {{- if not (and .use .avoid) }}{{ errorf "marketing-26/with-without: use and avoid are required (page %s)" .page.File.Path }}{{ end -}}
 {{- $titleId := printf "%s-title" (urlize .header.title) -}}
 
-<section class="with-without section web-seam" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="with-without section" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
   <div class="section__inner with-without__inner">
     {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "align" "left" "layout" "stacked"
         "kicker" .header.kicker "title" .header.title "description" .header.description) }}

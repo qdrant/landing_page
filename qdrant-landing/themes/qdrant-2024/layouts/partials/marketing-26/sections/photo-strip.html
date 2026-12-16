@@ -13,8 +13,7 @@
   it began.
 */ -}}
 {{- if not .photos }}{{ errorf "marketing-26/photo-strip: photos is required (page %s)" .page.File.Path }}{{ end -}}
-<div class="photo-strip section web-seam" data-spacing="compact" aria-hidden="true"{{ with .id }} id="{{ . }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<div class="photo-strip section" data-spacing="compact" aria-hidden="true"{{ with .id }} id="{{ . }}"{{ end }}>
   <div class="section__inner">
     <div class="photo-strip__marquee web-marquee web-bleed">
       <ul class="photo-strip__track web-marquee-track">

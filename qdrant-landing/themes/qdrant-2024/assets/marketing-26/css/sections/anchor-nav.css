@@ -1,5 +1,6 @@
 /* The anchor nav (partials/marketing-26/sections/anchor-nav.html). Values from the kit's
-   web/sections/anchor-nav.tsx. Its background covers what scrolls under it, and it draws its own bottom line. */
+   web/sections/anchor-nav.tsx. Its bottom line marks its edge; sticky, its background covers what scrolls under it,
+   the page's at 85% with a blur, like the navbar's (sections have no background of their own since 2026-12-14). */
 .anchor-nav {
   z-index: 20;
   border-block-end: 1px solid var(--web-line);
@@ -9,6 +10,8 @@
   &[data-sticky] {
     position: sticky;
     inset-block-start: calc(var(--web-sticky-top, 0px) + var(--web-nav-offset, 0px));
+    background: color-mix(in oklab, var(--background) 85%, transparent);
+    backdrop-filter: blur(12px);
   }
 }
 .anchor-nav__nav {

@@ -15,3 +15,7 @@
 .page-header[data-layout="simple"] .section-header {
   max-inline-size: 48rem;
 }
+/* split: the heading block across the container, the title on the left and the text on the right from lg. */
+.page-header[data-layout="split"] .section-header {
+  inline-size: 100%;
+}

@@ -41,9 +41,8 @@
 {{- $placeholder := .searchPlaceholder | default "Search" -}}
 {{- $cardLevel := cond (isset . "header") "h4" "h3" -}}
 
-<section class="integrations-directory section web-seam" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }}
+<section class="integrations-directory section" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }}
   {{- if .header }} aria-labelledby="{{ $base }}-title"{{ else }}{{ with .label }} aria-label="{{ . }}"{{ end }}{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner integrations-directory__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "id" (printf "%s-title" $base)

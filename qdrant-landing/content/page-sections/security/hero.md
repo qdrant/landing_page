@@ -1,9 +1,9 @@
 ---
-# The hero (security.ts securityHero), centered over the Space pattern.
+# The hero (security.ts securityHero).
 section: hero
 weight: 10
 layout: centered
-pattern: [space]
+pattern: []
 title: Secure Every Deployment
 description: Security controls are available across all Qdrant Cloud deployment modes. Hybrid Cloud and Private Cloud add full data isolation for stricter residency and compliance requirements.
 primary: { label: Explore the Security Docs, href: "/documentation/security/" }

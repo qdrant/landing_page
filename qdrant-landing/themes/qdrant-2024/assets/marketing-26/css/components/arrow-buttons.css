@@ -1,0 +1,68 @@
+/* The website's previous and next buttons (partials/marketing-26/components/arrow-buttons.html; the kit's
+   ArrowButtons in web/lib/card-slider.tsx): square 40px plates the card gap apart, a step lighter on hover, faded and
+   inert at the row's end. */
+.arrow-buttons {
+  display: flex;
+  gap: var(--web-card-gap);
+
+  &[hidden] {
+    display: none;
+  }
+}
+.arrow-buttons__button {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--radius);
+  color: var(--foreground);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 150ms var(--default-transition-timing-function);
+
+  &:hover {
+    background: var(--web-card-hover);
+  }
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+  &:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}
+
+/* A row of cards that slides (the kit's SliderTrack): three in view from lg, two from sm, and on phones one with the
+   next peeking; no scrollbar, snapping to a card. Padded a little above and below, and pulled back as much, so the
+   cards' shadows aren't cut off. */
+.card-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-layout-heading-to-content-min);
+}
+.card-slider__track {
+  display: flex;
+  gap: var(--web-card-gap);
+  margin-block: calc(-1 * var(--qd-spacing-16));
+  padding-block: var(--qd-spacing-16);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > li {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+
+    @media (width >= 640px) {
+      flex-basis: calc((100% - var(--web-card-gap)) / 2);
+    }
+    @media (width >= 1024px) {
+      flex-basis: calc((100% - 2 * var(--web-card-gap)) / 3);
+    }
+  }
+}

@@ -35,7 +35,7 @@
     grid-row: span 2;
   }
 
-  > :not(.bento__pattern) {
+  > :not(.bento__pattern, .bento__top-pattern) {
     position: relative;
   }
 }
@@ -86,7 +86,7 @@
   border-radius: var(--radius-xl);
 
   @media (width >= 1024px) {
-    &:nth-child(2) {
+    [data-tiles="3"] > &:nth-child(2) {
       grid-column: span 2;
     }
   }
@@ -98,6 +98,104 @@
   justify-content: center;
   min-block-size: 11rem;
 }
+/* A rich tile (the kit's homes' Enterprise tiles): its visual on top, then its title, text, and an arrow link. */
+.bento__tile--rich {
+  gap: 1.25rem;
+  padding: var(--qd-spacing-24);
+}
+.bento__rich-visual {
+  display: flex;
+  align-items: center;
+  min-block-size: 6rem;
+}
+.bento__rich-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.375rem;
+
+  & > .bento__link {
+    margin-block-start: auto;
+    padding-block-start: var(--qd-spacing-12);
+  }
+}
+.bento__rich-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+}
+.bento__rich-items {
+  display: grid;
+  gap: var(--qd-spacing-8) var(--qd-spacing-16);
+
+  & > li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--qd-spacing-8);
+  }
+}
+/* A bare check, the small text's size, in indigo like every icon (the compact checklist and the rich tiles' items). */
+.bento__check-bare {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-block-start: 3.5px;
+  color: var(--web-indigo);
+
+  .bento__rich-items & {
+    margin-block-start: 2px;
+    color: var(--web-indigo-text);
+  }
+}
+
+/* The list tile with its visual first: the visual at the top, the title and checklist pushed to the bottom; a pattern
+   over its top 60%, full down to --hold and faded out below (the kit's list.visualFirst and list.pattern). */
+.bento__list[data-visual-first] .bento__list-title {
+  margin-block-start: auto;
+}
+.bento__top-pattern {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 60%;
+  overflow: hidden;
+  border-start-start-radius: var(--radius-xl);
+  border-start-end-radius: var(--radius-xl);
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black var(--hold), transparent);
+}
+
+/* compact (the kit's homes): tighter tiles. The list tile 24px in and 16px between its parts; its items 4px apart in
+   the small muted text with a bare check; the links 14px, as one more line under the text; each rich tile 20px in,
+   12px between its parts, its visual in the same 128px slot so the titles line up across a row. */
+.bento[data-compact] {
+  & .bento__list {
+    gap: var(--qd-spacing-16);
+    padding: var(--qd-spacing-24);
+  }
+  & .bento__checks {
+    gap: var(--qd-spacing-4);
+
+    & > li {
+      gap: 0.625rem;
+    }
+  }
+  & .bento__list > .bento__link {
+    margin-block-start: calc(-1 * var(--qd-spacing-8));
+  }
+  & .bento__tile--rich {
+    gap: var(--qd-spacing-12);
+    padding: 1.25rem;
+  }
+  & .bento__rich-visual {
+    flex-shrink: 0;
+    block-size: 8rem;
+    min-block-size: 0;
+  }
+  & .bento__rich-body > .bento__link {
+    margin-block-start: 2px;
+    padding-block-start: 0;
+  }
+}
+
 .bento__caption {
   padding: 0 var(--qd-spacing-8) var(--qd-spacing-4);
   color: var(--foreground);
@@ -225,10 +323,3 @@
   color: var(--tone-fg);
 }
 
-/* The heading's button sits level with the top of the heading instead of its last line (the kit's 1.6, a proposal,
-   PMM 2026-12-04). */
-@media (width >= 768px) {
-  .bento .section-header[data-layout="action"] {
-    align-items: flex-start;
-  }
-}

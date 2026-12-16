@@ -37,10 +37,9 @@
 {{- $controlTitle := partial "marketing-26/lib/architecture-diagram-plane.html" (dict "plane" .control) -}}
 {{- $dataTitle := partial "marketing-26/lib/architecture-diagram-plane.html" (dict "plane" .data "note" .dataNote "icons" $icons) -}}
 
-<section class="architecture-diagram section web-seam" data-spacing="default" data-layout="{{ $layout }}"
+<section class="architecture-diagram section" data-spacing="default" data-layout="{{ $layout }}"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner architecture-diagram__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict
@@ -113,7 +112,7 @@
         </div>
       </div>
 
-      <figcaption class="architecture-diagram__legend web-rule web-bleed">
+      <figcaption class="architecture-diagram__legend">
         {{- range .legend }}
         <p class="text-small architecture-diagram__legend-item">{{ partial "marketing-26/lib/architecture-diagram-note.html" (dict "note" .note "icons" $icons) }}<span>{{ .text }}</span></p>
         {{- end }}

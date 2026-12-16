@@ -4,15 +4,46 @@
 
   Params:
     page    Page    required
-    header  map     required { kicker?, title, description?, action? { label, href } }
-    items   slice   required, maps of { title, text?, link? { label, href }, visual? { name, ... },
-                    visualFrame? "plate" | "none" }
+    header  map     required { kicker?, title, description?, action? { label, href }, layout? }; `layout` sets the
+                    header's own layout (a section-header layout, like "stacked"), in place of split with an action
+    items   slice   required, maps of { title, text?, link? { label, href }, links? [{ label, href }], visual?
+                    { name, ... }, visualFrame? "plate" | "none", tag?, icon?, detail? }: `tag` is the item's short
+                    name on its tab (top with media, stack), `icon` a Lucide name before it (vertical, stack),
+                    `detail` a line under the active row (stack)
     layout  string  optional:
                       "vertical" (default) the list on the start side, the media beside it; the active item shows
                                  its text, its link, and an indigo node on the list's rail;
                       "top"      the titles as a row of tabs on a tray (the website's one tab pill), the active
-                                 one's text under them, the media under that.
+                                 one's text under them, the media under that. With `stage` or `visual`, the tags as
+                                 tabs on the start side, then the active item's title, text, and links beside the
+                                 media: the stage, or the item's own visual, or the section's `visual`;
+                      "stack"    the items as a stack of rows on the start side, the stack itself the tabs (its icon
+                                 and tag, a hairline over each row, the active row's detail line under it), and the
+                                 active item's title, text, and links beside it (the kit's proposal, PMM 2026-12-10,
+                                 the engine's layers; design lead, 2026-12-15). Items need no visual.
                     The kit dropped its "window" layout (2026-11-30).
+    axis    string  optional, stack only: a dashed line with an arrowhead up the stack's side, from the last row to
+                    the first, with this label in mono capitals along it ("More Abstraction")
+    next    bool    optional, vertical and top: a "N / M" counter and the website's arrow buttons in the heading, after
+                    its action, stepping to the previous and next tab, looping (the kit, design lead, 2026-12-14)
+    autoplay       int   optional, milliseconds a tab: the tabs advance on their own with a progress line on the
+                         active one, pause under the pointer, and stop for good once the reader picks one; still for
+                         reduced motion
+    autoplayDelay  int   optional, vertical: milliseconds with no tab lit before the autoplay starts (a stage's rest
+                         frame)
+    countdown      bool  optional: the progress line starts full and shrinks
+    stage   map     optional, vertical and top: one visual ({ name, ... }) for every tab, which stays mounted and
+                    follows the active tab (a stage diagram with follow: true, visuals/diagram.html), in place of the
+                    items' own visuals; items then need no visual
+    visual  map     optional, top: the media for an item without a visual of its own, and the trigger for the top
+                    layout's media beside the text
+    facts   slice   optional, vertical layout only: maps of { title, text }, a setup's facts in a row of cards under the
+                    tabs and the media (two to a row, four from lg), the title in mono capitals; on phones the media
+                    then comes before the tabs (the kit's proposal for the benchmarks page's featured benchmark,
+                    PMM 2026-12-08, under the tabs since 2026-12-15)
+    spacing string  optional: "default" or "compact" (the section padding's minimum, and the heading's smaller gap
+                    to the tabs from lg too, for a section that opens a dense page; the kit's, PMM 2026-12-08)
+    id      string  optional, the section's id
 
   Behavior (js/tabs.js): the ARIA tabs pattern, with arrow keys, Home, and End. Every panel is rendered on the
   server; without JS, all items show their text and media, one after the other. Each item needs a visual: the kit's
@@ -22,7 +53,25 @@
 {{- if not .items }}{{ errorf "marketing-26/feature-tabs: items is required (page %s)" .page.File.Path }}{{ end -}}
 {{- $page := .page -}}
 {{- $layout := .layout | default "vertical" -}}
-{{- if not (in (slice "vertical" "top") $layout) }}{{ errorf "marketing-26/feature-tabs: layout %q is not vertical or top" $layout }}{{ end -}}
+{{- if not (in (slice "vertical" "top" "stack") $layout) }}{{ errorf "marketing-26/feature-tabs: layout %q is not vertical, top, or stack" $layout }}{{ end -}}
+{{- if and .axis (ne $layout "stack") }}{{ errorf "marketing-26/feature-tabs: axis needs the stack layout (page %s)" .page.File.Path }}{{ end -}}
+{{- /* top with media beside the text (the kit's tabs on top with a visual or a stage). */ -}}
+{{- $side := and (eq $layout "top") (or .stage .visual) -}}
+{{- $stage := "" -}}
+{{- with .stage }}
+  {{- if eq $layout "stack" }}{{ errorf "marketing-26/feature-tabs: stage is for the vertical and top layouts (page %s)" $.page.File.Path }}{{ end }}
+  {{- $stage = printf `<div class="feature-tabs__media media-frame web-tray" data-stage><div class="media-frame__plate web-plate">%s</div></div>` (partial "marketing-26/lib/visual.html" (dict "page" $.page "visual" .)) }}
+{{- end -}}
+{{- $sectionVisual := "" -}}
+{{- with .visual }}{{ $sectionVisual = partial "marketing-26/lib/visual.html" (dict "page" $.page "visual" .) }}{{ end -}}
+{{- $stepper := "" -}}
+{{- if .next }}
+  {{- if eq $layout "stack" }}{{ errorf "marketing-26/feature-tabs: next is for the vertical and top layouts (page %s)" .page.File.Path }}{{ end }}
+  {{- $stepper = printf `<div class="feature-tabs__stepper" data-tabs-stepper hidden><span class="feature-tabs__counter" data-tabs-counter>1 / %d</span>%s</div>` (len .items) (partial "marketing-26/components/arrow-buttons.html" (dict "label" "tab")) }}
+{{- end -}}
+{{- $spacing := .spacing | default "default" -}}
+{{- if not (in (slice "default" "compact") $spacing) }}{{ errorf "marketing-26/feature-tabs: spacing %q is not default or compact" $spacing }}{{ end -}}
+{{- if and .facts (ne $layout "vertical") }}{{ errorf "marketing-26/feature-tabs: facts need the vertical layout (page %s)" .page.File.Path }}{{ end -}}
 {{- $titleId := printf "%s-title" (urlize .header.title) -}}
 {{- $base := printf "tabs-%s" (urlize .header.title) -}}
 {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "tabs") -}}
@@ -32,9 +81,12 @@
 {{- $panels := slice -}}
 {{- range $i, $item := .items }}
   {{- $visual := partial "marketing-26/lib/visual.html" (dict "page" $page "visual" $item.visual) }}
-  {{- if not $visual }}{{ errorf "marketing-26/feature-tabs: item %q has no visual (page %s)" $item.title $page.File.Path }}{{ end }}
+  {{- if and (not $visual) $sectionVisual }}{{ $visual = $sectionVisual }}{{ end }}
+  {{- $needsVisual := not (or (eq $layout "stack") $stage) }}
+  {{- if and (not $visual) $needsVisual }}{{ errorf "marketing-26/feature-tabs: item %q has no visual (page %s)" $item.title $page.File.Path }}{{ end }}
   {{- $media := "" }}
-  {{- if eq $item.visualFrame "none" }}
+  {{- if not $needsVisual }}
+  {{- else if eq $item.visualFrame "none" }}
     {{- $media = printf `<div class="feature-tabs__media" data-frame="none">%s</div>` $visual }}
   {{- else }}
     {{- $media = printf `<div class="feature-tabs__media media-frame web-tray"><div class="media-frame__plate web-plate">%s</div></div>` $visual }}
@@ -42,18 +94,82 @@
   {{- $panels = $panels | append $media }}
 {{- end -}}
 
-<section class="feature-tabs section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="feature-tabs section" data-spacing="{{ $spacing }}" data-layout="{{ $layout }}"{{ if $side }} data-media="side"{{ end }}{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
   <div class="section__inner feature-tabs__inner">
     {{- with .header }}
-      {{- $headerLayout := cond (and (eq $layout "vertical") (isset . "action")) "split" "stacked" }}
+      {{- $default := "stacked" }}
+      {{- if and (in (slice "vertical" "stack") $layout) (isset . "action") }}{{ $default = "split" }}
+      {{- else if and $stepper (not (isset . "action")) }}{{ $default = "action" }}{{ end }}
+      {{- $headerLayout := .layout | default $default }}
       {{- partial "marketing-26/components/section-header.html" (dict "layout" $headerLayout "id" $titleId
-          "align" (cond (eq $layout "top") "center" "left")
-          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+          "align" (cond (and (eq $layout "top") (not $side)) "center" "left")
+          "kicker" .kicker "title" .title "description" .description "action" .action "actionsHTML" $stepper) }}
     {{- end }}
 
-    <qd-tabs class="feature-tabs__body">
-      {{- if eq $layout "top" }}
+    <qd-tabs class="feature-tabs__body"{{ with .autoplay }} data-autoplay="{{ . }}"{{ end }}{{ with .autoplayDelay }} data-autoplay-delay="{{ . }}"{{ end }}{{ if .countdown }} data-countdown{{ end }}>
+      {{- if eq $layout "stack" }}
+      <div class="feature-tabs__stack">
+        <div class="feature-tabs__rows-wrap">
+          {{- with .axis }}
+          <div class="feature-tabs__axis web-axis">
+            {{- partial "marketing-26/icon.html" (dict "name" "arrow-up" "size" 16 "class" "feature-tabs__axis-arrow") }}
+            <span class="web-axis-dash feature-tabs__axis-dash" aria-hidden="true"></span>
+            <span class="feature-tabs__axis-label">{{ . }}</span>
+            <span class="web-axis-dash feature-tabs__axis-dash" aria-hidden="true"></span>
+          </div>
+          {{- end }}
+          <div class="feature-tabs__rows" role="tablist" aria-orientation="vertical" aria-labelledby="{{ $titleId }}">
+            {{- range $i, $item := .items }}
+            {{- $name := $item.tag | default $item.title }}
+            <button class="feature-tabs__row" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }} data-tab-name="{{ $name }}">
+              <span class="feature-tabs__hairline" data-tabs-progress="line" aria-hidden="true"></span>
+              <span class="feature-tabs__row-tag">{{ with $item.icon }}{{ partial "marketing-26/icon.html" (dict "name" . "size" 16 "class" "feature-tabs__row-icon") }}{{ end }}{{ $name }}</span>
+              {{- with $item.detail }}<span class="feature-tabs__row-detail"{{ if $item.icon }} data-indent{{ end }}>{{ . }}</span>{{ end }}
+            </button>
+            {{- end }}
+          </div>
+        </div>
+        <div class="feature-tabs__panels">
+          {{- range $i, $item := .items }}
+          <div class="feature-tabs__panel feature-tabs__panel-body" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}">
+            <h3 class="heading-card feature-tabs__panel-title">{{ $item.title }}</h3>
+            {{- with $item.text }}<p class="text-body">{{ . }}</p>{{ end }}
+            {{- with $item.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
+            {{- range $item.links }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
+          </div>
+          {{- end }}
+        </div>
+      </div>
+
+      {{- else if $side }}
+      {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "tab-row") }}
+      <ul class="feature-tabs__list tab-list web-tray" role="tablist" aria-labelledby="{{ $titleId }}">
+        {{- range $i, $item := .items }}
+        {{- $name := $item.tag | default $item.title }}
+        <li>
+          <button class="feature-tabs__tab tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }} data-tab-name="{{ $name }}">{{ $name }}</button>
+        </li>
+        {{- end }}
+      </ul>
+      {{- /* With a stage, the panels hold the text and the stage stays beside them; otherwise each panel holds its
+             text and its media. */}}
+      {{- if $stage }}<div class="feature-tabs__split">{{ end }}
+      <div class="feature-tabs__panels">
+        {{- range $i, $item := .items }}
+        <div class="feature-tabs__panel{{ if not $stage }} feature-tabs__split{{ end }}" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}">
+          <div class="feature-tabs__panel-body">
+            <h3 class="heading-card">{{ $item.title }}</h3>
+            {{- with $item.text }}<p class="text-body">{{ . }}</p>{{ end }}
+            {{- with $item.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
+            {{- range $item.links }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
+          </div>
+          {{- if not $stage }}{{ index $panels $i | safeHTML }}{{ end }}
+        </div>
+        {{- end }}
+      </div>
+      {{- if $stage }}{{ $stage | safeHTML }}</div>{{ end }}
+
+      {{- else if eq $layout "top" }}
       {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "tab-row") }}
       <ul class="feature-tabs__list tab-list web-tray" role="tablist" aria-labelledby="{{ $titleId }}">
         {{- range $i, $item := .items }}
@@ -78,19 +194,26 @@
       </div>
 
       {{- else }}
-      <div class="feature-tabs__vertical">
+      <div class="feature-tabs__vertical"{{ if .facts }} data-facts{{ end }}{{ if $stage }} data-stage{{ end }}>
         <ul class="feature-tabs__list" role="tablist" aria-orientation="vertical" aria-labelledby="{{ $titleId }}">
           {{- range $i, $item := .items }}
           <li class="feature-tabs__item">
             <svg class="node web-hex web-hex-clear feature-tabs__node" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg>
-            <button class="feature-tabs__tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>
-              <span class="heading-card feature-tabs__tab-title">{{ $item.title }}</span>
+            <button class="feature-tabs__tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-{{ if $stage }}stage{{ else }}panel-{{ $i }}{{ end }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>
+              <span class="heading-card feature-tabs__tab-title">{{ with $item.icon }}{{ partial "marketing-26/icon.html" (dict "name" . "size" 16 "class" "feature-tabs__tab-icon") }}{{ end }}{{ $item.title }}</span>
               {{- with $item.text }}<span class="text-small feature-tabs__tab-text">{{ . }}</span>{{ end }}
             </button>
             {{- with $item.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "class" "feature-tabs__link") }}{{ end }}
+            {{- range $item.links }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "class" "feature-tabs__link") }}{{ end }}
           </li>
           {{- end }}
         </ul>
+        {{- if $stage }}
+        {{- /* The stage, once for every tab: the tabs control it, one panel. */}}
+        <div class="feature-tabs__panels" role="tabpanel" id="{{ $base }}-stage" aria-label="{{ .header.title }}">
+          {{ $stage | safeHTML }}
+        </div>
+        {{- else }}
         <div class="feature-tabs__panels">
           {{- range $i, $item := .items }}
           <div class="feature-tabs__panel" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}">
@@ -99,8 +222,19 @@
           </div>
           {{- end }}
         </div>
+        {{- end }}
       </div>
       {{- end }}
     </qd-tabs>
+    {{- with .facts }}
+    <dl class="feature-tabs__facts web-grid">
+      {{- range . }}
+      <div class="feature-tabs__fact">
+        <dt class="text-xsmall feature-tabs__fact-title">{{ .title }}</dt>
+        <dd class="text-small feature-tabs__fact-text">{{ .text }}</dd>
+      </div>
+      {{- end }}
+    </dl>
+    {{- end }}
   </div>
 </section>

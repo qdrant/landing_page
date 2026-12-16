@@ -11,7 +11,7 @@
                     release { label, href }, registry? { label, href } }, in the docs' order. The install line is
                     copied exactly as the docs give it (components/copy-snippet.html); a library without one shows
                     its registry link instead
-    layout  string  optional: "grid" (default, every library in a hairline cell grid reaching the rails) or "tabs"
+    layout  string  optional: "grid" (default, every library on a card, web.css .web-grid) or "tabs"
                     (one tab per language over its install line, on a plate)
 
   Tabs are the ARIA tabs pattern (<qd-tabs>, js/tabs.js); without JS every library shows under its own heading.
@@ -34,8 +34,7 @@
   {{- if not (and .repo .release) }}{{ errorf "marketing-26/sdk-grid: %s needs repo and release (page %s)" .name $page.RelPermalink }}{{ end }}
 {{- end -}}
 
-<section class="sdk-grid section web-seam" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="sdk-grid section" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
   <div class="section__inner sdk-grid__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId

@@ -1,4 +1,5 @@
-{{- /* Prose blocks (lib/prose.html) as Markdown: h2 as ##, h3 as ###, paragraphs, lists, a note as a quote. */ -}}
+{{- /* Prose blocks (lib/prose.html) as Markdown: h2 as ##, h3 as ###, paragraphs, lists, a note as a quote, a table as
+       a table under its caption, a figure as its description and caption (the numbers are in the text's tables). */ -}}
 {{ range . }}
 {{- if eq .type "h2" }}
 ## {{ .text }}
@@ -16,6 +17,17 @@
 {{- range .items }}
 > - {{ . }}
 {{- end }}
+{{ else if eq .type "table" }}
+{{ with .caption }}{{ . }}
+
+{{ end -}}
+| {{ delimit .head " | " }} |
+|{{ range .head }} --- |{{ end }}
+{{- range .rows }}
+| {{ delimit . " | " }} |
+{{- end }}
+{{ else if eq .type "figure" }}
+{{ $fig := . }}{{ with .alt }}{{ . }}{{ end }}{{ with .caption }}{{ if $fig.alt }} {{ end }}{{ . }}{{ end }}
 {{ else if eq .type "quote" }}
 > {{ replace .text "\n" " " }}{{ with .cite }}
 >

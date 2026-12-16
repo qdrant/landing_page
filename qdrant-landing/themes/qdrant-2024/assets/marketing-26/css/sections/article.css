@@ -86,7 +86,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--qd-spacing-8) var(--qd-spacing-24);
-  padding-block-start: var(--qd-spacing-24);
 
   &.article__share--aside {
     flex-direction: column;
@@ -342,8 +341,9 @@
   }
 }
 
-/* Tables: small text on hairlines. Wrapped by sections/article.html so a wide one scrolls on its own. */
-.prose table {
+/* Tables: small text on hairlines. Wrapped by sections/article.html so a wide one scrolls on its own. A table block
+   (lib/prose.html, on its plate) has its own rules (components/prose.css). */
+.prose table:not(.prose__table-plate > table) {
   inline-size: 100%;
   border-collapse: collapse;
   font-size: var(--qd-font-size-14);
@@ -531,4 +531,14 @@
   & a {
     color: var(--web-link);
   }
+}
+
+/* paper (the kit's proposal for a benchmark report, PMM 2026-12-08): denser than a post, 16px text, the title at the
+   section heading's size, and a way back above it. The kit lets the text reach 760px, but its grid's column stays
+   600px, so the text does too. */
+.article[data-density="paper"] .article__main {
+  max-inline-size: 760px;
+}
+.article__back {
+  align-self: flex-start;
 }

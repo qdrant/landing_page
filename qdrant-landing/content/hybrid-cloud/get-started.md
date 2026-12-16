@@ -1,7 +1,7 @@
 ---
 section: cta
 weight: 60
-layout: centered
+layout: closing
 title: Run Managed Qdrant Clusters in the Kubernetes You Already Operate
 description: Connect the Kubernetes cluster you already run and let Qdrant manage your vector search clusters there.
 primary:

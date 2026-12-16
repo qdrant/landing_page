@@ -40,11 +40,10 @@
 {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "product-filter") -}}
 {{- partial "marketing-26/require-js.html" (dict "page" $page "name" "tab-row") -}}
 
-<section class="roadmap section web-seam" data-spacing="default"
+<section class="roadmap section" data-spacing="default"
   aria-label="Roadmap"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <qd-product-filter class="section__inner roadmap__inner">
     {{- partial "marketing-26/lib/filter-tabs.html" (dict "label" "Filter by product" "name" "product" "options" $options "value" $product) }}
     {{- with .emptyText }}<p class="text-body" data-empty hidden>{{ . }}</p>{{ end }}

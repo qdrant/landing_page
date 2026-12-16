@@ -5,7 +5,20 @@
   Params:
     quote  map     required { name?, role?, handle?, company? }
     size   string  optional: "default" (32px) or "lg" (40px)
+    bare   bool    optional: no avatar and no company (the card shows its logo): the name, the role, and the quote's
+                   link (the kit's lead layout)
 */ -}}
+{{- if .bare }}
+{{- with .quote.name }}
+<span class="quote-author" data-bare>
+  <span class="quote-author__text">
+    <span class="quote-author__name">{{ . }}</span>
+    {{- with $.quote.role }}<span class="quote-author__detail">{{ . }}</span>{{ end }}
+    {{- with $.quote.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "class" "quote-author__link") }}{{ end }}
+  </span>
+</span>
+{{- end }}
+{{- else }}
 {{- with .quote.name }}
   {{- $initials := "" }}
   {{- range first 2 (split . " ") }}{{ $initials = printf "%s%s" $initials (upper (substr . 0 1)) }}{{ end }}
@@ -17,4 +30,5 @@
     {{- with $detail }}<span class="quote-author__detail">{{ . }}</span>{{ end }}
   </span>
 </span>
+{{- end -}}
 {{- end -}}

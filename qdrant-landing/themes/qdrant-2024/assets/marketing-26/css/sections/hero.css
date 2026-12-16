@@ -11,6 +11,18 @@
     }
   }
 }
+/* close: from lg, 40px above the content and 72px under it (the kit's home hero, design lead, 2026-12-11). */
+.hero[data-close] {
+  @media (width >= 1024px) {
+    padding-block: var(--qd-spacing-40) var(--qd-spacing-72);
+  }
+}
+.hero__trust-link:hover {
+  text-decoration: underline;
+}
+qd-live-count {
+  font-variant-numeric: tabular-nums;
+}
 /* From lg, 120px above (the section maximum) and 80px below (the minimum), for more room around the hero (the kit's
    Home hero, className "lg:py-0 lg:pt-30 lg:pb-20", 2026-12-01). */
 .hero[data-spacious] {

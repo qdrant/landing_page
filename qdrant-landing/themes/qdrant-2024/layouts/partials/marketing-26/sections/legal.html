@@ -68,10 +68,9 @@
 {{- if not $html }}{{ errorf "marketing-26/legal: no text: give blocks or page content (page %s)" $page.File.Path }}{{ end -}}
 {{- if $entries }}{{ partial "marketing-26/require-js.html" (dict "page" $page "name" "contents") }}{{ end -}}
 
-<section class="legal section web-seam" data-spacing="compact" aria-labelledby="{{ $titleId }}"
+<section class="legal section" data-spacing="compact" aria-labelledby="{{ $titleId }}"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }}>
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner">
     <div class="legal__body">
       <header class="legal__header">

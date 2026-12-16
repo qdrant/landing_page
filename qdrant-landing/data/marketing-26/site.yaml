@@ -10,35 +10,15 @@ navbar:
     - label: Products
       groups:
         - title: Deploy
-          # The menu's special section: items on icon tiles, with descriptions.
-          feature: true
+          # Two columns: the cloud offers (Managed, Hybrid, Private), then the open-source engine, Edge and Serverless;
+          # plain links like every group (the kit, design lead, 2026-12-15).
           items:
-            - label: Qdrant Vector Search Engine
-              href: /qdrant-vector-database/
-              icon: database
-              description: Efficient, Scalable, Fast.
-            - label: Qdrant Managed Cloud
-              href: /cloud/
-              icon: cloud
-              description: Fully managed with high availability and auto-sharding on AWS, GCP, or Azure.
-            - label: Qdrant Hybrid Cloud
-              href: /hybrid-cloud/
-              icon: layers
-              description: Bring your own Kubernetes with decoupled control and data planes.
-            - label: Qdrant Private Cloud
-              href: /private-cloud/
-              icon: shield-check
-              description: Maximum control with air-gapped, compliant deployments.
-            - label: Qdrant Edge
-              href: /edge/
-              tag: Beta
-              icon: cpu
-              description: Lightweight, low-latency vector search close to where data is generated.
-            - label: Qdrant Serverless
-              href: /serverless/
-              tag: Waitlist
-              icon: zap
-              description: Serverless vector search removes the cluster from the equation.
+            - { label: Qdrant Managed Cloud, href: /cloud/, icon: cloud }
+            - { label: Qdrant Hybrid Cloud, href: /hybrid-cloud/, icon: layers }
+            - { label: Qdrant Private Cloud, href: /private-cloud/, icon: shield-check }
+            - { label: Qdrant Vector Search Engine, href: /qdrant-vector-database/, icon: database }
+            - { label: Qdrant Edge, href: /edge/, tag: Beta, icon: cpu }
+            - { label: Qdrant Serverless, href: /serverless/, tag: Waitlist, icon: zap }
     - label: Solutions
       # Hidden for now (design lead, 2026-11-23). Kept so the copy stays in one place.
       hidden: true
@@ -58,8 +38,6 @@ navbar:
             - { label: HR Tech, href: /hr-tech/, icon: users }
             - { label: Healthcare Tech, href: /healthcare/, icon: heart-pulse }
     - label: Developers
-      # Shown as a tile at the top of its group's column (design lead, 2026-11-25).
-      highlight: { label: Documentation, href: /documentation/ }
       groups:
         - title: Build
           items:
@@ -99,7 +77,8 @@ navbar:
   start: { label: Start Free, href: "https://cloud.qdrant.io/signup" }
 
 footer:
-  tagline: High-Performance Vector Search
+  # The status page's link beside the copyright, with Qdrant's live status (lib/status-link.html).
+  status: { href: "https://status.qdrant.io/" }
   columns:
     - title: Product
       links:
@@ -129,18 +108,19 @@ footer:
         - { label: Partners, href: /partners/ }
         - { label: Services, href: /services/ }
         - { label: Careers, href: "https://qdrant.to/jobs" }
-  # The social marks in the kit's web/assets/social. The kit only confirms GitHub's link; the others come
-  # from this site's config.toml params (not in the kit).
+  # The social marks, drawn as outline icons (lib/social-icon.html, the kit's web/lib/social-icons.tsx); the links are
+  # the kit's (qdrant.tech's).
   social:
-    - { name: GitHub, file: github, href: "https://github.com/qdrant/qdrant", width: 20px, height: 19.5px }
-    - { name: LinkedIn, file: linkedin, href: "https://qdrant.to/linkedin", width: 18.75px, height: 18.75px }
-    - { name: X, file: x, href: "https://qdrant.to/twitter", width: 19.3px, height: 17.5px }
-    - { name: Discord, file: discord, href: "https://qdrant.to/discord", width: 20px, height: 20px }
-    - { name: YouTube, file: youtube, href: "https://www.youtube.com/channel/UC6ftm8PwH1RU_LM1jwG0LQA", width: 20px, height: 14.2px }
+    - { name: GitHub, file: github, href: "https://github.com/qdrant/qdrant" }
+    - { name: LinkedIn, file: linkedin, href: "https://qdrant.to/linkedin" }
+    - { name: X, file: x, href: "https://qdrant.to/twitter" }
+    - { name: Discord, file: discord, href: "https://qdrant.to/discord" }
+    - { name: YouTube, file: youtube, href: "https://www.youtube.com/channel/UC6ftm8PwH1RU_LM1jwG0LQA" }
   badges:
     - { name: SOC 2, file: soc-2 }
     - { name: GDPR, file: gdpr }
     - { name: HIPAA, file: hipaa }
+    - { name: "heyData Seal of Quality, Data Protection", file: heydata-seal }
   newsletter:
     title: Sign up for Qdrant updates
     # Not in the kit: the HubSpot form behind it, the one the current footer uses.

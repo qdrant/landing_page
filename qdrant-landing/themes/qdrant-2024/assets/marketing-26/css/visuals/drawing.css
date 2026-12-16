@@ -12,15 +12,9 @@
     inline-size: 100%;
     block-size: 100%;
   }
-  /* Its grid: 1px squares in the line color, 14px apart, at half opacity (the Plated style's field, 2026-12-01;
-     round dots before). */
+  /* No grid behind the drawing (the kit, design lead, 2026-12-14: no dot grid anywhere). */
   & > div > span {
-    position: absolute;
-    inset: 0;
-    background-image: conic-gradient(at 1px 1px, transparent 75%, var(--web-scene-line) 0);
-    background-position: center;
-    background-size: 14px 14px;
-    opacity: 0.5;
+    display: none;
   }
   & svg {
     position: relative;

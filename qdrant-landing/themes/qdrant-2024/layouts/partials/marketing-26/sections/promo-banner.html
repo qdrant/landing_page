@@ -13,13 +13,11 @@
                        production only: the kit's rule is never to ship it, so a production build fails instead
     media      string  optional (split): "right" (default) or "left", the media's side from lg
     mediaLabel string  optional (split), the placeholder's label; the kicker by default
-    tone       string  optional, the kicker icon's family: purple (default), indigo, teal, blue, green,
-                       orange, or pink
     surface    string  optional: "default" or "raised"
     id         string  optional, the section's id
 
   Example:
-    {{ partial "marketing-26/sections/promo-banner.html" (dict "page" .Page "layout" "slim" "promo" .promo "tone" "blue") }}
+    {{ partial "marketing-26/sections/promo-banner.html" (dict "page" .Page "layout" "slim" "promo" .promo) }}
 
   Slim (the kit's 1.2, design lead, 2026-12-04): only the kicker's icon, on a 40px tile, the title with its line under
   it in small text at every width, and the primary button; the kicker's label is left out. Split: the media column
@@ -39,10 +37,9 @@
 {{- $kicker := "" -}}
 {{- with $promo.icon }}{{ $kicker = partial "marketing-26/components/icon-tile.html" (dict "icon" . "tone" $tone "size" "sm") }}{{ end -}}
 
-<section class="promo-banner section web-seam" data-spacing="compact" data-layout="{{ $layout }}"
+<section class="promo-banner section" data-spacing="compact" data-layout="{{ $layout }}"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner">
     {{- if eq $layout "slim" }}
     <div class="promo-banner__slim web-plate">

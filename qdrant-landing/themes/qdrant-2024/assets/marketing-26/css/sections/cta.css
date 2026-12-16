@@ -27,16 +27,17 @@
   }
 }
 
-/* band: one slim line between sections. */
+/* band: one slim card between sections (a row between two hairlines until 2026-12-14): 32px inside, the buttons on
+   the right sitting on the text's last line. */
 .cta__band {
   display: flex;
   flex-direction: column;
   gap: var(--qd-spacing-24);
-  padding-block: var(--qd-spacing-32);
+  padding: var(--qd-spacing-32);
 
   @media (width >= 768px) {
     flex-direction: row;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
   }
 
@@ -47,25 +48,65 @@
   }
 }
 
-/* centered: a closing statement with room around it. */
-.cta[data-layout="centered"] .cta__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--qd-spacing-32);
-  text-align: center;
+/* closing: the home's closing call to action, every page's (the kit, design lead, 2026-12-14): the text and actions in
+   the left half at most, 104px above and below at every size, the graphic in the frame around the container on the
+   right from lg. The section's content lets the pointer through to the graphic; only the text and actions take it. */
+.cta[data-layout="closing"] {
+  padding-block: 6.5rem;
 
-  & .cta__actions {
-    justify-content: center;
+  & .cta__inner {
+    pointer-events: none;
   }
 }
-/* Centered, so the statement and its line grow wider than the reading measure for balance, in characters (web.css):
-   the statement up to 34ch of its own size, the line up to 56ch (the kit's cta.tsx, design lead, 2026-12-02). */
+.cta__closing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qd-spacing-32);
+  pointer-events: auto;
+
+  @media (width >= 1024px) {
+    max-inline-size: 50%;
+  }
+}
+/* The snippet reads like an eyebrow, 16px above the title (the kit's -mb-4 in a 32px gap). */
+.cta__snippet {
+  display: flex;
+  margin-block-end: calc(-1 * var(--qd-spacing-16));
+}
 .cta__statement {
   max-inline-size: var(--web-measure-title);
+  text-wrap: balance;
 }
 .cta__description {
-  max-inline-size: var(--web-measure-centered);
+  max-inline-size: var(--web-measure);
+}
+/* The frame around the container (the kit's Section frame: the container and --web-rail-gap on each side, 16px in
+   from md), at the section's full height; with the planet it isn't cropped at the frame's sides, only at the screen's
+   (the section clips sideways) and the section's top and bottom (web.css .web-cta-full). */
+.cta__frame {
+  position: absolute;
+  inset: 0;
+  margin-inline: auto;
+  max-inline-size: calc(var(--qd-layout-content-width) + 2 * var(--web-rail-gap));
+  overflow-x: visible;
+  overflow-y: clip;
+  pointer-events: none;
+
+  @media (width >= 768px) {
+    inset-inline: var(--qd-spacing-16);
+  }
+  @media (width < 1024px) {
+    display: none;
+  }
+}
+qd-dust.cta__planet {
+  inset: calc(50% + 39px) 0 auto auto;
+  inline-size: 1000px;
+  block-size: 700px;
+  max-inline-size: none;
+  translate: 333px -50%;
+  pointer-events: auto;
 }
 
 /* command: the title as a command at a prompt in a terminal window, on a plate 56rem at most, centered. */
@@ -134,10 +175,16 @@
   background: var(--foreground);
 }
 
-/* Centered: a command under the buttons, a line to copy as wide as the kit's max-w-sm (24rem), its text on the left
-   (the kit's 1.8, design lead, 2026-12-09). */
+/* Closing: a command under the buttons, a line to copy as wide as the kit's max-w-sm (24rem), its text on the left
+   (design lead, 2026-12-09). */
 .cta__command-line {
   inline-size: 100%;
   max-inline-size: 24rem;
   text-align: start;
+}
+
+/* The footer after a closing call to action: its cards right at its top, the CTA's own 104px under its text holding the
+   room (web.css .web-cta-visual + .web-footer; our footer follows <main>, not the section). */
+.page-main:has(> .web-cta-visual:last-child) + .footer {
+  padding-block-start: 0;
 }

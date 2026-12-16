@@ -27,10 +27,9 @@
 {{- if ne $layout "masonry" }}{{ errorf "marketing-26/community-wall: layout %q is not masonry (page %s)" $layout .page.File.Path }}{{ end -}}
 {{- $titleId := printf "%s-title" (.id | default (urlize .header.title)) -}}
 
-<section class="community-wall section web-seam" data-spacing="default"
+<section class="community-wall section" data-spacing="default"
   {{- with .surface }} data-surface="{{ . }}"{{ end }}
   {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
   <div class="section__inner community-wall__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId

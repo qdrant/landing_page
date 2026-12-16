@@ -25,7 +25,7 @@
 {{- $online := findRE `(?i)^(virtual|online)\b` $e.location 1 -}}
 {{- $pin := partial "marketing-26/icon.html" (dict "name" (cond (gt (len $online) 0) "video" "map-pin") "size" 16 "class" "events-list__place-icon") -}}
 {{- $place := printf `<p class="text-small events-list__place">%s<span><span class="events-list__location">%s</span>%s</span></p>` $pin (htmlEscape $e.location) (cond (isset $e "time") (printf `<span class="events-list__time">%s</span>` (htmlEscape $e.time)) "") -}}
-<li class="events-list__item web-rule web-bleed">
+<li class="events-list__item">
   {{ printf `<%s class="events-list__event"%s>%s<div class="events-list__body"><div class="events-list__meta">%s<span class="events-list__year">%s</span></div>%s%s</div>%s%s</%s>`
       $tag $attrs $date $type ($d.Format "2006") $title $text $place $arrow $tag | safeHTML }}
 </li>

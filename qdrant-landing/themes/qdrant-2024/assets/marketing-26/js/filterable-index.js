@@ -6,7 +6,9 @@
  *   - options in one group widen the results (any of them), groups narrow them (all groups), and the search matches
  *     name and title; the count follows, in a polite live region;
  *   - the clear buttons (one shown once a filter is on, one in the empty state) clear the filters and the search;
- *   - the view buttons switch the cards between grid and list, with aria-pressed.
+ *   - the view buttons switch the cards between grid and list, with aria-pressed;
+ *   - a benchmark's card (data-detail) opens its summary, a modal <dialog>, in place of following its link; the
+ *     dialog's Previous and Next step through the entries the filters show, wrapping around, and so do the arrow keys.
  * The controls are native checkboxes, a search input, and buttons, so the keyboard needs nothing more.
  */
 class QdFilterableIndex extends HTMLElement {
@@ -45,8 +47,63 @@ class QdFilterableIndex extends HTMLElement {
         this.list.dataset.view = button.dataset.view;
       })
     );
+    this.setupDetails();
     this.setAttribute('data-enhanced', '');
     this.update();
+  }
+
+  setupDetails() {
+    this.querySelectorAll('a[data-detail]').forEach((card) => {
+      const dialog = this.querySelector(`#${CSS.escape(card.dataset.detail)}`);
+      if (!dialog) return;
+      card.setAttribute('aria-haspopup', 'dialog');
+      card.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        this.open(dialog);
+      });
+      dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+      dialog.querySelector('[data-prev]')?.addEventListener('click', () => this.step(dialog, -1));
+      dialog.querySelector('[data-next]')?.addEventListener('click', () => this.step(dialog, 1));
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') this.step(dialog, 1);
+        if (event.key === 'ArrowLeft') this.step(dialog, -1);
+      });
+      // A click on the backdrop closes it.
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+  }
+
+  // The summaries of the cards the filters show, in their order.
+  browsable() {
+    return [...this.querySelectorAll('a[data-detail]')]
+      .filter((card) => !card.closest('[data-facets]')?.hidden)
+      .map((card) => this.querySelector(`#${CSS.escape(card.dataset.detail)}`))
+      .filter(Boolean);
+  }
+
+  open(dialog) {
+    const all = this.browsable();
+    const at = all.indexOf(dialog);
+    const step = dialog.querySelector('[data-step]');
+    if (step) step.hidden = all.length < 2;
+    const label = dialog.querySelector('[data-at]');
+    if (label) label.textContent = `${at + 1} of ${all.length}`;
+    if (!dialog.open) dialog.showModal();
+  }
+
+  step(dialog, by) {
+    const all = this.browsable();
+    const at = all.indexOf(dialog);
+    if (at < 0 || all.length < 2) return;
+    const next = all[(at + by + all.length) % all.length];
+    const fromButton = dialog.contains(document.activeElement) && document.activeElement.matches('[data-prev], [data-next]');
+    const which = document.activeElement?.matches('[data-prev]') ? '[data-prev]' : '[data-next]';
+    dialog.close();
+    this.open(next);
+    if (fromButton) next.querySelector(which)?.focus();
   }
 
   update() {

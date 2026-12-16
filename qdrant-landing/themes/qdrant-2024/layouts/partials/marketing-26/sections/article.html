@@ -7,13 +7,28 @@
   (layouts/marketing-26/_markup/render-codeblock.html). "On this page" lists the content's h2 and h3, and marks
   the one being read (js/contents.js).
 
+  A benchmark report (the kit's proposal, PMM 2026-12-08) sets `blocks` and `density: paper`: the text is the blocks
+  (lib/prose.html, with tables and figures), the contents list the blocks' h2 that have an id, and there is no hero
+  image or share links (the kit's report passes none).
+
   Params:
-    page    Page    required, the post (its title, author, date, content)
-    source  string  optional, the path of the original post when `page` is a copy of it (the marketing-26
-                    previews): its preview image and its URL for sharing come from there
-    toc     string  optional, the contents' title ("On this page:" by default, as the kit)
+    page      Page    required, the post (its title, author, date, content)
+    source    string  optional, the path of the original post when `page` is a copy of it (the marketing-26
+                      previews): its preview image and its URL for sharing come from there
+    toc       string  optional, the contents' title ("On this page:" by default, as the kit); also `tocTitle`, the
+                      kit's name for it
+    blocks    slice   optional, prose blocks (lib/prose.html) in place of the page's content
+    title     string  optional, with blocks: the H1 (the page's title by default)
+    authors   string  optional, with blocks: the byline, as text
+    date      string  optional, with blocks: the date line, as text
+    density   string  optional: "post" (default) or "paper" (16px text in a 760px column, the title at the section
+                      heading's size; the kit's proposal for a benchmark report)
+    back      map     optional { label, href }: a link back, above the title
 */ -}}
 {{- $page := .page -}}
+{{- $density := .density | default "post" -}}
+{{- if not (in (slice "post" "paper") $density) }}{{ errorf "marketing-26/article: density %q is not post or paper" $density }}{{ end -}}
+{{- $blocks := .blocks -}}
 {{- $post := $page -}}
 {{- with .source | default $page.Params.source }}{{ with site.GetPage . }}{{ $post = . }}{{ end }}{{ end -}}
 {{- $hero := partial "marketing-26/lib/post-image.html" (dict "post" $post "use" "title") -}}
@@ -23,17 +38,31 @@
 {{- $content = replaceRE `<p>\s*<img src="([^"]+)" alt="([^"]*)" title="([^"]+)">\s*</p>` `<figure><img src="$1" alt="$2"><figcaption>$3</figcaption></figure>` $content -}}
 {{- $content = replaceRE `(?s)(<table>.+?</table>)` `<div class="article__table" tabindex="0">$1</div>` $content -}}
 {{- $headings := findRESubmatch `<h([23]) id="([^"]+)"[^>]*>(.*?)</h[23]>` $content -}}
+{{- if $blocks }}
+  {{- $hero = "" }}
+  {{- $content = partial "marketing-26/lib/prose.html" (dict "blocks" $blocks "page" $page) | replaceRE `(?s)^<div class="prose" data-measure>(.*)</div>$` "$1" }}
+  {{- $headings = findRESubmatch `<h(2) id="([^"]+)"[^>]*>(.*?)</h2>` $content }}
+{{- end -}}
 {{- $url := $post.Permalink -}}
 {{- $share := slice
     (dict "label" "Share on X" "href" (printf "https://twitter.com/intent/tweet?url=%s&text=%s" (urlquery $url) (urlquery $page.Title)))
     (dict "label" "Share on LinkedIn" "href" (printf "https://www.linkedin.com/sharing/share-offsite/?url=%s" (urlquery $url))) -}}
 {{- if $headings }}{{ partial "marketing-26/require-js.html" (dict "page" $page "name" "contents") }}{{ end -}}
 
-<section class="article section web-seam" data-spacing="compact" aria-labelledby="article-title">
-  {{ partial "marketing-26/lib/rails.html" (dict) }}
+<section class="article section" data-spacing="compact"{{ if ne $density "post" }} data-density="{{ $density }}"{{ end }} aria-labelledby="article-title">
   <div class="section__inner article__inner">
-    <header class="article__header">
-      <h1 id="article-title" class="heading-page">{{ $page.Title }}</h1>
+    <header class="article__header" data-web-stars>
+      {{- with .back }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "class" "article__back") }}{{ end }}
+      <h1 id="article-title" class="{{ cond (eq $density "paper") "heading-section" "heading-page" }}">{{ .title | default $page.Title }}</h1>
+      {{- if $blocks }}
+      {{- if or .authors .date }}
+      <div class="text-small article__meta">
+        {{- with .authors }}{{ partial "marketing-26/components/authors.html" (dict "authors" . "size" "default") }}{{ end }}
+        {{- if and .authors .date }}<span class="article__dot" aria-hidden="true"></span>{{ end }}
+        {{- with .date }}<span class="article__date">{{ . }}</span>{{ end }}
+      </div>
+      {{- end }}
+      {{- else }}
       <div class="text-small article__meta">
         {{- with $page.Params.author }}
         {{ partial "marketing-26/components/authors.html" (dict "authors" . "size" "default") }}
@@ -41,6 +70,7 @@
         {{- end }}
         <time class="article__date" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "January 02, 2006" }}</time>
       </div>
+      {{- end }}
     </header>
 
     {{- with $hero }}
@@ -57,14 +87,14 @@
           <div>{{ partial "common/retirement-notice.html" $post | markdownify }}</div>
         </aside>
         {{- end }}
-        <div class="prose" data-size="lead">
+        <div class="prose"{{ if eq $density "post" }} data-size="lead"{{ end }}>
           {{- $content | safeHTML }}
           {{- /* The author's bio, for posts that opt in with author_profile (common/blog-author-profile.html, read from
                  the original post), as the old pages and the Markdown output end.
                  KIT-PENDING: the kit has no author card yet (2026-12-15); use the kit's when it adds one. Until then
                  a simple card from the kit's material: a plate, the design system's Avatar beside the name and
                  role, the bio, and the kit's social marks as links, as the profile grid's LinkedIn link. */}}
-          {{- with partial "common/blog-author-profile.html" $post }}
+          {{- with and (not $blocks) (partial "common/blog-author-profile.html" $post) }}
           {{- $name := .name }}
           {{- $photo := "" }}{{ with .image }}{{ $photo = relURL . }}{{ end }}
           <h2 id="about-the-author">About the Author</h2>
@@ -95,17 +125,19 @@
           </div>
           {{- end }}
         </div>
-        <ul class="article__share web-rule">
+        {{- if not $blocks }}
+        <ul class="article__share">
           {{- range $share }}
           <li>{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "external" true) }}</li>
           {{- end }}
         </ul>
+        {{- end }}
       </article>
       {{- if $headings }}
       <aside class="article__aside">
         <qd-contents class="contents">
           <nav aria-labelledby="article-contents-title">
-            <p id="article-contents-title" class="kicker">{{ .toc | default "On this page:" }}</p>
+            <p id="article-contents-title" class="kicker">{{ .tocTitle | default .toc | default "On this page:" }}</p>
             <ol class="contents__list">
               {{- range $headings }}
               <li><a class="contents__link" data-level="{{ index . 1 }}" href="#{{ index . 2 }}">{{ partial "marketing-26/lib/inline.html" (index . 3 | replaceRE `</?code>` "`" | plainify | htmlUnescape) }}</a></li>
@@ -113,11 +145,13 @@
             </ol>
           </nav>
         </qd-contents>
-        <ul class="article__share article__share--aside web-rule">
+        {{- if not $blocks }}
+        <ul class="article__share article__share--aside">
           {{- range $share }}
           <li>{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "external" true) }}</li>
           {{- end }}
         </ul>
+        {{- end }}
       </aside>
       {{- end }}
     </div>
