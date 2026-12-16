@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/google/uuid v1.6.0
-	github.com/qdrant/go-client v1.20.4-0.20261129095904-73f69ee2560b
+	github.com/qdrant/go-client v1.20.4-0.20261210172326-37b5d0f007cc
 )
 
 require (

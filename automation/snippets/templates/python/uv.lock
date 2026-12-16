@@ -2520,8 +2520,9 @@ wheels = [
 [[package]]
 name = "qdrant-client"
 version = "1.20.1.dev0"
-source = { git = "https://github.com/qdrant/qdrant-client?branch=dev#522b77ed90a905ec6ecb74c5bfc0e2c4fbe9baa0" }
+source = { git = "https://github.com/qdrant/qdrant-client?branch=dev#7bfacc537a2589da623cf897c074e82397d79163" }
 dependencies = [
+    { name = "certifi" },
     { name = "grpcio" },
     { name = "httpx", extra = ["http2"] },
     { name = "numpy" },
