@@ -105,7 +105,7 @@ You can write the data preparation yourself or hand it to a coding agent.
 
 {{< prompt "prepare-the-wands-collection" >}}
 
-<div style="height: 3.5rem" aria-hidden="true"></div>
+<div style="height: 1.5rem" aria-hidden="true"></div>
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="setup" >}}
 
@@ -120,6 +120,8 @@ You can write the data preparation yourself or hand it to a coding agent.
 >}}
 
 Our filter excludes an offer that is out of stock, an offer whose pickup point is more than 15 kilometers from the shopper, and an offer without coordinates. Qdrant applies the filter during the HNSW search, using the payload indexes from Step 1. Every offer that passes keeps its cosine similarity as its score. Move the radius in the chart to see which products drop out.
+
+<div style="height: 1.5rem" aria-hidden="true"></div>
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="filter" >}}
 
@@ -142,6 +144,8 @@ Our filter excludes an offer that is out of stock, an offer whose pickup point i
 
 A formula query rescores the points that a prefetch returns. Here the prefetch applies the Step 2 filter and keeps every eligible offer, and the formula is `$score + 0.08 × free_returns`. The `$score` is the cosine similarity from the prefetch, and the `free_returns` condition is 1 when it matches and 0 otherwise. An offer with free returns therefore gains 0.08, and it overtakes a more similar offer only when the similarity gap is smaller than that bonus.
 
+<div style="height: 1.5rem" aria-hidden="true"></div>
+
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="returns" >}}
 
 {{< im kind="end-section" >}}
@@ -155,6 +159,8 @@ A formula query rescores the points that a prefetch returns. Here the prefetch a
 >}}
 
 `GeoDistance` computes the distance in meters from the shopper to an offer's `pickup_location`, and a Gaussian decay turns that distance into a number from 1 down to 0. The decay is 1 at the shopper and falls smoothly. The `scale` is the distance at which the decay equals the `midpoint`, so with 5,000 meters and 0.5, an offer 5 kilometers away gets half of the bonus and an offer 10 kilometers away gets 0.0625 of it. The bonus is the proximity weight times the decay. The next snippet puts both bonuses into one formula, and the lab shows how each term moves the score. Change the weights and watch which offers rise.
+
+<div style="height: 1.5rem" aria-hidden="true"></div>
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="combined" >}}
 
@@ -179,11 +185,15 @@ With the tutorial weights of 0.08 and 0.15, the Dells writing desk takes first p
 
 **Retrieval accuracy** asks whether the approximate search returns the points that an exact search would return under the same filter. We run the filtered query with the default search parameters and with `exact=True`, and compare the two top-five lists as recall@5.
 
+<div style="height: 1.5rem" aria-hidden="true"></div>
+
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="accuracy" >}}
 
 This collection has 1,123 points, so Qdrant can scan it fully and the recall is 1.0. The check becomes informative on a larger catalog, where the HNSW graph is used. A formula also rescores only the points that the prefetch returned, so the prefetch `limit` must cover every offer you want to promote. With a prefetch of three instead of all 1,123 points, all three of the top results from the full run are missing on this query.
 
 **Shopper relevance** asks whether the ranked products suit the shopper, and only human labels can answer it. We score the top five against the WANDS labels with NDCG@5, which rewards relevant products near the top and reaches 1.0 when no better five eligible products exist under the labels.
+
+<div style="height: 1.5rem" aria-hidden="true"></div>
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="relevance" >}}
 
