@@ -24,10 +24,10 @@ const directory = (page) =>
       names: [...root.querySelectorAll("li[data-facets]")].filter((li) => !li.hidden).map((li) => li.dataset.name),
       facets: [...root.querySelectorAll("li[data-facets]")].filter((li) => !li.hidden).map((li) => JSON.parse(li.dataset.facets)),
       total: root.querySelectorAll("li[data-facets]").length,
-      checked: [...root.querySelectorAll("input:checked")].map((box) => `${box.name}=${box.value}`),
+      checked: [...root.querySelectorAll('input[type="checkbox"]:checked')].map((box) => `${box.name}=${box.value}`),
       count: root.querySelector("[data-count]").textContent,
       search: root.querySelector('input[type="search"]').value,
-      sort: root.querySelector("select[data-sort]").value,
+      sort: root.querySelector('input[type="radio"]:checked').value,
       query: window.location.search,
     };
   });
@@ -81,8 +81,18 @@ for (const [engine, browserType] of Object.entries(ENGINES)) {
         assert.equal((await directory(page)).query, "");
         const sheet = page.locator("[data-sheet-open]");
         if (await sheet.isVisible()) await sheet.click();
+        // Each group is folded until its heading is clicked.
+        const group = page.locator('details:has(input[name="industry"])');
+        if (!(await group.evaluate((el) => el.open))) await group.locator("> summary").click();
         await page.locator('label:has(input[name="industry"][value="Legal tech"])').click();
-        await page.locator("select[data-sort]").selectOption("name-desc");
+        // The sort: a menu in the toolbar from lg, radio buttons folded in the sheet below it.
+        if (await page.locator("dialog[data-sheet][open]").count()) {
+          await page.locator("[data-sort-group] > summary").click();
+          await page.locator('label:has(input[type="radio"][value="name-desc"])').click();
+        } else {
+          await page.locator("[data-sort-open]").click();
+          await page.locator('[data-sort-menu] [data-sort="name-desc"]').click();
+        }
         if (await page.locator("dialog[data-sheet][open]").count()) await page.locator("[data-sheet-count]").click();
         await page.locator('qd-filterable-index input[type="search"]').fill("legal");
         let d = await directory(page);
@@ -110,7 +120,8 @@ for (const [engine, browserType] of Object.entries(ENGINES)) {
           await page.locator("[data-clear-sheet]").click();
         } else await page.locator("[data-clear]").first().click();
         d = await directory(page);
-        assert.equal(d.query, "");
+        // Clear resets the filters and the search; the sort is an order, not a filter, and stays.
+        assert.equal(d.query, "?sort=name-desc");
         assert.equal(d.names.length, d.total);
       });
 
