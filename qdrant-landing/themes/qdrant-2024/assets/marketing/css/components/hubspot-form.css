@@ -67,8 +67,11 @@
     font-size: var(--qd-font-size-12);
     line-height: var(--qd-line-height-150);
 
+    /* Underlined: in a sentence, the link's color alone doesn't set it apart (axe's link-in-text-block). */
     & a {
       color: var(--web-link);
+      text-decoration-line: underline;
+      text-underline-offset: 4px;
     }
   }
   /* The design system's Button (js/hubspot-form.js adds .button and its variant: secondary in the newsletter section,

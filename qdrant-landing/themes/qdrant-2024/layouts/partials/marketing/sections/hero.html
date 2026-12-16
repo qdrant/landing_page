@@ -124,7 +124,7 @@
         <span>{{ with .text }}{{ . }} {{ end }}
           {{- range $i, $l := .links }}
           {{- $ext := partial "marketing/lib/external-link.html" $l.href -}}
-          <a class="web-link" href="{{ $l.href }}"{{ $ext.attrs }}>{{ $l.label }}{{ $ext.note }}</a>
+          <a class="web-link inline-link" href="{{ $l.href }}"{{ $ext.attrs }}>{{ $l.label }}{{ $ext.note }}</a>
           {{- if lt $i (sub $n 2) }}, {{ else if eq $i (sub $n 2) }}{{ if gt $n 2 }},{{ end }} or {{ end }}
           {{- end }}</span>
         {{- else if eq .live "github-stars" }}
