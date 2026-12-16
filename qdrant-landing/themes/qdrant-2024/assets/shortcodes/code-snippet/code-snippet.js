@@ -25,7 +25,9 @@
     const strip = group.querySelector('.deployment-strip');
     if (strip) {
       strip.querySelectorAll('.deployment-strip__btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.deployment === actualType);
+        const isActive = btn.dataset.deployment === actualType;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
       });
     }
   }
