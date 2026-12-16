@@ -37,9 +37,12 @@
 <script src="{{ .RelPermalink }}"></script>
   {{- end }}
 {{- end }}
-{{- /* MathJax, on pages that write display math ($$ ... $$): the old design loaded it on every page
-       (marketing/js.html), with the same delimiters. */}}
-{{- if strings.Contains .RawContent "$$" }}
+{{- /* MathJax, on pages that write math outside code: display math ($$ ... $$, \\[ ... \\]) or inline math ($k$,
+       \\( ... \\)). The old design loaded it on every page (marketing/js.html), with the same delimiters. In
+       Markdown those two are written with a double backslash: a single one, as in \[, is an escaped bracket. An inline
+       $...$ has no space just inside either dollar sign, so prices ("$5 to $10") don't count. */}}
+{{- $prose := .RawContent | replaceRE "(?s)```.*?```" "" | replaceRE "`[^`\n]*`" "" }}
+{{- if findRE `\$\$|\\\\[(\[]|\$[^\s$]([^$\n]*[^\s$])?\$` $prose 1 }}
 <script>
   MathJax = {
     tex: {
