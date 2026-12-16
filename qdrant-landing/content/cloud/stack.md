@@ -26,7 +26,7 @@ items:
         # Snapshot before risky index or schema changes
         client.create_snapshot(collection_name="products")
 
-        # Page payloads for spot checks, exports, or pipeline validation
+        # Page through payloads for spot checks and exports
         points, next_offset = client.scroll(
             collection_name="reports",
             limit=100,
@@ -87,7 +87,7 @@ items:
         }
       }
 
-      # Pin the data API key to a Terraform output for downstream consumers
+      # Output the cluster endpoint for downstream consumers
       output "cluster_endpoint" {
         value = qdrant-cloud_cluster.production.url
       }

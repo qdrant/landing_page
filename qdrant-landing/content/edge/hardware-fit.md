@@ -25,7 +25,9 @@ rows:
 
         Path(SHARD_DIRECTORY).mkdir(parents=True, exist_ok=True)
     - label: Rust
-      language: text
+      # KIT-PENDING: the kit's tokenizer has no Rust (2026-12-16); its TypeScript rules color these lines (const, the
+      # string, the call). Use the kit's Rust when it adds one.
+      language: typescript
       code: |-
         const SHARD_DIRECTORY: &str = "./qdrant-edge-directory";
 
