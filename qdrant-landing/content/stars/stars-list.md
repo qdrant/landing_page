@@ -201,5 +201,13 @@ cards:
     location: United States
     linkedin: https://www.linkedin.com/in/adityagupta1994/
     description: Product manager with 10+ years in tech, building AI-powered search and recommendation systems on Qdrant hybrid search. Speaks at conferences, writes on DZone, and reviews talks for technical conferences.
+  - name: Akshay Kumar Sharma
+    image:
+      src: /img/stars/akshay-kumar-sharma.jpg
+      alt: Akshay Kumar Sharma Photo
+    position: Founder @ Wayzyy
+    location: India
+    linkedin: https://www.linkedin.com/in/akshay-kumar-sharma-devvoyager/
+    description: Founder of Wayzyy and founding member of Geek Room (100k builders). Builds and benchmarks hybrid search, ColBERT, and Qdrant Edge systems, and teaches them through videos and workshops.
 sitemapExclude: true
 ---
