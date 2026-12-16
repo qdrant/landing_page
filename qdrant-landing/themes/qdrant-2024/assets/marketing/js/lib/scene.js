@@ -123,6 +123,8 @@ export function mountCanvasScene(canvas, scene, { eager = false } = {}) {
  *     running off screen, in a hidden tab, and while paused here; a scene that eases toward a time-based target then
  *     races to catch up (the Home planet spun several times after the reader scrolled back up, vector-planet.tsx's
  *     yaw, pin bb62f6a; the kit's Studio does it too). A gap between draws over 250ms is taken out of its time.
+ *   - the clock starts over when the scene is set up again (a resize, a theme change), as its state does, so the
+ *     scene doesn't race from its fresh state to where the time has got to (the same planet, 2026-12-16).
  * A frame right after setup (a resize or theme change clears the canvas) always draws, so a paused scene never shows
  * an empty canvas. Remove a part only when the kit's runtime does the same, or the look it protects changes.
  */
@@ -214,6 +216,11 @@ function pacer() {
   return {
     setUp() {
       fresh = true;
+      // Set up again (a resize, a theme change): the scene's state starts over, so its clock does too. A scene that
+      // eases toward a time-based target would otherwise race from its fresh state to where the time has got to:
+      // the Home planet's yaw starts at 0 and chases t * 0.06, several turns after a few minutes on the page
+      // (vector-planet.tsx; a docked DevTools opened while scrolled down did it, 2026-12-16).
+      if (lastDraw >= 0) time = 0;
     },
     // Calls draw(t) with the scene's own time, or skips the frame.
     frame(t, draw) {
