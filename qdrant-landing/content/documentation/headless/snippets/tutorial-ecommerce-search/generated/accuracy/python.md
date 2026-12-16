@@ -18,6 +18,6 @@ exact_top = (
         limit=TOP_K,
     )
 ).points
-overlap = {point.id for point in approximate} & {point.id for point in exact_top}
-print(f"Recall@{TOP_K} against exact search under the same filter: {len(overlap) / TOP_K:.2f}")
+shared_ids = {point.id for point in approximate} & {point.id for point in exact_top}
+print(f"Recall@{TOP_K} against exact search under the same filter: {len(shared_ids) / TOP_K:.2f}")
 ```
