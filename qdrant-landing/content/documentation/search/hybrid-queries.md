@@ -179,6 +179,8 @@ A formula query lets you compose a final score from prefetch scores (`$score`), 
 
 The [Choosing a Fusion Method notebook](https://githubtocolab.com/qdrant/examples/blob/master/fusion-methods/Choosing_a_Fusion_Method.ipynb) shows this pattern end-to-end with exponential decay on a `published_at` payload field. For full formula query and decay function syntax, see the [Search Relevance reference](/documentation/search/search-relevance/).
 
+As of 1.21.0, a formula can be nested at most 64 levels deep. Qdrant rejects deeper formulas with a 400 error.
+
 ### Sort Results by a Payload Field
 
 The Query API accepts `order_by` as the main query. Each query runs on the results of its prefetches, so you can rank by relevance first and then sort the candidates by a payload field, for example price. Run the vector search with a filter in the prefetch, then order the candidates by price in the main query.
