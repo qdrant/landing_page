@@ -1,10 +1,19 @@
 {{- /* Sets data-theme on <html> before the first paint, so the page never flashes the wrong theme. The one
        inline script marketing allows. It must run before the stylesheet and any other script.
 
-       Order: the reader's saved choice ("light" or "dark" in localStorage under "theme", the key the
-       documentation's theme switch writes, so a choice carries across the site), then the OS setting, then
-       dark. A saved "auto" follows the OS. Without JS, or if storage is blocked, the page is dark: :root is
-       dark in the kit's colors.css. */ -}}
+       DARK ONLY, ON PURPOSE (decided 2026-12-16): every marketing page is dark, whatever the reader's OS setting
+       or a choice saved by the documentation's theme switch. Marketing has no theme switch yet; when it gets one,
+       this goes back to reading the saved choice. Until the team says otherwise, keep it dark: a brand kit update
+       (the marketing-kit-update skill) does not bring back the kit's system-following theme. Light theme CSS
+       stays in place, so the switch can return without restyling anything.
+
+       The one exception is the catalog (/marketing/catalog/, never built in production), whose theme buttons
+       (js/catalog.js) check components in both themes. There the order is: the saved choice ("light" or "dark"
+       in localStorage under "theme", the key the documentation's theme switch writes), then the OS setting,
+       then dark. A saved "auto" follows the OS.
+
+       Without JS the page is dark too: :root is dark in the kit's colors.css. */ -}}
+{{- if eq .Type "marketing/catalog" }}
 <script>
   (function () {
     var theme;
@@ -17,3 +26,8 @@
     document.documentElement.setAttribute('data-theme', theme);
   })();
 </script>
+{{- else }}
+<script>
+  document.documentElement.setAttribute('data-theme', 'dark');
+</script>
+{{- end }}

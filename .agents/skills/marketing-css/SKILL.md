@@ -118,7 +118,10 @@ Use the kit's names. Find them in
 
 The kit themes with selectors, and so do we: `:root` is dark, `[data-theme="dark"]`
 and `[data-theme="light"]` blocks set the roles. `theme-init.html` sets
-`data-theme` on `<html>` before the first paint (`marketing-page`).
+`data-theme` on `<html>` before the first paint (`marketing-page`). For now
+it is always `dark` outside the catalog, on purpose, until marketing gets a
+theme switch. Keep the light theme's CSS correct anyway: the catalog shows it,
+and the switch will need it.
 
 - Components and sections never mention a theme: no `[data-theme]` and no
   `prefers-color-scheme` in their CSS. A value that differs by theme is a token,
