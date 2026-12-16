@@ -38,7 +38,7 @@ After creating a cluster, store a Database API key and the cluster URL. You will
 ### Create a Cluster With the Cloud Console
 
 1. Sign up for a [Cloud account](https://cloud.qdrant.io/signup). You can register with your email, Google, or GitHub credentials.
-1. On the **Billing Details** screen in the [Cloud Console](https://cloud.qdrant.io/), add a credit card. A free cluster needs one, and free clusters are not charged. A marketplace subscription covers paid clusters only. See [Billing & Payments](/documentation/cloud-pricing-payments/#billing).
+1. On the **Billing Details** screen in the [Cloud Console](https://cloud.qdrant.io/), add a credit card to create a free cluster. You will not be charged. See [Billing & Payments](/documentation/cloud-pricing-payments/#billing).
 1. In the [Cloud Console](https://cloud.qdrant.io/), under **Create a Free Cluster**, enter a cluster name and select your preferred cloud provider and region. Click **Create Free Cluster**.
 1. Copy your **API key** when prompted. You will need it to connect. Store it somewhere safe as it won't be displayed again.
 1. You will need the cluster URL later. Open your cluster in the Cloud Console and copy the cluster endpoint from the Cluster Detail page. Refer to [Endpoints and Ports](/documentation/cloud/cluster-access/#endpoints-and-ports).
@@ -55,7 +55,7 @@ Before you start, [install `qcloud`](/documentation/cloud-automation/cloud-cli/#
    qcloud auth login
    ```
 
-1. On the **Billing Details** screen in the [Cloud Console](https://cloud.qdrant.io/), add a credit card. A free cluster needs one, and free clusters are not charged. A marketplace subscription covers paid clusters only. See [Billing & Payments](/documentation/cloud-pricing-payments/#billing).
+1. On the **Billing Details** screen in the [Cloud Console](https://cloud.qdrant.io/), add a credit card to create a free cluster. You will not be charged. See [Billing & Payments](/documentation/cloud-pricing-payments/#billing).
 
 1. Create a free cluster in the AWS `eu-central-1` region. The `free2` package is the free tier, and the `--wait` flag returns when the cluster is healthy.
 
