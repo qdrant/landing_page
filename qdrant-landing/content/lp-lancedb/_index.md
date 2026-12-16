@@ -7,7 +7,7 @@
 # (partials/marketing/lib/page-sections.html).
 
 title: "Rust-Powered Vector Database Beyond LanceDB | Qdrant"
-description: "Hybrid search fully integrated, filters applied inside the graph, and vector search you deploy anywhere as a served engine. Start with a free cluster, no credit card."
+description: "Hybrid search fully integrated, filters applied inside the graph, and vector search you deploy anywhere as a served engine. Start with a free cluster."
 url: /lp/lancedb/
 type: marketing/lp-lancedb
 outputs: [html, markdown]

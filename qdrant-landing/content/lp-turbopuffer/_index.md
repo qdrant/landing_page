@@ -7,7 +7,7 @@
 # (partials/marketing/lib/page-sections.html).
 
 title: "Qdrant vs Turbopuffer | Qdrant"
-description: "Low-latency vector search and AI retrieval with metadata filtering inside the query, on a cluster that stays warm. Start with a free cluster, no credit card."
+description: "Low-latency vector search and AI retrieval with metadata filtering inside the query, on a cluster that stays warm. Start with a free cluster."
 url: /lp/turbopuffer/
 type: marketing/lp-turbopuffer
 outputs: [html, markdown]

@@ -6,7 +6,7 @@ header:
 items:
 - icon: rocket
   title: Try Cloud Free
-  text: Start a free cluster with 1 GB RAM, 0.5 vCPU, and 4 GB disk. No credit card. Reactivate a suspended free cluster within three weeks.
+  text: Start a free cluster with 1 GB RAM, 0.5 vCPU, and 4 GB disk. Reactivate a suspended free cluster within three weeks.
   link:
     label: Start Free
     href: https://cloud.qdrant.io/signup
