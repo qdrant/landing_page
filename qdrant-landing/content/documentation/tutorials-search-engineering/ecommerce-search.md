@@ -95,9 +95,9 @@ By the end you will be able to do four things:
 
 The next steps need a Qdrant server and six inputs: `client`, `query_vector`, `ids`, `vectors`, `payloads`, and `label_by_id`, which maps a product ID to its WANDS label. Each payload holds `product_name`, `product_description`, and three simulated fields:
 
-- `in_stock` is false when the product ID is divisible by 7.
-- `free_returns` is true when it is divisible by 3.
-- `pickup_location` is one of eight points around Warsaw, left out when the ID is divisible by 37.
+- `in_stock` marks whether the offer is available to buy.
+- `free_returns` marks whether the shopper can return it for free.
+- `pickup_location` is where the shopper can collect it, one of eight points around Warsaw. A few products have none.
 
 Embed each product as its name, a period, and its description with `BAAI/bge-small-en-v1.5` in FastEmbed, which gives 384 dimensions. You can write this preparation yourself or hand it to a coding agent.
 
