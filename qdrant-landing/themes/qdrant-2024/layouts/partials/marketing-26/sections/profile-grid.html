@@ -8,8 +8,9 @@
     header    map     required { kicker?, title, description?, action? { label, href } (a text link) }
     profiles  slice   required, maps of { name, role, bio?, distinguished? bool, photo? (the person's photo: a URL or
                       a site path, shown round, the initials until it loads or if it fails), location? (with a pin),
-                      linkedin? (a URL, opens in a new tab) }, in the site's order; the location and LinkedIn link sit
-                      under a line at the card's foot
+                      linkedin? (a URL, opens in a new tab), about? (a longer bio for the Markdown output only: the
+                      card leaves it out, as the kit's page does) }, in the site's order; the location and LinkedIn
+                      link sit under a line at the card's foot
     badge     string  optional, the words on a distinguished profile's badge ("Distinguished" by default, as the kit)
     columns   int     optional: 3 (default) or 4, from lg; two at md, one on phones
     surface   string  optional: "default" or "raised"

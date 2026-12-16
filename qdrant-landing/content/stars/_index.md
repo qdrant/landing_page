@@ -1,7 +1,7 @@
 ---
 # The Qdrant Stars page on the marketing-26 design, at /stars/. It follows the brand kit's web/pages/stars.tsx, with its
 # copy word for word from the kit's web/content/stars.ts (qdrant.tech's /stars/, read 2026-12-02): the hero and its
-# figures, the 23 Stars with their photos (the site's, static/img/stars/), locations and LinkedIn links, the projects,
+# figures, the 24 Stars with their photos (the site's, static/img/stars/), locations and LinkedIn links, the projects,
 # the perks, the steps to join, and the closing call to action. The kit's hero portraits (its constellation, a
 # proposal) are not on its page, so the hero has no visual.
 #
