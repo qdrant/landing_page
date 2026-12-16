@@ -93,11 +93,17 @@ By the end you will be able to do four things:
     compact=true
 >}}
 
-The next steps use six inputs: `client`, an `AsyncQdrantClient` connected to a Qdrant server, `query_vector`, the embedding of the query, and `ids`, `vectors`, `payloads`, and `label_by_id` for the 1,123 products, where `label_by_id` maps a product ID to its WANDS label. Each payload holds `product_name`, `product_description`, and three simulated fields: `in_stock` is false when the product ID is divisible by 7, `free_returns` is true when it is divisible by 3, and `pickup_location` is the point at the ID modulo 8 in the list (52.233, 21.020), (52.238, 21.035), (52.247, 20.985), (52.258, 21.096), (52.312, 21.043), (52.126, 21.034), (52.409, 21.014), (52.227, 20.909), left out when the ID is divisible by 37. This preparation is plumbing, so you can write it yourself or hand it to a coding agent with this prompt.
+The next steps need a Qdrant server and six inputs: `client`, `query_vector`, `ids`, `vectors`, `payloads`, and `label_by_id`, which maps a product ID to its WANDS label. Each payload holds `product_name`, `product_description`, and three simulated fields:
+
+- `in_stock` is false when the product ID is divisible by 7.
+- `free_returns` is true when it is divisible by 3.
+- `pickup_location` is the point at the ID modulo 8 in the list (52.233, 21.020), (52.238, 21.035), (52.247, 20.985), (52.258, 21.096), (52.312, 21.043), (52.126, 21.034), (52.409, 21.014), (52.227, 20.909), and is left out when the ID is divisible by 37.
+
+Embed each product as its name, a period, and its description with `BAAI/bge-small-en-v1.5` in FastEmbed, which gives 384 dimensions. You can write this preparation yourself or hand it to a coding agent.
 
 {{< prompt "prepare-the-wands-collection" >}}
 
-We embed each product as its name, a period, and its description with `BAAI/bge-small-en-v1.5` in FastEmbed, which gives 384 dimensions, and store the vectors with cosine distance. The collection is small enough to fit in RAM on one shard. The code creates the payload indexes before the upload, which lets Qdrant use them for filtering from the first query, and `upload_collection` batches the upload for you.
+Then create the collection with cosine distance, create the payload indexes before the upload, and upload the points.
 
 <div style="height: 3.5rem" aria-hidden="true"></div>
 
