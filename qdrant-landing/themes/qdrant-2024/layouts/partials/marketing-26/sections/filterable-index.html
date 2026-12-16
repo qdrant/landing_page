@@ -11,7 +11,8 @@
   view toggle is two buttons with aria-pressed. Below lg the Filters button (with how many are on, "Filters (2)") opens
   the design system's Sheet from the bottom, a modal <dialog>: the same groups, moved into it while it's open, stacked
   and scrolling, with Clear and "Show N results" (which closes it) pinned under them. Without JS every card shows and
-  the controls stay hidden, since they would do nothing.
+  the controls stay hidden, since they would do nothing. The filters, the search (q), and the sort are kept in the
+  page's URL, so a filtered view can be shared and comes back on reload and on back and forward.
 
   Two kinds of card (the kit's 2.0, 2026-12-05). A customer's card: its logo (a customer logo id) at an even optical
   size in a 32px row, in its colors on light and in the text color (white) on dark, its name where it has no logo; its
@@ -29,7 +30,11 @@
 
   Params:
     page               Page    required
-    groups             slice   required, maps of { id, label, options (slice of strings) }
+    groups             slice   required, maps of { id, label, options (slice of strings), alias? (the group's name in
+                               the old page's links, like "company_size" for "size", so shared links keep working) }
+    sort               bool    optional: a Sort select over the filters (by name, or by a group in its options'
+                               order). KIT-PENDING: the kit's directory has no sort (2026-12-16), and the old customers
+                               page had one that shared links name (?sort=name-asc); use the kit's when it adds one.
     items              slice   required, maps of { name, title, href, facets (map of group id to a slice of options),
                                logo? (customer logo id), meta?, tag? (in the card's footer; the first `industry`
                                facet otherwise), image? (a demo's screenshot, a URL), text? (its line), github? (its
@@ -81,8 +86,24 @@
         {{ partial "marketing-26/components/button.html" (dict "label" $clear "variant" "ghost" "size" "xs" "attrs" (dict "data-clear" "" "hidden" "")) }}
       </div>
       <div class="filterable-index__groups">
+        {{- if .sort }}
+        <div class="filterable-index__group">
+          <label class="text-small filterable-index__legend" for="{{ $base }}-sort">Sort</label>
+          <span class="site-form__select">
+            <select class="site-form__control" id="{{ $base }}-sort" data-sort>
+              <option value="">Default</option>
+              <option value="name-asc">Name (A-Z)</option>
+              <option value="name-desc">Name (Z-A)</option>
+              {{- range .groups }}
+              <option value="{{ .id }}-asc">{{ .label }}</option>
+              {{- end }}
+            </select>
+            {{ partial "marketing-26/icon.html" (dict "name" "chevron-down" "size" 14 "class" "site-form__chevron") }}
+          </span>
+        </div>
+        {{- end }}
         {{- range $g := .groups }}
-        <fieldset class="filterable-index__group">
+        <fieldset class="filterable-index__group"{{ with $g.alias }} data-alias="{{ . }}"{{ end }}>
           <legend class="text-small filterable-index__legend">{{ $g.label }}</legend>
           <ul class="filterable-index__options">
             {{- range $o := $g.options }}
@@ -135,7 +156,7 @@
           {{- $tag := .tag }}
           {{- if not $tag }}{{ with index (.facets | default dict) "industry" }}{{ $tag = index . 0 }}{{ end }}{{ end }}
           {{- $ext := partial "marketing-26/lib/external-link.html" .href }}
-        <li class="filterable-index__item" data-search="{{ lower (printf "%s %s %s %s" .name .title (.text | default "") (.tag | default "")) }}" data-facets="{{ jsonify (.facets | default dict) }}">
+        <li class="filterable-index__item" data-name="{{ lower .name }}" data-search="{{ lower (printf "%s %s %s %s" .name .title (.text | default "") (.tag | default "")) }}" data-facets="{{ jsonify (.facets | default dict) }}">
           {{- if or .detail .hero }}
           <a class="filterable-index__card filterable-index__benchmark web-plate" href="{{ .href }}"{{ $ext.attrs }}{{ if .detail }} data-detail="{{ $base }}-detail-{{ $i }}"{{ end }}>
             {{- with .hero }}<span class="filterable-index__hero" data-grid-only>{{ partial "marketing-26/lib/hero-graph.html" (dict "hero" . "page" $.page) }}</span>{{ end }}

@@ -93,6 +93,8 @@
     (dict "label" "Share on X" "href" (printf "https://twitter.com/intent/tweet?url=%s&text=%s" (urlquery $url) (urlquery $page.Title)))
     (dict "label" "Share on LinkedIn" "href" (printf "https://www.linkedin.com/sharing/share-offsite/?url=%s" (urlquery $url))) -}}
 {{- if $headings }}{{ partial "marketing-26/require-js.html" (dict "page" $page "name" "contents") }}{{ end -}}
+{{- /* A search result's link scrolls to the passage it found (?selector=). */ -}}
+{{- partial "marketing-26/require-js.html" (dict "page" $page "name" "search-scroll") -}}
 
 <section class="article section" data-spacing="compact"{{ if ne $density "post" }} data-density="{{ $density }}"{{ end }} aria-labelledby="article-title">
   <div class="section__inner article__inner">

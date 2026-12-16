@@ -5,6 +5,10 @@
  * Without this script every card shows and the controls stay hidden. With it (data-enhanced):
  *   - options in one group widen the results (any of them), groups narrow them (all groups), and the search matches
  *     name and title; the count follows, in a polite live region;
+ *   - the Sort select, where the section has one, orders the cards by name or by a group, in its options' order;
+ *   - the filters, the search (q), and the sort live in the URL (replaceState, so the back button leaves the page):
+ *     a link to a filtered view opens it, and reload, back, and forward bring it back. A group's old name
+ *     (data-alias) and comma lists still work, for links shared from the old page (?company_size=1-50&sort=name-asc);
  *   - the clear buttons (one shown once a filter is on, one in the empty state) clear the filters and the search;
  *   - the view buttons switch the cards between grid and list, with aria-pressed;
  *   - below lg the Filters button opens the filters in a sheet from the bottom (a modal <dialog>, the kit's 1.8): the
@@ -30,9 +34,17 @@ class QdFilterableIndex extends HTMLElement {
     this.empty = this.querySelector('[data-empty]');
     this.clearButtons = [...this.querySelectorAll('[data-clear]')];
     this.viewButtons = [...this.querySelectorAll('button[data-view]')];
+    this.sort = this.querySelector('select[data-sort]');
+    // A group's old name to its id.
+    this.alias = Object.fromEntries([...this.querySelectorAll('fieldset[data-alias]')].map((set) => [set.dataset.alias, set.querySelector('input').name]));
 
     this.boxes.forEach((box) => box.addEventListener('change', () => this.update()));
     this.input.addEventListener('input', () => this.update());
+    this.sort?.addEventListener('change', () => this.update());
+    window.addEventListener('popstate', () => {
+      this.read();
+      this.update();
+    });
     this.clearButtons.forEach((button) =>
       button.addEventListener('click', () => {
         const hadFocus = button.contains(document.activeElement);
@@ -40,6 +52,7 @@ class QdFilterableIndex extends HTMLElement {
           box.checked = false;
         });
         this.input.value = '';
+        if (this.sort) this.sort.value = '';
         this.update();
         // The clicked button may hide or disable itself; keep focus in the directory (in the sheet, on its first
         // option).
@@ -55,7 +68,47 @@ class QdFilterableIndex extends HTMLElement {
     this.setupDetails();
     this.setupSheet();
     this.setAttribute('data-enhanced', '');
+    this.read();
     this.update();
+  }
+
+  // The controls from the URL.
+  read() {
+    const params = new URLSearchParams(window.location.search);
+    const chosen = {};
+    for (const [key, value] of params) (chosen[this.alias[key] ?? key] ??= []).push(...value.split(',').map((v) => v.trim()));
+    this.boxes.forEach((box) => {
+      box.checked = (chosen[box.name] ?? []).includes(box.value);
+    });
+    this.input.value = params.get('q') ?? '';
+    if (!this.sort) return;
+    const [field, dir] = (params.get('sort') ?? '').split(/-(?=(?:asc|desc)$)/);
+    const value = `${this.alias[field] ?? field}-${dir}`;
+    this.sort.value = [...this.sort.options].some((option) => option.value === value) ? value : '';
+  }
+
+  // The URL from the controls; other parameters stay.
+  write() {
+    const url = new URL(window.location.href);
+    const names = new Set(this.boxes.map((box) => box.name));
+    [...names, ...Object.keys(this.alias), 'q', 'sort'].forEach((key) => url.searchParams.delete(key));
+    this.boxes.forEach((box) => {
+      if (box.checked) url.searchParams.append(box.name, box.value);
+    });
+    if (this.input.value.trim()) url.searchParams.set('q', this.input.value.trim());
+    if (this.sort?.value) url.searchParams.set('sort', this.sort.value);
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url);
+  }
+
+  // The cards in the chosen order: by name, or by a group, in the order of its options; ties keep the page's order.
+  order() {
+    const [field, dir] = this.sort.value.split('-');
+    const rank = Object.fromEntries(this.boxes.filter((box) => box.name === field).map((box, i) => [box.value, i]));
+    const key = ({ el, facets }) => (field === 'name' ? el.dataset.name : (rank[facets[field]?.[0]] ?? Infinity));
+    const sorted = field
+      ? [...this.items].sort((a, b) => (dir === 'desc' ? -1 : 1) * (field === 'name' ? key(a).localeCompare(key(b)) : key(a) - key(b) || 0))
+      : this.items;
+    sorted.forEach(({ el }) => this.list.append(el));
   }
 
   setupDetails() {
@@ -157,13 +210,15 @@ class QdFilterableIndex extends HTMLElement {
       if (on) shown += 1;
     });
 
+    if (this.sort) this.order();
+    this.write();
     this.count.textContent = String(shown);
     // The count names what it counts, one or many (the kit's 1.6): "1 story", "12 stories".
     this.countLabel.textContent = this.countLabel.dataset[shown === 1 ? 'one' : 'many'];
     this.list.hidden = shown === 0;
     this.empty.hidden = shown > 0;
     // The sidebar's clear button shows once a filter is on, as the kit's.
-    this.clearButtons[0].hidden = groups.length === 0;
+    this.clearButtons[0].hidden = groups.length === 0 && !this.sort?.value;
     // The sheet: the button says how many filters are on, Clear waits for something to clear, and the closing button
     // says how many results it shows.
     const active = this.boxes.filter((box) => box.checked).length;

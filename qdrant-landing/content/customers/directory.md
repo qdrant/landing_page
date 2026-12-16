@@ -7,15 +7,17 @@ section: filterable-index
 weight: 40
 label: "Explore What Leading Teams Build with Qdrant"
 filterTitle: "Filter and Sort"
+# The old page's sort, and its names for three groups (alias), so links shared from it keep working.
+sort: true
 searchPlaceholder: "Search Customer Stories"
 clearLabel: "Clear Filters"
 countLabel: [story, stories]
 groups:
   - {"id":"industry","label":"Industry","options":["Customer support","Developer tools","E-commerce","Financial services","GovTech","Healthcare","Hospitality","Legal tech","Media and entertainment","Security","Technology","Telecommunications"]}
   - {"id":"product","label":"Product","options":["Hybrid","Qdrant Cloud","Qdrant Enterprise","Self-managed"]}
-  - {"id":"size","label":"Size","options":["1-50","51-200","201-1000","1000+"]}
-  - {"id":"geography","label":"Geography","options":["Asia Pacific","Europe","Global","North America"]}
-  - {"id":"useCase","label":"Use Case(s)","options":["Customer support","E-commerce discovery","Generative AI","Graph RAG","Hybrid search","Media search","Multimodal search","Patent and legal research","RAG","Real-time analytics","Recommendations","Semantic search","Threat detection"]}
+  - {"id":"size","alias":"company_size","label":"Size","options":["1-50","51-200","201-1000","1000+"]}
+  - {"id":"geography","alias":"location","label":"Geography","options":["Asia Pacific","Europe","Global","North America"]}
+  - {"id":"useCase","alias":"use_cases","label":"Use Case(s)","options":["Customer support","E-commerce discovery","Generative AI","Graph RAG","Hybrid search","Media search","Multimodal search","Patent and legal research","RAG","Real-time analytics","Recommendations","Semantic search","Threat detection"]}
 items:
   - {"name":"&AI","title":"How &AI scaled global legal retrieval with Qdrant","meta":"5 min read","href":"/blog/case-study-and-ai/","logo":"and-ai","facets":{"industry":["Legal tech"],"product":["Qdrant Cloud"],"size":["51-200"],"geography":["Europe"],"useCase":["Patent and legal research","RAG","Hybrid search"]}}
   - {"name":"Alhena AI","title":"How Alhena AI unified its AI stack and improved ecommerce conversions with Qdrant","meta":"6 min read","href":"/blog/case-study-alhena/","logo":"alhena","facets":{"industry":["E-commerce"],"product":["Qdrant Cloud"],"size":["51-200"],"geography":["Europe"],"useCase":["Customer support","E-commerce discovery","Generative AI"]}}
