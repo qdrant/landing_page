@@ -107,7 +107,9 @@
 
     <div class="filterable-index__main">
       <div class="filterable-index__toolbar">
-        <label class="filterable-index__search">
+        {{- /* data-field: the cursor frame wraps this whole field, not the input inside it (js/page-space.js). KIT-PENDING,
+               keep on kit updates until the kit wraps the whole field itself or the look changes. */}}
+        <label class="filterable-index__search" data-field>
           <span class="visually-hidden">{{ $placeholder }}</span>
           {{ partial "marketing-26/icon.html" (dict "name" "search" "size" 16) }}
           <input class="filterable-index__search-input" type="search" placeholder="{{ $placeholder }}" autocomplete="off">

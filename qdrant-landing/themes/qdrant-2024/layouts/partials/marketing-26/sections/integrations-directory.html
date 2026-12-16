@@ -59,7 +59,9 @@
             {{- $c }} <span class="integrations-directory__tab-count" data-count>{{ len (where $items "category" $c) }}</span></button>
           {{- end }}
         </div>
-        <label class="integrations-directory__search">
+        {{- /* data-field: the cursor frame wraps this whole field, not the input inside it (js/page-space.js). KIT-PENDING,
+               keep on kit updates until the kit wraps the whole field itself or the look changes. */}}
+        <label class="integrations-directory__search" data-field>
           <span class="visually-hidden">{{ $placeholder }}</span>
           {{ partial "marketing-26/icon.html" (dict "name" "search" "size" 16 "class" "integrations-directory__search-icon") }}
           <input class="integrations-directory__search-input" type="search" placeholder="{{ $placeholder }}" autocomplete="off">

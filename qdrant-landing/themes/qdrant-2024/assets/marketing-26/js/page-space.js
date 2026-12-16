@@ -168,7 +168,14 @@ function cursorFrame(root) {
     const hit = e.target instanceof Element && !outside ? e.target.closest(CLICKABLE) : null;
     // A link stretched over its card (data-stretched) opens the whole card, so the frame wraps the card, as it does a
     // card that is a link (the kit, 2026-12-15).
-    const found = hit?.matches('[data-stretched]') ? (hit.closest('.web-plate-link') ?? hit) : hit;
+    // KIT-PENDING, keep on kit updates: a field drawn around its input (an icon beside it, the border on the wrapper,
+    // data-field) is wrapped whole, not the bare input inside it. The kit's dust-cursor.tsx wraps the input alone, so
+    // its frame sits inside the field's border (pin bb62f6a, 2026-12-16; the owner asked for this fix). When porting a
+    // newer dust-cursor.tsx, keep these lines and the data-field markers, even where the kit's code differs here.
+    // Remove them only when the kit wraps the whole field itself, or the cursor frame's or the fields' look changes
+    // so that this no longer applies.
+    const field = hit?.matches('input, select, textarea') ? hit.closest('[data-field]') : null;
+    const found = field ?? (hit?.matches('[data-stretched]') ? (hit.closest('.web-plate-link') ?? hit) : hit);
     const target = found && root.contains(found) && !found.closest("[aria-hidden='true']") ? found : null;
     button = own ? null : target;
     dustCursor.paused = !!target || own;
