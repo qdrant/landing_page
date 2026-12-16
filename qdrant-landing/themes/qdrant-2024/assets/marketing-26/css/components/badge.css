@@ -1,5 +1,7 @@
 /* The design system's Badge (kit: design-system/components/ui/badge.tsx), from its values in badge.css.
-   Outline is the one variant the website uses so far (Beta, Waitlist, release tags), set in mono. */
+   Outline is the variant the website uses for tags (Beta, Waitlist), set in mono. Tile puts a tag that should stand
+   out, like the announcement bar's version, on the icon tile's tint: its color, edge, and light come from the kit's
+   .web-tone-tag and .web-tone-indigo (web.css), set on the element by components/badge.html (design lead, 2026-12-16). */
 .badge {
   display: inline-flex;
   flex-shrink: 0;
@@ -23,6 +25,10 @@
     border-color: var(--border);
     background: var(--badge-outline-fill);
     color: var(--foreground);
+  }
+  /* No border of its own: the tile's 1px edge is an inset shadow (.web-tone-tag). */
+  &[data-variant="tile"] {
+    border-color: transparent;
   }
   &[data-font="mono"] {
     font-family: var(--qd-font-family-mono);

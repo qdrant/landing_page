@@ -229,6 +229,17 @@
   background-color: transparent;
 }
 
+/* The header's logo (OneTrust's company logo slot) and the footer's "Powered by OneTrust" are black images from
+   OneTrust's CDN, which vanish on the dark surface. On dark they're turned to the text colors: the header's to the
+   foreground (about 243, near var(--foreground)), the footer's to the muted foreground (about 145). Black already
+   reads on the light surface. */
+[data-theme="dark"] #onetrust-pc-sdk .ot-pc-logo img {
+  filter: brightness(0) invert(0.95);
+}
+[data-theme="dark"] #onetrust-pc-sdk .ot-pc-footer-logo img {
+  filter: brightness(0) invert(0.57);
+}
+
 /* The category switches, as the kit's Switch (design-system/components/ui/switch.tsx): the accent when on.
    OneTrust draws two markups: the classic one (input.switch-checkbox + label.ot-switch-label with an inner span and
    a knob) and the current one (input + span.ot-switch with a knob, in .ot-tgl). */

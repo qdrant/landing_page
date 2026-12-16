@@ -29,11 +29,14 @@ a.announcement-bar__line {
 .announcement-bar__text {
   color: var(--foreground);
 }
-/* The tag where the text names it (the kit, 2026-12-01: mr-0.5 inline-flex align-middle). */
+/* The tag where the text names it (the kit, 2026-12-01: mr-0.5 inline-flex). It fills the line's 20px box, aligned to
+   its top, so its number sits on the text's center and the line keeps its height, level with the link beside it: in
+   the middle it sat 1px low and pushed the text below the link's line (the kit's 1.4, align-top; design lead,
+   2026-12-16). */
 .announcement-bar__tag {
   display: inline-flex;
   margin-inline-end: 2px;
-  vertical-align: middle;
+  vertical-align: top;
 }
 .announcement-bar__more {
   display: inline-flex;
