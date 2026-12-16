@@ -96,7 +96,29 @@ export function sceneCanvas(host) {
  * data-drawn once it has drawn (the runtime's mountScene). Returns the cleanup.
  */
 export function mountCanvasScene(canvas, scene) {
-  return afterLoad(canvas, () => mountScene(canvas, scene, { read: readPalette }));
+  return afterLoad(canvas, () => mountScene(canvas, pausingClock(scene), { read: readPalette }));
+}
+
+/*
+ * KIT-PENDING, keep on kit updates: a scene's clock stops while the scene doesn't draw. The kit's runtime passes the
+ * time since the scene started, which keeps running while the scene is off screen or the tab is hidden; a scene that
+ * eases toward a time-based target then races to catch up on its return (the Home planet spun several times after
+ * the reader scrolled back up, vector-planet.tsx's yaw, pin bb62f6a, 2026-12-16; the kit's Studio does it too). Here
+ * any gap between frames over 250ms is taken out of the time the scene sees, so it carries on where it stopped.
+ * Remove this when the kit's runtime or its scenes stop counting the time they were paused.
+ */
+const GAP = 0.25;
+function pausingClock(scene) {
+  let paused = 0;
+  let last = -1;
+  return {
+    ...scene,
+    draw(ctx, state, t, pointer, size) {
+      if (last >= 0 && t - last > GAP) paused += t - last - 1 / 60;
+      last = t;
+      scene.draw(ctx, state, t - paused, pointer, size);
+    },
+  };
 }
 
 /*
