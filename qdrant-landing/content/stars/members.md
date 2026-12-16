@@ -7,7 +7,7 @@ columns: 4
 badge: Distinguished
 header:
   title: Meet The Stars
-  description: 23 Members
+  description: 24 Members
 profiles:
 - name: M K Pavan Kumar
   role: Data Scientist and Lead GenAI
@@ -127,4 +127,9 @@ profiles:
   location: United States
   photo: /img/stars/aditya-gupta.jpg
   linkedin: https://www.linkedin.com/in/adityagupta1994/
+- name: Akshay Kumar Sharma
+  role: Founder @ Wayzyy
+  location: India
+  photo: /img/stars/akshay-kumar-sharma.jpg
+  linkedin: https://www.linkedin.com/in/akshay-kumar-sharma-devvoyager/
 ---
