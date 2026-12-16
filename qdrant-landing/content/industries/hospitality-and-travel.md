@@ -1,4 +1,6 @@
 ---
+# Retired at the website relaunch: static/_redirects sends this URL elsewhere, so it stays out of sitemap.xml and llms.txt.
+sitemapExclude: true
 title: Hospitality & Travel
 description: Discover how Qdrant's vector search technology can transform the hospitality and travel industry by enhancing personalization, improving content discovery, and optimizing fraud detection.
 url: /hospitality-and-travel/

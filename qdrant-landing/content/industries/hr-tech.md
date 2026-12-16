@@ -1,4 +1,6 @@
 ---
+# Retired at the website relaunch: static/_redirects sends this URL elsewhere, so it stays out of sitemap.xml and llms.txt.
+sitemapExclude: true
 title: HR Tech & Talent Marketplaces
 description: Discover how Qdrant's vector search technology can transform HR marketplaces and recruitment platforms by powering intelligent job matching, resume search, and candidate recommendations.
 url: /hr-tech/

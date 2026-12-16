@@ -3,6 +3,9 @@
 # contents beside it, like the Bug Bounty page. The kit's web/content/legal.ts (impressum, in German as on the site) is this page's text, word for word;
 # the legal section renders this file's own Markdown, so the text stays editable here. Its H1 is the legal section's
 # title, the heading this text opened with; a fourth heading level is a bold line, as in the kit.
+# The old credits page, removed at the relaunch.
+aliases:
+  - /legal/credits/
 title: Impressum
 type: marketing-26/legal
 outputs: [html, markdown]

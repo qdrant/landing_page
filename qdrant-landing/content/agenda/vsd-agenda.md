@@ -1,4 +1,6 @@
 ---
+# Retired at the website relaunch: static/_redirects sends this URL elsewhere, so it stays out of sitemap.xml and llms.txt.
+sitemapExclude: true
 title: Vector Space Day SF — Agenda
 heading: AGENDA
 logo: /img/qdrant-logo.svg

@@ -1,4 +1,6 @@
 ---
+# Retired at the website relaunch: static/_redirects sends this URL elsewhere, so it stays out of sitemap.xml and llms.txt.
+sitemapExclude: true
 title: AI-Powered Vector Search for Smarter Shopping & Personalized E-Commerce
 description: ''
 url: /e-commerce/
