@@ -380,3 +380,26 @@ https://qdrant.com/*  https://qdrant.tech/:splat  301!
 /documentation/cloud-user-profile.md  /documentation/cloud-account-setup/user-profile.md  301!
 /documentation/cloud-user-profile/*   /documentation/cloud-account-setup/user-profile/:splat  301!
 /documentation/cloud-user-profile     /documentation/cloud-account-setup/user-profile/  301!
+
+# Website relaunch: retired pages (Marketing Site Page Tracker). Forced (!) because some still have content.
+# /rag/ is exact so /rag/rag-evaluation-guide/ stays live.
+/e-commerce/                       /  301!
+/healthcare/                       /  301!
+/hospitality-and-travel/           /  301!
+/hr-tech/                          /  301!
+/legal-tech/                       /  301!
+/advanced-search/                  /  301!
+/ai-agents/                        /  301!
+/data-analysis-anomaly-detection/  /  301!
+/rag/                              /  301!
+/recommendations/                  /  301!
+/use-cases/                        /  301!
+/cloud-inference/                  /  301!
+/enterprise-solutions/             /  301!
+/gpu-indexing/                     /  301!
+/quantization/                     /  301!
+/migrate-from-chroma/              /  301!
+/vector-space-day-sf-26/agenda/    /events/  301!
+/vector-space-day-sf-26/           /events/  301!
+/vector-space-day-sf-26-recap/     /events/  301!
+/lp/lucene/                        /lp/elasticsearch/  301!
