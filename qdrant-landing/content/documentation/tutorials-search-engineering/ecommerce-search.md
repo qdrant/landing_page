@@ -46,7 +46,7 @@ cta: "Try pickup-aware product search on a free Cloud cluster."
     id="goals"
     eyebrow="Goals"
     title="What You Will Build"
-    intro="A product search over the Wayfair WANDS dataset that you can run from this page. The code was tested with Qdrant 1.20.2, qdrant-client 1.20.0, FastEmbed 0.8.0, and Python 3.12."
+    intro="A product search over the [Wayfair WANDS dataset](https://github.com/wayfair/WANDS) that you can run from this page. The code was tested with Qdrant 1.20.2, qdrant-client 1.20.0, FastEmbed 0.8.0, and Python 3.12."
     compact=true
 >}}
 
@@ -80,7 +80,7 @@ By the end you will be able to do four things:
     id="explore"
     eyebrow="Explore the data"
     title="The WANDS Dataset"
-    intro="Wayfair WANDS has 42,994 home furnishing products and 233,448 human relevance judgments. Each judgment labels a product Exact, Partial, or Irrelevant for a query, so we can measure how good a ranking is. We use the 1,123 products judged for the query writing desk. WANDS has no stock, returns, or pickup data, so we simulate those fields from the product ID, and the maps on this page show the same idea in Amsterdam."
+    intro="[Wayfair WANDS](https://github.com/wayfair/WANDS) has 42,994 home furnishing products and 233,448 human relevance judgments. Each judgment labels a product Exact, Partial, or Irrelevant for a query, so we can measure how good a ranking is. We use the 1,123 products judged for the query writing desk. WANDS has no stock, returns, or pickup data, so we simulate those fields from the product ID, and the maps on this page show the same idea in Amsterdam."
     glow=true
 >}}
 
