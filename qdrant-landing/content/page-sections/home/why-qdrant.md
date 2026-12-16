@@ -23,7 +23,7 @@ rows:
     visual: { name: diagram, diagram: late-interaction, aspect: "552 / 368", phoneAspect: "1 / 1" }
   - title: Rerank Top Results With Score Formulas
     text: Boost scores with formulas over payload fields, and diversify the top results with MMR.
-    link: { label: Reranking on the Engine Page, href: "/qdrant-vector-database/#reranking" }
+    link: { label: Reranking on the Engine Page, href: "/qdrant-vector-database/#score-boosting" }
     visual: { name: diagram, diagram: rerank, aspect: "552 / 368" }
   - title: Compress Vectors With Quantization
     text: Compress vectors 4x to 32x with TurboQuant, and rescore top results with the original vectors.

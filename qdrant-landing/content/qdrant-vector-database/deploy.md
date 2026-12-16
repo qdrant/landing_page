@@ -12,19 +12,23 @@ header:
   action: { label: Learn More About Deployment Models, href: /documentation/shared-responsibility/ }
 stage: { name: diagram, diagram: deploy-stage, width: 760, aspect: "2 / 1", phoneAspect: "360 / 704", follow: true }
 items:
-  - icon: split
+  - id: sharding
+    icon: split
     title: Sharding and Replication
     text: Add nodes and Qdrant Cloud rebalances the shards. Replicate each shard across nodes, and the cluster keeps serving through node failures and rolling upgrades.
     link: { label: Explore Qdrant Cloud Resilience, href: /resilience/ }
-  - icon: earth
+  - id: multi-az
+    icon: earth
     title: Clusters Across Availability Zones
     text: On the Premium tier, Qdrant Cloud places each shard's replicas in different availability zones (AZs) of one region. If one zone goes down, the replicas in the other zones keep serving.
     link: { label: Learn More About Multi-AZ Clusters, href: "/documentation/cloud-premium/#multi-az-clusters" }
-  - icon: users
+  - id: multitenancy
+    icon: users
     title: Multitenancy
     text: Partition tenants by a payload field, and promote a growing tenant to its own shard.
     link: { label: Read the Multitenancy Guide, href: /documentation/deploy-and-scale/multitenant-search/ }
-  - icon: chart-line
+  - id: metrics
+    icon: chart-line
     title: Metrics and Alerts
     text: Scrape the OpenMetrics endpoints with Prometheus or Datadog. On Managed and Hybrid Cloud, the account owner also gets email alerts.
     link: { label: Explore Qdrant Cloud Observability, href: /observability/ }

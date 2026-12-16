@@ -9,7 +9,9 @@
     items   slice   required, maps of { title, text?, link? { label, href }, links? [{ label, href }], visual?
                     { name, ... }, visualFrame? "plate" | "none", tag?, icon?, detail? }: `tag` is the item's short
                     name on its tab (top with media, stack), `icon` a Lucide name before it (vertical, stack),
-                    `detail` a line under the active row (stack)
+                    `detail` a line under the active row (stack), `id` the item's anchor: a link to #<id>
+                    selects its tab and scrolls to the section (js/tabs.js; the kit's content gives items ids,
+                    as /qdrant-vector-database/#multivectors, but its FeatureTabs doesn't render them yet; KIT-PENDING)
     layout  string  optional:
                       "vertical" (default) the list on the start side, the media beside it; the active item shows
                                  its text, its link, and an indigo node on the list's rail;
@@ -121,7 +123,7 @@
           <div class="feature-tabs__rows" role="tablist" aria-orientation="vertical" aria-labelledby="{{ $titleId }}">
             {{- range $i, $item := .items }}
             {{- $name := $item.tag | default $item.title }}
-            <button class="feature-tabs__row" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }} data-tab-name="{{ $name }}">
+            <button class="feature-tabs__row" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}"{{ with $item.id }} data-anchor="{{ . }}"{{ end }} aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }} data-tab-name="{{ $name }}">
               <span class="feature-tabs__hairline" data-tabs-progress="line" aria-hidden="true"></span>
               <span class="feature-tabs__row-tag">{{ with $item.icon }}{{ partial "marketing-26/icon.html" (dict "name" . "size" 16 "class" "feature-tabs__row-icon") }}{{ end }}{{ $name }}</span>
               {{- with $item.detail }}<span class="feature-tabs__row-detail"{{ if $item.icon }} data-indent{{ end }}>{{ . }}</span>{{ end }}
@@ -147,7 +149,7 @@
         {{- range $i, $item := .items }}
         {{- $name := $item.tag | default $item.title }}
         <li>
-          <button class="feature-tabs__tab tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }} data-tab-name="{{ $name }}">{{ $name }}</button>
+          <button class="feature-tabs__tab tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}"{{ with $item.id }} data-anchor="{{ . }}"{{ end }} aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }} data-tab-name="{{ $name }}">{{ $name }}</button>
         </li>
         {{- end }}
       </ul>
@@ -174,7 +176,7 @@
       <ul class="feature-tabs__list tab-list web-tray" role="tablist" aria-labelledby="{{ $titleId }}">
         {{- range $i, $item := .items }}
         <li>
-          <button class="feature-tabs__tab tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>{{ $item.title }}</button>
+          <button class="feature-tabs__tab tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}"{{ with $item.id }} data-anchor="{{ . }}"{{ end }} aria-controls="{{ $base }}-panel-{{ $i }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>{{ $item.title }}</button>
         </li>
         {{- end }}
       </ul>
@@ -199,7 +201,7 @@
           {{- range $i, $item := .items }}
           <li class="feature-tabs__item">
             <svg class="node web-hex web-hex-clear feature-tabs__node" viewBox="0 0 7 8" aria-hidden="true"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg>
-            <button class="feature-tabs__tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}" aria-controls="{{ $base }}-{{ if $stage }}stage{{ else }}panel-{{ $i }}{{ end }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>
+            <button class="feature-tabs__tab" type="button" role="tab" id="{{ $base }}-tab-{{ $i }}"{{ with $item.id }} data-anchor="{{ . }}"{{ end }} aria-controls="{{ $base }}-{{ if $stage }}stage{{ else }}panel-{{ $i }}{{ end }}" aria-selected="{{ eq $i 0 }}"{{ if ne $i 0 }} tabindex="-1"{{ end }}>
               <span class="heading-card feature-tabs__tab-title">{{ with $item.icon }}{{ partial "marketing-26/icon.html" (dict "name" . "size" 16 "class" "feature-tabs__tab-icon") }}{{ end }}{{ $item.title }}</span>
               {{- with $item.text }}<span class="text-small feature-tabs__tab-text">{{ . }}</span>{{ end }}
             </button>

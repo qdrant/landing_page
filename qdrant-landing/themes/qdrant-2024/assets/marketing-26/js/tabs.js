@@ -18,6 +18,8 @@
  *     is over this element, and stop for good once the reader picks one. The line always fills from left to right,
  *     1px (the kit, 2026-12-15: its countdown option, a shrinking line, is gone). data-autoplay-delay="ms" holds every
  *     tab unlit (data-waiting) before the first one lights up. Still, with no wait, for reduced motion.
+ *   - a tab with data-anchor (an item's `id`) is selected when the address's #fragment names it, on load and on
+ *     hashchange, and the section scrolls into view.
  *   - a stepper (the section's [data-tabs-stepper]: a "N / M" counter and arrow buttons, components/arrow-buttons.html)
  *     steps to the previous and next tab, looping, with each button named after the tab it goes to.
  */
@@ -69,11 +71,26 @@ class QdTabs extends HTMLElement {
     this.select(start);
     this.setAttribute('data-enhanced', '');
     this.autoplay();
+
+    // KIT-PENDING: the kit's content gives items ids and its Home links to them, but its FeatureTabs renders neither
+    // the ids nor a way to reach a tab (pin bb62f6a, 2026-12-16). Switch to the kit's behavior once it has one.
+    // A link to one tab (#multivectors: an item's `id`, data-anchor on its tab) has no element to land on, since
+    // the panel is hidden: select the tab, as a reader's pick, and scroll to the section.
+    this.anchored = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const index = id ? this.tabs.findIndex((tab) => tab.dataset.anchor === id) : -1;
+      if (index < 0) return;
+      this.pick(index);
+      (this.closest('section') ?? this).scrollIntoView({ block: 'start' });
+    };
+    addEventListener('hashchange', this.anchored);
+    this.anchored();
   }
 
   disconnectedCallback() {
     clearTimeout(this.timer);
     clearTimeout(this.wait);
+    removeEventListener('hashchange', this.anchored);
   }
 
   // The tab `by` steps from the selected one, looping.
