@@ -207,6 +207,8 @@ POST /collections/{collection_name}/points/query/batch
 
 ![Section 6](/blog/qdrant-1.21.x/section-6.png)
 
+Other noteworthy changes since version 1.20.0:
+
 - **Enforce Tenant Filters:** In a [multitenant collection](/documentation/manage-data/multitenancy/#enforce-tenant-filters), a read without a tenant filter can return the points of every tenant. With the new [`require_tenant_filter` strict mode option](/documentation/ops-configuration/administration/#require-a-tenant-filter), Qdrant rejects filter-based reads that don't match on a tenant key.
 - **Geo Distance to the Nearest Point:** When a payload field holds several geo points, the [`geo_distance` formula](/documentation/search/search-relevance/#score-boosting) now uses the distance to the nearest one, for example the closest branch of a store chain.
 - **Replication Factor Warning:** [Collection info](/documentation/scaling/distributed_deployment/#replication-factor) now warns when a collection's `replication_factor` is higher than the number of nodes, because a node can hold only one replica of a shard.
