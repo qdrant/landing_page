@@ -130,6 +130,15 @@ Pages whose folder holds other pages (home, blog, pricing, security, events)
 keep their section files in `content/page-sections/`. Read the `marketing-*`
 skills before changing anything in it.
 
+**Marketing pages are always dark.** `partials/marketing/theme-init.html` sets
+`data-theme="dark"` on every marketing page, ignoring the OS setting and any
+choice saved by the documentation's theme switch, until marketing gets a theme
+switch of its own. This is a deliberate decision (December 2026), not drift
+from the kit: a brand kit update must not bring back the system-following
+theme, and nobody should change it until the team asks. Keep the light theme's
+CSS working, since the switch will need it. The catalog is the one exception:
+its theme buttons still switch between both themes.
+
 ## Every page has two outputs
 
 A content page renders as HTML and as Markdown at `<url>/index.md`. The Markdown

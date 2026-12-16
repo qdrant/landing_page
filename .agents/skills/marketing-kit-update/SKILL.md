@@ -39,6 +39,12 @@ expected and not a page change.
 - New pages, even when the kit adds them, and drafts always.
 - Copy changes in the kit's page content (`web/content/<page>.ts`,
   `web/pages/`). Report them, don't apply them.
+- How the page picks its theme. Marketing pages are dark only, on purpose
+  (`partials/marketing/theme-init.html`, decided 2026-12-16), until the team
+  adds a theme switch and says so. Keep that even when the kit follows the
+  system setting or adds a theme toggle; report a kit toggle instead of
+  porting it. Theme tokens and light theme CSS stay in scope, so port those
+  as usual.
 
 The kit's shared data is component data, not page copy, so it is in scope:
 `web/content/site.ts` (navbar and footer, ours in
