@@ -52,7 +52,10 @@
     {{- end }}
     <span>Up and right is better</span>
   </figcaption>
-  <table class="visually-hidden">
+  {{- /* The wrapper hides the table, not the table itself: Firefox and Safari draw a caption outside its table's
+         box, so clipping only the table left the caption over the chart (the kit's fix, PR #120). */}}
+  <div class="visually-hidden">
+  <table>
     <caption>{{ .label }}</caption>
     <thead><tr><th scope="col">Dataset</th><th scope="col">Engine</th><th scope="col">Best requests/s at precision 0.95 or higher</th></tr></thead>
     <tbody>
@@ -64,6 +67,7 @@
       {{- end }}
     </tbody>
   </table>
+  </div>
 </figure>
 
 {{- /* One dataset's panel, the kit's FrontierPanel: its defaults (fs 9, padL 52) are the wide drawing's; the phone's

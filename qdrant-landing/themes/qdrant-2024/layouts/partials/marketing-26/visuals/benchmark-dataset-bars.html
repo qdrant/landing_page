@@ -57,7 +57,10 @@
     <span>* {{ .note }}</span>
     {{- end }}
   </figcaption>
-  <table class="visually-hidden">
+  {{- /* The wrapper hides the table, not the table itself: Firefox and Safari draw a caption outside its table's
+         box, so clipping only the table left the caption over the chart (the kit's fix, PR #120). */}}
+  <div class="visually-hidden">
+  <table>
     <caption>{{ .label }}</caption>
     <thead><tr><th scope="col">Dataset</th>{{ range index $data (index $names 0) }}<th scope="col">{{ .engine }}</th>{{ end }}</tr></thead>
     <tbody>
@@ -66,6 +69,7 @@
       {{- end }}
     </tbody>
   </table>
+  </div>
 </figure>
 
 {{- /* One dataset's panel, the kit's DatasetBars `panel`, at ox, oy and its width. */ -}}
