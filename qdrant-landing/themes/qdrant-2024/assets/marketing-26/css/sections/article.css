@@ -297,6 +297,16 @@
   & a:not([class]):hover {
     color: var(--web-link-hover);
   }
+  /* Goldmark's footnote links (the number in the text and the way back from the note) carry a class, so the rule
+     above skips them: the same look, or the number reads as plain text. */
+  & :is(a.footnote-ref, a.footnote-backref) {
+    color: var(--web-link);
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
+  & :is(a.footnote-ref, a.footnote-backref):hover {
+    color: var(--web-link-hover);
+  }
   & :is(ul, ol) {
     display: flex;
     flex-direction: column;

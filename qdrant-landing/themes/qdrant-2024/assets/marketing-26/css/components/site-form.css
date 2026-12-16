@@ -270,8 +270,11 @@ textarea.site-form__control,
     & br + br {
       display: none;
     }
+    /* Underlined: in a sentence, the link's color alone doesn't set it apart (axe's link-in-text-block). */
     & a {
       color: var(--web-link) !important;
+      text-decoration-line: underline;
+      text-underline-offset: 4px;
     }
   }
   /* A field's help text, between its label and its control. */
@@ -316,6 +319,8 @@ textarea.site-form__control,
 
     & a {
       color: var(--web-link);
+      text-decoration-line: underline;
+      text-underline-offset: 4px;
     }
   }
   /* A group of radios or checkboxes, 12px apart (RadioGroup's gap). */
