@@ -5,8 +5,12 @@
 
   Params:
     page    Page    required
-    header  map     required { kicker?, title, description?, action? { label, href } }; the action is a button
-    steps   slice   required, maps of { label?, title?, text, icon?, link? { label, href } }; a label shows under the
+    header  map     required { kicker?, title, description?, action? { label, href }, layout? }; the action is a
+                    button; in the row layout, `layout` is a section-header layout ("split" puts the text and its
+                    button on the right of the heading from lg, and the steps then start 80px under it; the kit's
+                    3b68eb3, design lead, 2026-12-15)
+    steps   slice   required, maps of { label?, title?, text, icon?, link? { label, href } }; text may mark `code`,
+                    **bold**, and [links](href) (lib/inline.html), and a long word breaks; a label shows under the
                     number only when given; icon (a Lucide name) takes the number's place on the tile, for stages
                     that aren't a count (the kit's icon flow, 2.1, 2026-12-09); link is one arrow link under the text
     layout  string  optional: "row" (default, side by side on a line through the numbers) or "list" (down a line
@@ -14,7 +18,8 @@
                     lead, 2026-12-03)
 
   The number's tile sits on the line where a node was, centered on it and 8px clear of it (web.css .web-tile-clear).
-  Three steps per row from md, four when there are four; in the row the texts sit 48px apart. In the list the steps
+  Three steps per row from md; four two by two at md and four across from lg (the kit's 2.2); in the row the texts
+  sit 48px apart. In the list the steps
   start level with the heading's title, not its kicker, the line half a tile in, and each step is at least as tall as
   its tile, so the next starts 40px after the tile or the text.
 */ -}}
@@ -28,8 +33,9 @@
 <section class="steps section" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
   <div class="section__inner steps__inner">
     {{- with .header }}
-    <div class="steps__head">
-      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId
+    {{- $headLayout := cond (eq $layout "row") (.layout | default "stacked") "stacked" }}
+    <div class="steps__head"{{ if hasPrefix $headLayout "split" }} data-split{{ end }}>
+      {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "layout" $headLayout
           "kicker" .kicker "title" .title "description" .description "action" .action) }}
     </div>
     {{- end }}
@@ -39,7 +45,7 @@
         <span class="steps__number web-tile-clear">{{ if $s.icon }}{{ partial "marketing-26/components/icon-tile.html" (dict "icon" $s.icon "index" $i) }}{{ else }}{{ partial "marketing-26/components/icon-tile.html" (dict "number" (printf "%02d" (add $i 1)) "index" $i) }}{{ end }}</span>
         {{- with $s.label }}<span class="steps__label">{{ . }}</span>{{ end }}
         {{- with $s.title }}<h3 class="heading-card">{{ . }}</h3>{{ end }}
-        <p class="text-body"{{ if not $s.title }} data-lead{{ end }}>{{ $s.text }}</p>
+        <p class="text-body steps__text"{{ if not $s.title }} data-lead{{ end }}>{{ partial "marketing-26/lib/inline.html" $s.text }}</p>
         {{- with $s.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href) }}{{ end }}
       </li>
       {{- end }}

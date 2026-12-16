@@ -3,12 +3,17 @@
  * (partials/marketing-26/visuals/shape-radial.html renders the first preset). This script steps through the presets
  * every 7.5s (the kit's CYCLE, useCycle) until the reader picks one, and eases the shape to each in 900ms with a slow
  * start and stop (ease-in-out cubic, the kit's useTween). The presets are the ARIA tabs pattern: arrow keys move and
- * select. Nothing moves for reduced motion: the shape jumps to a picked preset.
+ * select. Nothing moves for reduced motion: the shape jumps to a picked preset. It also keeps the axis labels 10px on
+ * screen at any width, as the kit does (labelSize, from the drawing's width): the drawing scales with its box, so their
+ * size in its own units grows as it narrows.
  */
 const CYCLE = 7500;
 const TWEEN = 900;
 const C = 180;
 const R = 132;
+// The drawing's width in its own units (the viewBox, -40 0 440 360) and the labels' size on screen.
+const WIDE = 440;
+const LABEL = 10;
 
 const corner = (i, n, r) => {
   const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
@@ -29,6 +34,14 @@ class QdShapeRadial extends HTMLElement {
     this.index = 0;
     this.values = this.def.presets[0].values.map(Number);
 
+    const svg = this.label;
+    if (svg) {
+      this.resize = new ResizeObserver(() => {
+        if (svg.clientWidth) svg.style.setProperty('--shape-label-size', `${((LABEL * WIDE) / svg.clientWidth).toFixed(2)}px`);
+      });
+      this.resize.observe(svg);
+    }
+
     this.tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => this.pick(i));
       tab.addEventListener('keydown', (event) => {
@@ -48,6 +61,7 @@ class QdShapeRadial extends HTMLElement {
   disconnectedCallback() {
     clearInterval(this.timer);
     cancelAnimationFrame(this.frame);
+    this.resize?.disconnect();
     this.def = null;
   }
 

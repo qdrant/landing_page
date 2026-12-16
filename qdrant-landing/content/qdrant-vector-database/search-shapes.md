@@ -1,10 +1,9 @@
 ---
-# One row, so its tag is the kicker and its title the section's heading.
+# One row, so its title is the section's heading.
 section: feature-rows
 weight: 20
 rows:
-  - tag: Search Workloads
-    title: Search Comes in Every Shape and Size
+  - title: Search Comes in Every Shape and Size
     text: "Users and agents ask their data different kinds of questions. Each kind needs its own retrieval. Qdrant is vector-first because vectors cover every kind: sparse vectors for keywords, dense vectors for meaning, and multimodal vectors for images and text."
     link: { label: Read the Vector Database Article, href: /articles/what-is-a-vector-database/ }
     # The kit's ShapeHero with the page's workloads (searchShapeUseCases): illustrative, not measured.

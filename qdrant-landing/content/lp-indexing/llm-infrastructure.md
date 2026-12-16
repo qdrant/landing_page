@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 40
 header:
-  kicker: LLM infrastructure
   title: Fit Qdrant Into Your LLM Infrastructure
   description: In LLM application architecture, Qdrant is the retrieval layer. It finds the context each prompt needs, which puts LLM context management inside the query.
 items:

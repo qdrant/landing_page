@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 40
 header:
-  kicker: Managed vector database
   title: Let Qdrant Cloud Run the Cluster for You
   description: Qdrant Cloud runs the same engine as a managed service on AWS, GCP, or Azure, and handles operations like scaling and upgrades for you.
 items:

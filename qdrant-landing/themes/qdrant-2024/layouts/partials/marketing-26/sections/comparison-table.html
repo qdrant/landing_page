@@ -1,6 +1,7 @@
 {{- /*
   comparison-table: a comparison in a real table: hairline rows, the first column the label, values as checks,
-  dashes, or the site's own words. On phones (below md; below lg for versus, whose cells all hold text), one column at a
+  dashes, or the site's own words. On phones (below md; below lg for versus, whose cells all hold text, and for three
+  columns or more, whose row labels ran to three to six lines at 768px, the kit's 1.7), one column at a
   time instead, picked in a row of tabs over the rows (the highlighted column first), each row its label beside that
   column's value, and its button under them (<qd-tabs>, js/tabs.js; design lead, 2026-12-02); without JS every column
   shows, one after the other. Nothing scrolls sideways.
@@ -24,9 +25,10 @@
 {{- if not (in (slice "plans" "versus" "matrix") $layout) }}{{ errorf "marketing-26/comparison-table: layout %q is not plans, versus, or matrix" $layout }}{{ end -}}
 {{- $columns := .columns -}}
 {{- $span := add (len $columns) 1 -}}
+{{- $wide := or (eq $layout "versus") (gt (len $columns) 2) -}}
 {{- $titleId := printf "%s-title" (urlize .header.title) -}}
 
-<section class="comparison section" data-spacing="default" data-layout="{{ $layout }}" aria-labelledby="{{ $titleId }}">
+<section class="comparison section" data-spacing="default" data-layout="{{ $layout }}"{{ if $wide }} data-wide{{ end }} aria-labelledby="{{ $titleId }}">
   <div class="section__inner comparison__inner">
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict

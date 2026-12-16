@@ -38,8 +38,8 @@
   {{- end }}
   <p class="in-action__note">A quarter of the storage, with recall level with float32. At 4 bits, 8x smaller, recall was 93.0 vs 96.3 on dbpedia-openai-ada.</p>
   <div class="in-action__links">
-    {{- partial "marketing-26/components/arrow-link.html" (dict "label" "Read the 1.20 Benchmark" "href" "/blog/qdrant-1.20-performance/" "size" "sm") }}
-    {{- partial "marketing-26/components/arrow-link.html" (dict "label" "See All TurboQuant Results" "href" "/articles/turboquant-quantization/" "size" "sm") }}
+    {{- partial "marketing-26/components/arrow-link.html" (dict "label" "Read the 1.20 Benchmark" "href" "/blog/qdrant-1.20-performance/") }}
+    {{- partial "marketing-26/components/arrow-link.html" (dict "label" "See All TurboQuant Results" "href" "/articles/turboquant-quantization/") }}
   </div>
 {{- else if eq .figure "pipnn" }}
   {{- /* Every bar fills like a build timer at one speed (84 s of build in 4.2 s), so PiPNN's stops in proportion to
@@ -56,8 +56,8 @@
   {{- end }}
   <p class="in-action__note">PiPNN (top bar) against the default HNSW builder (bottom bar), same graph settings.</p>
   <div class="in-action__links">
-    {{- partial "marketing-26/components/arrow-link.html" (dict "label" "Read the PiPNN Results" "href" "/blog/pipnn-faster-index-builds/" "size" "sm") }}
-    {{- partial "marketing-26/components/arrow-link.html" (dict "label" "See How PiPNN Works" "href" "/articles/faster-indexing-at-scale-with-pipnn/" "size" "sm") }}
+    {{- partial "marketing-26/components/arrow-link.html" (dict "label" "Read the PiPNN Results" "href" "/blog/pipnn-faster-index-builds/") }}
+    {{- partial "marketing-26/components/arrow-link.html" (dict "label" "See How PiPNN Works" "href" "/articles/faster-indexing-at-scale-with-pipnn/") }}
   </div>
 {{- else if eq .figure "gridstore" }}
   {{- /* The lines draw left to right on a loop; the blocks free and refill (js: each tick the next write takes the

@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 20
 rows:
-  - tag: Why Qdrant
-    title: Filter Exactly and Keep Selective Filters on the Graph
+  - title: Filter Exactly and Keep Selective Filters on the Graph
     points:
       - label: A filter returns the points that match it.
         text: Payload indexes evaluate each condition exactly, so a filtered result set holds matching points only.

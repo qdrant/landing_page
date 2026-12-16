@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 30
 header:
-  kicker: Rust client
   title: Call It From Rust With the Official Client
   description: Qdrant ships an official Rust client crate alongside Python, Go, Java, .NET, and JavaScript clients, over gRPC or REST.
 items:

@@ -16,6 +16,18 @@
   inline-size: 100%;
   block-size: auto;
 }
+/* Each chart has a second, narrow drawing for phones, its panels in one column (the kit's ChartBox `phone`,
+   responsiveness check, 2026-12-15): it shows under 640px, the wide one from 640px. */
+.benchmark-figure__svg[data-layout="phone"] {
+  @media (width >= 640px) {
+    display: none;
+  }
+}
+.benchmark-figure__svg[data-layout="wide"] {
+  @media (width < 640px) {
+    display: none;
+  }
+}
 .benchmark-figure__title {
   fill: var(--foreground);
   font-family: var(--qd-font-family-mono);
@@ -30,6 +42,19 @@
 .benchmark-figure__value {
   fill: var(--foreground);
   font-size: 10px;
+}
+/* The frontier chart's PRECISION under its 2x2 panels; on phones, each panel's own, with its ticks and title larger
+   (the kit's FrontierPanel fs 10, titleFs 12). */
+.benchmark-figure__x-name {
+  fill: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: 10px;
+}
+[data-layout="phone"] .benchmark-figure__tick {
+  font-size: 10px;
+}
+[data-layout="phone"] .benchmark-figure__title {
+  font-size: 12px;
 }
 .benchmark-figure__label {
   fill: var(--muted-foreground);
@@ -72,6 +97,7 @@
   gap: var(--qd-spacing-4) var(--qd-spacing-24);
   color: var(--muted-foreground);
   font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
 }
 .benchmark-figure__key {
   display: inline-flex;

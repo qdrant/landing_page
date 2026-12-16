@@ -3,7 +3,6 @@ section: carousel
 itemLabel: demo
 weight: 20
 header:
-  kicker: Demos
   title: Run the Same Qdrant Queries on a Device or a Cluster
   description: 'Run the filters, hybrid queries, and sync you know from a Qdrant server on robots, wearables, cameras, and field hardware. Each demo runs on real footage: open one, search it, then read the code.'
 items:

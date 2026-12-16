@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 50
 header:
-  kicker: Results
   title: Why Enterprise Teams Picked the Rust Engine
 items:
   - title: Bayer

@@ -46,3 +46,17 @@
   letter-spacing: -0.025em;
   text-align: center;
 }
+/* The funding line (the kit's backers.tsx): stacked at the left on phones, 12px apart; from sm one row at the grid's
+   right edge, 32px apart. */
+.backers__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+
+  @media (width >= 640px) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: var(--qd-spacing-32);
+  }
+}

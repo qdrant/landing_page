@@ -3,10 +3,11 @@
   integration's logo (brand, its id in the kit's brand-logos.ts) in one muted color, the customer's mono logo at a
   balanced size, or the company name set as text when there is no logo.
 
-  Params: a logo map { name, logo?, brand? }
+  Params: a logo map { name, logo?, brand? }, and small? (bool: a smaller area for a partner's logo, so a wide wordmark
+  fits a split layout's small card)
 */ -}}
 {{- $brand := "" -}}
-{{- with .brand }}{{ $brand = partial "marketing-26/components/brand-logo.html" (dict "id" . "area" 2000 "max" 40 "class" "logo-mark logo-mark--brand") }}{{ end -}}
+{{- with .brand }}{{ $brand = partial "marketing-26/components/brand-logo.html" (dict "id" . "area" (cond $.small 1200 2000) "max" (cond $.small 32 40) "class" "logo-mark logo-mark--brand") }}{{ end -}}
 {{- if $brand -}}
   {{- $brand -}}
 {{- else if .logo -}}

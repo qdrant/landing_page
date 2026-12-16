@@ -3,7 +3,6 @@ section: steps
 weight: 60
 layout: row
 header:
-  kicker: How to Join
   title: Joining Is Simple
 steps:
 - label: 5 min

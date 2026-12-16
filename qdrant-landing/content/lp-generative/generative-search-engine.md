@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 20
 rows:
-  - tag: Generative search engine
-    title: Retrieve the Right Context for Every Generated Answer
+  - title: Retrieve the Right Context for Every Generated Answer
     text: A generative search engine writes its answer from the results retrieval hands it. When the search returns the right passages, the LLM has what it needs to answer well. Qdrant, an open source vector search engine written in Rust, runs that retrieval step.
     points:
       - label: Match keywords and meaning in one call.

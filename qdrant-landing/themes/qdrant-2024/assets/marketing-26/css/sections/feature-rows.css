@@ -32,6 +32,15 @@
   @media (width >= 1024px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--web-split-gap);
+
+    /* split="form": the signup form's 5:7 with its 96px gap, the media in the wide column (the kit's 2.1). */
+    [data-split="form"] & {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: var(--qd-spacing-96);
+    }
+    [data-split="form"] &[data-media="left"] {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
   }
 }
 .feature-rows__text {

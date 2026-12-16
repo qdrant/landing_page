@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 20
 rows:
-  - tag: HNSW index
-    title: Tune One HNSW Index for Speed and Recall
+  - title: Tune One HNSW Index for Speed and Recall
     text: Qdrant indexes dense vectors with HNSW, the graph behind fast similarity search at scale. It finds nearest neighbors in a fraction of the comparisons a full scan takes.
     points:
       - label: Tune build and search separately.

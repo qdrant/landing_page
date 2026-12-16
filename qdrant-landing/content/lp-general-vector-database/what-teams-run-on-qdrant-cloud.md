@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 50
 header:
-  kicker: Results
   title: What Teams Run on Qdrant Cloud
 items:
   - title: Bayer

@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 50
 header:
-  kicker: Results
   title: What Teams Measured After Their Own Comparison
 items:
   - title: Bayer

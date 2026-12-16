@@ -3,13 +3,13 @@
  * BrowserWindow (web/visuals/browser-window.tsx, chrome "glass", the decided frame since 2026-12-01).
  *
  * - Scales the window to its column, up to data-max-width, never under data-min-scale; under it (a phone) it keeps
- *   that scale and runs past the column to the screen's right edge. The glass's 6px sides are on the page, so they
+ *   that scale and runs past the column to the screen's right edge. The glass's 4px sides are on the page, so they
  *   come off the column's width before the app is fitted (the kit's fit()).
  * - Keeps its size: the frame is data-height tall whatever the app shows (the kit's "A product screen keeps its size",
  *   2026-12-01, which replaced hugging the screen).
  * Without this script the CSS shows the window at a scale per screen width.
  */
-const SIDE = 6; // the glass's sides, px on the page (the kit's chromes.glass.side)
+const SIDE = 4; // the glass's sides, px on the page (the kit's chromes.glass.side, 4px since 2026-12-03)
 
 class QdBrowserWindow extends HTMLElement {
   connectedCallback() {

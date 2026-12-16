@@ -10,12 +10,21 @@
                           { title, text?, icon? (Lucide name), tag?, link? { label, href }, button? bool
                             (the link as a secondary button, for a card that ends in a call to action, the kit's
                             1.10, 2026-12-10),
-                            links? [{ label, href }] (several, in a row), href? (the title itself links), id?,
+                            links? [{ label, href, download? bool (the link downloads its file), png? bool (the
+                            href is an SVG and the link downloads it as a PNG drawn in the browser,
+                            components/png-download.html; Brand Resources, the kit's 2026-12-15) }] (several, in a
+                            row), href? (the title itself links), id?,
                             points? [{ label?, text, icon? }], wide? bool, visual? { name, ... },
-                            visualPlacement? "side" | "center", cover? { name, ... } }
-    header      map     optional { kicker?, title, description?, action? { label, href } }; left out when the
-                        grid continues the section before it
-    columns     int     optional: 2, 3 (default), or 4
+                            visualPlacement? "side" | "center", cover? { name, ... }, plain? bool (the item sits
+                            on the page, not on a card, its edges on the container's, with the heading-to-content
+                            gap under it before the cards; design lead, 2026-12-15, Hybrid Cloud's Cloud Console
+                            row) }
+    header      map     optional { kicker?, title, description?, action? { label, href }, layout? (a section-header
+                        layout: "stacked", "split" (the text and button on the right of the heading from lg),
+                        "split-top", "action", "action-top"; "action" with an action, else "stacked", by default) };
+                        left out when the grid continues the section before it
+    columns     int     optional: 2, 3 (default), or 4 (two across from md, four from lg; with covers four only from
+                        xl, the kit's 1.12)
     appearance  string  optional: "cards" (default, each on a plate), "cells" (a grid of cards, web.css .web-grid; a
                         hairline grid until 2026-12-14), "index" (the heading held on the left, sticky from lg, the
                         features as rows of a hairline list on the right: marker and title, then the text and link
@@ -30,7 +39,8 @@
     tight       string  optional: "start", "end", or "both", that side of the section at the compact 80px from lg too,
                         where it continues the section next to it (layout.css; the kit's Resilience, 2026-12-10)
 
-  A wide card takes the whole row. With a visual placed "center", its points sit around the visual, half on each
+  A wide card takes the whole row. With a visual at its side, its text is one box at 44ch, 14px, the title balanced
+  (the kit, design lead, 2026-12-15). With a visual placed "center", its points sit around the visual, half on each
   side, each with its icon on a tile. A cover is a visual across the top of a card, before its marker: a demo's
   drawing (a diagram with width "full") or a drawing; framed in a hairline, 16px from the card's edges.
 
@@ -122,11 +132,13 @@
     {{- else }}
     {{- with .header }}
       {{- partial "marketing-26/components/section-header.html" (dict
-          "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
+          "layout" (.layout | default (cond (isset . "action") "action" "stacked")) "id" $titleId
           "kicker" .kicker "title" .title "description" .description "action" .action) }}
     {{- end }}
     {{- if .items }}
-    <ul class="feature-grid__items{{ if eq $appearance "cells" }} web-grid{{ end }}" data-appearance="{{ $appearance }}" data-columns="{{ $columns }}">
+    {{- $covers := false }}
+    {{- range .items }}{{ if .cover }}{{ $covers = true }}{{ end }}{{ end }}
+    <ul class="feature-grid__items{{ if eq $appearance "cells" }} web-grid{{ end }}" data-appearance="{{ $appearance }}" data-columns="{{ $columns }}"{{ if $covers }} data-covers{{ end }}>
       {{- range $i, $item := .items }}
         {{- $markerHTML := "" }}
         {{- if and (eq $marker "icon") $item.icon }}
@@ -139,7 +151,13 @@
         {{- $link := "" }}
         {{- if $item.links }}
           {{- $html := "" }}
-          {{- range $item.links }}{{ $html = printf "%s%s" $html (partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm")) }}{{ end }}
+          {{- range $item.links }}
+            {{- if .png }}
+              {{- $html = printf "%s%s" $html (partial "marketing-26/components/png-download.html" (dict "page" $page "label" .label "href" .href "size" "sm")) }}
+            {{- else }}
+              {{- $html = printf "%s%s" $html (partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "download" .download)) }}
+            {{- end }}
+          {{- end }}
           {{- $link = printf `<div class="feature-grid__links">%s</div>` $html }}
         {{- else }}
           {{- with $item.link }}
@@ -155,8 +173,8 @@
         {{- with $item.href }}{{ $ext := partial "marketing-26/lib/external-link.html" . }}{{ $title = printf `<a class="web-link-quiet" href="%s"%s>%s%s</a>` (htmlEscape .) (string $ext.attrs) $title (string $ext.note) }}{{ end }}
         {{- $visual := partial "marketing-26/lib/visual.html" (dict "page" $page "visual" $item.visual) }}
         {{- $placement := $item.visualPlacement | default "side" }}
-      <li class="feature-grid__item{{ if eq $appearance "cards" }} card web-plate web-plate-simple{{ end }}"
-        {{- if $item.wide }} data-wide{{ end }}{{ with $item.id }} id="{{ . }}"{{ end }}>
+      <li class="feature-grid__item{{ if and (eq $appearance "cards") (not $item.plain) }} card web-plate web-plate-simple{{ end }}"
+        {{- if $item.wide }} data-wide{{ end }}{{ if $item.plain }} data-plain{{ end }}{{ with $item.id }} id="{{ . }}"{{ end }}>
         {{- if and $item.wide $visual (eq $placement "center") }}
           {{- /* A wide card about its visual: the title above, the points around the visual, the link under it. */}}
           {{- $points := $item.points | default slice }}

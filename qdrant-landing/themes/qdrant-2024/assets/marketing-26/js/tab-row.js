@@ -26,7 +26,8 @@ function enhance(row) {
   };
   const show = (smooth) => {
     const max = row.scrollWidth - row.clientWidth;
-    const tab = [...row.children].find((el) => el.matches(SELECTED) || el.querySelector('input:checked'));
+    // A tab is the row's child, or inside it (a list item holding the tab button, as in the feature tabs).
+    const tab = [...row.children].find((el) => el.matches(SELECTED) || el.querySelector(SELECTED));
     if (max <= 0 || !tab) return mark();
     const box = row.getBoundingClientRect();
     const at = (el) => el.getBoundingClientRect().left - box.left + row.scrollLeft;

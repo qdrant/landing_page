@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 50
 header:
-  kicker: High-performance search at scale
   title: From Prototype to Billions of Vectors
   description: Qdrant is a vector search engine built entirely in-house, from the search algorithms to the storage engine. It's written in Rust.
 items:

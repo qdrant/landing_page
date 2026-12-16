@@ -6,7 +6,7 @@
   Full, the home's footer on every page (the kit, design lead, 2026-12-14): the brand (the logo, and the social marks as
   outline icons under it) and the link columns in one card across the container, then the newsletter sign-up and the
   certification badges in cards under it, the cards' gap apart, then the legal bar with the copyright and the live status
-  link. Each card 40px inside. Minimal: the legal bar only, for landing pages. It follows the page theme; the link
+  link. Each card 40px inside, 24px on phones. Minimal: the legal bar only, for landing pages. It follows the page theme; the link
   columns stack two by two on phones, the brand across the row. The stars show over it (data-web-stars).
 
   Params:
@@ -67,7 +67,7 @@
         <p class="footer__card-title">{{ $data.badgesTitle | default "Security and compliance" }}</p>
         <ul class="footer__badges" aria-label="{{ $data.badgesLabel | default "Compliance" }}">
           {{- range $data.badges }}
-          <li>{{ partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/badges/%s.svg" .file) "label" .name "width" "52px" "height" "52px") }}</li>
+          <li>{{ partial "marketing-26/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/badges/%s.svg" .file) "label" .name "width" "var(--footer-badge-size)" "height" "var(--footer-badge-size)") }}</li>
           {{- end }}
         </ul>
       </div>

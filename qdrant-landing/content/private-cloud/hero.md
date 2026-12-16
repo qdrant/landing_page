@@ -7,9 +7,9 @@ layout: centered
 title: Run Qdrant Private Cloud in Your Own Kubernetes Cluster
 description: Deploy and manage Qdrant clusters on premises or in your own cloud account through the Kubernetes API, air-gapped inside your network.
 primary: { label: Talk to Us, href: /contact-us/ }
-# Your applications querying a Qdrant cluster in your own Kubernetes, with Qdrant Cloud and no connection in a band
-# above (the kit's web/visuals/private-cloud.tsx, 2026-12-11: 52px taller than 4:1 for the band); taller on phones,
-# so the cluster stays readable.
-visual: { name: diagram, diagram: on-premise, width: 1200, aspect: "1200 / 352", phoneAspect: "4 / 3" }
+# Your applications querying a Qdrant cluster in your own Kubernetes, with Qdrant Cloud and no connection on top (the
+# kit's web/visuals/private-cloud.tsx): 4:1, taller on phones so the cluster stays readable, and at least 296px tall
+# from 640px, so on tablets the nodes stay inside Kubernetes (the kit's responsiveness check, 2026-12-15).
+visual: { name: diagram, diagram: on-premise, width: 1200, aspect: "4 / 1", phoneAspect: "4 / 3", minHeight: 296 }
 visualFrame: none
 ---

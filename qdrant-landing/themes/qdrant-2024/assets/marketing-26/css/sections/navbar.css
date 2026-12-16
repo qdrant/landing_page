@@ -37,11 +37,18 @@
 
 /* From lg the bar is three columns, the logo's and the actions' always the same width, so the menus sit at the
    center of the page (design lead, 2026-11-23). */
+/* Under 360px the logo a step smaller (24px) and the gaps 12px and 4px, so a long call to action ("Download the
+   Guide") still fits beside it (the kit's navbar.tsx, responsiveness check, 2026-12-15: a page scrolled sideways at
+   320px). */
 .navbar__bar {
   display: flex;
   align-items: center;
   gap: var(--qd-spacing-24);
   block-size: 64px;
+
+  @media (width < 360px) {
+    gap: var(--qd-spacing-12);
+  }
 
   @media (width >= 1024px) {
     display: grid;
@@ -50,10 +57,15 @@
   }
 }
 .navbar__home {
+  --logo-height: 28px;
   display: flex;
   flex-shrink: 0;
   align-items: center;
   justify-self: start;
+
+  @media (width < 360px) {
+    --logo-height: 24px;
+  }
 }
 .navbar__menus {
   display: contents;
@@ -295,6 +307,10 @@ qd-mega-menu:not([data-enhanced]) .navbar__item:is(:hover, :focus-within) > .nav
   gap: var(--qd-spacing-8);
   margin-inline-start: auto;
   justify-self: end;
+
+  @media (width < 360px) {
+    gap: var(--qd-spacing-4);
+  }
 }
 .navbar__action[data-show-from] {
   display: none;

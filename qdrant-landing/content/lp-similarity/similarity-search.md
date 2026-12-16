@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 30
 header:
-  kicker: Similarity search
   title: Run Similarity Search in the Metric Your Model Expects
   description: Qdrant supports cosine similarity, dot product, Euclidean distance, and Manhattan distance for dense vectors, set per collection.
 items:

@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 50
 header:
-  kicker: Deployment
   title: Retrieval That Fits Your Stack
   description: Qdrant is AI and ML infrastructure you can deploy where your data lives and plug into the tools your team uses.
 items:

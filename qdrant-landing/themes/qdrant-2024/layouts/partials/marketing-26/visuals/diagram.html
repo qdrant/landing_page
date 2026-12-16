@@ -25,6 +25,8 @@
                      container's width (a card's cover)
     aspect       string  optional, its aspect ratio ("4 / 3" by default)
     phoneAspect  string  optional, its aspect ratio below 640px (the kit's max-sm:aspect-square! on some diagrams)
+    minHeight    int     optional, its least height in px from 640px (the kit's sm:min-h-[296px] on Private Cloud's
+                         hero, so a wide frame stays tall enough for its scene on tablets)
     label        string  optional: names the diagram as an image (role "img"), for a diagram that stands for
                          content, like the Edge page's demo covers (the kit's Cover in web/visuals/edge.tsx)
     active       int     optional, stages only: the mode shown first (default 0)
@@ -43,6 +45,7 @@
 {{- if ne .width "full" }}{{ $width = printf "%dpx" (int (.width | default 552)) }}{{ end -}}
 {{- $style := printf "--diagram-width: %s; --diagram-aspect: %s" $width (.aspect | default "4 / 3") -}}
 {{- with .phoneAspect }}{{ $style = printf "%s; --diagram-aspect-phone: %s" $style . }}{{ end -}}
+{{- with .minHeight }}{{ $style = printf "%s; --diagram-min-height: %dpx" $style (int .) }}{{ end -}}
 <div class="diagram" style="{{ $style | safeCSS }}"{{ with .label }} role="img" aria-label="{{ . }}"{{ end }}>
   {{- if $stage }}
   <qd-diagram-stage name="{{ .diagram }}" active="{{ .active | default 0 }}"{{ if .follow }} follow{{ end }}></qd-diagram-stage>

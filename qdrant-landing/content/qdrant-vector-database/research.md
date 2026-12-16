@@ -4,7 +4,6 @@ section: feature-tabs
 weight: 70
 layout: top
 autoplay: 14000
-countdown: true
 header:
   title: Research-Forward Innovation Ships Fast
   description: Qdrant moves new search research into the engine release by release, its own methods and published ones alike. A published method can reach Qdrant within weeks of its announcement.

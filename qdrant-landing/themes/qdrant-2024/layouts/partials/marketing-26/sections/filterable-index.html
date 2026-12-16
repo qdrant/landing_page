@@ -1,15 +1,17 @@
 {{- /*
-  filterable-index: a directory's body: groups of checkbox filters on the left (sticky from lg; on phones a row of
-  columns that scrolls sideways above the results), then a search field, the result count, a grid or list toggle, and
-  every card on one page (no pagination). Kit: web/sections/filterable-index.tsx, spec at
+  filterable-index: a directory's body: groups of checkbox filters on the left (sticky from lg; below lg they open in
+  a sheet from the bottom, from a Filters button beside the count, the kit's 1.8), then a search field, the result
+  count, a grid or list toggle, and every card on one page (no pagination). Kit: web/sections/filterable-index.tsx, spec at
   https://qdrant-brand-studio.netlify.app/web/docs/filterable-index.
 
   The server renders every card. <qd-filterable-index> (js/filterable-index.js) adds the behavior: options in one group
   widen the results (any of them), groups narrow them (all groups), the search matches name, title, line, and tag, and the count,
   announced through a polite live region, follows both. Each option shows how many entries have it, over all entries.
   The clear button shows once a filter is on and clears the filters and the search; an empty result offers it too. The
-  view toggle is two buttons with aria-pressed. Without JS every card shows and the controls stay hidden, since they
-  would do nothing.
+  view toggle is two buttons with aria-pressed. Below lg the Filters button (with how many are on, "Filters (2)") opens
+  the design system's Sheet from the bottom, a modal <dialog>: the same groups, moved into it while it's open, stacked
+  and scrolling, with Clear and "Show N results" (which closes it) pinned under them. Without JS every card shows and
+  the controls stay hidden, since they would do nothing.
 
   Two kinds of card (the kit's 2.0, 2026-12-05). A customer's card: its logo (a customer logo id) at an even optical
   size in a 32px row, in its colors on light and in the text color (white) on dark, its name where it has no logo; its
@@ -111,7 +113,10 @@
           <input class="filterable-index__search-input" type="search" placeholder="{{ $placeholder }}" autocomplete="off">
         </label>
         <div class="filterable-index__summary">
-          <p class="text-small" aria-live="polite"><span class="filterable-index__count" data-count>{{ len $items }}</span> <span data-count-label data-one="{{ index $countLabel 0 }}" data-many="{{ index $countLabel 1 }}">{{ index $countLabel (cond (eq (len $items) 1) 0 1) }}</span></p>
+          {{- $filterTitle := .filterTitle | default "Filters" }}
+          {{ partial "marketing-26/components/button.html" (dict "label" $filterTitle "variant" "secondary" "size" "sm" "class" "filterable-index__sheet-open"
+              "attrs" (dict "aria-haspopup" "dialog" "aria-controls" (printf "%s-sheet" $base) "data-sheet-open" "" "data-title" $filterTitle)) }}
+          <p class="text-small filterable-index__summary-count" aria-live="polite"><span class="filterable-index__count" data-count>{{ len $items }}</span> <span data-count-label data-one="{{ index $countLabel 0 }}" data-many="{{ index $countLabel 1 }}">{{ index $countLabel (cond (eq (len $items) 1) 0 1) }}</span></p>
           {{- partial "marketing-26/require-js.html" (dict "page" $.page "name" "tab-row") }}
           <div class="tab-list web-tray filterable-index__views" role="group" aria-label="View">
             <button class="tab filterable-index__view" type="button" aria-pressed="true" aria-label="Grid" data-view="grid">
@@ -237,6 +242,19 @@
       {{- end }}
       {{- end }}
     </div>
+    {{- /* The filters below lg: the design system's Sheet from the bottom (the kit's 1.8). The groups move into its body
+           while it's open (js/filterable-index.js). */}}
+    <dialog class="filterable-index__sheet" id="{{ $base }}-sheet" aria-labelledby="{{ $base }}-sheet-title" data-sheet>
+      <div class="filterable-index__sheet-head">
+        <h2 class="filterable-index__sheet-title" id="{{ $base }}-sheet-title">{{ .filterTitle | default "Filters" }}</h2>
+        {{ partial "marketing-26/components/button.html" (dict "icon" "x" "label" "Close" "variant" "ghost" "size" "icon-sm" "class" "filterable-index__sheet-close" "attrs" (dict "data-sheet-close" "")) }}
+      </div>
+      <div class="filterable-index__sheet-body" data-sheet-body></div>
+      <div class="filterable-index__sheet-foot">
+        {{ partial "marketing-26/components/button.html" (dict "label" $clear "variant" "ghost" "size" "sm" "attrs" (dict "data-clear" "" "data-clear-sheet" "")) }}
+        {{ partial "marketing-26/components/button.html" (dict "label" (printf "Show %d %s" (len $items) (index $countLabel (cond (eq (len $items) 1) 0 1))) "size" "sm" "decided" true "attrs" (dict "data-sheet-close" "" "data-sheet-count" "")) }}
+      </div>
+    </dialog>
   </qd-filterable-index>
   </div>
 </section>

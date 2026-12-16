@@ -7,11 +7,10 @@ next: true
 autoplay: 7500
 autoplayDelay: 3000
 header:
-  kicker: Platform Engineering
   title: Qdrant Operates in Our Cloud or Yours
   description: On Managed Cloud, Qdrant runs your cluster on AWS, GCP, or Azure. On Hybrid Cloud and Private Cloud, the cluster lives in your own Kubernetes. All three use the same Qdrant Operator.
   action: { label: Learn More About Deployment Models, href: /documentation/shared-responsibility/ }
-stage: { name: diagram, diagram: deploy-stage, width: 760, aspect: "2 / 1", follow: true }
+stage: { name: diagram, diagram: deploy-stage, width: 760, aspect: "2 / 1", phoneAspect: "360 / 704", follow: true }
 items:
   - icon: split
     title: Sharding and Replication

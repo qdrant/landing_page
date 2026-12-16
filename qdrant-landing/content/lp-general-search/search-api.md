@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 40
 header:
-  kicker: Search API
   title: Run Every Query Type Through One Search API
   description: Run dense, sparse, hybrid, and multi-stage queries through one Query API. Call it over REST or gRPC, or from the official Python, TypeScript, Rust, Go, .NET, or Java client. Use it as your search results API and get one ranked list per query.
 items:

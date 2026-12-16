@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 20
 rows:
-  - tag: AI retrieval
-    title: Better Answers Start With Better Retrieval
+  - title: Better Answers Start With Better Retrieval
     text: To turn a promising RAG demo into reliable answers, start with retrieval. When the search returns the right chunks, the LLM has what it needs to answer well. Qdrant gives the retrieval step of your RAG pipeline architecture the controls to get context right.
     points:
       - label: Filter on metadata during the search.

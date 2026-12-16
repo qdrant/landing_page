@@ -22,6 +22,19 @@
     {{- $last := cond (isset $p "end") ((time.AsTime $p.end).Format "2006-01-02") $start }}
     {{- $e := dict "date" $start "type" $p.type "title" .Title "location" ($p.place | default "") "href" ($p.link | default "#") }}
     {{- with .Description }}{{ $e = merge $e (dict "text" .) }}{{ end }}
+    {{- /* The time, as the old events card wrote it (partials/marketing/events/events-card.html) and the kit's
+           content keeps it: "6:30 PM", or "17:30 - 21:00 GMT-7" with a time zone label; only when start has a time. */}}
+    {{- if strings.Contains (string $p.start) "T" }}
+      {{- $from := time.AsTime $p.start }}
+      {{- $format := cond (isset $p "timezonelabel") "15:04" "3:04 PM" }}
+      {{- $time := $from.Format $format }}
+      {{- if and (isset $p "end") (strings.Contains (string $p.end) "T") }}
+        {{- $to := time.AsTime $p.end }}
+        {{- if ne ($from.Format "15:04") ($to.Format "15:04") }}{{ $time = printf "%s - %s" $time ($to.Format $format) }}{{ end }}
+      {{- end }}
+      {{- with index $p "timezonelabel" }}{{ $time = printf "%s %s" $time . }}{{ end }}
+      {{- $e = merge $e (dict "time" $time) }}
+    {{- end }}
     {{- if ge $last $today }}{{ $soon = $soon | append $e }}{{ else }}{{ $gone = $gone | append $e }}{{ end }}
   {{- end }}
   {{- $upcoming = $upcoming | append (sort $soon "date" "asc") }}

@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 20
 rows:
-  - tag: Search by meaning
-    title: Match Queries by Meaning When the Words Differ
+  - title: Match Queries by Meaning When the Words Differ
     text: Semantic search compares embeddings, numeric representations of meaning, so a query finds documents that say the same thing in different words.
     points:
       - label: Find similar images in a large catalog.

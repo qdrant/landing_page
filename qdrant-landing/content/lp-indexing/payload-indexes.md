@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 30
 header:
-  kicker: Payload indexes
   title: Index Your Metadata Next to Your Vectors
   description: Qdrant combines its vector index with payload indexes on the fields you filter on, so the vector index reads payload values during the search.
 items:

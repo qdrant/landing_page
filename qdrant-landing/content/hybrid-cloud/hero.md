@@ -4,7 +4,6 @@ section: hero
 pattern: [flow-infinity-dust]
 weight: 10
 layout: centered
-kicker: Hybrid Cloud Deployment
 title: Managed Qdrant, Running in Your Own Infrastructure
 description: Your data stays in your own Kubernetes cluster, on AWS, GCP, Azure, or your own servers, so you can meet data residency and compliance rules. Qdrant manages the clusters for you.
 primary:

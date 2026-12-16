@@ -10,7 +10,9 @@
                     "metric" (the first quote beside the result it led to, in a grid of cards), or "lead" (the home,
                     design lead, 2026-12-14: the first quote on a card, its company's logo in a 4:3 box on its left, the
                     next three as cards under it, each with its logo; right after the stats slider it joins it, the
-                    cards' gap under the result cards)
+                    cards' gap under the result cards; a card with a `link` (a case study) opens it as a whole, the
+                    link stretched over the card, with a clickable card's hover, the kit's 2.1; below md the logo's
+                    box spans the card, 112px tall, the kit's 2.2)
     header  map     optional { kicker?, title, description?, action? { label, href } }
     metric  map     required for "metric" { value, label, text?, link? { label, href } }: the result
 
@@ -36,7 +38,7 @@
     {{- if eq $layout "lead" }}
     <div class="testimonials__lead">
       {{- with index .quotes 0 }}
-      <figure class="testimonials__lead-card web-plate">
+      <figure class="testimonials__lead-card web-plate{{ if .link }} web-plate-link{{ end }}">
         {{- if .company }}
         <div class="testimonials__lead-logo">{{ partial "marketing-26/lib/quote-company.html" (merge . (dict "height" "48px")) }}</div>
         {{- end }}
@@ -49,7 +51,7 @@
       {{- with after 1 .quotes }}
       <ul class="testimonials__lead-rest">
         {{- range first 3 . }}
-        <li class="testimonials__lead-item web-plate">
+        <li class="testimonials__lead-item web-plate{{ if .link }} web-plate-link{{ end }}">
           <figure>
             {{- partial "marketing-26/lib/quote-company.html" . }}
             <blockquote class="text-body testimonials__card-quote"><span aria-hidden="true">“</span>{{ .quote }}<span aria-hidden="true">”</span></blockquote>

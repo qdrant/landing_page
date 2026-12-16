@@ -12,6 +12,11 @@
   @media (width < 640px) {
     padding-inline: var(--qd-spacing-12);
   }
+  /* inset: false: no space around the part, its edges the content's. */
+  &[data-inset="none"] {
+    max-inline-size: var(--product-card-width);
+    padding: 0;
+  }
   /* Without the script the part shows at its own size; cut at the column's edge, never scrolling the page. */
   &:not([data-enhanced]) {
     overflow-x: clip;

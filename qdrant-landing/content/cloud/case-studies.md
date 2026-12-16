@@ -3,7 +3,6 @@ section: case-studies
 weight: 95
 layout: cards
 header:
-  kicker: In Production
   title: Customers Building with Qdrant Cloud
 items:
 - company: Tripadvisor

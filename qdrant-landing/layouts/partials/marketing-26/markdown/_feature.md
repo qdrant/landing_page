@@ -13,7 +13,7 @@ _{{ . }}_
 [{{ .label }}]({{ .href }})
 {{ end }}
 {{- with .links }}
-{{ range . }}
+{{ range . }}{{ if not .png }}{{/* A PNG drawn in the browser has no file to link to. */}}
 - [{{ .label }}]({{ .href }})
-{{- end }}
+{{- end }}{{ end }}
 {{ end }}

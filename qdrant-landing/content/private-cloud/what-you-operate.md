@@ -4,8 +4,7 @@
 section: feature-rows
 weight: 50
 rows:
-  - tag: What You Operate
-    title: Private Cloud Puts Every Operation in Your Team's Hands
+  - title: Private Cloud Puts Every Operation in Your Team's Hands
     text: Your team runs every operation as a Kubernetes resource. The Qdrant Cloud Console, CLI, and API come with Managed Cloud and Hybrid Cloud.
     points:
       - text: Plan capacity for the cluster exporter, which ships in the Private Cloud Helm chart and runs with every installation.

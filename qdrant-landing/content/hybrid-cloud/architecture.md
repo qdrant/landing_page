@@ -5,7 +5,6 @@ section: architecture-diagram
 weight: 25
 layout: hybrid
 header:
-  kicker: Qdrant Hybrid Cloud
   title: How Your Cluster Connects to Qdrant Cloud
   description: The Cloud Agent in your cluster opens outbound connections to Qdrant Cloud, and your data plane stays in your Kubernetes cluster.
   action:

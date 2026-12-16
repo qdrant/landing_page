@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 30
 header:
-  kicker: Embeddings and ranking
   title: Let Qdrant Cloud Create the Embeddings
   description: Qdrant Cloud Inference generates dense, sparse, and multimodal embeddings inside Qdrant Cloud, or proxies requests to OpenAI, Cohere, and Jina.
 items:

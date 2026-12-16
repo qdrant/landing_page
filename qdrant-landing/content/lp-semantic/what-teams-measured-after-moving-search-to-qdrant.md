@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 60
 header:
-  kicker: Results
   title: What Teams Measured After Moving Search to Qdrant
 items:
   - title: Tripadvisor

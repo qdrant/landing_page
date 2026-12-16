@@ -3,6 +3,17 @@
   display: flex;
   flex-direction: column;
   gap: var(--qd-layout-heading-to-content-min);
+
+  /* Two cards beside the heading from lg, tops aligned (design lead, 2026-12-15, Hybrid Cloud's customers). */
+  &[data-beside] {
+    display: grid;
+    align-items: start;
+
+    @media (width >= 1024px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--web-split-gap);
+    }
+  }
 }
 .stats__value,
 .stats__card-value {
@@ -33,19 +44,25 @@
   gap: var(--qd-spacing-8);
 }
 .stats__cell {
+  container-type: inline-size;
   padding: var(--qd-spacing-32) var(--web-rail-gap);
 }
 .stats__cell-link:hover {
   opacity: 0.8;
 }
+/* The figure at 36px, 48px from md, smaller only when it's wider than its cell (a mono character is about 0.62em;
+   --n is its length): "10,000+" ran past its card below 1100px (the kit's 1.8). The line heights are the kit's
+   text-4xl and text-5xl. */
 .stats__value {
   font-family: var(--qd-font-family-mono);
-  font-size: 2.25rem;
+  font-size: min(2.25rem, calc(100cqi / var(--n, 1) / 0.62));
+  line-height: 1.1111;
   letter-spacing: -0.025em;
   font-variant-numeric: tabular-nums;
 
   @media (width >= 768px) {
-    font-size: 3rem;
+    font-size: min(3rem, calc(100cqi / var(--n, 1) / 0.62));
+    line-height: 1;
   }
 }
 
@@ -60,9 +77,13 @@
   @media (width >= 1024px) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
 
-    /* Three fill the row instead of leaving a fourth column empty (the kit's 1.6, a proposal, 2026-12-09). */
+    /* Three fill the row instead of leaving a fourth column empty (the kit's 1.6, a proposal, 2026-12-09); two,
+       beside the heading, two across. */
     &[data-count="3"] {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    &[data-count="2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     &[data-count="5"] {
       grid-template-columns: repeat(6, minmax(0, 1fr));

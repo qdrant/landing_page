@@ -2,7 +2,6 @@
 section: feature-tabs
 weight: 60
 header:
-  kicker: On-Device Inference
   title: Embed, Search, and Filter in Your Process on the Device
   description: Run dense, sparse, and multivector search, hybrid queries, and payload filtering in your process on the device, with the same query primitives as Qdrant server.
 items:

@@ -30,6 +30,10 @@ export const useId = () => '';
 export const createContext = (value) => ({ Provider: ({ children }) => children, _value: value });
 export const useContext = (context) => context?._value;
 export const Fragment = Symbol.for('qd.fragment');
+// A lazily loaded part renders nothing: what the kit loads that way is a product part (the deploy stage's RAM chart),
+// which marketing-26 never draws (product-stub.js). Suspense passes its children through.
+export const lazy = () => () => null;
+export const Suspense = ({ children }) => children;
 
 /**
  * Calls render() (a kit component called as a function) and returns what it returned, with the refs it made, the
@@ -47,4 +51,4 @@ export function withHooks(render) {
   }
 }
 
-export default { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, useMemo, useCallback, useId, createContext, useContext, Fragment };
+export default { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, useMemo, useCallback, useId, createContext, useContext, Fragment, lazy, Suspense };

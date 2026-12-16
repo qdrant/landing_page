@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 20
 rows:
-  - tag: Why Qdrant
-    title: Run Full Text BM25 Queries and Pass Candidates Into Hybrid Search
+  - title: Run Full Text BM25 Queries and Pass Candidates Into Hybrid Search
     points:
       - label: Run a BM25 query against any indexed payload field.
         text: Issue a text query on the payload field you have indexed for full text search and Qdrant scores results with BM25.

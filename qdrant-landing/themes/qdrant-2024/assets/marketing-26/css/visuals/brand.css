@@ -36,9 +36,10 @@
   flex-direction: column;
   justify-content: center;
   gap: var(--qd-spacing-8);
+  /* 2:1, taller when a narrow card's specimen needs it (the kit's responsiveness check, 2026-12-15: clipped, its
+     lines ran into each other at 768 to 1100px); each line still ends in an ellipsis. */
   aspect-ratio: 2 / 1;
-  overflow: hidden;
-  padding-inline: var(--qd-spacing-24);
+  padding: var(--qd-spacing-16) var(--qd-spacing-24);
   color: var(--foreground);
   font-family: var(--qd-font-family-sans);
 

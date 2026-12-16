@@ -13,6 +13,9 @@
     closing      map     optional { text, action { label, href } }: a line and a primary button on the heading's right
                          (the kit's split closing, the home, design lead, 2026-12-14), the line at most 40 characters wide
     start        string  optional: "media-right" (default) or "media-left", the first row's media side
+    split        string  optional: the rows' columns from lg: "even" (default, half and half) or "form" (the signup
+                         form's 5:7 with its 96px gap, the media in the wide column, so a row under a form lines its
+                         visual up with the form; the kit's 2.1, the RAG guide, 2026-12-15)
     cardPattern  string  optional, a surface pattern inside each media frame, from
                          layouts/partials/marketing-26/patterns/ (approved patterns only: "depth-haze")
     surface      string  optional: "default" or "raised"
@@ -20,6 +23,7 @@
     tight        string  optional: "start", "end", or "both", that side of the section at the compact 80px from lg too,
                          where it continues the section next to it (layout.css; the kit's Resilience, 2026-12-10)
 
+  A single row's paragraph is 16px, the size of the paragraphs under it (the kit, design lead, 2026-12-15).
   The header is a super-heading, 128px above the rows (the kit, design lead, 2026-12-14), so the rows' own headings
   read as its children. A row starts with its icon on a tile only when it has one, never a number, and its title is one step under the
   section's H2 (heading-row: 20px, 24px from md, 32px from lg; the kit's feature-rows.tsx, design lead, 2026-12-01).
@@ -35,13 +39,15 @@
   {{- if not (templates.Exists (printf "partials/marketing-26/patterns/%s.html" .)) }}{{ errorf "marketing-26/feature-rows: no pattern %q" . }}{{ end }}
 {{- end -}}
 {{- $single := and (not .header) (eq (len .rows) 1) -}}
+{{- $split := .split | default "even" -}}
+{{- if not (in (slice "even" "form") $split) }}{{ errorf "marketing-26/feature-rows: split %q is not even or form (page %s)" $split .page.File.Path }}{{ end -}}
 {{- $titleText := cond (isset . "header") .header.title ((index .rows 0).title | default "") -}}
 {{- $titleId := "" -}}
 {{- with $titleText }}{{ $titleId = printf "%s-title" (urlize .) }}{{ end -}}
 
 <section class="feature-rows section" data-spacing="default"{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}
   {{- with .surface }} data-surface="{{ . }}"{{ end }}{{ with .id }} id="{{ . }}"{{ end }}{{ with .tight }} data-tight="{{ . }}"{{ end }}{{ if .closing }} data-closing{{ end }}>
-  <div class="section__inner feature-rows__inner">
+  <div class="section__inner feature-rows__inner"{{ if eq $split "form" }} data-split="form"{{ end }}>
     {{- with .header }}
       {{- if $.closing }}
       {{- partial "marketing-26/components/section-header.html" (dict "layout" "split" "id" $titleId "superHeading" true
@@ -60,7 +66,7 @@
       <div class="feature-rows__row"{{ with $row.id }} id="{{ . }}"{{ end }}{{ if $mediaLeft }} data-media="left"{{ end }}>
         {{- if $single }}
         <div class="feature-rows__text" data-single>
-          {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "kicker" $row.tag "title" $row.title "description" $row.text) }}
+          {{- partial "marketing-26/components/section-header.html" (dict "id" $titleId "kicker" $row.tag "title" $row.title "description" $row.text "size" "body") }}
           {{ partial "marketing-26/components/feature-points.html" (dict "points" $row.points) }}
           {{- with $row.link }}{{ partial "marketing-26/components/button.html" (dict "label" .label "href" .href "variant" "secondary") }}{{ end }}
         </div>

@@ -3,7 +3,6 @@ section: steps
 weight: 50
 layout: row
 header:
-  kicker: How to Get Started
   title: Install Qdrant Edge and Query a Shard From Your Application
   description: Install a library and open a file on disk. Qdrant Edge runs only while your application calls it.
   action:

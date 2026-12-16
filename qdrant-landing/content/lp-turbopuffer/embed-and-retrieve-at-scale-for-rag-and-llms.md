@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 40
 header:
-  kicker: Embeddings and retrieval
   title: Embed and Retrieve at Scale for RAG and LLMs
 items:
   - title: Embed text server-side with Cloud Inference.

@@ -217,6 +217,7 @@
   gap: var(--web-card-gap);
 }
 .testimonials__lead-card {
+  position: relative;
   display: grid;
   gap: var(--qd-spacing-32);
   padding: var(--qd-spacing-16);
@@ -227,12 +228,13 @@
     gap: var(--qd-spacing-48);
   }
 }
+/* Below md the box spans the card, 112px tall: at 4:3 it was 149px wide and cut a wide logo (Deutsche Telekom) on
+   phones (the kit's 2.2). */
 .testimonials__lead-logo {
   display: flex;
   align-items: center;
   justify-content: center;
   block-size: 7rem;
-  aspect-ratio: 4 / 3;
   padding: 20px;
   border: 1px solid var(--web-line);
   border-radius: var(--radius-sm);
@@ -240,6 +242,7 @@
 
   @media (width >= 768px) {
     block-size: 14rem;
+    aspect-ratio: 4 / 3;
   }
   @media (width >= 1024px) {
     block-size: 14.5rem;
@@ -274,6 +277,7 @@
   }
 }
 .testimonials__lead-item {
+  position: relative;
   padding: var(--qd-spacing-24);
   border-radius: var(--radius-xl);
 
@@ -293,4 +297,12 @@
 }
 .quote-author[data-bare] .quote-author__link {
   margin-block-start: var(--qd-spacing-4);
+
+  /* The case study link stretched over its card, so the whole card opens it, its label still the link's name (the
+     kit's 2.1, design lead, 2026-12-15). The card is its positioned ancestor. */
+  &[data-stretched]::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
 }

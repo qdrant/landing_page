@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 30
 header:
-  kicker: Hybrid search
   title: Run Vector Search as a Served Engine With Hybrid Search Built In
 items:
   - title: Serve every app from the same cluster.

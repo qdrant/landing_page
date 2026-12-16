@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 30
 header:
-  kicker: Cluster Configuration
   title: Configure the Right Resilience for Your Workload
   description: "Replication and node count give you high availability. Multi-AZ is the zone-resilience upgrade on top, for teams that need to survive a full availability-zone outage. These three properties define your cluster's resilience on Qdrant Cloud:"
 columns: 3

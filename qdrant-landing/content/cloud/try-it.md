@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 90
 header:
-  kicker: Try Qdrant Cloud
   title: Spin Up a Qdrant Cluster
 items:
 - icon: rocket

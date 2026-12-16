@@ -3,12 +3,13 @@ section: steps
 weight: 30
 layout: row
 header:
-  kicker: Getting Started
   title: Set Up Your Hybrid Cloud Environment From the Qdrant Cloud Console
   description: Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console. After that, manage your clusters as you would in Qdrant Cloud.
   action:
     label: See the Quickstart
     href: "/documentation/hybrid-cloud/hybrid-cloud-setup/"
+  # The paragraph and the button on the right of the heading (the kit's hybrid-cloud.tsx, design lead, 2026-12-15).
+  layout: split
 steps:
 - icon: monitor-cog
   text: Open the Qdrant Cloud Console and start the Hybrid Cloud setup.

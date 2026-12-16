@@ -6,7 +6,8 @@
     quote  map     required { name?, role?, handle?, company? }
     size   string  optional: "default" (32px) or "lg" (40px)
     bare   bool    optional: no avatar and no company (the card shows its logo): the name, the role, and the quote's
-                   link (the kit's lead layout)
+                   link (the kit's lead layout), stretched over the card (its positioned ancestor), so the whole card
+                   opens it (the kit's testimonials 2.1)
 */ -}}
 {{- if .bare }}
 {{- with .quote.name }}
@@ -14,7 +15,7 @@
   <span class="quote-author__text">
     <span class="quote-author__name">{{ . }}</span>
     {{- with $.quote.role }}<span class="quote-author__detail">{{ . }}</span>{{ end }}
-    {{- with $.quote.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "class" "quote-author__link") }}{{ end }}
+    {{- with $.quote.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "class" "quote-author__link" "stretched" true) }}{{ end }}
   </span>
 </span>
 {{- end }}

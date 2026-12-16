@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 20
 rows:
-  - tag: Memory for intelligent agents
-    title: Give Your AI Agents Accurate Memory Across Every Session
+  - title: Give Your AI Agents Accurate Memory Across Every Session
     text: A memory layer lets an agent pick up where its last session ended and reason over the right context at every step. Qdrant gives you long-term memory for AI agents with fast, accurate retrieval even under heavy filters, so memory keeps up with the agent.
     points:
       - label: Persistent AI agent memory across sessions.

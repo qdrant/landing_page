@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 50
 header:
-  kicker: Migration
   title: Bring Your Self-Hosted Collections to Qdrant Cloud
   description: Start on self-hosted Qdrant and move to Qdrant Cloud when you want managed operations. The Qdrant migration tool copies a collection from one Qdrant instance to another and creates the target collection from the source's configuration.
 items:

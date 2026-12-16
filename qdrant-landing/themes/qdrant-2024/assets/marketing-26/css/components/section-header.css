@@ -88,6 +88,10 @@
   }
 }
 .section-header__description {
+  /* The kit's section-header lead is text-pretty at either size; its type.lead elsewhere (a closing band's line, a
+     community post) wraps plainly. */
+  text-wrap: pretty;
+
   &[data-lines] {
     white-space: pre-line;
   }

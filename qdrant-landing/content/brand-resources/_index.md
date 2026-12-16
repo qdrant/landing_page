@@ -3,7 +3,8 @@
 # web/pages/brand-resources.tsx, with its copy word for word from the kit's web/content/brand-resources.ts: the kit's
 # logos and brandmark with their SVG downloads (the kit's brand-assets/logo, mounted at assets/brand-kit/brand-assets/logo/
 # and published at /brand-kit/brand-assets/logo/ by the logo previews), the colors, Mona Sans, and the trademark text.
-# The old page's PNG downloads are gone: the kit keeps SVG only.
+# The kit keeps SVG only: "Download PNG" draws the SVG at 8x in the browser (components/png-download.html, the kit's
+# web/lib/png-download.tsx, 2026-12-15).
 #
 # Its sections are the other files in this folder, in the order of their weights
 # (partials/marketing-26/lib/page-sections.html). Each one's `section` names its partial

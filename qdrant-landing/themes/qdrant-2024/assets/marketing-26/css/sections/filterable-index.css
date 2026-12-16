@@ -21,9 +21,10 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
   display: none;
 }
 
-/* The filters: sticky under the navbar from lg. */
+/* The filters: beside the results from lg, sticky under the navbar; below lg they open in the sheet (the kit's 1.8:
+   the groups were a row that scrolled sideways with no cue, cutting Size, Geography and Use case). */
 .filterable-index__filters {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: var(--qd-spacing-24);
   min-inline-size: 0;
@@ -31,6 +32,7 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
   @media (width >= 1024px) {
     position: sticky;
     inset-block-start: calc(var(--navbar-height, 0px) + var(--qd-spacing-24));
+    display: flex;
   }
 }
 .filterable-index__filters-head {
@@ -40,41 +42,19 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
   gap: var(--qd-spacing-16);
   min-block-size: var(--qd-spacing-24);
 }
-/* On phones the groups sit in a row of columns that scrolls sideways, reaching the section's edges, so the results
-   stay near the top; from lg a column, a hairline over each group. */
+/* The groups in a column, a hairline over each, in the column beside the results or in the sheet. */
 .filterable-index__groups {
   display: flex;
-  gap: var(--qd-spacing-32);
-  margin-inline: calc(-1 * var(--qd-spacing-24));
-  padding: 0 var(--qd-spacing-24) var(--qd-spacing-8);
-  overflow-x: auto;
-
-  @media (width >= 768px) {
-    /* The section's side padding from md, 48px since 2026-12-01 (the kit's section.tsx). */
-    margin-inline: calc(-1 * var(--qd-spacing-48));
-    padding-inline: var(--qd-spacing-48);
-  }
-  @media (width >= 1024px) {
-    flex-direction: column;
-    gap: 0;
-    margin-inline: 0;
-    padding: 0;
-    overflow: visible;
-  }
+  flex-direction: column;
 }
 .filterable-index__group {
   display: flex;
   flex-direction: column;
   gap: var(--qd-spacing-12);
-  min-inline-size: 11rem;
   margin: 0;
-  padding: 0;
+  padding: 20px 0;
   border: 0;
-
-  @media (width >= 1024px) {
-    padding-block: 20px;
-    border-block-start: 1px solid var(--web-line);
-  }
+  border-block-start: 1px solid var(--web-line);
 }
 .filterable-index__legend {
   float: inline-start; /* so the fieldset's flex gap applies under it */
@@ -217,6 +197,87 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
   @media (width >= 640px) {
     margin-inline-start: auto;
   }
+}
+/* Below lg the Filters button leads the row and the count sits at its end, before the toggle. */
+.filterable-index__sheet-open {
+  @media (width >= 1024px) {
+    display: none;
+  }
+}
+.filterable-index__summary-count {
+  @media (width < 1024px) {
+    margin-inline-start: auto;
+  }
+}
+
+/* The filters' sheet: the design system's Sheet from the bottom, at most 85% of the screen tall, its title over the
+   groups, which scroll, and Clear with "Show N results" pinned under them across a hairline. */
+.filterable-index__sheet {
+  inset-block: auto 0;
+  inset-inline: 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  max-block-size: 85dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-block-start: 1px solid var(--border);
+  background: var(--popover);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); /* the kit's shadow-lg */
+  color: var(--popover-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  &::backdrop {
+    background: var(--qd-ui-overlay);
+    backdrop-filter: blur(var(--qd-ui-overlay-blur));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate 200ms ease-in-out, opacity 200ms ease-in-out;
+
+    @starting-style {
+      &[open] {
+        opacity: 0;
+        translate: 0 2.5rem;
+      }
+    }
+  }
+}
+.filterable-index__sheet-head {
+  position: relative;
+  padding: var(--qd-spacing-24) var(--qd-spacing-24) var(--qd-spacing-16);
+}
+.filterable-index__sheet-title {
+  color: var(--foreground);
+  font-family: var(--font-heading, var(--qd-font-family-display));
+  font-size: var(--qd-ui-title-size);
+  font-weight: var(--qd-ui-title-weight);
+  line-height: var(--qd-ui-title-leading);
+  letter-spacing: var(--qd-ui-title-tracking);
+}
+.filterable-index__sheet-close {
+  position: absolute;
+  inset-block-start: var(--qd-spacing-16);
+  inset-inline-end: var(--qd-spacing-16);
+}
+.filterable-index__sheet-body {
+  display: flex;
+  min-block-size: 0;
+  flex-direction: column;
+  padding-inline: var(--qd-spacing-24);
+  overflow-y: auto;
+}
+.filterable-index__sheet-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-16);
+  padding: var(--qd-spacing-16) var(--qd-spacing-24);
+  border-block-start: 1px solid var(--web-line);
 }
 .filterable-index__count {
   color: var(--foreground);
@@ -507,29 +568,34 @@ qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filter
   font-size: 1.875rem;
   font-weight: var(--qd-font-weight-medium);
   letter-spacing: -0.025em;
-  line-height: 1;
+  /* The kit writes leading-none before text-3xl, and its cn() (tailwind-merge) drops the leading for the size's own. */
+  line-height: 2.25rem;
   transition: color 150ms;
 
   [data-view="list"] & {
     font-size: var(--qd-font-size-24);
+    line-height: 2rem; /* the kit's text-2xl sets it */
   }
   [data-view="list"] a:hover & {
     color: var(--web-link);
   }
   [data-size="dialog"] & {
     font-size: var(--qd-font-size-48);
+    line-height: 1; /* the kit's text-5xl sets it */
   }
 }
 .filterable-index__stat-label {
   color: color-mix(in oklab, var(--foreground) 85%, transparent);
   font-size: var(--qd-font-size-16);
-  line-height: 1.375;
+  line-height: 1.5rem; /* as the figure's: the kit's text-base wins over its leading-snug */
 
   [data-view="list"] & {
     font-size: var(--qd-font-size-14);
+    line-height: var(--qd-line-height-150); /* the kit's type.small */
   }
   [data-size="dialog"] & {
     font-size: var(--qd-font-size-18);
+    line-height: 1.75rem; /* the kit's text-lg */
   }
 }
 .filterable-index__benchmark .filterable-index__meta {

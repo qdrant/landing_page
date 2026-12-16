@@ -27,7 +27,6 @@ outputs: [html, markdown]
 sections:
   - section: page-header
     layout: simple
-    kicker: Benchmarks
     title: Filtered search benchmark
     description: February 13, 2023
   - section: benchmark-chart

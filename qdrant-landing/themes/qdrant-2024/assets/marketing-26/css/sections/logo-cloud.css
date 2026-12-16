@@ -88,7 +88,7 @@
     @media (width >= 768px) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-    @media (width >= 1024px) {
+    @media (width >= 1280px) {
       grid-template-columns: repeat(7, minmax(0, 1fr));
     }
   }
@@ -120,6 +120,9 @@
   }
   @media (width >= 1024px) {
     grid-column: span var(--span-lg, 1);
+  }
+  @media (width >= 1280px) {
+    grid-column: span var(--span-xl, 1);
   }
 
   &:hover .logo-mark {
@@ -157,6 +160,41 @@
   position: relative;
   display: grid;
   place-items: center;
+}
+
+/* split: the heading with its link under it on the left, a few logos in small cards on the right, side by side from
+   lg (the kit's 1.8, design lead, 2026-12-15). */
+.logo-cloud[data-layout="split"] .logo-cloud__inner {
+  display: grid;
+  align-items: center;
+  gap: var(--qd-spacing-32);
+
+  @media (width >= 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--web-split-gap);
+  }
+}
+.logo-cloud__split-head {
+  align-items: start;
+  gap: var(--qd-spacing-12);
+}
+/* One card a row on phones, three across from sm. */
+.logo-cloud__cards {
+  grid-template-columns: minmax(0, 1fr);
+
+  @media (width >= 640px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.logo-cloud__card {
+  display: grid;
+  place-items: center;
+  block-size: 80px;
+  padding-inline: 20px;
+
+  &:hover .logo-mark {
+    color: var(--foreground);
+  }
 }
 
 /* wall: a denser hairline grid, two across on phones, three from sm, six from lg; each logo in the muted color turns

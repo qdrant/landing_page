@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 20
 rows:
-  - tag: AI system design
-    title: Better Retrieval Gives Your AI App Better Answers
+  - title: Better Retrieval Gives Your AI App Better Answers
     text: Answer quality starts with retrieval. When the AI data layer returns the right context, the LLM has what it needs to answer well. Good AI system design treats retrieval as a first-class part of the architecture.
     points:
       - label: Plug retrieval into AI workflow orchestration.

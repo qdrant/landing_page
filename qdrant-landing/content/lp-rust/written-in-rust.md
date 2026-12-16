@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 20
 rows:
-  - tag: Written in Rust
-    title: Need a Database Written in Rust? Qdrant Is Rust From Storage to API
+  - title: Need a Database Written in Rust? Qdrant Is Rust From Storage to API
     text: Qdrant is a vector search engine. Rust gives it memory safety and precise control of memory, so it stays fast and reliable under high load.
     points:
       - label: Keep latency steady under load.

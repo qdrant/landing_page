@@ -154,13 +154,13 @@ sections:
       entry:
         section: page-header
         layout: simple
-        kicker: Customer Case Studies
         title: Explore What Leading Teams Build with Qdrant
         primary: { label: Talk to Sales, href: /contact-us/ }
     simple-actions:
       entry:
         section: page-header
         layout: simple
+        align: center
         title: Integrations
         description: Connect Qdrant to the embedding models, AI frameworks, data pipelines, platforms, and observability tools you already use.
         primary: { label: Browse documentation, href: /documentation/ecosystem/ }
@@ -227,6 +227,17 @@ sections:
         section: logo-cloud
         layout: marquee
         logos: *logo-wall
+    # The kit's registry example (web/registry/logo-cloud.ts), the Pricing page's cloud marketplaces.
+    split:
+      entry:
+        section: logo-cloud
+        layout: split
+        intro: Pay Through Your Cloud Marketplace
+        action: { label: How Marketplace Billing Works, href: /documentation/cloud-pricing-payments/ }
+        logos:
+          - { name: AWS Marketplace, brand: partners/aws }
+          - { name: Google Cloud Marketplace, brand: partners/google-cloud }
+          - { name: Azure Marketplace, brand: partners/azure }
 
   feature-grid:
     cards:
@@ -353,7 +364,6 @@ sections:
         section: feature-rows
         start: media-left
         header:
-          kicker: Feature rows
           title: Media first, on the left
           description: Rows alternate sides, starting with the media on the left. No card pattern.
         rows:
@@ -396,7 +406,6 @@ sections:
         layout: cards
         id: bento-cards-4
         header:
-          kicker: "Capabilities Included with Every Cloud Cluster"
           title: "Composable Search for the Whole Retrieval Pipeline"
           description: "You choose how each query is ranked, filtered, and scored."
         cards:
@@ -410,7 +419,6 @@ sections:
         layout: cards
         id: bento-cards-5
         header:
-          kicker: "Capabilities Included with Every Cloud Cluster"
           title: "Composable Search for the Whole Retrieval Pipeline"
           description: "You choose how each query is ranked, filtered, and scored."
         cards:
@@ -425,7 +433,6 @@ sections:
         layout: cards
         id: bento-cards-6
         header:
-          kicker: "Capabilities Included with Every Cloud Cluster"
           title: "Composable Search for the Whole Retrieval Pipeline"
           description: "You choose how each query is ranked, filtered, and scored."
         cards:
@@ -448,9 +455,9 @@ sections:
         from: { page: page-sections/benchmarks/featured, section: feature-tabs }
       - label: Vertical with a stage, Previous and Next in the heading, and autoplay after a wait (the vector search page)
         from: { page: qdrant-vector-database/deploy, section: feature-tabs }
-      - label: Tabs on top with a stage beside the text, and a countdown (the vector search page)
+      - label: Tabs on top with a stage beside the text, and autoplay (the vector search page)
         from: { page: qdrant-vector-database/building-blocks, section: feature-tabs }
-      - label: Tabs on top with each tab's figure beside the text, and a countdown (the vector search page)
+      - label: Tabs on top with each tab's figure beside the text, and autoplay (the vector search page)
         from: { page: qdrant-vector-database/research, section: feature-tabs }
 
   # The kit's registry examples, with the Hybrid Cloud page's steps.
@@ -459,7 +466,7 @@ sections:
       entry:
         section: steps
         layout: row
-        header: { kicker: Getting Started, title: Set Up Your Hybrid Cloud Environment From the Qdrant Cloud Console, description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console." }
+        header: { title: Set Up Your Hybrid Cloud Environment From the Qdrant Cloud Console, description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console." }
         steps:
           - { text: Open the Qdrant Cloud Console and start the Hybrid Cloud setup. }
           - { text: Run the generated install command to deploy the Qdrant Operator and Cloud Agent into your cluster. }
@@ -468,7 +475,7 @@ sections:
       entry:
         section: steps
         layout: list
-        header: { kicker: Getting Started, title: Set Up Your Hybrid Cloud Environment From the Qdrant Cloud Console, description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console." }
+        header: { title: Set Up Your Hybrid Cloud Environment From the Qdrant Cloud Console, description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console." }
         steps:
           - { text: Open the Qdrant Cloud Console and start the Hybrid Cloud setup. }
           - { text: Run the generated install command to deploy the Qdrant Operator and Cloud Agent into your cluster. }
@@ -476,21 +483,35 @@ sections:
     icon-flow:
       # A proposal in the kit (PMM, 2026-12-09), on its Hybrid Cloud and Edge pages.
       from: { page: hybrid-cloud/steps, section: steps }
+    more:
+      - label: Split heading, four steps (the text and button on the right; the steps 80px under it from lg, two by two at md)
+        entry:
+          section: steps
+          layout: row
+          header: { layout: split, title: Set Up Your Hybrid Cloud Environment From the Qdrant Cloud Console, description: "Contact Sales to enable Hybrid Cloud, then connect your Kubernetes environment from the console.", action: { label: Contact Sales, href: /contact-sales/ } }
+          steps:
+            - { text: "Open the Qdrant Cloud Console and start the **Hybrid Cloud** setup." }
+            - { text: "Run the generated install command to deploy the Qdrant Operator and Cloud Agent into your cluster." }
+            - { text: "Create a Qdrant cluster and select your Hybrid Cloud environment as the target." }
+            - { text: "Connect to it with the [client libraries](/documentation/interfaces/)." }
   stats:
     cells:
       entry:
         section: stats
         layout: cells
         items:
-          - { value: "250+", label: Million Downloads }
-          - { value: 29K, label: GitHub Stars, href: "https://github.com/qdrant/qdrant" }
-          - { value: 9k, label: Members, href: /community/ }
+          - { value: "440+", label: Million Downloads }
+          - { value: 36K+, label: GitHub Stars, href: "https://github.com/qdrant/qdrant" }
+          - { value: 60k+, label: Community Members, href: /community/ }
           - { value: "100+", label: employees }
 
     slider:
       from: { page: page-sections/home/results, section: stats }
     results:
       from: { page: customers/featured, section: stats }
+    more:
+      - label: Two cards beside the heading, tops aligned (design lead, 2026-12-15, Hybrid Cloud's customers)
+        from: { page: hybrid-cloud/results, section: stats }
 
   testimonials:
     lead:
@@ -1000,7 +1021,6 @@ sections:
         section: comparison-table
         layout: plans
         header:
-          kicker: Comparison table
           title: Plans, with a highlighted column and buttons
           description: The header row sticks from lg. Groups have mono titles.
         rowHeader: Feature
@@ -1601,7 +1621,6 @@ sections:
         id: catalog-waitlist
         layout: waitlist
         header:
-          kicker: Qdrant Serverless
           title: Join the Waitlist
           description: Give every tenant its own collection, and Qdrant manages the capacity. Create collections, load vectors, and search with the same Query API you use on Qdrant Cloud. Tell us about your workload to join early access.
         benefitsTitle: Workloads That Fit Serverless
@@ -1748,7 +1767,6 @@ sections:
         section: "resource-cards"
         layout: "list"
         header:
-          kicker: "Qdrant Academy"
           title: "Available Now"
           description: "Qdrant Academy is your step-by-step learning hub for mastering vector search, hybrid retrieval, and real-world AI applications with structured, free, online courses."
         items:
@@ -2623,7 +2641,6 @@ sections:
         layout: icons
         tones: mixed
         header:
-          kicker: About the Program
           title: Everything you need to extend your current reach to be the voice of the developer community and represent Qdrant
           action: { label: Become a Star, href: "https://forms.gle/vTuy8Fe9RFdt4SiB9" }
         items:
@@ -2708,7 +2725,6 @@ sections:
         section: event-agenda
         layout: tracks
         header:
-          kicker: "Agenda"
           title: "Why Attend Vector Space Day"
           description: "A single-track, full-day conference for engineers and researchers building with vector search and AI"
         facts:
@@ -2727,7 +2743,6 @@ sections:
         layout: schedule
         id: event-agenda-schedule
         header:
-          kicker: "Speakers"
           title: "Meet the Speakers"
           description: "We've built a handpicked lineup of technical talks across 3 agenda tracks: Search & AI Retrieval, Agents & Memory, and Edge & Robotics AI."
         facts:
@@ -2758,7 +2773,6 @@ sections:
         section: sponsor-tiers
         layout: tiers
         header:
-          kicker: "Sponsorship"
           title: "How do I become a sponsor?"
           description: "Sponsorship packages range from $5,000 to $30,000 and include booth space, brand presence, and direct access to the audience."
           action: { label: "vectorspaceday@qdrant.com", href: "mailto:vectorspaceday@qdrant.com" }

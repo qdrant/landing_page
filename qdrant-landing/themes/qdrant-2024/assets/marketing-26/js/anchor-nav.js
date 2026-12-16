@@ -7,6 +7,8 @@
  *     distance), stopping just under the nav; the tabs don't follow the scroll on the way. The reader's own
  *     scroll (wheel, touch, keys) stops it. Reduced motion jumps straight there.
  *   - The active tab stays in view when the tab row scrolls sideways (phones).
+ *   - The list fades at its right edge while more links sit past it (data-more): its scrollbar is hidden, so the fade
+ *     is the cue that it scrolls (the kit, responsiveness check, 2026-12-15).
  * Without this script the links jump to their parts (CSS scroll-margin keeps them clear of the nav).
  */
 const ease = (t) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2);
@@ -57,6 +59,15 @@ class QdAnchorNav extends HTMLElement {
       link.addEventListener('click', (event) => this.go(event, link));
     }
 
+    if (this.list) {
+      const list = this.list;
+      const check = () => list.toggleAttribute('data-more', list.scrollLeft + list.clientWidth < list.scrollWidth - 1);
+      check();
+      this.resize = new ResizeObserver(check);
+      this.resize.observe(list);
+      list.addEventListener('scroll', check, { passive: true });
+    }
+
     const targets = this.links
       .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
       .filter(Boolean);
@@ -77,6 +88,7 @@ class QdAnchorNav extends HTMLElement {
 
   disconnectedCallback() {
     this.observer?.disconnect();
+    this.resize?.disconnect();
   }
 
   mark(hash) {

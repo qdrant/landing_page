@@ -3,7 +3,6 @@ section: comparison-table
 weight: 70
 layout: matrix
 header:
-  kicker: Deployment Models
   title: What Resilience You Get on Each Deployment Model
   description: The capabilities above apply to Qdrant Cloud. The same resilience primitives run across every deployment model.
   action: { label: Compare Deployment Models (Docs), href: /documentation/cloud/ }

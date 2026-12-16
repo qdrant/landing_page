@@ -4,7 +4,6 @@ section: hero
 pattern: [flow-helix-dust]
 weight: 10
 layout: split
-kicker: Edge Vector Search
 title: Run Vector Search on Device
 description: Qdrant Edge is an embedded vector search engine that runs in your application process. Ship it on robots, kiosks, home assistants, and phones, search offline, and sync with a Qdrant server when a connection is available.
 primary:

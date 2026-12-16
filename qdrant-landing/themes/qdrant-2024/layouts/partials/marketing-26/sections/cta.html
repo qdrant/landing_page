@@ -24,7 +24,7 @@
     beam         string  optional, with snippet: "prompt", the hero's light around the snippet's edge (web.css .web-beam)
     backdrop     string  optional, closing only: "planet" (default, the dust planet on the right) or "dust" (the
                          secondary version: the hero's vector flow in dust, flow-wave-long-dust, across the whole
-                         section, with no graphic; the home)
+                         section, with no graphic, the text and actions centered; the home)
 */ -}}
 {{- if not .title }}{{ errorf "marketing-26/cta: title is required (page %s)" .page.File.Path }}{{ end -}}
 {{- if not .primary }}{{ errorf "marketing-26/cta: primary is required (page %s)" .page.File.Path }}{{ end -}}
@@ -46,7 +46,7 @@
 {{- $titleId := printf "%s-title" (urlize .title) -}}
 
 {{- if $closing }}
-<section class="cta section web-cta-visual" data-web-stars data-layout="closing"{{ if $planet }} data-graphic{{ end }} aria-labelledby="{{ $titleId }}">
+<section class="cta section web-cta-visual" data-web-stars data-layout="closing"{{ if $planet }} data-graphic{{ end }}{{ if $dust }} data-backdrop="dust"{{ end }} aria-labelledby="{{ $titleId }}">
   {{- if $dust }}{{ partial "marketing-26/lib/section-patterns.html" (dict "page" .page "patterns" (slice "flow-wave-long-dust")) }}{{ end }}
   {{- if $planet }}
   {{- /* The dust planet in the frame around the container, from lg: the sphere about 390px across, its ring running

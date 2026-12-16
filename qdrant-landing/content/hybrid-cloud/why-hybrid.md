@@ -2,9 +2,10 @@
 section: feature-grid
 weight: 20
 header:
-  kicker: Why Teams Choose Hybrid Cloud
   title: Let Qdrant Manage the Clusters While Your Data Stays in Your Environment
   description: Run the data plane in your own cloud account or on-premises data center and let Qdrant Cloud manage the clusters.
+  # The paragraph on the right of the heading (the kit's hybrid-cloud.tsx, design lead, 2026-12-15).
+  layout: split
 items:
 - icon: layout-dashboard
   title: Provision, scale, and monitor from the Qdrant Cloud Console.
@@ -13,6 +14,8 @@ items:
     label: Start Free on Managed Qdrant Cloud
     href: https://cloud.qdrant.io/signup
   wide: true
+  # On the page, not a card (design lead, 2026-12-15).
+  plain: true
   visual:
     name: console-pick-card
 - icon: shield-check

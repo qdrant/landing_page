@@ -8,9 +8,17 @@
     gap: var(--qd-layout-heading-to-content-max);
   }
 }
-/* The search field to the header's right: full width on phones, 20rem from md, 24rem from lg. */
+/* The search field to the header's right: full width on phones (the column's, not its placeholder's), 20rem from
+   md, 24rem from lg. */
 .blog-grid .section-header__actions {
   flex-shrink: 0;
+
+  & > .search-field {
+    flex: 1;
+  }
+  @media (width < 768px) {
+    align-self: stretch;
+  }
 
   @media (width >= 768px) {
     inline-size: 20rem;

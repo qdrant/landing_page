@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 50
 header:
-  kicker: Results
   title: Indexes Serving Production Search on Qdrant
 items:
   - title: Sapu

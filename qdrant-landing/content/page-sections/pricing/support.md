@@ -4,7 +4,6 @@ section: comparison-table
 weight: 40
 layout: plans
 header:
-  kicker: Enterprise Support
   title: Support & Reliability
   action: { label: Talk to Our Team, href: "/contact-us/" }
 columns: [{ label: Community }, { label: Standard }, { label: Premium }, { label: Enterprise }]

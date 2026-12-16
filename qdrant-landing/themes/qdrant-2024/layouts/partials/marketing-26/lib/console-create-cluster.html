@@ -81,7 +81,7 @@
           {{- /* Cluster Details, or Space Details for a Serverless Space. */}}
           <section class="console-app__card" aria-labelledby="{{ $id }}-details">
             <div class="console-app__card-header">
-              <h2 class="console-app__card-title" id="{{ $id }}-details" data-cc-text="detailsTitle">{{ cond (index $f "space") "Space Details" "Cluster Details" }}</h2>
+              <div class="console-app__card-title" id="{{ $id }}-details" data-cc-text="detailsTitle">{{ cond (index $f "space") "Space Details" "Cluster Details" }}</div>
             </div>
             <div class="console-app__card-content console-app__pair">
               <div class="console-app__field">
@@ -101,9 +101,9 @@
           </section>
 
           {{- /* Cluster Provider and its regions; not for a Serverless Space. */}}
-          <section class="console-app__card" aria-labelledby="{{ $id }}-provider" data-cc-if="cluster"{{ if not (index $f "cluster") }} hidden{{ end }}>
+          <section class="console-app__card" aria-labelledby="{{ $id }}-provider" data-anchor="provider" data-cc-if="cluster"{{ if not (index $f "cluster") }} hidden{{ end }}>
             <div class="console-app__card-header">
-              <h2 class="console-app__card-title" id="{{ $id }}-provider">Cluster Provider</h2>
+              <div class="console-app__card-title" id="{{ $id }}-provider">Cluster Provider</div>
             </div>
             <div class="console-app__card-content console-app__stack">
               <div class="console-app__providers" role="radiogroup" aria-label="Cluster Provider">
@@ -120,7 +120,7 @@
                 {{- end }}
               </div>
               <div class="console-app__regions">
-                <h3 class="console-app__card-title" data-cc-text="regionTitle">{{ cond $hybrid "Hybrid Cloud Environment" "Region" }}</h3>
+                <div class="console-app__card-title" data-cc-text="regionTitle">{{ cond $hybrid "Hybrid Cloud Environment" "Region" }}</div>
                 {{- range $provider, $groups := $d.regions }}
                 <div class="console-app__region-groups" data-cc-if="provider-{{ $provider }}"{{ if not (index $f (printf "provider-%s" $provider)) }} hidden{{ end }}>
                   {{- range $groups }}
@@ -146,7 +146,7 @@
           {{- /* Cluster Settings; a Dedicated Cluster's only. The placement opens here. */}}
           <section class="console-app__card" aria-labelledby="{{ $id }}-settings" data-anchor="settings" data-cc-if="dedicated"{{ if not (index $f "dedicated") }} hidden{{ end }}>
             <div class="console-app__card-header">
-              <h2 class="console-app__card-title" id="{{ $id }}-settings">Cluster Settings</h2>
+              <div class="console-app__card-title" id="{{ $id }}-settings">Cluster Settings</div>
             </div>
             <div class="console-app__card-content console-app__stack">
               <div class="console-app__pair console-app__pair--wide">
@@ -214,7 +214,7 @@
                 <span data-cc-if="plan-{{ .value }}"{{ if ne .value $st.plan }} hidden{{ end }}>{{ partial "marketing-26/icon.html" (dict "name" .icon "size" 14) }}</span>
                 {{- end -}}
               </span>
-              <h2 class="console-app__card-title console-app__summary-title" id="{{ $id }}-summary" data-cc-text="summaryTitle">{{ cond (and (eq $st.plan "dedicated") $hybrid) "Hybrid Cluster" $plan.title }}</h2>
+              <div class="console-app__card-title console-app__summary-title" id="{{ $id }}-summary" data-cc-text="summaryTitle">{{ cond (and (eq $st.plan "dedicated") $hybrid) "Hybrid Cluster" $plan.title }}</div>
             </div>
             <div class="console-app__card-content console-app__summary-content">
               {{- /* The starting state's rows: a Dedicated Cluster's. js/console-app.js draws every plan's. */}}

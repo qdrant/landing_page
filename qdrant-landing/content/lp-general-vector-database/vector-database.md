@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 20
 rows:
-  - tag: Vector database
-    title: What to Test When You Choose a Vector Database
+  - title: What to Test When You Choose a Vector Database
     text: Whether you searched for a vector database, a vectordb, or a db vector, the same questions decide the pick. Qdrant is an open source vector search engine, written in Rust under Apache 2.0.
     points:
       - label: Filter inside the search.

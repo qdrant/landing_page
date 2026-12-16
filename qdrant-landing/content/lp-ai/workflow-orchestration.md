@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 40
 header:
-  kicker: Workflow orchestration
   title: Add Ingestion and Search Steps to Your Workflows
   description: Your AI data pipeline already runs on a scheduler or a workflow builder. Add Qdrant as a step, and the run that generates new embeddings can also upsert and search them.
 items:

@@ -63,6 +63,7 @@
   color: var(--foreground);
   font-size: var(--qd-font-size-24);
   font-variant-numeric: tabular-nums;
+  line-height: 2rem; /* the kit's text-2xl sets it, over the block's leading-none */
 }
 /* The type as a mono tag on a hairline. */
 .events-list__type {
@@ -73,7 +74,7 @@
   color: var(--muted-foreground);
   font-family: var(--qd-font-family-mono);
   font-size: 11px; /* the kit's text-[11px]; the scale has no 11px token */
-  line-height: 1rem;
+  line-height: 1.5; /* an arbitrary size sets no leading in the kit: the body's 1.5 */
   text-transform: uppercase;
 }
 .events-list__event {

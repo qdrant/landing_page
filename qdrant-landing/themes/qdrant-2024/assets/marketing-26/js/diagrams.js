@@ -41,8 +41,6 @@ import { ServerlessTenants } from 'qdrant-brand-kit/web/visuals/diagrams/serverl
 import { TurboQuantRotate } from 'qdrant-brand-kit/web/visuals/diagrams/turboquant-rotate.tsx';
 // Not a diagram file, but drawn the same way: the Home hero's planet (web/visuals/vector-planet.tsx).
 import { VectorPlanet } from 'qdrant-brand-kit/web/visuals/vector-planet.tsx';
-// The planet's ring picks vectors for the page's cursor frame (page-space.js), its own bundle: share one dustCursor.
-import { shareDustCursor } from './lib/dust-cursor.js';
 import { ZoneGlobePolygon } from 'qdrant-brand-kit/web/visuals/zone-globe-polygon.tsx';
 // The kit's styled diagrams (web/visuals/diagrams/styled/), in the diagram system's default style, Plated, and the
 // indigo family, as the paid landing pages show them (web/visuals/lp.tsx, PMM, 2026-12-10). Each returns a
@@ -62,8 +60,6 @@ import StyledDeployTargets from 'qdrant-brand-kit/web/visuals/diagrams/styled/de
 import { PrivateOps } from 'qdrant-brand-kit/web/visuals/diagrams/styled/private-ops.tsx';
 
 // The names the partial accepts: the kit file's name (web/visuals/diagrams/<name>.tsx).
-shareDustCursor();
-
 const components = {
   hybrid: Hybrid,
   'late-interaction': LateInteraction,

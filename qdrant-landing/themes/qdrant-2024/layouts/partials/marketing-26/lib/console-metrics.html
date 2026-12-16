@@ -97,7 +97,7 @@
 
       <section class="console-app__card" aria-labelledby="{{ $id }}-resources" data-cc-resources>
         <div class="console-app__card-content console-app__resources">
-          <h2 class="console-app__resources-title" id="{{ $id }}-resources">Resources</h2>
+          <div class="console-app__resources-title" id="{{ $id }}-resources">Resources</div>
           <div class="console-app__resources-controls">
             {{- $nodes := slice }}{{ range seq 0 (sub (int $c.nodes) 1) }}{{ $nodes = $nodes | append (dict "value" (string .) "label" (printf "Node #%d" .)) }}{{ end }}
             {{ partial "marketing-26/lib/console-select.html" (dict "id" (printf "%s-node" $id) "label" "Node" "options" $nodes "value" "0" "class" "console-app__select--node") }}

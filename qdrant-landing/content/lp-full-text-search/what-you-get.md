@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 30
 header:
-  kicker: What you get
   title: Prove Results Across Your Full Search Pipeline
 items:
   - title: ""

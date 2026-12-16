@@ -63,16 +63,20 @@
 /* ---- Frames ---------------------------------------------------------------------------------------------- */
 
 /* A console visual's own size (the kit's ProductInset), 516 by 460, narrower on a phone. The section's frame hugs it.
-   An inset ends at the app's bottom, 460px at most (--console-app-height, the app's height at its zoom; the kit's
-   ProductInset since 2026-12-01). It's <qd-clean-cut> (js/clean-cut.js) where the cut is cleaned. */
+   The app is laid out --console-app-width by --console-app-h and scaled by --console-zoom (a transform, as the kit's),
+   and the frame ends at its bottom, the app 460px at most (the kit's ProductInset since 2026-12-01). It's <qd-clean-cut>
+   (js/clean-cut.js) where the cut is cleaned. */
 .console-frame {
   --console-inset-top: calc(var(--spacing) * 8);
+  --console-app-height: calc(var(--console-app-h, 460px) * var(--console-zoom, 1));
   position: relative;
   isolation: isolate;
   display: block;
   inline-size: 516px;
   max-inline-size: 100%;
-  block-size: min(460px, var(--console-inset-top) + var(--console-app-height, 460px));
+  /* The inset's top margin is outside the kit's 460px cap (its margin collapses through the frame onto the plate), so a
+     screen 442px tall at its zoom shows whole, 48px under the frame's top. */
+  block-size: calc(var(--console-inset-top) + min(460px, var(--console-app-height, 460px)));
   overflow: hidden;
 
   @media (width >= 640px) {
@@ -97,6 +101,13 @@
   @media (width >= 640px) {
     inset-inline-start: calc(var(--spacing) * 14);
   }
+}
+/* The app at its own size, scaled down from the top-left corner. */
+.console-inset__app {
+  inline-size: var(--console-app-width);
+  block-size: var(--console-app-h);
+  transform: scale(var(--console-zoom));
+  transform-origin: top left;
 }
 
 /* ---- Shared product-UI pieces ---------------------------------------------------------------------------- */
@@ -192,9 +203,6 @@
     line-height: 1;
   }
 }
-.console-label__hint {
-  color: var(--muted-foreground);
-}
 .console-field__description {
   color: var(--muted-foreground);
   font-size: var(--text-xs);
@@ -287,54 +295,6 @@
   text-align: start;
 }
 
-/* Toggle and ToggleGroupItem, outline variant (toggle.tsx, toggle-group.tsx), and their group. Pressed: the
-   selected border over the tint (the kit's `selected` classes). */
-.console-toggle-group {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 2);
-  inline-size: fit-content;
-}
-.console-toggle {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing);
-  min-inline-size: var(--qd-ui-control-height);
-  block-size: var(--qd-ui-control-height);
-  padding-inline: var(--qd-ui-control-padding-x);
-  border: 1px solid var(--border);
-  border-radius: var(--qd-ui-control-radius);
-  font-size: var(--text-xs);
-  line-height: var(--text-xs--line-height);
-  font-weight: var(--qd-font-weight-medium);
-  white-space: nowrap;
-
-  &[data-size="sm"] {
-    min-inline-size: calc(var(--qd-ui-control-height) - var(--spacing));
-    block-size: calc(var(--qd-ui-control-height) - var(--spacing));
-    padding-inline: calc(var(--spacing) * 2);
-    border-radius: min(var(--radius-md), var(--qd-radius-sm));
-    color: var(--muted-foreground);
-    font-size: var(--qd-font-size-10);
-  }
-  &[data-pressed] {
-    border-color: var(--console-selected);
-    background: var(--console-selected-tint);
-    color: var(--foreground);
-  }
-  &[data-disabled] {
-    opacity: 0.5;
-  }
-}
-/* A cloud provider: the selected one takes the product accent as its border (the Figma's #6047FF). */
-.console-provider {
-  &[data-pressed] {
-    border-color: var(--primary);
-  }
-}
-
 /* A cloud provider's logo (web/lib/cloud-logo.tsx): 24px, 16px small. AWS swaps files by theme. */
 .console-logo {
   flex-shrink: 0;
@@ -351,27 +311,6 @@
   &[data-on="light"] {
     display: var(--console-aws-on-light);
   }
-}
-
-/* Switch (switch.tsx), checked: the only state the screens show. The thumb's 2.6px and 2px are the kit's. */
-.console-switch {
-  position: relative;
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  inline-size: var(--qd-ui-switch-width);
-  block-size: var(--qd-ui-switch-height);
-  border: 1px solid transparent;
-  border-radius: var(--qd-radius-full);
-  background: var(--qd-ui-switch-color);
-}
-.console-switch__thumb {
-  display: block;
-  inline-size: calc(var(--qd-ui-switch-height) - 2.6px);
-  block-size: calc(var(--qd-ui-switch-height) - 2.6px);
-  border-radius: var(--qd-radius-full);
-  background: var(--console-switch-thumb);
-  translate: calc(var(--qd-ui-switch-width) - 2px - 100%) 0;
 }
 
 /* Badge variants the screens use, over the shared .badge (components/badge.css): secondary, and the Figma's
@@ -610,18 +549,6 @@
   text-underline-offset: 3px;
 }
 
-/* Region rows and cluster details, shared by the two Create a Cluster screens. */
-.console-details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--spacing) * 4);
-}
-.console-provider-settings {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 6);
-}
-
 /* ---- ConsoleClusterSetup: the hero's 440x518 window onto Create a Cluster, at 60%, fading at the bottom ---- */
 
 .console-setup {
@@ -638,10 +565,11 @@
   background: var(--background);
   color: var(--foreground);
 }
+/* The Console port's create-cluster screen (css/visuals/console-app.css) laid out as the kit's: 1100 by 864 at 60%
+   (zoom, as the kit's), so the window shows its form and cuts it at its right edge, past the plan cards. */
 .console-setup__screen {
-  display: flex;
-  flex-direction: column;
-  inline-size: 730px;
+  inline-size: 1100px;
+  block-size: 864px;
   zoom: 0.6;
 }
 .console-setup__fade {
@@ -652,210 +580,12 @@
   background: linear-gradient(to bottom in oklab, transparent 15%, var(--background) 80%);
   pointer-events: none;
 }
-.console-setup__bar {
-  display: flex;
-  align-items: center;
-  block-size: calc(var(--spacing) * 14);
-  padding-inline: calc(var(--spacing) * 6);
-  border-block-end: 1px solid var(--border);
-  background: var(--card);
-}
-.console-setup__title {
-  font-size: var(--qd-font-size-20);
-  font-weight: var(--qd-font-weight-semibold);
-}
-.console-setup__body {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 6);
-  padding: calc(var(--spacing) * 8) calc(var(--spacing) * 6) 0;
-}
-.console-setup__choices {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--spacing) * 4);
-  inline-size: 100%;
-}
-.console-setup__providers {
-  inline-size: 100%;
-}
-.console-setup__provider {
-  flex: 1;
-}
-.console-setup__regions {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 4);
-}
-.console-setup__region-list {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 2);
-}
-.console-setup__region {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 2);
-}
-.console-setup__region-name {
-  flex-shrink: 0;
-  inline-size: calc(var(--spacing) * 22);
-  color: var(--muted-foreground);
-  font-size: var(--qd-font-size-12);
-  line-height: var(--qd-line-height-150);
-}
-.console-setup__region-options {
-  display: flex;
-  gap: calc(var(--spacing) * 2);
-}
+/* ---- ConsoleClusterOverview: a cluster's overview, 1100 by 810 at 50% ------------------------------------- */
 
-/* A choice card: a FieldLabel around a horizontal Field, its radio hidden (field.tsx). Selected: the indigo
-   border over the tint. The label's medium weight carries into the feature list, as in the kit. */
-.console-choice {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 2);
-  inline-size: 100%;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--card);
-  font-size: var(--text-xs);
-  line-height: 1.375;
-  font-weight: var(--qd-ui-label-weight);
-  user-select: none;
-
-  &[data-checked] {
-    border-color: var(--console-selected);
-    background: var(--console-selected-tint);
-  }
-}
-.console-choice__field {
-  display: flex;
-  align-items: flex-start;
-  gap: calc(var(--spacing) * 2);
-  inline-size: 100%;
-  padding: calc(var(--spacing) * 2);
-}
-.console-choice__content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 3);
-}
-.console-choice__heading {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 2);
-}
-.console-choice__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: calc(var(--spacing) * 6);
-  block-size: calc(var(--spacing) * 6);
-  border-radius: var(--radius-sm);
-  background: var(--console-accent-icon-tint);
-  color: var(--console-accent-icon);
-}
-.console-choice__title {
-  font-size: var(--text-xs);
-  line-height: 1.625;
-  font-weight: var(--qd-ui-label-weight);
-}
-/* FieldDescription in a horizontal field: balanced, and pulled up one step as the second-last child. */
-.console-choice__description {
-  margin-block-start: calc(var(--spacing) * -1);
-  text-wrap: balance;
-}
-.console-choice__features {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 2);
-  color: var(--foreground);
-  font-size: var(--qd-font-size-12);
-  line-height: var(--qd-line-height-150);
-}
-.console-choice__feature {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 2);
-
-  & svg {
-    color: var(--muted-foreground);
-  }
-}
-
-/* ---- ConsoleCreateCluster: Create a Cluster at 65% --------------------------------------------------------- */
-
-.console-create__screen {
-  inline-size: 706px;
-  zoom: 0.65;
-}
-.console-create__bar {
-  display: flex;
-  align-items: center;
-  block-size: calc(var(--spacing) * 12);
-  padding-inline-start: calc(var(--spacing) * 22);
-  border-block-end: 1px solid var(--border);
-}
-.console-create__title {
-  font-size: var(--qd-font-size-18);
-  line-height: calc(1.75 / 1.125);
-  font-weight: var(--qd-font-weight-semibold);
-}
-.console-create__body {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 6);
-  inline-size: calc(var(--spacing) * 150);
-  padding-block-start: calc(var(--spacing) * 8);
-  padding-inline-start: calc(var(--spacing) * 22);
-}
-.console-create__providers {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  inline-size: 100%;
-}
-.console-create__hybrid-icon {
-  color: var(--console-hybrid);
-}
-.console-create__regions {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--spacing) * 3);
-}
-.console-create__region {
-  display: grid;
-  grid-template-columns: calc(var(--spacing) * 24) 1fr;
-  align-items: center;
-  gap: calc(var(--spacing) * 2);
-}
-.console-create__settings {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(var(--spacing) * 8);
-}
-.console-create__availability {
-  display: flex;
-  align-items: center;
-  gap: calc(var(--spacing) * 2);
-}
-.console-create__availability-note {
-  padding-inline-start: calc(var(--spacing) * 2);
-  border-inline-start: 1px solid var(--border);
-  color: var(--muted-foreground);
-}
-
-/* ---- ConsoleClusterOverview: a cluster's overview at 50% -------------------------------------------------- */
-
-.console-overview__screen {
-  inline-size: calc(var(--spacing) * 230);
-  zoom: 0.5;
-}
 .console-overview__layout {
   display: flex;
   inline-size: 100%;
-  block-size: calc(var(--spacing) * 235);
+  block-size: 100%;
   min-block-size: 0;
 }
 .console-overview__main {

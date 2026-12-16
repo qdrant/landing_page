@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 40
 header:
-  kicker: Managed by Qdrant Cloud
   title: Managed RAG Infrastructure That Grows With Your App
   description: Qdrant Cloud runs the cluster in your RAG infrastructure, so your team can spend its time on retrieval quality.
 items:

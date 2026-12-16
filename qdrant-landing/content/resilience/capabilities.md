@@ -8,7 +8,6 @@ tight: end
 weight: 50
 cardPattern: depth-haze
 header:
-  kicker: Capabilities
   title: What Qdrant Cloud Manages, By Tier
   description: These capabilities apply to replicated collections. See cluster configuration above for the node count and replication factor requirements.
   action: { label: Configure a Cluster (Docs), href: /documentation/cloud/configure-cluster/ }

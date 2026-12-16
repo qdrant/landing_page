@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 20
 rows:
-  - tag: Hybrid search
-    title: Rank Keyword and Vector Matches in One Query
+  - title: Rank Keyword and Vector Matches in One Query
     text: Some queries need exact terms, like a part number or a legal phrase. Others need meaning. Run both in one hybrid search query and get a single ranked list back.
     points:
       - label: Index keywords and meaning in one collection.

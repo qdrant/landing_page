@@ -2,7 +2,6 @@
 section: feature-rows
 weight: 40
 header:
-  kicker: What You Can See
   title: Full Visibility Into Your Cluster
 rows:
   - icon: folder-search
@@ -14,5 +13,6 @@ rows:
     visual:
       name: console-app
       screen: metrics
+      width: 1100
     visualFrame: none
 ---

@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 40
 header:
-  kicker: Proof
   title: Results Teams Measured After Moving From Elasticsearch
 items:
   - title: Sprinklr

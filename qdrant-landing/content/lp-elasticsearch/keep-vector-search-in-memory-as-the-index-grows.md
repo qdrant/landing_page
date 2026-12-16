@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 20
 header:
-  kicker: Why Qdrant
   title: Keep Vector Search in Memory as the Index Grows
 items:
   - title: Vectors stay in RAM beside the index, compressed.

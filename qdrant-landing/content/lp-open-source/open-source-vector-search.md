@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 20
 header:
-  kicker: Open source vector search
   title: Why Teams Choose Qdrant for Open Source Vector Search
   description: Every capability below ships in the open source engine and on Qdrant Cloud.
 items:

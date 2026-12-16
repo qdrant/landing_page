@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 60
 header:
-  kicker: Results
   title: Measured Gains in Production
 items:
   - title: Tripadvisor

@@ -25,10 +25,11 @@
   stroke: var(--web-scene-line);
   stroke-width: 1;
 }
-/* The axis labels 10px on screen at the chart's full width (the kit sets them in the drawing's units). */
+/* The axis labels 10px on screen at any width: the kit sets them in the drawing's units, from its width
+   (js/shape-radial.js sets --shape-label-size); 9.05 units is 10px at the chart's full 486px. */
 .shape-radial__axis {
   fill: var(--muted-foreground);
-  font-size: 9.05px;
+  font-size: var(--shape-label-size, 9.05px);
   text-transform: uppercase;
 }
 /* Pulled up into the drawing's empty space under its bottom label. */

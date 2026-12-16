@@ -3,7 +3,6 @@ section: feature-tabs
 weight: 60
 layout: top
 header:
-  kicker: Getting Started
   title: Qdrant Cloud Across Your Stack
 items:
 - title: Operate Clusters (SDK + CLI)

@@ -2,7 +2,8 @@
   blog-grid: blog posts as cards (the kit's BlogGrid, web/sections/blog-grid.tsx). The posts are the site's own,
   read from a content section and listed as the blog has always listed them, with their text unchanged:
 
-    featured  the newest post with `featured: true`, large, with the next three featured posts beside it as rows;
+    featured  the newest post with `featured: true`, large, with the next three featured posts beside it as rows,
+              without images (the kit's blog page: its rows have none, the title runs their full width);
     grid      every other post (the featured ones after the first four, and those with `featured: false`), newest
               first, in three columns, paginated.
 
@@ -60,7 +61,7 @@
       {{ partial "marketing-26/components/post-card.html" (dict "post" . "size" "lg" "image" $images "href" .RelPermalink) }}
       <ul class="blog-grid__rows">
         {{- range first 3 (after 1 $featured) }}
-        <li>{{ partial "marketing-26/components/post-card.html" (dict "post" . "size" "row" "image" $images "href" .RelPermalink) }}</li>
+        <li>{{ partial "marketing-26/components/post-card.html" (dict "post" . "size" "row" "image" false "href" .RelPermalink) }}</li>
         {{- end }}
       </ul>
     </div>

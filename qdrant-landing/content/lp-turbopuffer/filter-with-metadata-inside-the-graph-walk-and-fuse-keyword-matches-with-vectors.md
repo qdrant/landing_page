@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 30
 rows:
-  - tag: Hybrid search
-    title: Filter With Metadata Inside the Graph Walk and Fuse Keyword Matches With Vectors
+  - title: Filter With Metadata Inside the Graph Walk and Fuse Keyword Matches With Vectors
     points:
       - label: Apply payload filters during the HNSW traversal.
         text: Qdrant evaluates the filter as it walks the graph, so a selective filter keeps both recall and speed on the same index.

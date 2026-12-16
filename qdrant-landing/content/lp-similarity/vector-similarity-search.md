@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 40
 header:
-  kicker: Vector similarity search
   title: Filter and Rank in One Vector Similarity Search
   description: Most apps filter and rank at once. Qdrant applies payload filters while it searches the vectors, so every result is both close and in scope.
 items:

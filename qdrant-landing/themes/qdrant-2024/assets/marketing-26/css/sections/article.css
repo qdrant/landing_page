@@ -32,12 +32,12 @@
   background: var(--web-line-strong);
 }
 /* The post's image, like its thumbnail on the blog, has 4px corners, its tray 4px more (the kit's 1.10, design lead,
-   2026-12-09). */
+   2026-12-09). 2:1, as a post's hero on qdrant.tech (design lead, 2026-12-15; 21:9 until then). */
 .article__hero {
   border-radius: calc(var(--radius-sm) + 4px);
 }
 .article__hero-plate {
-  aspect-ratio: 21 / 9;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
   border-radius: var(--radius-sm);
 
@@ -91,45 +91,21 @@
     flex-direction: column;
   }
 }
-/* A security advisory's facts in place of the byline: each label in mono capitals, as the index's rows
-   (resource-cards.css). */
+/* Facts under the title, a mono label and its value each, as a resource row's (the kit's article 1.12: a security
+   advisory's Detected and Last updated). */
+.article__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-8) var(--qd-spacing-32);
+}
 .article__fact {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 6px;
+  column-gap: var(--qd-spacing-8);
 }
 .article__fact-label {
   font-family: var(--qd-font-family-mono);
-  font-size: var(--qd-font-size-12);
   text-transform: uppercase;
-}
-/* A security advisory's dated updates before the text, on a plate (the old page's Update History). */
-.article__history {
-  display: flex;
-  flex-direction: column;
-  gap: var(--qd-spacing-12);
-  padding: 20px;
-  border-radius: var(--radius-xl);
-  font-size: var(--qd-font-size-16);
-  line-height: var(--qd-line-height-150);
-}
-.article__history-title {
-  font-size: var(--qd-font-size-16);
-  font-weight: var(--font-weight-medium);
-}
-.article__history-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--qd-spacing-8);
-  color: var(--muted-foreground);
-
-  & strong {
-    color: var(--foreground);
-    font-weight: var(--font-weight-medium);
-  }
-  & a {
-    color: var(--web-link);
-  }
 }
 /* A note above the text (a retired post's notice), the kit's note block. */
 .article__note {
@@ -254,6 +230,11 @@
   & > * {
     margin: 0;
   }
+  /* A note and a quote from content blocks keep the kit's my-2 (components/prose.css), which the reset just over this
+     would take away: 8px more before and after them, as on the kit's advisory page. */
+  & > :is(.prose__note, .prose__quote) {
+    margin-block: var(--qd-spacing-8);
+  }
   & :is(h2, h3, h4) {
     scroll-margin-block-start: 96px;
     color: var(--foreground);
@@ -293,12 +274,14 @@
     color: var(--foreground);
     font-weight: var(--qd-font-weight-semibold);
   }
+  /* A link in running text is always underlined (the kit's Inline, design lead, 2026-12-03). */
   & a:not([class]) {
     color: var(--web-link);
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
   }
   & a:not([class]):hover {
     color: var(--web-link-hover);
-    text-decoration-line: underline;
   }
   & :is(ul, ol) {
     display: flex;
@@ -579,6 +562,9 @@
 .article[data-density="paper"] .article__main {
   max-inline-size: 760px;
 }
+/* The way back is a short label on one line, as the kit's. Safari broke it onto two lines without nowrap (2026-12-16;
+   Chrome and Playwright's WebKit did not), so it never wraps. */
 .article__back {
   align-self: flex-start;
+  white-space: nowrap;
 }

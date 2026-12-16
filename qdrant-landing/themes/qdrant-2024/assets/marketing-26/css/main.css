@@ -57,6 +57,7 @@
 @import "./components/customer-logo.css" layer(components);
 @import "./components/copy-snippet.css" layer(components);
 @import "./components/copy-button.css" layer(components);
+@import "./components/png-download.css" layer(components);
 @import "./components/code-panel.css" layer(components);
 @import "./components/tabs.css" layer(components);
 @import "./components/product-filter.css" layer(components);

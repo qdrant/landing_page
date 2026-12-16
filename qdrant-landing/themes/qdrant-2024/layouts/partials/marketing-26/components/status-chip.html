@@ -1,7 +1,8 @@
 {{- /*
-  status-chip: a status as a pill in a color family, led by a dot of it: the product tags' pill (web-tone-tag), as
-  the kit draws a resource's status (web/sections/resource-cards.tsx, `chip`; Security Incidents, design lead,
-  2026-12-15). The text says the status, so the color is never the only sign.
+  status-chip: a status as a pill in a color family, led by a dot of it: the product tags' pill (web-tone-tag), the
+  kit's StatusChip (web/lib/status-chip.tsx, design lead, 2026-12-15). A security advisory's status, on its row in
+  the list (resource-cards' `chip`) and over its title on its own page (article's `status`). The text says the
+  status, so the color is never the only sign.
 
   Params:
     label  string  required, the status ("Investigation ongoing")

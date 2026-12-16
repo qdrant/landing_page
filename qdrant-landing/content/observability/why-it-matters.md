@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 20
 header:
-  kicker: Why It Matters
   title: Ship Retrieval You Can Measure and Tune
   description: Tune cluster performance with real-time visibility into query latency and throughput.
   action:

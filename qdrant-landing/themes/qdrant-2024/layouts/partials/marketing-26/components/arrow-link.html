@@ -10,6 +10,10 @@
     external  bool    optional: opens in a new tab and says so to screen readers; a link to another site does this
                       anyway (lib/external-link.html)
     class  string  optional, extra classes
+    download  bool|string  optional: the link downloads its file (the `download` attribute; a string names the saved
+                      file), as the kit's ArrowLink `download` on Brand Resources' SVGs
+    stretched bool    optional: the link opens its whole card (data-stretched; the caller's CSS stretches it over the
+                      card, and js/page-space.js's cursor frame then wraps the card)
 
   Example:
     {{ partial "marketing-26/components/arrow-link.html" (dict "label" "Read Documentation" "href" "/documentation/" "size" "sm") }}
@@ -23,7 +27,7 @@
 {{- $last := index (last 1 $words) 0 -}}
 {{- $head := "" -}}
 {{- if gt (len $words) 1 }}{{ $head = printf "%s " (delimit (first (sub (len $words) 1) $words) " ") }}{{ end -}}
-<a class="arrow-link web-link web-arrow-link{{ with .class }} {{ . }}{{ end }}" href="{{ .href }}" data-size="{{ .size | default "default" }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}>
+<a class="arrow-link web-link web-arrow-link{{ with .class }} {{ . }}{{ end }}" href="{{ .href }}" data-size="{{ .size | default "default" }}"{{ if .stretched }} data-stretched{{ end }}{{ with .download }}{{ if eq . true }} download{{ else }} download="{{ . }}"{{ end }}{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>
   {{- $head -}}
   <span class="arrow-link__last">
     {{- $last -}}{{ if $external }}<span class="visually-hidden"> (opens in a new tab)</span>{{ end -}}

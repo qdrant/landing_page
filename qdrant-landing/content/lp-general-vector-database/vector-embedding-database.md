@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 30
 header:
-  kicker: Vector embedding database
   title: Keep Each Embedding Next to the Data You Filter On
   description: In a vector embedding database setup, each Qdrant point holds its vectors and a JSON payload, so you filter and rank in the same place you store.
 items:

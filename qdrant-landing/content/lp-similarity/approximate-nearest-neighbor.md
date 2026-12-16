@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 20
 rows:
-  - tag: Approximate nearest neighbor
-    title: Find the Nearest Vectors Fast With Approximate Nearest Neighbor Search
+  - title: Find the Nearest Vectors Fast With Approximate Nearest Neighbor Search
     text: Qdrant indexes vectors in an HNSW graph, a graph-based approximate nearest neighbor index that makes large-scale search fast at a small, measurable recall cost.
     points:
       - label: Tune speed against recall per query.

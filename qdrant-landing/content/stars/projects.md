@@ -3,7 +3,6 @@ section: resource-cards
 weight: 40
 layout: list
 header:
-  kicker: Built by Stars
   title: Projects The Community Is Building
   description: Products, open-source tools, courses, and community programs, all built on Qdrant by the people in the cohort.
 items:

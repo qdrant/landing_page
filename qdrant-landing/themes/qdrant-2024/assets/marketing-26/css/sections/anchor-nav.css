@@ -16,8 +16,15 @@
 }
 .anchor-nav__nav {
   display: flex;
-  align-items: center;
-  gap: var(--qd-spacing-32);
+  flex-direction: column;
+
+  /* From lg to xl the label sits on its own line above the links, which take the full width: beside it at 1024px the
+     links ran past the edge, cut mid-word (the kit, responsiveness check, 2026-12-15). From xl, one row. */
+  @media (width >= 1280px) {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--qd-spacing-32);
+  }
 }
 .anchor-nav__label {
   display: none;
@@ -25,13 +32,18 @@
   color: var(--muted-foreground);
   font-family: var(--qd-font-family-mono);
   font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
   text-transform: uppercase;
 
   @media (width >= 1024px) {
     display: block;
   }
+  @media (1024px <= width < 1280px) {
+    padding-block-start: 1.25rem;
+  }
 }
-/* One line of tabs that scrolls sideways on phones, inside the section's padding. */
+/* One line of tabs that scrolls sideways, inside the section's padding on phones, with no scrollbar: when more links
+   sit past its right edge it fades there, the cue that it scrolls (data-more, js/anchor-nav.js; the kit, 2026-12-15). */
 .anchor-nav__list {
   position: relative;
   display: flex;
@@ -42,16 +54,28 @@
   overflow-x: auto;
   scrollbar-width: none;
 
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  &[data-more] {
+    mask-image: linear-gradient(to right, black calc(100% - 3rem), transparent);
+  }
   @media (width >= 768px) {
     margin-inline: 0;
     padding-inline: 0;
+  }
+  /* Under the label, the first link's text starts at the label's edge. */
+  @media (1024px <= width < 1280px) {
+    .anchor-nav__label + & {
+      margin-inline-start: calc(-1 * var(--qd-spacing-16));
+    }
   }
 }
 .anchor-nav__item {
   flex-shrink: 0;
 
   &:first-child {
-    @media (width >= 1024px) {
+    @media (width >= 1280px) {
       margin-inline-start: auto;
     }
   }

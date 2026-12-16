@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 20
 rows:
-  - tag: Vector database benchmark
-    title: Run an Open Source Vector Database Benchmark on Your Vectors
+  - title: Run an Open Source Vector Database Benchmark on Your Vectors
     text: A published vector db comparison describes someone else's machine and dataset. The numbers that decide your project come from your vectors, your filters, and your latency budget.
     points:
       - label: Build the benchmark with Supernova.

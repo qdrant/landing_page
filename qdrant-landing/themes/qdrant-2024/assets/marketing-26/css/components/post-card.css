@@ -1,6 +1,7 @@
 /* A blog post (partials/marketing-26/components/post-card.html), from the kit's PostItem in web/sections/blog-grid.tsx:
-   no card (design lead, 2026-12-05): the image framed on a plate, 16:9 (4:3 in a row), then the text straight on the
-   section, 20px under it; the title's link covers the post. */
+   no card (design lead, 2026-12-05): the image framed on a plate, 2:1 in a card and a row alike (design lead,
+   2026-12-15; 16:9, and 4:3 in a row, until then), then the text straight on the section, 20px under it; the title's
+   link covers the post. */
 .post-card {
   position: relative;
   display: flex;
@@ -27,12 +28,9 @@
    2026-12-09). */
 .post-card__frame {
   overflow: hidden;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 1;
   border-radius: var(--radius-sm);
 
-  [data-size="row"] & {
-    aspect-ratio: 4 / 3;
-  }
   & > img {
     display: block;
     inline-size: 100%;
@@ -120,7 +118,4 @@
   block-size: 4px;
   border-radius: var(--qd-radius-full);
   background: var(--web-line-strong);
-}
-.post-card__date {
-  font-family: var(--qd-font-family-mono);
 }

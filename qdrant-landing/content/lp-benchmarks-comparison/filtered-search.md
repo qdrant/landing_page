@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 30
 header:
-  kicker: Filtered search
   title: Keep Recall When Filters Tighten
   description: Most production queries carry a filter. Qdrant adds filter-aware links to its graph index and plans each query, so filtered search keeps its recall as the filter narrows.
 items:

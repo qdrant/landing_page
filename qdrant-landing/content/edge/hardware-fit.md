@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 70
 rows:
-- tag: Hardware Fit
-  title: Fit Vector Search Into Devices With Limited CPU and Memory
+- title: Fit Vector Search Into Devices With Limited CPU and Memory
   points:
   - label: Leave CPU and memory for the model running alongside.
     text: Qdrant Edge uses CPU and memory only while your application is calling it, so those resources stay free for the model running alongside it.

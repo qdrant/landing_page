@@ -11,6 +11,8 @@
 }
 .bento__grid {
   display: grid;
+  /* One column on phones that never grows past the section: a marquee in a tile is wider than the screen. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--web-card-gap);
 
   @media (width >= 768px) {
@@ -206,6 +208,8 @@
    from lg. */
 .bento__cards {
   display: grid;
+  /* One column on phones that never grows past the section: a marquee in a tile is wider than the screen. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--web-card-gap);
 
   @media (width >= 768px) {

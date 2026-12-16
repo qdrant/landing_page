@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 30
 rows:
-  - tag: Deployment
-    title: Run the Same Engine on Your Servers or on Qdrant Cloud
+  - title: Run the Same Engine on Your Servers or on Qdrant Cloud
     text: The engine behind Qdrant Cloud is the open source engine you can download. Pick where it runs today, and move your collections later as your needs change.
     points:
       - label: Self-host with Docker or Kubernetes.

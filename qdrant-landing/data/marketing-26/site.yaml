@@ -19,6 +19,11 @@ navbar:
             - { label: Qdrant Vector Search Engine, href: /qdrant-vector-database/, icon: database }
             - { label: Qdrant Edge, href: /edge/, tag: Beta, icon: cpu }
             - { label: Qdrant Serverless, href: /serverless/, tag: Waitlist, icon: zap }
+        - title: Updates
+          # In the menu since 2026-12-15 (the kit, design lead).
+          items:
+            - { label: Changelog, href: /changelog/, icon: scroll-text }
+            - { label: Roadmap, href: /roadmap/, icon: route }
     - label: Solutions
       # Hidden for now (design lead, 2026-11-23). Kept so the copy stays in one place.
       hidden: true

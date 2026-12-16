@@ -5,7 +5,6 @@ columns: 4
 appearance: cards
 marker: none
 header:
-  kicker: What You Get
   title: Search on the Device and Sync With a Central Qdrant Server
   description: 'Each Edge Shard is self-contained: it manages its own vector and payload storage and runs search locally. Sync it with a collection on a central Qdrant server when you choose.'
 items:

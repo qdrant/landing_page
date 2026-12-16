@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 50
 header:
-  kicker: Frameworks and tenants
   title: Keep the RAG Framework You Already Use
   description: Qdrant integrates with more than 40 AI agent and RAG frameworks, including LangChain, LlamaIndex, Haystack, CrewAI, and AutoGen. Point your retriever at a Qdrant collection and keep the rest of your chain.
 items:

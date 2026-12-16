@@ -17,6 +17,17 @@
   line-height: 1rem; /* the kit's text-xs sets it */
   text-transform: uppercase;
 }
+/* A long word breaks rather than running past its column (the kit's 2.2). */
+.steps__text {
+  overflow-wrap: break-word;
+}
+/* Under a split heading (the text and its button on the right) the steps start 80px below from lg instead of 48px:
+   at 48px their row of tiles and lines read as part of the button's column (the kit, design lead, 2026-12-15). */
+.steps__head[data-split] {
+  @media (width >= 1024px) {
+    margin-block-end: calc(var(--qd-spacing-80) - var(--qd-layout-heading-to-content-max));
+  }
+}
 /* A step without a title: its text in the text color. */
 .steps__step .text-body[data-lead] {
   color: var(--foreground);
@@ -24,7 +35,8 @@
 .steps__list {
   display: grid;
 }
-/* Three per row from md, four when there are four. */
+/* Three per row from md; four two by two at md (56px between the rows) and four across from lg: four across left
+   about 120px for each text at 768px (the kit's 2.2). */
 .steps__list:is([data-count]) {
   @media (width >= 768px) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -32,6 +44,9 @@
 }
 .steps__list[data-count="4"] {
   @media (width >= 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (width >= 1024px) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
@@ -56,6 +71,15 @@
 
     @media (width >= 768px) {
       gap: 0;
+
+      &[data-count="4"] {
+        row-gap: 56px;
+      }
+    }
+    @media (width >= 1024px) {
+      &[data-count="4"] {
+        row-gap: 0;
+      }
     }
   }
   & .steps__step {

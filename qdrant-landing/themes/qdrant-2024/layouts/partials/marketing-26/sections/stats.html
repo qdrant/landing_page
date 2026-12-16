@@ -8,8 +8,10 @@
                     its logo and result, the kit 2026-12-05), label?, company?, logo? (customer logo id, shown instead of the
                     company's name), text?, href? }
     layout  string  optional: "cells" (default, figures in a grid of cards; customers' results, when an item has a
-                    logo or text, laid out like the cards), "cards" (a customer's result on a plate, with its line;
-                    five cards sit three over two), or "slider" (the results on cards in a row that slides, three in
+                    logo or text, laid out like the cards; a figure is 36px, 48px from md, and smaller only when
+                    it's wider than its cell, the kit's 1.8), "cards" (a customer's result on a plate, with its line;
+                    five cards sit three over two; two cards with a header sit beside the heading from lg, tops
+                    aligned, design lead, 2026-12-15, Hybrid Cloud), or "slider" (the results on cards in a row that slides, three in
                     view, with the arrow buttons on the heading's right; the home, design lead, 2026-12-12). A lead
                     quote (testimonials `lead`) right after the slider joins its section
     header  map     optional { kicker?, title, description? }
@@ -23,10 +25,12 @@
 {{- $titleId := "" -}}
 {{- with .header }}{{ $titleId = printf "%s-title" (urlize .title) }}{{ end -}}
 {{- $results := false -}}
+{{- /* Two cards sit beside the heading from lg, the heading in the left half and the cards in the right. */ -}}
+{{- $beside := and (eq $layout "cards") (eq (len .items) 2) .header -}}
 {{- range .items }}{{ if or .logo .text }}{{ $results = true }}{{ end }}{{ end -}}
 
 <section class="stats section" data-spacing="compact" data-layout="{{ $layout }}"{{ if eq $layout "slider" }} data-web-results{{ end }}{{ with .id }} id="{{ . }}"{{ end }}{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
-  <div class="section__inner stats__inner">
+  <div class="section__inner stats__inner"{{ if $beside }} data-beside{{ end }}>
     {{- if eq $layout "slider" }}
     {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "card-slider") }}
     <qd-card-slider class="card-slider">
@@ -74,7 +78,7 @@
     <ul class="stats__cells web-grid" data-count="{{ len .items }}">
       {{- range .items }}
       <li class="stats__cell">
-        {{- $inner := printf `<span class="stats__value">%s</span>%s` (htmlEscape .value) (cond (isset . "label") (printf `<span class="text-small">%s</span>` (htmlEscape .label)) "") }}
+        {{- $inner := printf `<span class="stats__value" style="--n: %d">%s</span>%s` (strings.RuneCount (string .value)) (htmlEscape .value) (cond (isset . "label") (printf `<span class="text-small">%s</span>` (htmlEscape .label)) "") }}
         {{- with .href }}<a class="stats__cell-link" href="{{ . }}"{{ (partial "marketing-26/lib/external-link.html" .).attrs }}>{{ $inner | safeHTML }}{{ (partial "marketing-26/lib/external-link.html" .).note }}</a>{{ else }}{{ $inner | safeHTML }}{{ end }}
       </li>
       {{- end }}

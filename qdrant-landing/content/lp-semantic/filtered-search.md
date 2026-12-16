@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 40
 header:
-  kicker: Filtered search
   title: Filter by Price or Date and Still Rank by Meaning
   description: Most apps need to filter and rank at once. Qdrant applies payload filters, such as in stock or this year, while it searches the vectors.
 items:

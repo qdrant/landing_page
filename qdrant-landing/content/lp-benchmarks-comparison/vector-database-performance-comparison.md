@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 40
 header:
-  kicker: Vector database performance comparison
   title: Read Latency and Throughput Separately
   description: A vector database performance comparison needs two numbers, because one user waiting and many users at once are different loads.
 items:

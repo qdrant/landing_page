@@ -68,6 +68,20 @@
   @media (width >= 1024px) {
     max-inline-size: 50%;
   }
+  /* With the dust backdrop there's no graphic beside them, so the text and actions are centered (the kit, design lead,
+     2026-12-15). */
+  [data-backdrop="dust"] & {
+    align-items: center;
+    margin-inline: auto;
+    text-align: center;
+
+    @media (width >= 1024px) {
+      max-inline-size: none;
+    }
+    & .cta__actions {
+      justify-content: center;
+    }
+  }
 }
 /* The snippet reads like an eyebrow, 16px above the title (the kit's -mb-4 in a 32px gap). */
 .cta__snippet {

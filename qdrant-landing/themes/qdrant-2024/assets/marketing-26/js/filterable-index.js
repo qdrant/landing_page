@@ -7,6 +7,10 @@
  *     name and title; the count follows, in a polite live region;
  *   - the clear buttons (one shown once a filter is on, one in the empty state) clear the filters and the search;
  *   - the view buttons switch the cards between grid and list, with aria-pressed;
+ *   - below lg the Filters button opens the filters in a sheet from the bottom (a modal <dialog>, the kit's 1.8): the
+ *     groups move into it while it's open and back when it closes, so there is one set of checkboxes; the button
+ *     says how many are on, the sheet's Clear is disabled while nothing is, and its "Show N results" closes it. The
+ *     sheet closes when the window widens to lg, where the filters sit beside the results;
  *   - a benchmark's card (data-detail) opens its summary, a modal <dialog>, in place of following its link; the
  *     dialog's Previous and Next step through the entries the filters show, wrapping around, and so do the arrow keys.
  * The controls are native checkboxes, a search input, and buttons, so the keyboard needs nothing more.
@@ -37,8 +41,9 @@ class QdFilterableIndex extends HTMLElement {
         });
         this.input.value = '';
         this.update();
-        // The clicked button may hide itself; keep focus in the directory.
-        if (hadFocus) this.input.focus();
+        // The clicked button may hide or disable itself; keep focus in the directory (in the sheet, on its first
+        // option).
+        if (hadFocus) (button.closest('dialog')?.querySelector('input') ?? this.input).focus();
       })
     );
     this.viewButtons.forEach((button) =>
@@ -48,6 +53,7 @@ class QdFilterableIndex extends HTMLElement {
       })
     );
     this.setupDetails();
+    this.setupSheet();
     this.setAttribute('data-enhanced', '');
     this.update();
   }
@@ -73,6 +79,33 @@ class QdFilterableIndex extends HTMLElement {
       dialog.addEventListener('click', (event) => {
         if (event.target === dialog) dialog.close();
       });
+    });
+  }
+
+  setupSheet() {
+    this.sheet = this.querySelector('[data-sheet]');
+    this.sheetOpen = this.querySelector('[data-sheet-open]');
+    this.sheetCount = this.querySelector('[data-sheet-count]');
+    this.sheetClear = this.querySelector('[data-clear-sheet]');
+    this.groups = this.querySelector('.filterable-index__groups');
+    if (!this.sheet || !this.sheetOpen || !this.groups) return;
+    const home = this.groups.parentElement;
+    const body = this.sheet.querySelector('[data-sheet-body]');
+    this.sheetOpen.addEventListener('click', () => {
+      body.append(this.groups);
+      this.sheet.showModal();
+    });
+    this.sheet.addEventListener('close', () => {
+      home.append(this.groups);
+      this.sheetOpen.focus();
+    });
+    this.sheet.querySelectorAll('[data-sheet-close]').forEach((button) => button.addEventListener('click', () => this.sheet.close()));
+    // A click on the backdrop closes it.
+    this.sheet.addEventListener('click', (event) => {
+      if (event.target === this.sheet) this.sheet.close();
+    });
+    window.matchMedia('(width >= 1024px)').addEventListener('change', (event) => {
+      if (event.matches && this.sheet.open) this.sheet.close();
     });
   }
 
@@ -131,6 +164,14 @@ class QdFilterableIndex extends HTMLElement {
     this.empty.hidden = shown > 0;
     // The sidebar's clear button shows once a filter is on, as the kit's.
     this.clearButtons[0].hidden = groups.length === 0;
+    // The sheet: the button says how many filters are on, Clear waits for something to clear, and the closing button
+    // says how many results it shows.
+    const active = this.boxes.filter((box) => box.checked).length;
+    const label = this.sheetOpen?.querySelector('span');
+    if (label) label.textContent = active > 0 ? `${this.sheetOpen.dataset.title} (${active})` : this.sheetOpen.dataset.title;
+    if (this.sheetClear) this.sheetClear.disabled = active === 0 && !query;
+    const count = this.sheetCount?.querySelector('span');
+    if (count) count.textContent = `Show ${shown} ${this.countLabel.dataset[shown === 1 ? 'one' : 'many']}`;
   }
 }
 

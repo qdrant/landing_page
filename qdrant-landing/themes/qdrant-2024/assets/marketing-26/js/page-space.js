@@ -6,7 +6,11 @@
  *   hero or page header, the closing call to action and the footer) and thinning out between them
  *   (web/visuals/dust-stars.tsx).
  * - The cursor frame: the pointer in a 20px frame of the tray's material, growing to wrap anything clickable, with a
- *   picked vector's label beside it (web/visuals/dust-cursor.tsx). Decorative: aria-hidden, no pointer events.
+ *   picked vector's label beside it (web/visuals/dust-cursor.tsx). Decorative: aria-hidden, no pointer events. Only for
+ *   a mouse or trackpad with room for it: a device that hovers with a fine pointer, at least 640px wide (the kit, design
+ *   lead, 2026-12-16), so a tap or a scroll on a phone never leaves a frame behind. It draws only while something
+ *   changes: it sleeps once it has reached the pointer or faded out, and the pointer, a scroll or a picked vector wakes
+ *   it.
  * - <qd-dust pattern="...">: a section's dust pattern, a layer behind its content: the vector flows in dust behind the
  *   product pages' heroes (web/patterns/explorations/vector-flow.tsx, flow-<shape>-dust) and the dust planet
  *   (web/patterns/dust-planet.tsx, dust-planet and dust-planet-side; the closing call to action's graphic).
@@ -15,8 +19,8 @@
  * so a component called as a function returns plain { type, props }, its scene is read out of that, and its effects
  * (the pointer handling, the zones that keep dust off the text) are collected with withHooks() and run on our element,
  * then the scene runs on js/lib/scene.js. They share one module, so the dust layers and the cursor frame share the
- * kit's dustCursor (patterns/explorations/dust.ts): the frame shows the vector a dust layer has picked. Other bundles
- * that pick vectors (diagrams.js, the home's planet) share it through lib/dust-cursor.js.
+ * kit's dustCursor (patterns/explorations/dust.ts): the frame shows the vector a dust layer has picked. Only this bundle
+ * picks vectors: the home's planet (diagrams.js) stopped picking them for the frame in the kit of 2026-12-15.
  *
  * The cursor frame is ported by hand from dust-cursor.tsx at the pinned kit (keep it in step on a kit bump), with the
  * picked vector written in as the kit's ScrambleText does (web/lib/scramble-text.tsx).
@@ -28,7 +32,6 @@ import { dustPlanet, dustPlanetSide } from 'qdrant-brand-kit/web/patterns/dust-p
 import { dustCursor } from 'qdrant-brand-kit/web/patterns/explorations/dust.ts';
 import { SceneCanvas } from 'qdrant-brand-kit/web/visuals/scene.tsx';
 import { mountCanvasScene, sceneCanvas } from './lib/scene.js';
-import { shareDustCursor } from './lib/dust-cursor.js';
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -73,8 +76,6 @@ class QdStars extends HTMLElement {
     this.cleanup?.();
   }
 }
-
-shareDustCursor();
 
 // The dust patterns by the kit's ids.
 const patterns = new Map([...vectorFlows, dustPlanet, dustPlanetSide].map((p) => [p.id, p]));
@@ -132,9 +133,11 @@ function scramble(el, text) {
   el.scramble = requestAnimationFrame(tick);
 }
 
+// Only with a mouse or trackpad and room for it: a device that hovers with a fine pointer, at least 640px wide.
+const FINE_POINTER = '(hover: hover) and (pointer: fine) and (min-width: 640px)';
+
+// Mounts the frame on `root` and returns its cleanup.
 function cursorFrame(root) {
-  // Only for a mouse or pen: a touch screen has no pointer to follow.
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const frame = document.createElement('div');
   frame.className = 'web-tray web-cursor-frame page-cursor';
   frame.setAttribute('aria-hidden', 'true');
@@ -148,28 +151,39 @@ function cursorFrame(root) {
   let button = null;
   let vector = '';
   const now = { x: -100, y: -100, w: SIZE, h: SIZE, r: RADIUS, o: 0 };
-  addEventListener(
-    'pointermove',
-    (e) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-      const own = e.target instanceof Element && !!e.target.closest('[data-dust-pointer="off"]');
-      // What the kit renders in a portal, outside its page (the navbar's panels and phone menu), is outside ours too.
-      const outside = e.target instanceof Element && !!e.target.closest('[data-web-outside]');
-      pointer.on = e.target instanceof Node && root.contains(e.target) && !own && !outside;
-      const found = e.target instanceof Element && !outside ? e.target.closest(CLICKABLE) : null;
-      const target = found && root.contains(found) && !found.closest("[aria-hidden='true']") ? found : null;
-      button = own ? null : target;
-      dustCursor.paused = !!target || own;
-    },
-    { passive: true }
-  );
-  document.documentElement.addEventListener('pointerleave', () => {
+  let last = performance.now();
+  let raf = 0;
+  const wake = () => {
+    if (raf) return;
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  };
+  const moved = (e) => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    const own = e.target instanceof Element && !!e.target.closest('[data-dust-pointer="off"]');
+    // What the kit renders in a portal, outside its page (the navbar's panels and phone menu), is outside ours too.
+    const outside = e.target instanceof Element && !!e.target.closest('[data-web-outside]');
+    pointer.on = e.target instanceof Node && root.contains(e.target) && !own && !outside;
+    const hit = e.target instanceof Element && !outside ? e.target.closest(CLICKABLE) : null;
+    // A link stretched over its card (data-stretched) opens the whole card, so the frame wraps the card, as it does a
+    // card that is a link (the kit, 2026-12-15).
+    const found = hit?.matches('[data-stretched]') ? (hit.closest('.web-plate-link') ?? hit) : hit;
+    const target = found && root.contains(found) && !found.closest("[aria-hidden='true']") ? found : null;
+    button = own ? null : target;
+    dustCursor.paused = !!target || own;
+    wake();
+  };
+  const left = () => {
     pointer.on = false;
     button = null;
     dustCursor.paused = false;
-  });
-  let last = performance.now();
+    wake();
+  };
+  addEventListener('pointermove', moved, { passive: true });
+  addEventListener('scroll', wake, { passive: true });
+  document.documentElement.addEventListener('pointerleave', left);
+  dustCursor.wake = wake;
   const tick = (t) => {
     const dt = Math.min(0.1, (t - last) / 1000);
     last = t;
@@ -201,10 +215,44 @@ function cursorFrame(root) {
       vector = dustCursor.vector;
       scramble(label, vector);
     }
-    requestAnimationFrame(tick);
+    // Around something clickable it keeps following it (it can move as the page scrolls or the element changes size).
+    const settled =
+      !button &&
+      !spider &&
+      Math.abs(target.x - now.x) < 0.05 &&
+      Math.abs(target.y - now.y) < 0.05 &&
+      Math.abs(target.w - now.w) < 0.05 &&
+      Math.abs(target.h - now.h) < 0.05 &&
+      Math.abs(target.r - now.r) < 0.05 &&
+      Math.abs((show ? 1 : 0) - now.o) < 0.005;
+    raf = settled ? 0 : requestAnimationFrame(tick);
   };
-  requestAnimationFrame(tick);
+  raf = requestAnimationFrame(tick);
+  return () => {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    removeEventListener('pointermove', moved);
+    removeEventListener('scroll', wake);
+    document.documentElement.removeEventListener('pointerleave', left);
+    if (dustCursor.wake === wake) dustCursor.wake = undefined;
+    dustCursor.paused = false;
+    frame.remove();
+    label.remove();
+  };
 }
 
 const root = document.querySelector('[data-web-page]');
-if (root) cursorFrame(root);
+if (root) {
+  // Mounted while the device and the width allow it, and taken down when they stop (a window narrowed under 640px).
+  const query = matchMedia(FINE_POINTER);
+  let unmount = null;
+  const sync = () => {
+    if (query.matches && !unmount) unmount = cursorFrame(root);
+    else if (!query.matches && unmount) {
+      unmount();
+      unmount = null;
+    }
+  };
+  sync();
+  query.addEventListener('change', sync);
+}

@@ -2,8 +2,7 @@
 section: feature-rows
 weight: 30
 rows:
-- tag: Why Qdrant Cloud
-  title: Offload Operations to Qdrant Cloud
+- title: Offload Operations to Qdrant Cloud
   text: Get the same predictably fast and accurate vector search engine. Qdrant Cloud handles the infrastructure.
   points:
   - label: Simplify Cluster Operations

@@ -23,24 +23,30 @@
     date      string  optional, with blocks: the date line, as text
     density   string  optional: "post" (default) or "paper" (16px text in a 760px column, the title at the section
                       heading's size; the kit's proposal for a benchmark report)
-    back      map     optional { label, href }: a link back, above the title
-    tag       map     optional { label, tone }: a status chip over the title (components/status-chip.html)
-    facts     slice   optional, maps of { label, value }: facts in place of the byline and date, as a security
-                      advisory's dates
-    history   map     optional { title, items: [{ date, text }] }: a plate of dated updates before the text, the
-                      newest first; `text` may mark `code`, **bold**, and [links](href)
+    back      map     optional { label, href }: a way back, above the title
+    status    map     optional { label, tone }: a status chip over the title (components/status-chip.html; the kit's
+                      `status`, a security advisory's). `tag` is the older name and still works
+    facts     slice   optional, maps of { label, value }: facts under the title, a mono label and its value each
+                      (Detected, Last updated), as the kit's article 1.12. Without `blocks`, a page with facts has no
+                      byline (the kit's advisory has none)
+    history   map     optional { title, items: [{ date, text }] }: the update history as the kit's note callout at the
+                      top of the text (the kit passes it as a `note` block: the title in bold, then a list of
+                      "**date:** text", the newest first); `text` may mark `code`, **bold**, and [links](href)
     share     bool    optional: false leaves out the share links (true by default, as the kit's post)
 
     from      string  optional: "advisory" reads them from a security advisory's own front matter
-                      (content/security/incidents/): `status` as the tag (blue, as the index's chips), `detected` and
-                      `updated` as the facts, `updates` ({ date, text }) as the history, "Update History"; and leaves
-                      out the share links. One entry in the incidents' cascade then serves every advisory.
+                      (content/security/incidents/), as the kit's advisory page (web/pages/security-incident.tsx,
+                      2026-12-15) passes them: `status` as the status chip (blue, as the index's chips), `detected`
+                      and `updated` as the facts (Detected, Last updated), `updates` ({ date, text }) as the "Update
+                      History" note; no share links. The page adds the way back (`back`); the kit's advisory has no
+                      hero image, so give the advisory none. One entry in the incidents' cascade serves every
+                      advisory.
 */ -}}
 {{- $page := .page -}}
 {{- $density := .density | default "post" -}}
 {{- if not (in (slice "post" "paper") $density) }}{{ errorf "marketing-26/article: density %q is not post or paper" $density }}{{ end -}}
 {{- $blocks := .blocks -}}
-{{- $tag := .tag -}}
+{{- $status := .status | default .tag -}}
 {{- $facts := .facts -}}
 {{- $history := .history -}}
 {{- $shareable := cond (isset . "share") .share true -}}
@@ -48,7 +54,7 @@
   {{- if ne . "advisory" }}{{ errorf "marketing-26/article: from %q is not advisory (page %s)" . $page.File.Path }}{{ end -}}
   {{- $p := $page.Params -}}
   {{- if not (and $p.status $p.detected $p.updated) }}{{ errorf "marketing-26/article: an advisory needs status, detected, and updated (page %s)" $page.File.Path }}{{ end -}}
-  {{- $tag = dict "label" $p.status "tone" "blue" -}}
+  {{- $status = dict "label" $p.status "tone" "blue" -}}
   {{- $facts = slice
       (dict "label" "Detected" "value" (time.Format "January 2, 2006" $p.detected))
       (dict "label" "Last updated" "value" (time.Format "January 2, 2006" $p.updated)) -}}
@@ -59,7 +65,15 @@
   {{- end }}
   {{- $shareable = false -}}
 {{- end -}}
-{{- with $history }}{{ if not .title }}{{ errorf "marketing-26/article: history.title is required (page %s)" $page.File.Path }}{{ end }}{{ end -}}
+{{- with $status }}{{ if not (and .label .tone) }}{{ errorf "marketing-26/article: status needs label and tone (page %s)" $page.File.Path }}{{ end }}{{ end -}}
+{{- /* The update history as the kit's note block (lib/prose.html), at the top of the text. */ -}}
+{{- $historyNote := "" -}}
+{{- with $history }}
+  {{- if not .title }}{{ errorf "marketing-26/article: history.title is required (page %s)" $page.File.Path }}{{ end -}}
+  {{- $items := slice }}
+  {{- range .items }}{{ $items = $items | append (printf "**%s:** %s" .date .text) }}{{ end }}
+  {{- $historyNote = partial "marketing-26/lib/prose.html" (dict "blocks" (slice (dict "type" "note" "text" (printf "**%s**" .title) "items" $items)) "page" $page) | replaceRE `(?s)^<div class="prose" data-measure>(.*)</div>$` "$1" -}}
+{{- end -}}
 {{- $post := $page -}}
 {{- with .source | default $page.Params.source }}{{ with site.GetPage . }}{{ $post = . }}{{ end }}{{ end -}}
 {{- $hero := partial "marketing-26/lib/post-image.html" (dict "post" $post "use" "title") -}}
@@ -84,8 +98,16 @@
   <div class="section__inner article__inner">
     <header class="article__header" data-web-stars>
       {{- with .back }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "class" "article__back") }}{{ end }}
-      {{- with $tag }}{{ partial "marketing-26/components/status-chip.html" (dict "label" .label "tone" .tone) }}{{ end }}
+      {{- with $status }}{{ partial "marketing-26/components/status-chip.html" (dict "label" .label "tone" .tone) }}{{ end }}
       <h1 id="article-title" class="{{ cond (eq $density "paper") "heading-section" "heading-page" }}">{{ .title | default $page.Title }}</h1>
+      {{- /* As a resource row's facts: the label in mono capitals, the value beside it, in the secondary text. */}}
+      {{- with $facts }}
+      <dl class="article__facts">
+        {{- range . }}
+        <div class="text-small article__fact"><dt class="article__fact-label">{{ .label }}</dt><dd>{{ .value }}</dd></div>
+        {{- end }}
+      </dl>
+      {{- end }}
       {{- if $blocks }}
       {{- if or .authors .date }}
       <div class="text-small article__meta">
@@ -94,14 +116,7 @@
         {{- with .date }}<span class="article__date">{{ . }}</span>{{ end }}
       </div>
       {{- end }}
-      {{- else if $facts }}
-      <dl class="text-small article__meta article__facts">
-        {{- range $i, $fact := $facts }}
-        {{- if $i }}<span class="article__dot" aria-hidden="true"></span>{{ end }}
-        <div class="article__fact"><dt class="article__fact-label">{{ $fact.label }}</dt><dd>{{ $fact.value }}</dd></div>
-        {{- end }}
-      </dl>
-      {{- else }}
+      {{- else if not $facts }}
       <div class="text-small article__meta">
         {{- with $page.Params.author }}
         {{ partial "marketing-26/components/authors.html" (dict "authors" . "size" "default") }}
@@ -114,7 +129,7 @@
 
     {{- with $hero }}
     <div class="article__hero web-tray">
-      <div class="article__hero-plate web-plate"><img src="{{ . | absURL }}" alt="" decoding="async" fetchpriority="high"></div>
+      <div class="article__hero-plate web-plate"><img src="{{ . | absURL }}" alt="" width="1440" height="720" decoding="async" fetchpriority="high"></div>
     </div>
     {{- end }}
 
@@ -126,17 +141,8 @@
           <div>{{ partial "common/retirement-notice.html" $post | markdownify }}</div>
         </aside>
         {{- end }}
-        {{- with $history }}
-        <aside class="article__history web-plate" aria-labelledby="article-history-title">
-          <h2 id="article-history-title" class="article__history-title">{{ .title }}</h2>
-          <ul class="article__history-list">
-            {{- range .items }}
-            <li><strong>{{ .date }}:</strong> {{ partial "marketing-26/lib/inline.html" .text }}</li>
-            {{- end }}
-          </ul>
-        </aside>
-        {{- end }}
         <div class="prose"{{ if eq $density "post" }} data-size="lead"{{ end }}>
+          {{- $historyNote | safeHTML }}
           {{- $content | safeHTML }}
           {{- /* The author's bio, for posts that opt in with author_profile (common/blog-author-profile.html, read from
                  the original post), as the old pages and the Markdown output end.

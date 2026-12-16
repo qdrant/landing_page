@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 50
 header:
-  kicker: Semantic code search
   title: Search a Large Codebase in Natural Language
   description: Index your codebase as vectors and search it by what the code does, such as "the code that retries a failed upload."
 items:

@@ -67,6 +67,9 @@ qd-pixel-drift {
   @media (width < 640px) {
     aspect-ratio: var(--diagram-aspect-phone, var(--diagram-aspect, 4 / 3));
   }
+  @media (width >= 640px) {
+    min-block-size: var(--diagram-min-height, auto);
+  }
 }
 qd-diagram,
 qd-diagram-stage {

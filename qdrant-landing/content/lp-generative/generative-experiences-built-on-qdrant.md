@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 50
 header:
-  kicker: Results
   title: Generative Experiences Built on Qdrant
 items:
   - title: Tripadvisor

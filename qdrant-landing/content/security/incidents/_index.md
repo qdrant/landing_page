@@ -7,9 +7,10 @@ keywords: qdrant security incident, qdrant security advisory, qdrant cloud incid
 # sections are the files in content/page-sections/security-incidents/ (`sectionsFrom`, since this folder holds the
 # advisories), in the order of their weights. A page people come to for a task, so no pattern and no closing call to
 # action. The body under the front matter is the old index's intro, kept as the header's description.
-# Each advisory is laid out as a blog post through the cascade (the article section, `from: advisory`): its status
-# as a chip over the title, its dates in place of the byline, its Update History on a plate before the text, and the
-# link back to this index over the title. Its own front matter (status, detected, updated, updates) stays as it is.
+# Each advisory follows the kit's advisory page (web/pages/security-incident.tsx, 2026-12-15) through the cascade:
+# the article section with `from: advisory`, no hero image, the way back to this index above its status chip and
+# title, Detected and Last updated under it, then its Update History as a callout before the text. The section reads
+# the advisory's own front matter (status, detected, updated, updates), which stays as it is.
 type: marketing-26/security-incidents
 sectionsFrom: /page-sections/security-incidents
 # Kept out of search engines and AI crawlers: sitemapExclude adds a robots

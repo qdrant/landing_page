@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 40
 header:
-  kicker: Deployment
   title: Deploy the Rust Engine Yourself or Let Qdrant Cloud Run It
 items:
   - title: Start from a binary or a container.

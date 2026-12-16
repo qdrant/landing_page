@@ -1,14 +1,15 @@
 ---
-# What Private Cloud includes, from the Private Cloud docs (the kit's privateIncluded, a proposal, PMM 2026-12-09).
-section: bento
+# What Private Cloud includes, from the Private Cloud docs (the kit's privateIncluded, a proposal, PMM 2026-12-09):
+# six cards in two full rows of three, and the paragraph with its button on the right of the heading (the kit's
+# private-cloud.tsx, design lead, 2026-12-15; a bento until then).
+section: feature-grid
 weight: 30
-layout: cards
-media: false
 header:
   title: Operate Qdrant With the Tools Your Platform Team Already Uses
   description: Private Cloud adds the Qdrant Operator and Qdrant Enterprise Support Services to the open source engine, in any Kubernetes cluster.
   action: { label: Read the Private Cloud Docs, href: /documentation/private-cloud/ }
-cards:
+  layout: split
+items:
   - icon: lock
     title: Keep Every Connection Inside Your Network
     text: Mirror the images and Helm charts into your own registry. Your databases, data, API keys, backups, and logs stay with you.
@@ -31,4 +32,7 @@ cards:
   - icon: key-round
     title: Set Authentication, TLS, and Audit Logging per Cluster
     text: Configure authentication, TLS, and audit logging on each `QdrantCluster` resource.
+columns: 3
+appearance: cards
+marker: icon
 ---

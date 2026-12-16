@@ -5,12 +5,11 @@ section: feature-tabs
 weight: 50
 layout: top
 autoplay: 14000
-countdown: true
 header:
   title: Search Composed for Each Query
   description: Mix these features in the Query API from one query to the next, so an agent can recompose its search at every step.
   layout: split-top
-stage: { name: diagram, diagram: search-stage, width: 760, aspect: "2 / 1", active: 1, follow: true }
+stage: { name: diagram, diagram: search-stage, width: 760, aspect: "2 / 1", phoneAspect: "2 / 3", active: 1, follow: true }
 items:
   - tag: Exact Words and Meaning
     title: Hybrid Search Adds Meaning to Keyword Search

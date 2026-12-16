@@ -133,7 +133,7 @@ diff:
 | `visuals/web-ui.html`, `data/marketing-26/web-ui.yaml`, `js/web-ui.js` | `product/web-ui` |
 | `visuals/console-app.html`, `data/marketing-26/console.yaml`, `js/console-app.js` | `product/console` |
 | `js/lib/scene.js` | `web/visuals/scene.tsx` (labels, chips, the shader) |
-| `js/pixel-drift.js` | The look's settings in `web/patterns/explorations/index.ts` |
+| `js/pixel-drift.js` | Imports `web/patterns/explorations/pixel-drift.ts` unmodified; check the import still resolves |
 | `sections/pricing-calculator.html`, `js/pricing-calculator.js` | The estimate formula |
 | `lib/brand-logos.html`, `lib/brand-mark.html`, `lib/github-logins.html` | `brand-logos.ts`, `diagrams/kit/brand-data.ts`, `authors.ts` (read at build time; check the format still parses) |
 | `data/marketing-26/site.yaml` | `web/content/site.ts` |

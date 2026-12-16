@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 40
 header:
-  kicker: Fresh answers
   title: Keep Answers Current as Your Content Changes
   description: Fresh content in the collection means fresh answers. Qdrant takes writes and queries at the same time.
 items:

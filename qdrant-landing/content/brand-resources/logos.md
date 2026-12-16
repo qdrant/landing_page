@@ -14,17 +14,25 @@ items:
   - title: Logo for Dark Backgrounds
     text: Red brandmark, white wordmark.
     cover: { name: logo-file, file: qdrant-logo-dark.svg, background: dark }
-    link: { label: Download SVG, href: /brand-kit/brand-assets/logo/qdrant-logo-dark.svg }
+    links:
+      - { label: Download SVG, href: /brand-kit/brand-assets/logo/qdrant-logo-dark.svg, download: true }
+      - { label: Download PNG, href: /brand-kit/brand-assets/logo/qdrant-logo-dark.svg, png: true }
   - title: Logo for Light Backgrounds
     text: Red brandmark, dark wordmark.
     cover: { name: logo-file, file: qdrant-logo-light.svg, background: light }
-    link: { label: Download SVG, href: /brand-kit/brand-assets/logo/qdrant-logo-light.svg }
+    links:
+      - { label: Download SVG, href: /brand-kit/brand-assets/logo/qdrant-logo-light.svg, download: true }
+      - { label: Download PNG, href: /brand-kit/brand-assets/logo/qdrant-logo-light.svg, png: true }
   - title: Logo White
     text: For patterns and images.
     cover: { name: logo-file, file: qdrant-logo-white.svg, background: pattern }
-    link: { label: Download SVG, href: /brand-kit/brand-assets/logo/qdrant-logo-white.svg }
+    links:
+      - { label: Download SVG, href: /brand-kit/brand-assets/logo/qdrant-logo-white.svg, download: true }
+      - { label: Download PNG, href: /brand-kit/brand-assets/logo/qdrant-logo-white.svg, png: true }
   - title: Logo Black
     text: All dark, in one color.
     cover: { name: logo-file, file: qdrant-logo-black.svg, background: light }
-    link: { label: Download SVG, href: /brand-kit/brand-assets/logo/qdrant-logo-black.svg }
+    links:
+      - { label: Download SVG, href: /brand-kit/brand-assets/logo/qdrant-logo-black.svg, download: true }
+      - { label: Download PNG, href: /brand-kit/brand-assets/logo/qdrant-logo-black.svg, png: true }
 ---

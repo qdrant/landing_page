@@ -44,6 +44,8 @@
    that word (components/arrow-link.html; the kit, design lead, 2026-12-05). */
 .arrow-link {
   display: inline;
+  /* The kit's w-fit: where a flex or grid parent makes the link a block, it is as wide as its text. */
+  inline-size: fit-content;
   font-size: var(--arrow-link-size, var(--qd-font-size-16));
   line-height: var(--arrow-link-leading, var(--qd-line-height-150));
   font-weight: var(--qd-font-weight-medium);

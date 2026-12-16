@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 20
 header:
-  kicker: Why Qdrant
   title: Answer the First Query as Fast as the Thousandth
 items:
   - title: The index and quantized vectors stay in RAM on your cluster.

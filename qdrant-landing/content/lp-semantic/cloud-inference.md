@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 30
 header:
-  kicker: Cloud Inference
   title: Let Qdrant Cloud Create Embeddings for Your Semantic Search Engine
   description: On Qdrant Cloud, Cloud Inference generates embeddings inside your cluster, so one system creates your vectors, stores them, and searches them.
 items:

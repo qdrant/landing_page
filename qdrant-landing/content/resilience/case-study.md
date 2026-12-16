@@ -2,7 +2,7 @@
 section: case-studies
 weight: 80
 layout: featured
-header: { kicker: Resilience in Production, title: How Teams Maintain Uptime at Scale }
+header: { title: How Teams Maintain Uptime at Scale }
 story:
   company: Sapu Bioscience
   summary: Sapu migrated from self-hosted to Qdrant Cloud Premium, indexing 28 million PubMed abstracts in a single collection.

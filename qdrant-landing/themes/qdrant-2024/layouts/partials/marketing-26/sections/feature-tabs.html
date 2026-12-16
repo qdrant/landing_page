@@ -31,7 +31,7 @@
                          reduced motion
     autoplayDelay  int   optional, vertical: milliseconds with no tab lit before the autoplay starts (a stage's rest
                          frame)
-    countdown      bool  optional: the progress line starts full and shrinks
+    countdown      bool  ignored: the kit removed it (2026-12-15); the progress line always fills from left to right
     stage   map     optional, vertical and top: one visual ({ name, ... }) for every tab, which stays mounted and
                     follows the active tab (a stage diagram with follow: true, visuals/diagram.html), in place of the
                     items' own visuals; items then need no visual
@@ -106,7 +106,7 @@
           "kicker" .kicker "title" .title "description" .description "action" .action "actionsHTML" $stepper) }}
     {{- end }}
 
-    <qd-tabs class="feature-tabs__body"{{ with .autoplay }} data-autoplay="{{ . }}"{{ end }}{{ with .autoplayDelay }} data-autoplay-delay="{{ . }}"{{ end }}{{ if .countdown }} data-countdown{{ end }}>
+    <qd-tabs class="feature-tabs__body"{{ with .autoplay }} data-autoplay="{{ . }}"{{ end }}{{ with .autoplayDelay }} data-autoplay-delay="{{ . }}"{{ end }}>
       {{- if eq $layout "stack" }}
       <div class="feature-tabs__stack">
         <div class="feature-tabs__rows-wrap">
@@ -131,7 +131,7 @@
         </div>
         <div class="feature-tabs__panels">
           {{- range $i, $item := .items }}
-          <div class="feature-tabs__panel feature-tabs__panel-body" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}">
+          <div class="feature-tabs__panel feature-tabs__panel-body web-plate" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}">
             <h3 class="heading-card feature-tabs__panel-title">{{ $item.title }}</h3>
             {{- with $item.text }}<p class="text-body">{{ . }}</p>{{ end }}
             {{- with $item.link }}{{ partial "marketing-26/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
@@ -153,7 +153,7 @@
       </ul>
       {{- /* With a stage, the panels hold the text and the stage stays beside them; otherwise each panel holds its
              text and its media. */}}
-      {{- if $stage }}<div class="feature-tabs__split">{{ end }}
+      {{- if $stage }}<div class="feature-tabs__split" data-stage>{{ end }}
       <div class="feature-tabs__panels">
         {{- range $i, $item := .items }}
         <div class="feature-tabs__panel{{ if not $stage }} feature-tabs__split{{ end }}" role="tabpanel" id="{{ $base }}-panel-{{ $i }}" aria-labelledby="{{ $base }}-tab-{{ $i }}">

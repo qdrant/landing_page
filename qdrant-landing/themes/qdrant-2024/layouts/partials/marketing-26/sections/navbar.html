@@ -49,7 +49,7 @@
 <header class="navbar section web-navbar"{{ if .sticky }} data-sticky{{ end }}>
   <div class="section__inner navbar__bar">
     <a class="navbar__home" href="/" aria-label="Qdrant home">
-      {{- partial "marketing-26/components/logo.html" (dict "height" "28px") -}}
+      {{- partial "marketing-26/components/logo.html" dict -}}
     </a>
 
     <qd-mega-menu class="navbar__menus">
@@ -96,11 +96,11 @@
   {{- /* The phone menu (the kit's MobileMenu): a modal dialog filling the screen, in three parts. */}}
   <dialog class="navbar__sheet" id="{{ $sheetId }}" aria-labelledby="{{ $sheetId }}-title" data-web-outside>
     <h2 class="visually-hidden" id="{{ $sheetId }}-title">Menu</h2>
-    {{- /* The bar's row: 64px tall, the logo 28px tall and 24px in, so it doesn't move when the menu opens; the
-           close button on the right, where the menu button was. */}}
+    {{- /* The bar's row: 64px tall, the logo as tall as the bar's (navbar.css) and 24px in, so it doesn't move when the
+           menu opens; the close button on the right, where the menu button was. */}}
     <div class="navbar__sheet-header">
       <a class="navbar__home" href="/" aria-label="Qdrant home">
-        {{- partial "marketing-26/components/logo.html" (dict "height" "28px") -}}
+        {{- partial "marketing-26/components/logo.html" dict -}}
       </a>
       {{- partial "marketing-26/components/button.html" (dict "label" "Close" "variant" "ghost" "size" "icon-sm" "icon" "x" "class" "navbar__sheet-close" "attrs" (dict "commandfor" $sheetId "command" "close")) }}
     </div>

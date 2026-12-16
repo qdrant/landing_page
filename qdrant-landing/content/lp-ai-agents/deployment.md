@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 50
 header:
-  kicker: Deployment
   title: Run Agent Memory Anywhere
   description: Run agent memory where your data lives.
 items:

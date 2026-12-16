@@ -15,9 +15,9 @@
  * Opt-in, from the feature tabs' params (the kit's FeatureTabs, 2026-12-15):
  *   - data-autoplay="ms": the tabs advance on their own, with a progress line on the active tab (in its
  *     [data-tabs-progress] slot, or the tab itself; "line" lays it over the row's hairline), pause while the pointer
- *     is over this element, and stop for good once the reader picks one; data-countdown shrinks the line instead of
- *     filling it; data-autoplay-delay="ms" holds every tab unlit (data-waiting) before the first one lights up. Still,
- *     with no wait, for reduced motion.
+ *     is over this element, and stop for good once the reader picks one. The line always fills from left to right,
+ *     1px (the kit, 2026-12-15: its countdown option, a shrinking line, is gone). data-autoplay-delay="ms" holds every
+ *     tab unlit (data-waiting) before the first one lights up. Still, with no wait, for reduced motion.
  *   - a stepper (the section's [data-tabs-stepper]: a "N / M" counter and arrow buttons, components/arrow-buttons.html)
  *     steps to the previous and next tab, looping, with each button named after the tab it goes to.
  */
@@ -130,7 +130,6 @@ class QdTabs extends HTMLElement {
     const bar = document.createElement('span');
     bar.setAttribute('aria-hidden', 'true');
     bar.className = 'web-tab-progress feature-tabs__progress';
-    if (this.hasAttribute('data-countdown')) bar.classList.add('web-tab-progress--shrink');
     if (slot.dataset.tabsProgress === 'line') bar.classList.add('web-tab-progress--line');
     bar.style.animationDuration = `${this.ms}ms`;
     slot.append(bar);

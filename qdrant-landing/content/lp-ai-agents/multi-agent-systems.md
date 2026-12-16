@@ -2,7 +2,6 @@
 section: feature-grid
 weight: 40
 header:
-  kicker: Multi-agent systems
   title: One Memory Layer for Multi-Agent Systems
   description: In multi-agent systems, AI agents run in parallel and in series, and each one sends its own retrieval requests. In autonomous AI systems, a single workflow can run thousands of retrieval steps, so latency compounds and one slow result slows the whole chain.
 items:

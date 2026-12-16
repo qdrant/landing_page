@@ -1,14 +1,16 @@
 {{- /*
   console-cluster-overview: a cluster's overview in the Qdrant Cloud Console (its nodes, their health and
-  usage) at 50%, set in from the frame's top-left corner and cropped by its right and bottom edges. Product UI,
+  usage), laid out 1100 by 810 and scaled to 50%, set in from the frame's top-left corner and cropped by its right and bottom edges. Product UI,
   so its accent is indigo (data-context="product"); one image for assistive tech, inert inside. A visual for a
   section's `visual` slot: 516 by 460, narrower on a phone. The sidebar's Qdrant logo is left out, as in the kit
   (at this scale it would fall under the logo's minimum size).
   Kit: web/visuals/console.tsx (ConsoleClusterOverview, ClusterOverviewMockup), copy from the Resilience page's
   Figma. CSS: assets/marketing-26/css/visuals/console.css. Its cut edges never slice a control and fade into the frame
   (<qd-clean-cut>, js/clean-cut.js: the kit's web/visuals/clean-cut.ts in ProductInset, 2026-12-01). The frame ends
-  at the app's bottom, 460px at most: the kit's ProductInset draws this screen 810px tall at 50% (since 2026-12-01;
-  900 before), so --console-app-height is 405px.
+  at the app's bottom, 460px at most: the kit's ProductInset draws this screen 1100 by 810 at 50% (since 2026-12-01;
+  900 tall before). The screen is still the kit's older mockup (web/visuals/console.tsx, ClusterOverviewMockup); the
+  kit now draws the product library's cluster overview (ProductApp, screen "cluster", tab "overview"), which the
+  Console port doesn't have yet.
 
   Params:
     page  Page  required
@@ -45,9 +47,9 @@
   (dict "label" "2.00 vCPUs of 4.00 vCPUs" "value" 5)
 -}}
 {{- partial "marketing-26/require-js.html" (dict "page" .page "name" "clean-cut") -}}
-<qd-clean-cut class="console-frame" style="--console-app-height: 405px">
+<qd-clean-cut class="console-frame" style="--console-app-width: 1100px; --console-app-h: 810px; --console-zoom: 0.5">
   <div class="console-window" data-cut-box role="img" aria-label="Qdrant Cloud console: a cluster's overview" data-context="product">
-    <div class="console-overview__screen" inert>
+    <div class="console-inset__app console-overview__screen" inert>
       <div class="console-overview__layout">
         <div class="console-sidebar">
           <div class="console-sidebar__header"></div>
