@@ -14,6 +14,7 @@
  * Every scene:
  * - reads its colors from the --web-scene-* variables in the kit's web.css, so it follows the theme
  *   (read again when data-theme or class changes on <html>, or a family or theme on an element around it);
+ * - starts once the page has loaded and the browser is idle (afterLoad), fading in;
  * - draws only while it's on screen and the tab is visible;
  * - draws one still frame (t = 12s) when the visitor prefers reduced motion;
  * - gets the pointer, relative to the canvas, from the element around it.
@@ -95,7 +96,38 @@ export function sceneCanvas(host) {
  * data-drawn once it has drawn (the runtime's mountScene). Returns the cleanup.
  */
 export function mountCanvasScene(canvas, scene) {
-  return mountScene(canvas, scene, { read: readPalette });
+  return afterLoad(canvas, () => mountScene(canvas, scene, { read: readPalette }));
+}
+
+/*
+ * Scenes start once the page has loaded and the browser is idle, so their setup and first frames don't compete with
+ * loading the page (they were about half of the Home page's script time during load, 2026-12-16). The kit's
+ * runtime, imported unmodified, still decides when a started scene draws: only on screen, in a visible tab. A canvas
+ * gets data-live when its scene starts, and scene.css fades it in from there.
+ */
+const loaded = new Promise((resolve) => {
+  const idle = () =>
+    'requestIdleCallback' in window ? requestIdleCallback(() => resolve(), { timeout: 1000 }) : setTimeout(resolve, 200);
+  if (document.readyState === 'complete') idle();
+  else {
+    addEventListener('load', idle, { once: true });
+    // A slow third-party script holds the load event back; the scenes don't wait more than 4s for it.
+    setTimeout(resolve, 4000);
+  }
+});
+
+function afterLoad(canvas, start) {
+  let stop = null;
+  let cancelled = false;
+  loaded.then(() => {
+    if (cancelled) return;
+    stop = start();
+    canvas.dataset.live = '';
+  });
+  return () => {
+    cancelled = true;
+    stop?.();
+  };
 }
 
 const VERTEX = `#version 300 es
@@ -116,6 +148,10 @@ const loseContext = new WeakMap();
  * or near it, and gives it back when it scrolls away. Without WebGL2 it draws nothing. Returns the cleanup.
  */
 export function mountShader(canvas, fragment, colors) {
+  return afterLoad(canvas, () => runShader(canvas, fragment, colors));
+}
+
+function runShader(canvas, fragment, colors) {
   let live = null;
   let wanted = false;
 

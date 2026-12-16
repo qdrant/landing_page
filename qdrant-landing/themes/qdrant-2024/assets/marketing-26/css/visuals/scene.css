@@ -11,6 +11,17 @@
   inline-size: 100%;
   block-size: 100%;
   pointer-events: none;
+  /* Scenes start after the page has loaded (js/lib/scene.js, afterLoad): fade in when they do, rather than appear. */
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+
+  &[data-live] {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 /* The kit's ZoneGlobe: 460px square, at most its container's width, with no background of its own so it sits
