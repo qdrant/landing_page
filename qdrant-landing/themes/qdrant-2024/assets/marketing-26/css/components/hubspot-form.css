@@ -99,6 +99,16 @@
   display: none;
 }
 
+/* Its badge, which Google draws at 256 by 60px (inline, so the page places it), at 40px tall: scaled whole, so Google's
+   artwork and wording stay as they are, with negative margins taking back the space the scale leaves. */
+.hubspot-form .grecaptcha-badge {
+  --recaptcha-scale: calc(40 / 60);
+  transform: scale(var(--recaptcha-scale));
+  transform-origin: 0 0;
+  margin-block-end: calc(60px * (var(--recaptcha-scale) - 1));
+  margin-inline-end: calc(256px * (var(--recaptcha-scale) - 1));
+}
+
 /* Feedback, in both looks (the old marketing pages' _hubspot-form.scss, moved to the design system's states). */
 
 /* An invalid field after a submit: the kit's Input and NativeSelect with aria-invalid, a red border and a soft
