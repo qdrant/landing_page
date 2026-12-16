@@ -108,10 +108,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</metadata>
   <text x="96" y="176" text-anchor="middle" dominant-baseline="central">Question</text>
   <text x="96" y="198" text-anchor="middle" dominant-baseline="central">How do I</text>
   <text x="96" y="220" text-anchor="middle" dominant-baseline="central">do X?</text>
-  <rect x="220" y="24" width="152" height="68" rx="6" fill="#f0f3fa" stroke="#6047ff" stroke-width="2"/>
+  <rect x="220" y="24" width="152" height="68" rx="6" fill="#f0f3fa" stroke="#544dff" stroke-width="2"/>
   <text x="296" y="47" text-anchor="middle" dominant-baseline="central">Embedding</text>
   <text x="296" y="69" text-anchor="middle" dominant-baseline="central">model</text>
-  <rect x="220" y="164" width="152" height="68" rx="6" fill="#f0f3fa" stroke="#6047ff" stroke-width="2"/>
+  <rect x="220" y="164" width="152" height="68" rx="6" fill="#f0f3fa" stroke="#544dff" stroke-width="2"/>
   <text x="296" y="187" text-anchor="middle" dominant-baseline="central">Query</text>
   <text x="296" y="209" text-anchor="middle" dominant-baseline="central">embedding</text>
   <rect x="420" y="24" width="152" height="68" rx="6" fill="#f0f3fa" stroke="#dc244c" stroke-width="2"/>

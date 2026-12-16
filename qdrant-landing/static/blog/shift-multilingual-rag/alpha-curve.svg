@@ -16,9 +16,9 @@
   <text x="339" y="346" text-anchor="middle" font-size="12" fill="#656b7f">alpha (shift strength)</text>
 
   <!-- the curve (held-out test recall) -->
-  <polyline fill="none" stroke="#6047ff" stroke-width="2.5"
+  <polyline fill="none" stroke="#544dff" stroke-width="2.5"
     points="78,288 130,266 182,244 235,222 287,198 339,172 391,147 443,123 496,90 548,76 600,57"/>
-  <g fill="#6047ff">
+  <g fill="#544dff">
     <circle cx="78" cy="288" r="4"/><circle cx="130" cy="266" r="4"/><circle cx="182" cy="244" r="4"/>
     <circle cx="235" cy="222" r="4"/><circle cx="287" cy="198" r="4"/><circle cx="339" cy="172" r="4"/>
     <circle cx="391" cy="147" r="4"/><circle cx="443" cy="123" r="4"/><circle cx="496" cy="90" r="4"/>

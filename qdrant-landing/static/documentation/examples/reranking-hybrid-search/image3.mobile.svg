@@ -8,14 +8,14 @@ text { font-family: 'Geist Mono', monospace; font-size: 14px; fill: #303547; }
 .node { fill: #ffffff; stroke: #656b7f; stroke-width: 2; }
 .branch, .flow { fill: none; stroke: #656b7f; stroke-width: 2.4; stroke-linecap: butt; stroke-linejoin: round; }
 .flow { marker-end: url(#arrow); }
-.vector-outline { fill: none; stroke: #6047ff; stroke-width: 1.5; }
-.term-frame { fill: #ffffff; stroke: #6047ff; stroke-width: 2; }
-.term { fill: #e2deff; stroke: #6047ff; stroke-width: 1.5; }
+.vector-outline { fill: none; stroke: #544dff; stroke-width: 1.5; }
+.term-frame { fill: #ffffff; stroke: #544dff; stroke-width: 2; }
+.term { fill: #e2deff; stroke: #544dff; stroke-width: 1.5; }
 .term.active { fill: #00838f; stroke: #00838f; }
 .term-label { fill: #303547; }
 .term-label.active { fill: #ffffff; }
 .hybrid-search { fill: #b2ebf2; stroke: #00838f; stroke-width: 2; }
-.rerank { fill: #e2deff; stroke: #6047ff; stroke-width: 2; }
+.rerank { fill: #e2deff; stroke: #544dff; stroke-width: 2; }
 </style>
 <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
 <path d="M0 0 L10 5 L0 10 Z" fill="#656b7f"/>
@@ -30,7 +30,7 @@ text { font-family: 'Geist Mono', monospace; font-size: 14px; fill: #303547; }
 <text id="dense-label" x="56" y="120" text-anchor="start">Dense Embeddings</text>
 <rect x="56.000" y="136" width="14.793" height="24" fill="#b9afff"/>
 <rect x="70.793" y="136" width="25.552" height="24" fill="#ccc7ff"/>
-<rect x="96.345" y="136" width="41.690" height="24" fill="#6047ff"/>
+<rect x="96.345" y="136" width="41.690" height="24" fill="#544dff"/>
 <rect x="138.034" y="136" width="11.207" height="24" fill="#f0eeff"/>
 <rect x="149.241" y="136" width="12.103" height="24" fill="#b9afff"/>
 <rect x="161.345" y="136" width="32.724" height="24" fill="#ccc7ff"/>
@@ -59,7 +59,7 @@ text { font-family: 'Geist Mono', monospace; font-size: 14px; fill: #303547; }
 <text id="late-label" x="56" y="312" text-anchor="start">Late Interaction Embeddings</text>
 <rect x="56.000" y="328" width="14.793" height="24" fill="#b9afff"/>
 <rect x="70.793" y="328" width="25.552" height="24" fill="#ccc7ff"/>
-<rect x="96.345" y="328" width="41.690" height="24" fill="#6047ff"/>
+<rect x="96.345" y="328" width="41.690" height="24" fill="#544dff"/>
 <rect x="138.034" y="328" width="11.207" height="24" fill="#f0eeff"/>
 <rect x="149.241" y="328" width="12.103" height="24" fill="#b9afff"/>
 <rect x="161.345" y="328" width="32.724" height="24" fill="#ccc7ff"/>
@@ -70,9 +70,9 @@ text { font-family: 'Geist Mono', monospace; font-size: 14px; fill: #303547; }
 <rect x="56.000" y="358" width="14.857" height="24" fill="#b9afff"/>
 <rect x="70.857" y="358" width="13.056" height="24" fill="#ccc7ff"/>
 <rect x="83.913" y="358" width="40.519" height="24" fill="#9d92ff"/>
-<rect x="124.433" y="358" width="13.957" height="24" fill="#6047ff"/>
+<rect x="124.433" y="358" width="13.957" height="24" fill="#544dff"/>
 <rect x="138.390" y="358" width="11.255" height="24" fill="#f0eeff"/>
-<rect x="149.645" y="358" width="12.156" height="24" fill="#6047ff"/>
+<rect x="149.645" y="358" width="12.156" height="24" fill="#544dff"/>
 <rect x="161.801" y="358" width="32.866" height="24" fill="#ccc7ff"/>
 <rect x="194.667" y="358" width="14.407" height="24" fill="#3828a6"/>
 <rect x="220.779" y="358" width="14.857" height="24" fill="#ccc7ff"/>

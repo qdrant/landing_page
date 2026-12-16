@@ -1,4 +1,4 @@
-.qi-ep { --ep-image: #00838f; --ep-document: #6047ff; --ep-audio: #dc244c; font-size: 14px; line-height: 1.45; }
+.qi-ep { --ep-image: #00838f; --ep-document: #544dff; --ep-audio: #dc244c; font-size: 14px; line-height: 1.45; }
 .qi-ep .qi-chip, .qi-ep .qi-label { font-size: 14px; }
 .qi-ep .qi-chip:focus-visible { outline: 2px solid var(--qi-hot); outline-offset: 2px; }
 .qi-ep__diagram { position: relative; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 32px; }

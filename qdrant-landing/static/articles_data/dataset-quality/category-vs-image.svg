@@ -26,7 +26,7 @@
 <path d="M221 436h150l-20 80h-110Z" fill="#fff3e0" stroke="#a75e00" stroke-width="1.8"/>
 <text x="296" y="469" style="font-size:18px" fill="#303547" font-weight="600" text-anchor="middle">Text</text>
 <text x="296" y="493" style="font-size:18px" fill="#303547" font-weight="600" text-anchor="middle">Encoder</text>
-<path d="M401 436h150l-20 80h-110Z" fill="#efedff" stroke="#6047ff" stroke-width="1.8"/>
+<path d="M401 436h150l-20 80h-110Z" fill="#efedff" stroke="#544dff" stroke-width="1.8"/>
 <text x="476" y="469" style="font-size:18px" fill="#303547" font-weight="600" text-anchor="middle">Image</text>
 <text x="476" y="493" style="font-size:18px" fill="#303547" font-weight="600" text-anchor="middle">Encoder</text>
 <path d="M296 516V577" fill="none" stroke="#656b7f" stroke-width="1.5" marker-end="url(#arrow)"/>

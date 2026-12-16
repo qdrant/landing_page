@@ -7,7 +7,7 @@
    and a blinking outline while a segment is being optimized. */
 
 .qi-oi {
-  --oi-point: #6047ff; /* neon-blue-500: points, as Tenant A in the multitenancy islands */
+  --oi-point: #544dff; /* neon-blue-500: points, as Tenant A in the multitenancy islands */
   display: block;
 }
 

@@ -5,7 +5,7 @@
    on the horizontal scaling page; shards cycle through six colors. */
 
 .qi-rr {
-  --rr-0: #6047ff; /* neon-blue-500 */
+  --rr-0: #544dff; /* neon-blue-500 */
   --rr-1: #388e3c; /* green-700 */
   --rr-2: #ef6c00; /* warning-800 */
   --rr-3: #c2185b; /* pink-700 */

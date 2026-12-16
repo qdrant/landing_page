@@ -25,11 +25,11 @@
 
   <rect class="source" x="150" y="90" width="380" height="190" rx="6" stroke="#006064"/>
   <text class="word" x="340" y="188" fill="#006064">home</text>
-  <rect class="source" x="950" y="90" width="380" height="190" rx="6" stroke="#6047ff"/>
-  <text class="word" x="1140" y="188" fill="#6047ff">casa</text>
+  <rect class="source" x="950" y="90" width="380" height="190" rx="6" stroke="#544dff"/>
+  <text class="word" x="1140" y="188" fill="#544dff">casa</text>
 
   <path class="connector" d="M340 280 C340 410 685 388 685 470" stroke="#006064"/>
-  <path class="connector" d="M1140 280 C1140 410 685 388 685 470" stroke="#6047ff"/>
+  <path class="connector" d="M1140 280 C1140 410 685 388 685 470" stroke="#544dff"/>
   <circle cx="685" cy="470" r="8" fill="#9c27b0"/>
   <line class="connector" x1="685" y1="478" x2="685" y2="548" stroke="#9c27b0" marker-end="url(#concept-arrow)"/>
 

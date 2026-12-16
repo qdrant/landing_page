@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="title desc"><title id="title">Gridstore layers and region summary scan</title><desc id="desc">Illustrative page with 48 blocks of 128 bytes, nine tracker slots, six stored keys, and six regions of eight blocks. Each region summary stores its maximum, leading, and trailing free run. Adjacent summary windows are scanned in order. Regions two and three provide six contiguous free blocks at offsets 20 through 25. Only the selected mask regions need scanning. Values and occupancy are illustrative.</desc><rect width="760" height="470" rx="8" fill="#f0f3fa"/>
 <text x="20" y="16" fill="#303547" font-family="ui-monospace,monospace" font-size="16" text-anchor="start">Tracker: one pointer per key</text>
-<rect x="20" y="24" width="30" height="26" rx="3" fill="#6047ff" stroke="#abb1c7" stroke-width="2" data-kind="tracker"/>
+<rect x="20" y="24" width="30" height="26" rx="3" fill="#544dff" stroke="#abb1c7" stroke-width="2" data-kind="tracker"/>
 <text x="35" y="69" fill="#303547" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">0</text>
 <rect x="56" y="24" width="30" height="26" rx="3" fill="#e08a00" stroke="#abb1c7" stroke-width="2" data-kind="tracker"/>
 <text x="71" y="69" fill="#303547" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">1</text>
@@ -19,10 +19,10 @@
 <rect x="308" y="24" width="30" height="26" rx="3" fill="#d3d9eb" stroke="#abb1c7" stroke-width="2" data-kind="tracker"/>
 <text x="323" y="69" fill="#303547" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">8</text>
 <text x="20" y="92" fill="#303547" font-family="ui-monospace,monospace" font-size="16" text-anchor="start">Data grid: 128-byte blocks</text>
-<rect x="20" y="102" width="30" height="30" rx="3" fill="#6047ff" stroke="#abb1c7" stroke-width="2" data-kind="block"/>
-<rect x="56" y="102" width="30" height="30" rx="3" fill="#6047ff" stroke="#abb1c7" stroke-width="2" data-kind="block"/>
-<rect x="92" y="102" width="30" height="30" rx="3" fill="#6047ff" stroke="#abb1c7" stroke-width="2" data-kind="block"/>
-<rect x="128" y="102" width="30" height="30" rx="3" fill="#6047ff" stroke="#abb1c7" stroke-width="2" data-kind="block"/>
+<rect x="20" y="102" width="30" height="30" rx="3" fill="#544dff" stroke="#abb1c7" stroke-width="2" data-kind="block"/>
+<rect x="56" y="102" width="30" height="30" rx="3" fill="#544dff" stroke="#abb1c7" stroke-width="2" data-kind="block"/>
+<rect x="92" y="102" width="30" height="30" rx="3" fill="#544dff" stroke="#abb1c7" stroke-width="2" data-kind="block"/>
+<rect x="128" y="102" width="30" height="30" rx="3" fill="#544dff" stroke="#abb1c7" stroke-width="2" data-kind="block"/>
 <rect x="164" y="102" width="30" height="30" rx="3" fill="#d3d9eb" stroke="#abb1c7" stroke-width="2" data-kind="block"/>
 <rect x="200" y="102" width="30" height="30" rx="3" fill="#d3d9eb" stroke="#abb1c7" stroke-width="2" data-kind="block"/>
 <rect x="236" y="102" width="30" height="30" rx="3" fill="#e08a00" stroke="#abb1c7" stroke-width="2" data-kind="block"/>

@@ -55,7 +55,7 @@ In this tutorial, you build a retrieval-augmented generation (RAG) chatbot that 
 #pdf-manual-flow strong { margin-bottom: 6px; color: var(--pm-fg); font-size: 14px; font-weight: 600; }
 #pdf-manual-flow span { color: var(--pm-muted); }
 #pdf-manual-flow .pm-parse { --pm-accent: #00838f; }
-#pdf-manual-flow .pm-vectors { --pm-accent: #6047ff; }
+#pdf-manual-flow .pm-vectors { --pm-accent: #544dff; }
 #pdf-manual-flow .pm-qdrant { --pm-accent: #dc244c; }
 #pdf-manual-flow .pm-llm { --pm-accent: #9c27b0; }
 #pdf-manual-flow .pm-pair + .pm-pair { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--pm-border); }

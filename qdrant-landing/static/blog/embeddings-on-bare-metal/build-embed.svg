@@ -3,7 +3,7 @@
 .be-flow { fill: none; stroke: #abb1c7; stroke-width: 1.6; }
 .be-arrowhead { fill: #656b7f; }
 .be-box { fill: #f0f3fa; stroke-width: 2; }
-.be-box.is-a { stroke: #6047ff; }
+.be-box.is-a { stroke: #544dff; }
 .be-box.is-b { stroke: #9c27b0; }
 .be-box.is-c { stroke: #00838f; }
 .be-box.is-d { stroke: #dc244c; }

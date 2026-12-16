@@ -9,7 +9,7 @@
   </defs>
   <rect x="0.5" y="0.5" width="639" height="287" rx="6" fill="#f0f3fa" stroke="#d3d9eb" stroke-width="1"/>
   <path d="M320 56 L144 232 H496 Z" fill="none" stroke="#656b7f" stroke-width="1.5" stroke-linejoin="round"/>
-  <circle cx="320" cy="56" r="5" fill="#6047ff"/>
+  <circle cx="320" cy="56" r="5" fill="#544dff"/>
   <circle cx="144" cy="232" r="5" fill="#00838f"/>
   <circle cx="496" cy="232" r="5" fill="#dc244c"/>
   <text x="320" y="35" font-size="16" fill="#303547" text-anchor="middle">Fast</text>

@@ -7,10 +7,10 @@
 .qi-dq {
   --dq-box-bg: #dde0ff; /* neon-blue-100 */
   --dq-box-fg: #4325ae; /* neon-blue-800 */
-  --dq-pos: #6047ff; /* neon-blue-500 */
+  --dq-pos: #544dff; /* neon-blue-500 */
   --dq-neg: #ef6c00; /* warning-800 */
   --dq-sparse: var(--qi-muted);
-  --dq-dense: #6047ff;
+  --dq-dense: #544dff;
 
   display: block;
 }

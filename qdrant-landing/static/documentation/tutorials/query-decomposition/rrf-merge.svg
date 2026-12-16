@@ -13,7 +13,7 @@
   <path class="connector" d="M214 154H235.2Q241.2 154 241.2 160V220Q241.2 226 247.2 226H478.24Q484.24 226 484.24 220V72Q484.24 66 490.24 66H506"/>
   <path class="connector" d="M438 110H455.12Q461.12 110 461.12 104V72Q461.12 66 467.12 66H506"/>
   <g id="hop1-1" transform="translate(58 50)">
-    <rect width="156" height="32" rx="6" stroke="#656b7f" stroke-width="1" fill="#6047ff"/>
+    <rect width="156" height="32" rx="6" stroke="#656b7f" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="78" y="21" style="font-size:14px;fill:#ffffff">A 0.500</text>
   </g>
   <g id="hop1-2" transform="translate(58 94)">
@@ -29,7 +29,7 @@
     <text class="tile-label" x="78" y="21" style="font-size:14px;fill:#211650">D 0.200</text>
   </g>
   <g id="hop2-1" transform="translate(282 50)">
-    <rect width="156" height="32" rx="6" stroke="#656b7f" stroke-width="1" fill="#6047ff"/>
+    <rect width="156" height="32" rx="6" stroke="#656b7f" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="78" y="21" style="font-size:14px;fill:#ffffff">E 0.500</text>
   </g>
   <g id="hop2-2" transform="translate(282 94)">
@@ -49,11 +49,11 @@
     <text class="tile-label" x="78" y="21" style="font-size:14px;fill:#ffffff">C 0.583</text>
   </g>
   <g id="merged-2" transform="translate(506 94)">
-    <rect width="156" height="32" rx="6" stroke="#656b7f" stroke-width="1" fill="#6047ff"/>
+    <rect width="156" height="32" rx="6" stroke="#656b7f" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="78" y="21" style="font-size:14px;fill:#ffffff">A 0.500</text>
   </g>
   <g id="merged-3" transform="translate(506 138)">
-    <rect width="156" height="32" rx="6" stroke="#656b7f" stroke-width="1" fill="#6047ff"/>
+    <rect width="156" height="32" rx="6" stroke="#656b7f" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="78" y="21" style="font-size:14px;fill:#ffffff">E 0.500</text>
   </g>
   <g id="merged-4" transform="translate(506 182)">

@@ -7,7 +7,7 @@
 /* Geometry and contrast adjustments only; typography and colors inherit
    the shared qi design system. The diagrams have no interactive state. */
 .qi-lg__node { stroke: #656b7f; stroke-width: 2; vector-effect: non-scaling-stroke; }
-.qi-lg__node--agent, .qi-lg__node--end { stroke: #6047ff; }
+.qi-lg__node--agent, .qi-lg__node--end { stroke: #544dff; }
 .qi-lg__node--rag { stroke: #00838f; }
 /* The purple category hue is below 3:1 on the dark surface. A neutral
    boundary carries the shape; the purple accent remains a redundant cue. */

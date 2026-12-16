@@ -11,7 +11,7 @@
 .se-chip:focus { outline: none; }
 .se-box rect { fill: #f0f3fa; stroke: #d3d9eb; stroke-width: 1.5; }
 .se-box text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; fill: #303547; }
-.c1 { fill: #6047ff; }
+.c1 { fill: #544dff; }
 .c2 { fill: #9c27b0; }
 .c3 { fill: #00838f; }
 .c4 { fill: #dc244c; }
@@ -26,7 +26,7 @@
 .se-node { fill: #f0f3fa; stroke: #656b7f; stroke-width: 1.4; }
 .se-rowbar { fill: #f0f3fa; stroke: #d3d9eb; stroke-width: 1.2; }
 .se-curve { fill: none; stroke-width: 1.8; }
-.se-curve.c1 { stroke: #6047ff; }
+.se-curve.c1 { stroke: #544dff; }
 .se-curve.c2 { stroke: #9c27b0; }
 .se-curve.c3 { stroke: #00838f; }
 .qi-title{font:14px ui-monospace,Menlo,monospace;fill:#303547}.qi-label{font:13px ui-monospace,Menlo,monospace;fill:#656b7f}.qi-label--strong{fill:#303547}</style><rect width="760" height="340" fill="#fff"/>

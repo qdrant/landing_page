@@ -12,7 +12,7 @@
 
 <text x="118" y="194" text-anchor="middle" font-size="16" font-weight="600" fill="#303547">mmap</text>
 <text x="118" y="216" text-anchor="middle" font-size="15" fill="#656b7f">direct mapped slice</text>
-<rect x="110" y="230" width="16" height="16" rx="3" fill="#6047ff" fill-opacity=".16" stroke="#6047ff" stroke-width="1.5"/>
+<rect x="110" y="230" width="16" height="16" rx="3" fill="#544dff" fill-opacity=".16" stroke="#544dff" stroke-width="1.5"/>
 <text x="118" y="272" text-anchor="middle" font-size="15" font-weight="600" fill="#303547">1 in flight</text>
 
 <text x="380" y="194" text-anchor="middle" font-size="16" font-weight="600" fill="#303547">io_uring</text>

@@ -12,7 +12,7 @@
 .be-cell { stroke: none; opacity: 0.45; }
 .be-row.is-selected .be-cell { opacity: 1; }
 .be-dots { font-size: 14px; fill: #656b7f; }
-.be-row.is-1 .be-cell { fill: #6047ff; }
+.be-row.is-1 .be-cell { fill: #544dff; }
 .be-row.is-2 .be-cell { fill: #9c27b0; }
 .be-row.is-3 .be-cell { fill: #00838f; }
 .be-row.is-4 .be-cell { fill: #dc244c; }

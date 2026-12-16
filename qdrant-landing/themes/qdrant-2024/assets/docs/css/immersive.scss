@@ -29,13 +29,13 @@
   --im-eyebrow: #576280;
   --im-red: #dc244c;
   --im-red-soft: rgba(220, 36, 76, 0.09);
-  --im-violet: #6047ff;
-  --im-violet-soft: rgba(96, 71, 255, 0.1);
+  --im-violet: #544dff;
+  --im-violet-soft: rgba(84, 77, 255, 0.1);
   --im-blue: #0288d1;
   --im-sky: #0288d1;
   --im-orange: #ef6c00;
   --im-teal: #00897b;
-  --im-glow-a: rgba(96, 71, 255, 0.08);
+  --im-glow-a: rgba(84, 77, 255, 0.08);
   --im-glow-b: rgba(47, 111, 240, 0.06);
 }
 
@@ -57,12 +57,12 @@
   --im-red: #dc244c;
   --im-red-soft: rgba(220, 36, 76, 0.14);
   --im-violet: #7e75ff;
-  --im-violet-soft: rgba(96, 71, 255, 0.18);
+  --im-violet-soft: rgba(84, 77, 255, 0.18);
   --im-blue: #64b5f6;
   --im-sky: #29b6f6;
   --im-orange: #ffa726;
   --im-teal: #26a69a;
-  --im-glow-a: rgba(96, 71, 255, 0.22);
+  --im-glow-a: rgba(84, 77, 255, 0.22);
   --im-glow-b: rgba(47, 111, 240, 0.16);
 }
 
@@ -406,7 +406,7 @@ html[data-theme='dark'] .im {
     border: 1px solid var(--im-line-2);
     border-radius: 16px;
     background: var(--im-surface);
-    box-shadow: 0 40px 80px -40px rgba(96, 71, 255, 0.35);
+    box-shadow: 0 40px 80px -40px rgba(84, 77, 255, 0.35);
   }
 
   .im-card__head {

@@ -9,7 +9,7 @@
     .flow { fill: none; stroke: #656b7f; stroke-width: 2; stroke-dasharray: 5 5; stroke-linecap: round; stroke-linejoin: round; }
     .arrow { fill: #656b7f; }
     .node { fill: #fff; stroke: #656b7f; stroke-width: 2; }
-    .upload { fill: #f0eeff; stroke: #6047ff; }
+    .upload { fill: #f0eeff; stroke: #544dff; }
     .cloud { fill: #b2ebf2; stroke: #00838f; }
   </style>
   <rect width="800" height="260" fill="#f0f3fa"/>

@@ -6,7 +6,7 @@ const POINTS = [
   { id: 3, tenant: 2, vector: "[0.1, 0.1, 0.9]" },
 ];
 let instance = 0;
-const TENANT_COLORS = ["#6047ff", "#388e3c"];
+const TENANT_COLORS = ["#544dff", "#388e3c"];
 const FOREGROUND = "var(--qi-fg, #303547)";
 const MUTED = "var(--qi-muted, #656b7f)";
 const SURFACE = "var(--qi-surface, #f0f3fa)";

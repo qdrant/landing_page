@@ -37,7 +37,7 @@ figure.qi-discord-rag {
   --qi-border: #d3d9eb;
   --qi-line: #abb1c7;
   --qi-hot: #303547;
-  --rag-camel: #6047ff;
+  --rag-camel: #544dff;
   --rag-discord: #9c27b0;
   --rag-openai: #00838f;
   --rag-qdrant: #dc244c;

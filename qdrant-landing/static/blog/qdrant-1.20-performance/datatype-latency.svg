@@ -16,6 +16,6 @@
 <circle cx="142.3" cy="149.1" r="6" fill="#00838f"/><text x="154.3" y="153.1" text-anchor="start" font-size="13" font-weight="700" fill="#303547">turbo16</text>
 <circle cx="138.4" cy="138.2" r="6" fill="#dc244c"/><text x="138.4" y="125.2" text-anchor="middle" font-size="13" font-weight="700" fill="#303547">turbo8</text>
 <circle cx="91.5" cy="176.4" r="6" fill="#9c27b0"/><text x="91.5" y="199.4" text-anchor="middle" font-size="13" font-weight="700" fill="#303547">turbo4</text>
-<circle cx="449.4" cy="67.3" r="6" fill="#6047ff"/><text x="437.4" y="71.3" text-anchor="end" font-size="13" font-weight="700" fill="#303547">scalar int8</text>
+<circle cx="449.4" cy="67.3" r="6" fill="#544dff"/><text x="437.4" y="71.3" text-anchor="end" font-size="13" font-weight="700" fill="#303547">scalar int8</text>
 <circle cx="447.9" cy="307.3" r="6" fill="#ffffff" stroke="#656b7f" stroke-width="2.5"/><text x="435.9" y="311.3" text-anchor="end" font-size="13" font-weight="700" fill="#303547">binary 1-bit</text>
 </svg>

@@ -32,15 +32,15 @@
     <rect x="110" y="262" width="52" height="34" rx="6" fill="#ff9800" stroke="#ff9800" stroke-width="1.5"/>
     <text x="136" y="284" font-size="14" text-anchor="middle" fill="#0b0f19" font-weight="600">dm</text>
     <text x="136" y="240" font-size="16" text-anchor="middle" fill="#656b7f">…</text>
-    <rect x="186" y="316" width="52" height="34" rx="6" fill="#6047ff" stroke="#6047ff" stroke-width="1.5"/>
+    <rect x="186" y="316" width="52" height="34" rx="6" fill="#544dff" stroke="#544dff" stroke-width="1.5"/>
     <text x="212" y="338" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="600">q1</text>
-    <rect x="248" y="316" width="52" height="34" rx="6" fill="#6047ff" stroke="#6047ff" stroke-width="1.5"/>
+    <rect x="248" y="316" width="52" height="34" rx="6" fill="#544dff" stroke="#544dff" stroke-width="1.5"/>
     <text x="274" y="338" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="600">q2</text>
-    <rect x="310" y="316" width="52" height="34" rx="6" fill="#6047ff" stroke="#6047ff" stroke-width="1.5"/>
+    <rect x="310" y="316" width="52" height="34" rx="6" fill="#544dff" stroke="#544dff" stroke-width="1.5"/>
     <text x="336" y="338" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="600">q3</text>
-    <rect x="372" y="316" width="52" height="34" rx="6" fill="#6047ff" stroke="#6047ff" stroke-width="1.5"/>
+    <rect x="372" y="316" width="52" height="34" rx="6" fill="#544dff" stroke="#544dff" stroke-width="1.5"/>
     <text x="398" y="338" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="600">q4</text>
-    <rect x="492" y="316" width="52" height="34" rx="6" fill="#6047ff" stroke="#6047ff" stroke-width="1.5"/>
+    <rect x="492" y="316" width="52" height="34" rx="6" fill="#544dff" stroke="#544dff" stroke-width="1.5"/>
     <text x="518" y="338" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="600">qn</text>
     <text x="460" y="338" font-size="16" text-anchor="middle" fill="#656b7f">…</text>
     <circle cx="212" cy="79" r="7" fill="#dc244c"/>

@@ -1,4 +1,4 @@
-.qi-ps { --ps-positive: #dc244c; --ps-negative: #6047ff; font-size: 14px; line-height: 1.45; }
+.qi-ps { --ps-positive: #dc244c; --ps-negative: #544dff; font-size: 14px; line-height: 1.45; }
 .qi-ps .qi-chip { font-size: 14px; white-space: normal; text-align: left; overflow-wrap: anywhere; }
 .qi-ps .qi-chip:focus-visible { outline: 2px solid var(--qi-hot); outline-offset: 2px; }
 .qi-ps__row { min-width: 0; }

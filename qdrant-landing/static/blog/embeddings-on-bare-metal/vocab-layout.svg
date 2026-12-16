@@ -14,7 +14,7 @@
 .be-dots { font-size: 14px; fill: #656b7f; }
 .be-entry { opacity: 0.5; }
 .be-entry.is-selected { opacity: 1; }
-.be-seg-id, .be-key-id { fill: #6047ff; color: #6047ff; }
+.be-seg-id, .be-key-id { fill: #544dff; color: #544dff; }
 .be-seg-len, .be-key-len { fill: #9c27b0; color: #9c27b0; }
 .be-seg-bytes, .be-key-bytes { fill: #00838f; color: #00838f; }
 .be-key-id, .be-key-len, .be-key-bytes { fill: currentColor; }

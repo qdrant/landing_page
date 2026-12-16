@@ -112,7 +112,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.</metadata>
   <rect x="520" y="24" width="200" height="80" rx="6" fill="#f0f3fa" stroke="#9c27b0" stroke-width="2"/>
   <text x="620" y="53" text-anchor="middle" dominant-baseline="central">Relevant</text>
   <text x="620" y="75" text-anchor="middle" dominant-baseline="central">chunks</text>
-  <rect x="80" y="194" width="200" height="80" rx="6" fill="#f0f3fa" stroke="#6047ff" stroke-width="2"/>
+  <rect x="80" y="194" width="200" height="80" rx="6" fill="#f0f3fa" stroke="#544dff" stroke-width="2"/>
   <text x="180" y="212" text-anchor="middle" dominant-baseline="central">LLM</text>
   <text x="180" y="234" text-anchor="middle" dominant-baseline="central">Question</text>
   <text x="180" y="256" text-anchor="middle" dominant-baseline="central">+ context</text>

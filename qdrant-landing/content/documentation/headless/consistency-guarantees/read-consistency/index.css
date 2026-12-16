@@ -4,7 +4,7 @@
    strip. Same visual language as the concurrent-writes island. */
 
 .qi-rc {
-  --rc-a: #6047ff; /* neon-blue-500 */
+  --rc-a: #544dff; /* neon-blue-500 */
   --rc-b: #dc244c; /* amaranth-500 */
   --rc-read: var(--qi-muted);
 

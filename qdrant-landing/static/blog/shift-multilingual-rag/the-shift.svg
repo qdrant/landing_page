@@ -8,8 +8,8 @@
   <text x="370" y="30" text-anchor="middle" font-size="14" fill="#656b7f" letter-spacing="1">SUBTRACTING THE LANGUAGE OFFSET</text>
 
   <!-- English cluster (left) -->
-  <circle cx="135" cy="150" r="12" fill="#6047ff"/><circle cx="174" cy="160" r="12" fill="#6047ff"/>
-  <circle cx="128" cy="192" r="12" fill="#6047ff"/><circle cx="166" cy="200" r="12" fill="#6047ff"/>
+  <circle cx="135" cy="150" r="12" fill="#544dff"/><circle cx="174" cy="160" r="12" fill="#544dff"/>
+  <circle cx="128" cy="192" r="12" fill="#544dff"/><circle cx="166" cy="200" r="12" fill="#544dff"/>
   <text x="112" y="122" font-size="12" fill="#656b7f">English</text>
 
   <!-- German cluster BEFORE (right, ghosted) -->

@@ -12,9 +12,9 @@
   <text class="small" x="616" y="32" font-size="14" fill="#656b7f" text-anchor="end">Input → tokens → vectors</text>
   <text x="320" y="77" font-size="16" fill="#303547" text-anchor="middle">revolutionized</text>
   <path d="M320 88 V109" fill="none" stroke="#656b7f" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <rect x="190" y="122" width="142" height="34" rx="6" fill="#eeeaff" stroke="#6047ff" stroke-width="1"/>
+  <rect x="190" y="122" width="142" height="34" rx="6" fill="#eeeaff" stroke="#544dff" stroke-width="1"/>
   <text x="261.0" y="145" font-size="16" fill="#303547" text-anchor="middle">revolution</text>
-  <rect x="344" y="122" width="106" height="34" rx="6" fill="#eeeaff" stroke="#6047ff" stroke-width="1"/>
+  <rect x="344" y="122" width="106" height="34" rx="6" fill="#eeeaff" stroke="#544dff" stroke-width="1"/>
   <text x="397.0" y="145" font-size="16" fill="#303547" text-anchor="middle">##ized</text>
   <path d="M24 177 H616" fill="none" stroke="#d3d9eb" stroke-width="1" stroke-linejoin="round"/>
   <text x="320" y="207" font-size="16" fill="#303547" text-anchor="middle">unsupervised</text>

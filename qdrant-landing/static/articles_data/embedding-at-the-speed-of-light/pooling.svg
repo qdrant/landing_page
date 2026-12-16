@@ -11,7 +11,7 @@
 .se-chip:focus { outline: none; }
 .se-box rect { fill: #f0f3fa; stroke: #d3d9eb; stroke-width: 1.5; }
 .se-box text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; fill: #303547; }
-.c1 { fill: #6047ff; }
+.c1 { fill: #544dff; }
 .c2 { fill: #9c27b0; }
 .c3 { fill: #00838f; }
 .c4 { fill: #dc244c; }

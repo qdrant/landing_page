@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[3]
 MODULES = Path(__file__).resolve().parent
 ASSETS = ROOT / "static/articles_data/what-is-rag-in-ai"
 FONT = ROOT / "themes/qdrant-2024/static/fonts/Geist_Mono/static/GeistMono-Regular.ttf"
-COLORS = {"query": "#00838f", "data": "#9c27b0", "model": "#6047ff", "database": "#dc244c"}
+COLORS = {"query": "#00838f", "data": "#9c27b0", "model": "#544dff", "database": "#dc244c"}
 
 
 def export(module):

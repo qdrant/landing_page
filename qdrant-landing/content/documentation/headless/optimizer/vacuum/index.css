@@ -6,7 +6,7 @@
    islands. A deleted point turns gray. */
 
 .qi-ov {
-  --ov-point: #6047ff; /* neon-blue-500: points, as Tenant A in the multitenancy islands */
+  --ov-point: #544dff; /* neon-blue-500: points, as Tenant A in the multitenancy islands */
   display: block;
 }
 

@@ -29,6 +29,6 @@
   <text x="356.0" y="291" font-size="16" fill="#303547" text-anchor="middle">100 · 31643</text>
   <text x="40" y="342" style="font-family:Apple Color Emoji,Segoe UI Emoji,Noto Color Emoji,sans-serif;font-size:26px">🌞</text>
   <path d="M100 334 H227" fill="none" stroke="#656b7f" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#arrow)"/>
-  <rect x="244" y="316" width="224" height="34" rx="6" fill="#eeeaff" stroke="#6047ff" stroke-width="1"/>
+  <rect x="244" y="316" width="224" height="34" rx="6" fill="#eeeaff" stroke="#544dff" stroke-width="1"/>
   <text x="356.0" y="339" font-size="16" fill="#303547" text-anchor="middle">252</text>
 </svg>

@@ -2,13 +2,13 @@
 <rect x="20" y="50" width="110" height="52" rx="6" fill="#ffffff" stroke="#00838f" stroke-width="2"/>
 <text x="75.0" y="81.0" fill="#303547" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">S_X</text>
 <path d="M130 76L155 76" fill="none" stroke="#656b7f" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="155" y="40" width="170" height="72" rx="6" fill="#ffffff" stroke="#6047ff" stroke-width="2"/>
+<rect x="155" y="40" width="170" height="72" rx="6" fill="#ffffff" stroke="#544dff" stroke-width="2"/>
 <text x="240.0" y="70.5" fill="#303547" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">Bidirectional</text>
 <text x="240.0" y="91.5" fill="#303547" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">LSTM</text>
 <rect x="20" y="230" width="110" height="52" rx="6" fill="#ffffff" stroke="#00838f" stroke-width="2"/>
 <text x="75.0" y="261.0" fill="#303547" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">S_Y</text>
 <path d="M130 256L155 256" fill="none" stroke="#656b7f" stroke-width="2" marker-end="url(#arrow)"/>
-<rect x="155" y="220" width="170" height="72" rx="6" fill="#ffffff" stroke="#6047ff" stroke-width="2"/>
+<rect x="155" y="220" width="170" height="72" rx="6" fill="#ffffff" stroke="#544dff" stroke-width="2"/>
 <text x="240.0" y="250.5" fill="#303547" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">Bidirectional</text>
 <text x="240.0" y="271.5" fill="#303547" font-family="ui-monospace,monospace" font-size="16" text-anchor="middle">LSTM</text>
 <path d="M325 76L375 170" fill="none" stroke="#656b7f" stroke-width="2" marker-end="url(#arrow)"/>

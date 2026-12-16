@@ -3,7 +3,7 @@
    file only styles the curve, the guides and the drag handles. */
 
 .qi-dk {
-  --dk-curve: #6047ff; /* secondary-500 */
+  --dk-curve: #544dff; /* secondary-500 */
 
   /* One hue per parameter, carried by its span, its label and its handle, so
      the three pairs are told apart at a glance. Categorical hues from the

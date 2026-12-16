@@ -15,7 +15,7 @@
     .node rect { stroke-width: 4; }
     .node text { fill: #303547; font-size: 28px; text-anchor: middle; dominant-baseline: middle; }
     .en rect { fill: #b2ebf2; stroke: #006064; }
-    .es rect { fill: #e3e0ff; stroke: #6047ff; }
+    .es rect { fill: #e3e0ff; stroke: #544dff; }
     .bajo text { font-size: 34px; font-weight: 500; }
   </style>
 

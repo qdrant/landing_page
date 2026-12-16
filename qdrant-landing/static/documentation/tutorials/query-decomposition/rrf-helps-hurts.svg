@@ -17,7 +17,7 @@
   <path class="connector" d="M206 143H212.24Q218.24 143 218.24 137V99Q218.24 93 224.24 93H242"/>
   <path class="cutoff" d="M236 168H336"/>
   <g id="helps-hop1-1" transform="translate(22 78)">
-    <rect width="78" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#6047ff"/>
+    <rect width="78" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="39" y="23" style="font-size:12px;fill:#ffffff">A 0.500</text>
     <g transform="translate(69 7)">
       <circle r="5" fill="#ffffff"/>
@@ -37,7 +37,7 @@
     </g>
   </g>
   <g id="helps-hop2-1" transform="translate(128 78)">
-    <rect width="78" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#6047ff"/>
+    <rect width="78" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="39" y="23" style="font-size:12px;fill:#ffffff">B 0.500</text>
     <g transform="translate(69 7)">
       <circle r="5" fill="#ffffff"/>
@@ -65,7 +65,7 @@
     </g>
   </g>
   <g id="helps-merged-2" transform="translate(242 128)">
-    <rect width="88" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#6047ff"/>
+    <rect width="88" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="44" y="20" style="font-size:14px;fill:#ffffff">A 0.500</text>
     <g transform="translate(79 7)">
       <circle r="5" fill="#ffffff"/>
@@ -73,7 +73,7 @@
     </g>
   </g>
   <g id="helps-merged-3" transform="translate(242 178)">
-    <rect width="88" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#6047ff"/>
+    <rect width="88" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="44" y="20" style="font-size:14px;fill:#ffffff">B 0.500</text>
     <g transform="translate(79 7)">
       <circle r="5" fill="#ffffff"/>
@@ -90,7 +90,7 @@
   <path class="connector" d="M206 143H212.24Q218.24 143 218.24 137V99Q218.24 93 224.24 93H242"/>
   <path class="cutoff" d="M236 168H336"/>
   <g id="hurts-hop1-1" transform="translate(22 78)">
-    <rect width="78" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#6047ff"/>
+    <rect width="78" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="39" y="23" style="font-size:12px;fill:#ffffff">A 0.500</text>
     <g transform="translate(69 7)">
       <circle r="5" fill="#ffffff"/>
@@ -107,7 +107,7 @@
     <rect class="vague" x="-2" y="-2" width="82" height="34" rx="9"/>
   </g>
   <g id="hurts-hop2-1" transform="translate(128 78)">
-    <rect width="78" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#6047ff"/>
+    <rect width="78" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="39" y="23" style="font-size:12px;fill:#ffffff">C 0.500</text>
     <g transform="translate(69 7)">
       <circle r="5" fill="#ffffff"/>
@@ -129,7 +129,7 @@
     <rect class="vague" x="-2" y="-2" width="92" height="34" rx="9"/>
   </g>
   <g id="hurts-merged-2" transform="translate(242 128)">
-    <rect width="88" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#6047ff"/>
+    <rect width="88" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="44" y="20" style="font-size:14px;fill:#ffffff">A 0.500</text>
     <g transform="translate(79 7)">
       <circle r="5" fill="#ffffff"/>
@@ -137,7 +137,7 @@
     </g>
   </g>
   <g id="hurts-merged-3" transform="translate(242 178)">
-    <rect width="88" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#6047ff"/>
+    <rect width="88" height="30" rx="6" stroke="#656b7f" stroke-width="1" fill="#544dff"/>
     <text class="tile-label" x="44" y="20" style="font-size:14px;fill:#ffffff">C 0.500</text>
     <g transform="translate(9 7)">
       <circle r="5" fill="#ffffff"/>

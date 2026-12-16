@@ -5,7 +5,7 @@
    are constant across themes (design-system palette, see Colors). */
 
 .qi-eod {
-  --eod-ingest: #6047ff; /* neon-blue-500 */
+  --eod-ingest: #544dff; /* neon-blue-500 */
   --eod-query: #00838f; /* cyan-800 */
 
   display: block;
