@@ -14,19 +14,19 @@ groups:
     text: Run Qdrant Cloud on Amazon Web Services, and choose to subscribe through AWS Marketplace.
     link:
       label: Get started for free
-      href: "https://aws.amazon.com/marketplace/pp/prodview-rtphb42tydtzg?sr=0-1&ref_=beagle&applicationId=AWS-Marketplace-Console"
+      href: "https://aws.amazon.com/marketplace/pp/prodview-rtphb42tydtzg"
   - name: Google Cloud
     logo: partners/google-cloud
     text: Run Qdrant Cloud on Google Cloud, and choose to subscribe through Google Cloud Marketplace.
     link:
       label: Get started for free
-      href: "https://console.cloud.google.com/marketplace/product/qdrant-public/qdrant?project=qdrant-public"
+      href: "https://console.cloud.google.com/marketplace/product/qdrant-public/qdrant"
   - name: Microsoft Azure
     logo: partners/azure
     text: Run Qdrant Cloud on Microsoft Azure, and choose to subscribe through Azure Marketplace.
     link:
       label: Get started for free
-      href: "https://azuremarketplace.microsoft.com/en-en/marketplace/apps/qdrantsolutionsgmbh1698769709989.qdrant-db"
+      href: "https://marketplace.microsoft.com/en-us/product/qdrantsolutionsgmbh1698769709989.qdrant-db"
 - title: Implementation Partners
   text: Experts who design, build, and ship vector search and AI applications with Qdrant.
   partners:

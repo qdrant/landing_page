@@ -27,7 +27,7 @@ groups:
       - { label: Enterprise SSO Authentication, values: [false, false, false, true] }
 actions:
   - { label: Get Started, href: "/documentation/quickstart/" }
-  - { label: Start Free, href: "https://cloud.qdrant.io" }
-  - { label: Deploy on Cloud, href: "https://cloud.qdrant.io" }
+  - { label: Start Free, href: "https://cloud.qdrant.io/signup" }
+  - { label: Deploy on Cloud, href: "https://cloud.qdrant.io/signup" }
   - { label: Talk to Our Engineers, href: "/contact-us/" }
 ---

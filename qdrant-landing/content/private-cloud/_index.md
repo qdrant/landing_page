@@ -4,13 +4,13 @@
 # web/visuals/private-cloud.tsx and web/visuals/diagrams/styled/private-ops.tsx. The kit's review switches (the chooser
 # block on or off, and the What You Operate drawing) are left out: the page shows what the kit's page opens on.
 
-# The title is the old page's; its description was a placeholder ("private-cloud"), so this one is the hero's.
+# The title was a placeholder ("private-cloud"); its description was a placeholder ("private-cloud"), so this one is the hero's.
 #
 # Its sections are the other files in this folder, in the order of their weights
 # (partials/marketing-26/lib/page-sections.html). Each one's `section` names its partial
 # (partials/marketing-26/sections/<section>.html), and the rest of its front matter is that section's params.
 
-title: private-cloud
+title: Qdrant Private Cloud
 description: Deploy and manage Qdrant clusters on premises or in your own cloud account through the Kubernetes API, air-gapped inside your network.
 type: marketing-26/private-cloud
 # Qdrant's parts in the diagrams in indigo, its brandmark amaranth (the kit, design lead, 2026-12-15).

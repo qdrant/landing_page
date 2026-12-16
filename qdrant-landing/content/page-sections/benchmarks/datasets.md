@@ -31,7 +31,7 @@ items:
 - tag: Datasets
   title: Coyo-Vector-Embeddings
   icon: images
-  href: "https://huggingface.co/blog/Qdrant/fineweb-10b-release"
+  href: "https://huggingface.co/datasets/Qdrant/Coyo-VE"
   points:
   - text: Image and text
   - text: "15.4M dense, 2048 dimensions"

@@ -10,7 +10,7 @@
 # of their weights (partials/marketing-26/lib/page-sections.html). Each one's `section` names its partial
 # (partials/marketing-26/sections/<section>.html), and the rest of its front matter is that section's params.
 
-title: "Pricing for Cloud and Vector Database Solutions  Qdrant"
+title: "Pricing for Cloud and Vector Search Solutions | Qdrant"
 description: "Explore Qdrant Cloud and Enterprise solutions for your vector search applications. Choose the right deployment option and explore transparent pricing plans."
 type: marketing-26/pricing
 outputs: [html, markdown]

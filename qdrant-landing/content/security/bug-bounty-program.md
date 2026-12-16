@@ -5,6 +5,7 @@
 # file's own Markdown, so the text stays editable here. Its H1 is the legal section's title (the kit's
 # bugBountyTitle), the heading this text opened with.
 title: Bug Bounty Program
+description: "Qdrant rewards security researchers who responsibly report vulnerabilities in Qdrant Cloud and qdrant.tech. See the program's scope, rules, and how to report."
 build:
   render: always
   list: always

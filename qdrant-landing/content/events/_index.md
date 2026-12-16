@@ -10,7 +10,7 @@
 
 title: Events
 type: marketing-26/events
-description: Events
+description: "Upcoming Qdrant webinars, meetups, workshops, and conferences. See where to meet the team and learn vector search in practice."
 sectionsFrom: /page-sections/events
 outputs: [html, markdown]
 cascade:

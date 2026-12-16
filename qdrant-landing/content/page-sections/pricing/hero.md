@@ -7,7 +7,7 @@ layout: centered
 pattern: []
 title: Qdrant Cloud Pricing
 description: Start free. Scale to production with fully managed vector search. Meet all enterprise security and compliance requirements.
-primary: { label: Start Free, href: "https://cloud.qdrant.io" }
+primary: { label: Start Free, href: "https://cloud.qdrant.io/signup" }
 secondary: { label: Talk to Our Team, href: "/contact-us/" }
 # The pricing calculator as a link under the buttons, as on the live site (the kit's pricingHero; Head of Growth,
 # 2026-12-15: no sizing calculator on the page).

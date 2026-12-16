@@ -7,5 +7,5 @@ pattern: []
 title: Secure Every Deployment
 description: Security controls are available across all Qdrant Cloud deployment modes. Hybrid Cloud and Private Cloud add full data isolation for stricter residency and compliance requirements.
 primary: { label: Explore the Security Docs, href: "/documentation/security/" }
-secondary: { label: Start Free, href: "https://cloud.qdrant.io" }
+secondary: { label: Start Free, href: "https://cloud.qdrant.io/signup" }
 ---

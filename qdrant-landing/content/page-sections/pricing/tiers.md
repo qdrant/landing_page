@@ -14,7 +14,7 @@ groups:
         featureGroups:
           - label: "Includes:"
             items: ["Single Node: 0.5 vCPU / 1 GB RAM / 4 GB disk", Free Cloud Inference on Selected Qdrant-Hosted Models]
-        cta: { label: Start Free, href: "https://cloud.qdrant.io" }
+        cta: { label: Start Free, href: "https://cloud.qdrant.io/signup" }
       - name: Standard Tier
         price: Usage-based pricing
         description: For production workloads and scaling applications
@@ -25,7 +25,7 @@ groups:
               - "High Availability, Backups, and Disaster Recovery"
               - Free Cloud Inference on All Qdrant-Hosted Models
               - "99.5% Uptime SLA"
-        cta: { label: Deploy on Cloud, href: "https://cloud.qdrant.io" }
+        cta: { label: Deploy on Cloud, href: "https://cloud.qdrant.io/signup" }
         highlight: true
       - name: Premium Tier
         price: Minimum spend required

@@ -9,7 +9,7 @@
 # (partials/marketing-26/sections/<section>.html), and the rest of its front matter is that section's params.
 
 title: Customers
-description: Customers
+description: "See how engineering teams build search, recommendations, and AI agents on Qdrant. Browse customer case studies by industry and use case."
 type: marketing-26/customers
 outputs: [html, markdown]
 cascade:

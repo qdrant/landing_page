@@ -10,6 +10,9 @@
 
 title: Subscribe
 description: Subscribe
+# A thank-you page: kept out of search as the security incident pages are (sitemapExclude adds a robots noindex tag
+# and leaves the page out of the sitemap and llms.txt).
+sitemapExclude: true
 type: marketing-26/subscribe-confirmation
 outputs: [html, markdown]
 cascade:

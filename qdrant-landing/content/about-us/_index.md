@@ -10,6 +10,7 @@
 # (partials/marketing-26/sections/<section>.html), and the rest of its front matter is that section's params.
 
 title: About Us
+description: "Qdrant began in 2021, when André Zayarni and Andrey Vasnetsov set out to build a production-ready vector search engine. Meet the team behind it."
 type: marketing-26/about-us
 outputs: [html, markdown]
 cascade:

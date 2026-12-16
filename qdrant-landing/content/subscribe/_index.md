@@ -9,7 +9,7 @@
 # (partials/marketing-26/sections/<section>.html), and the rest of its front matter is that section's params.
 
 title: Subscribe
-description: Subscribe
+description: "Subscribe to the Qdrant newsletter for product news, technical articles, and upcoming webinars. About one email a month."
 type: marketing-26/subscribe
 outputs: [html, markdown]
 # The page is the sign-up, so the footer leaves out its own: one sign-up at a time (the kit, design lead, 2026-12-09).

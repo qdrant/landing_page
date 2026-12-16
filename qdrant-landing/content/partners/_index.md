@@ -8,7 +8,7 @@
 # (partials/marketing-26/sections/<section>.html), and the rest of its front matter is that section's params.
 
 title: Partners
-description: Partners
+description: "Work with Qdrant through cloud providers, AI consulting partners, and local resellers. Explore the partner ecosystem or apply to join it."
 type: marketing-26/partners
 outputs: [html, markdown]
 cascade:
