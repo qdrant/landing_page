@@ -33,7 +33,7 @@ You have two options to create a cluster:
 - With a user interface, in the Cloud Console
 - In a terminal, with the [Qdrant Cloud command-line interface (CLI)](/documentation/cloud-automation/cloud-cli/), `qcloud`
 
-After creating a cluster, store a Database API key and the cluster URL. You will need them next.
+Both options create a cluster on the latest Qdrant version. After creating a cluster, store a Database API key and the cluster URL. You will need them next.
 
 ### Create a Cluster With the Cloud Console
 
