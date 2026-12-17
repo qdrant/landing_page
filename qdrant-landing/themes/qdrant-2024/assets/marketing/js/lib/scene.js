@@ -14,8 +14,9 @@
  * Every scene:
  * - reads its colors from the --web-scene-* variables in the kit's web.css, so it follows the theme
  *   (read again when data-theme or class changes on <html>, or a family or theme on an element around it);
- * - starts once the page has loaded and the browser is idle (afterLoad), fading in, or at once with no fade when it's
- *   eager (the kit's SceneCanvas option for a hero's main visual: the home planet);
+ * - starts once the page has loaded, the browser is idle and its frames come steadily (afterLoad), fading in and
+ *   easing up to speed from still; or, when it's eager (the kit's SceneCanvas option for a hero's main visual: the
+ *   home planet), shows its first frame at once with no fade and holds it until then;
  * - draws only while it's on screen and the tab is visible;
  * - draws one still frame (t = 12s) when the visitor prefers reduced motion;
  * - gets the pointer, relative to the canvas, from the element around it.
@@ -99,7 +100,7 @@ export function sceneCanvas(host) {
  * 2026-12-17: after load the home planet showed seconds late). Returns the cleanup.
  */
 export function mountCanvasScene(canvas, scene, { eager = false } = {}) {
-  const start = () => mountScene(canvas, pausingClock(scene), { read: readPalette });
+  const start = () => mountScene(canvas, paced(scene), { read: readPalette });
   if (!eager) return afterLoad(canvas, start);
   canvas.dataset.eager = '';
   canvas.dataset.live = '';
@@ -107,23 +108,176 @@ export function mountCanvasScene(canvas, scene, { eager = false } = {}) {
 }
 
 /*
- * KIT-PENDING, keep on kit updates: a scene's clock stops while the scene doesn't draw. The kit's runtime passes the
- * time since the scene started, which keeps running while the scene is off screen or the tab is hidden; a scene that
- * eases toward a time-based target then races to catch up on its return (the Home planet spun several times after
- * the reader scrolled back up, vector-planet.tsx's yaw, pin bb62f6a, 2026-12-16; the kit's Studio does it too). Here
- * any gap between frames over 250ms is taken out of the time the scene sees, so it carries on where it stopped.
- * Remove this when the kit's runtime or its scenes stop counting the time they were paused.
+ * KIT-PENDING, keep on kit updates: the pacer. The kit's runtime (runLoop, imported unmodified) calls a scene on every
+ * animation frame while it's on screen in a visible tab. Every scene here, canvas or shader, draws through a pacer
+ * that adds what the runtime doesn't have (the owner asked for these, 2026-12-16):
+ *   - the visitor is away: no drawing, and no CSS animation (data-away), while the page is hidden (another tab, a
+ *     minimized or covered window) or after two minutes with no input. A window that's visible but not focused (an
+ *     app beside it, DevTools) is not away: someone may be reading it, so only the two minutes count there (the
+ *     owner, 2026-12-16; it was a second before). A scene slows to a stop over EASE rather than freezing, keeps its
+ *     last frame, and gets back up to speed the same way with the first input; a pulse in mid-run finishes it first.
+ *     Input: pointer moves and presses, the wheel, scrolling, keys, touches, and coming back to the tab or window.
+ *   - frames run late: a scene drops to 30 frames a second while the page's frames come slower than 45 a second, or
+ *     while the scene's own drawing takes more than 8ms of a frame, for a second; it goes back to every frame after
+ *     5 seconds at 55 or more with its drawing under 4ms. Fast machines keep the full look.
+ *   - the clock stops while the scene doesn't draw: the runtime passes the time since the scene started, which keeps
+ *     running off screen, in a hidden tab, and while paused here; a scene that eases toward a time-based target then
+ *     races to catch up (the Home planet spun several times after the reader scrolled back up, vector-planet.tsx's
+ *     yaw, pin bb62f6a; the kit's Studio does it too). A gap between draws over 250ms is taken out of its time.
+ *   - the clock starts over when the scene is set up again (a resize, a theme change), as its state does, so the
+ *     scene doesn't race from its fresh state to where the time has got to (the same planet, 2026-12-16).
+ *   - the start: a scene holds its first frame until the page runs steadily, then eases up to speed from still, as
+ *     when the visitor comes back (afterLoad; the owner, 2026-12-17).
+ * A frame right after setup (a resize or theme change clears the canvas) always draws, so a paused scene never shows
+ * an empty canvas. Remove a part only when the kit's runtime does the same, or the look it protects changes.
  */
+const IDLE_MS = 120_000;
+let lastInput = performance.now();
+const input = () => {
+  lastInput = performance.now();
+};
+for (const type of ['pointermove', 'pointerdown', 'wheel', 'scroll', 'keydown', 'touchstart', 'focus']) {
+  addEventListener(type, input, { capture: true, passive: true });
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') input();
+});
+const hidden = () => document.visibilityState === 'hidden';
+const away = () => hidden() || performance.now() - lastInput > IDLE_MS;
+// The page's CSS animations (the kit's marquees, beams and pulses) pause with the scenes: scene.css pauses every
+// animation under data-away on <html>, checked once a second and whenever the page is hidden or shown.
+//
+// Except a pulse in mid-run: the kit's pulses run for a moment, then rest for most of their cycle (the compliance
+// tile's for 2s of 8, the footer status's for 1s of 6), and one stopped halfway looks broken. So a running pulse is
+// marked data-finishing, which scene.css leaves running, until it reaches its rest. The rest is read from the kit's
+// keyframes: where they stop changing. Pausing stays with CSS: a pause() from script would make the browser ignore
+// animation-play-state from then on, and with it the kit's off-screen pause (data-web-offscreen).
+const PULSES = '.web-seal-pulse, .web-status-pulse';
+const looks = (keyframe) => {
+  const { offset, computedOffset, easing, composite, ...look } = keyframe;
+  return JSON.stringify(Object.entries(look).sort());
+};
+// Milliseconds until a running animation reaches the rest at the end of its cycle; 0 when it's there, or not running.
+function untilRest(animation) {
+  if (animation.playState !== 'running' || animation.playbackRate !== 1) return 0;
+  const { localTime, delay, duration } = animation.effect.getComputedTiming();
+  if (animation.effect.getTiming().direction !== 'normal' || !(duration > 0) || localTime < delay) return 0;
+  const frames = animation.effect.getKeyframes();
+  let rest = frames.length - 1;
+  while (rest > 0 && looks(frames[rest - 1]) === looks(frames.at(-1))) rest--;
+  const into = (localTime - delay) % duration;
+  return Math.max(0, frames[rest].computedOffset * duration - into);
+}
+const finishing = new Map(); // a pulse marked data-finishing, and the timer that takes the mark off
+let wasAway = false;
+// Once a page: this file is bundled into more than one script (page-space.js, diagrams.js), each with its own copy.
+const WATCHING = Symbol.for('qdrant.scene.away');
+function check() {
+  const now = away();
+  // A hidden page shows nothing, so its pulses stop where they are.
+  if (now && !wasAway && !hidden()) {
+    for (const pulse of document.querySelectorAll(PULSES)) {
+      // subtree: the footer status's pulse runs on its ::after.
+      const wait = Math.max(0, ...pulse.getAnimations({ subtree: true }).map(untilRest));
+      if (!wait) continue;
+      pulse.toggleAttribute('data-finishing', true);
+      finishing.set(
+        pulse,
+        setTimeout(() => {
+          pulse.removeAttribute('data-finishing');
+          finishing.delete(pulse);
+        }, wait),
+      );
+    }
+  } else if (!now && wasAway) {
+    for (const [pulse, timer] of finishing) {
+      clearTimeout(timer);
+      pulse.removeAttribute('data-finishing');
+    }
+    finishing.clear();
+  }
+  wasAway = now;
+  document.documentElement.toggleAttribute('data-away', now);
+}
+if (!globalThis[WATCHING]) {
+  globalThis[WATCHING] = setInterval(check, 1000);
+  document.addEventListener('visibilitychange', check);
+}
+
 const GAP = 0.25;
-function pausingClock(scene) {
-  let paused = 0;
-  let last = -1;
+const EASE = 0.6; // seconds a scene takes to slow to a stop when the visitor goes away, and to get back up to speed
+function pacer() {
+  let time = 0; // the scene's own time, in seconds
+  // How fast that time runs: 0 at the start and while the visitor is away, easing up to 1 once the page runs steadily
+  // (afterLoad) and the visitor is here, so a scene gets up to speed from still rather than jumping in at full speed.
+  let rate = 0;
+  let lastFrame = -1;
+  let lastDraw = -1;
+  let fresh = true; // set up since the last draw: the canvas may be empty
+  let held = false; // frames skipped since the last draw while stopped (at the start, or away)
+  let interval = 1 / 60; // the page's frame interval, smoothed
+  let cost = 0; // this scene's drawing, in ms, smoothed
+  let slow = false;
+  let since = 0; // when the current late or fine stretch began, in seconds
+  return {
+    setUp() {
+      fresh = true;
+      // Set up again (a resize, a theme change): the scene's state starts over, so its clock does too. A scene that
+      // eases toward a time-based target would otherwise race from its fresh state to where the time has got to:
+      // the Home planet's yaw starts at 0 and chases t * 0.06, several turns after a few minutes on the page
+      // (vector-planet.tsx; a docked DevTools opened while scrolled down did it, 2026-12-16).
+      if (lastDraw >= 0) time = 0;
+    },
+    // Calls draw(t) with the scene's own time, or skips the frame.
+    frame(t, draw) {
+      if (lastFrame >= 0) {
+        const dt = t - lastFrame;
+        if (dt > 0 && dt < 0.1) interval += (dt - interval) * 0.1;
+      }
+      lastFrame = t;
+      // Before the page runs steadily, a scene draws its first frame (unseen: it fades in later) and holds it.
+      const gone = away() || !opening.steady;
+      if (!fresh) {
+        if (gone && rate === 0) {
+          held = true;
+          return;
+        }
+        if (slow && lastDraw >= 0 && t - lastDraw < 1 / 30 - 0.004) return;
+      }
+      if (lastDraw < 0) time = t;
+      else {
+        // A gap over GAP (off screen, a hidden tab) or a hold here counts as one frame, so the scene doesn't race on.
+        const step = held || t - lastDraw > GAP ? 1 / 60 : t - lastDraw;
+        rate = gone ? Math.max(0, rate - step / EASE) : Math.min(1, rate + step / EASE);
+        time += step * rate;
+      }
+      lastDraw = t;
+      fresh = false;
+      held = false;
+      const start = performance.now();
+      draw(time);
+      cost += (performance.now() - start - cost) * 0.1;
+      const late = interval > 1 / 45 || cost > 8;
+      const fine = interval < 1 / 55 && cost < 4;
+      if (slow ? !fine : !late) since = t;
+      else if (t - since > (slow ? 5 : 1)) {
+        slow = !slow;
+        since = t;
+      }
+    },
+  };
+}
+
+function paced(scene) {
+  const pace = pacer();
   return {
     ...scene,
+    setup(size, palette, canvas) {
+      pace.setUp();
+      return scene.setup(size, palette, canvas);
+    },
     draw(ctx, state, t, pointer, size) {
-      if (last >= 0 && t - last > GAP) paused += t - last - 1 / 60;
-      last = t;
-      scene.draw(ctx, state, t - paused, pointer, size);
+      pace.frame(t, (time) => scene.draw(ctx, state, time, pointer, size));
     },
   };
 }
@@ -131,27 +285,66 @@ function pausingClock(scene) {
 /*
  * Scenes start once the page has loaded and the browser is idle, so their setup and first frames don't compete with
  * loading the page (they were about half of the Home page's script time during load, 2026-12-16). The kit's
- * runtime, imported unmodified, still decides when a started scene draws: only on screen, in a visible tab. A canvas
- * gets data-live when its scene starts, and scene.css fades it in from there.
+ * runtime, imported unmodified, still decides when a started scene draws: only on screen, in a visible tab.
+ *
+ * Then they wait for the page to run steadily before they move or show: a scene draws its first frame and holds it
+ * (the pacer), and once STEADY page frames in a row have come on time (or after HOLD_MS), every canvas gets data-live,
+ * scene.css fades it in, and the scene eases up to speed from still. Started at once, a scene moved for a moment, froze
+ * while the browser caught up (setting the scenes up, its first drawing on a fresh GPU canvas, the page's other
+ * scripts), then went on (the owner, 2026-12-17; frames 400 to 800ms apart in a cold Chrome). A scene that starts
+ * later (scrolled into view) shows at once and only eases in. An eager scene (mountCanvasScene) starts and shows
+ * before all this, but holds its first frame too: the page's load is when the browser is busiest.
+ *
+ * Once a page, like the away watch: this file is bundled into more than one script, and each copy waiting for its own
+ * idle moment started the Space stars first and then froze them with the diagrams' setup.
  */
-const loaded = new Promise((resolve) => {
-  const idle = () =>
-    'requestIdleCallback' in window ? requestIdleCallback(() => resolve(), { timeout: 1000 }) : setTimeout(resolve, 200);
-  if (document.readyState === 'complete') idle();
-  else {
-    addEventListener('load', idle, { once: true });
-    // A slow third-party script holds the load event back; the scenes don't wait more than 4s for it.
-    setTimeout(resolve, 4000);
-  }
-});
+const STEADY = 10;
+const LATE = 0.05; // seconds between page frames that count as a stall; a 30 Hz screen is still steady
+const HOLD_MS = 3000;
+const opening = (globalThis[Symbol.for('qdrant.scene.opening')] ??= (() => {
+  const state = { steady: false };
+  state.loaded = new Promise((resolve) => {
+    const idle = () =>
+      'requestIdleCallback' in window ? requestIdleCallback(() => resolve(), { timeout: 1000 }) : setTimeout(resolve, 200);
+    if (document.readyState === 'complete') idle();
+    else {
+      addEventListener('load', idle, { once: true });
+      // A slow third-party script holds the load event back; the scenes don't wait more than 4s for it.
+      setTimeout(resolve, 4000);
+    }
+  });
+  // Registered first, so it watches the frames from the scenes' own setup on.
+  state.ready = state.loaded.then(
+    () =>
+      new Promise((resolve) => {
+        let last = -1;
+        let good = 0;
+        const tick = (now) => {
+          if (state.steady) return;
+          good = last >= 0 && now - last < LATE * 1000 ? good + 1 : 0;
+          last = now;
+          if (good >= STEADY) resolve();
+          else requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        setTimeout(resolve, HOLD_MS);
+      }),
+  );
+  state.ready.then(() => {
+    state.steady = true;
+  });
+  return state;
+})());
 
 function afterLoad(canvas, start) {
   let stop = null;
   let cancelled = false;
-  loaded.then(() => {
+  opening.loaded.then(() => {
     if (cancelled) return;
     stop = start();
-    canvas.dataset.live = '';
+    opening.ready.then(() => {
+      if (!cancelled) canvas.dataset.live = '';
+    });
   });
   return () => {
     cancelled = true;
@@ -255,11 +448,13 @@ function mount(gl, canvas, fragment, colors) {
   const uDpr = at('u_dpr');
   let size = { width: 0, height: 0, dpr: 1 };
 
+  const pace = pacer();
   const stop = runLoop(
     canvas,
     {
       animate: true,
       setup(next, palette) {
+        pace.setUp();
         size = next;
         gl.viewport(0, 0, canvas.width, canvas.height);
         colors.forEach((key, i) => {
@@ -268,16 +463,19 @@ function mount(gl, canvas, fragment, colors) {
         });
       },
       frame(t, pointer) {
-        gl.uniform2f(uRes, canvas.width, canvas.height);
-        gl.uniform1f(uTime, t);
-        gl.uniform1f(uDpr, size.dpr);
-        if (pointer.inside) gl.uniform2f(uPointer, pointer.x * size.dpr, canvas.height - pointer.y * size.dpr);
-        else gl.uniform2f(uPointer, -1, -1);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        pace.frame(t, (time) => drawShader(time, pointer));
       },
     },
     readPalette,
   );
+  function drawShader(t, pointer) {
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, t);
+    gl.uniform1f(uDpr, size.dpr);
+    if (pointer.inside) gl.uniform2f(uPointer, pointer.x * size.dpr, canvas.height - pointer.y * size.dpr);
+    else gl.uniform2f(uPointer, -1, -1);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
   return () => {
     stop();
     if (!gl.isContextLost()) {

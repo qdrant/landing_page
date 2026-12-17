@@ -11,7 +11,8 @@
   inline-size: 100%;
   block-size: 100%;
   pointer-events: none;
-  /* Scenes start after the page has loaded (js/lib/scene.js, afterLoad): fade in when they do, rather than appear. */
+  /* Scenes start after the page has loaded and its frames come steadily (js/lib/scene.js, afterLoad): fade in when
+     they do, rather than appear. */
   opacity: 0;
   transition: opacity 400ms ease-out;
 
@@ -136,4 +137,14 @@ qd-space {
     inset: 0;
     display: block;
   }
+}
+
+/* While the visitor is away (js/lib/scene.js: the page is hidden, or two minutes with no input), the
+   page's CSS animations pause with its scenes, and carry on where they stopped. A pulse caught in mid-run
+   (data-finishing, set by scene.js) runs on until its rest, then pauses with the rest. KIT-PENDING, keep on kit
+   updates. */
+:root[data-away] :not([data-finishing]),
+:root[data-away] :not([data-finishing])::before,
+:root[data-away] :not([data-finishing])::after {
+  animation-play-state: paused !important;
 }
