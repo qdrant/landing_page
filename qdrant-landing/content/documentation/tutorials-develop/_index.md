@@ -9,7 +9,7 @@ cascade:
   learning_kind: examples
 ---
 
-### Develop & Implement Tutorials
+# Develop & Implement Tutorials
 *Core tools and APIs for building with Qdrant.*
 
 {{% include "content/documentation/headless/content/tutorials/develop.md" %}}

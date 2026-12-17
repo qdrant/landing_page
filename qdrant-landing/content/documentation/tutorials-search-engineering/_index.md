@@ -12,7 +12,7 @@ cascade:
   learning_kind: examples
 ---
 
-### Search Engineering Tutorials
+# Search Engineering Tutorials
 *Master vector search modalities, reranking, and retrieval quality.*
 
 {{% include "content/documentation/headless/content/tutorials/search-engineering.md" %}}

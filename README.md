@@ -419,6 +419,8 @@ A tutorial outside these sections can opt in by setting `learning_kind: examples
 
 The build reports missing goals, stacks, or descriptions, and resource URLs that no longer appear in the tutorial body. `example_resources` is separate from Hugo's reserved `resources` field for page bundle configuration.
 
+Only `tutorials-search-engineering/_index.md` may declare the old hub aliases `/documentation/how-to/` and `/documentation/tutorials/`. Hugo writes one alias page per URL, so a second page with the same alias overwrites it.
+
 #### Courses
 
 The sidebar lists each section of `content/course/` by `weight`. To add an external course, create a page in `content/learn/` with `type: external-link`, `external_url`, `weight`, `partition: learn`, and `sitemapExclude: true`. The `ref-courses-*.md` files are examples.
