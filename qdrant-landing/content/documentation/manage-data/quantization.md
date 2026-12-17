@@ -79,7 +79,7 @@ TurboQuant fully supports Cosine, Dot, and Euclidean (L2) distance with SIMD-acc
 
 Manhattan (L1) distance is supported but requires full vector reconstruction per comparison, making it significantly slower than the other metrics. Use Cosine, Dot, or Euclidean distance for best performance with TurboQuant.
 
-### Rescoring
+### Rescoring {#turboquant-rescoring}
 
 Rescoring re-evaluates the top search results with the original vectors, which recovers accuracy lost to compression. It improves search quality, but it reads the original vectors, which can slow down search when they're served from disk.
 
@@ -352,22 +352,39 @@ To disable quantization in an existing collection, you can do the following:
 
 ## Searching with Quantization
 
-Once you have configured quantization for a collection, you don't need to do anything extra to search with quantization.
-Qdrant will automatically use quantized vectors if they are available.
+Once you have configured quantization for a collection or a named vector, you don't need to do anything extra to search with quantization.
+Qdrant automatically uses quantized vectors if they are available.
 
-However, there are a few options that you can use to control the search process:
+There are a few options that you can use to control the search process:
+
+- `ignore` - Set to `true` to search with the original, unquantized vectors. By default, Qdrant uses quantized vectors if they are available.
+- `rescore` - Whether to rescore the top-k results using the original vectors. See [Rescoring](#rescoring).
+- `oversampling` - How many candidates to pre-select for rescoring. See [Oversampling](#oversampling).
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/with-quantization-oversampling/" >}}
 
-`ignore` - Toggle whether to ignore quantized vectors during the search process. By default, Qdrant will use quantized vectors if they are available.
+### Rescoring
 
-`rescore` - Qdrant can re-evaluate top-k search results using the original vectors. While this can improve search quality, it may decrease search speed, especially if the original vectors are stored on disk. In such cases, it is recommended to disable rescoring. By default, rescoring is only enabled for four quantization methods: binary quantization, TurboQuant 1 Bit, TurboQuant 1.5 Bit, and TurboQuant 2 Bit. Other quantization methods do not rescore by default.
+Qdrant can re-evaluate top-k search results using the original vectors. While this can improve search quality, it may decrease search speed, especially if the original vectors are stored on disk. In such cases, it is recommended to disable rescoring.
 
-**Available as of v1.3.0**
+By default, rescoring is only enabled for four quantization methods:
 
-`oversampling` - Defines how many extra vectors should be pre-selected using quantized index, and then re-scored using original vectors.
-For example, if oversampling is 2.4 and limit is 100, then 240 vectors will be pre-selected using quantized index, and then top-100 will be returned after re-scoring.
-Oversampling is useful if you want to tune the tradeoff between search speed and search quality in the query time.
+- Binary quantization
+- TurboQuant 1 Bit
+- TurboQuant 1.5 Bit
+- TurboQuant 2 Bit
+
+Other quantization methods do not rescore by default. To change this default for a query, set the `rescore` search parameter.
+
+#### Oversampling {version="1.3.0"}
+
+The `oversampling` search parameter defines how many candidates Qdrant pre-selects using the quantized vectors and then rescores using the original vectors:
+
+$$ \text{Number of candidates} = \text{oversampling} \times \text{limit} $$
+
+For example, if `oversampling` is 2.4 and `limit` is 100, Qdrant pre-selects 240 candidates using the quantized vectors, rescores them, and returns the top 100.
+
+Use `oversampling` to tune the tradeoff between search speed and search quality at query time. A higher value rescores more candidates, which improves accuracy but makes search slower, especially when the original vectors are on disk.
 
 ## Quantization Tips
 
