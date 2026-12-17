@@ -4,7 +4,7 @@ nav_title: "CrewAI Agentic RAG"
 short_description: "Build a two-agent CrewAI flow that answers questions about meeting notes from Qdrant with FastEmbed and Claude."
 description: "Tutorial: store meeting transcripts in Qdrant with FastEmbed, retrieve them with the Query API, and let two CrewAI agents on Claude turn the results into a grounded answer."
 weight: 5
-partition: ecosystem
+partition: learn
 social_preview_image: /documentation/examples/agentic-rag-crewai-zoom/social_preview.jpg
 aliases:
   - /documentation/agentic-rag-crewai-zoom/

@@ -22,6 +22,7 @@
       - [Delimiter](#delimiter)
       - [External link](#external-link)
       - [Reference](#reference)
+      - [Learning Content: Hosted in Learn, Listed Everywhere](#learning-content-hosted-in-learn-listed-everywhere)
       - [Params](#params)
   - [Blog](#blog)
     - [Images](#images)
@@ -343,6 +344,14 @@ It will create a file `content/documentation/<link-title>.md`. Open it and set t
 
 A reference file lists a page from another part of the docs in this sidebar, without moving it. Copy `ref-faq.md` and set `reference` (the target's source path, such as `/documentation/faq`), `weight`, and `partition`. Add `expand: true` to show a target section as a dropdown of its pages. A reference publishes no page, so it adds no URL.
 
+#### Learning Content: Hosted in Learn, Listed Everywhere
+
+Guides and tutorials are hosted in Learn (`partition: learn`). Develop, Deploy, and Ecosystem list tutorial categories with expanded reference files named `ref-<part>-tutorials-<category>.md`. To show a category in another sidebar, add a reference file; do not move the pages. Integration tutorials go in Ecosystem, operations tutorials in Deploy, and the rest in Develop.
+
+A section is a tutorial category when its `_index.md` sets `learning_kind: examples`. A tutorial outside the tutorial folders joins a category through a reference file in that category with `learning_kind: reference`; set `partition: learn` on the tutorial itself. The build fails, naming the file, when a tutorial is not hosted in Learn or a category is in no sidebar.
+
+A Learn page opened from a Develop, Deploy, or Ecosystem sidebar or page keeps that sidebar; direct visits and crawlers get the Learn sidebar (`documentation/learn/context.html`, `assets/docs/js/nav-intent.js`, and `assets/docs/js/learn-context.js`). A script that writes `history.state` on a docs page must keep the tab with `keepContextState()` from `assets/docs/js/nav-context-keys.js`.
+
 #### Params
 
 Additionally, to the standard Hugo front matter params, we have the following params:
@@ -357,7 +366,7 @@ If `true`, the page will not be shown in the sidebar. It can be used in regular 
 
 The Learn portal (`/learn/`) groups four resources: Guides, Tutorials & Examples, Courses, and Technical Articles, with a link to videos on YouTube. The sidebar for `partition: learn` pages is built by `themes/qdrant-2024/layouts/partials/documentation/learn-menu.html` from the content below.
 
-Search on `partition: learn` pages covers Articles, Courses, guide sections, and pages marked `learning_kind: examples`. The `learn-search-sections` meta tag supplies those paths because tutorials retain their Develop or Ecosystem partitions. Develop and Deploy continue to share the `develop,deploy,cloud,qdrant` documentation search scope.
+Search on `partition: learn` pages covers Articles, Courses, guide sections, and tutorial sections; the `learn-search-sections` meta tag supplies those paths. Develop and Deploy continue to share the `develop,deploy,cloud,qdrant` documentation search scope.
 
 The Guides and Tutorials & Examples hubs show the three most recently published dated pages in their collections. Set `date` (or `publishDate`) in a page's front matter to include it; undated pages remain in the full listings. Content moves do not reset publication dates. The initial three tutorial dates come from their original addition commits.
 
@@ -394,7 +403,7 @@ When moving an existing page into a guide topic, preserve its original date, add
 
 #### Tutorials & Examples
 
-`/learn/examples/` automatically lists published pages marked `learning_kind: examples`, ordered by title. The existing `tutorials-*` sections and `documentation/examples/` supply that marker through their `_index.md` cascade. Pages retain their original URLs and Develop or Ecosystem navigation.
+`/learn/examples/` automatically lists published pages marked `learning_kind: examples`, ordered by title. The existing `tutorials-*` sections and `documentation/examples/` supply that marker through their `_index.md` cascade. Pages keep their original URLs.
 
 To add a tutorial:
 
@@ -413,9 +422,9 @@ example_resources:
     url: https://github.com/qdrant/examples/blob/master/code-search/code-search.ipynb
 ```
 
-No separate catalog entry is needed. The listing, Goal and Stack filters, Learn sidebar categories, Learn search scope, and Markdown directory all use the same discovered pages. Recently Published selects the three newest dated tutorials by `PublishDate`; editing a tutorial does not change its publication date. Normal builds exclude drafts and future publications.
+No separate catalog entry is needed. The listing, Goal and Stack filters, Learn search scope, and Markdown directory all use the same discovered pages. Recently Published selects the three newest dated tutorials by `PublishDate`; editing a tutorial does not change its publication date. Normal builds exclude drafts and future publications.
 
-A tutorial outside these sections can opt in by setting `learning_kind: examples` in its front matter. A non-tutorial inside them can opt out with `learning_kind: reference`. Keep `hideInSidebar` for controlling the documentation sidebar; it does not exclude a tutorial from Learn.
+A tutorial outside these sections can opt in by setting `learning_kind: examples` and `partition: learn` in its front matter. A non-tutorial inside them can opt out with `learning_kind: reference`. `hideInSidebar` hides a tutorial from every sidebar, including Learn, but not from the gallery.
 
 The build reports missing goals, stacks, or descriptions, and resource URLs that no longer appear in the tutorial body. `example_resources` is separate from Hugo's reserved `resources` field for page bundle configuration.
 

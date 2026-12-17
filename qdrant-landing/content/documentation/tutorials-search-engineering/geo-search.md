@@ -5,7 +5,7 @@ short_description: "Combine semantic search with location in Qdrant: an interact
 description: "A hands-on geo search tutorial for Qdrant: try geo filtering with vector search in an interactive demo, see why naive approaches miss results, learn how geo-aware index links and the query planner fix it, and build it step by step."
 layout: immersive
 weight: 11
-partition: develop
+partition: learn
 goal: Data & Filtering
 stack:
   - Python
