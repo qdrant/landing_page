@@ -115,7 +115,8 @@ for (const [name, Styled] of Object.entries(styled)) {
 // Private Cloud's What You Operate: the kit kept one drawing, its layers (2026-12-11), and takes no props.
 components['styled/private-ops'] = () => PrivateOps();
 
-// Finds the first element in a component's output that carries a scene.
+// Finds the first element in a component's output that carries a scene, and returns its props: the scene, and eager
+// (the kit's SceneCanvas option for a hero's main visual, which starts at once instead of after the page's load).
 function findScene(node) {
   if (!node || typeof node !== 'object') return null;
   if (Array.isArray(node)) {
@@ -127,7 +128,7 @@ function findScene(node) {
   }
   // A styled diagram's StyledCanvas holds its drawing, not the scene: call it for the scene it builds around it.
   if (node.type === StyledCanvas) return findScene(StyledCanvas(node.props));
-  if (node.props?.scene) return node.props.scene;
+  if (node.props?.scene) return node.props;
   return findScene(node.props?.children);
 }
 
@@ -152,7 +153,7 @@ class QdDiagram extends HTMLElement {
     const name = this.getAttribute('name');
     const component = components[name];
     const output = component && component({});
-    const scene = findScene(output);
+    const { scene, eager } = findScene(output) ?? {};
     if (!scene) {
       console.warn(`qd-diagram: no kit diagram named "${name}"`);
       return;
@@ -171,7 +172,7 @@ class QdDiagram extends HTMLElement {
       p.textContent = summary;
       this.append(p);
     }
-    this.cleanup = mountCanvasScene(sceneCanvas(this), scene);
+    this.cleanup = mountCanvasScene(sceneCanvas(this), scene, { eager });
   }
 
   disconnectedCallback() {

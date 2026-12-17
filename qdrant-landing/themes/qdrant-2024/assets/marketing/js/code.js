@@ -9,7 +9,8 @@
  * renders one span per line (lib/code-lines.html) and this script rebuilds them the same way with the colors, as
  * the kit's Code does in `block` mode: each line its own span, so a long line wraps and hangs two characters in.
  */
-import { tokenize } from 'qdrant-brand-kit/web/lib/code.tsx';
+// KIT-PENDING: from kit PR #130 until the pin includes it, for Rust, Go, Java and C# (js/kit-pending/).
+import { tokenize } from './kit-pending/code.tsx';
 
 // A tab stop every 4 columns, as .web-code's tab-size in web.css.
 const TAB = 4;
