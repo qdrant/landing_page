@@ -39,8 +39,12 @@ import { EdgeSentinel } from 'qdrant-brand-kit/web/visuals/diagrams/edge-sentine
 import { EdgeVisualSearch } from 'qdrant-brand-kit/web/visuals/diagrams/edge-visual-search.tsx';
 import { ServerlessTenants } from 'qdrant-brand-kit/web/visuals/diagrams/serverless-tenants.tsx';
 import { TurboQuantRotate } from 'qdrant-brand-kit/web/visuals/diagrams/turboquant-rotate.tsx';
-// Not a diagram file, but drawn the same way: the Home hero's planet (web/visuals/vector-planet.tsx).
-import { VectorPlanet } from 'qdrant-brand-kit/web/visuals/vector-planet.tsx';
+// Not a diagram file, but drawn the same way: the Home hero's planet (web/visuals/vector-planet.tsx). KIT-PENDING: from
+// kit PR #129 until the pin includes it, for the spider on its ring (js/kit-pending/).
+import { VectorPlanet } from './kit-pending/vector-planet.tsx';
+// The ring's spider shows its vector in the page's cursor frame, which js/page-space.js draws.
+import { dustCursor } from 'qdrant-brand-kit/web/patterns/explorations/dust.ts';
+import { shareDustCursor } from './lib/dust-cursor.js';
 import { ZoneGlobePolygon } from 'qdrant-brand-kit/web/visuals/zone-globe-polygon.tsx';
 // The kit's styled diagrams (web/visuals/diagrams/styled/), in the diagram system's default style, Plated, and the
 // indigo family, as the paid landing pages show them (web/visuals/lp.tsx, PMM, 2026-12-10). Each returns a
@@ -58,6 +62,8 @@ import StyledRustClient from 'qdrant-brand-kit/web/visuals/diagrams/styled/rust-
 import StyledDeployTargets from 'qdrant-brand-kit/web/visuals/diagrams/styled/deploy-targets.tsx';
 // Private Cloud's "What You Operate" (a proposal, 2026-12-10): three drawings, by variant; the page shows "layers".
 import { PrivateOps } from 'qdrant-brand-kit/web/visuals/diagrams/styled/private-ops.tsx';
+
+shareDustCursor(dustCursor);
 
 // The names the partial accepts: the kit file's name (web/visuals/diagrams/<name>.tsx).
 const components = {

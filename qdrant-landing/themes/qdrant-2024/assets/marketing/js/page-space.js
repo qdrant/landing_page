@@ -19,8 +19,8 @@
  * so a component called as a function returns plain { type, props }, its scene is read out of that, and its effects
  * (the pointer handling, the zones that keep dust off the text) are collected with withHooks() and run on our element,
  * then the scene runs on js/lib/scene.js. They share one module, so the dust layers and the cursor frame share the
- * kit's dustCursor (patterns/explorations/dust.ts): the frame shows the vector a dust layer has picked. Only this bundle
- * picks vectors: the home's planet (diagrams.js) stopped picking them for the frame in the kit of 2026-12-15.
+ * kit's dustCursor (patterns/explorations/dust.ts): the frame shows the vector a dust layer has picked. The home planet's
+ * ring (diagrams.js) picks vectors too, from another bundle: lib/dust-cursor.js gives the page one dustCursor.
  *
  * The cursor frame is ported by hand from dust-cursor.tsx at the pinned kit (keep it in step on a kit bump), with the
  * picked vector written in as the kit's ScrambleText does (web/lib/scramble-text.tsx).
@@ -32,6 +32,9 @@ import { dustPlanet, dustPlanetSide } from 'qdrant-brand-kit/web/patterns/dust-p
 import { dustCursor } from 'qdrant-brand-kit/web/patterns/explorations/dust.ts';
 import { SceneCanvas } from 'qdrant-brand-kit/web/visuals/scene.tsx';
 import { mountCanvasScene, sceneCanvas } from './lib/scene.js';
+import { shareDustCursor } from './lib/dust-cursor.js';
+
+shareDustCursor(dustCursor);
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
