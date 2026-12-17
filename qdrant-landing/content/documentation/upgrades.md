@@ -27,6 +27,8 @@ As of v1.21.0, the default `indexing_algorithm` is `auto`, which builds large se
 
 As of v1.21.0, Qdrant limits [payloads](/documentation/manage-data/payload/#create-point-with-payload) to 100 nesting levels and [prefetches](/documentation/search/hybrid-queries/) to 64 nesting levels. It rejects deeper requests, including some that older versions accepted.
 
+As of v1.21.0, Qdrant fixes several wrong stems of the Greek [`snowball` stemmer](/documentation/manage-data/indexing/#stemmer). For example, `πιάνε` now stems to `πιαν` instead of `πιαανν`. Stems for other languages don't change. Qdrant computes stems when it indexes data, so data indexed with the Greek stemmer before v1.21 can stop matching queries for the affected words after the upgrade. To fix this, delete and recreate full-text payload indexes that use the `snowball` stemmer with `language: greek`, and re-ingest sparse vectors that server-side BM25 inference produced with the Greek stemmer. The same applies to Qdrant Edge, for `bm25_embed` and text indexes.
+
 ## Upgrading to v1.20
 
 As of v1.20.0, the internal gRPC API enforces authentication by default when an API key is configured. If your cluster sets only `read_only_api_key`, peers lose peer-to-peer communication after the upgrade. Set `api_key`, or set `enforce_internal_auth` to `false`. If your cluster sets only `alt_api_key` and runs v1.19.0 or v1.19.1, upgrade to v1.19.2 first, because earlier versions don't forward `alt_api_key` on internal requests. External tools that call the internal port must send the `api-key` header. For details, see [Enforce Authentication on Internal Communication](/documentation/security/#enforce-authentication-on-internal-communication).
