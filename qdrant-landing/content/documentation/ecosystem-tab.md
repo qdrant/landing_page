@@ -70,6 +70,11 @@ build:
 - [Observability](/documentation/observability/index.md) — Connect Qdrant to Datadog, OpenLIT, and OpenLLMetry to monitor performance and traces.
 - [Platforms](/documentation/platforms/index.md) — No-code and low-code integrations with n8n, Make, MuleSoft, Pipedream, Power Apps, and more.
 
+## Industry Guides
+
+- [Guides](/documentation/guides/index.md): Every guide, by topic and project stage.
+- [E-commerce Search](/documentation/ecommerce-search/index.md): Best practices for e-commerce and marketplace search, from tuning retrieval to fitting reranking logic for business signals.
+
 ## Integration Tutorials
 
 - [Tutorials & Examples](/learn/examples/index.md): Every tutorial and example, filterable by category and stack.

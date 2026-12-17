@@ -106,6 +106,8 @@ DBSF is a reasonable choice when you trust your retrievers' raw scores to carry 
 
 ### Choosing a Fusion Method
 
+The following table maps what you have to a fusion method. To tune the fusion parameters and retriever weights against relevance labels, see [How to Tune Hybrid Search in Qdrant](/documentation/search-tuning/how-to-tune-hybrid-search/).
+
 | If you have... | Use |
 | --- | --- |
 | An eval set (queries with known-relevant docs) to tune on | Weighted RRF, with weights tuned on a train/val split |
