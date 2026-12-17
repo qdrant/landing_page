@@ -408,11 +408,10 @@ When moving an existing page into a guide topic, preserve its original date, add
 To add a tutorial:
 
 1. Create a Markdown page in the appropriate tutorial section, or copy an existing tutorial and remove its old aliases and publication dates. Use `draft: true` while writing.
-2. Fill in `title`, `short_description` (or `description`), `goal`, and `stack`. Reuse an existing goal where appropriate. Add optional `keywords` for collection search and `example_resources` for direct code or notebook links.
+2. Fill in `title`, `short_description` (or `description`), and `stack`. The tutorial's section sets its category. Add optional `keywords` (older tutorials use `goal` the same way) for collection search and `example_resources` for direct code or notebook links.
 3. Set `date` (or `publishDate`) to the publication date and preview with the existing Hugo server (`--buildDrafts` / `-D` includes drafts). Set `draft: false` when ready and submit the normal content PR.
 
 ```yaml
-goal: Search Quality
 stack:
   - Python
   - FastEmbed
@@ -422,11 +421,11 @@ example_resources:
     url: https://github.com/qdrant/examples/blob/master/code-search/code-search.ipynb
 ```
 
-No separate catalog entry is needed. The listing, Goal and Stack filters, Learn search scope, and Markdown directory all use the same discovered pages. Recently Published selects the three newest dated tutorials by `PublishDate`; editing a tutorial does not change its publication date. Normal builds exclude drafts and future publications.
+No separate catalog entry is needed. The listing, Category and Stack filters, Learn search scope, and Markdown directory all use the same discovered pages. Recently Published selects the three newest dated tutorials by `PublishDate`; editing a tutorial does not change its publication date. Normal builds exclude drafts and future publications.
 
 A tutorial outside these sections can opt in by setting `learning_kind: examples` and `partition: learn` in its front matter. A non-tutorial inside them can opt out with `learning_kind: reference`. `hideInSidebar` hides a tutorial from every sidebar, including Learn, but not from the gallery.
 
-The build reports missing goals, stacks, or descriptions, and resource URLs that no longer appear in the tutorial body. `example_resources` is separate from Hugo's reserved `resources` field for page bundle configuration.
+The build reports missing stacks or descriptions, and resource URLs that no longer appear in the tutorial body. `example_resources` is separate from Hugo's reserved `resources` field for page bundle configuration.
 
 Only `tutorials-search-engineering/_index.md` may declare the old hub aliases `/documentation/how-to/` and `/documentation/tutorials/`. Hugo writes one alias page per URL, so a second page with the same alias overwrites it.
 
