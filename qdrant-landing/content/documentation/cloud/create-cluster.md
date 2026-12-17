@@ -11,7 +11,7 @@ Qdrant Cloud offers two types of clusters: **Free** and **Standard**. [Premium](
 
 ## Free Clusters
 
-Free tier clusters are for prototyping and testing.
+Free tier clusters are for prototyping and testing. Add a credit card on the **Billing Details** screen to create a free cluster. You will not be charged. Paid clusters also accept an AWS, GCP, or Azure Marketplace subscription. See [Billing & Payments](/documentation/cloud-pricing-payments/#billing).
 
 | Resource   | Value |
 |------------|-------|

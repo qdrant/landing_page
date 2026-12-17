@@ -7,7 +7,7 @@
 # (partials/marketing/lib/page-sections.html).
 
 title: "Run Hybrid Search Beyond Elasticsearch Limits | Qdrant"
-description: "Qdrant fuses vector, keyword and filtered search inside the query, in Rust, with vectors compressed in RAM. Start with a free cluster, no credit card."
+description: "Qdrant fuses vector, keyword and filtered search inside the query, in Rust, with vectors compressed in RAM. Start with a free cluster."
 url: /lp/elasticsearch/
 type: marketing/lp-elasticsearch
 outputs: [html, markdown]

@@ -31,7 +31,7 @@ Don't worry if some terms here are new. You'll set up a cluster, get a key that 
 A **cluster** is your personal Qdrant instance in the cloud. Here's how to create one:
 
 1. Sign up at [cloud.qdrant.io](https://cloud.qdrant.io/signup) with email, Google, or GitHub.
-2. Open **Clusters** and select **Create a Free Cluster**. The Free Tier is enough for this whole course, and you won't be asked for a card.
+2. Open **Clusters** and select **Create a Free Cluster**. The Free Tier is enough for this whole course. To create a free cluster, add a credit card on the **Billing Details** screen. You will not be charged.
 
 ![Screenshot of the Qdrant Cloud page for creating a new cluster](/docs/gettingstarted/gui-quickstart/create-cluster.png)
 

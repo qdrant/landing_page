@@ -6,7 +6,7 @@ header:
   title: Common Questions
 items:
   - question: How do I get started with Qdrant Cloud?
-    answer: A free cluster has one node with 1 GB of RAM and needs no credit card.
+    answer: Sign up, add a credit card on the Billing Details screen, and create a free cluster with one node and 1 GB of RAM. Free clusters stay free.
   - question: Does latency change after a collection sits idle?
     answer: "Latency is the same after an idle hour as under load: the index and the quantized vectors stay in RAM on your running nodes."
   - question: Can I filter by tenant inside one collection?

@@ -6,7 +6,7 @@ header:
   title: Common Questions
 items:
   - question: How do I get started with Qdrant Cloud?
-    answer: A free cluster has one node with 1 GB of RAM and needs no credit card.
+    answer: Sign up, add a credit card on the Billing Details screen, and create a free cluster with one node and 1 GB of RAM. Free clusters stay free.
   - question: Does Qdrant support keyword search on metadata fields, the way Elasticsearch does?
     answer: Yes. A full-text index with BM25 scoring ranks keyword matches on any payload field, and a hybrid query fuses them with vector results.
   - question: How do I run semantic search on text I already store?

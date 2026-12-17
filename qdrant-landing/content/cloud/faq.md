@@ -8,7 +8,7 @@ categories:
 - label: Getting Started
   items:
   - question: Is there a free tier?
-    answer: Yes. The free tier is a single-node cluster with 0.5 vCPU, 1GB RAM, and 4GB disk. That fits roughly one million 768-dimension vectors. No credit card. Free clusters suspend after 1 week of inactivity and delete after 4 weeks if you don't reactivate them.
+    answer: Yes. The free tier is a single-node cluster with 0.5 vCPU, 1 GB RAM, and 4 GB disk. That fits roughly one million 768-dimension vectors. To create a free cluster, add a credit card on the Billing Details screen. Free clusters stay free. Qdrant Cloud suspends a free cluster after one week of inactivity and deletes it after four. To keep a suspended cluster, reactivate it within three weeks.
   - question: What clouds and regions are supported?
     answer: AWS, GCP, and Azure across multiple regions. The current questions shows up in the cluster creation flow and on the pricing page. New regions get added when customers ask for them.
   - question: Which clients and SDKs do you support?
