@@ -95,6 +95,8 @@ export const MARKDOWN_PAGES =
 // The page's index.md as a response, or undefined to serve the HTML.
 async function markdownFor(request: Request): Promise<Response | undefined> {
   const url = new URL(request.url);
+  // Edge functions run before redirects: let _redirects send qdrant.com away.
+  if (url.hostname === "qdrant.com") return;
   if (!MARKDOWN_PAGES.test(url.pathname)) return;
   if (!prefersMarkdown(request.headers.get("accept"))) return;
 
@@ -111,12 +113,22 @@ async function markdownFor(request: Request): Promise<Response | undefined> {
   return new Response(markdown.body, { status: 200, headers });
 }
 
+// Pages that crawlers and AI agents may not fetch: security advisories are for
+// customers, not search indexes or training sets. Browsers still get them.
+export const BLOCKED_PAGES = /^\/security\/incidents(\/|$)/;
+
 export default async (request: Request, context: Context) => {
   const sent = log(request, context);
   // The timeout on the send bounds how long a slow sink can keep the
   // invocation open; without waitUntil it bounds the response delay.
   if (sent && context.waitUntil) context.waitUntil(sent);
   else if (sent) await sent;
+  if (BLOCKED_PAGES.test(new URL(request.url).pathname)) {
+    return new Response("Forbidden", {
+      status: 403,
+      headers: { "X-Robots-Tag": "noindex, nofollow, noarchive" },
+    });
+  }
   return markdownFor(request);
 };
 

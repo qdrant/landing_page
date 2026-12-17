@@ -1,10 +1,11 @@
 ---
 title: Geo-Filtered Vector Search
+nav_title: "Geo-Filtered Search"
 short_description: "Combine semantic search with location in Qdrant: an interactive demo, why a geo filter is more than a filter, how Qdrant keeps the index connected, and how to build it."
 description: "A hands-on geo search tutorial for Qdrant: try geo filtering with vector search in an interactive demo, see why naive approaches miss results, learn how geo-aware index links and the query planner fix it, and build it step by step."
 layout: immersive
 weight: 11
-partition: develop
+partition: learn
 goal: Data & Filtering
 stack:
   - Python
@@ -68,7 +69,7 @@ immersive_nav:
     eyebrow="The problem"
     title="Why a Geo Filter Is Not Just a Filter"
     intro="Vector indexes are built to find neighbors in meaning. Location is a second, independent space, and its density varies widely."
-    more="Filtering in Vector Search (article)|/articles/vector-search-filtering/"
+    more="Filtering in Vector Search (guide)|/documentation/search-design/vector-search-filtering/"
     align="split"
     compact=true
 >}}
@@ -333,7 +334,7 @@ Combine a geo condition with `must`, `should`, and `must_not` clauses and condit
 
 {{< im kind="cell" title="How Filtered Search Works" >}}
 
-A deeper look at why filters break vector search and how filterable HNSW fixes it. [Read the article](/articles/vector-search-filtering/).
+A deeper look at why filters break vector search and how filterable HNSW fixes it. [Read the guide](/documentation/search-design/vector-search-filtering/).
 
 {{< im kind="end-cell" >}}
 

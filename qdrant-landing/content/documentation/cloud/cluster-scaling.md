@@ -22,7 +22,7 @@ Changing the CPU or memory restarts each node, whether you scale up or down. If 
 When you scale down, the new memory size must still fit all the data in the cluster. Otherwise, the cluster can run out of memory and become unavailable until you scale it back up. The Qdrant Cloud Console and the `qcloud` CLI warn you when your cluster's recent peak memory usage, plus a buffer, is more than the new configuration provides, or when current usage can't be determined. The warning doesn't block the change. Other tools, such as the [Qdrant Cloud API](/documentation/cloud-automation/cloud-api/), Terraform, or Pulumi, apply the change without a warning. Before you scale down with them, check your cluster's memory usage. Refer to [Monitor Clusters](/documentation/cloud/cluster-monitoring/).
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Change the CPU, memory, or disk size of the nodes on the Cluster detail page.
 
@@ -61,7 +61,7 @@ Qdrant Cloud repeats this one node at a time until every node in the cluster has
 - Replicating data to the new nodes increases the disk I/O load on your cluster until the process completes.
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Lower the disk size of the nodes on the Cluster detail page.
 
@@ -94,7 +94,7 @@ Each tier requires a minimum disk size.
 The more your workload reads from and writes to disk, the more it gains from a faster tier. This applies to write-heavy workloads, bulk loads, and configurations with a low RAM cache ratio, such as vectors in the `cold` [memory tier](/documentation/ops-configuration/memory-tiers/). If disk I/O isn't the bottleneck, Cost-Optimized is enough.
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Pick the tier under **Disk Speed** in the Qdrant Cloud console.
 
@@ -127,7 +127,7 @@ When scaling up horizontally, the cloud platform will automatically rebalance al
 When scaling down horizontally, the cloud platform will automatically ensure that any shards that are present on the nodes to be deleted, are moved to the remaining nodes.
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Change the number of nodes on the Cluster detail page.
 

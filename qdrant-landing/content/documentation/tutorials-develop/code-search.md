@@ -1,5 +1,6 @@
 ---
 title: Semantic Search for Code
+nav_title: "Code Search"
 short_description: "Build a semantic code search engine on Qdrant using natural-language and code-to-code embeddings for navigating large codebases."
 description: "Tutorial: build a semantic code search engine with Qdrant by combining natural-language and code-specific embeddings to navigate large source codebases."
 aliases:

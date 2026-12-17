@@ -1,8 +1,8 @@
 ---
 title: Qdrant Cloud Inference
 weight: 10
-short_description: "Generate dense, sparse, multivector, and image embeddings in Qdrant Cloud, or route to OpenAI, Cohere, Jina AI, and OpenRouter."
-description: "Use Qdrant Cloud Inference to embed text and images server-side: hosted dense, sparse, and multivector models, plus OpenAI, Cohere, Jina AI, and OpenRouter."
+short_description: "Generate dense, sparse, and multivector embeddings in Qdrant Cloud at no token cost, or route to external providers such as OpenAI, Cohere, and OpenRouter."
+description: "Use Qdrant Cloud Inference to embed text and images server-side: hosted dense, sparse, and multivector models, plus external providers such as OpenAI, Cohere, and OpenRouter."
 directory:
   model_catalog: cloud-inference
   summary: "Embedding models hosted by Qdrant Cloud, plus external providers, called through the Qdrant API with no embedding service to run."
@@ -16,16 +16,14 @@ directory:
 
 Clusters on [Qdrant Cloud](/documentation/cloud/) can generate embeddings on the server. Instead of a vector, you send the text or image together with a model name, and Qdrant embeds it before storing or searching. You don't run a separate embedding service. Two kinds of models are available:
 
-- **Models hosted by Qdrant Cloud**, listed in the Models tables. They need no extra API key, and the free ones also work on free-tier clusters.
-- **Models from external providers**: OpenAI, Cohere, Jina AI, and any embedding model on OpenRouter, billed by the provider through your own API key. See [External Providers](#external-providers).
+- **Models hosted by Qdrant Cloud**, listed in the Models tables. They need no extra API key and have no token cost on any cluster. Free-tier clusters can only use a subset of the models.
+- **Models from external providers**, such as OpenAI, Cohere, and any embedding model on OpenRouter, billed by the provider through your own API key. See [External Providers](#external-providers).
 
 ## Models
 
 Dense models:
 
 {{< cloud-inference-models type="dense" >}}
-
-`qdrant/clip-vit-b-32-text` and `qdrant/clip-vit-b-32-vision` share a vector space, so you can embed images with the vision model and search them with text.
 
 Sparse models:
 
@@ -35,7 +33,7 @@ Multivector models:
 
 {{< cloud-inference-models type="multivector" >}}
 
-For pricing, context windows, and usage, see the cluster's Inference tab in the Qdrant Cloud Console and [Billing for Qdrant-Hosted Models](/documentation/cloud/inference/#billing-for-qdrant-hosted-models).
+For context windows and usage, see the cluster's Inference tab in the Qdrant Cloud Console and [Billing for Qdrant-Hosted Models](/documentation/cloud/inference/#billing-for-qdrant-hosted-models).
 
 ## Setup
 
@@ -53,9 +51,11 @@ For models that expect query and document prefixes, Qdrant adds them for you. Se
 
 ## Embed Images
 
-Pass an `Image` with an image URL or base64 data and the vision model. This example stores an image and searches it with text:
+The models hosted by Qdrant Cloud embed text only. To embed images through Cloud Inference, pass an `Image` and a multimodal model from an [external provider](#external-providers), such as `jinaai/jina-clip-v2` or `cohere/embed-v4.0`. Depending on the provider, the image is a URL or base64 data. Both models place images and text in one vector space, so you can search images with text. This example stores an image with `jinaai/jina-clip-v2`:
 
-{{< code-snippet path="/documentation/headless/snippets/cloud-inference/image/" >}}
+{{< code-snippet path="/documentation/headless/snippets/inference/jinaai-upsert/" >}}
+
+To embed images without an external provider, run an image model such as `Qdrant/clip-ViT-B-32-vision` locally with [FastEmbed](/documentation/fastembed/). If your images have captions or descriptions, you can also embed that text with a hosted text model.
 
 ## Sparse and Multivector Models
 

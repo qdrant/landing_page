@@ -21,7 +21,7 @@ pub async fn main() -> anyhow::Result<()> {
     let old_collection = "old_collection";
 
     let old_model = "sentence-transformers/all-minilm-l6-v2";
-    let new_model = "qdrant/clip-vit-b-32-text";
+    let new_model = "mixedbread-ai/mxbai-embed-large-v1";
 
     let collection = "my_collection";
     let old_vector = "old-model";
@@ -32,7 +32,7 @@ pub async fn main() -> anyhow::Result<()> {
     client
         .create_collection(
             CreateCollectionBuilder::new(new_collection)
-                .vectors_config(VectorParamsBuilder::new(512, Distance::Cosine)), // Size of the new embedding vectors
+                .vectors_config(VectorParamsBuilder::new(1024, Distance::Cosine)), // Size of the new embedding vectors
         )
         .await?;
     // @block-end create-new-collection
@@ -175,7 +175,7 @@ pub async fn main() -> anyhow::Result<()> {
             CreateVectorNameRequestBuilder::new(
                 collection,
                 new_vector,
-                DenseVectorCreationConfigBuilder::new(512, Distance::Cosine), // Size of the new embedding vectors
+                DenseVectorCreationConfigBuilder::new(1024, Distance::Cosine), // Size of the new embedding vectors
             ),
         )
         .await?;

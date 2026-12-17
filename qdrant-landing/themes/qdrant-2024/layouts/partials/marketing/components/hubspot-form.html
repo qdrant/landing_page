@@ -1,0 +1,60 @@
+{{- /*
+  hubspot-form: a HubSpot form, rendered by HubSpot into <qd-hubspot-form> (js/hubspot-form.js) and styled
+  as the design system's fields and button (css/components/hubspot-form.css). HubSpot's forms script is
+  loaded in <head> by common/analytics/head.html.
+
+  Params:
+    page           Page    required
+    id             string  required, unique on the page
+    region         string  required, for example "eu1"
+    portalId       string  required
+    formId         string  required
+    submit         string  optional, the submit button's text
+    look           string  optional: "inline" (default, the field and the button in one row, the email's label for
+                           screen readers only, the fine print under them: the newsletters) or "site-form" (the
+                           fields as a site form's, css/components/site-form.css, on its plate in its tray: labels
+                           over them, two columns from sm, half-width fields sharing a row, the large primary button)
+    form           map     optional, site-form look: the kit's form this one stands for (components/site-form.html):
+                           its title heads the plate, and its fields marked `half` share a row, matched to HubSpot's
+                           by name (first and last name always do)
+    submitVariant  string  optional, inline look: the button's variant, "secondary" (default, the newsletter section)
+                           or "primary" (the footer's, the kit's footer.tsx)
+    stack          bool    optional, inline look: the field and a full-width button stacked below sm (the newsletter
+                           section, the kit's newsletter.tsx); without it they share a row at every width (the footer)
+
+  Example:
+    {{ partial "marketing/components/hubspot-form.html" (dict "page" .page "id" "footer-newsletter"
+         "region" "eu1" "portalId" "139603372" "formId" "049d96c6-...") }}
+*/ -}}
+{{- range slice "page" "id" "region" "portalId" "formId" }}
+  {{- if not (index $ .) }}{{ errorf "marketing/hubspot-form: %s is required" . }}{{ end -}}
+{{- end -}}
+{{- $look := .look | default "inline" -}}
+{{- if not (in (slice "inline" "site-form") $look) }}{{ errorf "marketing/hubspot-form: look %q is not inline or site-form" $look }}{{ end -}}
+{{- $variant := .submitVariant | default "secondary" -}}
+{{- if not (in (slice "secondary" "primary") $variant) }}{{ errorf "marketing/hubspot-form: submitVariant %q is not secondary or primary" $variant }}{{ end -}}
+{{- partial "marketing/require-js.html" (dict "page" .page "name" "hubspot-form") -}}
+{{- $half := slice -}}
+{{- with .form }}{{ range .fields }}{{ if .half }}{{ $half = $half | append .name }}{{ end }}{{ end }}{{ end -}}
+{{- $attrs := "" -}}
+{{- with .submit }}{{ $attrs = printf `%s data-submit="%s"` $attrs (htmlEscape .) }}{{ end -}}
+{{- if eq $look "inline" }}
+  {{- $attrs = printf `%s data-submit-variant="%s"` $attrs $variant }}
+  {{- if .stack }}{{ $attrs = printf `%s data-stack` $attrs }}{{ end }}
+{{- end -}}
+{{- with $half }}{{ $attrs = printf `%s data-half="%s"` $attrs (delimit . " ") }}{{ end -}}
+{{- $element := printf `<qd-hubspot-form class="hubspot-form" id="%s" data-look="%s" data-region="%s" data-portal-id="%s" data-form-id="%s" data-page-url="%s"%s>
+  <noscript><p class="hubspot-form__fallback">This form needs JavaScript.</p></noscript>
+</qd-hubspot-form>` .id $look .region .portalId .formId .page.Permalink $attrs -}}
+{{- if eq $look "site-form" }}
+{{- $title := "" }}{{ with .form }}{{ $title = .title }}{{ end }}
+<div class="site-form-tray web-tray">
+<div class="site-form web-plate"{{ with $title }} role="group" aria-labelledby="{{ $.id }}-title"{{ end }}>
+  {{- with $title }}<h3 class="heading-card" id="{{ $.id }}-title">{{ . }}</h3>{{ end }}
+  {{ $element | safeHTML }}
+</div>
+</div>
+{{- else }}
+{{ $element | safeHTML }}
+{{- end }}
+{{- /* */ -}}

@@ -64,8 +64,11 @@ There are multiple expressions available. Check the [API docs for specific detai
 - **datetime** - Parse a datetime string (see formats [here](/documentation/manage-data/payload/#datetime)), and use it as a POSIX timestamp in seconds.
 - **datetime key** - Specify that a payload key contains a datetime string to be parsed into POSIX seconds.
 
-It is possible to define a default for when the variable (either from payload or prefetch score) is not found. This is given in the form of a mapping from variable to value.
-If there is no variable and no defined default, a default value of `0.0` is used.
+It is possible to define a default for when a variable (either from payload or prefetch score) is not found. This is given in the form of a mapping from variable to value.
+If no default is defined, the two kinds of variable behave differently:
+
+- A prefetch score that is missing for a point, for example because the point is not in the results of that prefetch, falls back to `0.0`.
+- A payload field that is missing for a point returns an error, so define a default for every payload field that some points might not have.
 
 <aside role="status">
 
@@ -73,7 +76,7 @@ If there is no variable and no defined default, a default value of `0.0` is used
 
 - Formula queries can only be used as a rescoring step.
 - Formula results are always sorted in descending order (bigger is better). **For Euclidean scores, make sure to negate them** to sort closest to farthest.
-- If a score or variable is not available and there is no default value, it will return an error.
+- If a payload field is not available for a point and there is no default value, the query returns an error.
 - If a value is not a number (or the expected type), it will return an error.
 - To leverage payload indices, single-value arrays are considered the same as the inner value. For example, `[0.2]` is the same as `0.2`, but `[0.2, 0.7]` will be interpreted as `[0.2, 0.7]`
 - Multiplication and division are lazily evaluated, meaning that if a 0 is encountered, the rest of the operations don't execute (for example, `0.0 * condition` won't check the condition).

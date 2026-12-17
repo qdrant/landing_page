@@ -79,9 +79,9 @@ content:
           alt: No limits
         text: No token limits
       - icon:
-          src: /icons/outline/credit-card.png
-          alt: No payment
-        text: No payment method required
+          src: /icons/outline/rocket.png
+          alt: Qdrant engine
+        text: Full Qdrant engine
   - partial: documentation/sections/cards-section
     title: Support
     description: Get help from the Qdrant community or contact our support team.
@@ -152,14 +152,14 @@ Qdrant is an AI-native vector search engine for storing, indexing, and searching
 
 ## Tutorials & Examples
 
-- [Tutorials](/documentation/tutorials-lp-overview/index.md) — Hub for all tutorials covering basics, search engineering, retrieval quality, operations, migrations, and ecosystem integrations.
+- [Tutorials](/learn/examples/index.md) — Hub for all tutorials covering basics, search engineering, retrieval quality, operations, migrations, and ecosystem integrations.
 - [Examples](/documentation/examples/index.md) — End-to-end code samples for RAG pipelines, hybrid search, multitenancy, recommendations, and multimodal search.
 
 ## Learn
 
 - [Articles](/articles/index.md) — Long-form articles on vector search, RAG, quantization, hybrid retrieval, and Qdrant internals from the engineering team.
 - [Qdrant Academy](/course/index.md) — Free, self-paced courses on vector search, hybrid retrieval, multivectors, and production-grade AI search applications.
-- [Tutorials](/documentation/tutorials-lp-overview/index.md) — Hub for all tutorials covering basics, search engineering, retrieval quality, operations, migrations, and ecosystem integrations.
+- [Tutorials](/learn/examples/index.md) — Hub for all tutorials covering basics, search engineering, retrieval quality, operations, migrations, and ecosystem integrations.
 
 ## API Reference
 

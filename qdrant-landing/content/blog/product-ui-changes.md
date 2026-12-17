@@ -35,7 +35,7 @@ Now for the biggest improvements.
 
 ## Effortless Cluster Creation 
 
-When you log in for your first time, it’s incredibly easy to create your first cluster (completely free, no need to share any payment details). 
+When you log in for your first time, it’s incredibly easy to create your first cluster (completely free). 
 
 Simply name your first cluster, choose your region, and click “Create.” Your cluster will start spinning up immediately\!
 

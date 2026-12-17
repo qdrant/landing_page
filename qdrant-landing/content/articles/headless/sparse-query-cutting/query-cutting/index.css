@@ -1,0 +1,52 @@
+/* Query cutting island. Scoped under .qc-fig. Kept terms use the accent, dropped terms fade and their lists are skipped. */
+.qc-fig {
+  display: block;
+}
+.qc-fig .qc-head,
+.qc-fig .qc-term {
+  fill: var(--qi-fg);
+  font-size: 16px;
+  font-weight: 600;
+}
+.qc-fig .qc-term {
+  font-family: var(--qi-mono);
+  font-size: 15px;
+}
+.qc-fig .qc-sub,
+.qc-fig .qc-num {
+  fill: var(--qi-muted);
+  font-size: 14px;
+}
+.qc-fig .qc-wbar {
+  fill: var(--qi-cat-1);
+}
+.qc-fig .qc-cell {
+  fill: var(--qi-accent);
+  fill-opacity: 0.3;
+  stroke: var(--qi-accent);
+  stroke-width: 1;
+}
+.qc-fig .qc-link {
+  stroke: var(--qi-line);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.qc-fig .qc-row {
+  transition: opacity 0.3s;
+}
+.qc-fig .qc-row.is-dropped {
+  opacity: 0.3;
+}
+.qc-fig .qc-row.is-dropped .qc-cell {
+  fill: none;
+  stroke: var(--qi-muted);
+  stroke-dasharray: 3 3;
+}
+.qc-fig .qc-row.is-dropped .qc-wbar {
+  fill: var(--qi-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .qc-fig .qc-row {
+    transition: none;
+  }
+}

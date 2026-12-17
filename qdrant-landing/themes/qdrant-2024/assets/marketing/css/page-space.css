@@ -1,0 +1,61 @@
+/* The page's space (js/page-space.js; the kit's Page, web/lib/page.tsx, since 2026-12-14). The page has no background
+   of its own (sections only paint one when they set a theme or a surface, layout.css), so the stars behind it show
+   through. <body> isolates its stacking, so the stars stay under the content. */
+[data-web-page] {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The stars: fixed behind the page, the size of the screen (the kit's DustStars layer). */
+qd-stars {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+}
+
+/* A section's dust pattern, filling the section's pattern layer (the kit's CosmosLayer, .web-field: web.css sets its
+   opacity), or for the dust planet the box the kit gives it. */
+qd-dust {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+/* The dust planet at the section's right edge, a quarter of it past the edge, clear of a centered heading (the kit's
+   dust-planet-side: as tall as the section, 6:5, at most 60% of its width). */
+qd-dust[pattern="dust-planet-side"] {
+  inset: 0 0 0 auto;
+  aspect-ratio: 6 / 5;
+  max-inline-size: 60%;
+  translate: 25% 0;
+}
+
+/* The cursor frame (the kit's DustCursor): the tray's band and line only (web.css .web-tray .web-cursor-frame), its
+   middle cut out, over everything, taking no pointer events. */
+.page-cursor {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 60;
+  box-sizing: border-box;
+  pointer-events: none;
+  opacity: 0;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+/* The picked vector's label beside the frame: 10px mono, a little tracked, in the secondary text color. */
+.page-cursor-label {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 60;
+  font-family: var(--qd-font-family-mono);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  opacity: 0;
+}

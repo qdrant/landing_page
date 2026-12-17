@@ -1,10 +1,11 @@
 ---
-title: Microsoft GraphRAG
-short_description: "Plug Qdrant in as a custom vector store for Microsoft GraphRAG to combine knowledge-graph indexing with fast vector retrieval."
-description: "Use Qdrant as a custom vector store backend for Microsoft GraphRAG to combine graph-based indexing with high-performance vector search for grounded LLM responses."
+title: Microsoft GraphRAG with a Qdrant Vector Store
+nav_title: Microsoft GraphRAG
+short_description: "Use Qdrant as a custom vector store for Microsoft GraphRAG."
+description: "See how to implement and register a custom Qdrant vector store for Microsoft GraphRAG, load document embeddings, and run similarity search."
 ---
 
-# Microsoft GraphRAG
+# Microsoft GraphRAG with a Qdrant Vector Store {#microsoft-graphrag}
 
 [Microsoft GraphRAG](https://github.com/microsoft/graphrag) is a Python library for building knowledge graphs from unstructured text and using them for retrieval-augmented generation. It combines graph-based indexing with vector search to improve the quality and relevance of LLM responses.
 

@@ -1,5 +1,6 @@
 ---
 title: "Multimodal Food Search Demo"
+nav_title: "Food Search Demo"
 short_description: "See how the Food Discovery demo combines CLIP embeddings, grouped queries, and recommendation strategies in Qdrant."
 description: "Tutorial: explore the Food Discovery demo, which uses CLIP embeddings, grouped search, recommendations with best_score and average_vector strategies, and geo filters in Qdrant."
 social_preview_image: /articles_data/food-discovery-demo/preview/social_preview.jpg

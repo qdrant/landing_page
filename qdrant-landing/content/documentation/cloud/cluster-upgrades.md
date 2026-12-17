@@ -21,7 +21,7 @@ When a new Qdrant version is available, Qdrant Cloud shows an update notificatio
 Update the cluster first, then update the client SDKs.
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 ![Cluster Updates](/documentation/cloud/cluster-upgrades.png)
 

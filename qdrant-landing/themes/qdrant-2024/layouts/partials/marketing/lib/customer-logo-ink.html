@@ -1,0 +1,16 @@
+{{- /*
+  customer-logo-ink: how much of each customer logo's box is ink, from 0 to 1 (the kit's
+  web/content/customer-logo-ink.ts, generated there from the one-color files), read at build time, so a kit bump brings
+  new logos. components/customer-logo.html's `optical` sizing reads it. Call with partialCached.
+
+  Returns: map of logo id to its ink (float)
+*/ -}}
+{{- $src := os.ReadFile "node_modules/qdrant-brand-kit/web/content/customer-logo-ink.ts" -}}
+{{- $out := dict -}}
+{{- range findRESubmatch `"([^"]+)": ([\d.]+)` $src -1 }}
+  {{- $out = merge $out (dict (index . 1) (float (index . 2))) -}}
+{{- end -}}
+{{- /* KIT-PENDING: the ink of logos the kit has on an open pull request (config.toml, assets/kit-pending/), measured
+       there; the kit's own value wins once the pin brings it. Remove each with its file. Bloop: kit PR #127. */ -}}
+{{- $out = merge (dict "bloop" 0.408) $out -}}
+{{- return $out -}}

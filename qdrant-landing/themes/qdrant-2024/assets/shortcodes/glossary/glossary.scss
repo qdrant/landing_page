@@ -1,0 +1,307 @@
+@use '../../lib/tools' as *;
+
+.documentation-article .search-glossary {
+  --gl-line: #{$neutral-30};
+  --gl-control: #{$neutral-20};
+  --gl-control-border: #{$neutral-60};
+  --gl-heading: #{$neutral-98};
+  --gl-muted: #{$neutral-80};
+  --gl-active: #{$neutral-20};
+  --gl-focus: #{$neutral-90};
+  --gl-link: #ff516b;
+
+  --gl-figure-surface: #{$neutral-20};
+  --gl-figure-line: #{$neutral-40};
+  --gl-figure-text: #{$neutral-94};
+  --gl-figure-muted: #{$neutral-80};
+  --gl-figure-accent: #ad9fff;
+  --gl-figure-secondary: #57c8d4;
+  --gl-figure-query: #ff819d;
+
+  :focus-visible {
+    outline: 2px solid var(--gl-focus);
+    outline-offset: 3px;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 45rem) minmax(10rem, 12rem);
+    gap: clamp(1.5rem, 4vw, 3.25rem);
+    align-items: start;
+    margin-top: 1.5rem;
+  }
+
+  &__controls {
+    margin-bottom: 1.25rem;
+  }
+
+  &__lookup {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    border: 1px solid var(--gl-control-border);
+    border-radius: 0.5rem;
+    padding-inline: 0.85rem;
+    background: var(--gl-control);
+    color: var(--gl-heading);
+
+    &:focus-within {
+      outline: 2px solid var(--gl-focus);
+      outline-offset: -1px;
+    }
+
+    svg {
+      width: 1.125rem;
+      flex: none;
+      stroke: var(--gl-muted);
+      stroke-width: 1.75;
+      fill: none;
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      min-height: 2.75rem;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      color-scheme: dark;
+
+      &:focus {
+        outline: none;
+      }
+    }
+
+    input::placeholder {
+      color: var(--gl-muted);
+      opacity: 1;
+    }
+  }
+
+  &__jump {
+    display: none;
+  }
+
+  &__status {
+    color: var(--gl-muted);
+    font-size: 0.875rem;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__topics {
+    position: sticky;
+    top: 6.5rem;
+    border-inline-start: 1px solid var(--gl-line);
+    padding-inline-start: 1.25rem;
+    font-size: 0.875rem;
+
+    p {
+      color: var(--gl-heading);
+      font-weight: 600;
+      margin: 0 0 0.65rem;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    li:not(:last-of-type) {
+      margin-bottom: 0.65rem;
+    }
+
+    a {
+      color: var(--gl-muted);
+      text-decoration: none;
+      text-underline-offset: 0.18em;
+
+      &:hover {
+        color: var(--gl-heading);
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__topic {
+    border-top: 1px solid var(--gl-line);
+
+    &:last-child {
+      border-bottom: 1px solid var(--gl-line);
+    }
+
+    > summary {
+      border-radius: 0.25rem;
+      display: block;
+      list-style: none;
+      padding: 0.85rem 0.25rem;
+      margin: 0;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:hover {
+        background: var(--gl-active);
+      }
+
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0;
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+    }
+  }
+
+  &__count {
+    margin-inline-start: auto;
+    white-space: nowrap;
+    color: var(--gl-muted);
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  &__chevron {
+    width: 1rem;
+    flex: none;
+    stroke: var(--gl-muted);
+    fill: none;
+    stroke-width: 1.75;
+  }
+
+  &__topic[open] > summary .search-glossary__chevron {
+    transform: rotate(180deg);
+  }
+
+  &__entries {
+    padding-inline-start: 1rem;
+    margin: 0 0 1.25rem 0.25rem;
+    border-inline-start: 1px solid var(--gl-line);
+  }
+
+  &__term {
+    padding-block: 0.85rem;
+
+    &:target dt a {
+      text-decoration: underline;
+    }
+
+    dt {
+      font-size: 1.0625rem;
+      line-height: 1.45;
+    }
+
+    dt a {
+      color: var(--gl-heading);
+      text-decoration: none;
+      text-underline-offset: 0.18em;
+    }
+
+    dd {
+      max-width: 67ch;
+      margin: 0.25rem 0 0;
+      overflow-wrap: anywhere;
+      line-height: 1.6;
+    }
+
+    dd a {
+      color: var(--gl-link);
+    }
+
+    dd p {
+      margin: 0;
+    }
+  }
+
+  &__anchor {
+    color: var(--gl-muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+    margin-inline-start: 0.45rem;
+  }
+
+  &__docs {
+    display: inline-block;
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  &__figure {
+    max-width: 29rem;
+    margin: 0.85rem 0 0.5rem;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    figcaption {
+      margin: 0.45rem 0 0;
+      text-align: start;
+      color: var(--gl-muted);
+      line-height: 1.5;
+    }
+  }
+}
+
+[data-theme='light'] .documentation-article .search-glossary {
+  --gl-line: #{$neutral-80};
+  --gl-control: #{$neutral-98};
+  --gl-control-border: #{$neutral-60};
+  --gl-heading: #{$neutral-20};
+  --gl-muted: #{$neutral-40};
+  --gl-active: #{$neutral-90};
+  --gl-focus: #{$neutral-40};
+  --gl-link: #be003a;
+
+  --gl-figure-surface: #{$neutral-98};
+  --gl-figure-line: #{$neutral-90};
+  --gl-figure-text: #{$neutral-20};
+  --gl-figure-muted: #{$neutral-50};
+  --gl-figure-accent: #6047cb;
+  --gl-figure-secondary: #007985;
+  --gl-figure-query: #{$primary-50};
+
+  .search-glossary__lookup input {
+    color-scheme: light;
+  }
+}
+
+@media (max-width: 62rem) {
+  .documentation-article .search-glossary__layout {
+    display: block;
+  }
+
+  .documentation-article .search-glossary__jump {
+    display: block;
+    margin-top: 0.55rem;
+
+    select {
+      width: 100%;
+      min-height: 2.5rem;
+      padding-inline: 0.75rem;
+      border: 1px solid var(--gl-control-border);
+      border-radius: 0.5rem;
+      background: var(--gl-control);
+      color: var(--gl-heading);
+      font: inherit;
+    }
+  }
+
+  .documentation-article .search-glossary__topics {
+    display: none;
+  }
+}

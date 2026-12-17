@@ -1,5 +1,6 @@
 ---
 title: Deterministic Collection Slicing
+nav_title: "Collection Slicing"
 short_description: "Split a Qdrant collection into disjoint, deterministic subsets with the slice filter for parallel scroll and reproducible sampling."
 description: "Use Qdrant's slice filter to divide a collection into fixed, deterministic subsets for parallel scroll across workers, reproducible sampling, and stratified sampling with a payload filter."
 weight: 15

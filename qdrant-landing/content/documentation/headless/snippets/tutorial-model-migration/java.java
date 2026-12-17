@@ -50,7 +50,7 @@ public class Snippet {
         String OLD_COLLECTION = "old_collection";
 
         String OLD_MODEL = "sentence-transformers/all-minilm-l6-v2";
-        String NEW_MODEL = "qdrant/clip-vit-b-32-text";
+        String NEW_MODEL = "mixedbread-ai/mxbai-embed-large-v1";
 
         String COLLECTION = "my_collection";
         String OLD_VECTOR = "old-model";
@@ -60,7 +60,7 @@ public class Snippet {
         // @block-start create-new-collection
         client.createCollectionAsync(NEW_COLLECTION,
                 VectorParams.newBuilder()
-                    .setSize(512) // Size of the new embedding vectors
+                    .setSize(1024) // Size of the new embedding vectors
                     .setDistance(Distance.Cosine) // Similarity function for the new model
                     .build()).get();
         // @block-end create-new-collection
@@ -211,7 +211,7 @@ public class Snippet {
                     .setVectorName(NEW_VECTOR)
                     .setDenseConfig(
                         DenseVectorCreationConfig.newBuilder()
-                            .setSize(512) // Size of the new embedding vectors
+                            .setSize(1024) // Size of the new embedding vectors
                             .setDistance(Distance.Cosine) // Similarity function for the new model
                             .build())
                     .build())

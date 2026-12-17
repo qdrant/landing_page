@@ -12,7 +12,7 @@ Qdrant Cloud uses three kinds of credentials. Each one protects a different surf
 | Credential | Protects | Created in | Sent as |
 |---|---|---|---|
 | Database API key | A cluster's REST and gRPC APIs, plus its `/metrics` and `/sys_metrics` endpoints | **API Keys** on the Cluster Detail page | The `api-key` header, or `Authorization: Bearer <key>` |
-| Cloud Management Key | The [Cloud API](/documentation/cloud-automation/cloud-api/), the [`qcloud` CLI](/documentation/cloud-automation/cloud-cli/), and [Terraform](/documentation/cloud-automation/terraform/) | **Access Management** > **Cloud Management Keys** | `Authorization: apikey <key>` |
+| Cloud Management Key | The [Cloud API](/documentation/cloud-automation/cloud-api/), the [`qcloud` CLI](/documentation/cloud-automation/cloud-cli/), [Terraform](/documentation/cloud-automation/terraform/), and the [Qdrant Cloud MCP server](/documentation/qdrant-mcp/cloud/) | **Access Management** > **Cloud Management Keys** | `Authorization: apikey <key>` |
 | Console sign-in | The Cloud Console | Email, Google, GitHub, or [SSO](/documentation/cloud-account-setup/#enterprise-single-sign-on-sso) | A session. What a user can do is set by [Cloud RBAC](/documentation/cloud-account-setup/rbac/) |
 
 These credentials are independent: a key from one does not grant access to the others. SSO covers Console sign-in only.
@@ -26,7 +26,7 @@ This page covers Database API keys. Creating one needs the `write:api_keys` perm
 </aside>
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 ![API Key](/documentation/cloud/create-api-key.png)
 
@@ -104,7 +104,7 @@ Use one key per application or environment, so that revoking one key interrupts 
 To find and revoke a key:
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 Revoke the key in the **API Keys** section of the Cluster Detail Page.
 
@@ -141,7 +141,7 @@ Revoke the key in the **API Keys** section of the Cluster Detail Page.
 Before or when you [remove a user from an account](/documentation/cloud-account-setup/user-management/#removing-a-user-from-an-account):
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 1. Revoke every Database API key that the user created, in the **API Keys** section of each cluster.
 2. Revoke every Cloud Management Key that the user created, in **Access Management** > **Cloud Management Keys**.

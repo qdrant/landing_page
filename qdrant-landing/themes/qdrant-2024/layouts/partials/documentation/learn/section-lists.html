@@ -1,0 +1,16 @@
+{{- /* Whether a sidebar dropdown for `section` (sidebar-section.html) shows a
+       link to `page`: one of its visible pages, a page of a sub-section, or
+       the target of a `type: reference` child. Pages Hugo keeps out of lists
+       (`build.list: never`) and pages with `hideInSidebar` are not shown. */ -}}
+{{- $page := .page -}}
+{{- $found := false -}}
+{{- range .section.RegularPagesRecursive -}}
+  {{- if eq .Params.type "reference" -}}
+    {{- with site.GetPage .Params.reference -}}
+      {{- if eq .RelPermalink $page.RelPermalink -}}{{- $found = true -}}{{- end -}}
+    {{- end -}}
+  {{- else if and (not .Params.hideInSidebar) (eq .RelPermalink $page.RelPermalink) -}}
+    {{- $found = true -}}
+  {{- end -}}
+{{- end -}}
+{{- return $found -}}

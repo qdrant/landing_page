@@ -35,4 +35,7 @@
   {{- range $metadata -}}{{ $height = int (replaceRE `[^0-9]` "" .) }}{{ end -}}
 {{- end -}}
 {{- $width := int ($spec.width | default $cfg.width) -}}
-{{- partial "viz-figure.html" (dict "svg" $res.Content "viewBox" (printf "0 0 %d %d" $width $height) "caption" $c.caption "id" (replace $c.id "/" "-") "class" (cond (lt $width 720) "viz-figure--chart viz-figure--narrow" "viz-figure--chart") "views" $c.views "captions" $c.captions) -}}
+{{- $classes := slice "viz-figure--chart" -}}
+{{- if le $width 720 }}{{ $classes = $classes | append "viz-figure--narrow" }}{{ end -}}
+{{- if $spec.mobileFit }}{{ $classes = $classes | append "viz-figure--mobile-fit" }}{{ end -}}
+{{- partial "viz-figure.html" (dict "svg" $res.Content "viewBox" (printf "0 0 %d %d" $width $height) "caption" $c.caption "id" (replace $c.id "/" "-") "class" (delimit $classes " ") "views" $c.views "captions" $c.captions) -}}

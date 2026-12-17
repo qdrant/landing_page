@@ -1,0 +1,121 @@
+/* Benchmark charts (partials/marketing/visuals/benchmark-frontier.html, benchmark-dataset-bars.html). Values from
+   the kit's web/visuals/benchmarks-hub.tsx: plain SVG sized like a diagram (552px, narrower on phones), 24px inside
+   its plate, the legend under it. Qdrant in indigo, the other engines neutral (the kit's proposal, PMM 2026-12-15:
+   indigo where the guidelines say amaranth, for the design lead to decide). */
+.benchmark-figure {
+  display: flex;
+  inline-size: 552px;
+  max-inline-size: 100%;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  margin: 0;
+  padding: var(--qd-spacing-24);
+}
+.benchmark-figure__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+/* Each chart has a second, narrow drawing for phones, its panels in one column (the kit's ChartBox `phone`,
+   responsiveness check, 2026-12-15): it shows under 640px, the wide one from 640px. */
+.benchmark-figure__svg[data-layout="phone"] {
+  @media (width >= 640px) {
+    display: none;
+  }
+}
+.benchmark-figure__svg[data-layout="wide"] {
+  @media (width < 640px) {
+    display: none;
+  }
+}
+.benchmark-figure__title {
+  fill: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: 11px;
+}
+.benchmark-figure__tick,
+.benchmark-figure__value {
+  fill: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: 9px;
+}
+.benchmark-figure__value {
+  fill: var(--foreground);
+  font-size: 10px;
+}
+/* The frontier chart's PRECISION under its 2x2 panels; on phones, each panel's own, with its ticks and title larger
+   (the kit's FrontierPanel fs 10, titleFs 12). */
+.benchmark-figure__x-name {
+  fill: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: 10px;
+}
+[data-layout="phone"] .benchmark-figure__tick {
+  font-size: 10px;
+}
+[data-layout="phone"] .benchmark-figure__title {
+  font-size: 12px;
+}
+.benchmark-figure__label {
+  fill: var(--muted-foreground);
+  font-size: 10px;
+
+  &[data-qdrant="true"] {
+    fill: var(--foreground);
+  }
+}
+.benchmark-figure__axis {
+  stroke: var(--web-line-strong);
+}
+.benchmark-figure__grid {
+  stroke: var(--web-line);
+}
+.benchmark-figure__line {
+  stroke: var(--muted-foreground);
+  stroke-width: 1.5;
+
+  &[data-qdrant="true"] {
+    stroke: var(--qd-color-indigo-500);
+    stroke-width: 2.5;
+  }
+}
+.benchmark-figure__dot {
+  fill: var(--qd-color-indigo-500);
+}
+.benchmark-figure__bar {
+  fill: var(--muted-foreground);
+  opacity: 0.55;
+
+  &[data-qdrant="true"] {
+    fill: var(--qd-color-indigo-500);
+    opacity: 1;
+  }
+}
+.benchmark-figure__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-4) var(--qd-spacing-24);
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem; /* the kit's text-xs sets it */
+}
+.benchmark-figure__key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+.benchmark-figure__swatch {
+  display: inline-block;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  background: var(--muted-foreground);
+
+  &[data-qdrant="true"] {
+    background: var(--qd-color-indigo-500);
+  }
+}

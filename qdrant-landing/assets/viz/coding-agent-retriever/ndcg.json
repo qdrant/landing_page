@@ -1,0 +1,39 @@
+{
+  "title": "Current Embedding Models Beat Astra's Code",
+  "kind": "columns-2panel",
+  "horizontal": true,
+  "width": 640,
+  "height": 380,
+  "yMax": 1.0,
+  "labelTop": "system",
+  "labelBottom": "type",
+  "colors": [1, 1, 1, 0, "muted"],
+  "views": [
+    {
+      "label": "New citation data",
+      "panels": [
+        {
+          "title": "Current Embedding Models Beat Astra's Code",
+          "subtitle": "New citation data. Higher is better.",
+          "y": "new_citation_ndcg10",
+          "axis": "nDCG@10"
+        }
+      ]
+    },
+    {
+      "label": "SciFact",
+      "panels": [
+        {
+          "title": "Current Embedding Models Beat Astra's Code",
+          "subtitle": "SciFact. Higher is better.",
+          "y": "scifact_ndcg10",
+          "axis": "nDCG@10"
+        }
+      ]
+    }
+  ],
+  "tooltip": {
+    "new_citation_ndcg10": "New citation data",
+    "scifact_ndcg10": "SciFact"
+  }
+}

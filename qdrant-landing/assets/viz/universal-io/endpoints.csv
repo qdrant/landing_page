@@ -1,0 +1,7 @@
+backend,setting,mb,ms,p99
+mmap,1 in flight,51.28,0.0768,0.0914
+io_uring,1 in flight,50.85,0.0774,0.0927
+io_uring,16 in flight,594.57,0.1124,0.1592
+S3,1 in flight,0.18,23.0364,35.5924
+S3,16 in flight,2.8,22.9766,36.5198
+S3,256 in flight,45.29,22.9759,34.0582

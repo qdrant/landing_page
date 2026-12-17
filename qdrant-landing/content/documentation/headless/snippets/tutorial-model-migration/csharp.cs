@@ -19,7 +19,7 @@ public class Snippet
 		string OLD_COLLECTION = "old_collection";
 
 		string OLD_MODEL = "sentence-transformers/all-minilm-l6-v2";
-		string NEW_MODEL = "qdrant/clip-vit-b-32-text";
+		string NEW_MODEL = "mixedbread-ai/mxbai-embed-large-v1";
 
 		string COLLECTION = "my_collection";
 		string OLD_VECTOR = "old-model";
@@ -29,7 +29,7 @@ public class Snippet
 		// @block-start create-new-collection
 		await client.CreateCollectionAsync(
 			collectionName: NEW_COLLECTION,
-			vectorsConfig: new VectorParams { Size = 512, Distance = Distance.Cosine }
+			vectorsConfig: new VectorParams { Size = 1024, Distance = Distance.Cosine }
 		);
 		// @block-end create-new-collection
 
@@ -177,7 +177,7 @@ public class Snippet
 		{
 			CollectionName = COLLECTION,
 			VectorName = NEW_VECTOR,
-			DenseConfig = new() { Size = 512, Distance = Distance.Cosine }
+			DenseConfig = new() { Size = 1024, Distance = Distance.Cosine }
 		});
 		// @block-end add-named-vector
 

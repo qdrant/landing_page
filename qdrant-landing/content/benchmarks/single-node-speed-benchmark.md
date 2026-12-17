@@ -1,4 +1,8 @@
 ---
+# Not published: its URL redirects to the ANN benchmarks report (/benchmarks/ann-benchmarks/, an alias there), which
+# summarizes it (the brand kit, Head of Growth, 2026-12-15: one ANN page the old single node, 2022 and filtered search
+# pages redirect to). Kept for its text and charts; remove `build` and the alias to publish it again.
+build: { render: never, list: never }
 draft: false
 id: 1
 title: Single node benchmarks
@@ -48,7 +52,7 @@ Our [benchmark tool](https://github.com/qdrant/vector-db-benchmark) is inspired 
 | Datasets                                                                                          | # Vectors | Dimensions | Distance          |
 |---------------------------------------------------------------------------------------------------|-----------|------------|-------------------|
 | [dbpedia-openai-1M-angular](https://huggingface.co/datasets/KShivendu/dbpedia-entities-openai-1M) |  1M  | 1536       | cosine            |
-| [deep-image-96-angular](http://sites.skoltech.ru/compvision/noimi/)                               |  10M | 96         | cosine            |
+| [deep-image-96-angular](https://openaccess.thecvf.com/content_cvpr_2016/html/Babenko_Efficient_Indexing_of_CVPR_2016_paper.html) |  10M | 96         | cosine            |
 | [gist-960-euclidean](http://corpus-texmex.irisa.fr/)                                              |  1M  | 960        | euclidean         |
 | [glove-100-angular](https://github.com/stanfordnlp/GloVe)                                         | 1.2M | 100        | cosine            |
 

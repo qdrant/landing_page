@@ -1,0 +1,96 @@
+{{- /*
+  section-header: the heading block that opens most sections (the kit's web/lib/section-header.tsx): an optional
+  kicker led by the brandmark's cube (lib/cube.html), the title, a line or two of text, and actions. A left-aligned block under an h2
+  wraps at its text's reading measure; a centered one grows wider (components/section-header.css, 2026-12-01). One
+  without a description wraps its title at the title's own measure, and split becomes action (design lead,
+  2026-12-05). Its buttons never hold two primaries (lib/action-group.html).
+
+  Params:
+    title        string  required
+    kicker       string  optional
+    description  string  optional; may mark `code`, **bold**, and [links](href) (lib/inline.html), and hold more
+                         than one paragraph, a blank line between them
+    action       map     optional { label, href }: a secondary button
+    actions      slice   optional, instead of action: maps of { label, href, variant?, size?, attrs? } for buttons
+    actionsHTML  string  optional: rendered HTML for the actions' place (a search field), or after the buttons (the
+                         feature tabs' stepper)
+    layout       string  optional: "stacked" (default), "split", or "action"; or "split-top" and "action-top", the
+                         text or the actions level with the title's top instead of its last line (the kit's
+                         proposals, PMM, 2026-12-10)
+    align        string  optional: "left" (default) or "center" (stacked only)
+    level        string  optional: "h2" (default) or "h1" (the page's heading, in the page heading size)
+    id           string  optional, the title's id, for a section's aria-labelledby
+    superHeading bool    optional: a heading over content made of headed blocks (the feature rows), 128px above it,
+                         the sections' gap, instead of 48px, so the headings under it read as its children (web.css
+                         .web-super-heading; the kit, design lead, 2026-12-14)
+    size         string  optional: "lead" (default, the 18px lead) or "body" (16px; the page header's split layout)
+
+  Example:
+    {{ partial "marketing/components/section-header.html" (dict "title" "FAQs" "level" "h2" "id" "faq-title") }}
+*/ -}}
+{{- if not .title }}{{ errorf "marketing/section-header: title is required" }}{{ end -}}
+{{- $layout := .layout | default "stacked" -}}
+{{- if not (in (slice "stacked" "split" "action" "split-top" "action-top") $layout) }}{{ errorf "marketing/section-header: layout %q is not stacked, split, action, split-top, or action-top" $layout }}{{ end -}}
+{{- $top := hasSuffix $layout "-top" -}}
+{{- $layout = strings.TrimSuffix "-top" $layout -}}
+{{- $align := .align | default "left" -}}
+{{- $level := .level | default "h2" -}}
+{{- $titleClass := cond (eq $level "h1") "heading-page" "heading-section" -}}
+{{- $leadClass := cond (eq .size "body") "text-body" "text-lead" -}}
+{{- /* A heading with no text beside or under it (only a kicker or an action) takes more width (the kit, design lead,
+       2026-12-05): its title wraps at its own measure, about 45 characters (--web-measure-title), and a split one
+       becomes the action layout, the title on the left and the actions pinned right. */ -}}
+{{- $wide := and (not .description) (ne $level "h1") (ne $align "center") -}}
+{{- if and $wide (eq $layout "split") }}{{ $layout = "action" }}{{ end -}}
+
+{{- $buttons := slice -}}
+{{- with .action }}{{ $buttons = $buttons | append (dict "label" .label "href" .href "variant" "secondary") }}{{ end -}}
+{{- range .actions }}{{ $buttons = $buttons | append . }}{{ end -}}
+{{- /* Never two primaries side by side: a brand action leads (lib/action-group.html). */ -}}
+{{- $buttons = partial "marketing/lib/action-group.html" $buttons -}}
+
+{{- $kicker := "" -}}
+{{- with .kicker }}
+  {{- $kicker = printf `<p class="kicker section-header__kicker"><span class="section-header__kicker-mark">%s</span>%s</p>` (partial "marketing/lib/cube.html" .) (htmlEscape .) -}}
+{{- end -}}
+{{- /* A hyphenated word never breaks at its hyphen (the kit, design lead, 2026-12-05): "High-" alone at a line's end
+       reads as a broken word, so "High-Performance" wraps as one word. */ -}}
+{{- $titleText := replaceRE `(\S+-\S+)` `<span class="section-header__whole">$1</span>` (htmlEscape .title) -}}
+{{- $title := printf `<%s class="%s section-header__title"%s>%s</%s>` $level $titleClass (cond (isset . "id") (printf ` id="%s"` .id) "") $titleText $level -}}
+{{- $description := "" -}}
+{{- /* A description may hold more than one paragraph, a blank line between them, each its own paragraph 16px apart
+       (the kit's SectionHeader, the review, 2026-12-09). */ -}}
+{{- with .description }}
+  {{- $paras := split (replaceRE `\n{2,}` "\n\n" (strings.TrimSpace .)) "\n\n" }}
+  {{- if gt (len $paras) 1 }}
+    {{- $html := "" }}
+    {{- range $paras }}{{ $html = printf `%s<p class="%s section-header__description">%s</p>` $html $leadClass (partial "marketing/lib/inline.html" .) }}{{ end }}
+    {{- $description = printf `<div class="section-header__paragraphs">%s</div>` $html }}
+  {{- else }}
+    {{- /* A "\n" inside the paragraph starts a new line (the kit, 2026-12-11). */}}
+    {{- $description = printf `<p class="%s section-header__description"%s>%s</p>` $leadClass (cond (strings.Contains (strings.TrimSpace .) "\n") " data-lines" "") (partial "marketing/lib/inline.html" .) }}
+  {{- end }}
+{{- end -}}
+{{- $actions := "" -}}
+{{- if $buttons }}
+  {{- $html := "" }}
+  {{- range $buttons }}
+    {{- $html = printf "%s%s" $html (partial "marketing/components/button.html" (dict "label" .label "href" .href "variant" (.variant | default "primary") "size" (.size | default "default") "attrs" .attrs "decided" true)) }}
+  {{- end }}
+  {{- $actions = printf `<div class="section-header__actions">%s%s</div>` $html (.actionsHTML | default "") -}}
+{{- else if .actionsHTML }}
+  {{- $actions = printf `<div class="section-header__actions">%s</div>` .actionsHTML -}}
+{{- end -}}
+
+<div class="section-header{{ if .superHeading }} web-super-heading{{ end }}" data-layout="{{ $layout }}" data-align="{{ $align }}" data-level="{{ $level }}"{{ if $wide }} data-wide{{ end }}{{ if $top }} data-top{{ end }}>
+  {{- if eq $layout "split" }}
+  <div class="section-header__lead">{{ $kicker | safeHTML }}{{ $title | safeHTML }}</div>
+  <div class="section-header__aside">{{ $description | safeHTML }}{{ $actions | safeHTML }}</div>
+  {{- else if eq $layout "action" }}
+  <div class="section-header__lead">{{ $kicker | safeHTML }}{{ $title | safeHTML }}{{ $description | safeHTML }}</div>
+  {{ $actions | safeHTML }}
+  {{- else }}
+  {{ $kicker | safeHTML }}{{ $title | safeHTML }}{{ $description | safeHTML }}{{ $actions | safeHTML }}
+  {{- end }}
+</div>
+{{- /* */ -}}

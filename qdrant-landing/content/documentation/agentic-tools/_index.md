@@ -18,7 +18,7 @@ Qdrant provides tools and resources that help AI agents work with Qdrant more ef
 
 {{< prompt "start-building" >}}
 
-By default, it recommends a free [Qdrant Cloud](https://cloud.qdrant.io/) cluster, where nothing needs to run on your machine and you don't need a credit card. This is our simplest setup and gives your agent more control with the Qdrant CLI. Additionally, **Cloud Inference creates embeddings for free** with the [free Qdrant-hosted models](/documentation/cloud/inference/#qdrant-hosted-models), so you don't need an embedding library or an embedding provider key.
+By default, it recommends a free [Qdrant Cloud](https://cloud.qdrant.io/) cluster, where nothing needs to run on your machine. This is our simplest setup and gives your agent more control with the Qdrant CLI. Additionally, **Cloud Inference creates embeddings for free** with the [free Qdrant-hosted models](/documentation/cloud/inference/#qdrant-hosted-models), so you don't need an embedding library or an embedding provider key.
 
 The agent asks before it creates anything, and you never paste a key into the chat.
 

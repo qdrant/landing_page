@@ -13,7 +13,7 @@ const NEW_COLLECTION = "new_collection";
 const OLD_COLLECTION = "old_collection";
 
 const OLD_MODEL = "sentence-transformers/all-minilm-l6-v2";
-const NEW_MODEL = "qdrant/clip-vit-b-32-text";
+const NEW_MODEL = "mixedbread-ai/mxbai-embed-large-v1";
 
 const COLLECTION = "my_collection";
 const OLD_VECTOR = "old-model";
@@ -23,7 +23,7 @@ const NEW_VECTOR = "new-model";
 // @block-start create-new-collection
 await client.createCollection(NEW_COLLECTION, {
     vectors: {
-        size: 512, // Size of the new embedding vectors
+        size: 1024, // Size of the new embedding vectors
         distance: "Cosine", // Similarity function for the new model
     },
 });
@@ -146,7 +146,7 @@ const resultsNew = await client.query(NEW_COLLECTION, {
 // @block-start add-named-vector
 await client.createVectorName(COLLECTION, NEW_VECTOR, {
     dense: {
-        size: 512, // Size of the new embedding vectors
+        size: 1024, // Size of the new embedding vectors
         distance: "Cosine", // Similarity function for the new model
     },
 });

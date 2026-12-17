@@ -1,7 +1,13 @@
+/**
+ * Segment tracking for Customer Journey Pages: every click, scroll depth, and section views. The same
+ * part-neutral helpers the old marketing pages use (assets/lib/analytics/segment-helpers.js).
+ * A page opts in with `journeyTracking: true` in its front matter (layouts/marketing/baseof.html).
+ *
+ * Section views and clicks are named after the section's first class, so marketing sections put their own
+ * name first (class="feature-grid section web-seam").
+ */
 import { trackAllClicksIn, trackScrollDepth, trackSectionViews } from '../../lib/analytics/segment-helpers';
 
-// ponytail: /cloud + the Customer Journey Pages only, so Segment volume elsewhere is untouched.
-// Move to index.js to take it sitewide.
 trackAllClicksIn(document);
 trackScrollDepth();
 trackSectionViews();

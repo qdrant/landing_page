@@ -11,7 +11,7 @@ Qdrant Cloud offers two types of clusters: **Free** and **Standard**. [Premium](
 
 ## Free Clusters
 
-Free tier clusters are for prototyping and testing. You don't need a credit card to join.
+Free tier clusters are for prototyping and testing.
 
 | Resource   | Value |
 |------------|-------|
@@ -50,10 +50,10 @@ You have a broad choice of regions on AWS, Azure, and Google Cloud. For payment 
 
 ## Create a Cluster
 
-> **Prerequisite:** Provide billing information before creating a standard cluster.
+> **Prerequisite:** Provide billing information before creating a cluster.
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 ![Create Cluster Page](/documentation/cloud/create-cluster.png)
 
@@ -168,7 +168,7 @@ These numbers are estimates. For the full formulas for sparse vectors, payloads,
 A production-ready cluster has at least 3 nodes, collections with a replication factor of at least 2, enough shards to grow, a backup schedule, and alerts that reach you.
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 To get the **High Availability** setup, check the **High Availability** checkbox when you create the cluster.
 
@@ -187,7 +187,7 @@ The [Cloud Production Checklist](/documentation/cloud/production-checklist/) lis
 ## Deleting a Cluster
 
 {{< tabs >}}
-{{< tab label="Cloud UI" >}}
+{{< tab label="Cloud Console" >}}
 
 You can delete a Qdrant database cluster from the cluster's detail page.
 

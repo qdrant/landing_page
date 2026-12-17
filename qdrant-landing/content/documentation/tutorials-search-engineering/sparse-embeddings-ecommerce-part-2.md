@@ -1,5 +1,7 @@
 ---
 title: "Fine-Tuning Sparse Embeddings for E-Commerce Search | Part 2: Training SPLADE on Modal"
+nav_title: "Part 2: Training SPLADE"
+nav_parent: sparse-embeddings-ecommerce-part-1
 short_description: "Part 2 (hands-on) of a 5-part tutorial: train a SPLADE model on Amazon's ESCI dataset with Sentence Transformers on Modal."
 description: "Part 2 of a 5-part tutorial on fine-tuning SPLADE for e-commerce search: train on Amazon ESCI with Sentence Transformers on Modal GPUs."
 social_preview_image: /documentation/tutorials/sparse-embeddings-ecommerce-part-2/preview/social_preview.jpg

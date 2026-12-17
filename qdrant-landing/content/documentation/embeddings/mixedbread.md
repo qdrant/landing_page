@@ -80,7 +80,7 @@ Each item in `data` has an `embedding` list of 1024 floats and the `index` of it
 
 ## Qdrant Cloud Inference
 
-On Qdrant Cloud, Qdrant hosts `mixedbread-ai/mxbai-embed-large-v1` as a paid model. Instead of a vector, send a `Document` with the model name `mixedbread-ai/mxbai-embed-large-v1` in place of the snippet's `<the-model-to-use>` placeholder. The collection's vector size must be 1024.
+On Qdrant Cloud, Qdrant hosts `mixedbread-ai/mxbai-embed-large-v1` at no token cost. Instead of a vector, send a `Document` with the model name `mixedbread-ai/mxbai-embed-large-v1` in place of the snippet's `<the-model-to-use>` placeholder. The collection's vector size must be 1024.
 
 {{< code-snippet path="/documentation/headless/snippets/cloud-inference/simple/" >}}
 

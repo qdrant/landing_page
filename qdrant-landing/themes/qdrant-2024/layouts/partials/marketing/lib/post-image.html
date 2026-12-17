@@ -1,0 +1,25 @@
+{{- /*
+  post-image: the URL of a blog post's preview image, chosen as the blog has always chosen it (layouts/partials/
+  preview-image.html): the file the front matter names for this use, else a file with the default name in the post's
+  static folder (static/<dir>/<slug>/preview/<file>), else the post's preview_image. The blog keeps its old preview
+  images for now; the kit's Lightspeed thumbnails are not used.
+
+  Params:
+    post  Page    required
+    use   string  required: "title" (the large featured card: title_preview_image, title.jpg) or "small" (a grid
+                  card: small_preview_image, preview.jpg)
+
+  Returns: string, the URL, or "" when the post has no image
+*/ -}}
+{{- $named := cond (eq .use "title") .post.Params.title_preview_image .post.Params.small_preview_image -}}
+{{- $default := cond (eq .use "title") "title.jpg" "preview.jpg" -}}
+{{- $url := .post.Params.preview_image | default "" -}}
+{{- with .post.File }}
+  {{- $dir := or $.post.Params.slug .ContentBaseName -}}
+  {{- $file := path.Join "static" .Dir $dir "preview" $default -}}
+  {{- if fileExists $file }}{{ $url = printf "/%s" (strings.TrimPrefix "static/" $file) }}{{ end -}}
+{{- end -}}
+{{- with $named }}{{ $url = . }}{{ end -}}
+{{- /* A post with a preview_dir has its title image there (marketing/qdrant-post.html). */ -}}
+{{- if and (eq .use "title") .post.Params.preview_dir }}{{ $url = printf "%s/title.jpg" .post.Params.preview_dir }}{{ end -}}
+{{- return $url -}}

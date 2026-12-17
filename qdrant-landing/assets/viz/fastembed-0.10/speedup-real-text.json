@@ -1,0 +1,20 @@
+{
+  "title": "Text batches on real data",
+  "subtitle": "Times faster than 0.9.1 on the same machine, geometric mean over 28 to 59 models per machine and input",
+  "kind": "grouped-columns",
+  "group": "Input",
+  "series": "Machine",
+  "y": "Times faster than 0.9.1",
+  "yLabel": "times faster than 0.9.1",
+  "yMax": 6,
+  "colors": [
+    2,
+    3,
+    0,
+    1
+  ],
+  "width": 980,
+  "height": 420,
+  "textScale": 1.2,
+  "legendLayout": "auto"
+}

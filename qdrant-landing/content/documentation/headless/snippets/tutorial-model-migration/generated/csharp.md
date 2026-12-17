@@ -6,7 +6,7 @@ using static Qdrant.Client.Grpc.Conditions;
 
 		await client.CreateCollectionAsync(
 			collectionName: NEW_COLLECTION,
-			vectorsConfig: new VectorParams { Size = 512, Distance = Distance.Cosine }
+			vectorsConfig: new VectorParams { Size = 1024, Distance = Distance.Cosine }
 		);
 
 		await client.UpsertAsync(
@@ -140,7 +140,7 @@ using static Qdrant.Client.Grpc.Conditions;
 		{
 			CollectionName = COLLECTION,
 			VectorName = NEW_VECTOR,
-			DenseConfig = new() { Size = 512, Distance = Distance.Cosine }
+			DenseConfig = new() { Size = 1024, Distance = Distance.Cosine }
 		});
 
 		await client.UpsertAsync(
