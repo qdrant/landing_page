@@ -31,7 +31,7 @@ items:
           cache_dir=MODELS_DIR,
       )
 - title: Run Keyword Search on a Full-Text Index
-  text: Index a text field and rank keyword matches with BM25, offline, straight from the text you store. Prefetch BM25 and vector results to fuse them in hybrid search.
+  text: Index a text field and rank keyword matches offline with BM25, straight from the text you store. Prefetch BM25 and vector results to fuse them in hybrid search.
   link:
     label: Read About BM25 on Qdrant Edge
     href: "/documentation/edge/edge-bm25/"
