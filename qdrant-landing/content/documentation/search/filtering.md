@@ -188,6 +188,8 @@ In this example, the condition will be satisfied if the stored value is neither 
 
 If the stored value is an array, it should have at least one value not matching any of the given values. E.g. if the stored value is `["black", "green"]`, the condition will be satisfied, because `"green"` does not match `"black"` nor `"yellow"`.
 
+Only stored values of the same type as the given values are checked. A list of integers never matches keyword values, and a list of strings never matches integer values. For example, `except: [123]` matches no points if the field stores `"123"`.
+
 #### Prefix Match {version="1.19.0"}
 
 A match `prefix` condition matches [keyword](/documentation/manage-data/payload/#keyword) values that start with the specified string.
