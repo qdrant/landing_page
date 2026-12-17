@@ -4,7 +4,8 @@
  * HubSpot's forms script (window.hbspt) is loaded in <head> by common/analytics/head.html. The form gets
  * HubSpot's markup without HubSpot's stylesheet; css/components/hubspot-form.css styles it. The behavior
  * the site's forms already have is kept:
- *   - a honeypot field that disables the submit button when a bot fills it;
+ *   - bot checks: a honeypot field (it disables the submit button when filled, and a filled one or a submit within
+ *     two seconds of the form's render stops the submission);
  *   - the explicit consent text instead of the legitimate-interest one, for countries that require it, when
  *     the form has a country field and both disclaimers.
  * The submit becomes the design system's Button (css/components/button.css): large and primary in the site-form look
@@ -30,7 +31,13 @@ const EXPLICIT_CONSENT_COUNTRIES = new Set([
   'Slovenia', 'Sweden', 'Switzerland', 'Türkiye', 'Ukraine', 'United Kingdom',
 ]);
 
-function addHoneypot(form) {
+// Bot checks, run on submit in the capture phase on the form's root, before HubSpot's own submit handler on the
+// form: a filled honeypot, or a submit faster than a person can fill a form, stops the submission. The input
+// listener alone missed bots that set the value in script or submit without clicking.
+const MIN_FILL_MS = 2000;
+
+function addHoneypot(form, root) {
+  const readyAt = Date.now();
   const honeypot = document.createElement('input');
   honeypot.type = 'text';
   honeypot.name = HONEYPOT_NAME;
@@ -43,6 +50,11 @@ function addHoneypot(form) {
   honeypot.addEventListener('input', () => {
     if (honeypot.value && submit) submit.disabled = true;
   });
+  root.addEventListener('submit', (event) => {
+    if (!honeypot.value && Date.now() - readyAt >= MIN_FILL_MS) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
 }
 
 function syncConsent(form) {
@@ -147,7 +159,7 @@ class QdHubspotForm extends HTMLElement {
         const element = form instanceof HTMLElement ? form : form?.[0];
         layerHubspotStyles();
         if (!element) return;
-        addHoneypot(element);
+        addHoneypot(element, this);
         syncConsent(element);
         demoteTitles(element);
         if (look === 'site-form') {
