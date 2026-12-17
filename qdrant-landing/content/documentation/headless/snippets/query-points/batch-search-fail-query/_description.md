@@ -1,0 +1,1 @@
+This code snippet demonstrates how to return partial results from a batch query by setting `on_error` to `fail_query`. If a query in the batch fails, for example because it references a point ID that does not exist, only that query returns an error, and the other queries still return their results.
