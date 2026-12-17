@@ -14,7 +14,8 @@
  * Every scene:
  * - reads its colors from the --web-scene-* variables in the kit's web.css, so it follows the theme
  *   (read again when data-theme or class changes on <html>, or a family or theme on an element around it);
- * - starts once the page has loaded and the browser is idle (afterLoad), fading in;
+ * - starts once the page has loaded and the browser is idle (afterLoad), fading in, or at once with no fade when it's
+ *   eager (the kit's SceneCanvas option for a hero's main visual: the home planet);
  * - draws only while it's on screen and the tab is visible;
  * - draws one still frame (t = 12s) when the visitor prefers reduced motion;
  * - gets the pointer, relative to the canvas, from the element around it.
@@ -93,10 +94,16 @@ export function sceneCanvas(host) {
 /**
  * A 2D canvas scene (the kit's SceneCanvas, which is the runtime's own SceneCanvas with the website's palette reader).
  * scene = { setup(size, palette, canvas) => state, draw(ctx, state, t, pointer, size), animate? }. The canvas gets
- * data-drawn once it has drawn (the runtime's mountScene). Returns the cleanup.
+ * data-drawn once it has drawn (the runtime's mountScene). eager: it starts at once, not after the page's load, and
+ * doesn't fade in (the kit's SceneCanvas eager, for a hero's main visual in view as the page opens; kit PR #130,
+ * 2026-12-17: after load the home planet showed seconds late). Returns the cleanup.
  */
-export function mountCanvasScene(canvas, scene) {
-  return afterLoad(canvas, () => mountScene(canvas, pausingClock(scene), { read: readPalette }));
+export function mountCanvasScene(canvas, scene, { eager = false } = {}) {
+  const start = () => mountScene(canvas, pausingClock(scene), { read: readPalette });
+  if (!eager) return afterLoad(canvas, start);
+  canvas.dataset.eager = '';
+  canvas.dataset.live = '';
+  return start();
 }
 
 /*

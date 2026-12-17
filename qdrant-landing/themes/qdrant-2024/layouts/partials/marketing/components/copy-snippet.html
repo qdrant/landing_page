@@ -9,7 +9,8 @@
     text      string  required, what the button copies
     label     string  optional, a quiet label
     language  string  optional, colors the text in the website's syntax colors by the kit's tokenizer
-                      (js/code.js): python, typescript, json, shell, http. Not for agents.
+                      (js/code.js): python, typescript, rust, go, java, csharp, json, shell, http. Not for
+                      agents.
     agents    slice   optional, the coding agents a prompt is for: "claude", "codex", "cursor" (marks from the kit's
                     web/assets/logos/agents)
     attrs     map     optional, extra attributes for the button, for example the analytics' data-metric-loc
@@ -36,7 +37,7 @@
   <span class="copy-snippet__line">
     {{- with .label }}<span class="copy-snippet__label">{{ . }}</span>{{ end }}
     {{- with .language }}
-      {{- if not (in (slice "python" "typescript" "json" "shell" "http") .) }}{{ errorf "marketing/copy-snippet: language %q is not python, typescript, json, shell, or http (page %s)" . $.page.RelPermalink }}{{ end }}
+      {{- if not (in (slice "python" "typescript" "rust" "go" "java" "csharp" "json" "shell" "http") .) }}{{ errorf "marketing/copy-snippet: language %q is not python, typescript, rust, go, java, csharp, json, shell, or http (page %s)" . $.page.RelPermalink }}{{ end }}
       {{- partial "marketing/require-js.html" (dict "page" $.page "name" "code") }}
     <qd-code class="copy-snippet__code" language="{{ . }}"><code class="copy-snippet__text">{{ $.text }}</code></qd-code>
     {{- else }}

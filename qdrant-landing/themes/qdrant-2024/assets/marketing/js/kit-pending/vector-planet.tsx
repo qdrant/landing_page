@@ -1,7 +1,8 @@
 // KIT-PENDING: a copy of web/visuals/vector-planet.tsx from qdrant-brand-kit PR #129 ("Home planet: the dust ring takes
-// the spider", cdccfc7), which isn't merged yet. Only the two kit imports differ: they point at the pinned kit, and
-// DustPainter comes from ./dust-painter.js, which adds the two methods the PR adds to dust.ts. Once the kit pin
-// includes #129, delete this folder and import VectorPlanet from the kit again in js/diagrams.js
+// the spider", cdccfc7), with PR #130's eager start ("Home planet: starts at once, not after the page's load",
+// f545046); neither is merged yet. Only the two kit imports differ: they point at the pinned kit, and DustPainter
+// comes from ./dust-painter.js, which adds the two methods #129 adds to dust.ts. Once the kit pin includes both,
+// delete this file and dust-painter.js and import VectorPlanet from the kit again in js/diagrams.js
 // (marketing-kit-update).
 
 "use client"
@@ -327,7 +328,8 @@ export function VectorPlanet({ className }: { className?: string }) {
         "relative aspect-[4/3] w-[37rem] max-w-full [--web-scene-bg:transparent] lg:-my-12 lg:w-[calc(100%+clamp(0px,(100vw-1200px)/2-24px,112px))] lg:max-w-none"
       }
     >
-      <SceneCanvas scene={scene} />
+      {/* It's the hero's main visual, in view as the page opens: it starts at once (eager, 2026-12-17). */}
+      <SceneCanvas scene={scene} eager />
     </div>
   )
 }
