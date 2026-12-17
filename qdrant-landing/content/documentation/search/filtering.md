@@ -129,6 +129,8 @@ Filtered points would be:
 ]
 ```
 
+As of 1.21.0, the gRPC API rejects filters nested deeper than 50 levels with an `InvalidArgument` error.
+
 ## Filtering Conditions
 
 Different types of values in payload correspond to different kinds of queries that we can apply to them.

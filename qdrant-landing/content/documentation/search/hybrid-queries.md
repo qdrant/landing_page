@@ -18,7 +18,7 @@ Qdrant supports this through the Query API ([API reference](https://api.qdrant.t
 1. Runs the prefetch queries.
 2. Applies the main query to the results of the prefetches.
 
-Additionally, prefetches can have prefetches themselves, so you can have nested prefetches.
+Additionally, prefetches can have prefetches themselves, so you can have nested prefetches, up to 64 levels deep. Qdrant rejects deeper requests with a 400 error.
 
 <aside role="status">Using <code>offset</code> parameter only affects the main query. This means that the prefetches must have a <code>limit</code> of at least <code>limit + offset</code> of the main query, otherwise you can get an empty result.</aside>
 
@@ -186,6 +186,8 @@ A formula query lets you compose a final score from prefetch scores (`$score`), 
 <aside role="status">Calibrate the decay weight against the scale of your fused <code>$score</code>. RRF scores are small (sums of <code>1/(k+rank)</code> terms), while decay functions return values in <code>[0, 1]</code>, so an unweighted decay term will dominate the fused score unless you multiply it by a smaller coefficient. Wrap the decay in a multiplication expression with a coefficient tuned to your workload.</aside>
 
 The [Choosing a Fusion Method notebook](https://githubtocolab.com/qdrant/examples/blob/master/fusion-methods/Choosing_a_Fusion_Method.ipynb) shows this pattern end-to-end with exponential decay on a `published_at` payload field. For full formula query and decay function syntax, see the [Search Relevance reference](/documentation/search/search-relevance/).
+
+As of 1.21.0, a formula can be nested at most 64 levels deep. Qdrant rejects deeper formulas with a 400 error.
 
 ### Sort Results by a Payload Field
 
