@@ -21,6 +21,7 @@
     - [Documentation sidebar](#documentation-sidebar)
       - [Delimiter](#delimiter)
       - [External link](#external-link)
+      - [Reference](#reference)
       - [Params](#params)
   - [Blog](#blog)
     - [Images](#images)
@@ -337,6 +338,10 @@ hugo new --kind external-link documentation/<link-title>.md
 ```
 
 It will create a file `content/documentation/<link-title>.md`. Open it and set the `external_link` parameter to the desired value.
+
+#### Reference
+
+A reference file lists a page from another part of the docs in this sidebar, without moving it. Copy `ref-faq.md` and set `reference` (the target's source path, such as `/documentation/faq`), `weight`, and `partition`. Add `expand: true` to show a target section as a dropdown of its pages. A reference publishes no page, so it adds no URL.
 
 #### Params
 
