@@ -2,6 +2,7 @@
   "title": "Current Embedding Models Beat Astra's Code",
   "kind": "columns-2panel",
   "horizontal": true,
+  "compactBars": true,
   "width": 640,
   "height": 380,
   "yMax": 1.0,
