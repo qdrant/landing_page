@@ -1,8 +1,8 @@
 ---
 # The page the sign-up on /subscribe/ leads to, on the marketing design. It follows the brand kit's
 # web/pages/subscribe.tsx (SubscribeConfirmationPage), with its copy word for word from the kit's
-# web/content/subscribe.ts: the thank-you page's copy (try.qdrant.tech/subscribed-typ), the five reading picks, and
-# Try Qdrant.
+# web/content/subscribe.ts: the thank-you page's copy (try.qdrant.tech/subscribed-typ) and
+# Try Qdrant. The kit's five reading picks are left out (2026-12-17, on request).
 #
 # Its sections are the other files in this folder, in the order of their weights
 # (partials/marketing/lib/page-sections.html). Each one's `section` names its partial
