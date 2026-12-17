@@ -76,6 +76,18 @@ To recover from a URL or local file use the [snapshot recovery endpoint](https:/
 
 To reduce the risk of server-side request forgery, you can disable recovery from URLs with `service.enable_snapshot_url_recovery: false`. Snapshot shard transfers between cluster peers keep working when it is disabled. As of 1.21.0, a node then downloads shard snapshots only from the source peer's host.
 
+As of 1.21.0, you can instead restrict recovery to trusted locations with `service.snapshot_url_recovery_allowlist`, or with the comma-separated `QDRANT__SERVICE__SNAPSHOT_URL_RECOVERY_ALLOWLIST` environment variable:
+
+```yaml
+service:
+  snapshot_url_recovery_allowlist:
+    - https://snapshots.example.com
+    - https://storage.example.com:9000/my-bucket/snapshots
+    - https://*.storage.example.com/snapshots-*
+```
+
+If you set the list, Qdrant rejects a remote URL that matches no entry with a 403 error, before it connects. An entry has the format `scheme://host[:port][/path/prefix]`. The scheme and the port must match exactly, the host must match exactly unless it contains `*`, and the URL path must be the entry path or a sub-path of it. `*` is a wildcard in the host and in the path. Qdrant checks every redirect against the list, and an empty list allows no remote URLs. Matching is on the URL, not on the address it resolves to. Snapshot shard transfers between cluster peers keep working.
+
 ### Recover from an uploaded file
 
 The snapshot file can also be uploaded as a file and restored using the [recover from uploaded snapshot](https://api.qdrant.tech/master/api-reference/snapshots/recover-from-uploaded-snapshot). This endpoint accepts the raw snapshot data in the request body. If the target collection does not exist, it will be created.
