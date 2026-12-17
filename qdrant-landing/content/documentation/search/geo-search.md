@@ -30,7 +30,7 @@ Combining location constraints with vector search is more complex than adding a 
 - **The same radius can produce very different result sets.** A 1 km radius may cover thousands of points in a dense city center but only a handful in a rural area. The engine must handle both extremes.
 - **Filters can disconnect the search graph.** Vector indexes such as HNSW find neighbors by walking a graph. Strict filters can exclude most nodes, leaving the remaining nodes disconnected and causing the search to miss relevant results. [Filterable HNSW](/documentation/manage-data/indexing/#filterable-hnsw-index) addresses this by adding extra edges, with the geo index contributing to the process.
 
-For the underlying techniques, refer to the article [Filtering in Vector Search](/articles/vector-search-filtering/).
+For the underlying techniques, refer to the article [Filtering in Vector Search](/documentation/search-design/vector-search-filtering/).
 
 ## How Geo Search Works in Qdrant
 

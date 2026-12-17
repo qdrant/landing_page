@@ -180,7 +180,7 @@ Learn more in the [Qdrant Cloud Inference documentation](/documentation/cloud/in
 
 ## Qdrant Agent Skills
 
-If you're using an AI coding assistant (Claude Code, Cursor, and others) alongside this course, install the [Qdrant Advisor skill](https://qdrant.tech/documentation/skills/#the-qdrant-advisor) early with this simple command:
+If you're using an AI coding assistant (Claude Code, Cursor, and others) alongside this course, install the [Qdrant Advisor skill](https://qdrant.tech/documentation/agentic-tools/skills/#the-qdrant-advisor) early with this simple command:
 
 ```bash
 npx skills add qdrant/skills/meta/qdrant-advisor
