@@ -186,6 +186,8 @@ It is possible to target nested fields using a dot notation:
 
 Accessing array elements by index is currently not supported.
 
+For [hybrid and multi-stage queries](/documentation/search/hybrid-queries/), `with_prefetch_scores` also returns the score of each point in every prefetch. Refer to [Return Prefetch Scores](/documentation/search/hybrid-queries/#return-prefetch-scores).
+
 ### ACORN Search Algorithm {version="1.16.0"}
 
 For filtered vector search, you are recommended to create a [payload index](/documentation/manage-data/indexing/#payload-index) for the fields you want to filter by.
