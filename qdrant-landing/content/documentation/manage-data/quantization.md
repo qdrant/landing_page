@@ -350,7 +350,7 @@ To disable quantization in an existing collection, you can do the following:
 
 {{< code-snippet path="/documentation/headless/snippets/update-collection/disable-quantization/" >}}
 
-### Searching with Quantization
+## Searching with Quantization
 
 Once you have configured quantization for a collection, you don't need to do anything extra to search with quantization.
 Qdrant will automatically use quantized vectors if they are available.
