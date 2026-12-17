@@ -21,9 +21,11 @@ Update the cluster first, then update the client SDKs. This prevents your applic
 
 ## Upgrading to v1.21
 
-As of v1.21.0, a collection stores the HNSW `ef_construct` as unset unless you set it explicitly. Only v1.20.2 and later can read such collections, so don't roll back to v1.20.0 or v1.20.1 after creating collections on v1.21.
+As of v1.21.0, a collection stores the HNSW `ef_construct` as unset unless you set it explicitly. Only v1.20.2 and later can read such collections, so don't roll back to v1.20.0 or v1.20.1 after creating collections on v1.21. Versions before 1.21 ignore `indexing_effort` and use an `ef_construct` of 100.
 
 As of v1.21.0, the default `indexing_algorithm` is `auto`, which builds large segments with [PiPNN](/documentation/manage-data/indexing/#indexing-algorithm-and-pipnn) instead of HNSW insertion. Nothing is rebuilt on upgrade, and existing collections move over gradually as their segments are rebuilt from scratch. To keep the previous build method, set `indexing_algorithm` to `hnsw`.
+
+As of v1.21.0, Qdrant limits [payloads](/documentation/manage-data/payload/#create-point-with-payload) to 100 nesting levels and [prefetches](/documentation/search/hybrid-queries/) to 64 nesting levels. It rejects deeper requests, including some that older versions accepted.
 
 ## Upgrading to v1.20
 
