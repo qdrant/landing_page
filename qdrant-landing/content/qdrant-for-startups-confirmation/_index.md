@@ -1,8 +1,8 @@
 ---
 # The page the application on /qdrant-for-startups/ leads to, on the marketing design. It replaces HubSpot's
-# thank-you page (try.qdrant.tech/typ-startup-prorgram). Its review time is the program FAQ's, its benchmark results
-# are the ANN benchmarks' on /benchmarks/ (the old page's figures were from an earlier run), and its marketplace links
-# and free tier are the site's (2026-12-17).
+# thank-you page (try.qdrant.tech/typ-startup-prorgram). Its review time is the program FAQ's, and its marketplace
+# links and free tier are the site's (2026-12-17). The old page's benchmark section is left out (2026-12-17, on
+# request).
 #
 # Its sections are the other files in this folder, in the order of their weights
 # (partials/marketing/lib/page-sections.html). Each one's `section` names its partial

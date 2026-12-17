@@ -1,7 +1,7 @@
 ---
 # The page the form on /contact-us/ leads to, on the marketing design. It replaces HubSpot's thank-you page
-# (try.qdrant.tech/typ-contact-us), with its copy and reading picks, the titles and links as they are on the site
-# today (2026-12-17).
+# (try.qdrant.tech/typ-contact-us), with its copy. HubSpot's three reading picks are left out (2026-12-17, on
+# request).
 #
 # Its sections are the other files in this folder, in the order of their weights
 # (partials/marketing/lib/page-sections.html). Each one's `section` names its partial
