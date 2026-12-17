@@ -359,32 +359,46 @@ There are a few options that you can use to control the search process:
 
 - `ignore` - Set to `true` to search with the original, unquantized vectors. By default, Qdrant uses quantized vectors if they are available.
 - `rescore` - Whether to rescore the top-k results using the original vectors. See [Rescoring](#rescoring).
-- `oversampling` - How many candidates to pre-select for rescoring. See [Oversampling](#oversampling).
+- `oversampling` - How many candidates to rescore. See [Oversampling](#oversampling).
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/with-quantization-oversampling/" >}}
 
 ### Rescoring
 
-Qdrant can re-evaluate top-k search results using the original vectors. While this can improve search quality, it may decrease search speed, especially if the original vectors are stored on disk. In such cases, it is recommended to disable rescoring.
+Qdrant can rescore the top-k search results with the original vectors to improve search quality. Rescoring can decrease search speed, especially if the original vectors are stored on disk.
 
-By default, rescoring is only enabled for four quantization methods:
+By default, Qdrant rescores results for:
 
 - Binary quantization
-- TurboQuant 1 Bit
-- TurboQuant 1.5 Bit
-- TurboQuant 2 Bit
+- TurboQuant `bits1`
+- TurboQuant `bits1_5`
+- TurboQuant `bits2`
 
-Other quantization methods do not rescore by default. To change this default for a query, set the `rescore` search parameter.
+Other quantization methods don't rescore by default. To change this default for a query, use the `rescore` search parameter.
 
 #### Oversampling {version="1.3.0"}
 
-The `oversampling` search parameter defines how many candidates Qdrant pre-selects using the quantized vectors and then rescores using the original vectors:
+When Qdrant rescores, the `oversampling` search parameter defines how many candidates it pre-selects using the quantized vectors and then rescores using the original vectors:
 
-$$ \text{Number of candidates} = \text{oversampling} \times \text{limit} $$
-
-For example, if `oversampling` is 2.4 and `limit` is 100, Qdrant pre-selects 240 candidates using the quantized vectors, rescores them, and returns the top 100.
+$$ \text{Number of candidates to rescore} = \text{oversampling} \times \text{limit} $$
 
 Use `oversampling` to tune the tradeoff between search speed and search quality at query time. A higher value rescores more candidates, which improves accuracy but makes search slower, especially when the original vectors are on disk.
+
+By default, Qdrant rescores per shard, as described in [Rescoring Strategy](#rescoring-strategy). For example, if `oversampling` is 2.4 and `limit` is 100, Qdrant pre-selects 240 candidates per shard using the quantized vectors, rescores them, and returns the top 100.
+
+#### Rescoring Strategy {version="1.21.0"}
+
+By default, Qdrant rescores per shard for collections created on version 1.21 or later, and per segment for collections created before version 1.21, including collections recovered from older snapshots. Use the `rescoring_strategy` collection setting to control this behavior:
+
+- `by_shard` - Each segment returns its best candidates by quantized score. The shard keeps the best `oversampling` × `limit` of them and rescores only those with the original vectors.
+- `by_segment` - Each segment rescores `oversampling` times the number of results it returns. A shard with many segments rescores many more vectors than `oversampling` × `limit`.
+- `auto` - Works like `by_shard`, except that a segment whose original vectors are kept in RAM can rescore its own share of the candidates right away, which skips the separate rescoring step for the shard.
+
+You can set `rescoring_strategy` when you create a collection, and change it at any time. The change applies to the next search and doesn't rebuild any indexes. For example, to switch a collection created before version 1.21 to `auto`:
+
+{{< code-snippet path="/documentation/headless/snippets/update-collection/rescoring-strategy/" >}}
+
+Because `by_segment` rescores more vectors, recall can drop when you switch a collection to `auto` or `by_shard`. If it does, raise `oversampling`.
 
 ## Quantization Tips
 
