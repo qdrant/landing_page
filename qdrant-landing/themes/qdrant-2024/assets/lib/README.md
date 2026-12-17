@@ -1,7 +1,9 @@
 # Part-neutral assets
 
-Code that both the marketing and the documentation part use, and that belongs
-to neither. Files here import only from `lib/` and `node_modules`.
+Code that belongs to neither the marketing nor the documentation part, so
+either can use it. Files here import only from `lib/` and `node_modules`.
+Today the marketing design uses `analytics/` and `vendor/page-search.js`; the
+other components serve the documentation part.
 
 | Path | What it is | Loaded through |
 |---|---|---|

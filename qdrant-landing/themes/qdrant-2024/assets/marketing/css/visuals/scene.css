@@ -19,6 +19,11 @@
     opacity: 1;
   }
 
+  /* An eager scene (a hero's main visual) starts at once and shows without the fade. */
+  &[data-eager] {
+    transition: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }

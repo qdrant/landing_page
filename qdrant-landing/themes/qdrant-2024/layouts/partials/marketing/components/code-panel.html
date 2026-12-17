@@ -10,9 +10,9 @@
   Params:
     page      Page    required
     code      string  required
-    language  string  optional, one of the kit's languages: python, typescript (also JavaScript), json, shell,
-                      http (a request line, then JSON), text; guessed from the title as the kit's languageOf
-                      does (search.py, app.ts, data.json, run.sh) when left out, else text
+    language  string  optional, one of the kit's languages: python, typescript (also JavaScript), rust, go, java,
+                      csharp, json, shell, http (a request line, then JSON), text; guessed from the title as the
+                      kit's languageOf does (search.py, app.ts, main.rs, data.json, run.sh) when left out, else text
     title     string  optional, the title bar's text; without it, no title bar
     width     string  optional, a CSS length for the panel's width (it never grows past its container)
     flush     bool    optional: no border or radius, for a panel set inside a plate (the kit's
@@ -25,13 +25,17 @@
 */ -}}
 {{- if not .page }}{{ errorf "marketing/code-panel: page is required" }}{{ end -}}
 {{- if not .code }}{{ errorf "marketing/code-panel: code is required (page %s)" .page.RelPermalink }}{{ end -}}
-{{- $languages := slice "python" "typescript" "json" "shell" "http" "text" -}}
+{{- $languages := slice "python" "typescript" "rust" "go" "java" "csharp" "json" "shell" "http" "text" -}}
 {{- $lang := .language -}}
 {{- if not $lang }}
   {{- $hint := lower (strings.TrimSpace (.title | default "")) -}}
   {{- $lang = "text" -}}
   {{- if findRE `\.py$` $hint }}{{ $lang = "python" }}
   {{- else if findRE `\.(ts|tsx|js|jsx|mjs)$` $hint }}{{ $lang = "typescript" }}
+  {{- else if findRE `\.rs$` $hint }}{{ $lang = "rust" }}
+  {{- else if findRE `\.go$` $hint }}{{ $lang = "go" }}
+  {{- else if findRE `\.java$` $hint }}{{ $lang = "java" }}
+  {{- else if findRE `\.cs$` $hint }}{{ $lang = "csharp" }}
   {{- else if findRE `\.json$` $hint }}{{ $lang = "json" }}
   {{- else if findRE `\.(sh|bash)$` $hint }}{{ $lang = "shell" }}
   {{- end }}

@@ -3,8 +3,10 @@
   the Query API lines behind it: the kit's ShapeHero (web/visuals/home-relaunch.tsx) with a page's own `def`, as the
   vector search page's "Search Comes in Every Shape and Size" shows it (searchShapeUseCases). The plain version only
   (not `interactive`, not `bare`): the hexagon's rings and axes in the scene's line color, the shape's area in indigo,
-  a small amaranth glass cube at the center, the presets as the website's tabs under it, and the config in a hairline
-  box joined to them by a short line.
+  a small white glass cube at the center, the presets as the website's tabs under it, and the config in a hairline
+  box joined to them by a short line. The cube is the kit's white glass cube of 2026-12-14 (web/visuals/home-relaunch.tsx
+  before kit 711774ac1, which took it back to amaranth that day): see-through gradients in the neutrals, near white.
+  Ours stays white (2026-12-17), so keep it on a kit bump.
 
   Ported by hand from ShapeHero at the pinned kit (keep it in step on a kit bump): the kit's module pulls in three.js
   and the product's code panels, which marketing doesn't load. js/shape-radial.js steps through the presets every
@@ -52,16 +54,16 @@
           <stop offset="1" style="stop-color: var(--web-indigo); stop-opacity: 0.6" />
         </radialGradient>
         <linearGradient id="{{ $id }}-top" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style="stop-color: var(--qd-color-amaranth-400); stop-opacity: 0.95" />
-          <stop offset="1" style="stop-color: var(--qd-color-amaranth-500); stop-opacity: 0.9" />
+          <stop offset="0" style="stop-color: var(--qd-color-neutral-0); stop-opacity: 0.6" />
+          <stop offset="1" style="stop-color: var(--qd-color-neutral-50); stop-opacity: 0.45" />
         </linearGradient>
         <linearGradient id="{{ $id }}-left" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" style="stop-color: var(--qd-color-amaranth-600); stop-opacity: 0.95" />
-          <stop offset="1" style="stop-color: var(--qd-color-amaranth-700); stop-opacity: 0.9" />
+          <stop offset="0" style="stop-color: var(--qd-color-neutral-50); stop-opacity: 0.5" />
+          <stop offset="1" style="stop-color: var(--qd-color-neutral-200); stop-opacity: 0.3" />
         </linearGradient>
         <linearGradient id="{{ $id }}-right" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" style="stop-color: var(--qd-color-amaranth-700); stop-opacity: 0.95" />
-          <stop offset="1" style="stop-color: var(--qd-color-amaranth-800); stop-opacity: 0.9" />
+          <stop offset="0" style="stop-color: var(--qd-color-neutral-200); stop-opacity: 0.45" />
+          <stop offset="1" style="stop-color: var(--qd-color-neutral-400); stop-opacity: 0.25" />
         </linearGradient>
       </defs>
       <polygon points="{{ delimit $outer " " }}" class="shape-radial__line" />
@@ -76,7 +78,8 @@
       {{- range $pts }}
       <rect x="{{ printf "%.2f" (sub .x 3) }}" y="{{ printf "%.2f" (sub .y 3) }}" width="6" height="6" fill="var(--web-indigo)" data-shape-value />
       {{- end }}
-      {{- /* The glass cube at the center: an isometric cube 30 units to a corner, its faces short amaranth gradients. */}}
+      {{- /* The glass cube at the center: an isometric cube 30 units to a corner, its faces see-through gradients in the
+             neutrals, near white (the kit's white cube, 2026-12-14). */}}
       <g>
         <polygon points="154.02,165 180,180 180,210 154.02,195" fill="url(#{{ $id }}-left)" />
         <polygon points="180,180 205.98,165 205.98,195 180,210" fill="url(#{{ $id }}-right)" />

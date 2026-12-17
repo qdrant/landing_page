@@ -1,6 +1,7 @@
 {{- /*
   code-showcase-language: the kit's languageOf (web/lib/code.tsx) for a file name or a label: python, typescript,
-  json, shell, http, or text. The code showcase tries a tab's file first and its label when the file says text.
+  rust, go, java, csharp, json, shell, http, or text. The code showcase tries a tab's file first and its label when
+  the file says text. Rust, Go, Java and C# are from kit PR #130 (js/kit-pending/code.tsx).
 
   Params: string, a file name or a label ("search.py", "TypeScript")
   Returns: string
@@ -9,6 +10,10 @@
 {{- $lang := "text" -}}
 {{- if findRE `\.py$|^python$|^py$` $h }}{{ $lang = "python" }}
 {{- else if findRE `\.(ts|tsx|js|jsx|mjs)$|^(typescript|javascript|ts|js|node)$` $h }}{{ $lang = "typescript" }}
+{{- else if findRE `\.rs$|^(rust|rs)$` $h }}{{ $lang = "rust" }}
+{{- else if findRE `\.go$|^(go|golang)$` $h }}{{ $lang = "go" }}
+{{- else if findRE `\.java$|^java$` $h }}{{ $lang = "java" }}
+{{- else if findRE `\.cs$|^(c#|csharp|cs|\.net|dotnet)$` $h }}{{ $lang = "csharp" }}
 {{- else if findRE `\.json$|^json$|^response$` $h }}{{ $lang = "json" }}
 {{- else if findRE `\.(sh|bash)$|^(shell|bash|sh|terminal|cli|console)$` $h }}{{ $lang = "shell" }}
 {{- else if findRE `^http$|^rest$` $h }}{{ $lang = "http" }}

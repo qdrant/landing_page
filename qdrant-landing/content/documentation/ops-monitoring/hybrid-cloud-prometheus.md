@@ -12,6 +12,7 @@ learning_kind: examples
 aliases:
   - /documentation/ops-monitoring/hybrid-cloud-prometheus
   - /documentation/tutorials-and-examples/hybrid-cloud-prometheus
+partition: learn
 ---
 
 # Monitoring Hybrid/Private Cloud with Prometheus and Grafana

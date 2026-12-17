@@ -131,7 +131,7 @@ To list the pages already on this design:
      each file's front matter as written, because Hugo lowercases `.Params`.
    - Icons are Lucide names, and images have `alt` (`""` only for decorative
      ones). See `marketing-assets`.
-   - No `theme` key: the page follows the reader's theme. Sections may set
+   - No `theme` key: every marketing page is dark for now (see "Theme"). Sections may set
      `surface: raised`.
 6. **Fill in the copy.** It's given to you, word for word: from the user, or
    from the kit (see "Copying a kit page's content"). Never invent copy,
@@ -237,11 +237,14 @@ You rarely change it, but you must not break it.
   - `announcement: { text, tag?, link? }`: one line before the navbar.
   - `journeyTracking: true`: Segment click, scroll, and section-view tracking.
   - `noindex: true`: a robots `noindex` meta.
-- **Theme.** Dark by default. The reader's saved choice wins, then the OS
-  setting, then dark. `theme-init.html`, the one inline script, sets
-  `data-theme` on `<html>` before the first paint. The choice is saved in
-  `localStorage` under `theme` (`light`, `dark`, or `auto`), the key the
-  documentation uses too. Without JS the page is dark.
+- **Theme.** Dark only, on purpose, until marketing gets a theme switch
+  (decided 2026-12-16). `theme-init.html`, the one inline script, sets
+  `data-theme="dark"` on `<html>` before the first paint, whatever the OS
+  setting or a choice saved by the documentation's theme switch. Don't change
+  that, or let a kit update change it, until the team asks. Without JS the
+  page is dark too. The catalog is the exception: there the reader's saved
+  choice wins (`theme` in `localStorage`: `light`, `dark`, or `auto`), then
+  the OS setting, then dark, so its theme buttons can check both themes.
 - The viewport meta never contains `maximum-scale` or `user-scalable=no`.
 - `<body>` starts with a "Skip to content" link to `main`. A page has one `h1`
   (the hero's or the page header's title), with headings in order after it.

@@ -39,8 +39,12 @@ import { EdgeSentinel } from 'qdrant-brand-kit/web/visuals/diagrams/edge-sentine
 import { EdgeVisualSearch } from 'qdrant-brand-kit/web/visuals/diagrams/edge-visual-search.tsx';
 import { ServerlessTenants } from 'qdrant-brand-kit/web/visuals/diagrams/serverless-tenants.tsx';
 import { TurboQuantRotate } from 'qdrant-brand-kit/web/visuals/diagrams/turboquant-rotate.tsx';
-// Not a diagram file, but drawn the same way: the Home hero's planet (web/visuals/vector-planet.tsx).
-import { VectorPlanet } from 'qdrant-brand-kit/web/visuals/vector-planet.tsx';
+// Not a diagram file, but drawn the same way: the Home hero's planet (web/visuals/vector-planet.tsx). KIT-PENDING: from
+// kit PR #129 until the pin includes it, for the spider on its ring (js/kit-pending/).
+import { VectorPlanet } from './kit-pending/vector-planet.tsx';
+// The ring's spider shows its vector in the page's cursor frame, which js/page-space.js draws.
+import { dustCursor } from 'qdrant-brand-kit/web/patterns/explorations/dust.ts';
+import { shareDustCursor } from './lib/dust-cursor.js';
 import { ZoneGlobePolygon } from 'qdrant-brand-kit/web/visuals/zone-globe-polygon.tsx';
 // The kit's styled diagrams (web/visuals/diagrams/styled/), in the diagram system's default style, Plated, and the
 // indigo family, as the paid landing pages show them (web/visuals/lp.tsx, PMM, 2026-12-10). Each returns a
@@ -58,6 +62,8 @@ import StyledRustClient from 'qdrant-brand-kit/web/visuals/diagrams/styled/rust-
 import StyledDeployTargets from 'qdrant-brand-kit/web/visuals/diagrams/styled/deploy-targets.tsx';
 // Private Cloud's "What You Operate" (a proposal, 2026-12-10): three drawings, by variant; the page shows "layers".
 import { PrivateOps } from 'qdrant-brand-kit/web/visuals/diagrams/styled/private-ops.tsx';
+
+shareDustCursor(dustCursor);
 
 // The names the partial accepts: the kit file's name (web/visuals/diagrams/<name>.tsx).
 const components = {
@@ -109,7 +115,8 @@ for (const [name, Styled] of Object.entries(styled)) {
 // Private Cloud's What You Operate: the kit kept one drawing, its layers (2026-12-11), and takes no props.
 components['styled/private-ops'] = () => PrivateOps();
 
-// Finds the first element in a component's output that carries a scene.
+// Finds the first element in a component's output that carries a scene, and returns its props: the scene, and eager
+// (the kit's SceneCanvas option for a hero's main visual, which starts at once instead of after the page's load).
 function findScene(node) {
   if (!node || typeof node !== 'object') return null;
   if (Array.isArray(node)) {
@@ -121,7 +128,7 @@ function findScene(node) {
   }
   // A styled diagram's StyledCanvas holds its drawing, not the scene: call it for the scene it builds around it.
   if (node.type === StyledCanvas) return findScene(StyledCanvas(node.props));
-  if (node.props?.scene) return node.props.scene;
+  if (node.props?.scene) return node.props;
   return findScene(node.props?.children);
 }
 
@@ -146,7 +153,7 @@ class QdDiagram extends HTMLElement {
     const name = this.getAttribute('name');
     const component = components[name];
     const output = component && component({});
-    const scene = findScene(output);
+    const { scene, eager } = findScene(output) ?? {};
     if (!scene) {
       console.warn(`qd-diagram: no kit diagram named "${name}"`);
       return;
@@ -165,7 +172,7 @@ class QdDiagram extends HTMLElement {
       p.textContent = summary;
       this.append(p);
     }
-    this.cleanup = mountCanvasScene(sceneCanvas(this), scene);
+    this.cleanup = mountCanvasScene(sceneCanvas(this), scene, { eager });
   }
 
   disconnectedCallback() {

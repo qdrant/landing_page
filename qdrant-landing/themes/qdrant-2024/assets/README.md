@@ -5,7 +5,7 @@ directories and nothing else:
 
 | Directory | Owner | What it holds |
 |---|---|---|
-| `lib/` | nobody in particular | Part-neutral code: analytics and consent, code blocks, heading anchors, third-party wrappers, shared Sass values |
+| `lib/` | nobody in particular | Part-neutral code: analytics and consent, code blocks, heading anchors, third-party wrappers, shared Sass values. The marketing design uses analytics and the page search wrapper; the rest serves the documentation part |
 | `shortcodes/` | the shortcode | Styles and scripts for content shortcodes, loaded only where a shortcode is used |
 | `marketing/` | the 2026 marketing design | Pages whose `type` starts with `marketing/`; see `marketing/README.md` |
 | `docs/` | the documentation part | The `documentation`, `learn`, `course`, and `articles` sections |

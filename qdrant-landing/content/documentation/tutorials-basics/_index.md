@@ -4,15 +4,13 @@ short_description: "Beginner Qdrant tutorials: spin up a cluster, ingest dataset
 description: "Start with Qdrant fundamentals: create a collection, load datasets, generate embeddings, and run your first semantic search queries against a vector database."
 weight: 410
 is_empty: false
-aliases:
-  - how-to
-  - tutorials
-partition: develop
+partition: learn
+learning_kind: examples
 cascade:
   learning_kind: examples
 ---
 
-### Basic Tutorials
+# Basic Tutorials
 *Get up and running with Qdrant in minutes.*
 
 {{% include "content/documentation/headless/content/tutorials/basic.md" %}}

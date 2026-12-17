@@ -2,6 +2,10 @@
 http://qdrant.com/*  https://qdrant.tech/:splat  301!
 https://qdrant.com/*  https://qdrant.tech/:splat  301!
 
+# One 301 per Hugo alias page replaces the next line at build time (see
+# automation/alias-redirects.sh). Keep it here, before the broader patterns.
+# @alias-redirects
+
 # Historical company and contributor posts moved to the blog
 /articles/geo-polygon-filter-gsoc/*  /blog/geo-polygon-filter-gsoc/:splat  301!
 /articles/geo-polygon-filter-gsoc  /blog/geo-polygon-filter-gsoc/  301!
@@ -29,6 +33,13 @@ https://qdrant.com/*  https://qdrant.tech/:splat  301!
 /documentation/advanced-tutorials/   /documentation/tutorials-search-engineering/  301
 /documentation/beginner-tutorials/   /documentation/tutorials-basics/        301
 /documentation/database-tutorials/   /documentation/tutorials-operations/    301
+
+# Tutorial index pages replaced by the Tutorials & Examples gallery. The HTML
+# URLs are aliases on content/learn/examples.md; these cover the Markdown copies.
+/documentation/tutorials-lp-overview.md        /learn/examples.md        301
+/documentation/tutorials-lp-overview/index.md  /learn/examples/index.md  301
+/documentation/tutorials-ecosystem.md          /learn/examples.md        301
+/documentation/tutorials-ecosystem/index.md    /learn/examples/index.md  301
 
 # Rewrites for pages moved in PRs #2204 and #2212 (fixed in #2239)
 # /documentation/guides/ -> /documentation/operations/ or /documentation/manage-data/

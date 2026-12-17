@@ -9,7 +9,7 @@ goal: Search Quality
 stack:
   - Python
   - Cohere
-partition: ecosystem
+partition: learn
 hideInSidebar: true
 aliases:
   - ../search-precision
