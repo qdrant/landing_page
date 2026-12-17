@@ -11,7 +11,8 @@
   inline-size: 100%;
   block-size: 100%;
   pointer-events: none;
-  /* Scenes start after the page has loaded (js/lib/scene.js, afterLoad): fade in when they do, rather than appear. */
+  /* Scenes start after the page has loaded and its frames come steadily (js/lib/scene.js, afterLoad): fade in when
+     they do, rather than appear. */
   opacity: 0;
   transition: opacity 400ms ease-out;
 

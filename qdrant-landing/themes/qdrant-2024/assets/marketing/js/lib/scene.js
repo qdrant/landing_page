@@ -14,8 +14,9 @@
  * Every scene:
  * - reads its colors from the --web-scene-* variables in the kit's web.css, so it follows the theme
  *   (read again when data-theme or class changes on <html>, or a family or theme on an element around it);
- * - starts once the page has loaded and the browser is idle (afterLoad), fading in, or at once with no fade when it's
- *   eager (the kit's SceneCanvas option for a hero's main visual: the home planet);
+ * - starts once the page has loaded, the browser is idle and its frames come steadily (afterLoad), fading in and
+ *   easing up to speed from still; or, when it's eager (the kit's SceneCanvas option for a hero's main visual: the
+ *   home planet), shows its first frame at once with no fade and holds it until then;
  * - draws only while it's on screen and the tab is visible;
  * - draws one still frame (t = 12s) when the visitor prefers reduced motion;
  * - gets the pointer, relative to the canvas, from the element around it.
@@ -125,6 +126,8 @@ export function mountCanvasScene(canvas, scene, { eager = false } = {}) {
  *     yaw, pin bb62f6a; the kit's Studio does it too). A gap between draws over 250ms is taken out of its time.
  *   - the clock starts over when the scene is set up again (a resize, a theme change), as its state does, so the
  *     scene doesn't race from its fresh state to where the time has got to (the same planet, 2026-12-16).
+ *   - the start: a scene holds its first frame until the page runs steadily, then eases up to speed from still, as
+ *     when the visitor comes back (afterLoad; the owner, 2026-12-17).
  * A frame right after setup (a resize or theme change clears the canvas) always draws, so a paused scene never shows
  * an empty canvas. Remove a part only when the kit's runtime does the same, or the look it protects changes.
  */
@@ -205,10 +208,13 @@ const GAP = 0.25;
 const EASE = 0.6; // seconds a scene takes to slow to a stop when the visitor goes away, and to get back up to speed
 function pacer() {
   let time = 0; // the scene's own time, in seconds
-  let rate = 1; // how fast that time runs: 1, easing down to 0 while the visitor is away
+  // How fast that time runs: 0 at the start and while the visitor is away, easing up to 1 once the page runs steadily
+  // (afterLoad) and the visitor is here, so a scene gets up to speed from still rather than jumping in at full speed.
+  let rate = 0;
   let lastFrame = -1;
   let lastDraw = -1;
   let fresh = true; // set up since the last draw: the canvas may be empty
+  let held = false; // frames skipped since the last draw while stopped (at the start, or away)
   let interval = 1 / 60; // the page's frame interval, smoothed
   let cost = 0; // this scene's drawing, in ms, smoothed
   let slow = false;
@@ -229,20 +235,25 @@ function pacer() {
         if (dt > 0 && dt < 0.1) interval += (dt - interval) * 0.1;
       }
       lastFrame = t;
-      const gone = away();
+      // Before the page runs steadily, a scene draws its first frame (unseen: it fades in later) and holds it.
+      const gone = away() || !opening.steady;
       if (!fresh) {
-        if (gone && rate === 0) return;
+        if (gone && rate === 0) {
+          held = true;
+          return;
+        }
         if (slow && lastDraw >= 0 && t - lastDraw < 1 / 30 - 0.004) return;
       }
       if (lastDraw < 0) time = t;
       else {
-        // A gap over GAP (off screen, a hidden tab, a pause here) counts as one frame, so the scene doesn't race on.
-        const step = t - lastDraw > GAP ? 1 / 60 : t - lastDraw;
+        // A gap over GAP (off screen, a hidden tab) or a hold here counts as one frame, so the scene doesn't race on.
+        const step = held || t - lastDraw > GAP ? 1 / 60 : t - lastDraw;
         rate = gone ? Math.max(0, rate - step / EASE) : Math.min(1, rate + step / EASE);
         time += step * rate;
       }
       lastDraw = t;
       fresh = false;
+      held = false;
       const start = performance.now();
       draw(time);
       cost += (performance.now() - start - cost) * 0.1;
@@ -274,27 +285,66 @@ function paced(scene) {
 /*
  * Scenes start once the page has loaded and the browser is idle, so their setup and first frames don't compete with
  * loading the page (they were about half of the Home page's script time during load, 2026-12-16). The kit's
- * runtime, imported unmodified, still decides when a started scene draws: only on screen, in a visible tab. A canvas
- * gets data-live when its scene starts, and scene.css fades it in from there.
+ * runtime, imported unmodified, still decides when a started scene draws: only on screen, in a visible tab.
+ *
+ * Then they wait for the page to run steadily before they move or show: a scene draws its first frame and holds it
+ * (the pacer), and once STEADY page frames in a row have come on time (or after HOLD_MS), every canvas gets data-live,
+ * scene.css fades it in, and the scene eases up to speed from still. Started at once, a scene moved for a moment, froze
+ * while the browser caught up (setting the scenes up, its first drawing on a fresh GPU canvas, the page's other
+ * scripts), then went on (the owner, 2026-12-17; frames 400 to 800ms apart in a cold Chrome). A scene that starts
+ * later (scrolled into view) shows at once and only eases in. An eager scene (mountCanvasScene) starts and shows
+ * before all this, but holds its first frame too: the page's load is when the browser is busiest.
+ *
+ * Once a page, like the away watch: this file is bundled into more than one script, and each copy waiting for its own
+ * idle moment started the Space stars first and then froze them with the diagrams' setup.
  */
-const loaded = new Promise((resolve) => {
-  const idle = () =>
-    'requestIdleCallback' in window ? requestIdleCallback(() => resolve(), { timeout: 1000 }) : setTimeout(resolve, 200);
-  if (document.readyState === 'complete') idle();
-  else {
-    addEventListener('load', idle, { once: true });
-    // A slow third-party script holds the load event back; the scenes don't wait more than 4s for it.
-    setTimeout(resolve, 4000);
-  }
-});
+const STEADY = 10;
+const LATE = 0.05; // seconds between page frames that count as a stall; a 30 Hz screen is still steady
+const HOLD_MS = 3000;
+const opening = (globalThis[Symbol.for('qdrant.scene.opening')] ??= (() => {
+  const state = { steady: false };
+  state.loaded = new Promise((resolve) => {
+    const idle = () =>
+      'requestIdleCallback' in window ? requestIdleCallback(() => resolve(), { timeout: 1000 }) : setTimeout(resolve, 200);
+    if (document.readyState === 'complete') idle();
+    else {
+      addEventListener('load', idle, { once: true });
+      // A slow third-party script holds the load event back; the scenes don't wait more than 4s for it.
+      setTimeout(resolve, 4000);
+    }
+  });
+  // Registered first, so it watches the frames from the scenes' own setup on.
+  state.ready = state.loaded.then(
+    () =>
+      new Promise((resolve) => {
+        let last = -1;
+        let good = 0;
+        const tick = (now) => {
+          if (state.steady) return;
+          good = last >= 0 && now - last < LATE * 1000 ? good + 1 : 0;
+          last = now;
+          if (good >= STEADY) resolve();
+          else requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        setTimeout(resolve, HOLD_MS);
+      }),
+  );
+  state.ready.then(() => {
+    state.steady = true;
+  });
+  return state;
+})());
 
 function afterLoad(canvas, start) {
   let stop = null;
   let cancelled = false;
-  loaded.then(() => {
+  opening.loaded.then(() => {
     if (cancelled) return;
     stop = start();
-    canvas.dataset.live = '';
+    opening.ready.then(() => {
+      if (!cancelled) canvas.dataset.live = '';
+    });
   });
   return () => {
     cancelled = true;
