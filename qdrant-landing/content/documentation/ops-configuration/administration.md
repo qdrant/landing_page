@@ -222,3 +222,11 @@ Long sparse vectors increase memory usage and slow down filtering.
 Setting `sparse_config` caps the maximum length of sparse vectors for each named vector.
 
 {{< code-snippet path="/documentation/headless/snippets/strict-mode/sparse-config/" >}}
+
+### Require a Tenant Filter {version="1.21.0"}
+
+Setting `require_tenant_filter` to `true` enforces tenant filtering on reads (disabled by default). If the collection has a tenant index (`is_tenant`: `true`), filter-based reads must include a match condition (`value` or `any`) on a tenant key in the top-level `must` clause. Otherwise, Qdrant returns a strict mode error.
+
+{{< code-snippet path="/documentation/headless/snippets/strict-mode/require-tenant-filter/" >}}
+
+The check applies to all filter-based read operations, but not to retrieval by ID, updates, or individual prefetches. Tenant conditions in prefetches, `should`, `must_not`, or nested filters don't satisfy the requirement.
