@@ -3,11 +3,12 @@
        the target of a `type: reference` child. Pages Hugo keeps out of lists
        (`build.list: never`) and pages with `hideInSidebar` are not shown. */ -}}
 {{- $page := .page -}}
+{{- $head := partial "documentation/learn/series-head.html" $page -}}
 {{- $found := false -}}
 {{- range .section.RegularPagesRecursive -}}
   {{- if eq .Params.type "reference" -}}
     {{- with site.GetPage .Params.reference -}}
-      {{- if eq .RelPermalink $page.RelPermalink -}}{{- $found = true -}}{{- end -}}
+      {{- if or (eq .RelPermalink $page.RelPermalink) (eq .RelPermalink $head.RelPermalink) -}}{{- $found = true -}}{{- end -}}
     {{- end -}}
   {{- else if and (not .Params.hideInSidebar) (eq .RelPermalink $page.RelPermalink) -}}
     {{- $found = true -}}
