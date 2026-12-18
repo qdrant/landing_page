@@ -37,7 +37,7 @@ It is a remote server: there is nothing to install or run. [Supported clients](#
 
 ### Authentication
 
-Claude, Claude Code, ChatGPT, Codex, VS Code, GitHub Copilot CLI, Zed, and goose can authenticate using OAuth. The first time they connect, they open a login page in your browser.
+Claude, Claude Code, ChatGPT, Codex, VS Code, GitHub Copilot CLI, Google Antigravity, and opencode can authenticate using OAuth. The first time they connect, they open a login page in your browser.
 
 Other clients connect with a [Cloud Management Key](/documentation/cloud/authentication/) sent in an `Authorization` header. The clients that support OAuth can use a key too. The key's permissions decide what your assistant can do.
 
