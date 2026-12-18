@@ -215,6 +215,11 @@ Other noteworthy changes since version 1.20.0:
 - **Raise the Open Files Limit:** Set `resource_limits.raise_open_files_limit` to `true` to have Qdrant [raise its open files limit](/documentation/common-errors/#too-many-files-open-os-error-24) at startup. This helps when you can't run `ulimit`, such as in a distroless image.
 - **Startup Delay:** The new [`startup_delay_sec` setting](/documentation/ops-configuration/configuration/#configuration-options) makes Qdrant wait before loading any data, so you can inspect the storage of a node that fails on startup.
 - **Safer Snapshot Recovery:** When you disable [recovery from URLs](/documentation/snapshots/#recover-from-a-url-or-local-file) with `enable_snapshot_url_recovery: false`, nodes now also download shard snapshots only from the source peer. Shard transfers between peers keep working.
+- **Separate JWT Signing Secret:** By default, Qdrant signs [JWTs](/documentation/security/#granular-access-api-keys) with the API key, so rotating the key invalidates every token. With the new [`jwt_secret` setting](/documentation/security/#sign-jwts-with-a-separate-secret), JWTs get a secret of their own.
+- **Snapshots in the Background:** Use `wait=false` to [create or delete a snapshot](/documentation/snapshots/#create-snapshot) in the background, avoiding client timeouts on large collections.
+- **Limits on Collection Requests:** By default, a single request can now create at most 1,000 [shards](/documentation/scaling/distributed_deployment/#choosing-the-right-number-of-shards), and a collection can have at most 1,000 [named vectors](/documentation/manage-data/collections/#collection-with-multiple-vectors). You can change both limits with the new `storage.limits` settings. Qdrant also rejects [HNSW settings](/documentation/manage-data/indexing/#vector-index) above 2,048 for `m` and `payload_m`, and above 10,000 for `ef_construct`.
+- **Finite Vector Values Only:** Qdrant now only accepts finite [vector](/documentation/manage-data/vectors/) values. Writes that contain NaN or infinite values are rejected with an error. This covers dense, sparse, and multivectors.
+- **Greek Stemmer Fixes:** This release improves the Greek [`snowball` stemmer](/documentation/manage-data/indexing/#stemmer).
 
 For a full list of all changes in version 1.21, see the [changelog](https://github.com/qdrant/qdrant/releases/tag/v1.21.0).
 
@@ -232,6 +237,7 @@ Before upgrading, note the following changes:
 - **Collections without a main graph:** If you set `m` to 0 to turn off the main HNSW graph, for example for multitenancy, Qdrant may now build one anyway to support a full-text index or another payload index with many values per point. To prevent that, set `enable_hnsw: false` on that field's payload index.
 - **Rollback:** You can roll back collections created on version 1.21 only to version 1.20.2 or later. Versions before 1.21 ignore `indexing_effort` and use an `ef_construct` of 100.
 - **Nesting limits:** Payloads are limited to 100 nesting levels and prefetches to 64. Qdrant rejects deeper requests.
+- **Greek stemmer:** If you use the Greek stemmer, you need to [reindex your data](/documentation/upgrades/#upgrading-to-v121).
 
 Need help with your upgrade? Qdrant's [agentic tools](/documentation/agentic-tools/) can help your AI agent navigate upgrades, troubleshoot configurations, and answer questions about your Qdrant setup, whether you're on Qdrant Cloud or self-hosting.
 
