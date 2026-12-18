@@ -2,9 +2,8 @@
 
 The "Copy as Markdown" button. It copies the page's own Markdown output (the
 `index.md` that agents read), not a conversion of the rendered HTML. It lives
-in `lib/` because nothing in it belongs to either part: the documentation part
-renders it today, and the marketing part keeps the script wired so it works if
-a marketing page renders it.
+in `lib/` because nothing in it belongs to either part, though only the
+documentation part renders it today.
 
 | File | What it does |
 |---|---|
@@ -28,12 +27,13 @@ Three partials in `layouts/partials/common/copy-markdown/`:
 | Part | Where the button renders | CSS | JS |
 |---|---|---|---|
 | Documentation | the article header (`documentation/content-layout.html`, `documentation/page-top.html`) and the table of contents on `documentation`, `articles`, and `course` pages (`common/table-of-contents.html`) | every page with a Markdown output, right after `documentation.css` | pages that render the button |
-| Marketing | nowhere today | not called | pages that render the button |
+| Marketing | nowhere | not called | not called |
 
 The documentation part restyles the button where it sits, in
 `docs/css/partials/_table-of-contents.scss` and
-`docs/css/partials/documentation/_documentation-article.scss`. The marketing
-part's `_table-of-contents.scss` has a copy of the table of contents rules.
+`docs/css/partials/documentation/_documentation-article.scss`. A marketing
+page that renders the button would also need the CSS and JS partials, and
+`lib/vendor/bootstrap-popover.js`, which the marketing design doesn't load.
 
 ## Rules
 

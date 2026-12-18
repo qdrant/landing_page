@@ -1,6 +1,6 @@
 {
   "@type": "Event",
-  "@id": "{{- with .Params.link -}}{{- . -}}{{- else -}}{{- .Permalink -}}{{- end -}}#event",
+  "@id": "{{- with .Params.link -}}{{- . | absURL -}}{{- else -}}{{- .Permalink -}}{{- end -}}#event",
   "name": "{{- with .Params.event_name -}}{{- . | htmlEscape -}}{{- else -}}{{- .Title | htmlEscape -}}{{- end -}}",
   "description": {{ $description := printf "%s" (.Params.description | plainify | replaceRE "(\n)" "" | replaceRE "[^\\w\\s:\\[\\]{}\"]" "" | htmlEscape ) -}}"{{- $description -}}",
   {{- $image := "" -}}
@@ -9,7 +9,7 @@
   {{- if $image }}
   "image": ["{{- $image -}}"],
   {{- end }}
-  "url": "{{- with .Params.link -}}{{- . -}}{{- else -}}{{- .Permalink -}}{{- end -}}",
+  "url": "{{- with .Params.link -}}{{- . | absURL -}}{{- else -}}{{- .Permalink -}}{{- end -}}",
   "startDate": "{{- .Params.start -}}"{{- with .Params.end -}},
   "endDate": "{{- . -}}"{{- end -}},
   "eventStatus": "{{- with .Params.eventStatus -}}{{- . -}}{{- else -}}https://schema.org/EventScheduled{{- end -}}",
@@ -35,7 +35,7 @@
   {{- else if eq (lower (printf "%s" .Params.place)) "online" }}
   "location": {
     "@type": "VirtualLocation"{{- with .Params.link -}},
-    "url": "{{- . -}}"{{- end -}}
+    "url": "{{- . | absURL -}}"{{- end -}}
   },
   {{- else if .Params.place }}
   "location": {

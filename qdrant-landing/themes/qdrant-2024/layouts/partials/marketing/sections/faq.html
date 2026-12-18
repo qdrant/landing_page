@@ -1,0 +1,60 @@
+{{- /*
+  faq: questions and answers on the website's hairlines: no box around the list, a line between questions, the
+  answer in body text. Each question is a native <details>. Kit: web/sections/faq.tsx (2.0, 2026-12-04), spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/faq.
+
+  Params:
+    page        Page    required
+    header      map     required { kicker?, title, description?, action? { label, href } }
+    items       slice   split: maps of { question, answer?, list? }; a question without an answer is shown but cannot
+                        open (the kit's disabled item)
+    categories  slice   categories: maps of { label, items }
+    layout      string  optional: "split" (default: the heading on the left, the questions on the right, from lg) or
+                        "categories" (the same, with a plain menu of the categories under the heading, sticky from lg
+                        and following the scroll, js/contents.js; every category's questions on the right under its
+                        sub-heading). The narrow layout was removed (design lead, 2026-12-04)
+    id          string  optional, the section's id
+*/ -}}
+{{- if not .header }}{{ errorf "marketing/faq: header is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "split" -}}
+{{- if not (in (slice "split" "categories") $layout) }}{{ errorf "marketing/faq: layout %q is not split or categories (page %s)" $layout .page.File.Path }}{{ end -}}
+{{- if and (eq $layout "categories") (not .categories) }}{{ errorf "marketing/faq: categories needs categories (page %s)" .page.RelPermalink }}{{ end -}}
+{{- if and (ne $layout "categories") (not .items) }}{{ errorf "marketing/faq: items is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- $titleId := printf "%s-title" (urlize .header.title) -}}
+{{- $header := "" -}}
+{{- with .header }}
+  {{- $header = partial "marketing/components/section-header.html" (dict "id" $titleId
+      "kicker" .kicker "title" .title "description" .description "action" .action) }}
+{{- end -}}
+
+<section class="faq section" data-spacing="default" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
+  <div class="section__inner faq__inner">
+    {{- if eq $layout "categories" }}
+      {{- partial "marketing/require-js.html" (dict "page" .page "name" "contents") }}
+      {{- $base := printf "faq-%s" (urlize .header.title) }}
+    <div class="faq__aside">
+      {{ $header }}
+      <qd-contents class="faq__menu">
+        <nav aria-label="Categories">
+          <ul>
+            {{- range $i, $c := .categories }}
+            <li><a class="faq__menu-link" href="#{{ $base }}-{{ $i }}">{{ $c.label }}</a></li>
+            {{- end }}
+          </ul>
+        </nav>
+      </qd-contents>
+    </div>
+    <div class="faq__categories">
+      {{- range $i, $c := .categories }}
+      <div class="faq__category" id="{{ $base }}-{{ $i }}">
+        <h3 class="heading-card">{{ $c.label }}</h3>
+        {{ partial "marketing/lib/faq-questions.html" (dict "items" $c.items "name" (printf "%s-%d" $base $i)) }}
+      </div>
+      {{- end }}
+    </div>
+    {{- else }}
+    {{ $header }}
+    {{ partial "marketing/lib/faq-questions.html" (dict "items" .items "name" $titleId) }}
+    {{- end }}
+  </div>
+</section>

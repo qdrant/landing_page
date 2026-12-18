@@ -1,0 +1,75 @@
+{{- /*
+  events-list: upcoming and past events, each with a date block in mono (month, day, weekday), its type as a mono tag,
+  the title, a line, the place, and a link out. Kit: web/sections/events-list.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/events-list.
+
+  One event per row (between hairlines that reached the rails until 2026-12-14) (the kit's 2.0, 2026-12-05: the cards layout and the layout
+  prop are gone): the date on an icon tile's material in indigo, the year beside the type, the place after a map pin or,
+  for an online event ("Virtual", "Online"), a video camera; from md the date, the text, the place (14rem), and an
+  arrow side by side, a row without a link keeping the arrow's column.
+
+  Each group opens with its title as a kicker led by the brandmark's cube (lib/cube.html) and the count. Upcoming events come first, soonest
+  first; past events after, newest first: give them in that order. An event whose href is "#" (the site doesn't link
+  it) has no link. Links that leave the site open in a new tab, as the kit's.
+
+  Params:
+    page           Page    required
+    upcoming       slice   optional, maps of { date (ISO, "2026-11-24"), type, title, text?, location, time?, href }
+    past           slice   optional, the same
+    from           string  optional, a section's path ("events"): its pages become the events, after any given in
+                           upcoming and past. From each page's front matter: start (the date), type, title,
+                           description (the line), place (the location), and link (the href; no link, no link out).
+                           An event is upcoming until the end of its last day (end, else start) by the build date,
+                           then past; upcoming soonest first, past newest first
+    upcomingTitle  string  optional
+    pastTitle      string  optional
+    header         map     optional { kicker?, title, description? }
+    id             string  optional, the section's id
+
+  Example:
+    {{ partial "marketing/sections/events-list.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- $events := partial "marketing/lib/events-list-events.html" . -}}
+{{- $upcoming := $events.upcoming -}}
+{{- $past := $events.past -}}
+{{- if not (or $upcoming $past) }}{{ errorf "marketing/events-list: upcoming, past, or from is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- /* One layout, rows (the kit's 2.0, 2026-12-05: the cards layout was rejected, with the layout prop). */ -}}
+{{- $layout := "list" -}}
+{{- $n := add (.page.Store.Get "marketing-events-list" | default 0) 1 -}}
+{{- .page.Store.Set "marketing-events-list" $n -}}
+{{- $base := printf "events-list-%d" $n -}}
+{{- $groups := slice -}}
+{{- with $upcoming }}{{ $groups = $groups | append (dict "key" "upcoming" "title" $.upcomingTitle "events" .) }}{{ end -}}
+{{- with $past }}{{ $groups = $groups | append (dict "key" "past" "title" $.pastTitle "events" .) }}{{ end -}}
+{{- /* The section's name: its heading, else the first group's title. */ -}}
+{{- $labelId := "" -}}
+{{- if .header }}{{ $labelId = printf "%s-title" $base }}{{ else }}{{ with index $groups 0 }}{{ if .title }}{{ $labelId = printf "%s-%s" $base .key }}{{ end }}{{ end }}{{ end -}}
+
+<section class="events-list section" data-spacing="default" data-layout="{{ $layout }}"{{ with .id }} id="{{ . }}"{{ end }}{{ with $labelId }} aria-labelledby="{{ . }}"{{ end }}>
+  <div class="section__inner events-list__inner">
+    {{- with .header }}
+      {{- partial "marketing/components/section-header.html" (dict "id" (printf "%s-title" $base)
+          "kicker" .kicker "title" .title "description" .description) }}
+    {{- end }}
+    <div class="events-list__groups">
+      {{- range $g := $groups }}
+      {{- /* The group's name is a kicker, not a heading (the kit, design lead, 2026-12-05): 12px mono reads as a label,
+             so the group is a section labeled by its name, set in a <p> the way section-header sets a kicker. */}}
+      <section class="events-list__group"{{ with $g.title }} aria-label="{{ . }}"{{ end }}>
+        {{- with $g.title }}
+        <p class="kicker events-list__group-title" id="{{ $base }}-{{ $g.key }}">
+          {{- printf `<span class="events-list__node">%s</span>` (partial "marketing/lib/cube.html" .) | safeHTML }}
+          {{- . }}
+          <span class="events-list__count">{{ len $g.events }}</span>
+        </p>
+        {{- end }}
+        <ul class="events-list__list">
+          {{- range $g.events }}
+          {{ partial "marketing/lib/events-list-event.html" (dict "event" . "layout" $layout) }}
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+    </div>
+  </div>
+</section>

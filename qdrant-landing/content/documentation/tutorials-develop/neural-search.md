@@ -1,5 +1,6 @@
 ---
 title: Build a Semantic Search API
+nav_title: "Semantic Search API"
 short_description: "Build a semantic search service on Qdrant Cloud with free Cloud Inference embeddings, filtering, and a FastAPI search endpoint."
 description: "Tutorial: build a neural search service that embeds startup descriptions with Qdrant Cloud Inference, filters startups by city, and serves results through FastAPI."
 aliases:

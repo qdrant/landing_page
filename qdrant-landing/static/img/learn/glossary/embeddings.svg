@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="554.4" viewBox="0 0 400 396" role="img" aria-labelledby="glossary-embeddings-description">
+  <desc id="glossary-embeddings-description">Three phrases map to illustrative two-number vectors. A, fix a leaky tap, maps to [0.2, 0.7]. B, repair a dripping faucet, maps to [0.3, 0.6]. C, bake bread, maps to [0.8, 0.2]. Plotting each pair puts A and B close together and C farther away.</desc>
+  <rect x=".5" y=".5" width="399" height="395" rx="6" fill="var(--gl-figure-surface, #f0f3fa)" stroke="var(--gl-figure-line, #d3d9eb)"/>
+  <g fill="none" stroke="var(--gl-figure-line, #d3d9eb)">
+    <path d="M20 42h360m-360 31h360m-360 31h360m-360 31h360"/>
+    <path d="M189 168v180m90-180v180M99 258h180m-180-90h180"/>
+  </g>
+  <g fill="none" stroke="var(--gl-figure-muted, #656b7f)" stroke-width="1.5">
+    <path d="M185 26h49m-5-5 5 5-5 5"/>
+    <path d="M99 168v180h180"/>
+  </g>
+
+  <g font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">
+    <g fill="var(--gl-figure-muted, #656b7f)">
+      <text x="42" y="31">Text</text>
+      <text x="380" y="31" text-anchor="end">Example vector</text>
+      <text x="99" y="157" text-anchor="middle">Dimension 2</text>
+      <text x="189" y="386" text-anchor="middle">Dimension 1</text>
+      <g text-anchor="end">
+        <text x="91" y="174">1</text>
+        <text x="91" y="264">0.5</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="99" y="367">0</text>
+        <text x="189" y="367">0.5</text>
+        <text x="279" y="367">1</text>
+      </g>
+    </g>
+    <g fill="var(--gl-figure-text, #303547)">
+      <text x="42" y="63">fix a leaky tap</text>
+      <text x="42" y="94">repair a dripping faucet</text>
+      <text x="42" y="125">bake bread</text>
+      <g text-anchor="end">
+        <text x="380" y="63">[0.2, 0.7]</text>
+        <text x="380" y="94">[0.3, 0.6]</text>
+        <text x="380" y="125">[0.8, 0.2]</text>
+      </g>
+      <g font-weight="600">
+        <text x="22" y="63">A</text>
+        <text x="22" y="94">B</text>
+        <text x="22" y="125">C</text>
+        <text x="120" y="218">A</text>
+        <text x="165" y="246">B</text>
+        <text x="255" y="318">C</text>
+      </g>
+    </g>
+  </g>
+
+  <g stroke="var(--gl-figure-surface, #f0f3fa)" stroke-width="2">
+    <g fill="var(--gl-figure-accent, #6047ff)">
+      <circle cx="135" cy="222" r="6"/>
+      <circle cx="153" cy="240" r="6"/>
+    </g>
+    <circle cx="243" cy="312" r="6" fill="var(--gl-figure-secondary, #00838f)"/>
+  </g>
+</svg>

@@ -1,5 +1,6 @@
 ---
 title: "Semantic Search As You Type"
+nav_title: "Search As You Type"
 short_description: "Build a search-as-you-type box with Qdrant: prioritized batch queries, a prefix cache, and concurrent fallbacks."
 description: "Tutorial: build search-as-you-type on Qdrant with the Query API, using prioritized batch queries, a prefix cache with lookup_from, and concurrent fallbacks."
 social_preview_image: /articles_data/search-as-you-type/preview/social_preview.jpg

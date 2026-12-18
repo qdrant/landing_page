@@ -1,18 +1,18 @@
 ---
-label: HYBRID CLOUD DEPLOYMENT
-title: Run Qdrant Inside Your Own Infrastructure, Managed by Qdrant Cloud
-description: Get the managed experience of Qdrant Cloud without your data leaving your infrastructure. The data plane runs in your own Kubernetes cluster on AWS, GCP, Azure, or any conformant distribution, so you meet residency and compliance requirements.
-talkToUs:
-  text: Talk to Us
-  url: /contact-us/
-startFree:
-  text: Start Free
-  url: https://cloud.qdrant.io/signup
-feature: Manage every cluster from the central Qdrant Cloud control plane.
-img:
-  src: /img/hybrid-cloud-hero.png
-  mobileSrc: /img/hybrid-cloud-hero-mobile.png
-  alt: Hybrid cloud
-sitemapExclude: true
+section: hero
+# The hero's dust shape, its own on the website (the kit, design lead, 2026-12-14). Infinity: two loops joined, your environment and Qdrant's.
+pattern: [flow-infinity-dust]
+weight: 10
+layout: centered
+title: Managed Qdrant, Running in Your Own Infrastructure
+description: Your data stays in your own Kubernetes cluster, on AWS, GCP, Azure, or your own servers, so you can meet data residency and compliance rules. Qdrant manages the clusters for you.
+primary:
+  label: Talk to Us
+  href: "/contact-us/"
+secondary:
+  label: Start Free
+  href: https://cloud.qdrant.io/signup
+trust:
+- label: Manage every cluster from the central Qdrant Cloud control plane.
+  icon: layout-dashboard
 ---
-

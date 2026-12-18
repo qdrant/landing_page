@@ -1,10 +1,11 @@
 ---
-title: CrewAI
-short_description: "Back CrewAI's short-term and entity memory with Qdrant so role-playing agents can recall context, relationships, and past interactions reliably."
-description: "Use Qdrant as the memory store for CrewAI agents, powering short-term and entity memory with vector search for richer multi-agent collaboration."
+title: CrewAI Memory with Qdrant
+nav_title: CrewAI
+short_description: "Use Qdrant as a custom store for CrewAI's short-term and entity memory."
+description: "Store and search agent memories in Qdrant. This Python example uses CrewAI's earlier short-term and entity memory APIs."
 ---
 
-# CrewAI
+# CrewAI Memory with Qdrant {#crewai}
 
 [CrewAI](https://www.crewai.com) is a framework for orchestrating role-playing, autonomous AI agents. By leveraging collaborative intelligence, CrewAI allows agents to work together seamlessly, tackling complex tasks.
 

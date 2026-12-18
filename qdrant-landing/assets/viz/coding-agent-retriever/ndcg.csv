@@ -1,0 +1,6 @@
+system,type,new_citation_ndcg10,scifact_ndcg10
+voyage-4-large,Embedding model,0.852,0.820
+Qwen3-Embedding-8B,Embedding model,0.840,0.788
+text-embedding-3-large,Embedding model,0.834,0.777
+Astra's code,Agent-written keyword search,0.786,0.748
+BM25,Keyword baseline,0.722,0.686

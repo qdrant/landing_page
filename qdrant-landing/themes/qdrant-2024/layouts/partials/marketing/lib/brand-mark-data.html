@@ -1,0 +1,22 @@
+{{- /*
+  brand-mark-data: the diagram system's brandmarks, parsed from the pinned kit's diagrams/kit/brand-data.ts (generated
+  there from Simple Icons and the repo's own files). Call with partialCached.
+
+  Returns: dict of name to { x, y, w, h, paths: [{ d, rule }] }.
+*/ -}}
+{{- $src := os.ReadFile "node_modules/qdrant-brand-kit/diagrams/kit/brand-data.ts" -}}
+{{- $out := dict -}}
+{{- range findRESubmatch `(?s)\n  ([a-z0-9]+): \{\n(.*?)\n  \},` $src }}
+  {{- $name := index . 1 -}}
+  {{- $body := index . 2 -}}
+  {{- $box := findRESubmatch `box: \[([-\d.]+), ([-\d.]+)\]` $body 1 -}}
+  {{- $origin := findRESubmatch `origin: \[([-\d.]+), ([-\d.]+)\]` $body 1 -}}
+  {{- $paths := slice -}}
+  {{- range findRESubmatch `d: "([^"]+)"(?:,\s*rule: "([^"]+)")?` $body }}{{ $paths = $paths | append (dict "d" (index . 1) "rule" (index . 2)) }}{{ end -}}
+  {{- with $box }}
+    {{- $x := 0.0 }}{{ $y := 0.0 }}
+    {{- with $origin }}{{ $x = float (index (index . 0) 1) }}{{ $y = float (index (index . 0) 2) }}{{ end }}
+    {{- $out = merge $out (dict $name (dict "x" $x "y" $y "w" (float (index (index . 0) 1)) "h" (float (index (index . 0) 2)) "paths" $paths)) -}}
+  {{- end }}
+{{- end -}}
+{{- return $out -}}

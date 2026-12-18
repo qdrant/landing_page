@@ -21,6 +21,8 @@ To cater to diverse integration needs, the Qdrant Cloud API offers two primary i
 * **gRPC API**: For high-performance, low-latency, and type-safe communication. This is the recommended way for backend services and applications requiring maximum efficiency. The API is defined using Protocol Buffers.
 * **REST/JSON API**: A conventional HTTP/1.1 (and HTTP/2) interface with JSON payloads. This API is provided via a gRPC Gateway, translating RESTful calls into gRPC messages, offering ease of use for web clients, scripts, and broader tool compatibility.
 
+The [`qcloud` CLI](/documentation/cloud-automation/cloud-cli/) is a client of the gRPC API. Add the `--json` flag to a `qcloud` command to print the response as JSON, which makes it easy to use in scripts.
+
 You can find the API definitions and generated client libraries in our Qdrant Cloud Public API [GitHub repository](https://github.com/qdrant/qdrant-cloud-public-api).
 **Note:** The API is split into multiple services to make it easier to use.
 

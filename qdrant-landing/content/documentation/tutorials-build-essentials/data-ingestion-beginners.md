@@ -3,7 +3,7 @@ title: S3 Ingestion
 short_description: "Read documents from AWS S3 or any S3-compatible storage with boto3, embed them with FastEmbed, and load them into Qdrant with plain Python."
 description: "Tutorial: build a data ingestion pipeline in plain Python that reads reviews and images from S3 or S3-compatible storage, embeds them with FastEmbed, and stores them in Qdrant for semantic search."
 weight: 10
-partition: ecosystem
+partition: learn
 hideInSidebar: true
 social_preview_image: /documentation/examples/data-ingestion-beginners/social_preview.png
 aliases:

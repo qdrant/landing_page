@@ -18,6 +18,8 @@ Whether you’re getting started with Qdrant Open-Source or Cloud, this brief pr
 
 ## Retrieval Process {#retrieval-process}
 
+If you're new to similarity search, start with [What is a vector database?](/articles/what-is-a-vector-database/).
+
 Vector search is a transformative information retrieval technique that goes beyond keyword matching to find data based on semantic meaning. It begins with **embedding models**, which convert unstructured data (text, images, audio) into **dense vector embeddings**, fixed-length lists of numbers that represent the data's conceptual essence. These vectors are mapped into a high-dimensional **vector space**, where items with similar meanings are positioned closely together. This spatial organization allows a search for "climate change" to retrieve documents about "global warming," even if the exact words differ.
 
 ![Workflow Overview](/docs/gettingstarted/Orientation-Guide-Diagram-1.png)

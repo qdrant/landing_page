@@ -4,15 +4,16 @@ CSS and JS for the documentation part of the site: the `documentation`,
 `learn`, `course`, and `articles` sections. They load through
 `layouts/partials/documentation/css.html`, `js.html`, and `js-head.html`.
 
-This tree must not depend on the marketing part, which is going to be
-rewritten. Rules:
+This tree must not depend on the marketing part, which is the 2026 marketing
+design (`marketing/`) and shares nothing with it but `lib/`. Rules:
 
 - **Import only from `docs/`, `lib/`, or `node_modules`.** Never from
   `marketing/` or `shortcodes/`.
-- **Many files are deliberate copies of marketing files,** such as
-  `js/helpers.js` or `css/_bootstrap-tools.scss`. A fix to one goes into both
-  until the marketing rewrite replaces its copy.
-- **Code that is the same in both parts and belongs to neither goes in `lib/`,**
+- **Files such as `js/helpers.js` and `css/_bootstrap-tools.scss` were copies
+  of the old marketing design's files.** That design was removed in December
+  2026, so they are the documentation part's own now, with no copy to keep in
+  step.
+- **Code that both parts could use and that belongs to neither goes in `lib/`,**
   not here. See `assets/README.md`.
 
 `css/core.scss` and `css/documentation.scss` load on every documentation page.

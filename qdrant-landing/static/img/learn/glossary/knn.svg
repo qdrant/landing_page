@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="357" viewBox="0 0 400 255" role="img" aria-labelledby="glossary-knn-description">
+  <desc id="glossary-knn-description">A map with six bike stations. Lines connect your location to the three closest stations, labeled 1 to 3 from nearest to farthest.</desc>
+  <rect x=".5" y=".5" width="399" height="254" rx="6" fill="var(--gl-figure-surface, #f0f3fa)" stroke="var(--gl-figure-line, #d3d9eb)"/>
+  <g fill="none" stroke="var(--gl-figure-line, #d3d9eb)">
+    <path d="M30 54h340M30 103h340M30 152h340M30 201h340M66 30v195m67-195v195m67-195v195m67-195v195m67-195v195"/>
+  </g>
+  <g fill="none" stroke="var(--gl-figure-accent, #6047ff)" stroke-width="2">
+    <path d="M200 152l-46-49m46 49 55-44m-55 44 49 34"/>
+  </g>
+  <g fill="var(--gl-figure-surface, #f0f3fa)" stroke="var(--gl-figure-muted, #656b7f)" stroke-width="2">
+    <circle cx="66" cy="103" r="6"/>
+    <circle cx="267" cy="54" r="6"/>
+    <circle cx="334" cy="201" r="6"/>
+  </g>
+  <g fill="var(--gl-figure-accent, #6047ff)" stroke="var(--gl-figure-surface, #f0f3fa)" stroke-width="2">
+    <circle cx="154" cy="103" r="7"/>
+    <circle cx="255" cy="108" r="7"/>
+    <circle cx="249" cy="186" r="7"/>
+  </g>
+  <path d="M200 143l9 9-9 9-9-9z" fill="var(--gl-figure-query, #dc244c)" stroke="var(--gl-figure-surface, #f0f3fa)" stroke-width="2"/>
+  <g fill="var(--gl-figure-text, #303547)" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">
+    <text x="178" y="184">You</text>
+    <g font-weight="600">
+      <text x="263" y="192">1</text>
+      <text x="147" y="89">2</text>
+      <text x="269" y="114">3</text>
+    </g>
+    <text x="30" y="38" font-weight="600">k = 3</text>
+  </g>
+</svg>

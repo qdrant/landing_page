@@ -1,5 +1,6 @@
 ---
 title: Blue-Green Cluster Deployment
+nav_title: "Blue-Green Deployment"
 short_description: "Deploy changes to Qdrant with zero production risk using a blue-green cluster strategy: build and test on a new cluster, then switch traffic over."
 description: "Tutorial: use a blue-green cluster deployment to perform version upgrades, dataset refreshes, or resharding on Qdrant without risking production downtime."
 aliases:

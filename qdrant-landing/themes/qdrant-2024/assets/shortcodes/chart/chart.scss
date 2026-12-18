@@ -182,8 +182,10 @@ html .viz-tip[data-viz-theme='light'] {
     max-width: none;
   }
 
-  // Already drawn narrow, so scrolling would only hide columns.
-  .viz-figure--narrow .viz-figure__svg {
+  // These charts are composed to survive scaling to the phone column, so
+  // scrolling would only hide categories and the title that explains them.
+  .viz-figure--narrow .viz-figure__svg,
+  .viz-figure--mobile-fit .viz-figure__svg {
     width: 100%;
     max-width: 100%;
   }

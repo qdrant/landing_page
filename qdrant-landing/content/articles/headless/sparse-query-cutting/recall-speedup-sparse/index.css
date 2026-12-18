@@ -1,0 +1,54 @@
+/* Recall against speedup island. Scoped under .rs-fig. */
+.rs-fig {
+  display: block;
+  position: relative;
+}
+.rs-fig .rs-tick,
+.rs-fig .rs-axis {
+  fill: var(--qi-fg);
+  font-size: 14px;
+}
+.rs-fig .rs-tip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 90ms ease-out;
+  min-width: 15rem;
+  padding: 9px 11px;
+  border-radius: var(--qi-radius);
+  background: #111824;
+  border: 1px solid #303547;
+  color: #e2e7f5;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(11, 15, 25, 0.45);
+}
+.rs-fig .rs-tip.is-on {
+  opacity: 1;
+}
+.rs-fig .rs-tip__title {
+  margin-bottom: 5px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(226, 231, 245, 0.16);
+  font-weight: 600;
+}
+.rs-fig .rs-tip__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.rs-fig .rs-tip__k {
+  color: #898ea3;
+}
+.rs-fig .rs-tip__v {
+  font-weight: 600;
+}
+.rs-fig .rs-hit {
+  cursor: pointer;
+  outline: none;
+}
+.rs-fig .rs-hit:focus-visible {
+  stroke: var(--qi-fg);
+  stroke-width: 2;
+}

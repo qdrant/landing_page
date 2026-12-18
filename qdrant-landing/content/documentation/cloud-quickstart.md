@@ -16,7 +16,7 @@ aliases:
 
 <p align="center"><iframe width="560" height="315" src="https://www.youtube.com/embed/xvWIssi_cjQ?si=CLhFrUDpQlNog9mz&rel=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></p>
 
-Learn how to set up a dedicated cluster on Qdrant Managed Cloud and perform your first semantic search in just a few minutes. We'll use a sample dataset of menu items embedded with the `sentence-transformers/all-MiniLM-L6-v2` model via [Cloud Inference](/documentation/inference/). This is one of the free embedding models available on Qdrant Cloud. For a list of the available free and paid models, refer to the Inference tab of the Cluster Detail page in the Qdrant Cloud Console.
+Learn how to set up a dedicated cluster on Qdrant Managed Cloud and perform your first semantic search in just a few minutes. We'll use a sample dataset of menu items embedded with the `sentence-transformers/all-MiniLM-L6-v2` model via [Cloud Inference](/documentation/inference/). This model is available on every Qdrant Cloud cluster, including free-tier clusters. For a list of the available models, refer to the Inference tab of the Cluster Detail page in the Qdrant Cloud Console.
 
 ## 0. Get Started With a Coding Agent
 
@@ -38,6 +38,7 @@ After creating a cluster, store a Database API key and the cluster URL. You will
 ### Create a Cluster With the Cloud Console
 
 1. Sign up for a [Cloud account](https://cloud.qdrant.io/signup). You can register with your email, Google, or GitHub credentials.
+1. On the **Billing Details** screen in the [Cloud Console](https://cloud.qdrant.io/), add a credit card to create a free cluster. You will not be charged. See [Billing & Payments](/documentation/cloud-pricing-payments/#billing).
 1. In the [Cloud Console](https://cloud.qdrant.io/), under **Create a Free Cluster**, enter a cluster name and select your preferred cloud provider and region. Click **Create Free Cluster**.
 1. Copy your **API key** when prompted. You will need it to connect. Store it somewhere safe as it won't be displayed again.
 1. You will need the cluster URL later. Open your cluster in the Cloud Console and copy the cluster endpoint from the Cluster Detail page. Refer to [Endpoints and Ports](/documentation/cloud/cluster-access/#endpoints-and-ports).
@@ -53,6 +54,8 @@ Before you start, [install `qcloud`](/documentation/cloud-automation/cloud-cli/#
    ```sh
    qcloud auth login
    ```
+
+1. On the **Billing Details** screen in the [Cloud Console](https://cloud.qdrant.io/), add a credit card to create a free cluster. You will not be charged. See [Billing & Payments](/documentation/cloud-pricing-payments/#billing).
 
 1. Create a free cluster in the AWS `eu-central-1` region. The `free2` package is the free tier, and the `--wait` flag returns when the cluster is healthy.
 
@@ -112,6 +115,6 @@ You've just performed semantic search on real menu item data. The query "vegetar
 
 - Explore [filtering](/documentation/search/filtering/) to combine semantic search with structured queries
 - Learn about [collections](/documentation/manage-data/collections/) and advanced configuration options
-- Check out more [examples and tutorials](/documentation/tutorials-lp-overview/)
+- Check out more [examples and tutorials](/learn/examples/)
 - Install the [Qdrant Advisor skill](/documentation/agentic-tools/skills/#the-qdrant-advisor) so your coding agent gets current Qdrant guidance as you build
 - Run through the [Production Checklist](/documentation/production-checklist/) before deploying to production

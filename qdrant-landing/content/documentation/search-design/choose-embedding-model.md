@@ -223,7 +223,7 @@ Another decision to make is where to host the embedding model and how much infer
 
 Where the model runs affects latency and cost. Sending millions of documents to a model hosted far from your cluster adds network latency, and some cloud providers charge for the data transfer. Running a model near your application or Qdrant cluster can reduce those costs, but self-hosting takes expertise and infrastructure.
 
-**Qdrant Cloud Inference** generates dense, sparse, and multimodal embeddings inside Qdrant Cloud, or proxies requests to OpenAI, Cohere, and Jina, without requiring you to manage inference servers.
+**Qdrant Cloud Inference** generates dense, sparse, and multivector embeddings inside Qdrant Cloud, and proxies requests to OpenAI, Cohere, Jina AI, and OpenRouter for other models. You don't need to manage inference servers.
 
 <figure class="embedding-model-figure">
   <img src="/articles_data/how-to-choose-an-embedding-model/cloud-inference-flow.svg?v=20261021" alt="The client sends an upsert or query to Qdrant Cloud. Qdrant sends the document or image to an inference service with an embedding model, which returns embeddings to Qdrant." width="640" height="384" loading="lazy">

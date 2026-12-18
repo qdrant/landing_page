@@ -1,0 +1,32 @@
+/* Single-purpose classes. Keep this list short. */
+
+/* Visible only to screen readers. */
+.visually-hidden {
+  position: absolute !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* The "Skip to content" link: hidden until it gets keyboard focus. */
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--qd-spacing-8);
+  inset-inline-start: var(--qd-spacing-8);
+  z-index: 100;
+  padding: var(--qd-spacing-8) var(--qd-spacing-16);
+  border-radius: var(--qd-radius-sm);
+  background: var(--popover);
+  color: var(--foreground);
+  font-size: var(--qd-font-size-14);
+  transform: translateY(calc(-100% - var(--qd-spacing-16)));
+
+  &:focus-visible {
+    transform: none;
+  }
+}
