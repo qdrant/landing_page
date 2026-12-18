@@ -1,7 +1,7 @@
 ---
 title: Search Design
-short_description: Choose embedding models and apply payload filters to build search around your data and application needs.
-description: Design Qdrant search around your application with practical guidance on choosing embedding models, indexing payload fields, and filtering results.
+short_description: Choose embedding models, chunk your documents, and apply payload filters to build search around your data and application needs.
+description: Design Qdrant search around your application with practical guidance on choosing embedding models, chunking documents, indexing payload fields, and filtering results.
 partition: learn
 learning_kind: guides
 cascade:
