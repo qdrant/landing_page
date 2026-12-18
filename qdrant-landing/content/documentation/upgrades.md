@@ -21,9 +21,15 @@ Update the cluster first, then update the client SDKs. This prevents your applic
 
 ## Upgrading to v1.21
 
-As of v1.21.0, a collection stores the HNSW `ef_construct` as unset unless you set it explicitly. Only v1.20.2 and later can read such collections, so don't roll back to v1.20.0 or v1.20.1 after creating collections on v1.21.
+You can roll back collections created on version 1.21 only to version 1.20.2 or later. Versions before 1.21 ignore `indexing_effort` and use an `ef_construct` of 100.
 
 As of v1.21.0, the default `indexing_algorithm` is `auto`, which builds large segments with [PiPNN](/documentation/manage-data/indexing/#indexing-algorithm-and-pipnn) instead of HNSW insertion. Nothing is rebuilt on upgrade, and existing collections move over gradually as their segments are rebuilt from scratch. To keep the previous build method, set `indexing_algorithm` to `hnsw`.
+
+As of v1.21.0, if you set `m` to 0 to turn off the main HNSW graph, for example for [multitenancy](/documentation/manage-data/multitenancy/#calibrate-performance), Qdrant may build one anyway to support a full-text index or another payload index with many values per point. To prevent that, set [`enable_hnsw: false`](/documentation/manage-data/indexing/#disable-the-creation-of-extra-edges-for-payload-fields) on that field's payload index.
+
+As of v1.21.0, Qdrant limits [payloads](/documentation/manage-data/payload/#create-point-with-payload) to 100 nesting levels and [prefetches](/documentation/search/hybrid-queries/) to 64 nesting levels. It rejects deeper requests, including some that older versions accepted.
+
+As of v1.21.0, Qdrant fixes several wrong stems of the Greek [`snowball` stemmer](/documentation/manage-data/indexing/#stemmer). For example, `πιάνε` now stems to `πιαν` instead of `πιαανν`. Stems for other languages don't change. Qdrant computes stems when it indexes data, so data indexed with the Greek stemmer before v1.21 can stop matching queries for the affected words after the upgrade. To fix this, delete and recreate full-text payload indexes that use the `snowball` stemmer with `language: greek`, and re-ingest sparse vectors that server-side BM25 inference produced with the Greek stemmer. The same applies to Qdrant Edge, for `bm25_embed` and text indexes.
 
 ## Upgrading to v1.20
 
