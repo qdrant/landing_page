@@ -114,11 +114,11 @@ In our [benchmarks](/articles/sparse-query-cutting/) on 2 million documents, wit
 
 ![Section 4](/blog/qdrant-1.21.x/section-4.png)
 
-With [quantization](/documentation/manage-data/quantization/), Qdrant first searches a compressed copy of the vectors before optionally [rescoring](/documentation/manage-data/quantization/#rescoring-and-oversampling-results) the best candidates with the original vectors for better accuracy. Until now, rescoring happened per [segment](/documentation/manage-data/storage/): each segment of a shard rescored the full number of candidates, so a shard with many segments rescored many more vectors than needed.
+With [quantization](/documentation/manage-data/quantization/), Qdrant first searches a compressed copy of the vectors before optionally [rescoring](/documentation/manage-data/quantization/#rescoring) the best candidates with the original vectors for better accuracy. Until version 1.21, rescoring happened per [segment](/documentation/manage-data/storage/): each segment of a shard rescored the full number of candidates, so a shard with many segments rescored many more vectors than needed.
 
-Version 1.21 switches to rescoring per shard instead of per segment. Each segment now rescores just its share of the candidates, which is faster. The gain is largest when the original vectors are on disk and a shard has many segments.
+This release switches to rescoring per shard instead of per segment. Each segment returns its best candidates by quantized score, and the rescoring is now done by the shard. That means fewer vectors to rescore and faster searches. The gain is largest when the original vectors are on disk and a shard has many segments.
 
-Rescoring per shard is the default for new collections. Collections created before version 1.21 keep rescoring per segment. You can switch an existing collection to the new default without rebuilding anything, and the change applies to the next search. To switch, set `rescoring_strategy` to `auto`:
+Rescoring per shard is the default for new collections. Collections created before version 1.21 keep rescoring per segment. You can switch an existing collection to the new default without rebuilding anything, and the change applies to the next search. To switch, set [`rescoring_strategy`](/documentation/manage-data/quantization/#rescoring-strategy) to `auto`:
 
 ```http
 PATCH /collections/{collection_name}
@@ -127,7 +127,7 @@ PATCH /collections/{collection_name}
 }
 ```
 
-Rescoring fewer vectors can cause a drop in recall. If you see that, raise the [`oversampling` search parameter](/documentation/manage-data/quantization/#searching-with-quantization) to rescore more candidates.
+Rescoring fewer vectors can cause a drop in recall. If you see that, raise the [`oversampling` search parameter](/documentation/manage-data/quantization/#oversampling) to rescore more candidates.
 
 ## Query API Improvements
 
@@ -137,7 +137,7 @@ Several improvements to the [Query API](/documentation/search/hybrid-queries/) m
 
 ### Per-Prefetch Scores
 
-In a [hybrid query](/documentation/search/hybrid-queries/#hybrid-search), prefetches retrieve candidates, for example with a dense and a sparse vector, before fusing or rescoring them with the main query. Until now, the results only contained the final score. If you want to rerank the results yourself, or understand why a point ranks where it does, you often need the individual scores too. As of version 1.21, you can retrieve the individual scores by setting the new `with_prefetch_scores` parameter to `true`:
+In a [hybrid query](/documentation/search/hybrid-queries/#hybrid-search), prefetches retrieve candidates, for example with a dense and a sparse vector, before fusing or rescoring them with the main query. Until version 1.21, the results only contained the final score. If you want to rerank the results yourself, or understand why a point ranks where it does, you often need the individual scores too. As of version 1.21, you can retrieve the individual scores by setting the new `with_prefetch_scores` parameter to `true`:
 
 ```http
 POST /collections/{collection_name}/points/query
@@ -188,7 +188,7 @@ Each point's score is then the weighted sum of its normalized scores. The weight
 
 ### Partial Results in Batch Queries
 
-With the [batch Query API](/documentation/search/search/#batch-search-api), you can send several queries in one request. Until now, if one of them failed, for example because it referenced a point ID that doesn't exist, the whole batch failed. That's a problem for batch recommendations, where some of the referenced points may have been deleted.
+With the [batch Query API](/documentation/search/search/#batch-search-api), you can send several queries in one request. Until version 1.21, if one of them failed, for example because it referenced a point ID that doesn't exist, the whole batch failed. That's a problem for batch recommendations, where some of the referenced points may have been deleted.
 
 With this release, you can now keep the results of the other queries when one query fails. Set the new [`on_error` parameter](/documentation/search/search/#handle-errors-per-query) to `fail_query`:
 
