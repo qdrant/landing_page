@@ -1,6 +1,6 @@
 ---
-title: "Question Answering with LangChain and Qdrant"
-nav_title: "Q&A with LangChain"
+title: "Build a RAG Pipeline with LangChain and Qdrant"
+nav_title: "RAG with LangChain"
 short_description: "Build a retrieval-augmented question answering pipeline with LangChain, FastEmbed, Qdrant, and a chat model."
 description: "Tutorial: combine LangChain, a chat model like Claude or GPT, FastEmbed, and Qdrant to build a retrieval-augmented question answering pipeline in a few lines of code."
 social_preview_image: /articles_data/langchain-integration/preview/social_preview.jpg
@@ -9,6 +9,12 @@ author_link: https://medium.com/@lukawskikacper
 date: 2026-07-30T10:00:00+03:00
 aliases:
   - /articles/langchain-integration/
+  - /documentation/examples/rag-chatbot-scaleway/
+  - /documentation/tutorials/rag-chatbot-scaleway/
+  - /documentation/examples/natural-language-search-oracle-cloud-infrastructure-cohere-langchain/
+  - /documentation/tutorials/natural-language-search-oracle-cloud-infrastructure-cohere-langchain/
+  - /documentation/examples/rag-customer-support-cohere-airbyte-aws/
+  - /documentation/tutorials/rag-customer-support-cohere-airbyte-aws/
 weight: 20
 goal: RAG & Agents
 stack:
@@ -19,7 +25,7 @@ example_resources:
     url: https://colab.research.google.com/github/qdrant/examples/blob/master/langchain-integration/langchain_integration.ipynb
 ---
 
-# Build Question Answering with LangChain and Qdrant
+# Build a RAG Pipeline with LangChain and Qdrant
 
 | Time: 20 min | Level: Beginner | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qdrant/examples/blob/master/langchain-integration/langchain_integration.ipynb) |
 | --- | ----------- | ----------- |

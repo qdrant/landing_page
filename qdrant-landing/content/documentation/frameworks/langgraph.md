@@ -107,5 +107,6 @@ const graph = workflow.compile();
 
 ## Further Reading
 
+- [Agentic RAG with LangGraph](/documentation/tutorials-build-essentials/agentic-rag-langgraph/), a Qdrant tutorial
 - [LangGraph Documentation](https://langchain-ai.github.io/langgraph/)
 - [LangGraph Tutorial build basic chatbot](https://langchain-ai.github.io/langgraph/tutorials/get-started/1-build-basic-chatbot/)

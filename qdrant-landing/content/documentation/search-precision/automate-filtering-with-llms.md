@@ -5,7 +5,6 @@ description: "Automate filter construction in Qdrant by using an LLM to convert 
 weight: 10
 aliases:
     - /documentation/database-tutorials/automate-filtering-with-llms/
-hideInSidebar: true
 learning_kind: examples
 goal: Data & Filtering
 stack:

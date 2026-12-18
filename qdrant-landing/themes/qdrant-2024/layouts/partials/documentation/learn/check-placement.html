@@ -14,6 +14,13 @@
     {{- errorf "Learning content must be hosted in Learn: set `partition: learn` on %s" .Path -}}
   {{- end -}}
 {{- end -}}
+{{- /* Every tutorial is in a category, through its folder or a reference file,
+       so the gallery, breadcrumbs, and sidebars all list it. */ -}}
+{{- range where site.RegularPages "Params.learning_kind" "examples" -}}
+  {{- if not (partial "documentation/learn/tutorial-category.html" .) -}}
+    {{- errorf "Tutorial %s is in no category: add a `type: reference` file for it to a tutorial category" .Path -}}
+  {{- end -}}
+{{- end -}}
 {{- /* Every guide topic and tutorial category is listed in a Develop, Deploy,
        or Ecosystem sidebar by an expanded reference. */ -}}
 {{- $listed := slice -}}

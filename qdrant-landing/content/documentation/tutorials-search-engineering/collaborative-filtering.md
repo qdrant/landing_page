@@ -1,8 +1,11 @@
 ---
-title: Collaborative Filtering
+title: "Collaborative Filtering: Movie Recommendations with Sparse Vectors"
+nav_title: "Collaborative Filtering"
 aliases:
   - /documentation/tutorials/collaborative-filtering/
   - /documentation/advanced-tutorials/collaborative-filtering/
+  - /documentation/examples/recommendation-system-ovhcloud/
+  - /documentation/tutorials/recommendation-system-ovhcloud/
 short_description: "Build an effective movie recommendation system using collaborative filtering and Qdrant's similarity search."
 description: "Build an effective movie recommendation system using collaborative filtering and Qdrant's similarity search." 
 preview_image: /blog/collaborative-filtering/social_preview.png
@@ -16,7 +19,7 @@ example_resources:
     url: https://githubtocolab.com/qdrant/examples/blob/master/collaborative-filtering/collaborative-filtering.ipynb
 ---
 
-# Build a Recommendation System with Collaborative Filtering using Qdrant
+# Collaborative Filtering: Movie Recommendations with Sparse Vectors
 
 | Time: 45 min | Level: Intermediate | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://githubtocolab.com/qdrant/examples/blob/master/collaborative-filtering/collaborative-filtering.ipynb) |    |
 |--------------|---------------------|--|----|

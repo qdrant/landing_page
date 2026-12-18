@@ -1,5 +1,5 @@
 ---
-title: "FastEmbed: Qdrant's Efficient Python Library for Embedding Generation"
+title: "Generate Embeddings with FastEmbed"
 nav_title: "Embeddings with FastEmbed"
 short_description: "Generate text embeddings on CPU with FastEmbed, then embed, index, and search documents in Qdrant with qdrant-client."
 description: "Tutorial: generate embeddings with FastEmbed's quantized ONNX models, then use qdrant-client to embed, upload, and search documents in Qdrant."
@@ -16,7 +16,7 @@ stack:
   - FastEmbed
 ---
 
-# Generate Text Embeddings on CPU with FastEmbed and Qdrant
+# Generate Embeddings with FastEmbed
 
 | Time: 10 min | Level: Beginner |
 | --- | ----------- |

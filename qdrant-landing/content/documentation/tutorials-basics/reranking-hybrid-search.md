@@ -204,3 +204,5 @@ Reranking with late interaction models can dramatically improve the relevance of
 ## Conclusion
 
 Reranking with late interaction models is a powerful tool that boosts the relevance of search results, especially when combined with hybrid search methods. While it can add some latency due to its complexity, applying it to a smaller, pre-filtered subset of results ensures both speed and relevance.
+
+**See also:** [Rerank Search Results with Cohere Rerank](/documentation/search-precision/reranking-semantic-search/) to rerank with a hosted cross-encoder instead of a late interaction model.

@@ -1,5 +1,6 @@
 ---
-title: Snapshots
+title: "Back Up and Restore Qdrant with Snapshots"
+nav_title: "Backups and Snapshots"
 short_description: "Back up and restore Qdrant collections with snapshots across single-node and distributed multi-node clusters."
 description: "Tutorial: create, download, and restore Qdrant snapshots to back up collections or migrate data between single-node and distributed multi-node clusters."
 aliases:
@@ -11,7 +12,7 @@ stack:
   - Python
 ---
 
-# Backup & Restore Qdrant with Snapshots
+# Back Up and Restore Qdrant with Snapshots
 
 | Time: 20 min | Level: Beginner |  |    |
 |--------------|-----------------|--|----|

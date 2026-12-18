@@ -1,16 +1,14 @@
 ---
 title: Search Applications
-short_description: "Build search applications and APIs on Qdrant: semantic search, hybrid search, code search, and search as you type, plus the async client."
-description: "Tutorials for building search applications and APIs with Qdrant: semantic and hybrid search services, code search, search as you type, serverless search on AWS Lambda, and the async Python client."
-weight: 425
-is_empty: false
+# Holds tutorial files only. Use-case categories (tutorials-get-started and the
+# others with `learning_kind: examples`) list these pages with reference files.
 partition: learn
-learning_kind: examples
+build:
+  render: never
+# The cascade targets pages only, so the folder itself is not a category.
 cascade:
-  learning_kind: examples
+  - params:
+      learning_kind: examples
+    target:
+      kind: page
 ---
-
-# Search Application Tutorials
-*Build search apps and APIs with the Qdrant SDKs.*
-
-{{% include "content/documentation/headless/content/tutorials/develop.md" %}}
