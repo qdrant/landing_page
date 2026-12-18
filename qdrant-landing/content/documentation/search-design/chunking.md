@@ -107,29 +107,69 @@ Both illustrated model-based choices keep Export together and separate Billing. 
 
 The choice of chunk size, chunk boundary, and chunk overlap can affect retrieval performance. Hold documents, questions, models, search settings, and the retrieved-text budget fixed while changing one choice at a time. Equal result counts do not provide equal evidence budgets.
 
-This loop shows how to run one comparison. Each pass changes a single setting, fills the same budget with whole chunks, and scores the retrieved source positions against your labeled spans. The experiment in the next section implements it against a real Qdrant server.
+This script runs one small comparison on the export passage from earlier. It splits the passage two ways, stores each split in an in-memory Qdrant collection, retrieves for the export question with the same 30-word budget, and prints the required evidence that is missing. Install `qdrant-client` and `fastembed`, then replace the three passages and the question with your own text and labeled evidence to check your data.
+
+```python
+from fastembed import TextEmbedding
+from qdrant_client import QdrantClient, models
+
+PROCEDURE = "A complete export includes settings, documents, and attached files. Pause edits, export the project, and check the archive."
+EXCEPTION = "Linked files appear as references in the archive. Download linked files separately before sharing a full copy."
+BILLING = "Open Billing to find your invoices."
+QUESTION = "How do I share a complete export?"
+BUDGET = 30  # words of retrieved text, the same for every split
+
+words = f"{PROCEDURE} {EXCEPTION} {BILLING}".split()
+n1, n2 = len(PROCEDURE.split()), len(EXCEPTION.split())
+required = {"procedure": range(0, n1), "exception": range(n1, n1 + n2)}
+
+# Each chunk is a (start, end) range of word positions in the source.
+splits = {
+    "fixed 12 words": [(i, min(i + 12, len(words))) for i in range(0, len(words), 12)],
+    "paragraphs": [(0, n1), (n1, n1 + n2), (n1 + n2, len(words))],
+}
+
+model = TextEmbedding("sentence-transformers/all-MiniLM-L6-v2")
+client = QdrantClient(":memory:")
+query = next(iter(model.embed([QUESTION])))
+
+for name, spans in splits.items():
+    texts = [" ".join(words[a:b]) for a, b in spans]
+    client.create_collection(
+        name, vectors_config=models.VectorParams(size=384, distance=models.Distance.COSINE)
+    )
+    client.upload_collection(
+        name,
+        vectors=list(model.embed(texts)),
+        payload=[{"start": a, "end": b} for a, b in spans],
+    )
+    hits = client.query_points(name, query=query, limit=len(spans)).points
+
+    kept, used = set(), 0
+    for hit in hits:  # fill the budget with whole chunks, best match first
+        start, end = hit.payload["start"], hit.payload["end"]
+        if used + end - start <= BUDGET:
+            kept.update(range(start, end))
+            used += end - start
+
+    print(f"{name}: {used} of {BUDGET} words retrieved")
+    for label, positions in required.items():
+        missing = [words[i] for i in positions if i not in kept]
+        print(f"  {label}: {'complete' if not missing else 'missing ' + ' '.join(missing)}")
+```
+
+The script prints:
 
 ```text
-for config in configs:                      # change one setting per run
-    chunks = split(documents, config)       # keep source token offsets
-    index(embed(chunks))                    # same model, same search settings
-
-    for question in questions:
-        picked, used = [], 0
-        for chunk in search(question):      # ranked chunks
-            if used + chunk.tokens <= BUDGET:
-                picked.append(chunk)
-                used += chunk.tokens        # skip chunks that do not fit
-
-        found    = source positions in picked, each counted once
-        total    = sum of source tokens in picked, repeats counted
-        relevant = |found AND question.labeled_positions|
-        recall    = relevant / |labeled_positions|
-        precision = relevant / total
-        iou       = relevant / (total + |labeled_positions| - relevant)
-
-    report the mean recall, precision, and IoU for config
+fixed 12 words: 29 of 30 words retrieved
+  procedure: missing the project, and check the archive.
+  exception: missing Linked files appear as references in
+paragraphs: 24 of 30 words retrieved
+  procedure: complete
+  exception: missing Linked files appear as references in the archive. Download linked files separately before sharing a full copy.
 ```
+
+Neither split retrieves both pieces of evidence. The fixed windows cut through both passages, so each required span loses words. The paragraph chunks keep the procedure whole, but the 17-word exception no longer fits after it, so the budget fills with the short Billing paragraph instead. A budget of 40 words retrieves both required spans with either split, so the fix here is a larger budget, not a more elaborate splitter. The experiment in the next section applies the same evaluation to a real document against a real Qdrant server.
 
 ### Measure the Evidence Retrieved
 
@@ -167,7 +207,7 @@ Read the table as a guide to what to change next, not as a ranking. If retrieval
 
 After each change, read the lowest-scoring questions and decide whether evidence is missing, mixed with unrelated text, or repeated. These results describe one speech and these configurations, and the published excerpt labels can omit valid alternative evidence, so use them as a pattern to test on your own questions, not as a general winner.
 
-[Reproduce the experiment](https://github.com/qdrant/landing_page/blob/4a852ce1d509ed9ad3c19b2b30bffc0bed742ed2/qdrant-landing/content/documentation/headless/chunking/quality-experiment/README.md), download the [result table](/guides_data/chunking/quality-experiment/summary.csv), or inspect the [run metadata](/guides_data/chunking/quality-experiment/run-metadata.json).
+To rerun it, follow the [README](https://github.com/qdrant/examples/blob/fce06dc75cf9879fd04f0c43fb6b0cd2188cb97c/chunking-quality-experiment/README.md) in `qdrant/examples` at revision `fce06dc`. It starts a pinned Qdrant container and runs `run.py`, which downloads the inputs and writes the results. You can also read the saved [result table](https://github.com/qdrant/examples/blob/fce06dc75cf9879fd04f0c43fb6b0cd2188cb97c/chunking-quality-experiment/results/summary.csv) and [run metadata](https://github.com/qdrant/examples/blob/fce06dc75cf9879fd04f0c43fb6b0cd2188cb97c/chunking-quality-experiment/results/run-metadata.json).
 
 ### Check Answers Separately
 
@@ -207,8 +247,10 @@ Start with LangChain's [recursive text splitter](https://docs.langchain.com/oss/
 
 ### Further Reading
 
-- [Is Semantic Chunking Worth the Computational Cost?](https://arxiv.org/abs/2410.13070)
-- [Clever Chunking Methods Aren't (Always) Worth the Effort](https://mburaksayici.com/blog/2025/11/08/not-all-clever-chunking-methods-always-worth-it.html)
-- [Visualizing Chunking Impacts in Agentic RAG, Part 1](https://towardsdev.com/visualizing-chunking-impacts-in-agentic-rag-with-agno-qdrant-ragas-and-llamaindex-part-1-7fe1ee31f5a5)
-- [Greg Kamradt's five-level text-splitting walkthrough](https://www.youtube.com/watch?v=8OJC21T2SL4)
-- [You want to chunk really fast?](https://usefeyn.com/blog/you-want-to-chunk-really-fast/)
+Each link below helps with one decision after you have a first splitter running:
+
+- [Is Semantic Chunking Worth the Computational Cost?](https://arxiv.org/abs/2410.13070): Decide whether semantic splitting is worth its extra embedding work, using the comparison with fixed-size chunking.
+- [Clever Chunking Methods Aren't (Always) Worth the Effort](https://mburaksayici.com/blog/2025/11/08/not-all-clever-chunking-methods-always-worth-it.html): Check whether a simple splitter is enough before you adopt a more elaborate one.
+- [Visualizing Chunking Impacts in Agentic RAG, Part 1](https://towardsdev.com/visualizing-chunking-impacts-in-agentic-rag-with-agno-qdrant-ragas-and-llamaindex-part-1-7fe1ee31f5a5): Follow a pipeline that compares chunkers with Agno, Qdrant, Ragas, and LlamaIndex.
+- [Greg Kamradt's five-level text-splitting walkthrough](https://www.youtube.com/watch?v=8OJC21T2SL4): Watch the splitters, from simple character splits to semantic and agentic chunking, applied to the same text.
+- [You want to chunk really fast?](https://usefeyn.com/blog/you-want-to-chunk-really-fast/): Find where chunking time goes when ingestion speed becomes the bottleneck.
