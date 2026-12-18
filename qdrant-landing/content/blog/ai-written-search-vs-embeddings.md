@@ -67,7 +67,7 @@ I'd start with a strong embedding model. I'd try Astra's CPU-only ranker if I al
 ## Before You Share the Next "Agent Beat Embeddings" Post
 
 1. **Which embeddings?** Astra beat unsupervised CDE from 2024 on SciFact. Even text-embedding-3-large beat Astra on both datasets we tested.
-2. **Who got the labels?** Astra tuned on 809 SciFact claims. We ran the embedding models without tuning on that split.
+2. **Who got the labels?** Astra tuned on 809 SciFact claims. We ran the embedding models without tuning on that split. In [our earlier test of papr-embed-code-1](/blog/papr-embed-code/#full-results), we flagged SciFact because both model sizes trained on that split.
 3. **When did the test set become visible?** The gist reports repeated test scores during development. Our held-out runs scored the ranker after we froze it, and the SciFact result held up.
 
 Here's the headline I'd share. **Astra wrote a CPU-only ranker in under an hour that beat BM25, even on recent papers.** Save 'state of the art' for a benchmark that includes it.
