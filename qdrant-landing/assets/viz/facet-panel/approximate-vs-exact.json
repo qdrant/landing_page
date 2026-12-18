@@ -1,0 +1,31 @@
+{
+  "title": "Approximate and exact counts, by page level",
+  "kind": "grouped-columns",
+  "group": "level",
+  "series": "mode",
+  "colors": [
+    0,
+    1
+  ],
+  "valueLabels": true,
+  "width": 1100,
+  "height": 480,
+  "textScale": 1.0,
+  "legendLayout": "auto",
+  "views": [
+    {
+      "label": "Tag list",
+      "subtitle": "server time, lower is better",
+      "y": "Tag list",
+      "yLabel": "milliseconds",
+      "yMax": 4500
+    },
+    {
+      "label": "Attribute fields",
+      "subtitle": "server time, lower is better",
+      "y": "Attribute fields",
+      "yLabel": "milliseconds",
+      "yMax": 80
+    }
+  ]
+}

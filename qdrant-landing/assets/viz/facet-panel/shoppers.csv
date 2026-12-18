@@ -1,0 +1,19 @@
+metric,shoppers,Tag list,Attribute fields
+Panels per second,1,0.65,32.5
+Panels per second,2,1.11,65.47
+Panels per second,4,1.5,125.86
+Panels per second,8,1.73,159.08
+Panels per second,16,1.72,202.92
+Panels per second,32,1.73,202.04
+Wait of the slowest 5% (ms),1,2054.95,36.0
+Wait of the slowest 5% (ms),2,2453.91,33.08
+Wait of the slowest 5% (ms),4,3872.27,36.44
+Wait of the slowest 5% (ms),8,6979.1,56.24
+Wait of the slowest 5% (ms),16,13665.24,94.21
+Wait of the slowest 5% (ms),32,32011.96,202.2
+CPU per panel (ms),1,690.1,38.0
+CPU per panel (ms),2,703.1,37.5
+CPU per panel (ms),4,703.5,37.3
+CPU per panel (ms),8,707.0,36.8
+CPU per panel (ms),16,704.3,36.0
+CPU per panel (ms),32,709.6,36.3

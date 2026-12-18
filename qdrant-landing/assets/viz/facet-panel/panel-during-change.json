@@ -1,0 +1,22 @@
+{
+  "title": "The panel while a new attribute is written",
+  "kind": "lines-facet",
+  "facet": "metric",
+  "facetLabel": "{}",
+  "x": "phase",
+  "xLabel": "phase of the update",
+  "yLabel": "server time (ms, log scale)",
+  "yScale": "log",
+  "yDomain": [
+    1,
+    1000
+  ],
+  "series": [
+    "Tag list",
+    "Attribute fields"
+  ],
+  "unit": "ms",
+  "subtitle": "lower is better",
+  "height": 380,
+  "width": 760
+}

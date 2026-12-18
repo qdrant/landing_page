@@ -1,0 +1,18 @@
+{
+  "title": "Adding one attribute to a page of 44,000 products",
+  "subtitle": "client time of each step, lower is better",
+  "kind": "grouped-columns",
+  "group": "step",
+  "series": "layout",
+  "y": "seconds",
+  "yLabel": "seconds",
+  "yMax": 16,
+  "colors": [
+    0,
+    1
+  ],
+  "width": 980,
+  "height": 480,
+  "textScale": 1.4,
+  "legendLayout": "auto"
+}

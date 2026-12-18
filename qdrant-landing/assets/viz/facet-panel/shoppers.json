@@ -1,0 +1,31 @@
+{
+  "title": "Facet panels under load",
+  "kind": "lines-facet",
+  "facet": "metric",
+  "facetLabel": "{}",
+  "x": "shoppers",
+  "xLabel": "shoppers loading pages at the same time",
+  "yLabel": "log scale",
+  "yScale": "log",
+  "yDomains": {
+    "Panels per second": [
+      0.5,
+      500
+    ],
+    "Wait of the slowest 5% (ms)": [
+      10,
+      100000
+    ],
+    "CPU per panel (ms)": [
+      10,
+      1000
+    ]
+  },
+  "series": [
+    "Tag list",
+    "Attribute fields"
+  ],
+  "unit": "",
+  "height": 380,
+  "width": 1000
+}
