@@ -1,0 +1,5 @@
+/* ucp-architecture island: static drawing, scoped under .qi-ucp. Colors come
+   from the shared island tokens. */
+.qi-ucp { display: block; width: 100%; color: var(--qi-fg); }
+.qi-ucp svg { display: block; width: 100%; height: auto; }
+.qi-ucp svg text:not([font-family]) { font-family: inherit; }
