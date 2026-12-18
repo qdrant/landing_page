@@ -46,7 +46,7 @@ content:
       title: Pipelines
       description: Integrate Qdrant into your data infrastructure by connecting with popular data engineering tools.
       link:
-        url: /documentation/send-data/
+        url: /documentation/tutorials-data-ingestion/
         text: Read More
 partition: ecosystem
 hideInSidebar: true
@@ -79,7 +79,7 @@ build:
 
 - [Tutorials & Examples](/learn/examples/index.md): Every tutorial and example, filterable by category and stack.
 - [RAG & Agents](/documentation/tutorials-rag-agents/index.md) — Tutorials for RAG and AI agents with LangChain, LangGraph, CrewAI, DeepSeek, Neo4j, and more.
-- [Data Ingestion](/documentation/tutorials-data-ingestion/index.md) — Tutorials for loading data from S3, Hugging Face, Kafka, Databricks, and Apache Airflow.
+- [Data Ingestion](/documentation/tutorials-data-ingestion/index.md) — Tutorials for loading data from S3, Hugging Face, Databricks, and Apache Airflow.
 
 ## Resources
 
