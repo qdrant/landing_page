@@ -247,11 +247,11 @@ query_points(
 
 With this trick, P@4 for "cheapest first" on short queries went from 0.49 to 0.61, at the cost of showing products that are about $7 more expensive (median).
 
-The known caveat is that a fixed score threshold can leave a results page empty (42 of 440 short dev queries for us). That is fine when showing an irrelevant product is a bigger risk than showing nothing. Otherwise, set up a fallback: on our dev set, sorting the pool without the threshold whenever it left no product fixed every empty page, at the cost of a second request.
+The known caveat is that a fixed score threshold can leave a results page empty (42 of 440 short dev queries for us). That is fine when showing an irrelevant product is a bigger risk than showing nothing. Otherwise, set up a fallback.
 
 ### Evaluate the Result
 
-All six steps interact, and their effects don't simply add up. We scored the combination of all the steps against the baseline on the held-out eval set of 2,229 queries:
+All six (seven) steps interact, and their effects don't simply add up. We scored the combination of all the steps against the baseline on the held-out eval set of 2,229 queries:
 
 | Tool Call | Before | After | Change (95% interval) |
 |---|---|---|---|
@@ -265,7 +265,7 @@ These are offline search-focused metrics, so they do not tell you about purchase
 
 **Log, log, log...!** Set up logging and tracing from the very beginning. A/B testing wasn't trivial before, and now with agentic tool calling, it gets even less trivial, so you need some logged patterns to make business decisions on.
 
-## What's Next
+In any case:
 
 - Watch the [Agentic Shoppers webinar](https://www.youtube.com/live/_1KN71wFNM0) for the visual walkthrough of this guide.
 - Run every step on the fashion catalog with the [UCP demo](https://github.com/qdrant-labs/ucp-qdrant-demo), then on your own data.
