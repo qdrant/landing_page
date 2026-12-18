@@ -153,7 +153,6 @@ Qdrant is an AI-native vector search engine for storing, indexing, and searching
 ## Tutorials & Examples
 
 - [Tutorials](/learn/examples/index.md) — Hub for all tutorials covering basics, search engineering, retrieval quality, operations, migrations, and ecosystem integrations.
-- [Examples](/documentation/examples/index.md) — End-to-end code samples for RAG pipelines, hybrid search, multitenancy, recommendations, and multimodal search.
 
 ## Learn
 

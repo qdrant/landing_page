@@ -8,6 +8,9 @@ aliases:
   - /documentation/beginner-tutorials/hybrid-search-fastembed/
   - /documentation/tutorials-search-engineering/hybrid-search-fastembed/
   - /documentation/tutorials-develop/neural-search/
+  - /documentation/tutorials/neural-search/
+  - /documentation/beginner-tutorials/neural-search/
+  - /documentation/tutorials-search-engineering/neural-search/
 weight: 50
 goal: Search Quality
 stack:

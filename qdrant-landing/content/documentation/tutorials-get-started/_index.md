@@ -9,6 +9,7 @@ learning_kind: examples
 aliases:
   - /documentation/tutorials-basics/
   - /documentation/tutorials-develop/
+  - /documentation/beginner-tutorials/
 ---
 
 # Get Started Tutorials

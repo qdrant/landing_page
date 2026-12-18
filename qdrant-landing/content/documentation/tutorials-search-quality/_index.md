@@ -8,6 +8,7 @@ partition: learn
 learning_kind: examples
 aliases:
   - /documentation/tutorials-search-engineering/
+  - /documentation/advanced-tutorials/
 ---
 
 # Search Quality Tutorials

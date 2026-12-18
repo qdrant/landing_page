@@ -78,8 +78,8 @@ build:
 ## Integration Tutorials
 
 - [Tutorials & Examples](/learn/examples/index.md): Every tutorial and example, filterable by category and stack.
-- [Integration Examples](/documentation/tutorials-build-essentials/index.md) — Hands-on tutorials for agentic RAG, multimodal search, data ingestion, and automation integrations.
-- [End-to-End Projects](/documentation/examples/index.md) — End-to-end code samples for RAG pipelines, hybrid search, multitenancy, recommendations, and multimodal search.
+- [RAG & Agents](/documentation/tutorials-rag-agents/index.md) — Tutorials for RAG and AI agents with LangChain, LangGraph, CrewAI, DeepSeek, Neo4j, and more.
+- [Data Ingestion](/documentation/tutorials-data-ingestion/index.md) — Tutorials for loading data from S3, Hugging Face, Kafka, Databricks, and Apache Airflow.
 
 ## Resources
 
