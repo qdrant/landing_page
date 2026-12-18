@@ -1,7 +1,7 @@
 ---
 title: Search Quality
-short_description: "Improve result quality in Qdrant: reranking, multivector and late interaction search, sparse embeddings, and recall measurement."
-description: "Qdrant tutorials on retrieval quality: hybrid search with reranking, multivector and late interaction search, fine-tuned sparse embeddings, relevance feedback, and measuring ANN recall."
+short_description: "Improve the relevance of Qdrant search results."
+description: "Qdrant tutorials on retrieval quality: combine retrieval methods, rerank results, and measure how well search performs."
 weight: 415
 is_empty: false
 partition: learn

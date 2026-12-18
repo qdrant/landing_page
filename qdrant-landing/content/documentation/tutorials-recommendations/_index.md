@@ -1,7 +1,7 @@
 ---
 title: Recommendations
-short_description: "Build recommendation systems with Qdrant: collaborative filtering with sparse vectors and discovery with the Recommendation API."
-description: "Qdrant tutorials for recommendations: movie recommendations with collaborative filtering and sparse vectors, and a food discovery demo with the Recommendation API."
+short_description: "Build recommendation systems with Qdrant."
+description: "Qdrant tutorials for recommendation systems that suggest items from user behavior and item similarity."
 weight: 430
 is_empty: false
 partition: learn

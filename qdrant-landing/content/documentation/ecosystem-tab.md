@@ -78,8 +78,8 @@ build:
 ## Integration Tutorials
 
 - [Tutorials & Examples](/learn/examples/index.md): Every tutorial and example, filterable by category and stack.
-- [RAG & Agents](/documentation/tutorials-rag-agents/index.md) — Tutorials for RAG and AI agents with LangChain, LangGraph, CrewAI, DeepSeek, Neo4j, and more.
-- [Data Ingestion](/documentation/tutorials-data-ingestion/index.md) — Tutorials for loading data from S3, Hugging Face, Databricks, and Apache Airflow.
+- [RAG & Agents](/documentation/tutorials-rag-agents/index.md) — Tutorials for RAG and AI agents with common frameworks and models.
+- [Data Ingestion](/documentation/tutorials-data-ingestion/index.md) — Tutorials for loading data into Qdrant from files, datasets, and data platforms.
 
 ## Resources
 

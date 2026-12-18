@@ -1,7 +1,7 @@
 ---
 title: Get Started
-short_description: "Start building with Qdrant: semantic search, hybrid search, embeddings, and a first search API."
-description: "Qdrant tutorials for a first project: semantic search on Qdrant Cloud or locally, hybrid search, embeddings with FastEmbed, and a hybrid search API with FastAPI."
+short_description: "Build your first search application with Qdrant, from embeddings to a working search API."
+description: "Beginner Qdrant tutorials that take you from a first collection to a working search application."
 weight: 410
 is_empty: false
 partition: learn
@@ -16,4 +16,4 @@ aliases:
 
 {{< tutorial-list >}}
 
-For runnable notebooks, including the Qdrant 101 series on text, audio, and image data, see the [qdrant/examples](https://github.com/qdrant/examples) repository.
+For runnable notebooks, see the [qdrant/examples](https://github.com/qdrant/examples) repository.

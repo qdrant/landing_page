@@ -1,7 +1,7 @@
 ---
 title: RAG & Agents
-short_description: "Build retrieval-augmented generation and agents on Qdrant with LangChain, LangGraph, CrewAI, DeepSeek, Neo4j, and more."
-description: "Qdrant tutorials for RAG and AI agents: five-minute RAG, agentic RAG with LangGraph and CrewAI, GraphRAG with Neo4j, semantic caching, permissions with SpiceDB, and query decomposition."
+short_description: "Ground LLM answers and AI agents in your own data with Qdrant."
+description: "Qdrant tutorials for retrieval-augmented generation and AI agents, with Qdrant as the retrieval layer for common frameworks and models."
 weight: 420
 is_empty: false
 partition: learn

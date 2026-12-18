@@ -1,7 +1,7 @@
 ---
 title: Operations & Scale
-short_description: "Production operations tutorials for Qdrant: snapshots, migrations, sharding, and large-scale indexing for high-volume workloads."
-description: "Operate Qdrant at scale: tutorials covering snapshots, model migrations, time-based sharding, and large-scale indexing for production vector workloads."
+short_description: "Run Qdrant in production: secure, back up, migrate, and scale deployments."
+description: "Qdrant tutorials for production operations: security, backups, migrations, and scaling for high-volume workloads."
 weight: 445
 is_empty: false
 partition: learn
