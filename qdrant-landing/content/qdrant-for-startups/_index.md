@@ -15,4 +15,6 @@ cascade:
   # The section files: listed only here, never pages of their own.
   - target: { kind: page }
     build: { list: local, render: never, publishResources: false }
+aliases:
+  - /startups/
 ---

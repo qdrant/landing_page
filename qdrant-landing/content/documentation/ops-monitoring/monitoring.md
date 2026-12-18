@@ -7,6 +7,7 @@ aliases:
   - /documentation/monitoring
   - /documentation/ops-monitoring/monitoring
   - /documentation/operations/monitoring
+  - /documentation/guides/monitoring/
 ---
 
 # Monitoring & Telemetry

@@ -6,6 +6,7 @@ weight: 10
 cta: "Try dense and sparse vectors with your own data in Cloud."
 aliases:
   - /vectors
+  - /documentation/concepts/vectors/
 ---
 
 # Vectors

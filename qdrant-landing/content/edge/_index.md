@@ -13,7 +13,7 @@ seo_schema_json:
   - schema/organization-schema.json
   - schema/product-schema.json
   - schema/faq-schema.json
-aliases: [edge-beta, edge-beta/]
+aliases: [edge-beta]
 type: marketing/edge
 journeyTracking: true
 outputs: [html, markdown]

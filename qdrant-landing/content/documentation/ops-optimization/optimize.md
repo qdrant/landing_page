@@ -7,6 +7,8 @@ aliases:
   - /documentation/tutorials/optimize
   - /documentation/ops-optimization/optimize
   - /documentation/operations/optimize
+  - /documentation/guides/optimize/
+  - /documentation/guides/performance/
 ---
 
 # Optimizing Qdrant Performance: Three Scenarios

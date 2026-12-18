@@ -38,6 +38,10 @@ find "$public" -name '*.html' -size -2k -print0 |
     path=${path%index.html}
     if [ -z "$target" ]; then
       echo "alias-redirects: skipped $path (its alias page has no target)" >&2
+    elif [ -f "$public${path}index.md" ]; then
+      # Hugo does not report an alias that replaced a page's HTML; its Markdown shows it.
+      echo "alias-redirects: $path is an alias and also a page URL; remove one" >&2
+      exit 1
     elif [ "$path" != "$target" ]; then
       echo "$path  $target  301!"
       if [ -f "$public${target}index.md" ]; then echo "${path}index.md  ${target}index.md  301!"; fi

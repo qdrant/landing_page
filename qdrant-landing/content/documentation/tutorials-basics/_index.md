@@ -8,6 +8,8 @@ partition: learn
 learning_kind: examples
 cascade:
   learning_kind: examples
+aliases:
+  - /documentation/beginner-tutorials/
 ---
 
 # Basic Tutorials

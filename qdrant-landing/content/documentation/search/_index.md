@@ -7,6 +7,7 @@ partition: develop
 # Hugo serves /documentation/search/ as the alias page of search/search.md, so
 # the sidebar links straight to that first page.
 is_empty: true
+outputs: [html, rss]
 sitemap:
   disable: true
 ---
