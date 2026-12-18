@@ -19,6 +19,10 @@
       {{- $.page.Store.Set "markdownAliasPublished" true -}}
       {{- $_ := (resources.FromString (strings.TrimPrefix "/" $alias) $.content).Publish -}}
       {{- hugo.Store.SetInMap "markdownAliases" (strings.TrimSuffix "index.md" $rel) $alias -}}
+      {{- with $.page.OutputFormats.Get "html" -}}
+        {{- $listed := not (or $.page.Params.sitemapExclude $.page.Sitemap.Disable) -}}
+        {{- hugo.Store.SetInMap "htmlPages" (strings.TrimSuffix "index.md" $rel) (dict "url" .Permalink "listed" $listed) -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

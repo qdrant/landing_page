@@ -93,7 +93,7 @@ export const MARKDOWN_PAGES =
   /^\/(documentation|articles|course|learn)\/(.*\/)?$|^\/blog\/[^/]+\/$/;
 
 // The page's index.md as a response, or undefined to serve the HTML.
-async function markdownFor(request: Request): Promise<Response | undefined> {
+export async function markdownFor(request: Request): Promise<Response | undefined> {
   const url = new URL(request.url);
   // Edge functions run before redirects: let _redirects send qdrant.com away.
   if (url.hostname === "qdrant.com") return;

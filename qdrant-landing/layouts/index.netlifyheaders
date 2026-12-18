@@ -11,8 +11,17 @@
   {{- errorf "index.netlifyheaders: no Markdown aliases recorded; did NetlifyHeaders render before Markdown?" -}}
 {{- end -}}
 {{- with resources.Get "netlify/_headers" }}{{ .Content }}{{ end }}
-# Markdown alternates, one per page with a /path.md alias
+# Both Markdown URLs name the HTML as canonical. Only pages in the sitemap advertise their Markdown.
+{{ $html := hugo.Store.Get "htmlPages" | default dict -}}
 {{ range $path, $alias := $aliases -}}
+{{ with index $html $path -}}
+{{ if .listed -}}
 {{ $path }}
   Link: <{{ $alias }}>; rel="alternate"; type="text/markdown"
+{{ end -}}
+{{ $alias }}
+  Link: <{{ .url }}>; rel="canonical"
+{{ $path }}index.md
+  Link: <{{ .url }}>; rel="canonical"
+{{ end -}}
 {{ end -}}
