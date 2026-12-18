@@ -14,3 +14,4 @@ partition: ecosystem
 | [OpenLLMetry](/documentation/observability/openllmetry/) | Set of OpenTelemetry extensions to add Observability for your LLM application.         |
 | [Datadog](/documentation/observability/datadog/)         | Cloud-based monitoring and analytics platform.                                         |
 | [New Relic](/documentation/observability/newrelic/)      | Observability platform with native support for Prometheus metrics and OpenTelemetry.   |
+| [LogBrew](/documentation/observability/logbrew/)         | Observability platform for errors, logs, traces, metrics, and product analytics via OTLP/HTTP. |
