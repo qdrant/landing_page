@@ -14,8 +14,7 @@ text: "Qdrant 1.21: faster indexing and approximate sparse search"
 link:
   text: Read the release notes
   url: https://qdrant.tech/blog/qdrant-1.21.x/
-start: 2026-12-17T12:00:00.000Z
+start: 2026-12-18T00:00:00.000Z
 sitemapExclude: true
-end: 2026-12-31T12:00:00.000Z
 
 ---
