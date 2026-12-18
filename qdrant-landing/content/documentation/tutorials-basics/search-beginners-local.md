@@ -1,15 +1,14 @@
 ---
-title: Semantic Search 101 (Local Setup)
+title: "Semantic Search 101: Run Qdrant Locally in Python"
+nav_title: "Semantic Search 101 (Local)"
 short_description: "Build a semantic search engine locally with Qdrant in five minutes using sentence-transformer embeddings and the Python SDK."
 description: "Tutorial: build a local semantic search engine with Qdrant in minutes by encoding text into embeddings and running vector queries with the Python client."
-hideInSidebar: true
-goal: Get Started
 stack:
   - Python
   - Sentence Transformers
 ---
 
-# Build a Semantic Search Engine in 5 Minutes
+# Semantic Search 101: Run Qdrant Locally in Python
 
 | Time: 5 - 15 min | Level: Beginner |  |   |
 | --- | ----------- | ----------- |----------- |
@@ -48,7 +47,7 @@ pip install -U qdrant-client
 ```
 
 <aside role="status">
-This tutorial requires qdrant-client version 1.10 or higher.
+This tutorial requires qdrant-client version 1.10 or higher. It was last tested on December 18, 2026 with qdrant-client 1.20.1 and sentence-transformers 6.3.0.
 </aside>
 
 ### Import the Models
@@ -169,13 +168,13 @@ All data in Qdrant is organized by collections. In this case, you are storing bo
 client.create_collection(
     collection_name="my_books",
     vectors_config=models.VectorParams(
-        size=encoder.get_sentence_embedding_dimension(),  # Vector size is defined by used model
+        size=encoder.get_embedding_dimension(),  # Vector size is defined by used model
         distance=models.Distance.COSINE,
     ),
 )
 ```
 
-- The `size` parameter defines the size of the vectors for a specific collection. If their size is different, it is impossible to calculate the distance between them. 384 is the encoder output dimensionality. You can also use model.get_sentence_embedding_dimension() to get the dimensionality of the model you are using.
+- The `size` parameter defines the size of the vectors for a specific collection. If their size is different, it is impossible to calculate the distance between them. 384 is the output dimensionality of `all-MiniLM-L6-v2`, which `encoder.get_embedding_dimension()` returns.
 
 - The `distance` parameter lets you specify the function used to measure the distance between two points.
 

@@ -8,7 +8,6 @@ partition: learn
 social_preview_image: /documentation/examples/agentic-rag-crewai-zoom/social_preview.jpg
 aliases:
   - /documentation/agentic-rag-crewai-zoom/
-goal: RAG & Agents
 stack:
   - Python
   - Qdrant

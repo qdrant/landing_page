@@ -16,7 +16,7 @@
 {{ end }}
 <section class="example-library" id="example-library" aria-labelledby="examples-title">
   <h2 id="examples-title">Browse Tutorials &amp; Examples</h2>
-  <p>Filter the collection by category and stack, or search it. For Qdrant Cloud tasks, see <a href="/documentation/tutorials-and-examples/">Cloud Tutorials &amp; Examples</a>. To move data from another vector database, see the <a href="/documentation/migrate-to-qdrant/">Migration Tool</a>.</p>
+  <p>Filter the collection by category and stack, or search it. To move data from another vector database, see the <a href="/documentation/migrate-to-qdrant/">Migration Tool</a>.</p>
   <form class="example-library__filters" role="search" aria-label="Find a Tutorial or Example" hidden>
     <div>
       <label for="example-query">Search This Collection</label>
@@ -56,7 +56,7 @@
         {{ $categoryName = .Params.nav_title | default .Title }}
         {{ $categoryKey = path.Base .RelPermalink }}
       {{ end }}
-      <div class="col-12 col-lg-6" data-example data-category="{{ $categoryKey }}" data-stack="{{ delimit .Params.stack "|" }}" data-search="{{ printf "%s %s %s %s %s %s" $title $description $categoryName (.Params.goal | default "") (delimit .Params.stack " ") (delimit (.Params.keywords | default slice) " ") | lower }}">
+      <div class="col-12 col-lg-6" data-example data-category="{{ $categoryKey }}" data-stack="{{ delimit .Params.stack "|" }}" data-search="{{ printf "%s %s %s %s %s" $title $description $categoryName (delimit .Params.stack " ") (delimit (.Params.keywords | default slice) " ") | lower }}">
         <article class="docs-card example-library__card">
           {{ with $category }}<a class="docs-card__tag" href="{{ .RelPermalink }}">{{ $categoryName }}</a>{{ end }}
           <h3 class="docs-card__title"><a href="{{ $page.RelPermalink }}">{{ $title }}</a></h3>

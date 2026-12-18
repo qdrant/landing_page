@@ -1,6 +1,7 @@
 ---
-title: Multimodal Search
-short_description: "Build a multimodal, multilingual vector earch application with Cohere Embed 4.0 and Qdrant Cloud Inference that searches across image and text modalities."
+title: "Multimodal Search over Images and Text with Cohere Embed 4"
+nav_title: "Multimodal Search"
+short_description: "Build a multimodal, multilingual vector search application with Cohere Embed 4.0 and Qdrant Cloud Inference that searches across image and text modalities."
 description: "Combine Cohere Embed 4.0 with Qdrant Cloud Inference to power multimodal, multilingual vector search application over images and text using a shared embedding space."
 weight: 25
 partition: learn
@@ -10,7 +11,6 @@ aliases:
   - /documentation/advanced-tutorials/multimodal-search-fastembed/
   - /documentation/multimodal-search/
   - /documentation/tutorials-build-essentials/multimodal-search/
-goal: Multimodal Search
 stack:
   - Python
   - Cohere
@@ -20,7 +20,7 @@ example_resources:
     url: https://githubtocolab.com/qdrant/examples/blob/master/multimodal-search/Multimodal_Search_with_Cohere_and_Cloud_Inference.ipynb
 ---
 
-# Multimodal and Multilingual Vector Search with Cohere and Qdrant
+# Multimodal Search over Images and Text with Cohere Embed 4
 
 | Time: 15 min | Level: Beginner |Output: [GitHub](https://github.com/qdrant/examples/blob/master/multimodal-search/Multimodal_Search_with_Cohere_and_Cloud_Inference.ipynb)|[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://githubtocolab.com/qdrant/examples/blob/master/multimodal-search/Multimodal_Search_with_Cohere_and_Cloud_Inference.ipynb)   |
 | --- | ----------- | ----------- | ----------- |

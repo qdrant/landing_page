@@ -6,7 +6,6 @@ aliases:
   - /documentation/tutorials/async-api/
   - /documentation/database-tutorials/async-api/
 weight: 4
-goal: Operations
 stack:
   - Python
 ---

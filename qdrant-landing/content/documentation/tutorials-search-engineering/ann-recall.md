@@ -5,7 +5,6 @@ aliases:
   - /documentation/beginner-tutorials/retrieval-quality/
   - /documentation/tutorials-search-engineering/retrieval-quality/
 weight: 5
-goal: Search Quality
 stack:
   - Python
   - Web UI

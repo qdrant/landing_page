@@ -1,0 +1,12 @@
+{{- /* The page a series part hangs off: for a page with `nav_parent`, the page
+       of that file name in the same folder; otherwise the page itself. A
+       tutorial category lists only a series' first part, and the other parts
+       follow it, so they take its category, breadcrumbs, and sidebar entry. */ -}}
+{{- $head := . -}}
+{{- with .Params.nav_parent -}}
+  {{- $name := . -}}
+  {{- with $.Parent -}}
+    {{- range .RegularPages -}}{{- if eq .File.ContentBaseName $name -}}{{- $head = . -}}{{- end -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $head -}}

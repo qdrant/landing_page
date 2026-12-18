@@ -6,7 +6,6 @@ description: "A hands-on geo search tutorial for Qdrant: try geo filtering with 
 layout: immersive
 weight: 11
 partition: learn
-goal: Data & Filtering
 stack:
   - Python
 keywords:

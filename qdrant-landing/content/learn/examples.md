@@ -23,4 +23,7 @@ aliases:
   - /documentation/tutorials-ecosystem/
   - /articles/ecosystem/
   - /articles/practicle-examples/
+  - /documentation/tutorials-and-examples/
+  - /documentation/tutorials/
+  - /documentation/how-to/
 ---

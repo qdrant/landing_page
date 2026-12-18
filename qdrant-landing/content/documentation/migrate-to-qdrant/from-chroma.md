@@ -89,3 +89,5 @@ For Chroma Cloud, use these options. Chroma Cloud returns at most 300 records pe
 ## Next Steps
 
 After migration, verify your data arrived correctly with the [Migration Verification Guide](/documentation/migration-guidance/).
+
+To move a Chroma Cloud application that uses hybrid retrieval, follow [Migrate Hybrid Search from Chroma](/documentation/tutorials-operations/chroma-hybrid-retrieval-migration/).

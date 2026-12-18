@@ -6,7 +6,6 @@ description: "Tutorial: add a SpiceDB authorization node to a LangGraph RAG pipe
 weight: 27
 partition: learn
 date: 2026-11-12T00:00:00-08:00
-goal: RAG & Agents
 stack:
   - Python
   - LangGraph
@@ -24,6 +23,8 @@ keywords:
 example_resources:
   - label: Workshop Repository
     url: https://github.com/authzed/workshops/tree/main/secure-rag-pipelines
+aliases:
+  - /documentation/tutorials-build-essentials/fine-grained-permissions-spicedb/
 ---
 
 # Fine-Grained RAG Permissions with Qdrant and SpiceDB
