@@ -20,6 +20,15 @@ products:
   tone: purple
 emptyText: No releases for this product in this year.
 entries:
+- id: qdrant-v1.20.4
+  product: qdrant
+  date: "2026-12-15"
+  title: v1.20.4
+  kind: Patch
+  highlights:
+  - Fix consensus getting stuck when deleting a named vector from a collection with deferred points
+  links:
+  - { label: Full release notes, href: https://github.com/qdrant/qdrant/releases/tag/v1.20.4 }
 - id: cloud-free-usage-of-cloud-inference-embedding-models
   product: cloud
   date: "2026-12-02"
