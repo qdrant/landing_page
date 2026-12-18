@@ -1,8 +1,8 @@
 ---
-title: Rank Nearby Products With Geo Filters and Score Boosting
+title: Rank Nearby, In-Stock Products With Geo Filters and Score Boosting
 nav_title: "E-Commerce Search"
 short_description: Filter nearby pickup offers and balance relevance, free returns, and distance with Qdrant formula queries.
-description: Build e-commerce search on the Wayfair WANDS dataset with a geo payload index for pickup radius filtering and explainable score boosting in Qdrant.
+description: Build e-commerce search on the Wayfair WANDS dataset. Filter offers by pickup radius with a geo payload index, then boost scores with a formula you can inspect.
 layout: immersive
 weight: 17
 author: Ewa Szyszka
@@ -28,7 +28,7 @@ cta: "Try pickup-aware product search on a free Cloud cluster."
 
 {{< im kind="hero"
     eyebrow="E-commerce search tutorial"
-    lead="A shopper wants a writing desk they can pick up nearby. Build a search that filters offers by pickup radius, boosts the remaining offers with a free-returns bonus and a distance bonus, and checks the result against exact search and human relevance labels."
+    lead="A shopper wants a writing desk they can pick up nearby. Filter offers by pickup radius, then boost the remaining offers with a free-returns bonus and a distance bonus. Finally, check the result against exact search and human relevance labels."
     primary="Start the tutorial|#setup"
     secondary="Open the notebook|https://colab.research.google.com/github/qdrant/examples/blob/ee46e983b8b052501bca3703bf6f87990967364d/ecommerce-search/ecommerce-search.ipynb"
 >}}
@@ -80,7 +80,7 @@ By the end you will be able to do four things:
     id="explore"
     eyebrow="Explore the data"
     title="The WANDS Dataset"
-    intro="[Wayfair WANDS](https://github.com/wayfair/WANDS) has 42,994 home furnishing products and 233,448 human relevance judgments. Each judgment labels a product Exact, Partial, or Irrelevant for a query, so we can measure how good a ranking is. We use the 1,123 products judged for the query writing desk. WANDS has no stock, returns, or pickup data, so we simulate those fields from the product ID, and the maps on this page show the same idea in Amsterdam."
+    intro="[Wayfair WANDS](https://github.com/wayfair/WANDS) has 42,994 home furnishing products and 233,448 human relevance judgments. Each judgment labels a product Exact, Partial, or Irrelevant for a query, so we can measure how good a ranking is. We use the 1,123 products judged for the query writing desk. WANDS supplies the products and the labels, so we simulate stock, returns, and pickup points from the product ID. The maps on this page show the same idea in Amsterdam, while the steps and the notebook use simulated pickup points in Warsaw."
     glow=true
 >}}
 
@@ -89,7 +89,7 @@ By the end you will be able to do four things:
 {{< im kind="section"
     id="setup"
     eyebrow="Step 1"
-    title="Setting up the Search Engine"
+    title="Set Up the Search Engine"
     compact=true
 >}}
 
@@ -114,7 +114,7 @@ You can write the data preparation yourself or hand it to a coding agent.
 {{< im kind="section"
     id="filter"
     eyebrow="Step 2"
-    title="Nearby Pickup with Geo Filter"
+    title="Filter Offers by Pickup Radius"
     intro="A filter is a hard requirement. It decides which offers are eligible and never changes a score: an offer either passes every condition or is excluded."
     compact=true
 >}}
@@ -158,7 +158,7 @@ A formula query rescores the points that a prefetch returns. Here the prefetch a
     compact=true
 >}}
 
-`GeoDistance` computes the distance in meters from the shopper to an offer's `pickup_location`, and a Gaussian decay turns that distance into a number from 1 down to 0. The decay is 1 at the shopper and falls smoothly. The `scale` is the distance at which the decay equals the `midpoint`, so with 5,000 meters and 0.5, an offer 5 kilometers away gets half of the bonus and an offer 10 kilometers away gets 0.0625 of it. The bonus is the proximity weight times the decay. The next snippet puts both bonuses into one formula, and the lab shows how each term moves the score. Change the weights and watch which offers rise.
+`GeoDistance` computes the distance in meters from the shopper to an offer's `pickup_location`, and a Gaussian decay turns that distance into a number from 1 down to 0. The decay is 1 at the shopper and falls smoothly. The lab draws the equivalent form 0.5^((distance / scale)^2), which gives the same values. The `scale` is the distance at which the decay equals the `midpoint`, so with 5,000 meters and 0.5, an offer 5 kilometers away gets half of the bonus and an offer 10 kilometers away gets 0.0625 of it. The bonus is the proximity weight times the decay. The next snippet puts both bonuses into one formula, and the lab shows how each term moves the score. Change the weights and watch which offers rise.
 
 <div style="height: 1.5rem" aria-hidden="true"></div>
 
@@ -171,7 +171,7 @@ A formula query rescores the points that a prefetch returns. Here the prefetch a
 ![Eight ranked writing desks with stacked score bars for similarity, free-returns bonus, and proximity bonus, a formula line that shows the score of the first result as a sum, and the Gaussian proximity decay curve with an NDCG@5 readout.](/articles_data/ecommerce-search/score-lab.png)
 {{< /island >}}
 
-With the tutorial weights of 0.08 and 0.15, the Dells writing desk takes first place because its free returns and closer pickup outweigh a small similarity deficit, and all five results carry the WANDS label Exact. Recalibrate the weights when you change the embedding model, because the spread of its similarity scores changes what a bonus of 0.08 is worth.
+With the tutorial weights of 0.08 and 0.15, the Dells writing desk takes first place because its free returns and closer pickup outweigh a small similarity deficit, and all five results carry the WANDS label Exact. Recalibrate the weights when you change the embedding model, because a bonus of 0.08 is worth more or less depending on how widely its similarity scores spread.
 
 {{< im kind="end-section" >}}
 
@@ -189,7 +189,7 @@ With the tutorial weights of 0.08 and 0.15, the Dells writing desk takes first p
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="accuracy" >}}
 
-This collection has 1,123 points, so Qdrant can scan it fully and the recall is 1.0. The check becomes informative on a larger catalog, where the HNSW graph is used. A formula also rescores only the points that the prefetch returned, so the prefetch `limit` must cover every offer you want to promote. With a prefetch of three instead of all 1,123 points, all three of the top results from the full run are missing on this query.
+This collection has 1,123 points, so Qdrant can scan it fully and the recall is 1.0. The check becomes informative on a larger catalog, where the HNSW graph is used, and it covers the retrieval stage only. A formula rescores only the points that the prefetch returned, so the prefetch `limit` must cover every offer you want to promote. With a prefetch of three instead of all 1,123 points, all three top results from the full run are missing.
 
 **Shopper relevance** asks whether the ranked products suit the shopper, and only human labels can answer it. We score the top five against the WANDS labels with NDCG@5, which rewards relevant products near the top and reaches 1.0 when no better five eligible products exist under the labels.
 
@@ -197,7 +197,7 @@ This collection has 1,123 points, so Qdrant can scan it fully and the recall is 
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="relevance" >}}
 
-Both rankings score 1.0 because every top-five product carries the label Exact, so the labels cannot separate them. They also say nothing about pickup convenience or returns, which are our simulated fields. This is a single query, so tune the weights on development queries and confirm them on held-out ones.
+Both rankings score 1.0 because every top-five product carries the label Exact, so the labels cannot separate them. The labels also say nothing about pickup convenience or returns, which are simulated fields. Tune the weights on development queries and confirm them on held-out ones.
 
 {{< im kind="end-section" >}}
 
