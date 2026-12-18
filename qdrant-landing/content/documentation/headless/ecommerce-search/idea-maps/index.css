@@ -1,0 +1,49 @@
+/* idea-maps island of the e-commerce search tutorial. Scoped under .eci.
+   Colors are the --im-* tokens of the immersive layout, so both themes work. */
+
+.eci { display: block; text-align: left; }
+.eci .eci-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.eci .eci-panel { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--im-line); border-radius: 12px; background: color-mix(in srgb, var(--im-bg) 82%, transparent); overflow: hidden; color: var(--im-fg); }
+.eci .eci-head { display: grid; gap: 8px; padding: 16px 16px 12px; }
+.eci .eci-tag { width: fit-content; padding: 3px 8px; border: 1px solid var(--im-line-2); border-radius: 999px; font: 500 12px/1.2 var(--im-mono); color: var(--im-muted); }
+.eci .eci-title { margin: 0; font: 600 17px/1.3 var(--im-font); color: var(--im-fg); }
+.eci .eci-map { border-block: 1px solid var(--im-line); }
+.eci .eci-svg { display: block; width: 100%; touch-action: none; cursor: crosshair; }
+.eci .eci-svg:focus-visible { outline: 2px solid var(--im-violet); outline-offset: -2px; }
+.eci .eci-land { fill: color-mix(in srgb, var(--im-fg) 13%, var(--im-bg)); }
+.eci .eci-urban { fill: color-mix(in srgb, var(--im-fg) 7%, transparent); stroke: none; }
+.eci .eci-park { fill: color-mix(in srgb, var(--im-bg) 14%, transparent); stroke: none; }
+.eci .eci-water { fill: var(--im-bg); stroke: var(--im-bg); stroke-width: 0.5px; vector-effect: non-scaling-stroke; }
+.eci .eci-river { fill: none; stroke: var(--im-bg); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.eci .eci-road { fill: none; stroke: color-mix(in srgb, var(--im-fg) 30%, var(--im-bg)); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.eci .eci-road-0 { stroke-width: 2px; }
+.eci .eci-road-1 { stroke-width: 1.2px; }
+.eci .eci-road-2 { stroke-width: 0.7px; stroke: color-mix(in srgb, var(--im-fg) 22%, var(--im-bg)); }
+.eci .eci-credit { font: 400 10px var(--im-font); fill: var(--im-dim); paint-order: stroke; stroke: var(--im-bg); stroke-width: 3px; pointer-events: none; }
+.eci .eci-zone { fill: color-mix(in srgb, var(--im-teal) 7%, transparent); stroke: var(--im-teal); stroke-width: 2; stroke-dasharray: 6 5; pointer-events: none; }
+.eci .eci-heat { pointer-events: none; }
+.eci .eci-dot { fill: var(--im-teal); stroke: var(--im-bg); stroke-width: 1.2; pointer-events: none; }
+.eci .eci-dot.is-ret { fill: var(--im-violet); }
+.eci .eci-dot.is-off { fill: var(--im-dim); opacity: 0.6; }
+.eci .eci-leader { stroke: var(--im-fg); stroke-width: 1.2; opacity: 0.6; pointer-events: none; }
+.eci .eci-best { fill: none; stroke: var(--im-red, var(--im-orange)); stroke-width: 1.8; stroke-dasharray: 3 3; pointer-events: none; }
+.eci .eci-best.is-kept { stroke: var(--im-teal); }
+.eci .eci-rank circle { fill: var(--im-bg); stroke: var(--im-fg); stroke-width: 1.8; }
+.eci .eci-rank text { font: 600 11px var(--im-mono); fill: var(--im-fg); }
+.eci .eci-rank { pointer-events: none; }
+.eci .eci-pin { pointer-events: none; }
+.eci .eci-pin-ring { fill: color-mix(in srgb, var(--im-orange) 25%, transparent); stroke: var(--im-orange); stroke-width: 2.2; }
+.eci .eci-pin-dot { fill: var(--im-orange); }
+.eci .eci-caption { margin: 0; padding: 12px 16px 14px; font-size: 14px; line-height: 1.5; color: var(--im-muted); }
+.eci .eci-extra { margin-top: auto; display: grid; border-top: 1px solid var(--im-line); }
+.eci .eci-sl { display: grid; grid-template-columns: 84px minmax(0, 1fr) 54px; align-items: center; gap: 4px 10px; padding: 8px 16px 0; font-size: 13px; color: var(--im-muted); }
+.eci .eci-sl-l { font-weight: 500; color: var(--im-fg); }
+.eci .eci-val { font: 400 13px var(--im-mono); font-variant-numeric: tabular-nums; text-align: right; color: var(--im-fg); }
+.eci .eci-info { padding: 6px 16px 14px; font: 400 12.5px/1.4 var(--im-mono); font-variant-numeric: tabular-nums; color: var(--im-muted); }
+.eci .eci-extra > .eci-sl:last-child { padding-bottom: 14px; }
+.eci .eci-range { width: 100%; accent-color: var(--im-teal); }
+.eci .eci-range:focus-visible { outline: 2px solid var(--im-violet); outline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .eci .eci-grid { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; }
+}

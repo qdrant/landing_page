@@ -1,0 +1,7 @@
+---
+title: "Prepare the WANDS products for the tutorial"
+page: /documentation/tutorials-search-engineering/ecommerce-search/
+---
+Help me prepare the data for the e-commerce search tutorial. Start a local Qdrant server and create an AsyncQdrantClient named `client`. Download the Wayfair WANDS product, query, and label files from https://github.com/wayfair/WANDS and keep the products that have a label for query 418, "writing desk". Build one payload for each product from `product_name`, `product_description`, `in_stock`, `free_returns`, and `pickup_location`. Simulate the last three fields deterministically from the product ID: `in_stock` is false when the ID is divisible by 7, `free_returns` is true when it is divisible by 3, and `pickup_location` is the entry at the ID modulo 8 of the list (52.233, 21.020), (52.238, 21.035), (52.247, 20.985), (52.258, 21.096), (52.312, 21.043), (52.126, 21.034), (52.409, 21.014), (52.227, 20.909), given as latitude and longitude, and it is left out when the ID is divisible by 37. Embed each product as its name, a period, and its description with FastEmbed and BAAI/bge-small-en-v1.5, which gives 384 dimensions, and embed the query "writing desk" with `query_embed`.
+
+Finish by giving me five things named exactly `ids` (a list of integers), `vectors` (a NumPy array), `payloads` (a list of dicts), `query_vector` (a list of floats), and `label_by_id` (a dict from product ID to its WANDS label), and print the number of products and a few sample payloads so I can check them.
