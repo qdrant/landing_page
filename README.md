@@ -1044,7 +1044,7 @@ Run `qcloud cluster create`.
 
 ### Redirects
 
-When a page moves, add its old URL to the page's `aliases`. In the Netlify build, `automation/alias-redirects.sh` turns each alias into a forced 301 in the published `_redirects`, at the `# @alias-redirects` line of `static/_redirects`. An alias covers the HTML URL only. Write a rule by hand for anything else, such as a moved section or an old Markdown URL.
+When a page moves, add its old URL to the page's `aliases`. In the Netlify build, `automation/alias-redirects.sh` turns each alias into a forced 301 in the published `_redirects`, at the `# @alias-redirects` line of `static/_redirects`. It also writes rules for the old Markdown URLs, `/old/index.md` and `/old.md`. Write a rule by hand for anything else, such as a moved section.
 
 ### Structured data (Schema.org, JSON-LD)
 

@@ -7,6 +7,8 @@
 # path, Netlify answers with a real 301 instead. Hugo's page stays in place
 # for local previews, so the rule is forced (301!) to take precedence over it.
 #
+# Each alias also gets rules for its Markdown twins, /old/index.md and /old.md.
+#
 # The rules come from the pages Hugo wrote, not from each page's `aliases`:
 # Hugo's page lists leave out pages with `build.list: never`, and Hugo also
 # writes /page/1/ aliases for paginated sections, which no front matter lists.
@@ -38,6 +40,8 @@ find "$public" -name '*.html' -size -2k -print0 |
       echo "alias-redirects: skipped $path (its alias page has no target)" >&2
     elif [ "$path" != "$target" ]; then
       echo "$path  $target  301!"
+      if [ -f "$public${target}index.md" ]; then echo "${path}index.md  ${target}index.md  301!"; fi
+      if [ -f "$public${target%/}.md" ]; then echo "${path%/}.md  ${target%/}.md  301!"; fi
     fi
   done > "$rules"
 

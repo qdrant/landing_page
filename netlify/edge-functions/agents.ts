@@ -101,15 +101,13 @@ async function markdownFor(request: Request): Promise<Response | undefined> {
   if (!prefersMarkdown(request.headers.get("accept"))) return;
 
   url.pathname += "index.md";
-  const markdown = await fetch(url);
-  // No Markdown for this page (the homepage, for one): fall through to HTML.
+  const markdown = await fetch(url, { redirect: "manual" });
+  // No Markdown, or a redirect: fall through, so an old URL gets its 301.
   if (!markdown.ok) return;
 
   const headers = new Headers(markdown.headers);
   headers.set("Content-Type", "text/markdown; charset=utf-8");
   headers.set("Vary", "Accept");
-  // The final URL: an old page's index.md can redirect to the new page's.
-  headers.set("Content-Location", new URL(markdown.url).pathname);
   return new Response(markdown.body, { status: 200, headers });
 }
 
