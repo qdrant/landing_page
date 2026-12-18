@@ -6,4 +6,6 @@ category: rag-and-agents
 url: /articles/rag-and-agents/
 isCategoryPage: true
 weight: 50
+aliases:
+  - /articles/rag-and-genai/
 ---

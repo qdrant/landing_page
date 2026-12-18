@@ -8,6 +8,9 @@ aliases:
   - /documentation/install
   - /documentation/installation
   - /documentation/operations/installation
+  - /documentation/guides/installation/
+  - /download/
+  - /install/
 ---
 
 # Installation requirements

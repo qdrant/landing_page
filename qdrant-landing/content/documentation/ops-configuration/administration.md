@@ -7,6 +7,7 @@ aliases:
   - /documentation/administration
   - /documentation/ops-configuration/administration
   - /documentation/operations/administration
+  - /documentation/guides/administration/
 ---
 
 # Administration

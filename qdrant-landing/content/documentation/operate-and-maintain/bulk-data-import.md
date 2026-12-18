@@ -18,6 +18,7 @@ draft: false
 aliases:
   - /documentation/production-operations/bulk-data-import/
   - /articles/bulk-uploads-in-qdrant/
+  - /articles/indexing-optimization/
 ---
 
 # Bulk Uploading Data to Qdrant

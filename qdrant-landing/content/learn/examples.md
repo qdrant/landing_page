@@ -21,4 +21,6 @@ aliases:
   - /articles/demos-and-tutorials/
   - /documentation/tutorials-lp-overview/
   - /documentation/tutorials-ecosystem/
+  - /articles/ecosystem/
+  - /articles/practicle-examples/
 ---

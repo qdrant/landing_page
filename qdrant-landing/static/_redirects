@@ -11,89 +11,29 @@ https://qdrant.com/*  https://qdrant.tech/:splat  301!
 /marketing/  /  301!
 
 # Historical company and contributor posts moved to the blog
-/articles/geo-polygon-filter-gsoc/*  /blog/geo-polygon-filter-gsoc/:splat  301!
 /articles_data/geo-polygon-filter-gsoc/*  /blog/geo-polygon-filter-gsoc/:splat  301!
-/articles/web-ui-gsoc/*  /blog/web-ui-gsoc/:splat  301!
 /articles_data/web-ui-gsoc/*  /blog/web-ui-gsoc/:splat  301!
-/articles/seed-round/*  /blog/seed-round/:splat  301!
 /articles_data/seed-round/*  /blog/seed-round/:splat  301!
-/articles/cross-encoder-integration-gsoc/*  /blog/cross-encoder-integration-gsoc/:splat  301!
 /articles_data/cross-encoder-integration-gsoc/*  /blog/cross-encoder-integration-gsoc/:splat  301!
-/articles/dimension-reduction-qsoc/*  /blog/dimension-reduction-qsoc/:splat  301!
 /articles_data/dimension-reduction-qsoc/*  /blog/dimension-reduction-qsoc/:splat  301!
 
 /surveys/hybrid-saas    https://hybrid-cloud.qdrant.tech/    301
 /surveys/hybrid-saas/    https://hybrid-cloud.qdrant.tech/    301
 
-# Retired entry points with live replacements
-/startups/                           /qdrant-for-startups/                    301
-/download/                           /documentation/installation/             301
-/install/                            /documentation/installation/             301
-/documentation/advanced-tutorials/   /documentation/tutorials-search-engineering/  301
-/documentation/beginner-tutorials/   /documentation/tutorials-basics/        301
-/documentation/database-tutorials/   /documentation/tutorials-operations/    301
-
 # Rewrites for pages moved in PRs #2204 and #2212 (fixed in #2239)
 # /documentation/guides/ -> /documentation/operations/ or /documentation/manage-data/
-/documentation/guides/optimize/*                 /documentation/ops-optimization/optimize/:splat              301
-/documentation/guides/distributed_deployment/*   /documentation/scaling/distributed_deployment/:splat 301
-/documentation/guides/capacity-planning/*        /documentation/capacity-planning/:splat     301
-/documentation/guides/security/*                 /documentation/security/:splat              301
-/documentation/guides/monitoring/*               /documentation/ops-monitoring/monitoring/:splat            301
-/documentation/guides/configuration/*            /documentation/ops-configuration/configuration/:splat         301
-/documentation/guides/installation/*             /documentation/installation/:splat          301
-/documentation/guides/administration/*           /documentation/ops-configuration/administration/:splat        301
-/documentation/guides/quantization/*             /documentation/manage-data/quantization/:splat         301
-/documentation/guides/multiple-partitions/*      /documentation/manage-data/multitenancy/:splat         301
-/documentation/guides/multitenancy/*             /documentation/manage-data/multitenancy/:splat         301
-/documentation/guides/distributed-deployment/   /documentation/scaling/distributed_deployment/        301
-/documentation/guides/gpu/                        /documentation/ops-configuration/running-with-gpu/    301
-/documentation/guides/performance/                /documentation/ops-optimization/optimize/              301
 /documentation/guides/*                          /documentation/:splat                                  301
 
 # /documentation/concepts/ -> /documentation/search/, /documentation/manage-data/, or /documentation/operations/
-/documentation/concepts/explore/*                /documentation/search/explore/:splat                   301
-/documentation/concepts/filtering/*              /documentation/search/filtering/:splat                 301
-/documentation/concepts/hybrid-queries/*         /documentation/search/hybrid-queries/:splat            301
-/documentation/concepts/collections/*            /documentation/manage-data/collections/:splat          301
-/documentation/concepts/indexing/*               /documentation/manage-data/indexing/:splat             301
-/documentation/concepts/vectors/*                /documentation/manage-data/vectors/:splat              301
-/documentation/concepts/storage/*                /documentation/manage-data/storage/:splat              301
-/documentation/concepts/snapshots/*              /documentation/snapshots/:splat             301
-/documentation/concepts/optimizer/*              /documentation/ops-optimization/optimizer/:splat             301
-/documentation/concepts/inference/*              /documentation/inference/:splat                        301
 /documentation/concepts/*                        /documentation/:splat                                  301
 
-# Cloud quickstart URL change in PR #1615
-/documentation/quickstart-cloud/*               /documentation/cloud-quickstart/:splat                  301
-# Operations pages moved to documentation root (docs reorganization)
-/documentation/operations/distributed_deployment/*                /documentation/distributed_deployment/:splat                      301
-
 # Operations sub-pages moved to new sub-sections (docs reorganization)
-/documentation/operations/running-with-GPU/*                      /documentation/ops-configuration/running-with-GPU/:splat          301
 /documentation/operations/*                                       /documentation/deploy-intro/:splat                                301
 
-# Search tutorials reorg
-/documentation/tutorials/slicing-filter/*  /documentation/tutorials-search-engineering/slicing-filter/:splat  301!
-/documentation/tutorials-search-engineering/neural-search/*  /documentation/tutorials-develop/neural-search/:splat  301!
-/documentation/tutorials/neural-search/*  /documentation/tutorials-develop/neural-search/:splat  301!
-/documentation/beginner-tutorials/neural-search/*  /documentation/tutorials-develop/neural-search/:splat  301!
-/documentation/advanced-tutorials/graphrag-qdrant-neo4j/*  /documentation/examples/graphrag-qdrant-neo4j/:splat  301!
-
 # High-traffic missing pages
-/documentation/hybrid-search/   /documentation/search/hybrid-queries/    301
 /documentation/scroll/           /documentation/manage-data/points/#scroll-points       301
-/documentation/discovery/        /documentation/search/explore/           301
-
-# Semantic caching article moved to Tutorials (HTML and Markdown).
-/articles/semantic-cache-ai-data-retrieval/*  /documentation/tutorials-build-essentials/semantic-cache/:splat  301!
-/blog/semantic-cache-ai-data-retrieval/*  /documentation/tutorials-build-essentials/semantic-cache/:splat  301!
-
-# Unpublished indexing-optimization article superseded by bulk-uploads-in-qdrant
-/articles/indexing-optimization/*  /documentation/operate-and-maintain/bulk-data-import/:splat  301!
-
-# ACORN blog post converted into an internals article
-/blog/filtered-vector-search-acorn/   /articles/filtered-vector-search-acorn/   301
+/documentation/scroll/index.md   /documentation/manage-data/points/index.md            301
+/documentation/scroll.md          /documentation/manage-data/points.md                  301
 
 # Permanent redirects for pages moved into Guides (HTML and Markdown).
 # Force redirects so generated Hugo alias files cannot shadow the HTTP 301.
@@ -105,61 +45,15 @@ https://qdrant.com/*  https://qdrant.tech/:splat  301!
 /articles_data/sparse-embeddings-ecommerce-part-5/*  /documentation/tutorials/sparse-embeddings-ecommerce-part-5/:splat  301!
 /documentation/improve-search/*  /documentation/search-evaluation/:splat  301!
 
-# Data Migration tutorial merged into Migrate to Qdrant
-/documentation/tutorials-operations/migration/*   /documentation/migrate-to-qdrant/:splat   301!
-/documentation/database-tutorials/migration/*     /documentation/migrate-to-qdrant/:splat   301!
-
-# Retired embedding provider pages: the agent-facing index.md goes to the directory's index.md,
-# and the bare path and every other path under them, including a stray sub-path, go to the directory itself
-/documentation/embeddings/fusion-embedding-2/index.md  /documentation/embeddings/index.md  301!
-/documentation/embeddings/fusion-embedding-2/*         /documentation/embeddings/  301!
-/documentation/embeddings/fusion-embedding-2           /documentation/embeddings/  301!
-/documentation/embeddings/aleph-alpha/index.md         /documentation/embeddings/index.md  301!
-/documentation/embeddings/aleph-alpha/*                /documentation/embeddings/  301!
-/documentation/embeddings/aleph-alpha                  /documentation/embeddings/  301!
-/documentation/integrations/aleph-alpha/index.md       /documentation/embeddings/index.md  301!
-/documentation/integrations/aleph-alpha/*              /documentation/embeddings/  301!
-/documentation/integrations/aleph-alpha                /documentation/embeddings/  301!
-/documentation/examples/aleph-alpha-search/index.md    /documentation/embeddings/index.md  301!
-/documentation/examples/aleph-alpha-search/*           /documentation/embeddings/  301!
-/documentation/examples/aleph-alpha-search             /documentation/embeddings/  301!
-/documentation/tutorials/aleph-alpha-search/index.md   /documentation/embeddings/index.md  301!
-/documentation/tutorials/aleph-alpha-search/*          /documentation/embeddings/  301!
-/documentation/tutorials/aleph-alpha-search            /documentation/embeddings/  301!
-/documentation/embeddings/premai/index.md              /documentation/embeddings/index.md  301!
-/documentation/embeddings/premai/*                     /documentation/embeddings/  301!
-/documentation/embeddings/premai                       /documentation/embeddings/  301!
-/documentation/embeddings/mixpeek/index.md             /documentation/embeddings/index.md  301!
-/documentation/embeddings/mixpeek/*                    /documentation/embeddings/  301!
-/documentation/embeddings/mixpeek                      /documentation/embeddings/  301!
-/documentation/embeddings/snowflake/index.md           /documentation/embeddings/index.md  301!
-/documentation/embeddings/snowflake/*                  /documentation/embeddings/  301!
-/documentation/embeddings/snowflake                    /documentation/embeddings/  301!
-
 # Learn Guide topics: preserve HTML and both Markdown URL forms.
 /documentation/search-patterns/*  /documentation/search-design/:splat  301!
 
 # Final Article topics. Preserve old category HTML and Markdown routes.
-/articles/core-concepts/*  /articles/vector-search-fundamentals/:splat  301!
-/articles/mastering-search/*  /articles/embedding-research/:splat  301!
-/articles/search-quality/*  /articles/relevance-and-evaluation/:splat  301!
-/articles/production-ops/*  /articles/qdrant-internals/:splat  301!
-/articles/data-exploration/*  /articles/relevance-and-evaluation/:splat  301!
 /articles/vector-search-manuals.md  /articles/embedding-research.md  301!
-/articles/vector-search-manuals/*  /articles/embedding-research/:splat  301!
-/articles/vector-search-manuals  /articles/embedding-research/  301!
 /articles/machine-learning.md  /articles/embedding-research.md  301!
-/articles/machine-learning/*  /articles/embedding-research/:splat  301!
-/articles/machine-learning  /articles/embedding-research/  301!
 /articles/ecosystem.md  /learn/examples.md  301!
-/articles/ecosystem/*  /learn/examples/:splat  301!
-/articles/ecosystem  /learn/examples/  301!
 /articles/practicle-examples.md  /learn/examples.md  301!
-/articles/practicle-examples/*  /learn/examples/:splat  301!
-/articles/practicle-examples  /learn/examples/  301!
 /articles/rag-and-genai.md  /articles/rag-and-agents.md  301!
-/articles/rag-and-genai/*  /articles/rag-and-agents/:splat  301!
-/articles/rag-and-genai  /articles/rag-and-agents/  301!
 /articles/indexing-optimization.md  /documentation/operate-and-maintain/bulk-data-import.md  301!
 
 # Deploy tab reorganization: Getting Started moved into Managed Cloud (cloud/),
@@ -178,7 +72,3 @@ https://qdrant.com/*  https://qdrant.tech/:splat  301!
 /gpu-indexing/                     /  301!
 /quantization/                     /  301!
 /migrate-from-chroma/              /  301!
-/vector-space-day-sf-26/agenda/    /events/  301!
-/vector-space-day-sf-26/           /events/  301!
-/vector-space-day-sf-26-recap/     /events/  301!
-/lp/lucene/                        /lp/elasticsearch/  301!

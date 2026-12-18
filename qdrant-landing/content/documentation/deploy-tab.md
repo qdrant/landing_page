@@ -7,6 +7,7 @@ breadcrumb: false
 aliases:
   - /documentation/deploy-intro
   - /documentation/cloud-intro
+  - /documentation/operations/
 content:
   - partial: documentation/banners/banner-b
     title: Deploy Qdrant

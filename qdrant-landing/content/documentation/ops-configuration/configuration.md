@@ -7,6 +7,7 @@ aliases:
   - /guides/configuration/
   - /documentation/ops-configuration/configuration
   - /documentation/operations/configuration
+  - /documentation/guides/configuration/
 ---
 
 # Configuration

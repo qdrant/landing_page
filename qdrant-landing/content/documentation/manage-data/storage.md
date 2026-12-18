@@ -6,6 +6,7 @@ weight: 25
 cta: "Try on-disk storage options without managing infrastructure."
 aliases:
   - ../storage
+  - /documentation/concepts/storage/
 ---
 
 # Storage

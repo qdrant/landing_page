@@ -7,6 +7,7 @@ is_empty: false
 aliases:
   - how-to
   - tutorials
+  - /documentation/advanced-tutorials/
 partition: learn
 learning_kind: examples
 cascade:

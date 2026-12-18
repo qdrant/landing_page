@@ -9,6 +9,7 @@ aliases:
   - /documentation/cloud/capacity-sizing
   - /documentation/capacity-planning
   - /documentation/operations/capacity-planning
+  - /documentation/guides/capacity-planning/
 ---
 # Capacity Planning
 
