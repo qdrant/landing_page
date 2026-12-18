@@ -1,8 +1,8 @@
 {
   "banner": {
-    "message": "Qdrant 1.20: BM25 hybrid search without sparse vectors; a code tokenizer, faster nested filters, and more.",
-    "link": "https://qdrant.tech/blog/qdrant-1.20.x/",
+    "message": "Qdrant 1.21: faster index builds by default, approximate sparse search, and weighted hybrid fusion.",
+    "link": "https://qdrant.tech/blog/qdrant-1.21.x/",
     "link_text": "Release notes"
   },
-  "latest_version": "1.20.0"
+  "latest_version": "1.21.0"
 }
