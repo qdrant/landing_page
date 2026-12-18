@@ -24,6 +24,8 @@ keywords:
 example_resources:
   - label: Workshop Repository
     url: https://github.com/authzed/workshops/tree/main/secure-rag-pipelines
+aliases:
+  - /documentation/tutorials-build-essentials/fine-grained-permissions-spicedb/
 ---
 
 # Fine-Grained RAG Permissions with Qdrant and SpiceDB
