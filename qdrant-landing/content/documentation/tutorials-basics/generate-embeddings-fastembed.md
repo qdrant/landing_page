@@ -10,7 +10,6 @@ date: 2026-07-30T10:00:00+03:00
 aliases:
   - /articles/fastembed/
 weight: 20
-goal: Get Started
 stack:
   - Python
   - FastEmbed

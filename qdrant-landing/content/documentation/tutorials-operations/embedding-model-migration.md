@@ -6,7 +6,6 @@ description: "Tutorial: switch embedding models in Qdrant with zero downtime by 
 aliases:
   - /documentation/tutorials/embedding-model-migration/
 weight: 15
-goal: Operations
 stack:
   - Python
   - TypeScript

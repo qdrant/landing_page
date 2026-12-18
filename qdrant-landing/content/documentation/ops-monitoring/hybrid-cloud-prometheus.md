@@ -3,7 +3,6 @@ title: Monitoring with Grafana and Prometheus
 short_description: "Monitor Qdrant Hybrid Cloud and Private Cloud deployments by deploying Prometheus and Grafana into your Kubernetes cluster."
 description: "Set up Prometheus and Grafana in Kubernetes to scrape metrics from Qdrant Hybrid Cloud and Private Cloud databases for end-to-end observability."
 weight: 15
-goal: Operations
 stack:
   - Prometheus
   - Grafana

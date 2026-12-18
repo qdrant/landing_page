@@ -7,7 +7,6 @@ description: "Store multivector late interaction embeddings with Qdrant's turbo4
 weight: 14
 aliases:
   - /documentation/tutorials-search-engineering/multivector-turbo4/
-goal: Search Quality
 stack:
   - Python
 example_resources:

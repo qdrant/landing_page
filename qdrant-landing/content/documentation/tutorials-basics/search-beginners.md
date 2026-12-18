@@ -8,7 +8,6 @@ aliases:
   - /documentation/tutorials/mighty.md/
   - /documentation/tutorials/search-beginners/
   - /documentation/beginner-tutorials/search-beginners/
-goal: Get Started
 stack:
   - Python
   - Cloud Inference

@@ -11,7 +11,6 @@ aliases:
   - /documentation/advanced-tutorials/multimodal-search-fastembed/
   - /documentation/multimodal-search/
   - /documentation/tutorials-build-essentials/multimodal-search/
-goal: Multimodal Search
 stack:
   - Python
   - Cohere

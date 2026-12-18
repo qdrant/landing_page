@@ -10,7 +10,6 @@ aliases:
   - /documentation/rag-deepseek/
   - /documentation/examples/cohere-rag-connector/
   - /documentation/tutorials/cohere-rag-connector/
-goal: RAG & Agents
 stack:
   - Python
   - FastEmbed

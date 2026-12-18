@@ -6,7 +6,6 @@ weight: 10
 aliases:
     - /documentation/database-tutorials/automate-filtering-with-llms/
 learning_kind: examples
-goal: Data & Filtering
 stack:
   - Python
   - FastEmbed

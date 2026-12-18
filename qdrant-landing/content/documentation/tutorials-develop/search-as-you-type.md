@@ -10,7 +10,6 @@ date: 2023-08-14T00:00:00+01:00
 aliases:
   - /articles/search-as-you-type/
 weight: 60
-goal: Search Quality
 stack:
   - Python
   - FastEmbed

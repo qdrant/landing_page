@@ -1,8 +1,8 @@
 import { bindFilterForm } from './filter-form';
 import { keepContextState } from './nav-context-keys.js';
 
-// The gallery used to filter by goal (`?goal=Get+Started`). Goals are now search keywords,
-// so an old link searches for its goal instead of showing everything.
+// The gallery used to filter by goal (`?goal=Get+Started`). Use-case categories replaced goals,
+// and an old link searches for its goal's words, which match the category names.
 function migrateGoalParam() {
   const url = new URL(window.location.href);
   const goal = url.searchParams.get('goal');

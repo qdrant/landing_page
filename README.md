@@ -409,7 +409,7 @@ When moving an existing page into a guide topic, preserve its original date, add
 To add a tutorial:
 
 1. Create a Markdown page in the appropriate tutorial section, or copy an existing tutorial and remove its old aliases and publication dates. Use `draft: true` while writing.
-2. Fill in `title`, `short_description` (or `description`), and `stack`. The tutorial's section sets its category. Add optional `keywords` (older tutorials use `goal` the same way) for collection search and `example_resources` for direct code or notebook links.
+2. Fill in `title`, `short_description` (or `description`), and `stack`. A reference file in a category sets its category. Add optional `keywords` for collection search and `example_resources` for direct code or notebook links.
 3. Set `date` (or `publishDate`) to the publication date and preview with the existing Hugo server (`--buildDrafts` / `-D` includes drafts). Set `draft: false` when ready and submit the normal content PR.
 
 ```yaml

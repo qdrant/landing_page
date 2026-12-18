@@ -9,7 +9,6 @@ description: "Optimizing PDF retrieval at scale with Qdrant and Vision Large Lan
 weight: 4
 preview_image: /documentation/tutorials/pdf-retrieval-at-scale/social_preview.png
 social_preview_image: /documentation/tutorials/pdf-retrieval-at-scale/social_preview.png
-goal: Multimodal Search
 stack:
   - Python
   - ColPali

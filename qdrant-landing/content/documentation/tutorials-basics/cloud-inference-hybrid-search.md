@@ -6,7 +6,6 @@ description: "Build a hybrid search engine on Qdrant Cloud that fuses dense embe
 weight: 40
 aliases:
   - /documentation/tutorials-and-examples/cloud-inference-hybrid-search/
-goal: Get Started
 stack:
   - Python
   - TypeScript

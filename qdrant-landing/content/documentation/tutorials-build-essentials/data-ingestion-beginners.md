@@ -7,7 +7,6 @@ partition: learn
 social_preview_image: /documentation/examples/data-ingestion-beginners/social_preview.png
 aliases:
   - /documentation/data-ingestion-beginners/
-goal: Data & Filtering
 stack:
   - Python
   - S3

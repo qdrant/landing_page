@@ -7,7 +7,6 @@ weight: 45
 social_preview_image: /blog/hybrid-cloud-llamaindex/hybrid-cloud-llamaindex-tutorial.png
 aliases:
   - /documentation/tutorials/hybrid-search-llamaindex-jinaai/
-goal: RAG & Agents
 stack:
   - Python
   - LlamaIndex

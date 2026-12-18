@@ -9,7 +9,6 @@ aliases:
   - /documentation/search-precision/reranking-hybrid-search/
   - /documentation/advanced-tutorials/reranking-hybrid-search/
   - /documentation/tutorials-search-engineering/reranking-hybrid-search/
-goal: Search Quality
 stack:
   - Python
   - TypeScript

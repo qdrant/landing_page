@@ -6,7 +6,6 @@ description: "Improve semantic search and RAG quality in Qdrant by adding a rera
 weight: 1
 date: 2024-11-27T10:27:44-08:00
 learning_kind: examples
-goal: Search Quality
 stack:
   - Python
   - Cohere

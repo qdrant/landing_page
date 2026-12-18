@@ -16,7 +16,6 @@ aliases:
   - /documentation/examples/rag-customer-support-cohere-airbyte-aws/
   - /documentation/tutorials/rag-customer-support-cohere-airbyte-aws/
 weight: 20
-goal: RAG & Agents
 stack:
   - Python
   - LangChain

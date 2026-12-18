@@ -12,7 +12,6 @@ aliases:
   - /documentation/beginner-tutorials/neural-search/
   - /documentation/tutorials-search-engineering/neural-search/
 weight: 50
-goal: Search Quality
 stack:
   - Python
   - FastEmbed

@@ -3,7 +3,6 @@ title: "Semantic Search 101: Run Qdrant Locally in Python"
 nav_title: "Semantic Search 101 (Local)"
 short_description: "Build a semantic search engine locally with Qdrant in five minutes using sentence-transformer embeddings and the Python SDK."
 description: "Tutorial: build a local semantic search engine with Qdrant in minutes by encoding text into embeddings and running vector queries with the Python client."
-goal: Get Started
 stack:
   - Python
   - Sentence Transformers

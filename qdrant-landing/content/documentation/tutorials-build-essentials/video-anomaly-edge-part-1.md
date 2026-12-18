@@ -8,7 +8,6 @@ partition: learn
 aliases:
   - /articles/video-anomaly-edge/
   - /articles/video-anomaly-edge-part-1/
-goal: Multimodal Search
 stack:
   - Qdrant Edge
   - Twelve Labs

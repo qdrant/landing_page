@@ -6,7 +6,6 @@ weight: 25
 aliases:
   - /documentation/tutorials/llama-index-multitenancy/
   - /documentation/examples/llama-index-multitenancy/
-goal: Data & Filtering
 stack:
   - Python
   - FastEmbed

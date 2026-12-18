@@ -8,7 +8,6 @@ weight: 50
 partition: learn
 aliases:
   - /articles/video-anomaly-edge-part-3/
-goal: Multimodal Search
 stack:
   - Qdrant Edge
   - Twelve Labs

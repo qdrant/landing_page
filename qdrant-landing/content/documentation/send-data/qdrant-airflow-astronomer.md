@@ -5,7 +5,6 @@ description: "Build Apache Airflow DAGs on Astronomer that generate embeddings i
 weight: 10
 aliases:
   - /documentation/examples/qdrant-airflow-astronomer/
-goal: Operations
 stack:
   - Python
   - Airflow

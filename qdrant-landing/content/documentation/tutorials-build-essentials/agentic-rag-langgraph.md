@@ -7,7 +7,6 @@ weight: 15
 partition: learn
 aliases:
   - /documentation/agentic-rag-langgraph/
-goal: RAG & Agents
 stack:
   - Python
   - LangGraph

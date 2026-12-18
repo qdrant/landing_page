@@ -3,7 +3,6 @@ title: "Scaling and Monitoring Hybrid Cloud"
 nav_title: "Hybrid Cloud Scaling"
 short_description: "Scale CPU, memory, and disk for Qdrant Hybrid Cloud clusters and monitor pod resource usage."
 weight: 55
-goal: Operations
 stack:
   - Kubernetes
   - Qdrant Hybrid Cloud

@@ -11,7 +11,6 @@ description: "Build an effective movie recommendation system using collaborative
 preview_image: /blog/collaborative-filtering/social_preview.png
 social_preview_image: /blog/collaborative-filtering/social_preview.png
 weight: 3
-goal: Recommendations
 stack:
   - Python
 example_resources:

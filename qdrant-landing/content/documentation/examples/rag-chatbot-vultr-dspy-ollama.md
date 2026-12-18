@@ -11,7 +11,6 @@ aliases:
   - /documentation/examples/rag-contract-management-stackit-cohere/
   - /documentation/tutorials/rag-contract-management-stackit-aleph-alpha/
   - /documentation/examples/rag-contract-management-stackit-aleph-alpha/
-goal: RAG & Agents
 stack:
   - DSPy
   - Ollama

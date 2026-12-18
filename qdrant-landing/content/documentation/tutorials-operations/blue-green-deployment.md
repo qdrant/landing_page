@@ -6,7 +6,6 @@ description: "Tutorial: use a blue-green cluster deployment to perform version u
 aliases:
   - /documentation/tutorials/blue-green-deployment/
 weight: 20
-goal: Operations
 stack:
   - Python
 ---
