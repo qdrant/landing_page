@@ -33,7 +33,7 @@ Everything you can do in the Cloud Console can be scripted. This page helps you 
 
 ## Create a Cluster and a Key
 
-The workflow is the same in every tool: create a cluster, then create a Database API key for it. The examples leave out the Qdrant version, so the cluster runs the latest version. A new managed cluster cannot run an older version. See [Cluster Options](/documentation/cloud/create-cluster/#cluster-options).
+The workflow is the same in every tool: create a cluster, then create a Database API key for it. The examples leave out the Qdrant version, so the cluster runs the latest version. If you set an older version, the create request fails. See [Cluster Options](/documentation/cloud/create-cluster/#cluster-options).
 
 {{< tabs >}}
 {{< tab label="qcloud CLI" >}}

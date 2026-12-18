@@ -127,7 +127,7 @@ Once provisioned, you can access your cluster on ports 443 and 6333 (REST) and 6
 | Option | Choices and rules |
 |---|---|
 | Provider and region | AWS, GCP, Azure, or your own Hybrid Cloud environment. If you pay through a cloud marketplace, paid clusters are limited to that provider's regions. |
-| Qdrant version | A new cluster, free or paid, runs the latest Qdrant version. If you need an older version, contact [Qdrant Support](https://support.qdrant.io/). Hybrid Cloud clusters can run any version that Qdrant Cloud offers. To change the version later, see [Update Clusters](/documentation/cloud/cluster-upgrades/). |
+| Qdrant version | A new cluster, free or paid, runs the latest Qdrant version. If you need an older version, contact [Qdrant Support](https://support.qdrant.io/). A cluster that you [restore from a backup](/documentation/cloud/backups/#restore-a-backup) keeps the Qdrant version of the backup. Hybrid Cloud clusters can run any version that Qdrant Cloud offers. To change the version later, see [Update Clusters](/documentation/cloud/cluster-upgrades/). |
 | RAM per node | Set from your [sizing estimate](#choose-the-resources). Each node gets a disk with enough space for Qdrant's default collection configuration. |
 | vCPU per node | The available vCPU options depend on the RAM you choose. |
 | GPU per node | AWS only, for higher RAM configurations. Speeds up indexing for write-heavy workloads. All GPU settings are configured automatically. See [GPUs for Indexing](/documentation/ops-configuration/running-with-gpu/). |
