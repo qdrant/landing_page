@@ -30,7 +30,7 @@ tags:
 
 ![Section 1](/blog/qdrant-1.21.x/section-1.png)
 
-Approximate vector search in Qdrant uses an [HNSW index](/documentation/manage-data/indexing/#vector-index), a graph that links each vector to its nearest neighbors. Building that graph from scratch, after bulk ingestion or when you switch embedding models, change a vector datatype, or add a vector field, is expensive.
+Approximate dense vector search in Qdrant uses an [HNSW index](/documentation/manage-data/indexing/#vector-index), a graph that links each vector to its nearest neighbors. Building that graph from scratch, after bulk ingestion or when you switch embedding models, change a vector datatype, or add a vector field, is expensive.
 
 Classic HNSW builds the graph by inserting points one at a time, searching the graph built so far for each new point's neighbors. Version 1.21 introduces [PiPNN](/blog/pipnn-faster-index-builds/) (Pick-in-Partitions Nearest Neighbors), a new algorithm that builds the same kind of graph without searching it. PiPNN splits the points into small, overlapping groups, compares all points within each group using fast matrix operations, and keeps the best links of each point.
 
@@ -63,7 +63,7 @@ For classic HNSW, `indexing_effort` sets `ef_construct` (64, 100, 200, or 400), 
 
 ![Section 2](/blog/qdrant-1.21.x/section-2.png)
 
-Besides PiPNN, two more changes in this release speed up indexing: fewer payload links for fields with many frequent values, and fewer segment rewrites by the merge optimizer.
+Besides PiPNN, two more changes in this release speed up indexing: fewer extra graph links for full-text and multi-valued payload fields, and fewer segment rewrites by the merge optimizer.
 
 ### Capped Payload Links
 
@@ -71,7 +71,7 @@ To keep [filtered search accurate](/documentation/manage-data/indexing/#filterab
 
 Version 1.21 caps the number of extra links per field, keeping the links of the most selective values. In a benchmark on arXiv abstracts, indexing time dropped from 1,193 to 175 seconds.
 
-The cap trades some filtered search accuracy for this speed. Very frequent tokens or values may lose their extra links, so filters on them can have lower recall. If you need higher recall for such filters, use [ACORN](/documentation/search/search/#acorn-search-algorithm). Also, if you set `m` to 0 to turn off the main graph, for example for multitenancy, Qdrant may now build one anyway for segments with a full-text index or another field with many values per point. To prevent that, set `enable_hnsw: false` on that field's payload index.
+In exchange, recall can be lower when you filter on a value that many points share, such as a common word in a full-text field. If you need higher recall for such filters, use [ACORN](/documentation/search/search/#acorn-search-algorithm).
 
 ### Balanced Segment Merges
 
@@ -226,13 +226,14 @@ On Qdrant Cloud, navigate to the Cluster Details screen and select Version 1.21 
 
 We recommend upgrading versions one by one. Qdrant Cloud does this automatically when you select the target version. If you're self-hosting, upgrade to the latest patch version of each intermediate minor version first, for example, 1.19.x→1.20.x→1.21.0.
 
-> PiPNN is the default indexing algorithm as of version 1.21. Upgrading doesn't rebuild any indexes. Existing collections switch to PiPNN gradually, as Qdrant rebuilds their segments from scratch. To keep using classic HNSW, set `indexing_algorithm` to `hnsw`.
+Before upgrading, note the following changes:
 
-> You can roll back collections created on version 1.21 only to version 1.20.2 or later. Versions before 1.21 ignore `indexing_effort` and use an `ef_construct` of 100.
+- **PiPNN by default:** Upgrading doesn't rebuild any indexes. Existing collections switch to PiPNN gradually, as Qdrant rebuilds their segments from scratch. To keep using classic HNSW, set `indexing_algorithm` to `hnsw`.
+- **Collections without a main graph:** If you set `m` to 0 to turn off the main HNSW graph, for example for multitenancy, Qdrant may now build one anyway to support a full-text index or another payload index with many values per point. To prevent that, set `enable_hnsw: false` on that field's payload index.
+- **Rollback:** You can roll back collections created on version 1.21 only to version 1.20.2 or later. Versions before 1.21 ignore `indexing_effort` and use an `ef_construct` of 100.
+- **Nesting limits:** Payloads are limited to 100 nesting levels and prefetches to 64. Qdrant rejects deeper requests.
 
-> Version 1.21 limits payloads to 100 nesting levels and prefetches to 64 nesting levels. Qdrant rejects deeper requests.
-
-Need help with your upgrade? The [Qdrant Advisor agent skill](/documentation/agentic-tools/skills/) can help you navigate upgrades, troubleshoot configurations, and answer questions about your Qdrant setup, whether you're on Qdrant Cloud or self-hosting.
+Need help with your upgrade? Qdrant's [agentic tools](/documentation/agentic-tools/) can help your AI agent navigate upgrades, troubleshoot configurations, and answer questions about your Qdrant setup, whether you're on Qdrant Cloud or self-hosting.
 
 ## Engage
 
