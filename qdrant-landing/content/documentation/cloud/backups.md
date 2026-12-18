@@ -93,7 +93,7 @@ Choose the restore method from your recovery goal:
 | Goal | Method | Effect on the cluster |
 |---|---|---|
 | Roll the cluster back to a point in time | Restore into the **same cluster** in the Console, with `qcloud backup restore trigger <backup-id>`, or with the API | The cluster is unavailable while the restore runs. Data written after the backup is lost, and CPU, memory, node count, and Qdrant version revert to their values at backup time |
-| Test a restore, or recover without touching the source | Restore into a **new cluster** in the Console, or run `qcloud cluster create-from-backup --backup-id <backup-id> --name <new-name>` | The source cluster stays untouched. The new cluster gets the configuration the source had at backup time |
+| Test a restore, or recover without touching the source | Restore into a **new cluster** in the Console, or run `qcloud cluster create-from-backup --backup-id <backup-id> --name <new-name>` | The source cluster stays untouched. The new cluster gets the configuration the source had at backup time, including its Qdrant version |
 | Recover a single collection | A [snapshot](#backups-with-a-snapshot) of that collection | Only that collection is affected |
 | Replace a cluster with no downtime | [Blue-green deployment](/documentation/tutorials-operations/blue-green-deployment/) | Traffic switches to the new cluster once you have tested it |
 
