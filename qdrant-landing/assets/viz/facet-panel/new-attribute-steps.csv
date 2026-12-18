@@ -1,0 +1,7 @@
+step,layout,seconds
+Rebuild all tags,Tag list,10.4
+Write the new data,Tag list,8.4
+Create the index,Tag list,0.0
+Rebuild all tags,Attribute fields,13.2
+Write the new data,Attribute fields,9.4
+Create the index,Attribute fields,0.9

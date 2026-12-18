@@ -1,0 +1,11 @@
+way,statistic,ms
+Count 100,Median,28.1
+Count 100,95th percentile,44.8
+Count 500,Median,43.9
+Count 500,95th percentile,80.8
+Count 1000,Median,70.8
+Count 1000,95th percentile,124.9
+Direct,Median,25.4
+Direct,95th percentile,33.5
+Two-step,Median,50.9
+Two-step,95th percentile,60.9
