@@ -1,5 +1,5 @@
 ---
-title: "Chat with PDF Manuals: Hybrid Search with LlamaIndex and Jina AI"
+title: "Chat with PDF Manuals Using Hybrid Search and LlamaIndex"
 nav_title: "PDF Chat with LlamaIndex"
 short_description: "Build a PDF-manual chatbot with Qdrant Hybrid Cloud, LlamaIndex, and Jina embeddings, using hybrid search to answer product-support questions."
 description: "Create a RAG chatbot for PDF manuals using Qdrant Hybrid Cloud, LlamaIndex, and Jina embeddings, with hybrid search for precise customer-support answers."
@@ -24,7 +24,7 @@ keywords:
   - RAG
 ---
 
-# Chat with PDF Manuals: Hybrid Search with LlamaIndex and Jina AI
+# Chat with PDF Manuals Using Hybrid Search and LlamaIndex
 
 | Time: 60 min | Level: Advanced | Stack: Python, LlamaIndex, Jina | Output: [GitHub](https://github.com/qdrant/examples/blob/Update-example-Chat-With-Product-PDF-Manuals/Chat%20With%20Product%20PDF%20Manuals%20Using%20Hybrid%20Search/HC_DO_LlamaIndex_Jina_v2.ipynb) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qdrant/examples/blob/Update-example-Chat-With-Product-PDF-Manuals/Chat%20With%20Product%20PDF%20Manuals%20Using%20Hybrid%20Search/HC_DO_LlamaIndex_Jina_v2.ipynb) |
 | --- | --- | --- | --- | --- |

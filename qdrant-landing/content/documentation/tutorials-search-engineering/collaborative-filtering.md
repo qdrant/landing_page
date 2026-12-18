@@ -1,5 +1,5 @@
 ---
-title: "Collaborative Filtering: Movie Recommendations with Sparse Vectors"
+title: "Collaborative Filtering for Movie Recommendations"
 nav_title: "Collaborative Filtering"
 aliases:
   - /documentation/tutorials/collaborative-filtering/
@@ -19,7 +19,7 @@ example_resources:
     url: https://githubtocolab.com/qdrant/examples/blob/master/collaborative-filtering/collaborative-filtering.ipynb
 ---
 
-# Collaborative Filtering: Movie Recommendations with Sparse Vectors
+# Collaborative Filtering for Movie Recommendations
 
 | Time: 45 min | Level: Intermediate | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://githubtocolab.com/qdrant/examples/blob/master/collaborative-filtering/collaborative-filtering.ipynb) |    |
 |--------------|---------------------|--|----|
