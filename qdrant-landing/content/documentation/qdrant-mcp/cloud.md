@@ -37,7 +37,7 @@ It is a remote server: there is nothing to install or run, and you can sign in w
 
 ### Authentication
 
-By default, your client signs in with OAuth: the first time it connects, it opens a login page in your browser.
+By default, Claude, Claude Code, ChatGPT, Codex, VS Code, GitHub Copilot CLI, Zed, and goose sign in with OAuth: the first time they connect, they open a login page in your browser.
 
 Alternatively, you can authenticate using a [Cloud Management Key](/documentation/cloud/authentication/) by sending it in an `Authorization` header. The key's permissions decide what your assistant can do.
 
