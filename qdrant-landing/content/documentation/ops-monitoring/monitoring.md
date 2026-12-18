@@ -140,6 +140,24 @@ when distributed mode is enabled.
 
 [^metrics-distributed]: Only reported if distributed mode (cluster mode) is enabled. Enabled by default in all Qdrant Cloud environments. See `cluster.enabled` in the [configuration](/documentation/ops-configuration/configuration/).
 
+**Remote Indexing Metrics**
+
+Exposed only when [remote indexing](/documentation/ops-optimization/remote-indexing/) is configured.
+
+| Name                                      | Type    | Meaning |
+| ----------------------------------------- | ------- | ------- |
+| remote_indexing_tasks_succeeded_total     | counter | Number of graphs built remotely and used <sup>(v1.21+)</sup> |
+| remote_indexing_tasks_failed_total        | counter | Number of failures reported by the indexer <sup>(v1.21+)</sup> |
+| remote_indexing_fallbacks_total           | counter | Number of remote builds that fell back to the local builder <sup>(v1.21+)</sup> |
+| remote_indexing_retries_total             | counter | Number of resubmissions with a new token <sup>(v1.21+)</sup> |
+| remote_indexing_queue_timeouts_total      | counter | Number of tasks that no indexer fetched within the queue lease <sup>(v1.21+)</sup> |
+| remote_indexing_heartbeats_missed_total   | counter | Number of task leases that expired without a heartbeat <sup>(v1.21+)</sup> |
+| remote_indexing_validation_failures_total | counter | Number of uploaded graphs rejected by validation <sup>(v1.21+)</sup> |
+| remote_indexing_tasks_active              | gauge   | Number of remote indexing tasks waiting for an indexer <sup>(v1.21+)</sup> |
+| remote_indexing_enabled                   | gauge   | If new index builds may go to the indexing service (`1`) or stay local (`0`) <sup>(v1.21+)</sup> |
+
+Qdrant also exports other `remote_indexing_*` counters, for tasks, heartbeats, timings, and transfer sizes. They are mainly useful when you debug the indexing service.
+
 ### Metrics Configuration {version="1.16.0"}
 
 In self-hosted environments you have further configuration options for metrics.
