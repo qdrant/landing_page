@@ -102,7 +102,7 @@ test('HTML output still renders the chart as SVG', () => {
   // Guards the other direction: the Markdown variant must not shadow the HTML one.
   const html = getFixtureHtml();
   assert.match(html, /viz-figure--chart/, 'chart figure missing from HTML');
-  assert.match(html, /<svg class="viz-figure__svg"/, 'chart SVG missing from HTML');
+  assert.match(html, /<svg class="viz-figure__svg/, 'chart SVG missing from HTML');
   assert.match(html, /data-viz-zone/, 'hover hit zones missing from HTML');
 });
 

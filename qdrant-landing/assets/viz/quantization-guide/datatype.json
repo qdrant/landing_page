@@ -38,5 +38,6 @@
       "yLabel": "stored vectors (MB)",
       "yMax": 250
     }
-  ]
+  ],
+  "mobile": "scroll"
 }

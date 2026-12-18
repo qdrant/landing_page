@@ -31,5 +31,6 @@
   "tooltip": {
     "draining_p50_ms": "draining p50",
     "draining_p95_ms": "draining p95"
-  }
+  },
+  "mobile": "scroll"
 }

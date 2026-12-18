@@ -8,5 +8,6 @@
   "yLabel": "seconds",
   "yMax": 75,
   "colors": [2, 1],
-  "height": 380
+  "height": 380,
+  "mobile": "scroll"
 }

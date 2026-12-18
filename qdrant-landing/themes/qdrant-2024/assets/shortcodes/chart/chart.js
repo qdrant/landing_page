@@ -82,7 +82,8 @@
       var x = zone.getAttribute('data-viz-x');
       var panel = zone.getAttribute('data-viz-panel');
       if (x === null || panel === null) return;
-      var line = fig.querySelector('[data-viz-crosshair="' + panel + '"]');
+      var svg = zone.closest('svg');
+      var line = svg && svg.querySelector('[data-viz-crosshair="' + panel + '"]');
       if (!line) return;
       line.setAttribute('x1', x);
       line.setAttribute('x2', x);

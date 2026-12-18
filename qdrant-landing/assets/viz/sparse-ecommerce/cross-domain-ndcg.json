@@ -11,5 +11,10 @@
   "width": 960,
   "height": 520,
   "textScale": 1.8,
-  "legendLayout": "auto"
+  "legendLayout": "auto",
+  "mobile": {
+    "width": 720,
+    "textScale": 1.5,
+    "legendLayout": "auto"
+  }
 }

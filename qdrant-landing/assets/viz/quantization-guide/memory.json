@@ -26,5 +26,6 @@
       "yLabel": "server p95 (ms)",
       "yMax": 2.5
     }
-  ]
+  ],
+  "mobile": "scroll"
 }
