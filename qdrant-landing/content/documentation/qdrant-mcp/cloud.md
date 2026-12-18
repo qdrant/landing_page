@@ -10,10 +10,6 @@ partition: develop
 
 # Qdrant Cloud MCP
 
-<aside role="alert">
-    OAuth login to the Qdrant Cloud MCP server is temporarily unavailable. In the meantime, <a href="#authentication">connect with a Cloud Management Key</a>, or manage Qdrant Cloud with the <a href="/documentation/cloud-automation/cloud-cli/#qdrant-cloud-cli">qcloud CLI</a>.
-</aside>
-
 The Qdrant Cloud MCP server lets your AI assistant manage your Qdrant Cloud account in plain language. It also searches the official Qdrant documentation, so your assistant can answer questions with current docs and code snippets.
 
 It is a remote server: there is nothing to install or run, and you can sign in with OAuth in your browser instead of pasting an API key into a config file.
@@ -40,10 +36,6 @@ It is a remote server: there is nothing to install or run, and you can sign in w
 ## Connect Your Assistant
 
 ### Authentication
-
-<aside role="alert">
-    OAuth login is temporarily unavailable. Use a Cloud Management Key instead.
-</aside>
 
 By default, your client signs in with OAuth: the first time it connects, it opens a login page in your browser.
 
