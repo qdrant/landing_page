@@ -73,6 +73,8 @@ Each named vector in this mode has its distance and size:
 
 {{< code-snippet path="/documentation/headless/snippets/create-collection/multiple-vectors/" >}}
 
+As of 1.21.0, a collection can have at most 1000 named vectors by default, dense and sparse together. Qdrant rejects a request that would exceed the limit with a 400 error. To raise the limit, or to remove it by setting it to `null`, set `storage.limits.max_named_vectors` in the [configuration](/documentation/ops-configuration/configuration/#configuration-options).
+
 For rare use cases, it is possible to create a collection without any vector storage.
 
 *Available as of v1.1.1*
@@ -186,6 +188,8 @@ To add a new dense named vector to an existing collection:
 To add a new sparse named vector to an existing collection:
 
 {{< code-snippet path="/documentation/headless/snippets/create-named-vector/sparse/" >}}
+
+The [limit on named vectors](#collection-with-multiple-vectors) applies when you add a named vector, too.
 
 The request body only accepts properties that can't be changed after the named vector is created. For dense vectors, these are size, distance, datatype, and multivector configuration. For sparse vectors, these are modifier and datatype.
 
