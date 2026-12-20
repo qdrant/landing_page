@@ -1,5 +1,6 @@
 ---
 title: Incremental Embedding Updates
+nav_title: "Incremental Updates"
 short_description: "Sync embeddings with raw text data that changes over time."
 description: "Keep embeddings in the Qdrant search engine in sync with documentation that changes over time, for up-to-date vector search."
 weight: 32

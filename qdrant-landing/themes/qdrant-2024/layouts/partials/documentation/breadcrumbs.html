@@ -1,31 +1,15 @@
+{{- $trail := partial "documentation/breadcrumb-trail.html" . -}}
 <ul class="docs-breadcrumbs">
-  {{ if eq .Params.learning_kind "guides" }}
-    <li class="docs-breadcrumbs__crumb"><a href="/learn/">Learn</a></li>
+  {{ range $trail }}
+    <li class="docs-breadcrumbs__crumb"><a href="{{ .url }}">{{ .name }}</a></li>
     <li class="docs-breadcrumbs__crumb-separator"></li>
-    <li class="docs-breadcrumbs__crumb"><a href="/documentation/guides/">Guides</a></li>
-    <li class="docs-breadcrumbs__crumb-separator"></li>
-    {{ if eq .Parent.Params.learning_kind "guides" }}
-      <li class="docs-breadcrumbs__crumb"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></li>
-      <li class="docs-breadcrumbs__crumb-separator"></li>
-    {{ end }}
-  {{ else if eq .Section "articles" }}
-    <li class="docs-breadcrumbs__crumb"><a href="/learn/">Learn</a></li>
-    <li class="docs-breadcrumbs__crumb-separator"></li>
-    <li class="docs-breadcrumbs__crumb"><a href="/articles/">Technical Articles</a></li>
-    <li class="docs-breadcrumbs__crumb-separator"></li>
-  {{ else }}
-  {{ $rellink := "" }}
-  {{ $paths := (split .RelPermalink "/") }}
-  {{ $len := sub (len $paths) 2 }}
-  {{ range first $len $paths }}
-    {{ if gt (len . ) 0 }}
-      {{ $rellink = printf "%s/%s" $rellink . }}
-      {{ $section := $.Site.GetPage $rellink }}
-      {{ $label := cond (ne $section nil) $section.Title (humanize .) }}
-      <li class="docs-breadcrumbs__crumb"><a href="{{ $rellink }}/">{{ $label }}</a></li>
-      <li class="docs-breadcrumbs__crumb-separator"></li>
-    {{ end }}
-  {{ end }}
   {{ end }}
   <li class="docs-breadcrumbs__crumb">{{ .Params.title | safeHTML }}</li>
 </ul>
+{{- /* The same trail as BreadcrumbList structured data, ending with this page. */ -}}
+{{- $items := slice -}}
+{{- range $i, $crumb := $trail -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $crumb.name "item" (absURL $crumb.url)) -}}
+{{- end -}}
+{{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $trail) 1) "name" (.Title | plainify) "item" .Permalink) }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $items | jsonify | safeJS }}</script>

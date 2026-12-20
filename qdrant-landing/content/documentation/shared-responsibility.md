@@ -87,7 +87,7 @@ In all three models, you choose when to upgrade a Qdrant cluster, and the Operat
 
 ## Notes on Hybrid Cloud
 
-**Operator permissions.** The Operator stays inside the namespace that you chose, with least-privilege RBAC. To see its permissions, run `kubectl get role -n <your-qdrant-namespace>`. A Kubernetes [ResourceQuota](https://kubernetes.io/docs/concepts/policy/resource-quotas/) on that namespace caps the CPU, memory, and storage that the Operator can allocate. The Operator does not scale your Kubernetes cluster.
+**Operator permissions.** The Operator works on your clusters only inside the namespace that you chose, through a Role in that namespace, and it holds a short list of cluster-wide permissions: reading nodes and volume snapshot contents, reading and patching persistent volumes, and reading and creating volume attribute classes. To see its permissions, run `kubectl get role -n <your-qdrant-namespace>` and `kubectl get clusterrole | grep qdrant`. A Kubernetes [ResourceQuota](https://kubernetes.io/docs/concepts/policy/resource-quotas/) on that namespace caps the CPU, memory, and storage that the Operator can allocate. The Operator does not scale your Kubernetes cluster.
 
 **IP restrictions.** Qdrant is not in the traffic path to your clusters. Cluster creation offers the service type, the service annotations, and the load balancer source ranges, but your cloud provider and Kubernetes setup enforce them, and a setup can ignore the source ranges. See [Exposing Qdrant clusters](/documentation/hybrid-cloud/hybrid-cloud-cluster-creation/#exposing-qdrant-clusters-to-your-client-applications).
 

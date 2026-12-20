@@ -1,0 +1,7 @@
+Model type,Machine,Times faster than the CPU,Models
+Rerankers,Apple M2 Max,6.0,4
+Rerankers,Apple M5 Ultra,5.2,6
+Text embeddings,Apple M2 Max,4.5,12
+Text embeddings,Apple M5 Ultra,4.5,26
+Image models,Apple M2 Max,1.9,2
+Image models,Apple M5 Ultra,1.7,2

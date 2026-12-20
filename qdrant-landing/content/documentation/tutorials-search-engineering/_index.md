@@ -7,12 +7,13 @@ is_empty: false
 aliases:
   - how-to
   - tutorials
-partition: develop
+partition: learn
+learning_kind: examples
 cascade:
   learning_kind: examples
 ---
 
-### Search Engineering Tutorials
+# Search Engineering Tutorials
 *Master vector search modalities, reranking, and retrieval quality.*
 
 {{% include "content/documentation/headless/content/tutorials/search-engineering.md" %}}

@@ -21,6 +21,8 @@ To cater to diverse integration needs, the Qdrant Cloud API offers two primary i
 * **gRPC API**: For high-performance, low-latency, and type-safe communication. This is the recommended way for backend services and applications requiring maximum efficiency. The API is defined using Protocol Buffers.
 * **REST/JSON API**: A conventional HTTP/1.1 (and HTTP/2) interface with JSON payloads. This API is provided via a gRPC Gateway, translating RESTful calls into gRPC messages, offering ease of use for web clients, scripts, and broader tool compatibility.
 
+The [`qcloud` CLI](/documentation/cloud-automation/cloud-cli/) is a client of the gRPC API. Add the `--json` flag to a `qcloud` command to print the response as JSON, which makes it easy to use in scripts.
+
 You can find the API definitions and generated client libraries in our Qdrant Cloud Public API [GitHub repository](https://github.com/qdrant/qdrant-cloud-public-api).
 **Note:** The API is split into multiple services to make it easier to use.
 
@@ -71,6 +73,8 @@ The API is split into services. These are the ones you use most:
 | `IAMService` | Roles, users, and permissions |
 | `HybridCloudService` | Hybrid Cloud environments |
 | `MonitoringService` | Cluster metrics, logs, and events |
+
+`CreateCluster` creates a managed cluster on the latest Qdrant version. Leave the version unset, or set it to `latest`. Any other version fails with `INVALID_ARGUMENT` and a message that names the version you can use: "New clusters can only run Qdrant `<VERSION>` at the moment. Contact support if you need an older version." Hybrid Cloud clusters can use any version that Qdrant Cloud offers. See [Cluster Options](/documentation/cloud/create-cluster/#cluster-options).
 
 ### Samples
 

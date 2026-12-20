@@ -1,7 +1,7 @@
 ---
 title: Guides
-short_description: Find practical guidance on search evaluation, embedding model selection, multitenancy, bulk uploads, and memory placement.
-description: Explore practical Qdrant guides for evaluating search quality, choosing embedding models, and planning multitenancy, bulk uploads, and memory use.
+short_description: Browse Qdrant vector search guides by project stage or industry.
+description: Qdrant vector search guides for filtering, relevance evaluation, hybrid search tuning, and production scaling. Browse by project stage or industry.
 partition: learn
 learning_kind: guides
 layout: guides
@@ -13,8 +13,8 @@ build:
 content:
   - partial: documentation/banners/banner-a
     title: Qdrant Guides
-    description: Practical guidance for search quality, embedding models, multitenancy, bulk uploads, and memory use.
+    description: Design, evaluate, tune, deploy, and operate your search application. Explore industry guides for decisions specific to your domain.
+  - partial: documentation/guides/topics
   - partial: documentation/recent-publications
     kind: guides
-  - partial: documentation/guides/topics
 ---

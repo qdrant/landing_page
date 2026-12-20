@@ -69,9 +69,9 @@ A point can also have zero vectors. If you don't provide any vectors at upsert t
 
 Yes, if you're using Qdrant Cloud, you can generate embeddings with [**Qdrant Cloud Inference**](/documentation/inference/). It lets you embed, store, and index your data in a single API call, so you don't need a separate inference service or embedding pipeline.
 
-Cloud Inference supports dense models for semantic search, sparse models for keyword recall, and multimodal models for image and text search. Since embeddings are generated inside your cluster's network, you avoid external API overhead — which means lower latency, no egress costs, and fewer moving parts.
+Cloud Inference hosts dense models for semantic search and sparse models for keyword recall. For image and text search, it can route requests to multimodal models from external providers such as Jina AI and Cohere. Qdrant-hosted models generate embeddings inside your cluster's network, so you avoid external API overhead. That means lower latency, no egress costs, and fewer moving parts.
 
-Several models are available at no cost, available on all cluster tiers, including the free tier. You can review available models and current usage in the **Inference** tab of the Cluster Detail page in the [Qdrant Cloud Console](https://cloud.qdrant.io/).
+Qdrant-hosted models are free to use on every Managed Cloud cluster. Free-tier clusters can only use a subset of the models. You can review available models and current usage in the **Inference** tab of the Cluster Detail page in the [Qdrant Cloud Console](https://cloud.qdrant.io/).
 
 If you're running Qdrant open-source or self-hosted, Cloud Inference isn't available. You can use [FastEmbed](/documentation/fastembed/), Qdrant's lightweight, local inference library, or bring your own embedding model or service. See the [Embeddings documentation](/documentation/embeddings/) for supported models and providers.
 

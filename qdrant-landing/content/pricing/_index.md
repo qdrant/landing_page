@@ -1,25 +1,18 @@
 ---
-title: "Pricing for Cloud and Vector Database Solutions  Qdrant"
-type: marketing/pricing
+# The Pricing page on the marketing design, at /pricing/. It follows the brand kit's web/pages/pricing.tsx, with its
+# copy word for word from the kit's web/content (site.ts pricingHero; conversion.ts pricingTiers, supportPlans,
+# pricingFaq; pricing.ts featuresByTier, pricingMarketplace, pricingCta), except the tables, which keep the site's own
+# copy. The title and description are the old page's. No sizing calculator on the page (the kit, Head of Growth,
+# 2026-12-15): the hero's note links to the one on cloud.qdrant.io.
+#
+# Its sections are the files in content/page-sections/pricing/ (`sectionsFrom`, since this folder holds the
+# comparison page, /pricing/comparison/, whose sections are in content/page-sections/pricing-comparison/), in the order
+# of their weights (partials/marketing/lib/page-sections.html). Each one's `section` names its partial
+# (partials/marketing/sections/<section>.html), and the rest of its front matter is that section's params.
+
+title: "Pricing for Cloud and Vector Search Solutions | Qdrant"
 description: "Explore Qdrant Cloud and Enterprise solutions for your vector search applications. Choose the right deployment option and explore transparent pricing plans."
-url: pricing
-# Page sections, in order. Each is a page in content/pricing/. Both the HTML
-# page and its Markdown output (layouts/partials/markdown-page/pricing.md)
-# render from this list, and the build fails on a section either one lacks.
-sections:
-  - qdrant-pricing-hero
-  - qdrant-pricing-doors-b
-  - qdrant-pricing-calculator
-  - qdrant-pricing-features
-  - qdrant-pricing-support-reliability
-  - qdrant-pricing-faq
-  - qdrant-pricing-cta
-build:
-  render: always
-cascade:
-- type: marketing/pricing
-- build:
-    list: local
-    publishResources: false
-    render: never
+type: marketing/pricing
+outputs: [html, markdown]
+sectionsFrom: /page-sections/pricing
 ---

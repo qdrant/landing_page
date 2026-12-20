@@ -1,0 +1,4 @@
+/* tie-aware-score island: static drawing, scoped under .qi-ties. */
+.qi-ties { display: block; width: 100%; color: var(--qi-fg); }
+.qi-ties svg { display: block; width: 100%; height: auto; }
+.qi-ties svg text { font-family: inherit; }

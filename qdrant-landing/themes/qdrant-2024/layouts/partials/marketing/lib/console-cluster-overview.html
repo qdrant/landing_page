@@ -1,0 +1,179 @@
+{{- /*
+  console-cluster-overview: a cluster's Overview tab in the Cloud Console as the kit's product library draws it
+  (product/console/cluster.tsx: ClusterScreen with OverviewTab, in the shell with its side menu,
+  product/console/shell.tsx): the cluster's name, health and labels, its tabs, then its details (ID, version,
+  provider and region, endpoint, nodes and resources), Update Cluster (the cluster runs an older version than
+  latestVersion), and the nodes with their usage, beside Access the Cluster and Use the API. Example data:
+  data/marketing/console.yaml (overviewCluster and the overview's entries); the usage figures are computed as the
+  kit computes them.
+
+  Static: the Resilience page shows it as a picture (visuals/console-cluster-overview.html, inert). Everything the
+  kit's screen does elsewhere (the menu, the actions, the tabs, the rows of Access the Cluster) is drawn as the kit
+  draws it; the copy buttons, the version select and Update do nothing here.
+
+  Params:
+    id  string  required, a prefix for the ids in the screen
+*/ -}}
+{{- $d := index hugo.Data "marketing" "console" -}}
+{{- $id := .id -}}
+{{- $c := index (where $d.clusters "name" $d.overviewCluster) 0 -}}
+{{- $n := int $c.nodes -}}
+{{- $endpoint := printf "https://%s.%s-0.%s.cloud.qdrant.io" $c.id $c.region (index $d.providerDomains $c.provider) -}}
+{{- $copy := dict "variant" "ghost" "size" "icon-xs" "icon" "copy" "class" "console-app__copy" -}}
+
+{{ partial "marketing/lib/console-sidebar.html" (dict "active" "Clusters") }}
+
+<div class="console-app__main">
+  <div class="console-app__cluster" data-screen="cluster">
+    {{ partial "marketing/lib/console-cluster-header.html" (dict "cluster" $c "tab" "overview") }}
+
+    <div class="console-app__overview">
+      <div class="console-app__overview-column">
+        {{- /* ClusterDetails */}}
+        <div class="console-app__card">
+          <div class="console-app__card-content console-app__overview-details">
+            <dl class="console-app__overview-facts">
+              <div class="console-app__stat">
+                <dt>Cluster ID</dt>
+                <dd><span class="console-app__truncate">{{ $c.id }}</span>{{ partial "marketing/components/button.html" (merge $copy (dict "label" "Copy cluster ID")) }}</dd>
+              </div>
+              <div class="console-app__stat"><dt>Version</dt><dd>{{ $c.version }}</dd></div>
+              <div class="console-app__stat">
+                <dt>Cloud Provider</dt>
+                <dd>{{ partial "marketing/lib/console-logo.html" (dict "provider" (cond (eq $c.provider "hybrid") "k3s" $c.provider) "class" "console-app__logo--small") }}{{ $c.region }}</dd>
+              </div>
+            </dl>
+            <dl>
+              <div class="console-app__stat">
+                <dt>Endpoint</dt>
+                <dd><span class="console-app__truncate">{{ $endpoint }}</span>{{ partial "marketing/components/button.html" (merge $copy (dict "label" "Copy endpoint")) }}</dd>
+              </div>
+            </dl>
+            <dl class="console-app__overview-stats">
+              <div class="console-app__stat"><dt>Nodes</dt><dd>{{ partial "marketing/icon.html" (dict "name" "box" "size" 16 "class" "console-app__stat-icon") }}{{ $n }}</dd></div>
+              <div class="console-app__stat"><dt>Disk</dt><dd>{{ partial "marketing/icon.html" (dict "name" "hard-drive" "size" 16 "class" "console-app__stat-icon") }}{{ $c.disk }}GiB × {{ $n }} = {{ mul $c.disk $n }}GiB</dd></div>
+              <div class="console-app__stat"><dt>RAM</dt><dd>{{ partial "marketing/icon.html" (dict "name" "memory-stick" "size" 16 "class" "console-app__stat-icon") }}{{ $c.ram }}GiB × {{ $n }} = {{ mul $c.ram $n }}GiB</dd></div>
+              <div class="console-app__stat"><dt>vCPU</dt><dd>{{ partial "marketing/icon.html" (dict "name" "cpu" "size" 16 "class" "console-app__stat-icon") }}{{ $c.vcpu }} × {{ $n }} = {{ partial "marketing/lib/console-amount.html" (mul $c.vcpu $n) }}</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        {{- if ne $c.version $d.latestVersion }}
+        {{- /* UpdateCard */}}
+        <div class="console-app__card">
+          <div class="console-app__card-header console-app__card-header--action">
+            <div class="console-app__card-title">Update Cluster</div>
+            <div class="console-app__card-description">A new Qdrant version is available!<br />Check out the release notes <span class="console-app__inline-link">here</span> to discover what's new.</div>
+            <div class="console-app__card-action console-app__update">
+              <div class="console-app__update-version">
+                <span class="console-app__plain-label console-app__muted">Version</span>
+                {{- $versions := slice }}{{ range $d.clusterVersions }}{{ $versions = $versions | append (dict "value" .value "label" .value) }}{{ end }}
+                {{ partial "marketing/lib/console-select.html" (dict "id" (printf "%s-version" $id) "label" "Version" "options" $versions "value" $d.latestVersion "class" "console-app__select--version") }}
+              </div>
+              {{ partial "marketing/components/button.html" (dict "label" "Update" "variant" "outline" "size" "sm") }}
+            </div>
+          </div>
+        </div>
+        {{- end }}
+
+        {{- /* NodesTable */}}
+        <div class="console-app__card console-app__card--flush">
+          <table class="console-app__nodes">
+            <thead>
+              <tr>
+                <th scope="col">Node</th>
+                <th scope="col">Disk</th>
+                <th scope="col">RAM</th>
+                <th scope="col">vCPU</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {{- range $i := seq 0 (sub $n 1) }}
+              {{- $u := index $d.nodeUsage (mod $i (len $d.nodeUsage)) }}
+              {{- $meters := slice }}
+              {{- range $k, $total := slice (float $c.disk) (float $c.ram) }}
+                {{- /* A size in GiB as the live table shows it: MiB under 1 GiB, two decimals (cluster.tsx, `size`). */}}
+                {{- $used := mul $total (index $u $k) }}
+                {{- $usedText := cond (lt $used 1.0) (printf "%.2f MiB" (mul $used 1024)) (printf "%.2f GiB" $used) }}
+                {{- $totalText := cond (lt $total 1.0) (printf "%.2f MiB" (mul $total 1024)) (printf "%.2f GiB" $total) }}
+                {{- $meters = $meters | append (dict "label" (printf "%s of %s" $usedText $totalText) "value" (index $u $k)) }}
+              {{- end }}
+              {{- /* +(vcpu * cpu).toFixed(2): two decimals, trailing zeros dropped. */}}
+              {{- $cpu := float (printf "%.2f" (mul $c.vcpu (index $u 2))) }}
+              {{- $meters = $meters | append (dict "label" (printf "%v vCPUs of %v vCPUs" $cpu $c.vcpu) "value" (index $u 2)) }}
+              <tr>
+                <td>
+                  <div class="console-app__node">
+                    {{ partial "marketing/icon.html" (dict "name" "box" "size" 16 "class" "console-app__node-icon") }}
+                    <div class="console-app__node-text">
+                      <span class="console-app__node-name">#{{ $i }}</span>
+                      <span class="console-app__muted">{{ $c.version }}</span>
+                    </div>
+                  </div>
+                </td>
+                {{- range $meters }}
+                <td>
+                  <div class="console-app__meter">
+                    <span class="console-app__muted">{{ .label }}</span>
+                    <div class="console-app__progress">
+                      <div class="console-app__progress-indicator" style="inline-size: {{ math.Max 4 (mul .value 100) }}%"></div>
+                    </div>
+                  </div>
+                </td>
+                {{- end }}
+                <td>{{ partial "marketing/components/button.html" (dict "label" "More actions" "variant" "ghost" "size" "icon-xs" "icon" "ellipsis") }}</td>
+              </tr>
+              {{- end }}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="console-app__overview-column">
+        {{- /* AccessCard */}}
+        <div class="console-app__card">
+          <div class="console-app__card-header">
+            <div class="console-app__card-title console-app__card-title--large">Access the Cluster</div>
+          </div>
+          <div class="console-app__card-content">
+            <ul class="console-app__items">
+              {{- range $d.accessTheCluster }}
+              <li>
+                <button class="console-app__item" type="button">
+                  <span class="console-app__item-icon" data-tone="{{ .tone }}">{{ partial "marketing/icon.html" (dict "name" .icon "size" 16) }}</span>
+                  <span class="console-app__item-text">
+                    <span class="console-app__item-title">{{ .title }}</span>
+                    <span class="console-app__muted">{{ .description }}</span>
+                  </span>
+                  {{ partial "marketing/icon.html" (dict "name" "arrow-right" "size" 16 "class" "console-app__muted") }}
+                </button>
+              </li>
+              {{- end }}
+            </ul>
+          </div>
+        </div>
+
+        {{- /* UseTheApiCard */}}
+        <div class="console-app__card">
+          <div class="console-app__card-header">
+            <div class="console-app__card-title console-app__card-title--large">Use the API</div>
+            <div class="console-app__card-description">{{ $d.useTheApi }}</div>
+          </div>
+          <div class="console-app__card-content">
+            <dl>
+              <div class="console-app__stat">
+                <dt>Endpoint</dt>
+                <dd><span class="console-app__truncate">{{ $endpoint }}</span>{{ partial "marketing/components/button.html" (merge $copy (dict "label" "Copy endpoint")) }}</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="console-app__card-actions">
+            {{ partial "marketing/components/button.html" (dict "label" "Examples" "variant" "outline" "size" "sm") }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{{- /* */ -}}

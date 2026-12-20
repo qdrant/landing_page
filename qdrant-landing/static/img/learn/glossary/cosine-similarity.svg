@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="386.4" viewBox="0 0 400 276" role="img" aria-labelledby="glossary-cosine-similarity-description">
+  <desc id="glossary-cosine-similarity-description">On a coordinate grid, A (1, 1) and B (3, 3) lie on the same ray from the origin and score 1. C (-2, 2) forms a right angle with A and scores 0 against it.</desc>
+  <rect x=".5" y=".5" width="399" height="275" rx="6" fill="var(--gl-figure-surface, #f0f3fa)" stroke="var(--gl-figure-line, #d3d9eb)"/>
+
+  <g fill="none" stroke="var(--gl-figure-line, #d3d9eb)">
+    <path d="M46 37v176m44-176v176m44-176v176m88-176v176m44-176v176m44-176v176m44-176v176"/>
+    <path d="M46 37h308M46 81h308M46 125h308M46 169h308"/>
+  </g>
+  <path d="M46 213h315m-183 0V29" fill="none" stroke="var(--gl-figure-muted, #656b7f)" stroke-width="1.5"/>
+
+  <g fill="var(--gl-figure-muted, #656b7f)" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16">
+    <g text-anchor="middle">
+      <text x="90" y="233">-2</text>
+      <text x="134" y="233">-1</text>
+      <text x="178" y="233">0</text>
+      <text x="222" y="233">1</text>
+      <text x="266" y="233">2</text>
+      <text x="310" y="233">3</text>
+      <text x="370" y="219">x</text>
+    </g>
+    <g text-anchor="end">
+      <text x="169" y="175">1</text>
+      <text x="169" y="131">2</text>
+      <text x="169" y="87">3</text>
+    </g>
+    <text x="174" y="22">y</text>
+  </g>
+
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M178 213 310 81" stroke="var(--gl-figure-accent, #6047ff)"/>
+    <path d="M178 213 90 125" stroke="var(--gl-figure-secondary, #00838f)"/>
+  </g>
+  <path d="M166 201 178 189 190 201" fill="none" stroke="var(--gl-figure-muted, #656b7f)" stroke-width="1.5"/>
+
+  <g stroke="var(--gl-figure-surface, #f0f3fa)" stroke-width="2">
+    <circle cx="178" cy="213" r="4" fill="var(--gl-figure-text, #303547)"/>
+    <g fill="var(--gl-figure-accent, #6047ff)">
+      <circle cx="222" cy="169" r="5.5"/>
+      <circle cx="310" cy="81" r="5.5"/>
+    </g>
+    <circle cx="90" cy="125" r="5.5" fill="var(--gl-figure-secondary, #00838f)"/>
+  </g>
+
+  <g fill="var(--gl-figure-text, #303547)" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="600">
+    <text x="232" y="175">A (1, 1)</text>
+    <text x="310" y="66" text-anchor="middle">B (3, 3)</text>
+    <text x="90" y="111" text-anchor="middle">C (-2, 2)</text>
+    <text x="187" y="167">90°</text>
+    <text x="115" y="259" text-anchor="middle">A and B: 1</text>
+    <text x="285" y="259" text-anchor="middle">A and C: 0</text>
+  </g>
+</svg>

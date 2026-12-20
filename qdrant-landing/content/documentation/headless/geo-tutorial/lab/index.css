@@ -1,0 +1,559 @@
+/* lab island of the geo search tutorial. Scoped under .gl. The colors are the
+   --im-* tokens of the immersive layout, so both themes work. */
+
+.gl {
+  display: block;
+  text-align: left;
+}
+
+.gl [hidden] {
+  display: none;
+}
+
+.gl .gl-lab {
+  border: 1px solid var(--im-line);
+  background: color-mix(in srgb, var(--im-bg) 82%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--im-fg);
+}
+
+.gl .gl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 40px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--im-line);
+}
+
+.gl .gl-grp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.gl .gl-grow {
+  flex: 1 1 280px;
+}
+
+.gl .gl-label {
+  font: 400 12px/1 var(--im-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--im-dim);
+}
+
+.gl .gl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--im-line-2);
+  border-radius: 8px;
+  background: var(--im-surface-2);
+}
+
+.gl .gl-chip {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--im-muted);
+  font: 500 14px/1 var(--im-font);
+  cursor: pointer;
+}
+
+.gl .gl-chip:hover {
+  color: var(--im-fg);
+}
+
+.gl .gl-chip[aria-pressed='true'] {
+  background: var(--im-surface-4);
+  color: var(--im-fg);
+}
+
+.gl .gl-radius-val {
+  min-width: 4.5em;
+  font: 500 18px/1 var(--im-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.gl input[type='range'] {
+  flex: 1;
+  min-width: 120px;
+  accent-color: var(--im-violet);
+}
+
+.gl .gl-panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.gl .gl-pane {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+  padding: 24px;
+}
+
+.gl .gl-panes .gl-pane + .gl-pane {
+  border-left: 1px solid var(--im-line);
+}
+
+.gl .gl-pane--legend {
+  padding-top: 0;
+}
+
+.gl .gl-pane-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.gl .gl-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.gl .gl-hint {
+  font-size: 14px;
+  color: var(--im-dim);
+}
+
+.gl canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 1.24;
+  border: 1px solid var(--im-line-2);
+  border-radius: 6px;
+  background: var(--im-bg);
+}
+
+.gl .gl-map {
+  position: relative;
+  min-width: 0;
+}
+
+/* The zoom buttons and the phone hint belong to the phone's map (see index.js). */
+.gl .gl-zoom,
+.gl .gl-hint--narrow {
+  display: none;
+}
+
+.gl .gl-zoom {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--im-line-2);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--im-bg) 85%, transparent);
+}
+
+.gl .gl-zoom button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--im-fg);
+  font: 400 20px/1 var(--im-font);
+  cursor: pointer;
+}
+
+.gl .gl-zoom button + button {
+  border-top: 1px solid var(--im-line-2);
+}
+
+.gl canvas[data-map] {
+  cursor: grab;
+  touch-action: none; /* dragging the circle must not scroll the page */
+}
+
+.gl canvas[data-map]:active {
+  cursor: grabbing;
+}
+
+.gl .gl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 13px;
+  color: var(--im-dim);
+}
+
+.gl .gl-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: -1px;
+}
+
+.gl .gl-line {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 6px;
+  border-radius: 1px;
+  vertical-align: 3px;
+}
+
+.gl .gl-summary {
+  padding: 18px 24px;
+  border-top: 1px solid var(--im-line);
+  color: var(--im-muted);
+  font-size: 16px;
+}
+
+.gl .gl-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--im-line);
+}
+
+.gl .gl-res {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 28px 24px 32px;
+  border: 0;
+  border-right: 1px solid var(--im-line);
+  background: transparent;
+  color: var(--im-fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gl .gl-res:last-child {
+  border-right: 0;
+}
+
+.gl .gl-res::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--c);
+  opacity: 0;
+}
+
+.gl .gl-res:hover {
+  background: var(--im-surface);
+}
+
+.gl .gl-res[aria-pressed='true'] {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 10%, transparent), transparent 80%);
+}
+
+.gl .gl-res[aria-pressed='true']::before {
+  opacity: 1;
+}
+
+.gl .gl-res__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.gl .gl-res__sw {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--c);
+}
+
+.gl .gl-res__big {
+  font: 500 40px/1.1 var(--im-mono);
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gl .gl-res__cnt {
+  font: 400 13px/1.3 var(--im-mono);
+  color: var(--im-fg);
+}
+
+.gl .gl-res p {
+  margin: 0;
+  color: var(--im-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* One breakpoint, the sm one (576px), switches everything at once: from it up,
+   two columns and a circle the reader drags; below it, the phone layout further
+   down, one column with the map moving under a fixed circle (see index.js). */
+@media (max-width: 575px) {
+  .gl .gl-panes {
+    grid-template-columns: 1fr;
+  }
+
+  .gl .gl-panes .gl-pane + .gl-pane {
+    border-top: 1px solid var(--im-line);
+    border-left: 0;
+  }
+}
+
+/* Side by side, the two panes share their rows, so when one heading wraps to a
+   second line (the query hint does at some widths) both views still start level. */
+@media (min-width: 576px) {
+  .gl .gl-panes {
+    grid-template-rows: auto auto;
+  }
+
+  .gl .gl-panes > .gl-pane {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
+
+/* A desktop: the views, the legend, and the scores fit in one window, a 13-inch
+   MacBook's included. Everything around the views is compact, and the views give
+   up height, never width, when the window is short: they keep their usual shape
+   when there is room, and are no shorter than 260px. 133px is the sticky header
+   with the section nav; --gl-chrome-wide is the rest of the lab. */
+@media (min-width: 576px) {
+  .gl {
+    --gl-chrome-wide: 324px;
+  }
+
+  .gl .gl-pane {
+    gap: 12px;
+    padding: 16px 24px;
+  }
+
+  .gl .gl-pane--legend {
+    padding-top: 0;
+    padding-bottom: 14px;
+  }
+
+  .gl canvas {
+    max-height: max(260px, calc(100svh - 133px - var(--gl-chrome-wide)));
+  }
+
+  .gl .gl-summary {
+    padding: 12px 24px;
+    font-size: 15px;
+  }
+
+  .gl .gl-res {
+    gap: 4px;
+    padding: 16px 24px 18px;
+  }
+
+  .gl .gl-res__big {
+    font-size: 32px;
+  }
+
+  .gl .gl-res p {
+    margin-top: 2px;
+  }
+}
+
+/* Parts only a phone shows: the venue count next to the radius and the explanation
+   of the selected approach under the scores. */
+.gl .gl-count,
+.gl .gl-why {
+  display: none;
+}
+
+/* A phone: the controls, both views, and the scores fit on one screen, so moving
+   the circle shows its effect on all of them at once. Both views stay visible,
+   as large as the screen allows; the three scores sit side by side as a scoreboard;
+   only the selected approach is explained; and the legend and the venue count are
+   left out, so the views get their space. */
+@media (max-width: 575px) {
+  /* The views share what the screen has left: its height, less the sticky header
+     and section nav (117px) and the rest of the lab (--gl-chrome). They stay
+     readable on a short screen and no taller than their usual shape on a tall one:
+     the view is the screen's width less 58px of page and lab padding, at 1.24:1. */
+  .gl canvas {
+    height: clamp(130px, calc((100svh - 117px - var(--gl-chrome, 334px)) / 2), calc((100vw - 58px) / 1.24));
+  }
+
+  .gl .gl-bar {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .gl .gl-grp {
+    flex-wrap: nowrap;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .gl .gl-grow {
+    flex-basis: auto;
+  }
+
+  /* The chips and the slider say what they are; the labels stay for screen readers. */
+  .gl .gl-bar .gl-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .gl .gl-chips {
+    flex: 1;
+    flex-wrap: nowrap;
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .gl .gl-chip {
+    flex: 1;
+    padding: 9px 4px;
+    font-size: 13px;
+  }
+
+  .gl input[type='range'] {
+    min-width: 0;
+  }
+
+  .gl .gl-radius-val {
+    min-width: 0;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .gl .gl-zoom {
+    display: flex;
+  }
+
+  .gl .gl-hint--narrow {
+    display: inline;
+  }
+
+  .gl .gl-hint--wide {
+    display: none;
+  }
+
+  .gl canvas[data-map] {
+    cursor: move;
+  }
+
+  .gl .gl-count {
+    display: inline;
+    color: var(--im-dim);
+    font: 400 12px/1 var(--im-mono);
+    white-space: nowrap;
+  }
+
+  .gl .gl-pane {
+    gap: 6px;
+    padding: 10px 12px 4px;
+  }
+
+  .gl .gl-panes .gl-pane + .gl-pane {
+    border-top: 0;
+  }
+
+  .gl .gl-pane-head {
+    flex-wrap: nowrap;
+  }
+
+  .gl .gl-title {
+    font: 400 11px/1.4 var(--im-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--im-dim);
+  }
+
+  .gl .gl-hint {
+    font-size: 12px;
+  }
+
+  /* The view marks the query; the query itself is in the card at the top of the page. */
+  .gl .gl-hint--query {
+    display: none;
+  }
+
+  .gl .gl-pane--legend {
+    display: none;
+  }
+
+  /* Read in full by screen readers; on screen the count sits next to the radius
+     when the controls bar is shown, and is left out without it. */
+  .gl .gl-summary {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .gl.gl--no-controls {
+    --gl-chrome: 244px;
+  }
+
+  .gl .gl-results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gl .gl-res {
+    gap: 4px;
+    padding: 12px 10px;
+  }
+
+  .gl .gl-res__name {
+    align-items: flex-start;
+    gap: 6px;
+    min-height: 2.6em; /* two lines, so the scores line up */
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .gl .gl-res__sw {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 4px;
+  }
+
+  .gl .gl-res__big {
+    font-size: 26px;
+    letter-spacing: -0.5px;
+  }
+
+  .gl .gl-res__cnt {
+    font-size: 11px;
+    color: var(--im-dim);
+  }
+
+  .gl .gl-res__cnt-more,
+  .gl .gl-res p {
+    display: none;
+  }
+
+  .gl .gl-why {
+    display: block;
+    min-height: calc(3 * 1.45em); /* the longest explanation, so the lab keeps its height */
+    margin: 0;
+    padding: 10px 12px 12px;
+    border-top: 1px solid var(--im-line);
+    color: var(--im-muted);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+}

@@ -1,11 +1,11 @@
 ---
-title: Working with SPLADE 
+title: "SPLADE Sparse Embeddings with FastEmbed"
 short_description: "Generate sparse text vectors with SPLADE in FastEmbed for interpretable, large-scale lexical retrieval that outperforms classic BM25."
 description: "Use SPLADE with FastEmbed to produce sparse text embeddings for Qdrant, enabling interpretable, large-scale retrieval that improves on BM25-style ranking."
 weight: 50
 ---
 
-# How to Generate Sparse Vectors with SPLADE
+# SPLADE Sparse Embeddings with FastEmbed {#how-to-generate-sparse-vectors-with-splade}
 
 SPLADE is a novel method for learning sparse text representation vectors, outperforming BM25 in tasks like information retrieval and document classification. Its main advantage is generating efficient and interpretable sparse vectors, making it effective for large-scale text data.
 

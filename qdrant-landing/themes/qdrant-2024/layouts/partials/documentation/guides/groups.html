@@ -1,0 +1,10 @@
+{{- /* Set guide_group: industry on industry sections. Other guide sections follow the project lifecycle. */ -}}
+{{- $sections := where (site.GetPage "/documentation").Sections.ByWeight "Params.learning_kind" "guides" -}}
+{{- $groups := slice -}}
+{{- with where $sections "Params.guide_group" "!=" "industry" -}}
+  {{- $groups = $groups | append (dict "id" "by-project-stage" "title" "By Project Stage" "sections" .) -}}
+{{- end -}}
+{{- with where $sections "Params.guide_group" "industry" -}}
+  {{- $groups = $groups | append (dict "id" "by-industry" "title" "By Industry" "sections" .) -}}
+{{- end -}}
+{{- return $groups -}}

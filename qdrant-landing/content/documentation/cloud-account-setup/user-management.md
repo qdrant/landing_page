@@ -40,11 +40,46 @@ Before being accepted, an Admin/Owner can cancel a pending invite directly on ei
 
 ## Updating a User's Roles
 
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
 Authorized users can give or take away roles from users in **User Management**.
 
 ![image.png](/documentation/cloud/role-based-access-control/update-user-role.png)
 
 ![image.png](/documentation/cloud/role-based-access-control/update-user-role-edit-dialog.png)
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. List the users of the account.
+
+   ```sh
+   qcloud iam user list
+   ```
+
+1. List the roles that you can assign.
+
+   ```sh
+   qcloud iam role list
+   ```
+
+1. Do one of the following. Identify the user by email address or ID, and the role by name or ID. Each command prints the roles that the user has afterward.
+
+   - To assign a role to the user:
+
+     ```sh
+     qcloud iam user assign-role user@example.com --role "Backup Manager"
+     ```
+
+   - To take a role away from the user:
+
+     ```sh
+     qcloud iam user remove-role user@example.com --role "Backup Manager"
+     ```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Making a User the Owner of an Account
 

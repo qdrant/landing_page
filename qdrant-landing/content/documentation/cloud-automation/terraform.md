@@ -102,6 +102,8 @@ output "key" {
 }
 ```
 
+The example does not set a Qdrant version, so the cluster runs the latest version. If a configuration sets an older version, `terraform apply` fails when it creates a new managed cluster. See [Cluster Options](/documentation/cloud/create-cluster/#cluster-options).
+
 ## Back Up the Cluster
 
 To schedule backups for the cluster, add a `qdrant-cloud_accounts_backup_schedule` resource that refers to it. See [Schedule With Terraform](/documentation/cloud/backups/#schedule-with-terraform).

@@ -1,0 +1,39 @@
+{{- /* The breadcrumb trail above a page, without the page itself: a list of
+       (dict "name" "url"). breadcrumbs.html renders it both as links and as
+       BreadcrumbList structured data, so the trail is the same in both. */ -}}
+{{- $trail := slice -}}
+{{- if eq .Params.learning_kind "guides" -}}
+  {{- $trail = $trail | append (dict "name" "Learn" "url" "/learn/") (dict "name" "Guides" "url" "/documentation/guides/") -}}
+  {{- if eq .Parent.Params.learning_kind "guides" -}}
+    {{- $trail = $trail | append (dict "name" .Parent.Title "url" .Parent.RelPermalink) -}}
+  {{- end -}}
+{{- else if eq .Params.learning_kind "examples" -}}
+  {{- /* Tutorials are hosted in Learn, whichever folder their file is in. */ -}}
+  {{- $trail = $trail | append (dict "name" "Learn" "url" "/learn/") (dict "name" "Tutorials & Examples" "url" "/learn/examples/") -}}
+  {{- if .IsPage -}}
+    {{- with partial "documentation/learn/tutorial-category.html" . -}}
+      {{- $trail = $trail | append (dict "name" .Title "url" .RelPermalink) -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if eq .Section "articles" -}}
+  {{- $trail = $trail | append (dict "name" "Learn" "url" "/learn/") (dict "name" "Technical Articles" "url" "/articles/") -}}
+{{- else -}}
+  {{- $rellink := "" -}}
+  {{- $paths := split .RelPermalink "/" -}}
+  {{- range first (sub (len $paths) 2) $paths -}}
+    {{- if gt (len .) 0 -}}
+      {{- $rellink = printf "%s/%s" $rellink . -}}
+      {{- $section := site.GetPage $rellink -}}
+      {{- $url := printf "%s/" $rellink -}}
+      {{- /* Like the sidebar, an `is_empty` section links to its first page. */ -}}
+      {{- if and $section $section.Params.is_empty $section.RegularPages -}}
+        {{- $url = (index $section.RegularPages 0).RelPermalink -}}
+      {{- end -}}
+      {{- /* That first page does not link to itself. */ -}}
+      {{- if ne $url $.RelPermalink -}}
+        {{- $trail = $trail | append (dict "name" (cond (ne $section nil) $section.Title (humanize .)) "url" $url) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $trail -}}

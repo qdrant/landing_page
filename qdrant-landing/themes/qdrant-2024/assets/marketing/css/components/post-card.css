@@ -1,0 +1,121 @@
+/* A blog post (partials/marketing/components/post-card.html), from the kit's PostItem in web/sections/blog-grid.tsx:
+   no card (design lead, 2026-12-05): the image framed on a plate, 2:1 in a card and a row alike (design lead,
+   2026-12-15; 16:9, and 4:3 in a row, until then), then the text straight on the section, 20px under it; the title's
+   link covers the post. */
+.post-card {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+
+  &[data-size="row"] {
+    flex-direction: row;
+  }
+}
+.post-card__media {
+  flex-shrink: 0;
+
+  [data-size="row"] > & {
+    inline-size: 7rem;
+
+    @media (width >= 640px) {
+      inline-size: 10rem;
+    }
+  }
+}
+/* A post's image has 4px corners, a step under the site's 8px plates (the kit's blog grid 1.6, design lead,
+   2026-12-09). */
+.post-card__frame {
+  overflow: hidden;
+  aspect-ratio: 2 / 1;
+  border-radius: var(--radius-sm);
+
+  & > img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}
+.post-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+
+  [data-size="row"] > & {
+    min-inline-size: 0;
+  }
+}
+.post-card__title {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: var(--qd-type-text-xl-size);
+  font-weight: var(--web-heading-weight, var(--qd-font-weight-semibold));
+  line-height: var(--qd-type-text-xl-line-height);
+
+  /* lg: the kit's type.h6, at H5's size from md. */
+  [data-size="lg"] & {
+    font-size: var(--qd-type-h6-size);
+    line-height: var(--qd-type-h6-line-height);
+    letter-spacing: var(--qd-type-h6-letter-spacing);
+
+    @media (width >= 768px) {
+      font-size: var(--qd-type-h5-size);
+      line-height: var(--qd-type-h5-line-height);
+    }
+  }
+  /* row: 16px, leading-snug. */
+  [data-size="row"] & {
+    font-size: var(--qd-font-size-16);
+    line-height: 1.375;
+  }
+}
+/* The whole card is the link. */
+.post-card__link {
+  outline: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  &:focus-visible {
+    text-decoration-line: underline;
+  }
+}
+.post-card:has(.post-card__link:focus-visible) {
+  outline: var(--qd-ui-focus-width, 2px) solid var(--qd-ui-focus-color, var(--ring));
+  outline-offset: 4px;
+  border-radius: var(--radius-lg);
+}
+.post-card__excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: var(--qd-line-height-150);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  max-inline-size: none; /* the post's full width (the kit, 2026-12-05) */
+
+  [data-size="lg"] & {
+    font-size: var(--qd-font-size-16);
+  }
+}
+.post-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-4) var(--qd-spacing-8);
+  margin-block-start: auto;
+  padding-block-start: var(--qd-spacing-8);
+}
+.post-card__dot {
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: var(--qd-radius-full);
+  background: var(--web-line-strong);
+}

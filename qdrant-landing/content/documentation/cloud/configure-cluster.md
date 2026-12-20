@@ -27,7 +27,43 @@ In addition, the cloud platform automatically configures the following settings 
 
 You can set default values for the configuration of new collections in your cluster. These defaults will be used when creating a new collection, unless you override them in the collection creation request.
 
-You can configure the default *Replication Factor*, the default *Write Consistency Factor*, and if vectors should be stored on disk only, instead of being cached in RAM.
+You can configure the default *Replication Factor*, the default *Write Consistency Factor*, and the default dense vector [memory tier](/documentation/ops-configuration/memory-tiers/).
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+Set the defaults in the cluster configuration on the Cluster Details page.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. Find the ID of the cluster.
+
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Do one of the following. A change to the defaults restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
+
+   - To set the defaults:
+
+     ```sh
+     qcloud cluster update <CLUSTER_ID> \
+       --replication-factor 2 \
+       --write-consistency-factor 1 \
+       --vectors-on-disk
+     ```
+
+     This changes the default tier for dense vectors to cold.
+
+   - To change the default tier to cached again, turn off `--vectors-on-disk`:
+
+     ```sh
+     qcloud cluster update <CLUSTER_ID> --vectors-on-disk=false
+     ```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 Refer to [Qdrant Configuration](/documentation/ops-configuration/configuration/#configuration-options) for more details.
 
@@ -43,6 +79,31 @@ Configures how many CPUs (threads) to allocate for optimization and indexing job
 * If negative - Qdrant subtracts this number of CPUs from the available CPUs and uses them for optimizations
 * If positive - Qdrant uses this exact number of CPUs for optimizations
 
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+Set the optimizer CPU budget in the advanced configuration section of the Cluster Details page.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. Find the ID of the cluster.
+
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Set the optimizer CPU budget.
+
+   ```sh
+   qcloud cluster update <CLUSTER_ID> --optimizer-cpu-budget 4
+   ```
+
+   A change to the optimizer CPU budget restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
+
+{{< /tab >}}
+{{< /tabs >}}
+
 *Async Scorer*
 
 Enables async scorer which uses io_uring when rescoring. This setting is deprecated. On clusters running Qdrant v1.20.0 or later, Qdrant Cloud sets the async I/O mode itself and this setting no longer has an effect. Refer to [Qdrant under the hood: io_uring](/articles/io_uring/#and-what-about-qdrant) and [Large Scale Search](/documentation/tutorials-operations/large-scale-search/) for more details.
@@ -51,7 +112,40 @@ Enables async scorer which uses io_uring when rescoring. This setting is depreca
 
 If configured, only the chosen IP ranges will be allowed to access the cluster. This is useful for securing your cluster and ensuring that only clients coming from trusted networks can connect to it.
 
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+Set **Client IP Restrictions** in the cluster configuration on the Cluster Details page.
+
 ![Cluster node endpoints](/documentation/cloud/cloud-ip-restrictions.png)
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. Find the ID of the cluster.
+
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Do one of the following. A cluster allows up to 20 ranges, and the change takes effect without a restart.
+
+   - To add IP ranges, pass `--allowed-ip` once for each range. The ranges are added to the ones that are already set.
+
+     ```sh
+     qcloud cluster update <CLUSTER_ID> \
+       --allowed-ip 10.0.0.0/8 \
+       --allowed-ip 192.168.0.0/16
+     ```
+
+   - To remove a range, append `-` to it.
+
+     ```sh
+     qcloud cluster update <CLUSTER_ID> --allowed-ip 10.0.0.0/8-
+     ```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Restarts and Downtime
 
@@ -75,9 +169,38 @@ Downtime during a restart depends on the configuration of your cluster and its c
 | Single node | Not applicable | A short downtime while the node restarts |
 | Free tier | Not applicable | Version upgrades happen with downtime |
 
-The cloud platform chooses the restart mode automatically. To override the default, use the restart mode setting in the advanced configuration section of the Cluster Details page.
+The cloud platform chooses the restart mode automatically.
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+To override the default, use the restart mode setting in the advanced configuration section of the Cluster Details page.
 
 ![Cluster node endpoints](/documentation/cloud/cloud-restart-mode.png)
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. Find the ID of the cluster.
+
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Override the default by setting the restart mode to `rolling`, `parallel`, or `automatic`. The change takes effect without a restart.
+
+   ```sh
+   qcloud cluster update <CLUSTER_ID> --restart-mode rolling
+   ```
+
+1. Optionally, restart the nodes without changing a setting. The command asks for confirmation. Use the `--force` flag to skip it. Use the `--wait` flag to return when the cluster is healthy again.
+
+   ```sh
+   qcloud cluster restart <CLUSTER_ID> --wait
+   ```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 To avoid downtime, run at least 3 nodes, and set a replication factor of at least 2 on the collections that must stay available. See [Scale Clusters](/documentation/cloud/cluster-scaling/) and [Update Clusters](/documentation/cloud/cluster-upgrades/) for the steps.
 
@@ -91,14 +214,38 @@ Qdrant Cloud offers three strategies for shard rebalancing:
 * `by_count`: This strategy will rebalance the shards based on the number of shards only. It will ensure that all nodes have the same number of shards, but shard sizes may not be balanced evenly across nodes.
 * `by_size`: This strategy will rebalance the shards based on their size only. It will ensure that shards are evenly distributed across nodes by size, but the number of shards may not be even across all nodes.
 
-If you manually move a shard (see [Moving Shards](/documentation/scaling/distributed_deployment/#moving-shards)) while automatic rebalancing is active, and that move leaves a node's shard count or size outside the target, automatic rebalancing can move a shard back to correct it. To manually control shard distribution across nodes, deactivate automatic shard rebalancing by selecting **Disabled** for the **Shard Rebalance Strategy** option.
+If you manually move a shard (see [Moving Shards](/documentation/scaling/distributed_deployment/#moving-shards)) while automatic rebalancing is active, and that move leaves a node's shard count or size outside the target, automatic rebalancing can move a shard back to correct it. To manually control shard distribution across nodes, deactivate automatic shard rebalancing.
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+Set the rebalance strategy in the cluster configuration on the Cluster Details page. To deactivate automatic shard rebalancing, select **Disabled** for the **Shard Rebalance Strategy** option.
 
 ![Cluster node endpoints](/documentation/cloud/cloud-shard-rebalancing.png)
 
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+The CLI does not support deactivating automatic shard rebalancing. You can only change the strategy.
+
+1. Find the ID of the cluster.
+
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Set the rebalance strategy to `by-count-and-size`, `by-count`, or `by-size`. The change takes effect without a restart.
+
+   ```sh
+   qcloud cluster update <CLUSTER_ID> --rebalance-strategy by-count-and-size
+   ```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 ## Rename a Cluster
 
-You can rename a Qdrant Cluster from the cluster's detail page. 
+You can rename a Qdrant Cluster from the Cluster Details page. 
 
 ![Cluster Actions](/documentation/cloud/cloud-cluster-actions.png)
 
@@ -108,14 +255,53 @@ Renaming a cluster does not affect its functionality or configuration. The clust
 
 ## Adding Labels to a Cluster
 
-You can add labels to a Qdrant Cluster from the cluster's detail page. Labels are key-value pairs that help you organize and manage your clusters. You can also configure which label will be used for cost attribution and shown in consumption reports.
+You can add labels to a Qdrant Cluster. Labels are key-value pairs that help you organize and manage your clusters. You can also configure which label will be used for cost attribution and shown in consumption reports.
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+Add the labels on the Cluster Details page.
 
 ![Cluster Labels](/documentation/cloud/cloud-cluster-labels.png)
 ![Cluster Labels Cost Allocation](/documentation/cloud/cloud-cluster-labels-cost-allocation.png)
 
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. Find the ID of the cluster.
+
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Do one of the following. Label changes take effect without a restart.
+
+   - To add or overwrite labels, pass `--label` once for each label. New labels are added to the existing ones.
+
+     ```sh
+     qcloud cluster update <CLUSTER_ID> \
+       --label env=production \
+       --label team=search
+     ```
+
+   - To remove a label, append `-` to its key.
+
+     ```sh
+     qcloud cluster update <CLUSTER_ID> --label env-
+     ```
+
+   - To use a label for cost attribution, pass its key.
+
+     ```sh
+     qcloud cluster update <CLUSTER_ID> --cost-allocation-label team
+     ```
+
+{{< /tab >}}
+{{< /tabs >}}
+
 ## Audit Logging
 
-You can activate audit logs for your cluster in the cluster configuration tab of the cluster details page. Audit logs provide a record of all API calls made to the cluster. This is useful for security and compliance purposes.
+You can activate audit logs for your cluster. Audit logs provide a record of all API calls made to the cluster. This is useful for security and compliance purposes.
 
 Audit logs are available for all paid clusters, starting with Qdrant v1.17.0; the endpoint for downloading logs is available from Qdrant v1.17.1.
 
@@ -128,6 +314,40 @@ The following information is tracked:
 * The IP address from which the action was performed
 
 You can configure the rotation (daily/hourly) and retention of your log files (how many of the log files should be kept). 
+
+{{< tabs >}}
+{{< tab label="Cloud Console" >}}
+
+Set the audit log options in the cluster configuration tab of the Cluster Details page.
+
+{{< /tab >}}
+{{< tab label="qcloud CLI" >}}
+
+1. Find the ID of the cluster.
+
+   ```sh
+   qcloud cluster list
+   ```
+
+1. Do one of the following. A change to audit logging restarts the nodes. The command asks for confirmation. Use the `--force` flag to skip it. Refer to [Restarts and Downtime](#restarts-and-downtime).
+
+   - To turn on audit logging, pass `--audit-logging`. The `--audit-log-max-files` flag is the number of log files to keep, from 1 to 1000.
+
+     ```sh
+     qcloud cluster update <CLUSTER_ID> \
+       --audit-logging \
+       --audit-log-rotation daily \
+       --audit-log-max-files 30
+     ```
+
+   - To turn audit logging off, pass `--audit-logging=false`.
+
+     ```sh
+     qcloud cluster update <CLUSTER_ID> --audit-logging=false
+     ```
+
+{{< /tab >}}
+{{< /tabs >}}
 
 Audit log files will be stored on your cluster's encrypted storage disk. You need to ensure that you have enough storage capacity available. Storage capacity and usage can be viewed in your cluster metrics.
 
