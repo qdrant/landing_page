@@ -34,7 +34,7 @@ Multi-vector search requires specific collection configurations that differ from
 
 ## Qdrant Cloud Setup
 
-Qdrant Cloud provides a fully managed, production-ready vector search engine with automatic backups, high availability, and secure TLS connections. Both Qdrant Cloud and the open-source version provide the same feature set - Cloud simply handles the infrastructure for you.
+Qdrant Cloud provides a fully managed, production-ready vector search engine with automatic backups, high availability, and secure TLS connections. Both Qdrant Cloud and the open-source version provide the same feature set. Cloud simply handles the infrastructure for you.
 
 ### Create Your Cluster
 
