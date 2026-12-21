@@ -459,7 +459,7 @@ Rebuilding the HNSW index is resource-intensive and can take a long time. Avoid 
 
 There may be cases when you need to rebuild the HNSW index, for example, when you create a new payload index and want to take advantage of filter-aware edges in the HNSW graph. To rebuild an HNSW index, make a small change to its HNSW configuration, for example by bumping `ef_construct` by `1`. This forces the [optimizer](/documentation/ops-optimization/optimizer/#config-mismatch-optimizer) to re-index all segments.
 
-First, retrieve the current value of `ef_construct`:
+First, retrieve the current value of `ef_construct`. As of 1.21.0, `ef_construct` is unset by default, and Qdrant derives it from [`indexing_effort`](#indexing-effort): 64 for `low`, 100 for `medium` (the default), 200 for `high`, and 400 for `xhigh`. If `ef_construct` is unset, use the derived value. Setting `ef_construct` to the value it already resolves to doesn't trigger a rebuild:
 
 {{< code-snippet path="/documentation/headless/snippets/update-collection/increment-ef-construct/" block="get-current-value" >}}
 
@@ -469,7 +469,7 @@ Next, update the collection with the value of `ef_construct` incremented by `1`:
 
 Don’t immediately revert the value of `ef_construct` to its original value. Keep it set to the new value.
 
-As of 1.21.0, Qdrant builds large segments with [PiPNN](#indexing-algorithm-and-pipnn) by default, which ignores `ef_construct`, so a changed `ef_construct` no longer changes the rebuilt graph of a large segment.
+As of 1.21.0, Qdrant builds large segments with [PiPNN](#indexing-algorithm-and-pipnn) by default, which ignores `ef_construct`, so a changed `ef_construct` no longer changes the rebuilt graph of a large segment. The change still triggers the rebuild.
 
 ## Sparse Vector Index {version="1.7.0"}
 
