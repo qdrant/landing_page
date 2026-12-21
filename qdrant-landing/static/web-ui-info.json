@@ -1,6 +1,6 @@
 {
   "banner": {
-    "message": "Qdrant 1.21: faster index builds by default, approximate sparse search, and weighted hybrid fusion.",
+    "message": "Qdrant 1.21: faster index builds by default, approximate sparse search, and weighted DBSF fusion.",
     "link": "https://qdrant.tech/blog/qdrant-1.21.x/",
     "link_text": "Release notes"
   },
