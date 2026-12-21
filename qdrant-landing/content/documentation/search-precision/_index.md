@@ -7,6 +7,6 @@ weight: 1400
 is_empty: true
 build:
   render: never
-partition: ecosystem
+partition: learn
 hideInSidebar: true
 ---

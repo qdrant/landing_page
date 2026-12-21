@@ -1,23 +1,22 @@
 ---
-title: Reranking for Better Search
+title: "Rerank Search Results with Cohere Rerank"
+nav_title: "Reranking with Cohere"
 short_description: "Boost RAG and semantic search relevance in Qdrant with cross-encoder reranking layered on top of vector retrieval."
 description: "Improve semantic search and RAG quality in Qdrant by adding a reranking stage that re-scores top candidates with a cross-encoder for higher-precision results."
 weight: 1
 date: 2024-11-27T10:27:44-08:00
 learning_kind: examples
-goal: Search Quality
 stack:
   - Python
   - Cohere
 partition: learn
-hideInSidebar: true
 aliases:
   - ../search-precision
 ---
 
 <link rel="stylesheet" href="/documentation/examples/reranking-semantic-search/figures.css">
 
-# Improve Semantic Search with Reranking using Qdrant
+# Rerank Search Results with Cohere Rerank
 
 In Retrieval-Augmented Generation (RAG) systems, irrelevant or missing information can throw off your model's ability to produce accurate, meaningful outputs. One of the best ways to ensure you're feeding your language model the most relevant, context-rich documents is through reranking. It’s a game-changer.
 
@@ -422,3 +421,5 @@ Vector search placed a document that uses “feature scaling” in a different s
 Reranking is a powerful way to boost the relevance and precision of search results in RAG systems. It comes with a trade-off: every query makes an extra call to the reranker, which adds latency and, with a hosted model like Cohere Rerank, usage-based costs.
 
 This guide demonstrated how reranking enhances precision, delivering sharper, context-rich results. Now you’re equipped to create search systems that provide meaningful and impactful user experience!
+
+**See also:** [Hybrid Search with Reranking](/documentation/tutorials-basics/reranking-hybrid-search/) to combine dense and BM25 retrieval and rerank with a late interaction model.

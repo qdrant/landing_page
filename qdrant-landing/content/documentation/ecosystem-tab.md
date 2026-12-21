@@ -46,7 +46,7 @@ content:
       title: Pipelines
       description: Integrate Qdrant into your data infrastructure by connecting with popular data engineering tools.
       link:
-        url: /documentation/send-data/
+        url: /documentation/tutorials-data-ingestion/
         text: Read More
 partition: ecosystem
 hideInSidebar: true
@@ -78,8 +78,8 @@ build:
 ## Integration Tutorials
 
 - [Tutorials & Examples](/learn/examples/index.md): Every tutorial and example, filterable by category and stack.
-- [Integration Examples](/documentation/tutorials-build-essentials/index.md) — Hands-on tutorials for agentic RAG, multimodal search, data ingestion, and automation integrations.
-- [End-to-End Projects](/documentation/examples/index.md) — End-to-end code samples for RAG pipelines, hybrid search, multitenancy, recommendations, and multimodal search.
+- [RAG & Agents](/documentation/tutorials-rag-agents/index.md) — Tutorials for RAG and AI agents with common frameworks and models.
+- [Data Ingestion](/documentation/tutorials-data-ingestion/index.md) — Tutorials for loading data into Qdrant from files, datasets, and data platforms.
 
 ## Resources
 

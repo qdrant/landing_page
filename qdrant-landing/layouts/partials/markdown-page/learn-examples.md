@@ -4,7 +4,7 @@
   {{- $categories = $categories | append (printf "[%s](%sindex.md)" (.Params.nav_title | default .Title) .Permalink) -}}
 {{- end -}}
 {{- with $categories -}}
-  {{- $content = printf "%s\nCategories: %s. For Qdrant Cloud tasks, see [Cloud Tutorials & Examples](%sindex.md). To move data from another vector database, see the [Migration Tool](%sindex.md).\n" $content (delimit . ", " ", and ") (absURL "/documentation/tutorials-and-examples/") (absURL "/documentation/migrate-to-qdrant/") -}}
+  {{- $content = printf "%s\nCategories: %s. To move data from another vector database, see the [Migration Tool](%sindex.md).\n" $content (delimit . ", " ", and ") (absURL "/documentation/migrate-to-qdrant/") -}}
 {{- end -}}
 {{- range partialCached "documentation/examples/pages.html" . -}}
   {{- $page := . -}}

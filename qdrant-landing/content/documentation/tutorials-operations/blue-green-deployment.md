@@ -5,8 +5,7 @@ short_description: "Deploy changes to Qdrant with zero production risk using a b
 description: "Tutorial: use a blue-green cluster deployment to perform version upgrades, dataset refreshes, or resharding on Qdrant without risking production downtime."
 aliases:
   - /documentation/tutorials/blue-green-deployment/
-weight: 35
-goal: Operations
+weight: 20
 stack:
   - Python
 ---

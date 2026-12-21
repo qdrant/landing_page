@@ -83,45 +83,6 @@
 /articles/embedding-recycler.md
   X-Robots-Tag: noindex
 
-/documentation/tutorials-build-essentials/qdrant-n8n/*
-  X-Robots-Tag: noindex
-/documentation/tutorials-build-essentials/qdrant-n8n.md
-  X-Robots-Tag: noindex
-
-/documentation/qdrant-n8n/*
-  X-Robots-Tag: noindex
-
-/blog/qdrant-n8n-beyond-simple-similarity-search/*
-  X-Robots-Tag: noindex
-
-/documentation/examples/rag-chatbot-scaleway/*
-  X-Robots-Tag: noindex
-/documentation/examples/rag-chatbot-scaleway.md
-  X-Robots-Tag: noindex
-/documentation/tutorials/rag-chatbot-scaleway/*
-  X-Robots-Tag: noindex
-
-/documentation/examples/cohere-rag-connector/*
-  X-Robots-Tag: noindex
-/documentation/examples/cohere-rag-connector.md
-  X-Robots-Tag: noindex
-/documentation/tutorials/cohere-rag-connector/*
-  X-Robots-Tag: noindex
-
-/documentation/examples/rag-customer-support-cohere-airbyte-aws/*
-  X-Robots-Tag: noindex
-/documentation/examples/rag-customer-support-cohere-airbyte-aws.md
-  X-Robots-Tag: noindex
-/documentation/tutorials/rag-customer-support-cohere-airbyte-aws/*
-  X-Robots-Tag: noindex
-
-/documentation/examples/recommendation-system-ovhcloud/*
-  X-Robots-Tag: noindex
-/documentation/examples/recommendation-system-ovhcloud.md
-  X-Robots-Tag: noindex
-/documentation/tutorials/recommendation-system-ovhcloud/*
-  X-Robots-Tag: noindex
-
 /articles/static-embeddings/*
   X-Robots-Tag: noindex
 /articles/static-embeddings.md
@@ -143,13 +104,6 @@
 /articles/binary-quantization-openai.md
   X-Robots-Tag: noindex
 /blog/binary-quantization-openai/*
-  X-Robots-Tag: noindex
-
-/documentation/examples/natural-language-search-oracle-cloud-infrastructure-cohere-langchain/*
-  X-Robots-Tag: noindex
-/documentation/examples/natural-language-search-oracle-cloud-infrastructure-cohere-langchain.md
-  X-Robots-Tag: noindex
-/documentation/tutorials/natural-language-search-oracle-cloud-infrastructure-cohere-langchain/*
   X-Robots-Tag: noindex
 
 # Preserved historical Neural Search walkthrough.

@@ -7,8 +7,9 @@ weight: 30
 partition: learn
 social_preview_image: /documentation/examples/rag-deepseek/social_preview.png
 aliases:
-    - /documentation/rag-deepseek/
-goal: RAG & Agents
+  - /documentation/rag-deepseek/
+  - /documentation/examples/cohere-rag-connector/
+  - /documentation/tutorials/cohere-rag-connector/
 stack:
   - Python
   - FastEmbed

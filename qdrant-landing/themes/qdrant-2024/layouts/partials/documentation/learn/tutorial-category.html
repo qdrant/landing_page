@@ -3,7 +3,7 @@
        belongs to the category that lists it with a `type: reference` stub, so
        the stub is the only place membership is written. Use this partial
        wherever a tutorial's category is shown. */ -}}
-{{- $page := . -}}
+{{- $page := partial "documentation/learn/series-head.html" . -}}
 {{- $category := false -}}
 {{- $sections := partialCached "documentation/learn/tutorial-sections.html" "tutorial-sections" -}}
 {{- with $page.Parent -}}

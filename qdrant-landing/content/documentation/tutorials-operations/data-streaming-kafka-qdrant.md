@@ -8,7 +8,6 @@ date: 2024-07-22
 aliases:
   - /examples/data-streaming-kafka-qdrant/
   - /documentation/send-data/data-streaming-kafka-qdrant/
-goal: Operations
 stack:
   - Kafka
 ---

@@ -128,5 +128,6 @@ You can now run your Crew workflow with `crew run`. It'll use Qdrant for memory 
 
 ## Further Reading
 
+- [Agentic RAG with CrewAI](/documentation/tutorials-build-essentials/agentic-rag-crewai-zoom/), a Qdrant tutorial
 - [CrewAI Documentation](https://docs.crewai.com/introduction)
 - [CrewAI Examples](https://github.com/crewAIInc/crewAI-examples)

@@ -4,6 +4,8 @@
      `label` overrides the heading, `current` is the page being rendered, and
      `partition` is the part whose sidebar this is. */}}
 {{ $currentNode := .current }}
+{{/* A series part is shown through its first part, the one a category lists. */}}
+{{ $currentHead := partial "documentation/learn/series-head.html" $currentNode }}
 {{ $menu := .partition }}
 {{ $label := .label }}
 {{ with .section }}
@@ -36,7 +38,7 @@
                      is in their sidebar, which already lists the page there. */}}
                 {{ range where .RegularPages "Params.type" "reference" }}
                   {{ with site.GetPage .Params.reference }}
-                    {{ if and (eq .File.UniqueID $currentNode.File.UniqueID) (or (eq $menu "learn") (ne (partial "common/get-partition.html" (dict "page" .Parent)) $menu)) }}
+                    {{ if and (or (eq .File.UniqueID $currentNode.File.UniqueID) (eq .File.UniqueID $currentHead.File.UniqueID)) (or (eq $menu "learn") (ne (partial "common/get-partition.html" (dict "page" .Parent)) $menu)) }}
                       {{ $isActive = true }}
                     {{ end }}
                   {{ end }}
@@ -95,7 +97,7 @@
                             {{ $page := site.GetPage .Params.reference }}
                             {{ if or (eq $menu "learn") (ne (partial "common/get-partition.html" (dict "page" $page.Parent)) $menu) }}
                             <li
-                              class="docs-menu__links-submenu-item{{ if eq $page.File.UniqueID $currentNode.File.UniqueID }}
+                              class="docs-menu__links-submenu-item{{ if or (eq $page.File.UniqueID $currentNode.File.UniqueID) (eq $page.File.UniqueID $currentHead.File.UniqueID) }}
                                 active
                               {{ end }}"
                             >

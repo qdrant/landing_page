@@ -221,3 +221,4 @@ You can now [create replicas](/documentation/scaling/distributed_deployment/#cre
   This means all small tenants sharing the fallback shard must fit within the storage and write capacity of a single shard, and thus that of a single node. The same applies to dedicated tenant shards. We plan to remove this restriction in a future release.
 - Similar to collections, dedicated shards introduce some resource overhead. Don't create more than a thousand dedicated shards per cluster. The recommended threshold for promoting a tenant is the same as the indexing threshold for a single collection, which is approximately 20,000 points.
 
+**See also:** the [Multitenancy with Qdrant](/documentation/examples/multitenancy/) tutorial for a worked end-to-end example.

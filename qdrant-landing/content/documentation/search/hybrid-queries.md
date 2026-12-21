@@ -273,4 +273,4 @@ REST API ([Schema](https://api.qdrant.tech/master/api-reference/search/query-poi
 
 For more information on the `grouping` capabilities refer to the reference documentation for search with [grouping](/documentation/search/search/#search-groups) and [lookup](/documentation/search/search/#lookup-in-groups).
 
-**See also:** the [Multi-Representation Search](/documentation/tutorials-search-engineering/multi-representation-search/) tutorial for a worked end-to-end example of grouping in a hybrid retrieval pipeline.
+**See also:** the [Multi-Representation Search](/documentation/tutorials-search-engineering/multi-representation-search/) tutorial for a worked end-to-end example of grouping in a hybrid retrieval pipeline, and the [Hybrid Search with Reranking](/documentation/tutorials-basics/reranking-hybrid-search/) tutorial for dense and BM25 retrieval reranked with a late interaction model.

@@ -10,7 +10,6 @@ author: Evgeniya Sukhodolskaya
 aliases:
   - /articles/semantic-cache-ai-data-retrieval/
   - /blog/semantic-cache-ai-data-retrieval/
-goal: RAG & Agents
 stack:
   - Python
   - Cloud Inference
