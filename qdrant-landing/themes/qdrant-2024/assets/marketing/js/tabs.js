@@ -72,19 +72,21 @@ class QdTabs extends HTMLElement {
     this.setAttribute('data-enhanced', '');
     this.autoplay();
 
-    // KIT-PENDING: the kit's content gives items ids and its Home links to them, but its FeatureTabs renders neither
-    // the ids nor a way to reach a tab (pin bb62f6a, 2026-12-16). Switch to the kit's behavior once it has one.
     // A link to one tab (#multivectors: an item's `id`, data-anchor on its tab) has no element to land on, since
-    // the panel is hidden: select the tab, as a reader's pick, and scroll to the section.
-    this.anchored = () => {
+    // the panel is hidden: select the tab, as a reader's pick, and scroll to the section, on load and on hashchange
+    // (the kit's FeatureTabs 1.15, kit ea9c44b, which took this from here).
+    // It scrolls smoothly on a hash change, unless the reader prefers reduced motion, and at once on load.
+    const anchor = (smooth) => {
       const id = decodeURIComponent(location.hash.slice(1));
       const index = id ? this.tabs.findIndex((tab) => tab.dataset.anchor === id) : -1;
       if (index < 0) return;
       this.pick(index);
-      (this.closest('section') ?? this).scrollIntoView({ block: 'start' });
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      (this.closest('section') ?? this).scrollIntoView({ block: 'start', behavior: smooth && !still ? 'smooth' : 'auto' });
     };
+    this.anchored = () => anchor(true);
     addEventListener('hashchange', this.anchored);
-    this.anchored();
+    anchor(false);
   }
 
   disconnectedCallback() {

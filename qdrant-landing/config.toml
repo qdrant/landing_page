@@ -234,14 +234,6 @@ disableKinds = ["taxonomy", "term"]
     source = "node_modules/qdrant-brand-kit/web/assets"
     target = "assets/brand-kit/web/assets"
     files = ["social/**/*.svg", "badges/**/*.svg", "logos/**/*.svg"]
-  # KIT-PENDING: customer logos the kit has on an open pull request, copied from it unmodified and served where the
-  # kit's own would be, so components/customer-logo.html needs nothing special. bloop-mono.svg is from
-  # qdrant-brand-kit PR #127 (the one-color LogoFull of github.com/BloopAI/bloop, Apache-2.0). Delete each file, and
-  # this mount once the folder is empty, when the kit pin includes it (marketing-kit-update).
-  [[module.mounts]]
-    source = "assets/kit-pending/logos"
-    target = "assets/brand-kit/web/assets/logos"
-    files = ["**/*.svg"]
   # The cloud providers' logos, which the kit keeps with its product screens (the Console's cluster screens).
   [[module.mounts]]
     source = "node_modules/qdrant-brand-kit/product/assets/logos"

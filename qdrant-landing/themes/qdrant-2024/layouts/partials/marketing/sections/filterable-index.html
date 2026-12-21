@@ -131,8 +131,8 @@
 
     <div class="filterable-index__main">
       <div class="filterable-index__toolbar">
-        {{- /* data-field: the cursor frame wraps this whole field, not the input inside it (js/page-space.js). KIT-PENDING,
-               keep on kit updates until the kit wraps the whole field itself or the look changes. */}}
+        {{- /* data-field: the cursor frame wraps this whole field, not the input inside it (js/page-space.js;
+               the kit's dust-cursor.tsx, which reads the same marker). */}}
         <label class="filterable-index__search" data-field>
           <span class="visually-hidden">{{ $placeholder }}</span>
           {{ partial "marketing/icon.html" (dict "name" "search" "size" 16) }}

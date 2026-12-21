@@ -10,8 +10,8 @@
                     { name, ... }, visualFrame? "plate" | "none", tag?, icon?, detail? }: `tag` is the item's short
                     name on its tab (top with media, stack), `icon` a Lucide name before it (vertical, stack),
                     `detail` a line under the active row (stack), `id` the item's anchor: a link to #<id>
-                    selects its tab and scrolls to the section (js/tabs.js; the kit's content gives items ids,
-                    as /qdrant-vector-database/#multivectors, but its FeatureTabs doesn't render them yet; KIT-PENDING)
+                    selects its tab and scrolls to the section (js/tabs.js; the kit's FeatureTabs 1.15,
+                    data-anchor on the tab)
     layout  string  optional:
                       "vertical" (default) the list on the start side, the media beside it; the active item shows
                                  its text, its link, and an indigo node on the list's rail;

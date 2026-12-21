@@ -58,8 +58,7 @@ navbar:
             - { label: Security, href: /security/, icon: lock }
             - { label: Trust Center, href: "https://qdrant.to/trust-center", icon: badge-check }
             - { label: Bug Bounty, href: /security/bug-bounty-program/, icon: bug }
-            # Not in the kit: the old header linked this page, and nothing else on the new design does.
-            - { label: Incidents, href: /security/incidents/, icon: siren }
+            - { label: Security Incidents, href: /security/incidents/, icon: shield-exclamation-point }
     - label: Pricing
       href: /pricing/
   login: { label: Log in, href: "https://cloud.qdrant.io/login" }
