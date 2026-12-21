@@ -99,8 +99,6 @@ Qdrant stores and searches the document embeddings. Start Qdrant locally with [D
 
 {{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
 
-For other ways to run Qdrant, refer to the [Local Quickstart](/documentation/quickstart/).
-
 ### OpenAI API Configuration
 
 Your OpenAI API key will power both embedding generation and language model interactions. Visit [OpenAI's platform](https://platform.openai.com/) and sign up for an account. In the API section of your dashboard, create a new API key. We'll use the text-embedding-3-small model for embeddings and gpt-4o as the language model.

@@ -215,8 +215,6 @@ Of course, we need a running Qdrant server for vector search. Start Qdrant local
 
 {{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
 
-For other ways to run Qdrant, refer to the [Local Quickstart](/documentation/quickstart/).
-
 The Colab notebook for this tutorial connects to Qdrant Cloud, so it needs a cluster URL and an API key.
 
 Then use the library to create a collection:

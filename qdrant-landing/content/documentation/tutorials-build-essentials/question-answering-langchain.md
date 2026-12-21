@@ -39,7 +39,7 @@ It has been reported millions of times, but let's say it again. Modern LLMs, whe
 generate factual statements if no context is provided. They have some general knowledge but cannot guarantee to produce a valid answer consistently. Thus,
 it is better to provide some facts we know are actual, so it can just choose the valid parts and extract them from all the provided contextual data to give
 a comprehensive answer. A [vector search engine, such as Qdrant](https://qdrant.tech/), is of great help here, as its ability to perform a
-[semantic search](/documentation/tutorials-basics/search-beginners-local/) over a huge knowledge base is crucial to preselect some possibly valid
+[semantic search](/documentation/tutorials-basics/search-beginners/) over a huge knowledge base is crucial to preselect some possibly valid
 documents, so they can be provided into the LLM. This pattern is commonly known as retrieval-augmented generation, and it is one of the core building
 blocks of [LangChain](/documentation/frameworks/langchain/), which got Qdrant integrated as a first-class vector store, so it might be
 used to build such pipelines effortlessly.

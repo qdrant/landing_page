@@ -47,8 +47,6 @@ Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docke
 
 {{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
 
-For other ways to run Qdrant, refer to the [Local Quickstart](/documentation/quickstart/).
-
 The notebook for this tutorial connects to Qdrant Cloud, so it needs a cluster URL and an API key.
 
 Then connect the client and create a collection. The client embeds the sample data on your machine with [FastEmbed](/documentation/fastembed/), using the `sentence-transformers/all-MiniLM-L6-v2` model.

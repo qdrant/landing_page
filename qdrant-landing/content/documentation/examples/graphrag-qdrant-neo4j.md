@@ -160,8 +160,6 @@ Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docke
 
 {{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
 
-For other ways to run Qdrant, refer to the [Local Quickstart](/documentation/quickstart/).
-
 ### Neo4j Setup
 
 You can use [Neo4j Aura](https://neo4j.com/product/auradb/), Neo4j's managed service, or host Neo4j yourself. This tutorial uses Neo4j Aura:

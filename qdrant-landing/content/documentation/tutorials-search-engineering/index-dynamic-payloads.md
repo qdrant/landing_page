@@ -30,8 +30,6 @@ Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docke
 
 {{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
 
-For other ways to run Qdrant, refer to the [Local Quickstart](/documentation/quickstart/).
-
 Install the client:
 
 ```bash
