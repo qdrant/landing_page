@@ -1,0 +1,51 @@
+{{- /*
+  partner-directory: partners by category, each with its logo and name, a line, and a link where the site has
+  one. Kit: web/sections/partner-directory.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/partner-directory.
+
+  Params:
+    page     Page    required
+    header   map     required { kicker?, title, description?, action? { label, href } (a secondary button) }
+    groups   slice   required, the categories in the site's order: maps of
+                       { title, text, partners: [{ name, text, logo? (its id in the kit's brand-logos.ts,
+                       "partners/aws"), mark? bool (the logo is a symbol alone, so the name stays beside it),
+                       link? { label, href } }] }
+    surface  string  optional: "default" or "raised"
+    id       string  optional, the section's id
+
+  Each category a row (the kit's 2.0, design lead, 2026-12-05: the tagged grid and the layout prop are gone): its title
+  and line on the left, its partners on cards on the right (web.css .web-grid; hairline cells between the page's lines
+  until 2026-12-14), under the title on phones. Each partner's logo stands in place of its
+  name (lib/partner-directory-partner.html).
+
+*/ -}}
+{{- if not .header.title }}{{ errorf "marketing/partner-directory: header.title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- if not .groups }}{{ errorf "marketing/partner-directory: groups is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $titleId := printf "%s-title" (.id | default (printf "partner-directory-%s" (urlize .header.title))) -}}
+
+<section class="partner-directory section" data-spacing="default" aria-labelledby="{{ $titleId }}"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}>
+  <div class="section__inner partner-directory__inner">
+    {{- with .header }}
+    {{- partial "marketing/components/section-header.html" (dict
+        "layout" (cond (isset . "action") "action" "stacked") "id" $titleId
+        "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    <div class="partner-directory__groups">
+      {{- range $group := .groups }}
+      <div class="partner-directory__group">
+        <div class="partner-directory__group-head">
+          <h3 class="heading-card">{{ $group.title }}</h3>
+          <p class="text-small">{{ $group.text }}</p>
+        </div>
+        <ul class="partner-directory__cells web-grid">
+          {{- range $group.partners }}
+          <li class="partner-directory__cell">{{ partial "marketing/lib/partner-directory-partner.html" (dict "partner" .) }}</li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- /* */ -}}

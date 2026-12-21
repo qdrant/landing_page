@@ -1,0 +1,34 @@
+{{- /*
+  section-patterns: a section's background patterns, drawn in order behind its rails and content, as the kit's Section
+  draws its `pattern` prop (web/lib/section.tsx, PatternLayers): one layer filling the section, aria-hidden, without
+  pointer events. A section calls it as its first child.
+
+  Params:
+    page      Page   required
+    patterns  slice  the kit's background pattern ids: "space"; the dust shapes behind the product pages' heroes,
+                     "flow-<shape>-dust" (web/patterns/explorations/vector-flow.tsx: arc, arc-centered, wave, wave-long,
+                     helix, orbit, stream, swirl, infinity, swell, cradle, corner, lanes, lanes-symmetric); and the
+                     dust planet, "dust-planet" and "dust-planet-side" (web/patterns/dust-planet.tsx). The dust ones are
+                     <qd-dust> elements, drawn by js/page-space.js, which every page loads. And the layered indigo
+                     light, "glow-top" and "glow-corner" (web/patterns/glow.tsx), CSS only.
+
+  Example:
+    {{ partial "marketing/lib/section-patterns.html" (dict "page" .page "patterns" .pattern) }}
+*/ -}}
+{{- $dust := slice "dust-planet" "dust-planet-side" -}}
+{{- range slice "arc" "arc-centered" "wave" "wave-long" "helix" "orbit" "stream" "swirl" "infinity" "swell" "cradle" "corner" "lanes" "lanes-symmetric" }}
+  {{- $dust = $dust | append (printf "flow-%s-dust" .) -}}
+{{- end -}}
+{{- $ported := $dust | append "space" "glow-top" "glow-corner" -}}
+{{- with .patterns }}
+<div class="web-pattern section-patterns" aria-hidden="true">
+  {{- range . }}
+    {{- if not (in $ported .) }}{{ errorf "marketing/section-patterns: pattern %q is not ported (ported: %s)" . (delimit $ported ", ") }}{{ end }}
+    {{- if in $dust . }}
+  <qd-dust pattern="{{ . }}"></qd-dust>
+    {{- else }}
+    {{- partial (printf "marketing/patterns/%s.html" .) (dict "page" $.page) }}
+    {{- end }}
+  {{- end }}
+</div>
+{{- end -}}

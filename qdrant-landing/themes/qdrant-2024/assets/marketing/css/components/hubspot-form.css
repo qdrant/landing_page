@@ -1,0 +1,193 @@
+/* A HubSpot form (js/hubspot-form.js) in the design system's look. HubSpot renders its own markup into the
+   element, without its default stylesheet. The inline look (the newsletters) is here: the kit's Input and Button
+   (design-system/components/ui/input.tsx, button.tsx) in one row, as the kit's footer (web/sections/footer.tsx)
+   and newsletter section (web/sections/newsletter.tsx) draw them, and HubSpot's fine print under them. The site-form
+   look (a signup form's) shares the site form's rules in site-form.css. */
+.hubspot-form[data-look="inline"] {
+  font-size: var(--qd-font-size-14);
+
+  & form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--qd-spacing-8);
+  }
+  /* The field takes the row the button leaves it. */
+  & .hs-form-field {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+  & .hs-form-field > label {
+    display: block;
+    margin-block-end: var(--qd-spacing-4);
+    font-weight: var(--qd-ui-label-weight);
+  }
+  & .hs-form-field[class*="email"] > label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  & .hs-input:not([type="checkbox"], [type="radio"]) {
+    inline-size: 100%;
+    block-size: var(--qd-ui-input-height);
+    padding: 2px var(--qd-ui-input-padding-x);
+    border: 1px solid var(--qd-ui-input-border);
+    border-radius: var(--qd-ui-input-radius);
+    background: var(--qd-ui-input-bg);
+    color: var(--foreground);
+    font: inherit;
+    font-size: var(--qd-font-size-14);
+    line-height: 1.25rem; /* the kit's text-sm sets it */
+    outline: none;
+    transition: border-color 150ms, box-shadow 150ms;
+
+    @media (width >= 768px) {
+      font-size: var(--qd-ui-input-font-size);
+      line-height: 1.625;
+    }
+    &::placeholder {
+      color: var(--muted-foreground);
+    }
+    &:focus-visible {
+      border-color: var(--ring);
+      box-shadow: 0 0 0 var(--qd-ui-focus-offset) var(--background), 0 0 0 calc(var(--qd-ui-focus-offset) + var(--qd-ui-focus-width)) var(--qd-ui-focus-color);
+    }
+  }
+  /* HubSpot puts its fine print, reCAPTCHA, and error rollup between the field and the button; they go under both, a
+     full row each, so the field and the button share the first row. */
+  & :is(.legal-consent-container, .hs-richtext, .hs-recaptcha, .hs_error_rollup) {
+    flex-basis: 100%;
+    order: 1;
+  }
+  & .legal-consent-container,
+  & .hs-richtext {
+    color: var(--muted-foreground);
+    font-size: var(--qd-font-size-12);
+    line-height: var(--qd-line-height-150);
+
+    /* Underlined: in a sentence, the link's color alone doesn't set it apart (axe's link-in-text-block). */
+    & a {
+      color: var(--web-link);
+      text-decoration-line: underline;
+      text-underline-offset: 4px;
+    }
+  }
+  /* The design system's Button (js/hubspot-form.js adds .button and its variant: secondary in the newsletter section,
+     primary in the footer, as the kit's), the field's height (the kit's h-(--qd-ui-input-height)). */
+  & .hs-submit .hs-button {
+    --button-height: var(--qd-ui-input-height);
+    cursor: pointer;
+  }
+  /* stack: below sm the field over a full-width button (the kit's newsletter section, flex-col sm:flex-row). */
+  &[data-stack] {
+    @media (width < 640px) {
+      & form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      & .hs-form-field {
+        flex: none;
+      }
+      & .hs-submit .hs-button {
+        inline-size: 100%;
+      }
+    }
+  }
+}
+
+/* reCAPTCHA's field, in both looks: empty when the form has none on the page. */
+.hubspot-form .hs-recaptcha:not(:has(iframe)) {
+  display: none;
+}
+
+/* Its badge, which Google draws at 256 by 60px (inline, so the page places it), at 40px tall: scaled whole, so Google's
+   artwork and wording stay as they are, with negative margins taking back the space the scale leaves. */
+.hubspot-form .grecaptcha-badge {
+  --recaptcha-scale: calc(40 / 60);
+  transform: scale(var(--recaptcha-scale));
+  transform-origin: 0 0;
+  margin-block-end: calc(60px * (var(--recaptcha-scale) - 1));
+  margin-inline-end: calc(256px * (var(--recaptcha-scale) - 1));
+}
+
+/* Feedback, in both looks (the old marketing pages' _hubspot-form.scss, moved to the design system's states). */
+
+/* An invalid field after a submit: the kit's Input and NativeSelect with aria-invalid, a red border and a soft
+   red ring (design-system/components/ui/input.tsx). HubSpot marks the field with .invalid and .error. */
+.hubspot-form {
+  --hubspot-invalid-border: var(--destructive);
+  --hubspot-invalid-ring: color-mix(in srgb, var(--destructive) 20%, transparent);
+}
+[data-theme="dark"] .hubspot-form {
+  --hubspot-invalid-border: color-mix(in srgb, var(--destructive) 50%, transparent);
+  --hubspot-invalid-ring: color-mix(in srgb, var(--destructive) 40%, transparent);
+}
+.hubspot-form[data-look] .hs-input:is(.invalid, .error, [aria-invalid="true"]):not([type="checkbox"], [type="radio"]) {
+  border-color: var(--hubspot-invalid-border);
+  box-shadow: 0 0 0 2px var(--hubspot-invalid-ring);
+}
+.hubspot-form[data-look] input:is([type="checkbox"], [type="radio"]):is(.invalid, .error) {
+  border-color: var(--hubspot-invalid-border);
+}
+
+/* A field's message and the rollup by the button ("Please complete all required fields."): the kit's FieldError,
+   12px in the error color. */
+.hubspot-form .hs-error-msgs {
+  margin: var(--qd-spacing-4) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--destructive);
+  font-size: var(--text-xs);
+  line-height: 1.625;
+
+  & label {
+    margin: 0;
+    font-weight: normal;
+  }
+}
+.hubspot-form .hs_error_rollup {
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+
+  & .hs-error-msgs {
+    margin: 0;
+  }
+}
+
+/* What shows in place of the form once it is sent: the design system's Alert, success variant
+   (design-system/components/ui/alert.tsx, its colors from alert.css), at the form's 14px. js/hubspot-form.js
+   makes it a status message and moves the focus to it, since the form the visitor was in is gone. */
+.hubspot-form .submitted-message {
+  padding: var(--qd-spacing-12) var(--qd-spacing-16);
+  border: 1px solid var(--qd-ui-alert-success-border);
+  border-radius: var(--radius-lg);
+  background: var(--qd-ui-alert-success-bg);
+  color: var(--qd-ui-alert-success-fg);
+  font-size: var(--qd-font-size-14);
+  line-height: var(--qd-line-height-150);
+  outline: none;
+
+  /* HubSpot's editor writes colors and sizes into style="", which only !important outweighs. */
+  & * {
+    color: inherit !important;
+    font-size: inherit !important;
+    background-color: transparent !important;
+  }
+  & p {
+    margin: 0;
+  }
+  & p + p {
+    margin-block-start: var(--qd-spacing-8);
+  }
+  & a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+/* Shown when HubSpot's script did not load (blocked by the reader's tracker protection). */
+.hubspot-form__fallback {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-14);
+}

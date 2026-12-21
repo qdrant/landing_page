@@ -17,7 +17,7 @@ This page takes you from no account to a connected, production-ready cluster. Ea
 | You need | Details |
 |---|---|
 | A Cloud account | Sign up with email, Google, or GitHub at [cloud.qdrant.io](https://cloud.qdrant.io/signup). Each user can own up to 5 accounts. See [Account Setup](/documentation/cloud-account-setup/). |
-| Billing details | All clusters need a credit card or an AWS, GCP, or Azure Marketplace subscription, set up on the Billing Details screen. Free clusters are not charged. If you have a custom payment agreement, create your account first, then [contact support](https://support.qdrant.io/). See [Billing & Payments](/documentation/cloud-pricing-payments/). |
+| Billing details | Add a credit card to create a free cluster. You will not be charged. Paid clusters also accept an AWS, GCP, or Azure Marketplace subscription. Set up either one on the Billing Details screen. If you have a custom payment agreement, create your account first, then [contact support](https://support.qdrant.io/). See [Billing & Payments](/documentation/cloud-pricing-payments/). |
 | A role that can create clusters | The Owner and Admin roles can. For custom roles, see [Cloud RBAC](/documentation/cloud-account-setup/rbac/). |
 
 ## Choose a Cluster Type

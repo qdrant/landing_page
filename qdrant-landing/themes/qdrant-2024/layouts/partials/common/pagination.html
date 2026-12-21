@@ -68,9 +68,7 @@
   </ul>
 </div>
 {{ if not $showAll }}
-  {{/* Used by both the blog (marketing) and articles (documentation), so load the script from the page's own tree. */}}
-  {{ $paginationSrc := cond (partial "common/is-docs-part.html" page) "docs/js/pagination.js" "marketing/js/pagination.js" }}
-  {{ $paginationJs := resources.Get $paginationSrc | js.Build | minify | resources.Fingerprint "sha512" }}
+  {{ $paginationJs := resources.Get "docs/js/pagination.js" | js.Build | minify | resources.Fingerprint "sha512" }}
   <script src="{{ $paginationJs.RelPermalink }}"></script>
 {{ end }}
 {{ end }}

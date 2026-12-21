@@ -1,3 +1,4 @@
+import { keepContextState } from './nav-context-keys.js';
 // Shared plumbing for the docs filter widgets (example library, guide directory, integration directory).
 // Shows the form, mirrors its controls in the URL, filters as they change, and handles reset and history.
 // `filter` only updates the page. This helper owns the URL. catalog-filters.js (customers, demos) is a
@@ -29,7 +30,7 @@ export function bindFilterForm(form, controls, filter, { paramPrefix = '', onRes
       if (value) url.searchParams.set(param(control), value);
       else url.searchParams.delete(param(control));
     });
-    if (url.href !== window.location.href) window.history.replaceState(null, '', url);
+    if (url.href !== window.location.href) window.history.replaceState(keepContextState(), '', url);
   };
 
   // Typing writes the URL once it pauses, which also keeps Safari under its replaceState rate limit.

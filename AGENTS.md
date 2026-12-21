@@ -58,20 +58,20 @@ holds the per-output-format variants while the theme holds the HTML ones.
 |---|---|---|
 | `lib/` | Part-neutral code: `analytics/`, `code-blocks/`, `copy-markdown/`, `heading-anchors/`, `vendor/` (third-party wrappers), and `_tools.scss` (shared Sass values) | `lib/`, `node_modules` |
 | `shortcodes/` | One folder per shortcode with its own styles or script | `shortcodes/`, `lib/`, `node_modules` |
-| `marketing/` | The marketing part: `css/` and `js/` | `marketing/`, `lib/`, `node_modules` |
 | `docs/` | The documentation part: `css/` and `js/` | `docs/`, `lib/`, `node_modules` |
+| `marketing/` | The 2026 marketing design: `css/`, `js/`, `fonts/`. See `marketing/README.md` | `marketing/`, `lib/`, `node_modules`, `brand-kit/` (mounted) |
 
 Dependencies point toward `lib/`. `marketing/` and `docs/` never import from
-each other or from `shortcodes/`, so the marketing part can be rewritten without
-touching the documentation. A file that exists in both parts, such as
-`helpers.js` or `_bootstrap-tools.scss`, is a deliberate copy: fix it in both.
-See `assets/README.md`.
+each other or from `shortcodes/`. The design before this one was removed in
+December 2026, and its successor (named `marketing-26` until then) took over the
+`marketing` name. See `assets/README.md`.
 
 The documentation part is the `documentation`, `learn`, `course`, and `articles`
 sections (everything reached from the docs header); the marketing part is
 everything else, including the blog. `layouts/partials/common/is-docs-part.html`
-decides, and `css.html`, `js.html`, and `js-head.html` dispatch to
-`partials/documentation/` or `partials/marketing/`.
+decides, and `css.html`, `js.html`, and `js-head.html` load
+`partials/documentation/` for the documentation part and nothing for the rest,
+since marketing pages load their own assets from their own shell.
 
 `themes/qdrant-2024/layouts/partials/` is split the same way, into three
 directories and nothing else:
@@ -80,21 +80,18 @@ directories and nothing else:
 |---|---|
 | `common/` | Partials both parts use: the page head and the `css.html`, `js.html`, and `js-head.html` dispatchers, the `lib/` component partials, and shared pieces such as `logo`, `svg`, `pagination`, and `table-of-contents` |
 | `documentation/` | Partials only documentation pages use |
-| `marketing/` | Partials only marketing pages use, in their section subfolders (`home/`, `pricing/`, `industries/`, ...) |
+| `marketing/` | The 2026 marketing design: the head, `sections/`, `components/`, `lib/` |
 
 Call a partial by its full path, for example `partial "common/logo.html"`. A
 partial that starts serving both parts moves to `common/`. The project-level
 `qdrant-landing/layouts/partials/` (Markdown output, snippets, charts) is a
 separate override layer and keeps its own layout.
 
-Page templates for the marketing part live in
-`themes/qdrant-2024/layouts/marketing/<section>/`, and the project's Markdown
-output templates for marketing sections in `qdrant-landing/layouts/marketing/<section>/`.
-Hugo finds them through `type`: each marketing section's `_index.md` sets
-`type: marketing/<section>` and repeats it under `cascade` for the pages inside.
+Marketing pages get their templates through `type: marketing/<section>`, set
+in the section's `_index.md` and repeated under `cascade` for the pages inside.
 A new marketing section needs both lines, or its pages fall back to
-`layouts/_default/`. A page that sets its own `type` (event pages do, for their
-event kind) keeps it.
+`layouts/_default/`, which has no header, footer, or styles. A page that sets
+its own `type` (event pages do, for their event kind) keeps it.
 
 Each `lib/` component has a pair of partials that a part calls where it wants
 it, so a part can swap one for something else: `partials/common/analytics/`,
@@ -107,6 +104,40 @@ Shortcode assets load only on pages that use the shortcode. The shortcode marks
 its root element with `data-shortcode="<name>"`, and
 `partials/common/shortcode-assets/` finds the markers in `.Content`. See
 `assets/shortcodes/README.md`.
+
+## The marketing design
+
+New marketing pages use the brand kit's design, written from scratch in plain
+Hugo, CSS, and small ES modules. A section opts in with
+`type: marketing/<section>` in its `_index.md` (and under `cascade`), which
+gives its pages `layouts/marketing/baseof.html`. The kit,
+[qdrant/qdrant-brand-kit](https://github.com/qdrant/qdrant-brand-kit), is an npm
+git dependency pinned in `themes/qdrant-2024/package.hugo.json`; `config.toml`
+mounts its CSS and SVGs under `assets/brand-kit/` and Lucide icons under
+`assets/lucide/`. Defining those mounts replaced Hugo's default mounts, so the
+project's own folders are listed there too. The catalog at
+`/marketing/catalog/` is built only on request, with
+`HUGO_PARAMS_CATALOG=true hugo serve`, and never in production. Pages on the
+new design are at their real URLs, each a folder in `content/` with one file
+per section. To list them, run this in `qdrant-landing/`; pages inside a
+listed section, such as blog posts, get the type through its `cascade`:
+
+```bash
+grep -l "type: marketing/" content/*/_index.md content/*/*/index.md
+```
+
+Pages whose folder holds other pages (home, blog, pricing, security, events)
+keep their section files in `content/page-sections/`. Read the `marketing-*`
+skills before changing anything in it.
+
+**Marketing pages are always dark.** `partials/marketing/theme-init.html` sets
+`data-theme="dark"` on every marketing page, ignoring the OS setting and any
+choice saved by the documentation's theme switch, until marketing gets a theme
+switch of its own. This is a deliberate decision (December 2026), not drift
+from the kit: a brand kit update must not bring back the system-following
+theme, and nobody should change it until the team asks. Keep the light theme's
+CSS working, since the switch will need it. The catalog is the one exception:
+its theme buttons still switch between both themes.
 
 ## Every page has two outputs
 
@@ -128,6 +159,10 @@ it appears in `index.md` and renders nothing in HTML. See the root `README.md`.
 
 - **`weight` in front matter orders the docs sidebar.** Adding a page without
   one puts it in an unpredictable position.
+- **Guides and tutorials are hosted in Learn and listed elsewhere with
+  reference files.** To change where a learning page appears, add or edit a
+  `type: reference` entry instead of moving the file. See the root
+  `README.md`, "Learning Content: Hosted in Learn, Listed Everywhere".
 - **Moving or renaming a page needs `aliases`** in the destination's front
   matter. Old URLs are linked from blog posts, from articles, and from the
   pointers prepended to every documentation `index.md`.

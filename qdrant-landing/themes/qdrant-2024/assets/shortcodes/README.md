@@ -1,9 +1,9 @@
 # Shortcode assets
 
 Styles and scripts that belong to a content shortcode, kept with the shortcode
-instead of in either part's theme. Shortcodes render inside page content in the
-documentation part, in the marketing part, and in the new marketing theme, so
-their assets must not depend on any of them.
+instead of in either part's theme. Shortcodes render inside page content in
+both the documentation part and the marketing design, so their assets must not
+depend on either.
 
 A page loads a shortcode's assets only when it uses that shortcode.
 
@@ -42,18 +42,28 @@ The example pages are in `SHORTCODE_ROUTES` in `qdrant-landing/tests/routes.ts`.
 2. `partials/common/shortcode-assets/names.html` reads the page's rendered `.Content`
    and returns the names it finds. Calling `.Content` in `<head>` renders the
    content early; Hugo caches it, so the body reuses the same result.
-3. `common/shortcode-assets/css.html` links `<name>/<name>.scss` for each name, right
-   after the part's `core.css` and before its section bundle.
-   `common/shortcode-assets/js.html` adds `<name>/<name>.js` after `lang-switcher.js`.
+3. `common/shortcode-assets/css.html` links `<name>/<name>.scss` for each name: in
+   the documentation part right after `docs/css/core.scss` and before its
+   section bundle, in the marketing design after its main stylesheet.
+   `common/shortcode-assets/js.html` adds `<name>/<name>.js`; in the
+   documentation part that is after `lang-switcher.js`.
    A missing file is skipped, so a shortcode can have CSS only, JS only, or
    neither.
 
-Both parts' `css.html` and `js.html` call these partials, and the new theme
-should call them too. Adding a shortcode never means editing those templates.
+Both parts call these partials: the documentation part from
+`partials/documentation/css.html` and `js.html`, the marketing design from
+`partials/marketing/css.html` and `scripts.html`. Adding a shortcode never
+means editing those templates.
 
 `chart` and `island` still load through `.HasShortcode`, as they did before this
-layer existed. Their assets live here, but the wiring is in each part's
-`css.html` and `js.html`.
+layer existed. Their assets live here, but the wiring is in each part's own
+templates (`partials/marketing/css.html` and `scripts.html` in the marketing
+design).
+
+A design can replace a shortcode on its own pages: Hugo looks up a shortcode
+under the page's type first, so `layouts/marketing/_shortcodes/quote.html`
+draws `quote` on marketing pages in the design's own look, without the
+`data-shortcode` marker, so the shared `quote.scss` card does not load there.
 
 ## Rules
 
