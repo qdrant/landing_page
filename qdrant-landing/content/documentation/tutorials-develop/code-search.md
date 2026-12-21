@@ -211,22 +211,20 @@ We use the `qdrant-client` library with the `fastembed` extra to interact with t
 pip install "qdrant-client[fastembed]"
 ```
 
-Of course, we need a running Qdrant server for vector search. If you need one,
-you can [use a local Docker container](/documentation/quickstart/)
-or deploy it using the [Qdrant Cloud](https://cloud.qdrant.io/).
-You can use either to follow this tutorial. Configure the connection parameters:
+Of course, we need a running Qdrant server for vector search. Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/):
 
-```python
-QDRANT_URL = "https://my-cluster.cloud.qdrant.io:6333" # http://localhost:6333 for local instance
-QDRANT_API_KEY = "THIS_IS_YOUR_API_KEY" # None for local instance
-```
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
+
+For other ways to run Qdrant, refer to the [Local Quickstart](/documentation/quickstart/).
+
+The Colab notebook for this tutorial connects to Qdrant Cloud, so it needs a cluster URL and an API key.
 
 Then use the library to create a collection:
 
 ```python
 from qdrant_client import QdrantClient, models
 
-client = QdrantClient(QDRANT_URL, api_key=QDRANT_API_KEY)
+client = QdrantClient(url="http://localhost:6333")
 client.create_collection(
     "qdrant-sources",
     vectors_config={

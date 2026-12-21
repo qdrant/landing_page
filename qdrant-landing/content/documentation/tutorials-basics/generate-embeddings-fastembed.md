@@ -131,6 +131,6 @@ Passing the model to `qdrant-client` lets it embed documents and queries for you
 - **Mind the context window.** The default model reads at most 512 tokens. For longer texts, embed chunks and pool them, for example by taking the mean of the chunk embeddings.
 - **Scale up.** Install `fastembed-gpu` and pass `cuda=True`, with `device_ids` for multiple GPUs. Use `parallel` to spread CPU work across workers and `lazy_load` to defer model loading.
 - **Pin the version.** Lock the FastEmbed version in your project, because the default model can change in a future release.
-- **Run Qdrant for real.** Start with a free cluster on [Qdrant Cloud](https://cloud.qdrant.io/) or follow the [Quickstart with Docker](/documentation/quickstart/).
+- **Run Qdrant for real.** Follow the [Quickstart with Docker](/documentation/quickstart/), or create a cluster on [Qdrant Cloud](/documentation/cloud-quickstart/).
 
 To report a bug or request a feature, open an issue in the [FastEmbed repository](https://github.com/qdrant/fastembed/issues). For questions, join the [Qdrant Discord](https://discord.gg/qdrant).

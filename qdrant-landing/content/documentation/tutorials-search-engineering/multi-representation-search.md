@@ -31,18 +31,24 @@ If you'd rather read the code, the [accompanying notebook](https://githubtocolab
 Install the Python packages used throughout the tutorial:
 
 ```bash
-pip install qdrant-client datasets
+pip install "qdrant-client[fastembed]" datasets
 ```
 
-<aside role="status">
-This tutorial uses <a href="/documentation/inference/cloud-inference/">Qdrant Cloud Inference</a> to generate embeddings server-side. The free tier covers this tutorial's footprint. Core BM25 runs on any Qdrant instance, but dense Cloud Inference is Cloud-only. To self-host, generate dense vectors on the client with a library like <a href="/documentation/fastembed/">FastEmbed</a> and pass them as raw vectors instead of <code>models.Document</code>.
-</aside>
+Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/):
+
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
+
+For other ways to run Qdrant, refer to the [Local Quickstart](/documentation/quickstart/).
+
+The client generates all embeddings on your machine with [FastEmbed](/documentation/fastembed/). The notebook for this tutorial connects to Qdrant Cloud, so it needs a cluster URL and an API key.
 
 ## Dataset
 
 You'll work with 20 000 ML/CS arXiv papers (2018 and later) from the [`gfissore/arxiv-abstracts-2021`](https://huggingface.co/datasets/gfissore/arxiv-abstracts-2021) dataset. Each paper has a title, an abstract, and category tags, giving you three text representations once the abstract is chunked, plus categories as filterable metadata.
 
 arXiv abstracts fit any dense model's context window, so chunking isn't strictly required for this dataset. We chunk anyway because the pipeline shape (chunk-level retrieval, document-level grouping) is what you'd use on full paper bodies in production. A fixed-length sentence chunker keeps the example simple; the right strategy depends on your document structure.
+
+Embedding 20 000 papers on a CPU takes a while. For a faster first run, lower the `20000` limit in this step:
 
 ```python
 from datasets import load_dataset
@@ -85,12 +91,7 @@ Design the collection before writing any queries. The point granularity is the c
 ```python
 from qdrant_client import QdrantClient, models
 
-# Replace url and api_key with your own from https://cloud.qdrant.io
-client = QdrantClient(
-    url="https://xyz-example.qdrant.io:6333",
-    api_key="<your-api-key>",
-    cloud_inference=True,
-)
+client = QdrantClient(url="http://localhost:6333")
 
 # 384 is the output dimension of sentence-transformers/all-minilm-l6-v2, used below for every dense vector.
 client.create_collection(
@@ -143,7 +144,7 @@ for paper in papers:
     chunks = chunk_sentences(paper["abstract"])
 
     # Title, abstract, and sparse docs are reused across every chunk of this paper; only the chunk text varies.
-    # Cloud Inference embeds each Document on the server, so you don't need a client-side embedding library.
+    # The client embeds each Document on your machine with FastEmbed.
     title_doc   = models.Document(text=paper["title"],    model=DENSE_MODEL)
     abstract_doc = models.Document(text=paper["abstract"], model=DENSE_MODEL)
     # avg_len is the average word count of the indexed text.
@@ -172,10 +173,10 @@ for paper in papers:
             },
         ))
 
-client.upload_points(collection_name="arxiv_multi_repr", points=points, batch_size=256, parallel=2)
+client.upload_points(collection_name="arxiv_multi_repr", points=points, batch_size=256)
 ```
 
-After the upload completes, opening any point in the Qdrant Cloud UI shows all four named vectors attached to one chunk. `dense_chunk` carries the chunk's own embedding, while `dense_title`, `dense_abstract`, and `sparse_title` are the same across every chunk of this paper.
+After the upload completes, opening any point in the [Web UI](http://localhost:6333/dashboard) shows all four named vectors attached to one chunk. `dense_chunk` carries the chunk's own embedding, while `dense_title`, `dense_abstract`, and `sparse_title` are the same across every chunk of this paper.
 
 ![A point in the arxiv_multi_repr collection showing all four named vectors](/documentation/tutorials/multi-representation-search/point.png)
 

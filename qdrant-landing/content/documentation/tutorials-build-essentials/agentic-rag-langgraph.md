@@ -93,17 +93,13 @@ from qdrant_client import QdrantClient
 
 The dataset loader and the Brave Search tool come from `langchain-community`, which prints a warning that the package is being sunset. It still installs and works with the versions above.
 
-### Qdrant Cloud Setup
+### Qdrant Setup
 
-We'll use **Qdrant Cloud** to store and search document embeddings. Here's how to set it up:
+Qdrant stores and searches the document embeddings. Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/):
 
-| **Step**                     | **Description**                                                                                                                                           |
-|------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **1. Create an Account**     | If you don’t already have one, head to Qdrant Cloud and sign up.                                                                                           |
-| **2. Set Up a Cluster**      | Log in to your account and find the **Create New Cluster** button on the dashboard. Follow the prompts to configure: <br> - Select your **preferred region**. <br> - Choose the **free tier** for testing. |
-| **3. Secure Your Details**   | Once your cluster is ready, note these details: <br> - **Cluster URL** (e.g., https://xxx-xxx-xxx.aws.cloud.qdrant.io) <br> - **API Key**                  |
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
 
-Save these securely for future use!
+For other ways to run Qdrant, refer to the [Local Quickstart](/documentation/quickstart/).
 
 ### OpenAI API Configuration
 
@@ -117,8 +113,7 @@ For added security, store all API keys in a .env file.
 
 ```bash
 OPENAI_API_KEY = <your-openai-api-key>
-QDRANT_KEY = <your-qdrant-api-key>
-QDRANT_URL = <your-qdrant-url>
+QDRANT_URL = http://localhost:6333
 BRAVE_API_KEY = <your-brave-api-key>
 ```
 
@@ -128,7 +123,6 @@ Then load the environment variables:
 
 ```python
 load_dotenv()
-qdrant_key = os.getenv("QDRANT_KEY")
 qdrant_url = os.getenv("QDRANT_URL")
 brave_key = os.getenv("BRAVE_API_KEY")
 ```
@@ -200,7 +194,7 @@ Let’s start by defining a retriever that takes documents and a collection name
 
 ```python
 embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
-qdrant_client = QdrantClient(url=qdrant_url, api_key=qdrant_key)
+qdrant_client = QdrantClient(url=qdrant_url)
 
 
 def create_retriever(collection_name, doc_splits):
@@ -209,7 +203,6 @@ def create_retriever(collection_name, doc_splits):
         vectorstore = QdrantVectorStore.from_existing_collection(
             embedding=embeddings,
             url=qdrant_url,
-            api_key=qdrant_key,
             collection_name=collection_name,
         )
     else:
@@ -217,7 +210,6 @@ def create_retriever(collection_name, doc_splits):
             doc_splits,
             embeddings,
             url=qdrant_url,
-            api_key=qdrant_key,
             collection_name=collection_name,
         )
     return vectorstore.as_retriever()
@@ -417,7 +409,6 @@ from qdrant_client import QdrantClient
 # --- Configuration ---------------------------------------------------------
 
 load_dotenv()
-qdrant_key = os.getenv("QDRANT_KEY")
 qdrant_url = os.getenv("QDRANT_URL")
 brave_key = os.getenv("BRAVE_API_KEY")
 
@@ -450,7 +441,7 @@ transformer_splits = preprocess_dataset(transformers_doc.load()[:number_of_docs]
 
 
 embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
-qdrant_client = QdrantClient(url=qdrant_url, api_key=qdrant_key)
+qdrant_client = QdrantClient(url=qdrant_url)
 
 
 def create_retriever(collection_name, doc_splits):
@@ -459,7 +450,6 @@ def create_retriever(collection_name, doc_splits):
         vectorstore = QdrantVectorStore.from_existing_collection(
             embedding=embeddings,
             url=qdrant_url,
-            api_key=qdrant_key,
             collection_name=collection_name,
         )
     else:
@@ -467,7 +457,6 @@ def create_retriever(collection_name, doc_splits):
             doc_splits,
             embeddings,
             url=qdrant_url,
-            api_key=qdrant_key,
             collection_name=collection_name,
         )
     return vectorstore.as_retriever()

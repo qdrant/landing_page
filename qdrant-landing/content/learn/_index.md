@@ -70,7 +70,7 @@ content:
       - title: Build Your First Search
         description: Start with a small semantic search application and adapt it to your own data.
         link:
-          url: /documentation/tutorials-basics/search-beginners/
+          url: /documentation/tutorials-basics/search-beginners-local/
           text: Open the Example
       - title: Evaluate Search Quality
         description: Choose an evaluation baseline before changing embeddings, retrieval, or ranking.

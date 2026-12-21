@@ -45,8 +45,12 @@ The pieces are:
 | --- | --- |
 | S3 storage | An [AWS account](https://aws.amazon.com/free/) with access to S3 is recommended. It is not required: any S3-compatible service, such as MinIO or RustFS, works if you have its endpoint URL and an access key pair that can read and write the bucket. |
 | S3 bucket | An empty bucket named `product-dataset`. On AWS, bucket names are globally unique, so pick a different name and update `BUCKET` in the code if this one is taken. |
-| Qdrant Cloud | A [Qdrant Cloud](https://cloud.qdrant.io) [free cluster](/documentation/cloud/create-cluster/#free-clusters), with its URL and API key. |
+| Docker | [Docker](https://docs.docker.com/get-started/get-docker/), to run Qdrant locally. |
 | Python | Python 3.10 or higher. |
+
+Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/):
+
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
 
 Install the libraries:
 
@@ -60,8 +64,7 @@ Store your credentials in a `.env` file next to your script, so they stay out of
 ACCESS_KEY=""
 SECRET_ACCESS_KEY=""
 S3_ENDPOINT=""
-QDRANT_URL=""
-QDRANT_KEY=""
+QDRANT_URL="http://localhost:6333"
 ```
 
 Leave `S3_ENDPOINT` empty for AWS S3. For an S3-compatible service, set it to the service URL, for example `http://localhost:9000` for a local instance. `ACCESS_KEY` and `SECRET_ACCESS_KEY` are the credentials of your service, whichever it is.
@@ -93,11 +96,7 @@ s3 = boto3.client(
     endpoint_url=os.environ.get("S3_ENDPOINT") or None,
 )
 
-# Replace url with your own cluster URL from https://cloud.qdrant.io
-client = QdrantClient(
-    url=os.environ["QDRANT_URL"],
-    api_key=os.environ["QDRANT_KEY"],
-)
+client = QdrantClient(url=os.environ["QDRANT_URL"])
 ```
 
 If your service only supports path-style addressing (`http://host/bucket/key` instead of `http://bucket.host/key`), also pass `config=botocore.config.Config(s3={"addressing_style": "path"})` to `boto3.client`.
@@ -263,7 +262,7 @@ print(client.count(COLLECTION, exact=True).count)
 
 The output is `5` if you used the sample data.
 
-You can also browse the collection in the [Qdrant Web UI](/documentation/web-ui/). For a Qdrant Cloud cluster, open your cluster URL with `:6333/dashboard` appended and enter your API key. **Collections** lists the points with their payloads, and **Console** runs REST requests against the collection.
+You can also browse the collection in the [Qdrant Web UI](/documentation/web-ui/). Open [http://localhost:6333/dashboard](http://localhost:6333/dashboard). **Collections** lists the points with their payloads, and **Console** runs REST requests against the collection.
 
 ## Step 7: Search
 

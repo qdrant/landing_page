@@ -24,6 +24,10 @@ isLesson: true
 
 Spin up production-grade vector search in minutes. Qdrant Cloud gives you a managed endpoint with TLS, automatic backups, high-availability options, and a clean API.
 
+<aside role="status">
+<strong>Prefer to run Qdrant locally?</strong> A free Qdrant Cloud cluster requires a credit card. To run Qdrant on your own machine instead, follow <a href="/documentation/quickstart/#download-and-run">Download and Run</a>, set <code>QDRANT_URL=http://localhost:6333</code>, and leave out <code>QDRANT_API_KEY</code>. Run the course notebooks in Jupyter on your machine, because Colab can't reach a local Qdrant.
+</aside>
+
 ## Create your cluster
 
 1. Sign up at [cloud.qdrant.io](https://cloud.qdrant.io/signup) with email, Google, or GitHub.

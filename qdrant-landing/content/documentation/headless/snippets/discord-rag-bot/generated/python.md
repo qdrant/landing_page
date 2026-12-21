@@ -28,8 +28,8 @@ def build_retriever() -> VectorRetriever:
         vector_dim=embedding.get_output_dim(),
         collection_name=os.getenv("QDRANT_COLLECTION", "qdrant-discord-docs-v1"),
         url_and_api_key=(
-            os.environ["QDRANT_CLOUD_URL"],
-            os.environ["QDRANT_CLOUD_API_KEY"],
+            os.environ["QDRANT_URL"],
+            os.environ.get("QDRANT_API_KEY"),
         ),
         timeout=60,
     )

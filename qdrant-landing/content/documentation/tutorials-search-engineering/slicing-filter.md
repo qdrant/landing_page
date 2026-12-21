@@ -40,19 +40,23 @@ This tutorial covers three uses: parallel `scroll` across workers, reproducible 
 We first need to install the [Qdrant Python Client](https://github.com/qdrant/qdrant-client):
 
 ```bash
-pip install qdrant-client
+pip install "qdrant-client[fastembed]"
 ```
 
-While the installation completes, follow the [Cloud Quickstart](/documentation/cloud-quickstart/) to create a free cluster and retrieve the credentials to connect the client to it. This tutorial uses [Qdrant Cloud Inference](/documentation/inference/cloud-inference/) to embed the sample data server-side, with the free model `sentence-transformers/all-MiniLM-L6-v2`.
+Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/):
+
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
+
+For other ways to run Qdrant, refer to the [Local Quickstart](/documentation/quickstart/).
+
+The notebook for this tutorial connects to Qdrant Cloud, so it needs a cluster URL and an API key.
+
+Then connect the client and create a collection. The client embeds the sample data on your machine with [FastEmbed](/documentation/fastembed/), using the `sentence-transformers/all-MiniLM-L6-v2` model.
 
 ```python
 from qdrant_client import AsyncQdrantClient, models
 
-client = AsyncQdrantClient(
-    url="https://your-endpoint.cloud.qdrant.io:6333",
-    api_key="<paste-your-key>",
-    cloud_inference=True,
-)
+client = AsyncQdrantClient(url="http://localhost:6333")
 
 collection_name = "slicing-demo"
 embedding_model = "sentence-transformers/all-MiniLM-L6-v2"
@@ -63,11 +67,7 @@ await client.create_collection(
 )
 ```
 
-<aside role="status">
-To self-host, generate dense vectors on the client with a library like <a href="/documentation/fastembed/">FastEmbed</a> and pass them as raw vectors instead of <code>models.Document</code>.
-</aside>
-
-Upload a small catalog of product descriptions. Each point's vector is a `Document` object, embedded server-side:
+Upload a small catalog of product descriptions. Each point's vector is a `Document` object, which the client embeds before uploading:
 
 ```python
 import random
@@ -293,4 +293,4 @@ print(f"all match the category: {all_match}")
 - [Filtering](/documentation/search/filtering/) for the full set of filter clauses `slice` combines with.
 - [Scroll Points](/documentation/manage-data/points/#scroll-points) for paging through a collection.
 - [Random Sampling](/documentation/search/search/#random-sampling) for a non-deterministic alternative when reproducibility doesn't matter.
-- [Qdrant Cloud Inference](/documentation/inference/cloud-inference/) for generating the dense embeddings server-side.
+- [FastEmbed](/documentation/fastembed/) for generating the dense embeddings locally.

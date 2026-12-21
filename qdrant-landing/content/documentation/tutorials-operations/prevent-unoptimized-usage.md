@@ -31,7 +31,7 @@ Once a segment starts optimizing, new points added to it stay in a deferred stat
 Qdrant still writes deferred points to persistent storage, so no data is lost, it just holds them back from search until they are ready.
 
 This tutorial shows how to turn on `prevent_unoptimized`, how to combine it with uploads, how to monitor optimization progress, and what it costs in recall.
-The accompanying [notebook](https://github.com/qdrant/examples/blob/master/prevent_unoptimized_usage/prevent_unoptimized.ipynb) runs the same steps against a live cluster.
+The accompanying [notebook](https://github.com/qdrant/examples/blob/master/prevent_unoptimized_usage/prevent_unoptimized.ipynb) runs the same steps against a Qdrant Cloud cluster, so it needs a cluster URL and an API key.
 
 <aside role="alert"><code>prevent_unoptimized</code> is an experimental feature. Its behavior may change in future releases, and it must be used with care, since it trades result completeness for latency. See the tradeoffs at the end of this tutorial.</aside>
 
@@ -43,15 +43,17 @@ Install the Qdrant client, plus `huggingface-hub` and `polars` to download and p
 pip install -q qdrant-client huggingface-hub polars
 ```
 
-Create a [Free Tier Qdrant Cloud cluster](https://cloud.qdrant.io/) and instantiate an async client with a timeout longer than the default.
+Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/):
+
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
+
+Then instantiate an async client with a timeout longer than the default.
 
 ```python
 from qdrant_client import AsyncQdrantClient
-from getpass import getpass
 
 client = AsyncQdrantClient(
-    url=getpass("Qdrant URL:"),
-    api_key=getpass("Qdrant API key:"),
+    url="http://localhost:6333",
     timeout=60,
     prefer_grpc=True,
 )
@@ -231,7 +233,7 @@ With `prevent_unoptimized=True`, watch `deferred_points` during this phase: a no
 
 ## Measured Result
 
-Against a 768-dimensional, 100,000-point collection on a Qdrant Cloud Free Tier cluster, `prevent_unoptimized` got the collection to green about 11% sooner and lowered query latency while the collection was optimizing. The total time covers the upload plus the optimization that remained after the upload returned, because optimization starts while points are still being uploaded:
+Against a 768-dimensional, 100,000-point collection on a Qdrant Cloud Free Tier cluster, `prevent_unoptimized` got the collection to green about 11% sooner and lowered query latency while the collection was optimizing. Your numbers will differ on a local instance. The total time covers the upload plus the optimization that remained after the upload returned, because optimization starts while points are still being uploaded:
 
 | Setting | Upload | Optimization After Upload | Total to Green | p50 Latency | p95 Latency | p99 Latency | Throughput |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -24,15 +24,26 @@ Most collections have a fixed schema: a price, a category, a timestamp. This tut
 
 ## Setup
 
-Connect a client and create a collection. The vectors are incidental to the pattern, so keep them small and generic. The [Cloud Quickstart](/documentation/cloud-quickstart/) covers creating a cluster and getting your endpoint and API key.
+The vectors in this tutorial are incidental to the pattern, so keep them small and generic.
+
+Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/):
+
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
+
+For other ways to run Qdrant, refer to the [Local Quickstart](/documentation/quickstart/).
+
+Install the client:
+
+```bash
+pip install qdrant-client
+```
+
+Connect the client and create a collection:
 
 ```python
 from qdrant_client import QdrantClient, models
 
-client = QdrantClient(
-    url="https://your-endpoint.cloud.qdrant.io:6333",
-    api_key="<paste-your-key>",
-)
+client = QdrantClient(url="http://localhost:6333")
 
 client.create_collection(
     collection_name="catalog",

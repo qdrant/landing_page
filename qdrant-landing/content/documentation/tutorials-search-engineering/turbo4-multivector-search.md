@@ -33,15 +33,19 @@ This tutorial assumes you're comfortable with [named vectors](/documentation/man
 
 ## Setup
 
-You'll use [Qdrant Cloud Inference](/documentation/cloud/inference/) to generate embeddings server-side, so `qdrant-client` is the only Qdrant dependency you need. `huggingface-hub` and `polars` download and process the dataset.
+You'll run Qdrant locally and generate embeddings on your machine with [FastEmbed](/documentation/fastembed/), which is included in the `fastembed` extra of `qdrant-client`. `huggingface-hub` and `polars` download and process the dataset.
 
 ```bash
-pip install qdrant-client huggingface-hub polars
+pip install "qdrant-client[fastembed]" huggingface-hub polars
 ```
 
-<aside role="status">
-This tutorial uses <a href="/documentation/cloud/inference/">Qdrant Cloud Inference</a>, which is Cloud-only. To self-host, generate the ColBERT and BM25 vectors on the client with a library like <a href="/documentation/fastembed/">FastEmbed</a> and pass them as raw vectors instead of <code>models.Document</code>.
-</aside>
+Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/):
+
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
+
+For other ways to run Qdrant, refer to the [Local Quickstart](/documentation/quickstart/).
+
+The notebook for this tutorial connects to Qdrant Cloud, so it needs a cluster URL and an API key.
 
 ## Dataset
 
@@ -66,9 +70,9 @@ df = pl.read_ndjson(jsonl_path, ignore_errors=True, n_rows=200_000)
 Keep only the columns this tutorial embeds, and drop rows missing an image or a description:
 
 ```python
+df = df.select(["title", "description", "images", "price", "details"])
 df = df.drop_nans()
 df = df.drop_nulls()
-df = df.select(["title", "description", "images", "price", "details"])
 df = df.filter((pl.col("images").list.len() > 0) & (pl.col("description").list.len() > 0))
 print(f"Dataset size: {df.height}")
 ```
@@ -81,18 +85,12 @@ This leaves 49,310 products, each with:
 
 ## Create a Collection
 
-Create a [Qdrant cluster](/documentation/cloud/create-cluster/#standard-clusters), save its URL and API key, and use them to instantiate the client with `cloud_inference=True`:
+Instantiate the client:
 
 ```python
-import os
-
 from qdrant_client import AsyncQdrantClient
 
-client = AsyncQdrantClient(
-    url=os.getenv("QDRANT_URL"),
-    api_key=os.getenv("QDRANT_API_KEY"),
-    cloud_inference=True,
-)
+client = AsyncQdrantClient(url="http://localhost:6333")
 ```
 
 Now create the collection. `description` sets `datatype=models.Datatype.TURBO4` alongside `multivector_config` with `MAX_SIM` as the comparator, which tells Qdrant to score each document by its best-matching token pair, the way ColBERT's late interaction retrieval works. `description` is only ever used for rescoring a small prefetch result, never for full-collection search, so its `hnsw_config` sets `m=0` to skip building an HNSW index for it, which would otherwise be expensive to build over per-token multivectors for no benefit:
@@ -123,7 +121,7 @@ await client.create_collection(
 
 ## Upload Data
 
-With the collection created, upload the data and let Cloud Inference embed it server-side, so you never load an embedding model locally.
+With the collection created, upload the data. The client downloads each model on first use and embeds the text with FastEmbed. Embedding all 49,310 products with ColBERT on a CPU takes a while. For a faster first run, keep fewer products, for example with `df = df.head(2_000)`. The query then searches only that sample, so its result can differ from the one shown.
 
 ```python
 import uuid
@@ -165,9 +163,11 @@ def make_point(row: dict[str, Any]) -> models.PointStruct:
 client.upload_points(
     collection_name="pet_supplies",
     points=(make_point(row) for row in df.iter_rows(named=True)),
-    batch_size=100,
+    batch_size=25,
 )
 ```
+
+The small `batch_size` keeps each request under Qdrant's default 32 MB limit, because ColBERT produces a vector for every token.
 
 `get_image` prefers the `large` image variant and falls back to whichever variant is present, since not every product lists the same set of sizes.
 

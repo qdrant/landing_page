@@ -46,10 +46,10 @@ The two example questions show how retrieved context changes the answer. The gro
 
 Ensure you have the following:
 - Python environment (3.10+)
-- Access to [Qdrant Cloud](https://qdrant.tech)
+- [Docker](https://docs.docker.com/get-started/get-docker/)
 - A DeepSeek API key from [DeepSeek Platform](https://platform.deepseek.com/api_keys)
 
-The Qdrant retrieval steps were checked with Qdrant 1.19.1 and `qdrant-client` 1.19.1 on October 1, 2026. Use a Qdrant Cloud cluster on the 1.19 release line to match the client. DeepSeek API calls are billed according to its [current pricing](https://api-docs.deepseek.com/quick_start/pricing/).
+The Qdrant retrieval steps were checked with Qdrant 1.19.1 and `qdrant-client` 1.19.1 on October 1, 2026. DeepSeek API calls are billed according to its [current pricing](https://api-docs.deepseek.com/quick_start/pricing/).
 
 ## Setup Qdrant
 
@@ -60,12 +60,10 @@ python -m pip install "qdrant-client[fastembed]==1.19.1" requests
 
 [Qdrant](https://qdrant.tech) will act as a knowledge base providing the context information for the prompts we'll be sending to the LLM.
 
-You can get a free-forever Qdrant Cloud instance at https://cloud.qdrant.io. Learn about setting up your instance from the [Quickstart](https://qdrant.tech/documentation/cloud-quickstart/).
+Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/), using the version that matches the client:
 
-
-```python
-QDRANT_URL = "https://xyz-example.eu-central.aws.cloud.qdrant.io:6333"
-QDRANT_API_KEY = "<your-api-key>"
+```bash
+docker run -p 6333:6333 qdrant/qdrant:v1.19.1
 ```
 
 ### Instantiating Qdrant Client
@@ -74,7 +72,7 @@ QDRANT_API_KEY = "<your-api-key>"
 ```python
 from qdrant_client import QdrantClient, models
 
-client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
+client = QdrantClient(url="http://localhost:6333")
 ```
 
 ### Building the knowledge base

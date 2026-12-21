@@ -1,7 +1,7 @@
 ---
 type: reference
 reference: /documentation/tutorials-basics/search-beginners
-weight: 10
+weight: 15
 learning_kind: reference
 sitemapExclude: True
 build:

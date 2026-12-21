@@ -1,1 +1,1 @@
-This code snippet creates a collection configured for hybrid search using Qdrant's Cloud Inference. It defines a dense vector for MiniLM and creates a full-text index with BM25 scoring on the `passage_text` payload field. This setup allows Qdrant to perform hybrid search using the dense vector and BM25.
+This code snippet creates a collection configured for hybrid search. It defines a dense vector for MiniLM and creates a full-text index with BM25 scoring on the `passage_text` payload field. This setup allows Qdrant to perform hybrid search using the dense vector and BM25.

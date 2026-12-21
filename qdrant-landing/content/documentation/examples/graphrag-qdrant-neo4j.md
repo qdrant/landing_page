@@ -156,12 +156,11 @@ Let’s start with setting up instances with Qdrant and Neo4j.
 
 ### Qdrant Setup
 
-You can use [Qdrant Cloud](/documentation/cloud-quickstart/) or [run Qdrant yourself](/documentation/quickstart/). This tutorial uses Qdrant Cloud:
+Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/):
 
-- Go to [Qdrant Cloud](https://cloud.qdrant.io/) and sign up or log in.
-- Once logged in, click on **Create New Cluster**.
-- Follow the on-screen instructions to create your cluster.
-- Once your cluster is created, you'll be given a **Cluster URL** and **API Key**, which you will use in the client to interact with Qdrant.
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
+
+For other ways to run Qdrant, refer to the [Local Quickstart](/documentation/quickstart/).
 
 ### Neo4j Setup
 
@@ -182,8 +181,7 @@ pip install "neo4j-graphrag[qdrant]" openai python-dotenv
 Then put the credentials in a `.env` file next to your script:
 
 ```text
-QDRANT_URL=https://<your-cluster>.cloud.qdrant.io
-QDRANT_KEY=<your-qdrant-api-key>
+QDRANT_URL=http://localhost:6333
 NEO4J_URI=neo4j+s://<your-instance>.databases.neo4j.io
 NEO4J_USERNAME=<your-neo4j-username>
 NEO4J_PASSWORD=<your-neo4j-password>
@@ -233,7 +231,6 @@ Before initializing the clients, we load the necessary credentials from environm
 load_dotenv()
 
 # Get credentials from environment variables
-qdrant_key = os.getenv("QDRANT_KEY")
 qdrant_url = os.getenv("QDRANT_URL")
 neo4j_uri = os.getenv("NEO4J_URI")
 neo4j_username = os.getenv("NEO4J_USERNAME")
@@ -258,10 +255,7 @@ Now, we initialize the Neo4j and Qdrant clients using the credentials.
 neo4j_driver = GraphDatabase.driver(neo4j_uri, auth=(neo4j_username, neo4j_password))
 
 # Initialize Qdrant client
-qdrant_client = QdrantClient(
-    url=qdrant_url,
-    api_key=qdrant_key
-)
+qdrant_client = QdrantClient(url=qdrant_url)
 ```
 
 </details>

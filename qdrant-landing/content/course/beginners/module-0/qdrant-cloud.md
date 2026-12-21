@@ -26,6 +26,10 @@ Welcome to your first hands-on step. Before you can search anything, you need a 
 
 Don't worry if some terms here are new. You'll set up a cluster, get a key that lets your code talk to it, and run one quick check to confirm it's working. That's the whole goal for this lesson.
 
+<aside role="status">
+<strong>Prefer to run Qdrant locally?</strong> A free Qdrant Cloud cluster requires a credit card. To run Qdrant on your own machine instead, follow <a href="/documentation/quickstart/#download-and-run">Download and Run</a>, set <code>QDRANT_URL=http://localhost:6333</code>, and leave out <code>QDRANT_API_KEY</code>. Run the course notebooks in Jupyter on your machine, because Colab can't reach a local Qdrant. Qdrant Cloud turns on <a href="/documentation/ops-configuration/administration/#strict-mode">strict mode</a> by default and a local Qdrant doesn't, so a filter on a field without a payload index succeeds locally where the lessons describe an error.
+</aside>
+
 ## Create Your Cluster
 
 A **cluster** is your personal Qdrant instance in the cloud. Here's how to create one:

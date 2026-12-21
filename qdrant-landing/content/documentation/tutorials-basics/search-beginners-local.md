@@ -1,6 +1,6 @@
 ---
 title: "Semantic Search 101: Run Qdrant Locally in Python"
-nav_title: "Semantic Search 101 (Local)"
+nav_title: "Semantic Search 101"
 short_description: "Build a semantic search engine locally with Qdrant in five minutes using sentence-transformer embeddings and the Python SDK."
 description: "Tutorial: build a local semantic search engine with Qdrant in minutes by encoding text into embeddings and running vector queries with the Python client."
 stack:
@@ -15,8 +15,8 @@ stack:
 
 > There are two versions of this tutorial:
 >
-> - With the version on this page, you'll run Qdrant on your own machine. This requires you to manage your own cluster and vector embedding infrastructure.
-> - Alternatively, you can use Qdrant Cloud to deploy a cluster and generate vector embeddings using Qdrant Cloud's **forever free** tier. If you prefer this option, check out the [Qdrant Cloud version of this tutorial](/documentation/tutorials-basics/search-beginners/).
+> - The version on this page runs Qdrant and the embedding model on your own machine. You don't need an account.
+> - Alternatively, you can deploy a cluster and generate vector embeddings on Qdrant Cloud's free tier, which requires a credit card. If you prefer this option, check out the [Qdrant Cloud version of this tutorial](/documentation/tutorials-basics/search-beginners/).
 
 <p align="center"><iframe width="560" height="315" src="https://www.youtube.com/embed/AASiqmtKo54" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></p>
 

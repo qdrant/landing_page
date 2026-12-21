@@ -106,13 +106,16 @@ from colpali_engine.models import ColPali, ColPaliProcessor
 from qdrant_client import QdrantClient, models
 ```
 
-To run these experiments, we’re using a **Qdrant cluster**. If you’re just getting started, you can set up a **free-tier cluster** for testing and exploration. Follow the instructions in the documentation ["How to Create a Free-Tier Qdrant Cluster"](/documentation/cloud/create-cluster/#free-clusters)
+Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/):
+
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
+
+For other ways to run Qdrant, refer to the [Local Quickstart](/documentation/quickstart/).
+
+The notebook for this tutorial connects to Qdrant Cloud, so it needs a cluster URL and an API key.
 
 ```python
-client = QdrantClient(
-    url="<YOUR CLUSTER URL>",
-    api_key="<YOUR API KEY>"
-)
+client = QdrantClient(url="http://localhost:6333")
 
 collection_name = "pdf-retrieval"
 ```

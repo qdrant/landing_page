@@ -46,12 +46,18 @@ Notebook: [You can try this code here](https://githubtocolab.com/qdrant/examples
 
 Before you start, you need:
 
-- A Qdrant instance: a free [Qdrant Cloud](https://cloud.qdrant.io/) cluster or a local one. Set `QDRANT_HOST` and `QDRANT_API_KEY`.
+- [Docker](https://docs.docker.com/get-started/get-docker/), to run Qdrant locally.
 - Python 3.10 or later, with these packages:
 
 ```bash
 pip install qdrant-client pandas
 ```
+
+Start Qdrant:
+
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
+
+The notebook for this tutorial connects to Qdrant Cloud, so it needs a cluster URL and an API key.
 
 You have to first import the necessary libraries and define the environment.
 
@@ -66,10 +72,7 @@ from collections import defaultdict
 collection_name = "movies"
 
 # Set Qdrant Client
-qdrant_client = QdrantClient(
-    os.getenv("QDRANT_HOST"),
-    api_key=os.getenv("QDRANT_API_KEY")
-)
+qdrant_client = QdrantClient(url="http://localhost:6333")
 ```
 
 ### Prepare the data

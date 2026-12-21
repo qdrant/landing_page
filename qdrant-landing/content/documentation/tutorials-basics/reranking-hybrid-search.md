@@ -16,6 +16,7 @@ stack:
   - Java
   - C#
   - Go
+  - FastEmbed
   - Cloud Inference
 ---
 
@@ -32,7 +33,7 @@ Reranking pairs especially well with [hybrid search](/documentation/search/hybri
 
 In this tutorial, you'll learn how to build a hybrid search engine that uses dense embeddings for semantic search, [BM25 full-text search](/documentation/search/text-search/full-text-search/#bm25) for keyword search, and late interaction embeddings for reranking. The result is a powerful search engine that delivers highly relevant results by combining the strengths of different retrieval methods.
 
-You'll use [Qdrant Cloud Inference](/documentation/inference/cloud-inference/) to generate vector embeddings. The two embedding models used in this tutorial (dense and late interaction) are available free of charge on Qdrant Cloud. If you prefer to manage your own embedding infrastructure, you can apply the same principles, but you will need to adapt the code examples to use your embedding service.
+The Python example runs entirely on your machine: Qdrant runs in Docker, and [FastEmbed](/documentation/fastembed/) generates the embeddings. The TypeScript, Rust, Java, C#, and Go examples use [Qdrant Cloud Inference](/documentation/inference/cloud-inference/) and need a [Qdrant Cloud cluster](/documentation/cloud/create-cluster/). Both embedding models used in this tutorial (dense and late interaction) are available free of charge on Qdrant Cloud.
 
 ## Overview
 
@@ -77,13 +78,23 @@ Next, **hybrid search** uses dense embeddings and BM25 to find the most relevant
 
 ## Implementation
 
-### Install and Initialize the Qdrant Client
+### Set Up Qdrant
 
-First, install the Qdrant client:
+For Python, start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/):
 
-{{< code-snippet path="/documentation/headless/snippets/install-client/" >}}
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
 
-Next, initialize the client:
+Then install the Qdrant client with FastEmbed:
+
+```bash
+pip install "qdrant-client[fastembed]"
+```
+
+For the other languages, create a Qdrant Cloud cluster, and install a client from the [API & SDKs](/documentation/interfaces/) page.
+
+### Initialize the Client
+
+In Python, connect to your local Qdrant. In the other languages, use the URL and API key of your cluster.
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-reranking-hybrid-search/" block="client-connection" >}}
 
@@ -105,7 +116,7 @@ Create a new collection called `hybrid-search`, configured with two vector types
 
 ### Ingest Data
 
-Now you can load the sci-fi book descriptions from a CSV and insert them into the `hybrid-search` collection. With Cloud Inference, embeddings are computed server-side by wrapping the text in a `Document` object.
+Now you can load the sci-fi book descriptions from a CSV and insert them into the `hybrid-search` collection. Wrap the text in a `Document` object to embed it: FastEmbed does this on your machine in Python, and Cloud Inference does it server-side in the other languages.
 
 This code uses a helper function to stream and parse the CSV file:
 
@@ -117,13 +128,13 @@ With the helper defined, upload the books:
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-reranking-hybrid-search/" block="ingest-data" >}}
 
-This code creates a point for each book, with two vector types and a payload containing the title, author, and description. Documents are uploaded to Qdrant in batches of 25, with Cloud Inference generating both embeddings on the fly. Qdrant adds each description to the full-text index as it's uploaded. In Production, the optimal batch size depends on your data and cluster, so you may want to experiment with different sizes for best performance.
+This code creates a point for each book, with two vector types and a payload containing the title, author, and description. Documents are uploaded to Qdrant in batches of 25, with both embeddings generated on the fly. Qdrant adds each description to the full-text index as it's uploaded. In Production, the optimal batch size depends on your data and cluster, so you may want to experiment with different sizes for best performance.
 
 ### Retrieval
 
 Before combining results, let's see how dense and BM25 retrieval perform individually.
 
-For dense retrieval, wrap the query in a `Document` object so Cloud Inference computes the embeddings server-side.
+For dense retrieval, wrap the query in a `Document` object with the same model you used for the documents.
 
 **Dense retrieval** captures semantic meaning:
 

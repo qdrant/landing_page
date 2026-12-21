@@ -39,7 +39,7 @@ It has been reported millions of times, but let's say it again. Modern LLMs, whe
 generate factual statements if no context is provided. They have some general knowledge but cannot guarantee to produce a valid answer consistently. Thus,
 it is better to provide some facts we know are actual, so it can just choose the valid parts and extract them from all the provided contextual data to give
 a comprehensive answer. A [vector search engine, such as Qdrant](https://qdrant.tech/), is of great help here, as its ability to perform a
-[semantic search](/documentation/tutorials-basics/search-beginners/) over a huge knowledge base is crucial to preselect some possibly valid
+[semantic search](/documentation/tutorials-basics/search-beginners-local/) over a huge knowledge base is crucial to preselect some possibly valid
 documents, so they can be provided into the LLM. This pattern is commonly known as retrieval-augmented generation, and it is one of the core building
 blocks of [LangChain](/documentation/frameworks/langchain/), which got Qdrant integrated as a first-class vector store, so it might be
 used to build such pipelines effortlessly.
@@ -94,16 +94,18 @@ pip install langchain langchain-qdrant fastembed datasets \
     langchain-anthropic langchain-openai
 ```
 
-A journey of a thousand miles begins with a single step, in our case with the configuration of all the services. We'll be using [Qdrant
-Cloud](https://cloud.qdrant.io), so we need a URL and an API key. On the generation side, you can plug in whichever chat model you prefer - an API key
+A journey of a thousand miles begins with a single step, in our case with the configuration of all the services. Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/):
+
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
+
+The Colab notebook for this tutorial connects to Qdrant Cloud, so it needs a cluster URL and an API key.
+
+On the generation side, you can plug in whichever chat model you prefer - an API key
 from [Anthropic](https://console.anthropic.com/) or [OpenAI](https://platform.openai.com/) is all you need, since LangChain exposes the same interface for
 both.
 
 ```python
 import os
-
-os.environ["QDRANT_URL"] = "https://xxxxxx-xxxxxx.xxx.aws.cloud.qdrant.io"
-os.environ["QDRANT_API_KEY"] = "<your-qdrant-api-key>"
 
 # Pick whichever provider you'd like to use for generating the answers
 os.environ["ANTHROPIC_API_KEY"] = "<your-anthropic-api-key>"  # for Claude
@@ -161,8 +163,7 @@ embeddings = FastEmbedEmbeddings()
 doc_store = QdrantVectorStore.from_texts(
     answers,
     embeddings,
-    url=os.environ["QDRANT_URL"],
-    api_key=os.environ["QDRANT_API_KEY"],
+    url="http://localhost:6333",
     collection_name="natural-questions",
 )
 ```

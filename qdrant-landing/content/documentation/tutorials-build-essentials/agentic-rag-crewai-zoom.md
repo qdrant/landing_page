@@ -32,7 +32,7 @@ By the end, you can ask what the marketing team decided about the Q4 campaign an
 You need Python 3.12 and:
 
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) to create the environment and install the packages.
-- A [Qdrant Cloud cluster](https://cloud.qdrant.io/) with its HTTPS endpoint and an API key, or Qdrant running locally with `docker run -p 6333:6333 qdrant/qdrant`.
+- [Docker](https://docs.docker.com/get-started/get-docker/) to run Qdrant locally.
 - An [Anthropic API key](https://console.anthropic.com/) with credit.
 
 ## How the Flow Works
@@ -62,15 +62,18 @@ The `anthropic` extra gives CrewAI its native Claude provider. The `fastembed` e
 
 ## Step 2: Configure the Connections
 
+Start Qdrant locally with Docker:
+
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
+
 Create a `.env` file beside your script:
 
 ```ini
 ANTHROPIC_API_KEY=your-anthropic-api-key
-QDRANT_URL=https://your-cluster.cloud.qdrant.io:6333
-QDRANT_API_KEY=your-qdrant-api-key
+QDRANT_URL=http://localhost:6333
 ```
 
-For a local Qdrant, set `QDRANT_URL=http://localhost:6333` and leave `QDRANT_API_KEY` out.
+To use a Qdrant Cloud cluster instead, set `QDRANT_URL` to its endpoint and add its API key as `QDRANT_API_KEY`.
 
 Create `meeting_crew.py` and start with the imports and three constants:
 

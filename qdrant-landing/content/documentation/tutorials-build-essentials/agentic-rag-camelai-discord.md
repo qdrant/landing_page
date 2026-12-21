@@ -37,14 +37,14 @@ By the end, you can ask `!ask What is quantization in Qdrant?`, inspect the sour
 You need Python 3.12, familiarity with Python functions and `async`/`await`, and:
 
 - An [OpenAI API key](https://platform.openai.com/api-keys) with access to `text-embedding-3-large` and `gpt-4o-mini`. Ingestion and questions make billable API calls.
-- A [Qdrant Cloud cluster](https://cloud.qdrant.io/) with its HTTPS endpoint and a key that can create and read the tutorial collection.
+- [Docker](https://docs.docker.com/get-started/get-docker/) to run Qdrant locally. The Colab notebook needs a [Qdrant Cloud cluster](https://cloud.qdrant.io/) and its API key instead, because Colab can't reach a Qdrant instance on your machine.
 - A Discord test server where you can install a bot, plus access to the [Discord Developer Portal](https://discord.com/developers/applications).
 
 Use a dedicated collection for this tutorial. Run the bot as a persistent process when you want it to stay online.
 
 ## Run in Colab or Locally
 
-The [Colab notebook](https://colab.research.google.com/github/qdrant/examples/blob/update-discord-bot/disord-bot/discord_rag_bot.ipynb) runs the same code with the same dependency pins as this page. Open it on a CPU runtime, enter your keys at the hidden prompts, and run the cells in order. Colab keeps the bot online only while the runtime stays connected.
+The [Colab notebook](https://colab.research.google.com/github/qdrant/examples/blob/update-discord-bot/disord-bot/discord_rag_bot.ipynb) runs the same steps with the same dependency pins as this page. Open it on a CPU runtime, enter your keys at the hidden prompts, and run the cells in order. Colab keeps the bot online only while the runtime stays connected.
 
 For a bot that stays online, run it on your own machine: follow Steps 1 through 7.
 
@@ -97,17 +97,20 @@ Create `discord_rag_bot.py` in the same directory. Append each Python block in S
 
 ## Step 2: Configure the Connections
 
+Start Qdrant locally with Docker:
+
+{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
+
 Create a `.env` file beside your script:
 
 ```ini
 OPENAI_API_KEY=your-openai-api-key
-QDRANT_CLOUD_URL=https://your-cluster.cloud.qdrant.io:6333
-QDRANT_CLOUD_API_KEY=your-qdrant-api-key
+QDRANT_URL=http://localhost:6333
 QDRANT_COLLECTION=qdrant-discord-docs-v1
 DISCORD_BOT_TOKEN=your-discord-bot-token
 ```
 
-Replace the placeholders with your credentials and the exact endpoint from your cluster. Add `.env` to `.gitignore` to keep credentials out of version control.
+Replace the placeholders with your credentials. To use a Qdrant Cloud cluster instead of a local Qdrant, set `QDRANT_URL` to its endpoint and add its API key as `QDRANT_API_KEY`. Add `.env` to `.gitignore` to keep credentials out of version control.
 
 Start the script with the imports and settings:
 
@@ -117,7 +120,7 @@ Create the embedding model, storage adapter, and retriever:
 
 {{< code-snippet path="/documentation/headless/snippets/discord-rag-bot/" block="retriever" >}}
 
-`QdrantStorage` is the retriever's connection to your cluster: the endpoint and key from the environment, the collection to read and write, and the vector size. The size comes from `get_output_dim()`, so the collection matches the embedding model. Documents and questions must use the same model. If you switch models, create a new collection and ingest the documents again.
+`QdrantStorage` is the retriever's connection to Qdrant: the URL and optional API key from the environment, the collection to read and write, and the vector size. The size comes from `get_output_dim()`, so the collection matches the embedding model. Documents and questions must use the same model. If you switch models, create a new collection and ingest the documents again.
 
 ## Step 3: Ingest the Documentation
 

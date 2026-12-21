@@ -11,7 +11,7 @@ aliases:
 ---
 # How to Get Started with Qdrant Locally
 
-<aside role="status">The fastest way to get started is a free <a href="/documentation/cloud-quickstart/">Qdrant Cloud</a> cluster, with no Docker setup required. Use this guide to run Qdrant locally, for example for development or testing.</aside>
+<aside role="status">To use a managed cluster instead, refer to the <a href="/documentation/cloud-quickstart/">Cloud Quickstart</a>.</aside>
 
 In this short example, you will use the Python Client to create a Collection, load data into it and run a basic search query.
 

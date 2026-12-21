@@ -1,0 +1,1 @@
+This command runs Qdrant locally in a Docker container. It exposes the REST API and Web UI on port 6333 and the gRPC API on port 6334, and stores data in the `qdrant_storage` directory.

@@ -1,6 +1,6 @@
 ---
 title: "Semantic Search 101: Your First Search App on Qdrant Cloud"
-nav_title: "Semantic Search 101"
+nav_title: "Semantic Search 101 (Cloud)"
 short_description: "Run your first semantic search on Qdrant Cloud: create a cluster, upload a small dataset, and query by meaning instead of keywords."
 description: "Step-by-step tutorial: spin up a Qdrant Cloud cluster, create a collection, upload sample data, and run semantic vector search queries in five minutes."
 weight: 10
@@ -23,8 +23,8 @@ example_resources:
 
 > There are two versions of this tutorial:
 >
-> - The version on this page uses Qdrant Cloud. You'll deploy a cluster and generate vector embedding in the cloud using Qdrant Cloud's **forever free** tier. 
-> - Alternatively, you can run Qdrant on your own machine. This requires you to manage your own cluster and vector embedding infrastructure. If you prefer this option, check out the [local deployment version of this tutorial](/documentation/tutorials-basics/search-beginners-local/).
+> - The version on this page uses Qdrant Cloud. You'll deploy a cluster and generate vector embeddings in the cloud using Qdrant Cloud's free tier, which requires a credit card.
+> - Alternatively, you can run Qdrant and the embedding model on your own machine, without an account. If you prefer this option, check out the [local deployment version of this tutorial](/documentation/tutorials-basics/search-beginners-local/).
 
 ## Overview
 
@@ -37,6 +37,7 @@ If you are using Python, you can use [this Google Colab notebook](https://github
 If you do not already have a Qdrant cluster, follow these steps to create one:
 
 1. Register for a [Qdrant Cloud account](https://cloud.qdrant.io) using your email, Google, or Github credentials.
+1. On the **Billing Details** screen, add a credit card. You will not be charged for a free cluster.
 1. Under **Create a Free Cluster**, enter a cluster name and select your preferred cloud provider and region.
 1. Click **Create Free Cluster**.
 1. Copy the **API key** when prompted and store it somewhere safe as it won’t be displayed again.

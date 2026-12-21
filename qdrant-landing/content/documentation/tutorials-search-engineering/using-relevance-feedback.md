@@ -54,46 +54,46 @@ This tutorial will demonstrate how to use it together with the Relevance Feedbac
 Install the aforementioned package (it will automatically install the Qdrant Client as its dependency):
 
 ```bash
-pip install qdrant-relevance-feedback
+pip install qdrant-relevance-feedback fastembed
 ```
 
-We're going to use a [Qdrant Cloud Free Tier Cluster](https://qdrant.tech/documentation/cloud/create-cluster/#free-clusters) (make sure it's on version 1.17.0+) and [Free Embedding Inference](https://qdrant.tech/documentation/cloud/inference/#qdrant-hosted-models) available on this Free Tier Cluster.
+Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/). This tutorial pins version 1.17.1, because later versions can't restore the dataset snapshot it uses:
 
-[Create a Qdrant Free Tier Cluster](https://cloud.qdrant.io/) and initialize the Qdrant Client:
+```bash
+docker run -p 6333:6333 qdrant/qdrant:v1.17.1
+```
+
+The notebook for this tutorial connects to Qdrant Cloud, so it needs a cluster URL and an API key.
+
+Initialize the Qdrant Client:
 
 ```python
 from qdrant_client import QdrantClient
 
-client = QdrantClient(
-    url=<QDRANT_URL>,
-    api_key=<QDRANT_API_KEY>,
-    cloud_inference=True # to be able to use free embedding inference on Qdrant Cloud, for convenience & to reduce latency
-)
+client = QdrantClient(url="http://localhost:6333", timeout=120)
 ```
 
 #### Dataset
 
-We'll use one of the datasets available in the Qdrant Cluster UI.
-
-1. Go to Cluster UI -> Datasets. 
-2. Out of 3 datasets there, pick the first one, "Qdrant Web Documentation". It consists of small text chunks from [our documentation website](https://qdrant.tech/documentation/).
-3. Press the `Import` button and type in a collection name -- `documentation`. 
-
-![Qdrant Cluster UI Datasets](/documentation/tutorials/using-relevance-feedback/dataset.png)
-
-After a couple of seconds you should see a green status pop up *"Snapshot successfully imported"* and a collection named `documentation` in the list of all collections.
-
-Now we have a collection to work with and optimize semantic search in.
+We'll use a snapshot of small text chunks from [our documentation website](https://qdrant.tech/documentation/). Restore it into a collection named `documentation`:
 
 ```python
 COLLECTION_NAME = "documentation"
+
+client.recover_snapshot(
+    collection_name=COLLECTION_NAME,
+    location="https://snapshots.qdrant.io/qdrant-web-site-docs-2024-04-05.snapshot",
+    wait=True,
+)
 ```
+
+Now we have a collection to work with and optimize semantic search in. You can browse it in the [Web UI](http://localhost:6333/dashboard).
 
 #### Retriever
 
 The **retriever** is an embedding model that converts your raw data into vectors for semantic similarity search. The Relevance Feedback Query will help you optimize your retriever's ability to find relevant results in your data.
 
-Our retriever is already defined by our collection -- as the `all-MiniLM-L6-v2` tag on the dataset's "VECTORS CONFIG" shows us, vectors in the collection are produced with the `all-MiniLM-L6-v2` model.
+Our retriever is already defined by our collection: its vectors are produced with the `all-MiniLM-L6-v2` model.
 
 Let's define it in our `qdrant-relevance-feedback` framework.
 
@@ -103,7 +103,7 @@ from qdrant_relevance_feedback.retriever import QdrantRetriever
 retriever = QdrantRetriever("sentence-transformers/all-minilm-l6-v2")
 ```
 
-> QdrantRetriever supports all Qdrant Cloud Inference and FastEmbed models, and `all-MiniLM-L6-v2` is covered by Qdrant Free Tier Cloud Inference. You can define and provide your custom retrievers, too.
+> QdrantRetriever supports all FastEmbed and Qdrant Cloud Inference models. Here, FastEmbed runs `all-MiniLM-L6-v2` on your machine. You can define and provide your custom retrievers, too.
 
 Check what a point in this collection looks like.
 
@@ -130,10 +130,6 @@ PAYLOAD_KEY = "text"
 The **feedback model** looks at the results your retriever provides and scores how relevant they are. The retriever then uses this feedback, via the Relevance Feedback Query interface, to orient itself better in the vector space and surface more relevant documents.
 
 As a provider of a feedback model in this tutorial, we'll use Qdrant's lightweight inference library called [FastEmbed](https://qdrant.tech/documentation/fastembed/).
-
-```bash
-pip install fastembed
-```
 
 As `all-MiniLM-L6-v2` is a small (only 384 dimensions) and weak model, we don't have to pick a feedback model which is too strong or expensive. Such a small retriever won't be receptive to sophisticated feedback anyway.
 

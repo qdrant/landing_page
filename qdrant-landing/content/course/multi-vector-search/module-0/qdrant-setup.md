@@ -28,9 +28,13 @@ Multi-vector search requires specific collection configurations that differ from
 
 ---
 
-## Qdrant Cloud Setup (Recommended)
+<aside role="status">
+A free Qdrant Cloud cluster requires a credit card. To run Qdrant on your own machine instead, skip to <a href="#local-qdrant-installation">Local Qdrant Installation</a>.
+</aside>
 
-Qdrant Cloud is the fastest way to get started with multi-vector search. It provides a fully managed, production-ready vector database with automatic backups, high availability, and secure TLS connections. Both Qdrant Cloud and the open-source version provide the same feature set - Cloud simply handles the infrastructure for you.
+## Qdrant Cloud Setup
+
+Qdrant Cloud provides a fully managed, production-ready vector search engine with automatic backups, high availability, and secure TLS connections. Both Qdrant Cloud and the open-source version provide the same feature set - Cloud simply handles the infrastructure for you.
 
 ### Create Your Cluster
 
