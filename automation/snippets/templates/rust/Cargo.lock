@@ -2486,8 +2486,8 @@ dependencies = [
 
 [[package]]
 name = "qdrant-client"
-version = "1.20.0"
-source = "git+https://github.com/qdrant/rust-client?branch=master#3b5a75aa371169486a9af8fc2748a76b379f0d02"
+version = "1.21.0"
+source = "git+https://github.com/qdrant/rust-client?branch=master#354cb577b45f04c067652929662d229b3fe6953d"
 dependencies = [
  "anyhow",
  "derive_builder",
