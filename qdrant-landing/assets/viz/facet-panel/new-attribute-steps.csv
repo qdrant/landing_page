@@ -1,7 +1,10 @@
 step,layout,seconds
-Rebuild all tags,Tag list,10.4
-Write the new data,Tag list,8.4
+Rebuild the collection,Tag list,4.1
+Write the new data,Tag list,3.5
 Create the index,Tag list,0.0
-Rebuild all tags,Attribute fields,13.2
-Write the new data,Attribute fields,9.4
-Create the index,Attribute fields,0.9
+Rebuild the collection,Attribute fields,5.7
+Write the new data,Attribute fields,2.6
+Create the index,Attribute fields,0.8
+Rebuild the collection,Shared fields,27.9
+Write the new data,Shared fields,3.0
+Create the index,Shared fields,0.0

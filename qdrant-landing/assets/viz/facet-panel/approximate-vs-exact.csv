@@ -1,7 +1,7 @@
-level,mode,Tag list,Attribute fields
-Largest page,Approximate,4159.07,12.31
-Largest page,Exact,,70.94
-Department,Approximate,93.05,2.73
-Department,Exact,1432.93,9.68
-Small page,Approximate,736.47,0.36
-Small page,Exact,20.27,1.76
+level,mode,Tag list,Attribute fields,Shared fields
+Largest page,Approximate,4367.25,12.3,12.32
+Largest page,Exact,,72.01,100.09
+Department,Approximate,96.06,2.92,3.53
+Department,Exact,1327.21,9.7,11.7
+Small page,Approximate,774.84,0.37,0.39
+Small page,Exact,20.79,1.87,2.15

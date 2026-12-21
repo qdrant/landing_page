@@ -1,4 +1,4 @@
-metric,phase,Tag list,Attribute fields
-Median server time of one panel,Before,257.04,1.43
-Median server time of one panel,During the write,262.2,2.76
-Median server time of one panel,After,256.0,1.63
+metric,phase,Tag list,Attribute fields,Shared fields
+Median server time of one panel,Before,264.42,1.45,1.55
+Median server time of one panel,During the write,270.57,3.0,2.72
+Median server time of one panel,After,269.45,1.66,1.62

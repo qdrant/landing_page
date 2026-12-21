@@ -23,7 +23,8 @@
   },
   "series": [
     "Tag list",
-    "Attribute fields"
+    "Attribute fields",
+    "Shared fields"
   ],
   "unit": "",
   "height": 380,

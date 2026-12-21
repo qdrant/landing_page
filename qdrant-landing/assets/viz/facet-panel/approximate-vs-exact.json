@@ -18,14 +18,21 @@
       "subtitle": "server time, lower is better",
       "y": "Tag list",
       "yLabel": "milliseconds",
-      "yMax": 4500
+      "yMax": 5000.0
     },
     {
       "label": "Attribute fields",
       "subtitle": "server time, lower is better",
       "y": "Attribute fields",
       "yLabel": "milliseconds",
-      "yMax": 80
+      "yMax": 100.0
+    },
+    {
+      "label": "Shared fields",
+      "subtitle": "server time, lower is better",
+      "y": "Shared fields",
+      "yLabel": "milliseconds",
+      "yMax": 200.0
     }
   ]
 }

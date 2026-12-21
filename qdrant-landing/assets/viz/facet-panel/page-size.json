@@ -13,7 +13,8 @@
   ],
   "series": [
     "Tag list",
-    "Attribute fields"
+    "Attribute fields",
+    "Shared fields"
   ],
   "unit": "ms",
   "subtitle": "lower is better",

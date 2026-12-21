@@ -40,10 +40,11 @@
   },
   "series": [
     "Tag list",
-    "Attribute fields"
+    "Attribute fields",
+    "Shared fields"
   ],
   "unit": "",
-  "subtitle": "the tag list needs one index, the attribute fields need one each",
+  "subtitle": "one index for the tag list, one for each attribute, one for each shared field",
   "height": 380,
   "width": 900
 }
