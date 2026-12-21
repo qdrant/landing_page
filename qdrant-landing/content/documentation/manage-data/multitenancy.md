@@ -7,6 +7,8 @@ cta: "Set up tenant isolation on a free Cloud cluster in minutes."
 aliases:
   - ../tutorials/multiple-partitions
   - /tutorials/multiple-partitions/
+  - /documentation/guides/multiple-partitions/
+  - /documentation/guides/multitenancy/
 ---
 
 # Configure Multitenancy

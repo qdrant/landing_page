@@ -7,6 +7,7 @@ weight: 145
 aliases:
   - /documentation/security
   - /documentation/operations/security
+  - /documentation/guides/security/
 ---
 
 # Security & Access Control

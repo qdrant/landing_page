@@ -17,4 +17,8 @@ cascade:
   - type: marketing/events
   - target: { kind: page }
     build: { list: local, render: never, publishResources: false }
+aliases:
+  - /vector-space-day-sf-26/agenda/
+  - /vector-space-day-sf-26/
+  - /vector-space-day-sf-26-recap/
 ---

@@ -6,6 +6,8 @@ weight: 20
 cta: "Try recommendation queries on a live cluster."
 aliases:
   - ../explore
+  - /documentation/concepts/explore/
+  - /documentation/discovery/
 ---
 
 # Explore the Data

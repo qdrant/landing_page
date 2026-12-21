@@ -7,9 +7,8 @@ partition: develop
 aliases:
   - ../cloud-quick-start
   - cloud-quick-start
-  - cloud-quickstart
   - cloud/quickstart-cloud/
-  - /documentation/cloud-quickstart/
+  - /documentation/quickstart-cloud/
 ---
 
 # Quick Start With Qdrant Cloud

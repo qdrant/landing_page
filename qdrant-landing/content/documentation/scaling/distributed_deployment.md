@@ -7,6 +7,9 @@ aliases:
   - /documentation/distributed_deployment
   - /guides/distributed_deployment
   - /documentation/operations/distributed_deployment
+  - /documentation/guides/distributed_deployment/
+  - /documentation/operations/distributed_deployment/
+  - /documentation/guides/distributed-deployment/
 ---
 
 # Distributed Deployment {version="0.8.0"}

@@ -6,6 +6,7 @@ weight: 30
 cta: "Run indexed search on your own vectors in the Cloud."
 aliases:
   - ../indexing
+  - /documentation/concepts/indexing/
 ---
 
 # Indexing

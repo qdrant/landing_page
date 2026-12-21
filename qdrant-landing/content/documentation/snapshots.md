@@ -7,6 +7,7 @@ weight: 135
 aliases:
   - /documentation/snapshots
   - /documentation/operations/snapshots
+  - /documentation/concepts/snapshots/
 ---
 
 # Snapshots {version="0.8.4"}

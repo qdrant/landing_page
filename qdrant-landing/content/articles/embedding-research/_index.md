@@ -8,4 +8,6 @@ isCategoryPage: true
 weight: 20
 aliases:
   - /articles/mastering-search/
+  - /articles/vector-search-manuals/
+  - /articles/machine-learning/
 ---

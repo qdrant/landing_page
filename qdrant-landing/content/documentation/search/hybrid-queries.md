@@ -6,6 +6,8 @@ weight: 15
 cta: "Run hybrid queries on a free Cloud cluster."
 aliases:
   - ../hybrid-queries
+  - /documentation/concepts/hybrid-queries/
+  - /documentation/hybrid-search/
 hideInSidebar: false
 ---
 

@@ -7,6 +7,7 @@ aliases:
   - /documentation/optimizer
   - /documentation/ops-optimization/optimizer
   - /documentation/operations/optimizer
+  - /documentation/concepts/optimizer/
 ---
 
 # Optimizer

@@ -13,7 +13,7 @@ hideTOC: true
 breadcrumb: false
 guide_icon: /icons/outline/search-blue.svg
 related:
-  - /documentation/search/
+  - /documentation/search/search/
   - /articles/relevance-and-evaluation/
 aliases:
   - /documentation/improve-search/

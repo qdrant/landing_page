@@ -6,6 +6,7 @@ weight: 10
 cta: "Try filtered vector search on a free Cloud cluster."
 aliases:
   - ../filtering
+  - /documentation/concepts/filtering/
 ---
 
 # Filtering
