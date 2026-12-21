@@ -10,7 +10,7 @@ const baseEf = collectionInfo.config.hnsw_config.ef_construct;
 // @block-start update-collection
 await client.updateCollection("{collection_name}", {
   hnsw_config: {
-    ef_construct: baseEf + 1,
+    ef_construct: (baseEf ?? 100) + 1,
   },
 });
 // @block-end update-collection
