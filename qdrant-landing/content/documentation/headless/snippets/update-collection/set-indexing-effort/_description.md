@@ -1,0 +1,1 @@
+This code snippet demonstrates how to set the `indexing_effort` parameter of the HNSW configuration of an existing collection. A higher effort makes the index more accurate and slower to build. Changing it triggers an HNSW rebuild.
