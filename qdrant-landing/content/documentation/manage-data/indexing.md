@@ -414,6 +414,12 @@ PiPNN ignores `ef_construct` and follows `indexing_effort` and `m`. Operators ca
 
 Nothing is rebuilt when you upgrade. Existing collections move to PiPNN gradually, as their segments are rebuilt from scratch.
 
+To keep building every graph with HNSW insertion, set `indexing_algorithm` to `hnsw`:
+
+{{< code-snippet path="/documentation/headless/snippets/update-collection/set-indexing-algorithm/" >}}
+
+Changing `indexing_algorithm` triggers an HNSW rebuild, unless the resulting configuration is the same as the current one.
+
 ### Filterable HNSW Index
 
 Separately, a payload index and a vector index cannot completely address the challenges of filtered search.
