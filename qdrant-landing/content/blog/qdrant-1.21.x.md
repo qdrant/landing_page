@@ -6,7 +6,7 @@ short_description: "Version 1.21 of Qdrant brings faster index builds with PiPNN
 description: "Version 1.21 of Qdrant brings faster index builds with PiPNN, an indexing effort setting, approximate sparse search, per-shard rescoring, per-prefetch scores, weighted DBSF, and partial results in batch queries."
 preview_image: /blog/qdrant-1.21.x/social_preview.jpg
 social_preview_image: /blog/qdrant-1.21.x/social_preview.jpg
-date: 2026-12-15T00:00:00-01:00
+date: 2026-12-22T00:00:00-01:00
 author: Andrey Vasnetsov
 featured: true
 tags:
