@@ -5,7 +5,7 @@ use qdrant_client::Qdrant;
 client
     .update_collection(
         UpdateCollectionBuilder::new("{collection_name}")
-            .rescoring_strategy(RescoringStrategy::RescoringAuto.into()),
+            .rescoring_strategy(RescoringStrategy::RescoringAuto),
     )
     .await?;
 ```
