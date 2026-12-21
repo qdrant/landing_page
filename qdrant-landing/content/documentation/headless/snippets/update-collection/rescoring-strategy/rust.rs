@@ -7,7 +7,7 @@ pub async fn main() -> anyhow::Result<()> {
     client
         .update_collection(
             UpdateCollectionBuilder::new("{collection_name}")
-                .rescoring_strategy(RescoringStrategy::RescoringAuto.into()),
+                .rescoring_strategy(RescoringStrategy::RescoringAuto),
         )
         .await?;
 

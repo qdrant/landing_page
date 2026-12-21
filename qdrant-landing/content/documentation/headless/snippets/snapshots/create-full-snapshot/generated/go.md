@@ -10,5 +10,5 @@ client, err := qdrant.NewClient(&qdrant.Config{
 	Port: 6334,
 })
 
-client.CreateFullSnapshot(context.Background())
+client.CreateFullSnapshot(context.Background(), &qdrant.CreateFullSnapshotRequest{})
 ```
