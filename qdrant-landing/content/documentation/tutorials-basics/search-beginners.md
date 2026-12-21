@@ -23,8 +23,8 @@ example_resources:
 
 > There are two versions of this tutorial:
 >
-> - This version uses a free Qdrant Cloud cluster. Creating one asks for a credit card.
-> - If you'd rather skip that, you can run everything on your own machine with the [local version](/documentation/tutorials-basics/search-beginners-local/).
+> - This version uses a free Qdrant Cloud cluster.
+> - Prefer to work locally? Try the [local version](/documentation/tutorials-basics/search-beginners-local/), which runs on your own machine without creating an account.
 
 ## Overview
 

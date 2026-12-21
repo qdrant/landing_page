@@ -29,7 +29,7 @@ Multi-vector search requires specific collection configurations that differ from
 ---
 
 <aside role="status">
-<strong>Prefer to work locally?</strong> Creating a free cluster asks for a credit card. If you'd rather skip that, go to <a href="#local-qdrant-installation">Local Qdrant Installation</a>.
+<strong>Prefer to work locally?</strong> You can run Qdrant on your own machine without creating an account. Go to <a href="#local-qdrant-installation">Local Qdrant Installation</a>.
 </aside>
 
 ## Qdrant Cloud Setup

@@ -15,8 +15,8 @@ stack:
 
 > There are two versions of this tutorial:
 >
-> - This version runs on your own machine, with no account needed.
-> - Prefer the cloud? Try the [Qdrant Cloud version](/documentation/tutorials-basics/search-beginners/). It uses a free cluster, and signing up asks for a credit card.
+> - This version runs on your own machine, without creating an account.
+> - Prefer the cloud? Try the [Qdrant Cloud version](/documentation/tutorials-basics/search-beginners/).
 
 <p align="center"><iframe width="560" height="315" src="https://www.youtube.com/embed/AASiqmtKo54" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></p>
 

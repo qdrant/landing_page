@@ -27,7 +27,7 @@ Welcome to your first hands-on step. Before you can search anything, you need a 
 Don't worry if some terms here are new. You'll set up a cluster, get a key that lets your code talk to it, and run one quick check to confirm it's working. That's the whole goal for this lesson.
 
 <aside role="status">
-<strong>Prefer to work locally?</strong> Creating a free cluster asks for a credit card. If you'd rather skip that, you can <a href="/documentation/quickstart/#download-and-run">run Qdrant on your own machine</a> and still follow the course. Set <code>QDRANT_URL</code> to <code>http://localhost:6333</code>, leave out the API key, and open the notebooks in Jupyter instead of Colab. One small difference: some filters that show an error in the lessons will work on your local Qdrant.
+<strong>Prefer to work locally?</strong> You can <a href="/documentation/quickstart/#download-and-run">run Qdrant on your own machine</a> and follow the course without creating an account. Set <code>QDRANT_URL</code> to <code>http://localhost:6333</code>, leave out the API key, and open the notebooks in Jupyter instead of Colab. One small difference: some filters that show an error in the lessons will work on your local Qdrant.
 </aside>
 
 ## Create Your Cluster
