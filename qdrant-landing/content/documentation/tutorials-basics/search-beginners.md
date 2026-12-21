@@ -23,8 +23,8 @@ example_resources:
 
 > There are two versions of this tutorial:
 >
-> - The version on this page uses Qdrant Cloud. You'll deploy a cluster and generate vector embeddings in the cloud using Qdrant Cloud's free tier, which requires a credit card.
-> - Alternatively, you can run Qdrant and the embedding model on your own machine, without an account. If you prefer this option, check out the [local deployment version of this tutorial](/documentation/tutorials-basics/search-beginners-local/).
+> - This version uses a free Qdrant Cloud cluster. Creating one asks for a credit card.
+> - If you'd rather skip that, you can run everything on your own machine with the [local version](/documentation/tutorials-basics/search-beginners-local/).
 
 ## Overview
 

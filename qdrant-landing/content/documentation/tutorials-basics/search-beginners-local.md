@@ -15,8 +15,8 @@ stack:
 
 > There are two versions of this tutorial:
 >
-> - The version on this page runs Qdrant and the embedding model on your own machine. You don't need an account.
-> - Alternatively, you can deploy a cluster and generate vector embeddings on Qdrant Cloud's free tier, which requires a credit card. If you prefer this option, check out the [Qdrant Cloud version of this tutorial](/documentation/tutorials-basics/search-beginners/).
+> - This version runs on your own machine, with no account needed.
+> - Prefer the cloud? Try the [Qdrant Cloud version](/documentation/tutorials-basics/search-beginners/). It uses a free cluster, and signing up asks for a credit card.
 
 <p align="center"><iframe width="560" height="315" src="https://www.youtube.com/embed/AASiqmtKo54" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></p>
 
