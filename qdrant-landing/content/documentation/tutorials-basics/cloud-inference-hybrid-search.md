@@ -2,7 +2,7 @@
 title: "Hybrid Search with Dense Vectors and BM25"
 nav_title: "Hybrid Search"
 short_description: "Step-by-step tutorial: build hybrid search in Qdrant combining dense semantic retrieval and BM25 keyword retrieval with reciprocal rank fusion."
-description: "Build a hybrid search engine with Qdrant that fuses dense embeddings with BM25 full-text search using reciprocal rank fusion for higher-precision retrieval."
+description: "Build a hybrid search engine on Qdrant Cloud that fuses dense embeddings with BM25 full-text search using reciprocal rank fusion for higher-precision retrieval."
 weight: 40
 aliases:
   - /documentation/tutorials-and-examples/cloud-inference-hybrid-search/
@@ -13,7 +13,6 @@ stack:
   - Java
   - C#
   - Go
-  - FastEmbed
   - Cloud Inference
 ---
 # Hybrid Search with Dense Vectors and BM25
@@ -21,36 +20,26 @@ stack:
 | Time: 15 min | Level: Beginner |
 | --- | ----------- |
 
-In this tutorial, we'll walk through building a **hybrid semantic search engine** with Qdrant. You'll learn how to:
-- Embed your data by passing text to the Qdrant client,
+In this tutorial, we'll walk through building a **hybrid semantic search engine** using Qdrant Cloud's built-in [inference](/documentation/cloud/inference/) capabilities. You'll learn how to:
+- Automatically embed your data using [cloud Inference](/documentation/cloud/inference/) without needing to run local models,
 - Combine dense semantic embeddings with [BM25 keyword search](/documentation/search/text-search/full-text-search/#bm25),  and
 - Perform hybrid search using  [Reciprocal Rank Fusion (RRF)](/documentation/search/hybrid-queries/) to retrieve the most relevant results.
 
 Hybrid search combines two retrieval methods. Lexical retrieval (here with [BM25](/documentation/search/text-search/full-text-search/#bm25)) matches the words of the query, which helps with names, abbreviations, and rare terms. Semantic retrieval (here with the `all-minilm-l6-v2` embedding model) matches meaning, so it also finds passages that use different words. Each method can find results the other misses, so hybrid search runs both and merges their result lists.
 
-## Set Up Qdrant
-
-The Python example runs entirely on your machine: Qdrant runs in Docker, and [FastEmbed](/documentation/fastembed/) generates the embeddings. The TypeScript, Rust, Java, C#, and Go examples use [Qdrant Cloud Inference](/documentation/inference/cloud-inference/) and need a [Qdrant Cloud cluster](/documentation/cloud/create-cluster/).
-
-### Python
-
-Start Qdrant locally with [Docker](https://docs.docker.com/get-started/get-docker/):
-
-{{< code-snippet path="/documentation/headless/snippets/run-qdrant-docker/" >}}
-
-Install the Qdrant client with FastEmbed, and the Hugging Face `datasets` library:
-
-```bash
-pip install "qdrant-client[fastembed]" datasets
-```
-
-### Other Languages
-
-Create a Qdrant Cloud cluster, and install a client from the [API & SDKs](/documentation/interfaces/) page.
-
 ## Initialize the Client
 
-In Python, connect to your local Qdrant. In the other languages, use the URL and API key of your cluster.
+<aside role="status"><strong>Prefer to work locally?</strong> In Python, you can follow this tutorial without creating an account. <a href="/documentation/quickstart/#download-and-run">Run Qdrant on your own machine</a>, install <code>qdrant-client[fastembed]</code> instead of <code>qdrant-client</code>, and connect with <code>QdrantClient(url="http://localhost:6333")</code>. The client then generates the embeddings on your machine with <a href="/documentation/fastembed/">FastEmbed</a>.</aside>
+
+For Python, install the Qdrant client and the Hugging Face `datasets` library:
+
+```bash
+pip install qdrant-client datasets
+```
+
+For the other languages, install a client from the [API & SDKs](/documentation/interfaces/) page.
+
+Initialize the Qdrant client after creating a [Qdrant Cloud account](/documentation/cloud/) and a [cluster](/documentation/cloud/create-cluster/). In Python, set `cloud_inference` to `True` to use [Cloud Inference](/documentation/cloud/inference/).
 
 {{< code-snippet path="/documentation/headless/snippets/cloud-inference/vector-search/initialize-client/" >}}
 

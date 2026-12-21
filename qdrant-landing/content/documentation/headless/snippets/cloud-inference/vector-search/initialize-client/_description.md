@@ -1,1 +1,1 @@
-This code snippet initializes the Qdrant client. The Python example connects to a local Qdrant instance and generates embeddings on your machine with FastEmbed. The other examples connect to a Qdrant Cloud cluster and use Cloud Inference.
+This code snippet connects to Qdrant Cloud with Cloud Inference enabled. This is done by setting `cloud_inference` to `True` in the initializer of the `QdrantClient` class.

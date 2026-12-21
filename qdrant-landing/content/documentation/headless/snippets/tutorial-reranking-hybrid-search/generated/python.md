@@ -1,7 +1,11 @@
 ```python
 from qdrant_client import QdrantClient
 
-client = QdrantClient(url="http://localhost:6333")
+client = QdrantClient(
+    url="https://xyz-example.eu-central.aws.cloud.qdrant.io:6333",
+    api_key="<your-api-key>",
+    cloud_inference=True,
+)
 
 dense_embedding_model = "sentence-transformers/all-MiniLM-L6-v2"
 late_interaction_embedding_model = "answerdotai/answerai-colbert-small-v1"
