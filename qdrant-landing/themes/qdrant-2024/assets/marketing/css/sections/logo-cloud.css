@@ -59,8 +59,9 @@
 }
 
 /* grid: a grid of cards (web.css .web-grid; a hairline cell grid reaching the rails until 2026-12-14); every logo turns
-   to the text color on hover; a logo with a case study is a link with an arrow in its corner on hover and the clickable
-   cards' hover (web-plate-link; the kit, design lead, 2026-12-15; an indigo light from the bottom before). */
+   to the text color on hover; a logo with a case study is a link with an arrow always in its corner, in the logos' color
+   and indigo on hover (the kit's 1.10, design lead, 2026-12-22; on hover only before), and the clickable cards' hover
+   (web-plate-link; the kit, design lead, 2026-12-15; an indigo light from the bottom before). */
 .logo-cloud__grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 
@@ -142,19 +143,16 @@
   }
 }
 .logo-cloud__arrow {
-  opacity: 0;
-  transition: opacity 300ms;
-  pointer-events: none;
-
-  .logo-cloud__link:is(:hover, :focus-visible) > & {
-    opacity: 1;
-  }
-}
-.logo-cloud__arrow {
   position: absolute;
   inset-block-start: var(--qd-spacing-12);
   inset-inline-end: var(--qd-spacing-12);
-  color: var(--web-link);
+  color: var(--muted-foreground);
+  transition: color 200ms;
+  pointer-events: none;
+
+  .logo-cloud__link:is(:hover, :focus-visible) > & {
+    color: var(--web-link);
+  }
 }
 .logo-cloud__mark {
   position: relative;

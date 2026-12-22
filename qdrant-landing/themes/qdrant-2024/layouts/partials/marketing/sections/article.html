@@ -143,7 +143,9 @@
           <div>{{ partial "common/retirement-notice.html" $post | markdownify }}</div>
         </aside>
         {{- end }}
-        <div class="prose"{{ if eq $density "post" }} data-size="lead"{{ end }}>
+        {{- /* A post's text is softer than its headings, and its h2 and h3 are larger; an advisory (a status) keeps the
+               page's heading sizes, and a report both (the kit's article 1.13, design lead, 2026-12-22). */}}
+        <div class="prose"{{ if eq $density "post" }} data-size="lead" data-reading{{ if not $status }} data-headings="post"{{ end }}{{ end }}>
           {{- $historyNote | safeHTML }}
           {{- $content | safeHTML }}
           {{- /* The author's bio, for posts that opt in with author_profile (common/blog-author-profile.html, read from
