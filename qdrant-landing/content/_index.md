@@ -28,4 +28,10 @@ aliases:
 title: Qdrant - Vector Search Engine
 description: Qdrant is an Open-Source Vector Search Engine written in Rust. It provides fast and scalable vector similarity search service with convenient API.
 sectionsFrom: /page-sections/home
+
+# The announcement bar above the navbar (partials/marketing/sections/announcement-bar.html). It has no schedule:
+# it shows from the deploy until this block is replaced or removed. No tag, so the version reads as plain text.
+announcement:
+  text: "Qdrant 1.21: faster indexing, approximate sparse search, and more."
+  link: { label: Release blog, href: "https://qdrant.tech/blog/qdrant-1.21.x/" }
 ---
