@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Generate chart SVGs from assets/viz/<id>.json + <id>.csv. Output is committed.
-// Emits INNER svg markup only; layouts/partials/viz-figure.html supplies the outer <svg>.
+// Generate chart markup from assets/viz/<id>.json + <id>.csv. Output is committed.
+// Emits inner SVG markup and, for opt-in charts, compact HTML for phones.
+// layouts/partials/viz-figure.html supplies the wrappers.
 //
 // Design language borrowed from ~/projects/blog components/BarChart.jsx:
 //   - no frame around the plot; faint hairline gridlines carry the structure
@@ -48,6 +49,9 @@ const allCharts = globSync('assets/viz/**/*.json').sort().map((p) => {
   if ('horizontal' in spec && (spec.horizontal !== true || spec.kind !== 'columns-2panel')) {
     throw new Error(`${p}: horizontal must be true and is supported only for columns-2panel`);
   }
+  if ('compactBars' in spec && (spec.compactBars !== true || !spec.horizontal)) {
+    throw new Error(`${p}: compactBars must be true and requires horizontal columns-2panel`);
+  }
   if ('stacked' in spec && (spec.stacked !== true || spec.kind !== 'grouped-columns')) {
     throw new Error(`${p}: stacked must be true and is supported only for grouped-columns`);
   }
@@ -73,7 +77,10 @@ const allCharts = globSync('assets/viz/**/*.json').sort().map((p) => {
     if (flexible && (view.data !== undefined || (view.series !== undefined && view.series !== spec.series) || (view.kind !== undefined && view.kind !== spec.kind))) {
       throw new Error(`${p}: flexible views must share the data, chart kind, and series field`);
     }
-    if (['width', 'height', 'legendRoom', 'readableType', 'textScale', 'legendLayout', 'valueLabels', 'mobileFit', 'groupLabels'].some(key => key in view)) {
+    if (spec.compactBars && (view.kind !== undefined && view.kind !== spec.kind || view.horizontal === false)) {
+      throw new Error(`${p}: compactBars requires every view to use horizontal columns-2panel`);
+    }
+    if (['width', 'height', 'legendRoom', 'readableType', 'textScale', 'legendLayout', 'valueLabels', 'mobileFit', 'groupLabels', 'compactBars'].some(key => key in view)) {
       throw new Error(`${p}: geometry and typography options must be top-level, not per-view`);
     }
   }
@@ -289,12 +296,13 @@ function barLabel(c, p, raw) {
   return raw + (p.unit ? ' ' + p.unit : '');
 }
 
+const horizontalColors = (c) => (c.colors ?? ['muted', 0, 1]).map((k) =>
+  k === 'muted' ? viz.palette.muted : viz.palette.categorical[k]);
+
 function panelH(c, p, data, w, h) {
   const barKey = keyOf(c);
   const values = rawCol(c.data, p.y);
-  const colors = c.colors
-    ? c.colors.map((k) => (k === 'muted' ? viz.palette.muted : viz.palette.categorical[k]))
-    : [viz.palette.muted, viz.palette.categorical[0], viz.palette.categorical[1]];
+  const colors = horizontalColors(c);
   const longest = Math.max(...data.flatMap((d) => [d[topCol(c)].length, d[botCol(c)].length]));
   const marginLeft = Math.round(longest * viz.type.axis * 0.6) + 24;
   const marginRight = 96, marginTop = LAYOUT.top, marginBottom = 56;
@@ -756,16 +764,45 @@ function draw(c) {
     `<g transform="translate(${i * (pw + gap)},0)">${(c.horizontal ? panelH : panel)(c, p, data, pw, c.height)}</g>`).join('');
 }
 
-// Every view ships in one SVG, so switching never fetches and the first view
-// still renders without JavaScript. A view is a patch over the base spec.
-function render(c) {
-  if (!c.views) return draw(c);
+function compactBars(c) {
+  const data = csvParse(readFileSync(c.data, 'utf8'));
+  const colors = horizontalColors(c);
+  return c.panels.map((p) => {
+    const max = p.yMax ?? c.yMax;
+    if (!Number.isFinite(max) || max <= 0) throw new Error(`${c.id}: compactBars needs a positive yMax for ${p.y}`);
+    const rows = data.map((d, i) => {
+      const raw = d[p.y];
+      const value = Number(raw);
+      if (raw === '' || !Number.isFinite(value) || value < 0 || value > max) {
+        throw new Error(`${c.id}: compactBars value for ${p.y} on CSV row ${i + 2} must be between 0 and ${max}`);
+      }
+      const width = (100 * value / max).toFixed(4);
+      const color = colors[i % colors.length];
+      const type = d[botCol(c)];
+      return `  <li class="viz-bars__row">\n`
+        + `    <span class="viz-bars__label">${esc(d[topCol(c)])}${type ? `<span class="visually-hidden"> (${esc(type)})</span>` : ''}</span>\n`
+        + `    <span class="viz-bars__value">${esc(barLabel(c, p, raw))}</span>\n`
+        + `    <span class="viz-bars__track" aria-hidden="true"><span class="viz-bars__bar" style="width: ${width}%; background-color: ${color}"></span></span>\n`
+        + `  </li>`;
+    }).join('\n');
+    const tick = value => max === 1 ? value.toFixed(1) : value.toLocaleString('en-US', { maximumSignificantDigits: 12 });
+    return `<div class="viz-bars__panel">\n`
+      + `<ul class="viz-bars__list" role="list" aria-label="${esc(p.title)}: ${esc(p.axis)}">\n${rows}\n</ul>\n`
+      + `<div class="viz-bars__axis" aria-hidden="true"><span>0</span><span>${tick(max / 2)}</span><span>${tick(max)}</span></div>\n`
+      + `<div class="viz-bars__metric" aria-hidden="true">${esc(p.axis)}</div>\n</div>`;
+  }).join('\n');
+}
+
+// Every view ships inline. The first still renders without JavaScript, and the
+// same view patch feeds desktop and mobile so data, order, and units agree.
+function render(c, drawView = draw, tag = 'g') {
+  if (!c.views) return drawView(c);
   return c.views.map((v, i) => {
     viewIndex = i;
     const merged = { ...c, ...v, views: undefined };
     // `hidden` is ignored on SVG elements; inline so it holds with no CSS.
-    return `<g data-viz-view="${i}"${i === 0 ? '' : ' style="display:none"'}>`
-      + `${draw(merged)}</g>`;
+    return `<${tag} data-viz-view="${i}"${i === 0 ? '' : ' style="display:none"'}>`
+      + `${drawView(merged)}</${tag}>`;
   }).join('');
 }
 
@@ -792,7 +829,13 @@ for (const c of manifest) {
   const out = `assets/viz/${c.id}.svg`;
   mkdirSync(dirname(out), { recursive: true });
   const content = render(c);
+  const compact = c.compactBars ? render(c, compactBars, 'div') : null;
   // The wrapper consumes the generated height, so layout is calculated once.
   writeFileSync(out, flexibleLayout ? `<g data-viz-height="${flexibleLayout.height}">${content}</g>\n` : `${content}\n`);
   console.log(`wrote ${out}`);
+  if (compact !== null) {
+    const compactOut = `assets/viz/${c.id}.compact.html`;
+    writeFileSync(compactOut, `${compact}\n`);
+    console.log(`wrote ${compactOut}`);
+  }
 }
