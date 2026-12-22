@@ -334,6 +334,13 @@
     font-family: var(--qd-font-family-mono);
     font-size: 0.9em;
   }
+  /* An island fills the column. Its own stylesheet (shortcodes/island/island.scss) loads unlayered and centers it
+     with `margin: 1.5rem auto`, which beats the margin reset here; in this flex column, auto inline margins stop the
+     figure from stretching, so it shrinks to its content and the diagram with it. A width keeps the centering margin
+     harmless. */
+  & > .island {
+    inline-size: 100%;
+  }
   & > blockquote {
     padding: 4px 0 4px var(--qd-spacing-24);
     border-inline-start: 2px solid var(--web-indigo);
