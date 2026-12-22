@@ -7,6 +7,25 @@ weight: 35
 
 # Changelog
 
+## 1.18.0 (2026-12-21)
+
+| Component               | Version |
+|-------------------------|---------|
+| qdrant-kubernetes-api   | v1.44.0 |
+| operator                | 2.46.0  |
+| qdrant-cluster-manager  | v0.3.28 |
+| qdrant-cluster-exporter | 1.10.1  |
+
+Latest validated Qdrant version: 1.20.4
+
+* Added `operator.settings.features.clusterManagement.qdrant.snapshotUrlRecovery.allowlist`, to restrict the remote URLs that snapshots can be recovered from. It applies to clusters on Qdrant v1.21.0 or later, and changing it does not restart older clusters. When it is not set, nothing is restricted. An empty list allows no remote URL
+* The operator now recreates pods that run with mixed image digests instead of reporting the cluster as healthy
+* Fixed resharding losing point deletes during shard migration
+* The cluster manager aborts shard transfers left behind by a removed peer
+* The cluster manager no longer waits on indexing of replicas that have optimizers disabled
+* Resharding now requests and waits for shard cleanups before it starts
+* Updated qdrant-kubernetes-api to v1.44.0, operator to 2.46.0, qdrant-cluster-manager to v0.3.28 and qdrant-cluster-exporter to 1.10.1
+
 ## 1.17.0 (2026-11-23)
 
 | Component               | Version |
