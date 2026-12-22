@@ -1,0 +1,15 @@
+/* index-variants island. Scoped under .iv; the frame comes from the shared island styles. */
+.iv { display: block; --iv-bg: #ffffff; }
+html[data-theme='dark'] .iv { --iv-bg: #0b0f19; }
+@media (prefers-color-scheme: dark) { html:not([data-theme='light']) .iv { --iv-bg: #0b0f19; } }
+.iv__head { fill-opacity: 0.18; stroke-width: 1.5; }
+.iv__head--a { fill: var(--qi-cat-1); stroke: var(--qi-cat-1); }
+.iv__head--b { fill: var(--qi-cat-3); stroke: var(--qi-cat-3); }
+.iv__head--c { fill: var(--qi-cat-2); stroke: var(--qi-cat-2); }
+.iv__name { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 15px; font-weight: 600; }
+.iv__sub { fill: var(--qi-muted); font-family: var(--qi-mono); font-size: 13px; }
+.iv__arrow { fill: var(--qi-muted); font-family: var(--qi-mono); font-size: 12px; }
+.iv__row { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 14px; }
+.iv__cell { fill: var(--iv-bg); stroke: var(--qi-border); stroke-width: 1.5; }
+.iv__cell--on { stroke: var(--qi-accent); }
+.iv__val { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 14px; }
