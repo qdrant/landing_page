@@ -12,7 +12,4 @@
 {{- range findRESubmatch `\{ id: "([^"]+)"[^\n]*?scale: ([\d.]+)` $src -1 }}
   {{- $out = merge $out (dict (index . 1) (float (index . 2))) -}}
 {{- end -}}
-{{- /* KIT-PENDING: the trims on qdrant-brand-kit PR #127, which the kit pin doesn't include yet, copied from it; the
-       kit's own values win once the pin brings them. Remove this line then. */ -}}
-{{- $out = merge (dict "and-ai" 0.7 "kakao" 0.75 "aracor" 0.8 "kairos" 0.8 "nyris" 0.8 "qa-tech" 0.8 "sayone" 0.8 "xaver" 0.8) $out -}}
 {{- return $out -}}

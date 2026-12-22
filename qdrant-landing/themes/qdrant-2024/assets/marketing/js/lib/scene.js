@@ -99,7 +99,7 @@ export function sceneCanvas(host) {
  * 2026-12-17: after load the home planet showed seconds late). Returns the cleanup.
  */
 export function mountCanvasScene(canvas, scene, { eager = false } = {}) {
-  const start = () => mountScene(canvas, pausingClock(scene), { read: readPalette });
+  const start = () => mountScene(canvas, scene, { read: readPalette });
   if (!eager) return afterLoad(canvas, start);
   canvas.dataset.eager = '';
   canvas.dataset.live = '';
@@ -107,32 +107,13 @@ export function mountCanvasScene(canvas, scene, { eager = false } = {}) {
 }
 
 /*
- * KIT-PENDING, keep on kit updates: a scene's clock stops while the scene doesn't draw. The kit's runtime passes the
- * time since the scene started, which keeps running while the scene is off screen or the tab is hidden; a scene that
- * eases toward a time-based target then races to catch up on its return (the Home planet spun several times after
- * the reader scrolled back up, vector-planet.tsx's yaw, pin bb62f6a, 2026-12-16; the kit's Studio does it too). Here
- * any gap between frames over 250ms is taken out of the time the scene sees, so it carries on where it stopped.
- * Remove this when the kit's runtime or its scenes stop counting the time they were paused.
- */
-const GAP = 0.25;
-function pausingClock(scene) {
-  let paused = 0;
-  let last = -1;
-  return {
-    ...scene,
-    draw(ctx, state, t, pointer, size) {
-      if (last >= 0 && t - last > GAP) paused += t - last - 1 / 60;
-      last = t;
-      scene.draw(ctx, state, t - paused, pointer, size);
-    },
-  };
-}
-
-/*
  * Scenes start once the page has loaded and the browser is idle, so their setup and first frames don't compete with
- * loading the page (they were about half of the Home page's script time during load, 2026-12-16). The kit's
- * runtime, imported unmodified, still decides when a started scene draws: only on screen, in a visible tab. A canvas
- * gets data-live when its scene starts, and scene.css fades it in from there.
+ * loading the page (they were about half of the Home page's script time during load, 2026-12-16). The kit's runtime
+ * has the same afterLoad since kit ea9c44b (diagrams/runtime.ts), but it fades the canvas with inline styles set
+ * when the scene is mounted; this port keeps the fade in scene.css, so the canvas is hidden before the script runs.
+ * Keep the timing in step with the kit's. The kit's runtime, imported unmodified, still decides when a started scene
+ * draws: only on screen, in a visible tab, with a clock that stops while it doesn't draw (runLoop, since kit
+ * ea9c44b). A canvas gets data-live when its scene starts, and scene.css fades it in from there.
  */
 const loaded = new Promise((resolve) => {
   const idle = () =>

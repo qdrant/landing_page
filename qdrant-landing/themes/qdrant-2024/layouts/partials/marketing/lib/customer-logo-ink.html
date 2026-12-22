@@ -10,7 +10,4 @@
 {{- range findRESubmatch `"([^"]+)": ([\d.]+)` $src -1 }}
   {{- $out = merge $out (dict (index . 1) (float (index . 2))) -}}
 {{- end -}}
-{{- /* KIT-PENDING: the ink of logos the kit has on an open pull request (config.toml, assets/kit-pending/), measured
-       there; the kit's own value wins once the pin brings it. Remove each with its file. Bloop: kit PR #127. */ -}}
-{{- $out = merge (dict "bloop" 0.408) $out -}}
 {{- return $out -}}

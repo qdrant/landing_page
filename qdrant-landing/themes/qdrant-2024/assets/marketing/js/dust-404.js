@@ -11,7 +11,8 @@
  *
  * Its own bundle, which only the 404 page loads, so no other page carries the drawing.
  */
-import { Dust404 } from 'qdrant-brand-kit/web/visuals/dust-404.tsx';
+// KIT-PENDING: from kit PR #125 until the pin includes it: the kit's main doesn't have the 404's dust (js/kit-pending/).
+import { Dust404 } from './kit-pending/dust-404.tsx';
 import { SceneCanvas } from 'qdrant-brand-kit/web/visuals/scene.tsx';
 import { mountCanvasScene, sceneCanvas } from './lib/scene.js';
 

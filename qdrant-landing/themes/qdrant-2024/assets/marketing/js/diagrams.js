@@ -39,9 +39,8 @@ import { EdgeSentinel } from 'qdrant-brand-kit/web/visuals/diagrams/edge-sentine
 import { EdgeVisualSearch } from 'qdrant-brand-kit/web/visuals/diagrams/edge-visual-search.tsx';
 import { ServerlessTenants } from 'qdrant-brand-kit/web/visuals/diagrams/serverless-tenants.tsx';
 import { TurboQuantRotate } from 'qdrant-brand-kit/web/visuals/diagrams/turboquant-rotate.tsx';
-// Not a diagram file, but drawn the same way: the Home hero's planet (web/visuals/vector-planet.tsx). KIT-PENDING: from
-// kit PR #129 until the pin includes it, for the spider on its ring (js/kit-pending/).
-import { VectorPlanet } from './kit-pending/vector-planet.tsx';
+// Not a diagram file, but drawn the same way: the Home hero's planet (web/visuals/vector-planet.tsx).
+import { VectorPlanet } from 'qdrant-brand-kit/web/visuals/vector-planet.tsx';
 // The ring's spider shows its vector in the page's cursor frame, which js/page-space.js draws.
 import { dustCursor } from 'qdrant-brand-kit/web/patterns/explorations/dust.ts';
 import { shareDustCursor } from './lib/dust-cursor.js';
