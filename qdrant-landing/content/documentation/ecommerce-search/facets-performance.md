@@ -1,12 +1,13 @@
 ---
-title: "Build a Fast Facet Panel for Large Catalogs"
-short_description: "Store product attributes so that facet counts stay fast on the largest category pages, even with thousands of attributes, and build the same panel for search results."
-description: "Use Qdrant facet requests to build the filter panel of a product page. Compare three ways to store attributes, and measure speed, load, updates, and memory on a catalog of 427,000 products."
+title: "Fast Faceted Search for Large Product Catalogs"
+short_description: "Speed up faceted search on large product catalogs by storing attributes so that facet counts stay fast on the largest category pages, even with thousands of attributes, and by building the same facets for search results."
+description: "Use Qdrant facet requests to speed up faceted search and build the filter panel of a product page. Compare three ways to store attributes, and measure speed, load, updates, and memory on a catalog of 427,000 products."
 weight: 111
 author: Clelia Bertelli
 date: 2026-12-22T00:00:00+00:00
 draft: false
 keywords:
+  - faceted search
   - e-commerce faceted search
   - facet counts
   - product filter panel
@@ -16,18 +17,18 @@ keywords:
   - large product catalog
 ---
 
-# Build a Fast Facet Panel for Large Catalogs
+# How to Speed Up Faceted Search for Large Product Catalogs
 
-A shopper opens the Industrial & Scientific department of your marketplace, and the left side of the page lists the brands, materials, and voltages found in that department, each with the number of products behind it. That list is a facet panel, and Qdrant calculates its counts with a [facet request](/documentation/manage-data/payload/#facet-counts). On a small catalog this request is cheap, but a department with hundreds of thousands of products can take several seconds to produce its panel unless the attributes are stored in a layout that suits the request, and the problem gets worse as the catalog grows, because a catalog with thousands of attribute names cannot give every attribute an index without paying for it in memory.
+A shopper opens the Industrial & Scientific department of your marketplace, and the left side of the page lists the brands, materials, and voltages found in that department, each with the number of products behind it. That list is a facet panel, the visible part of faceted search, and Qdrant calculates its counts with a [facet request](/documentation/manage-data/payload/#facet-counts). On a small catalog this request is cheap, but a department with hundreds of thousands of products can take several seconds to produce its panel unless the attributes are stored in a layout that suits the request, and the problem gets worse as the catalog grows, because a catalog with thousands of attribute names cannot give every attribute an index without paying for it in memory.
 
 This guide gives four rules for building a facet panel that keeps up with its catalog. Each section starts with what to do and why, then shows what we measured on a public catalog of 427,000 products, and ends with the cases in which you might choose differently, while the code stays in accordions that you can open when you implement.
 
 The four rules are:
 
-- **Store:** Give each attribute that appears in a panel its own indexed payload field and send one small request per attribute, in parallel, because the alternative, a single list of `Name=Value` tags counted by one request, was the slowest layout on every page we tested and used up the resources of the server with only a handful of shoppers. (Jump to: [Choose a Storage Layout](#choose-a-storage-layout), [Check Approximate Counts](#check-approximate-counts), [Plan Capacity](#plan-capacity), [Add a New Attribute](#add-a-new-attribute).)
-- **Budget:** Index only the attributes that panels show, because every index costs memory and build time, and measure that cost on your own data, since a few dozen indexes cost little while hundreds start to matter. (Jump to: [Budget Memory](#budget-memory).)
-- **Scale:** When panels need more attributes than your budget allows, let attributes that never appear on the same page share a field: on our catalog, 407 attributes fit into 70 fields, with the same speed and accuracy as one field per attribute and with a fraction of the memory. (Jump to: [Share Fields Across Attributes](#share-fields-across-attributes).)
-- **Search:** For a page of search results, find the category of the best matches and build the panel for that category, unless the panel has to describe exactly the results that the shopper sees, in which case you count those results in your application. (Jump to: [Build a Search Page Panel](#build-a-search-page-panel).)
+- **Store:** Give each attribute that appears in a panel its own indexed payload field and send one small request per attribute, in parallel, because the alternative, a single list of `Name=Value` tags counted by one request, was the slowest layout on every page we tested and used up the resources of the server with only a handful of shoppers. (Jump to: [How to Store Product Attributes for Fast Faceting](#how-to-store-product-attributes-for-fast-faceting), [Are Approximate Facet Counts Accurate Enough?](#are-approximate-facet-counts-accurate-enough), [Plan Capacity for Many Shoppers at Once](#plan-capacity-for-many-shoppers-at-once), [Add Product Attributes Without Rebuilding the Collection](#add-product-attributes-without-rebuilding-the-collection).)
+- **Budget:** Index only the attributes that panels show, because every index costs memory and build time, and measure that cost on your own data, since a few dozen indexes cost little while hundreds start to matter. (Jump to: [Estimate Memory Usage for Attribute Indexes](#estimate-memory-usage-for-attribute-indexes).)
+- **Scale:** When panels need more attributes than your budget allows, let attributes that never appear on the same page share a field: on our catalog, 407 attributes fit into 70 fields, with the same speed and accuracy as one field per attribute and with a fraction of the memory. (Jump to: [Reduce Memory Usage by Sharing Attribute Fields](#reduce-memory-usage-by-sharing-attribute-fields).)
+- **Search:** For a page of search results, find the category of the best matches and build the panel for that category, unless the panel has to describe exactly the results that the shopper sees, in which case you count those results in your application. (Jump to: [How to Add Facets to Vector Search Results](#how-to-add-facets-to-vector-search-results).)
 
 In between, the guide checks that these choices still hold when you need accurate counts, when many shoppers load pages at once, and when the catalog changes.
 
@@ -47,7 +48,7 @@ In between, the guide checks that these choices still hold when you need accurat
     The [benchmark repository](https://github.com/qdrant-labs/facets-benchmark) contains all the code and the raw results.
 {{< /accordion >}}
 
-## Count Values with a Facet Request
+## Get Product Counts per Attribute with a Facet Request
 
 A facet request answers a question such as "how many products does each brand have in this category?": you choose one payload field, such as the brand, and a filter, such as the category, and Qdrant returns the most common values of that field among the matching products, each with its count. To build the panel of a category page, you therefore send one such request for every attribute that the panel shows, and both the field that you count and the category field that you filter on need a keyword index:
 
@@ -86,7 +87,7 @@ Two defaults deserve attention before you build on this call:
 - A facet request returns only 10 values unless you set `limit`, so a panel that cuts off its values silently looks correct on small pages and wrong on large ones, and you should set `limit` to the number of values that you want to show.
 - The counts are approximate unless you set `exact=True`, and a later section checks whether that matters for a panel.
 
-## Choose a Storage Layout
+## How to Store Product Attributes for Fast Faceting
 
 A facet request does work in proportion to the number of values that it counts, so the best layout is the one in which each request counts the values of a single attribute and nothing else. A catalog has three natural layouts, which differ in how much each request has to count:
 
@@ -169,7 +170,7 @@ async def facet_panel(
     ```
 {{< /accordion >}}
 
-## Check Approximate Counts
+## Are Approximate Facet Counts Accurate Enough?
 
 A facet request counts approximately by default, and an exact count costs more, so the question is whether shoppers ever see a difference. Approximate counts are the right default for a panel as long as they show the same numbers as the exact mode on your catalog, which you can check offline on a sample of your own pages, and you can keep `exact=True` for the places where a shopper or a report needs a guaranteed number.
 
@@ -177,7 +178,7 @@ In our tests the approximate counts matched the exact counts on every value that
 
 {{< chart id="facet-panel/approximate-vs-exact" caption="Server time in milliseconds of a facet panel with approximate and with exact counts at three page levels, for the tag list. The exact count on the largest page has no bar because it reached the time limit." caption2="Server time in milliseconds of a facet panel with approximate and with exact counts at three page levels, for the attribute fields." caption3="Server time in milliseconds of a facet panel with approximate and with exact counts at three page levels, for the shared fields." >}}
 
-## Plan Capacity
+## Plan Capacity for Many Shoppers at Once
 
 A panel that is fast for one shopper can still fail on a busy day, because every page view sends its requests to the same cluster, and the number of panels that a node can serve at once depends on the processor time that one panel uses, added up over all of its requests. For this reason you should measure that total on your own cluster and not the latency of a single request, since the shopper waits only for the slowest request while the node does the work of all of them.
 
@@ -195,7 +196,7 @@ $$
 
 A load below 1 means that the node can serve the traffic, and you should stay well below 1, because a node that runs out of processor time starts to throttle requests. In our test, the peak traffic that used about half of an 8-core node with either field layout was several times more than the same node could supply with the tag list.
 
-## Add a New Attribute
+## Add Product Attributes Without Rebuilding the Collection
 
 Catalogs change, and sooner or later a merchandising team will ask for a new attribute in the panel, such as a certification or a connector type. In every layout, adding an attribute costs one write for each product that gets a value, because Qdrant rewrites the whole payload of a point on every update, so the layout decides only what else you have to do: whether the new field needs an index, whether the write must merge with values that already exist, and how much a full rebuild costs.
 
@@ -274,7 +275,7 @@ While the write ran, the existing panels stayed fast in both field layouts, and 
 
 {{< chart id="facet-panel/panel-during-change" caption="Median server time of one panel, in milliseconds on a logarithmic axis, before, during, and after the new attribute is written, with one line for each layout." >}}
 
-## Budget Memory
+## Estimate Memory Usage for Attribute Indexes
 
 Every attribute field needs an index, and every index costs memory and build time, so the number of indexes that you can afford limits the number of attributes in your panels. Because the cost of each additional index is roughly constant, the total grows in a nearly straight line with the number of indexes, which is why you should index only the attributes that panels show and leave the rest in the payload for the product page.
 
@@ -290,7 +291,7 @@ $$
 
 Here $M_{10}$ is the memory added by the first batch, and because the cost per index depends on how many products carry the attribute, you should include both common and rare attributes in the batches.
 
-## Share Fields Across Attributes
+## Reduce Memory Usage by Sharing Attribute Fields
 
 An index belongs to a field and not to an attribute, so the memory budget above does not have to limit the number of attributes. If attributes never appear on the same page, they can share one field, because a request on that field then counts the values of only one attribute for any page, and most attributes in a large catalog qualify, which makes the number of indexes follow the longest list of attributes that one page can show and not the size of the catalog.
 
@@ -384,7 +385,7 @@ Shared fields also have costs, which you should weigh against the memory that th
 
 Use attribute fields as long as the attributes of your panels fit in the memory budget, and move to shared fields when they do not.
 
-## Build a Search Page Panel
+## How to Add Facets to Vector Search Results
 
 So far, every page had a clear definition, such as a category, where a filter selects the products and a facet request counts them, but a page of search results has no such definition, because it contains whatever the query finds. You can describe such a page in two ways: you can count the results that you fetched, which describes exactly what the shopper can scroll through, or you can find the category that the best matches belong to and facet that category, which describes the neighborhood of the query with the speed and accuracy of a category page. The right choice depends on which of these two promises your panel has to keep, and we call the approaches Count, Two-step, and Direct:
 
