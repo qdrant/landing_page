@@ -53,10 +53,10 @@
   align-items: start;
   gap: var(--qd-spacing-48);
 
-  /* The text in a 600px column and the contents together at the center of the page, 96px apart (the kit, design
+  /* The text in a 680px column and the contents together at the center of the page, 96px apart (the kit, design
      lead, 2026-12-05). */
   @media (width >= 1024px) {
-    grid-template-columns: minmax(0, 600px) 16rem;
+    grid-template-columns: minmax(0, 680px) 16rem;
     justify-content: center;
     column-gap: var(--qd-spacing-96);
   }
@@ -66,9 +66,9 @@
   flex-direction: column;
   gap: var(--qd-spacing-40);
   min-inline-size: 0;
-  /* A post reads at 18px in a 600px column, 66 characters a line on average and 76 at most, and its text fills the column like its code
-     and figures instead of stopping at the reading measure (the kit, 2026-12-03). */
-  max-inline-size: 600px;
+  /* A post reads at 18px in a 680px column, about 78 characters a line, and its text fills the column like its code
+     and figures instead of stopping at the reading measure (the kit's 1.13, design lead, 2026-12-22; 600px before). */
+  max-inline-size: 680px;
   --web-measure: none;
 }
 .article__aside {
@@ -136,6 +136,7 @@
   gap: var(--qd-spacing-16);
   padding: var(--qd-spacing-24);
   border-radius: var(--radius-xl);
+  color: var(--muted-foreground);
   font-size: var(--qd-font-size-16);
 }
 .article__author-head {
@@ -241,6 +242,11 @@
   &[data-size="lead"] {
     font-size: var(--qd-font-size-18);
   }
+  /* A blog post's and an advisory's text, between the primary and secondary text colors (the kit's 1.13, Prose
+     `reading`, design lead, 2026-12-22). */
+  &[data-reading] {
+    color: var(--web-prose);
+  }
   & > * {
     margin: 0;
   }
@@ -275,6 +281,20 @@
     margin-block-start: var(--qd-spacing-16);
     font-size: var(--qd-type-text-xl-size);
     line-height: var(--qd-type-text-xl-line-height);
+  }
+  /* A blog post's larger headings from lg: h2 at H4's size, h3 at H5's (the kit's 1.13, Prose headings="post", design
+     lead, 2026-12-22). Below lg they are the page's. */
+  &[data-headings="post"] {
+    @media (width >= 1024px) {
+      & h2 {
+        font-size: var(--qd-type-h4-size);
+        line-height: var(--qd-type-h4-line-height);
+      }
+      & h3 {
+        font-size: var(--qd-type-h5-size);
+        line-height: var(--qd-type-h5-line-height);
+      }
+    }
   }
   & h4 {
     margin-block-start: var(--qd-spacing-8);
@@ -582,7 +602,7 @@
 
 /* paper (the kit's proposal for a benchmark report, PMM 2026-12-08): denser than a post, 16px text, the title at the
    section heading's size, and a way back above it. The kit lets the text reach 760px, but its grid's column stays
-   600px, so the text does too. */
+   680px, so the text does too. */
 .article[data-density="paper"] .article__main {
   max-inline-size: 760px;
 }
