@@ -2,6 +2,16 @@
 .qc-fig {
   display: block;
 }
+/* Stack captions so the longest one sets the size at any width. */
+.qc-fig .qi-status {
+  display: grid;
+}
+.qc-fig .qi-status > span {
+  grid-area: 1 / 1;
+}
+.qc-fig .qi-status > [aria-hidden='true'] {
+  visibility: hidden;
+}
 .qc-fig .qc-head,
 .qc-fig .qc-term {
   fill: var(--qi-fg);
