@@ -28,7 +28,7 @@ Most agent failures trace back to one of these. Mintlify's SKILL.md approach add
 
 ## What SKILL.md Gives You
 
-[SKILL.md](https://agentskills.io/specification) is an emerging open standard for shipping knowledge to agents before they write code. The idea has roots in the [Cloudflare RFC](https://github.com/cloudflare/agent-skills-discovery-rfc) and Vercel's skills CLI. [Mintlify's blog post](https://mintlify.com/blog/skill-md) by [Michael Ryaboy](https://www.linkedin.com/in/michael-ryaboy-software-engineer) showed how to apply it in practice. Decision tables for component selection, explicit gotchas sections, and auto-generating skill files from existing docs. A SKILL.md isn't documentation. It's a briefing. Decision tables, not tutorials. Gotchas, not explanations.
+[SKILL.md](https://agentskills.io/specification) is an emerging open standard for shipping knowledge to agents before they write code. The idea has roots in the [Cloudflare RFC](https://github.com/cloudflare/agent-skills-discovery-rfc) and Vercel's skills CLI. [Mintlify's blog post](https://mintlify.com/blog/skill-md) by Michael Ryaboy showed how to apply it in practice. Decision tables for component selection, explicit gotchas sections, and auto-generating skill files from existing docs. A SKILL.md isn't documentation. It's a briefing. Decision tables, not tutorials. Gotchas, not explanations.
 
 For Qdrant, a SKILL.md might include:
 

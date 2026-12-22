@@ -6,6 +6,7 @@ weight: 25
 cta: "Try on-disk storage options without managing infrastructure."
 aliases:
   - ../storage
+  - /documentation/concepts/storage/
 ---
 
 # Storage
@@ -31,6 +32,8 @@ Qdrant always stores vectors in a [memory-mapped file](https://en.wikipedia.org/
 - **`cached`** - Qdrant pre-loads the file into the disk cache on startup, so the first request is fast. This is the default; it requires enough RAM to hold the vectors.
 
 - **`cold`** - Qdrant doesn't pre-load the file into RAM. The first request may be slower, since Qdrant reads from disk, but the operating system caches pages as they're accessed.
+
+To choose tiers that fit your RAM and disk budget as a collection grows, see [Memory Tiers in Qdrant: What to Use and When](/documentation/operate-and-maintain/memory-tiers/).
 
 ### Configuring Memmap storage
 

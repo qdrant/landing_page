@@ -1,0 +1,1 @@
+Switch a collection created before version 1.21 to the `auto` rescoring strategy, so that Qdrant rescores per shard instead of per segment. The change applies to the next search and doesn't rebuild any indexes.

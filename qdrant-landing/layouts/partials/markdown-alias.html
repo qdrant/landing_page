@@ -14,9 +14,15 @@
   {{- $rel := .RelPermalink -}}
   {{- if and (strings.HasSuffix $rel "/index.md") (ne $rel "/index.md") -}}
     {{- $alias := printf "%s.md" (strings.TrimSuffix "/index.md" $rel) -}}
-    {{- if not (fileExists (printf "static%s" $alias)) -}}
+    {{- /* Each pager page of a list has the same path; keep page 1's. */ -}}
+    {{- if and (not ($.page.Store.Get "markdownAliasPublished")) (not (fileExists (printf "static%s" $alias))) -}}
+      {{- $.page.Store.Set "markdownAliasPublished" true -}}
       {{- $_ := (resources.FromString (strings.TrimPrefix "/" $alias) $.content).Publish -}}
       {{- hugo.Store.SetInMap "markdownAliases" (strings.TrimSuffix "index.md" $rel) $alias -}}
+      {{- with $.page.OutputFormats.Get "html" -}}
+        {{- $listed := not (or $.page.Params.sitemapExclude $.page.Sitemap.Disable) -}}
+        {{- hugo.Store.SetInMap "htmlPages" (strings.TrimSuffix "index.md" $rel) (dict "url" .Permalink "listed" $listed) -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}

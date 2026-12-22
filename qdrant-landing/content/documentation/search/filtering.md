@@ -6,6 +6,7 @@ weight: 10
 cta: "Try filtered vector search on a free Cloud cluster."
 aliases:
   - ../filtering
+  - /documentation/concepts/filtering/
 ---
 
 # Filtering
@@ -19,6 +20,8 @@ Examples include a variety of business requirements: stock availability, user lo
 <aside role="status">
 For performant filtering, create <a href="/documentation/manage-data/indexing/#payload-index">payload indexes</a> for the fields you plan to filter on. For best results, create payload indexes before ingesting data. Refer to <a href="/documentation/manage-data/indexing/#create-a-payload-index">Create a Payload Index</a> for more information.
 </aside>
+
+For help choosing payload indexes and understanding how Qdrant plans a filtered search, see [Filtering in Vector Search: When to Use What](/documentation/search-design/vector-search-filtering/).
 
 ## Filtering Clauses
 
@@ -128,6 +131,8 @@ Filtered points would be:
   { "id": 6, "city": "Moscow", "color": "blue" }
 ]
 ```
+
+As of 1.21.0, the gRPC API rejects filters nested deeper than 50 levels with an `InvalidArgument` error.
 
 ## Filtering Conditions
 
@@ -537,4 +542,4 @@ Slicing is based on a hash of the point IDs. A point matches slice `index` of `t
 
 ## Read More
 
-Refer to [A Complete Guide to Filtering in Vector Search](/documentation/search-design/vector-search-filtering/) for developer advice on proper usage and advanced practices.
+Refer to [Filtering in Vector Search: When to Use What](/documentation/search-design/vector-search-filtering/) for developer advice on proper usage and advanced practices.

@@ -49,7 +49,7 @@ content:
         title: Search
         description: Learn about similarity search, filtering, hybrid queries, and advanced retrieval techniques.
         link:
-          url: /documentation/search/
+          url: /documentation/search/search/
           text: Read More
       - id: 3
         icon:
@@ -123,7 +123,7 @@ Qdrant is an AI-native vector search engine for storing, indexing, and searching
 ## Develop
 
 - [Manage Data](/documentation/manage-data/index.md) — Create collections, insert and update points and payloads, configure vector indexes, quantization, and multitenancy.
-- [Search](/documentation/search/index.md) — Similarity search, filtering, hybrid and multimodal queries, multi-stage pipelines, and relevance tuning.
+- [Search](/documentation/search/search/index.md) — Similarity search, filtering, hybrid and multimodal queries, multi-stage pipelines, and relevance tuning.
 - [Inference](/documentation/inference/index.md) — Configure dense, sparse, and multi-vector embeddings; use cloud-hosted embedding models directly within Qdrant.
 - [Qdrant Edge](/documentation/edge/index.md) — Lightweight embedded vector search for in-process, offline-capable retrieval on robots, kiosks, and mobile devices.
 
@@ -152,14 +152,13 @@ Qdrant is an AI-native vector search engine for storing, indexing, and searching
 
 ## Tutorials & Examples
 
-- [Tutorials](/documentation/tutorials-lp-overview/index.md) — Hub for all tutorials covering basics, search engineering, retrieval quality, operations, migrations, and ecosystem integrations.
-- [Examples](/documentation/examples/index.md) — End-to-end code samples for RAG pipelines, hybrid search, multitenancy, recommendations, and multimodal search.
+- [Tutorials](/learn/examples/index.md) — Hub for all tutorials covering basics, search engineering, retrieval quality, operations, migrations, and ecosystem integrations.
 
 ## Learn
 
 - [Articles](/articles/index.md) — Long-form articles on vector search, RAG, quantization, hybrid retrieval, and Qdrant internals from the engineering team.
 - [Qdrant Academy](/course/index.md) — Free, self-paced courses on vector search, hybrid retrieval, multivectors, and production-grade AI search applications.
-- [Tutorials](/documentation/tutorials-lp-overview/index.md) — Hub for all tutorials covering basics, search engineering, retrieval quality, operations, migrations, and ecosystem integrations.
+- [Tutorials](/learn/examples/index.md) — Hub for all tutorials covering basics, search engineering, retrieval quality, operations, migrations, and ecosystem integrations.
 
 ## API Reference
 

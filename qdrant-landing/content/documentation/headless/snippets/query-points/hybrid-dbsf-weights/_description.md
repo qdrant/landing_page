@@ -1,0 +1,1 @@
+This code snippet demonstrates a hybrid search that fuses the results of two prefetches with Distribution-Based Score Fusion (DBSF) and custom weights. In this example, the first prefetch is assigned a weight of 0.7 and the second a weight of 0.3. The score of each point is the weighted sum of its normalized scores, and the number of weights must match the number of prefetches.

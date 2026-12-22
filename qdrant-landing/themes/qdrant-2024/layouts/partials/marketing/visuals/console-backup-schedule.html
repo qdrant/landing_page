@@ -1,0 +1,36 @@
+{{- /*
+  console-backup-schedule: the Qdrant Cloud Console's "Set up Backup Schedule" card in a faint frame at 75% (55% on
+  phones), over the Honest Note. The note is in the frame's flow at its bottom, and the card's area above it ends in
+  a 56px fade into the frame, so however many lines the note takes (more on a narrow frame), it never cuts a line of
+  the card in half (the kit, the review, 2026-12-10). The card is product UI, so its accent is indigo
+  (data-context="product"); one image for assistive tech, inert inside. The note is real text.
+  A visual for a section's `visual` slot: 516 by 500, narrower on a phone.
+  Kit: web/visuals/resilience.tsx (ConsoleBackupSchedule: ProductPart around BackupScheduleCard), drawn with the
+  Console port's lib/console-backup-schedule.html (data/marketing/console.yaml). CSS: css/visuals/console.css and
+  console-app.css.
+
+  Params:
+    page  Page  required
+
+  Example:
+    {{ partial "marketing/visuals/console-backup-schedule.html" (dict "page" .page) }}
+*/ -}}
+{{- $n := .page.Store.Get "consoleStillCount" | default 0 -}}
+{{- .page.Store.Set "consoleStillCount" (add $n 1) -}}
+<div class="console-frame" data-size="tall">
+  <div class="console-backup">
+    <div role="img" aria-label="Qdrant Cloud console: Set up Backup Schedule dialog" data-context="product">
+      <div class="console-backup__screen" inert>
+        <div class="console-app console-app--part">
+          {{- partial "marketing/lib/console-backup-schedule.html" (dict "id" (printf "console-still-%d" $n)) }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {{- /* The Figma's Note-Card. */}}
+  <div class="console-backup__note">
+    <p class="console-backup__note-text"><strong class="console-backup__note-title">Honest Note</strong> Backups protect against data loss; they are not a fast-failover substitute. For low recovery time, run replicated and Multi-AZ. For planned data-center switchovers or full region loss, talk to us about an active-active pattern.</p>
+  </div>
+</div>
+{{- /* */ -}}

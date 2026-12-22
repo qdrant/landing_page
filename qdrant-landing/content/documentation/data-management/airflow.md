@@ -87,6 +87,7 @@ QdrantIngestOperator(
 ```
 
 ## Reference
+- 🧭 [Querying with Airflow](/documentation/send-data/qdrant-airflow-astronomer/), a Qdrant tutorial
 - 📦 [Provider package PyPI](https://pypi.org/project/apache-airflow-providers-qdrant/)
 - 📚 [Provider docs](https://airflow.apache.org/docs/apache-airflow-providers-qdrant/stable/index.html)
 - 📄 [Source Code](https://github.com/apache/airflow/tree/main/providers/qdrant)

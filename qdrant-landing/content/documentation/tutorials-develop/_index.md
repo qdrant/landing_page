@@ -1,15 +1,15 @@
 ---
-title: Develop & Implement
-short_description: "Developer tutorials for building with Qdrant: async APIs, bulk operations, and core SDK patterns for production vector workloads."
-description: "Tutorials for building applications on Qdrant: use the async API, run bulk uploads, and apply core SDK patterns for high-throughput vector workloads."
-weight: 425
-is_empty: false
-partition: develop
+title: Search Applications
+# Holds tutorial files only. Use-case categories (tutorials-get-started and the
+# others with `learning_kind: examples`) list these pages with reference files.
+partition: learn
+sitemapExclude: true
+build:
+  render: never
+# The cascade targets pages only, so the folder itself is not a category.
 cascade:
-  learning_kind: examples
+  - params:
+      learning_kind: examples
+    target:
+      kind: page
 ---
-
-### Develop & Implement Tutorials
-*Core tools and APIs for building with Qdrant.*
-
-{{% include "content/documentation/headless/content/tutorials/develop.md" %}}

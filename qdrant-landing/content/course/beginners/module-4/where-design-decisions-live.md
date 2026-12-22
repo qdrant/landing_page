@@ -22,4 +22,4 @@ A vector search system has five layers. The first four go from easiest to hardes
 
 **Data** includes the content and the decisions made before it reaches Qdrant. No layer above can fix a mistake here, so the only fix is ingesting the data again. [Decide Before You Ingest](/course/beginners/module-4/decide-before-you-ingest/) works through all four: the text you embed, the model that embeds it, the chunk size, and the payload fields. [Vectors](/documentation/manage-data/vectors/) and [Payload](/documentation/manage-data/payload/) cover what a point can hold.
 
-**Distribution** spreads a collection across more than one machine, through sharding and replication. [Growing Past One Machine](/course/beginners/module-4/growing-past-one-machine/) covers this layer, and [Distributed Deployment](/documentation/distributed_deployment/) has the mechanics.
+**Distribution** spreads a collection across more than one machine, through sharding and replication. [Growing Past One Machine](/course/beginners/module-4/growing-past-one-machine/) covers this layer, and [Distributed Deployment](/documentation/scaling/distributed_deployment/) has the mechanics.

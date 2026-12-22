@@ -2,9 +2,6 @@
 title: High-Performance Vector Search at Scale
 description: Maximize vector search efficiency by trying the leading open-source vector search database.
 url: /lp/high-performance-vector-search/
-aliases:
-  - /marketing/
-  - /lp/
 sitemapExclude: true
 heroSection:
     title: High-Performance Vector Search at Scale

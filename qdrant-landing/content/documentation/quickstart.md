@@ -613,7 +613,7 @@ You have just conducted vector search. You loaded vectors into a database and qu
 
 Now you know how Qdrant works. Getting started with [Qdrant Cloud](/documentation/cloud-quickstart/) is just as easy. [Create an account](https://qdrant.to/cloud) and use our SaaS completely free. We will take care of infrastructure maintenance and software updates.
 
-To move onto some more complex examples of vector search, read our [Tutorials](/documentation/tutorials-lp-overview/) and create your own app with the help of our [Examples](/documentation/examples/).
+To move onto more complex examples of vector search, browse the [Tutorials & Examples](/learn/examples/) and adapt one to your own app.
 
 When you're ready to deploy, run through the [Production Checklist](/documentation/production-checklist/) to make sure your instance is secure and optimized.
 

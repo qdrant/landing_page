@@ -43,6 +43,8 @@ pub fn snapshot_manifest(&self) -> OperationResult<SnapshotManifest>
 
 **Returns** a JSON-like value in Python, and a `SnapshotManifest` in Rust.
 
+As of Edge 0.10.0, the manifest has the format `{"segments": {...}}`, and partial snapshots work only between Edge 0.10.0 and Qdrant 1.21 or later, or between earlier Edge versions and earlier Qdrant versions.
+
 ## Apply a Snapshot
 
 Applies a snapshot to a shard that already holds data. The two languages differ in shape here.

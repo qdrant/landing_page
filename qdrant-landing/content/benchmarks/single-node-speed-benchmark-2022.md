@@ -1,4 +1,8 @@
 ---
+# Not published: its URL redirects to the ANN benchmarks report (/benchmarks/ann-benchmarks/, an alias there), which
+# summarizes it (the brand kit, Head of Growth, 2026-12-15: one ANN page the old single node, 2022 and filtered search
+# pages redirect to). Kept for its text and charts; remove `build` and the alias to publish it again.
+build: { render: never, list: never }
 draft: false
 id: 1
 title: Single node benchmarks (2022)

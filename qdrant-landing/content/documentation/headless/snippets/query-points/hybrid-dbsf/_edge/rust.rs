@@ -18,7 +18,7 @@ pub async fn main() -> anyhow::Result<()> {
                     })))
                     .build(),
             )
-            .query(ScoringQuery::Fusion(Fusion::Dbsf))
+            .query(ScoringQuery::Fusion(Fusion::Dbsf { weights: None }))
             .build(),
     )?;
 

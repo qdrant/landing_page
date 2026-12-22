@@ -1,0 +1,26 @@
+/* The kit's static SVG drawings (partials/marketing/visuals/drawing.html, js/drawings.js). Values from the kit's
+   web/visuals/diagrams/edge-card-parts.tsx (CardSvg): the kit sets them with Tailwind classes on the elements the
+   drawing renders, which have no CSS here, so these rules give the same boxes by structure. */
+.drawing {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+
+  /* CardSvg's wrapper: relative, 4:3, the full width. */
+  & > div {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  /* No grid behind the drawing (the kit, design lead, 2026-12-14: no dot grid anywhere). */
+  & > div > span {
+    display: none;
+  }
+  & svg {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    font-family: var(--qd-font-family-mono);
+  }
+}

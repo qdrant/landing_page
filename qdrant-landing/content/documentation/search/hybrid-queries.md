@@ -6,6 +6,8 @@ weight: 15
 cta: "Run hybrid queries on a free Cloud cluster."
 aliases:
   - ../hybrid-queries
+  - /documentation/concepts/hybrid-queries/
+  - /documentation/hybrid-search/
 hideInSidebar: false
 ---
 
@@ -18,7 +20,7 @@ Qdrant supports this through the Query API ([API reference](https://api.qdrant.t
 1. Runs the prefetch queries.
 2. Applies the main query to the results of the prefetches.
 
-Additionally, prefetches can have prefetches themselves, so you can have nested prefetches.
+Additionally, prefetches can have prefetches themselves, so you can have nested prefetches, up to 64 levels deep. Qdrant rejects deeper requests with a 400 error.
 
 <aside role="status">Using <code>offset</code> parameter only affects the main query. This means that the prefetches must have a <code>limit</code> of at least <code>limit + offset</code> of the main query, otherwise you can get an empty result.</aside>
 
@@ -79,7 +81,7 @@ By default, each query is assigned an equal weight. In reality, one retriever is
 
 The `rrf` query allows you to configure relative weights for each of the prefetches. For example, if you have two prefetches and assign a weight of 3.0 to the first and 1.0 to the second, a document ranked third in the first query scores the same as a document ranked first in the second query. In the case of non-overlapping result sets, these weights return three results from the first set for every one result from the second set.
 
-Weights should be provided as an array of numbers, where each weight is applied to the corresponding prefetch in the order they are defined. The number of weights must match the number of prefetches.
+Weights should be provided as an array of numbers, where each weight is applied to the corresponding prefetch in the order they are defined. The number of weights must match the number of prefetches, and each weight must be a finite number. As of 1.21.0, Qdrant rejects NaN and infinite weights with a 400 error. Negative weights are allowed, and they demote the points of a prefetch.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-rrf-weights/" >}}
 
@@ -104,7 +106,17 @@ DBSF is a reasonable choice when you trust your retrievers' raw scores to carry 
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-dbsf/" >}}
 
+#### Weighted DBSF {version="1.21.0"}
+
+To weight prefetches differently, pass `weights` in a `dbsf` query, one non-negative number per prefetch, in prefetch order. Each point's score is the weighted sum of its normalized scores. Weights don't need to sum to 1.
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-dbsf-weights/" >}}
+
+Without `weights`, or with all weights set to `1.0`, this is the same as `"fusion": "dbsf"`. A weight of `0` removes a prefetch's influence, though its points can still be returned with score 0. It returns an error when a weight count doesn't match the prefetch count, or there's negative or non-finite weight.
+
 ### Choosing a Fusion Method
+
+The following table maps what you have to a fusion method. To tune the fusion parameters and retriever weights against relevance labels, see [How to Tune Hybrid Search in Qdrant](/documentation/search-tuning/how-to-tune-hybrid-search/).
 
 | If you have... | Use |
 | --- | --- |
@@ -179,6 +191,8 @@ A formula query lets you compose a final score from prefetch scores (`$score`), 
 
 The [Choosing a Fusion Method notebook](https://githubtocolab.com/qdrant/examples/blob/master/fusion-methods/Choosing_a_Fusion_Method.ipynb) shows this pattern end-to-end with exponential decay on a `published_at` payload field. For full formula query and decay function syntax, see the [Search Relevance reference](/documentation/search/search-relevance/).
 
+As of 1.21.0, a formula can be nested at most 64 levels deep. Qdrant rejects deeper formulas with a 400 error.
+
 ### Sort Results by a Payload Field
 
 The Query API accepts `order_by` as the main query. Each query runs on the results of its prefetches, so you can rank by relevance first and then sort the candidates by a payload field, for example price. Run the vector search with a filter in the prefetch, then order the candidates by price in the main query.
@@ -198,6 +212,57 @@ The previous example puts the fusion inside a prefetch. In a multi-shard collect
 
 To fuse across shards, make the fusion the main query. A main query is a single operation, so it cannot be both a fusion and a formula. To keep a formula rescore over fused results, use a single shard.
 
+## Return Prefetch Scores {version="1.21.0"}
+
+By default, Qdrant returns only the final score after fusion or rescoring. To also get individual prefetch scores for debugging or reranking, set `with_prefetch_scores` to `true`.
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/with-prefetch-scores/" >}}
+
+Each returned point gets a `prefetch` array that mirrors the prefetches of the request: `prefetch[i]` in the response belongs to `prefetch[i]` in the request, at every nesting level.
+
+```json
+{
+  "result": {
+    "points": [
+      {
+        "id": 1,
+        "score": 0.6667,
+        "prefetch": [
+          { "score": 11.3 },
+          { "score": 0.88 }
+        ]
+      },
+      {
+        "id": 2,
+        "score": 0.25,
+        "prefetch": [
+          null,
+          { "score": 0.71 }
+        ]
+      }
+    ]
+  },
+  "status": "ok",
+  "time": 0.002
+}
+```
+
+Each element of `prefetch` has:
+
+- `score`: the score of the point in that prefetch, before the parent query fused or rescored it. For [DBSF](#distribution-based-score-fusion-dbsf), this is the raw score, before normalization.
+- `prefetch`: the results of the inner prefetches of that prefetch, in the same order. Qdrant leaves it out for prefetches without inner prefetches.
+
+Qdrant doesn't compute missing prefetch scores:
+
+- If a prefetch doesn't return a point, its entry is `null`.
+- If a prefetch returns a point without a score (no `query`, `order_by`, or `sample`), its entry contains `"score": null`.
+
+In gRPC, these cases correspond to an unset `kind` and `kind: unscored`, respectively.
+
+Queries without prefetches omit the `prefetch` field.
+
+`with_prefetch_scores` is supported by `/points/query` and `/points/query/batch`, but not `/points/query/groups`. During rolling upgrades, points from older nodes may have `null` entries for nested prefetches.
+
 ## Grouping {version="1.11.0"}
 
 It is possible to group results by a certain field. This is useful when you have multiple points for the same item, and you want to avoid redundancy of the same item in the results.
@@ -208,4 +273,4 @@ REST API ([Schema](https://api.qdrant.tech/master/api-reference/search/query-poi
 
 For more information on the `grouping` capabilities refer to the reference documentation for search with [grouping](/documentation/search/search/#search-groups) and [lookup](/documentation/search/search/#lookup-in-groups).
 
-**See also:** the [Multi-Representation Search](/documentation/tutorials-search-engineering/multi-representation-search/) tutorial for a worked end-to-end example of grouping in a hybrid retrieval pipeline.
+**See also:** the [Multi-Representation Search](/documentation/tutorials-search-engineering/multi-representation-search/) tutorial for a worked end-to-end example of grouping in a hybrid retrieval pipeline, and the [Hybrid Search with Reranking](/documentation/tutorials-basics/reranking-hybrid-search/) tutorial for dense and BM25 retrieval reranked with a late interaction model.

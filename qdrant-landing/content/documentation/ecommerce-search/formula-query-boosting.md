@@ -14,6 +14,8 @@ keywords:
   - product popularity boosting
   - Qdrant Formula Query
 guide_series: true
+aliases:
+  - /documentation/tutorials-search-engineering/ecommerce-search/
 ---
 
 # How to Boost Products in E-commerce Search

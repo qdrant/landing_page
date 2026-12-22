@@ -6,7 +6,11 @@ weight: 60
 social_preview_image: /blog/hybrid-cloud-vultr/hybrid-cloud-vultr-tutorial.png
 aliases:
   - /documentation/tutorials/rag-chatbot-vultr-dspy-ollama/
-goal: RAG & Agents
+  - /documentation/examples/rag-chatbot-red-hat-openshift-haystack/
+  - /documentation/tutorials/rag-chatbot-red-hat-openshift-haystack/
+  - /documentation/examples/rag-contract-management-stackit-cohere/
+  - /documentation/tutorials/rag-contract-management-stackit-aleph-alpha/
+  - /documentation/examples/rag-contract-management-stackit-aleph-alpha/
 stack:
   - DSPy
   - Ollama

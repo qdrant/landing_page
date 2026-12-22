@@ -1,0 +1,908 @@
+/* The filterable index (partials/marketing/sections/filterable-index.html), from the kit's
+   web/sections/filterable-index.tsx. The view toggle is components/tabs.css's pill. */
+
+/* The filters, 15rem, beside the results from lg; stacked 40px apart before. */
+.filterable-index__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--qd-spacing-40);
+
+  @media (width >= 1024px) {
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--qd-spacing-48);
+  }
+}
+/* The controls do nothing without the script: hidden, in place, until it runs. */
+qd-filterable-index:not([data-enhanced]) :is(.filterable-index__filters, .filterable-index__toolbar) {
+  visibility: hidden;
+}
+.filterable-index [hidden] {
+  display: none;
+}
+
+/* The filters: beside the results from lg, sticky under the navbar; below lg they open in the sheet (the kit's 1.8:
+   the groups were a row that scrolled sideways with no cue, cutting Size, Geography and Use case). */
+.filterable-index__filters {
+  display: none;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+  min-inline-size: 0;
+
+  @media (width >= 1024px) {
+    position: sticky;
+    inset-block-start: calc(var(--navbar-height, 0px) + var(--qd-spacing-24));
+    display: flex;
+  }
+}
+.filterable-index__filters-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-16);
+  min-block-size: var(--qd-spacing-24);
+}
+/* The groups in a column, a hairline over each and one under the last, in the column beside the results or in the
+   sheet. Each folds to one row (the kit's 1.9, its Collapsible): its name, how many of its options are on, and a
+   chevron that turns over when it opens. The sort leads the sheet in the same fold, with the sort in use beside its
+   name. */
+.filterable-index__groups {
+  display: flex;
+  flex-direction: column;
+  border-block-end: 1px solid var(--web-line);
+}
+.filterable-index__group {
+  border-block-start: 1px solid var(--web-line);
+}
+.filterable-index__group-head {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  padding-block: var(--qd-spacing-16);
+  color: var(--foreground);
+  font-weight: var(--qd-font-weight-medium);
+  list-style: none;
+  cursor: pointer;
+  outline: none;
+  transition: color 150ms;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+  &:hover,
+  &:focus-visible {
+    color: var(--web-link);
+  }
+  & > .icon {
+    flex-shrink: 0;
+    color: var(--muted-foreground);
+    transition: rotate 200ms;
+  }
+  [open] > & > .icon {
+    rotate: 180deg;
+  }
+}
+.filterable-index__group-label {
+  flex: 1;
+}
+/* How many of a group's options are on: a small mono count on a pill. */
+.filterable-index__group-on {
+  padding-inline: 6px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  font-variant-numeric: tabular-nums;
+  line-height: 1rem; /* the kit's text-xs sets it */
+}
+/* The sort in use, beside the sort's name in the sheet. */
+.filterable-index__group-value {
+  color: var(--muted-foreground);
+  font-weight: var(--qd-font-weight-regular);
+}
+.filterable-index__fieldset {
+  margin: 0;
+  padding: 0 0 20px;
+  border: 0;
+  min-inline-size: 0;
+}
+.filterable-index__options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.filterable-index__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: color 150ms;
+
+  &:hover,
+  &[data-checked] {
+    color: var(--foreground);
+  }
+}
+.filterable-index__option-label {
+  flex: 1;
+}
+/* The design system's RadioGroupItem, drawn around the real input: a 16px ring in the input border, filled with the
+   check color and a dot in the primary foreground when chosen. */
+.filterable-index__radio {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--qd-ui-radio-size, 1rem);
+  block-size: var(--qd-ui-radio-size, 1rem);
+
+  & input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    border: 1px solid var(--input);
+    border-radius: 50%;
+    background: var(--qd-ui-input-bg);
+    appearance: none;
+    cursor: pointer;
+
+    &:checked {
+      border-color: var(--qd-ui-check-color);
+      background: radial-gradient(circle, var(--primary-foreground) 0 3.5px, var(--qd-ui-check-color) 4px);
+    }
+    &:focus-visible {
+      outline: var(--qd-ui-focus-width) solid var(--qd-ui-focus-color);
+      outline-offset: var(--qd-ui-focus-offset);
+    }
+  }
+}
+.filterable-index__option-count {
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  font-variant-numeric: tabular-nums;
+  line-height: 1rem; /* the kit's text-xs sets it */
+}
+/* The design system's Checkbox, drawn around the real input: 16px, the input border, filled with the check color and
+   its check showing when checked. */
+.filterable-index__check {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--qd-ui-checkbox-size);
+  block-size: var(--qd-ui-checkbox-size);
+
+  & input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    border: 1px solid var(--input);
+    border-radius: var(--qd-ui-checkbox-radius);
+    background: var(--qd-ui-input-bg);
+    appearance: none;
+    cursor: pointer;
+    transition: box-shadow 150ms;
+  }
+  & input:checked {
+    border-color: var(--qd-ui-check-color);
+    background: var(--qd-ui-check-color);
+  }
+  & input:focus-visible {
+    border-color: var(--ring);
+    outline: none;
+    box-shadow: 0 0 0 var(--qd-ui-focus-offset) var(--background), 0 0 0 calc(var(--qd-ui-focus-offset) + var(--qd-ui-focus-width)) var(--qd-ui-focus-color);
+  }
+  & .icon {
+    position: relative;
+    color: var(--qd-ui-check-foreground);
+    opacity: 0;
+    pointer-events: none;
+  }
+  & input:checked + .icon {
+    opacity: 1;
+  }
+}
+
+/* The results. */
+.filterable-index__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-24);
+  min-inline-size: 0;
+}
+/* Search, then the count and the toggle; in a row from sm, the count and toggle at its end. */
+.filterable-index__toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+
+  @media (width >= 640px) {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+/* The design system's InputGroup, 40px, on the card color, the icon at its start. */
+.filterable-index__search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+  block-size: var(--qd-ui-input-height);
+  padding-inline: var(--qd-spacing-12);
+  border: 1px solid var(--qd-ui-input-border);
+  border-radius: var(--qd-ui-input-radius);
+  background: var(--card);
+  color: var(--muted-foreground);
+  transition: border-color 150ms, box-shadow 150ms;
+
+  @media (width >= 640px) {
+    flex: 1;
+    max-inline-size: 24rem;
+  }
+  &:has(input:focus-visible) {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+}
+.filterable-index__search-input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+  outline: none;
+
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+}
+.filterable-index__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-16);
+
+  @media (width >= 640px) {
+    margin-inline-start: auto;
+  }
+}
+/* Below lg the Filters button leads the row and the count sits at its end, before the toggle. */
+.filterable-index__sheet-open {
+  @media (width >= 1024px) {
+    display: none;
+  }
+}
+.filterable-index__summary-count {
+  @media (width < 1024px) {
+    margin-inline-start: auto;
+  }
+}
+
+/* The sort from lg, by the count: a small secondary button that names the sort in use, and the design system's
+   DropdownMenu under it, its end on the button's (a native popover; js/filterable-index.js places it). Below lg the
+   sort is in the sheet. */
+.filterable-index__sort-open {
+  display: none;
+
+  @media (width >= 1024px) {
+    display: inline-flex;
+  }
+  & .icon {
+    color: var(--muted-foreground);
+  }
+}
+.filterable-index__sort-name {
+  color: var(--muted-foreground);
+}
+.filterable-index__sort-menu {
+  position: fixed;
+  inset: auto;
+  min-inline-size: 12rem;
+  margin: 0;
+  padding: var(--qd-ui-menu-padding);
+  border: 0;
+  border-radius: var(--qd-ui-menu-radius);
+  background: var(--qd-ui-menu-bg);
+  box-shadow:
+    var(--qd-ui-menu-shadow),
+    inset var(--qd-ui-menu-highlight),
+    0 0 0 1px var(--qd-ui-menu-border-color);
+  backdrop-filter: blur(var(--qd-ui-menu-blur)) saturate(1.5);
+  color: var(--popover-foreground);
+  font-family: var(--qd-font-family-sans);
+
+  &:popover-open {
+    display: flex;
+    flex-direction: column;
+  }
+}
+.filterable-index__sort-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: var(--qd-ui-menu-item-height);
+  padding-block: var(--qd-spacing-4);
+  padding-inline: var(--qd-ui-menu-item-padding-x) var(--qd-spacing-32);
+  border: 0;
+  border-radius: var(--qd-ui-menu-item-radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+  text-align: start;
+  white-space: nowrap;
+  cursor: default;
+  outline: none;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+  & .icon {
+    position: absolute;
+    inset-inline-end: var(--qd-spacing-8);
+    visibility: hidden;
+  }
+  &[aria-checked="true"] .icon {
+    visibility: visible;
+  }
+}
+
+/* The filters' sheet: the design system's Sheet from the bottom, at most 85% of the screen tall, its title over the
+   groups, which scroll, and Clear with "Show N results" pinned under them across a hairline. */
+.filterable-index__sheet {
+  inset-block: auto 0;
+  inset-inline: 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  max-block-size: 85dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-block-start: 1px solid var(--border);
+  background: var(--popover);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); /* the kit's shadow-lg */
+  color: var(--popover-foreground);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem; /* the kit's text-sm sets it */
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  &::backdrop {
+    background: var(--qd-ui-overlay);
+    backdrop-filter: blur(var(--qd-ui-overlay-blur));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate 200ms ease-in-out, opacity 200ms ease-in-out;
+
+    @starting-style {
+      &[open] {
+        opacity: 0;
+        translate: 0 2.5rem;
+      }
+    }
+  }
+}
+.filterable-index__sheet-head {
+  position: relative;
+  padding: var(--qd-spacing-24) var(--qd-spacing-24) var(--qd-spacing-16);
+}
+.filterable-index__sheet-title {
+  color: var(--foreground);
+  font-family: var(--font-heading, var(--qd-font-family-display));
+  font-size: var(--qd-ui-title-size);
+  font-weight: var(--qd-ui-title-weight);
+  line-height: var(--qd-ui-title-leading);
+  letter-spacing: var(--qd-ui-title-tracking);
+}
+.filterable-index__sheet-close {
+  position: absolute;
+  inset-block-start: var(--qd-spacing-16);
+  inset-inline-end: var(--qd-spacing-16);
+}
+.filterable-index__sheet-body {
+  display: flex;
+  min-block-size: 0;
+  flex-direction: column;
+  padding-inline: var(--qd-spacing-24);
+  overflow-y: auto;
+}
+.filterable-index__sheet-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-16);
+  padding: var(--qd-spacing-16) var(--qd-spacing-24);
+  border-block-start: 1px solid var(--web-line);
+}
+.filterable-index__count {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-variant-numeric: tabular-nums;
+}
+/* The view toggle: two icon pills, 32px. */
+.filterable-index__view {
+  display: grid;
+  place-items: center;
+  inline-size: var(--qd-spacing-32);
+  block-size: var(--qd-spacing-32);
+  padding: 0;
+}
+
+/* The cards: two columns from sm, three from xl; or rows 12px apart. */
+.filterable-index__cards {
+  display: grid;
+  gap: var(--qd-spacing-16);
+
+  &[data-view="grid"] {
+    @media (width >= 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (width >= 1280px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  &[data-view="list"] {
+    gap: var(--qd-spacing-12);
+  }
+}
+.filterable-index__item {
+  display: flex;
+}
+.filterable-index__card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qd-spacing-16);
+  min-inline-size: 0;
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+  [data-view="list"] & {
+    gap: var(--qd-spacing-8);
+
+    @media (width >= 768px) {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--qd-spacing-24);
+    }
+  }
+}
+/* The company's name, standing in for its logo: display face, 18px, medium. */
+.filterable-index__name {
+  display: flex;
+  align-items: center;
+  min-block-size: 32px;
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: var(--qd-font-size-18);
+  font-weight: var(--qd-font-weight-regular);
+  letter-spacing: -0.025em;
+  line-height: 1.75rem; /* the kit's text-lg sets it */
+
+  [data-view="list"] & {
+    @media (width >= 768px) {
+      flex-shrink: 0;
+      inline-size: 11rem;
+    }
+  }
+}
+/* The kit's heading.card at 18px, leading-snug; 16px in the list. */
+.filterable-index__title {
+  --web-heading-weight: var(--qd-font-weight-regular); /* one weight under the headings, so the logo leads (2026-12-05) */
+  flex: 1;
+  font-size: var(--qd-font-size-18);
+  line-height: 1.375;
+  transition: color 150ms;
+
+  a:hover > & {
+    color: var(--web-link);
+  }
+  [data-view="list"] & {
+    font-size: var(--qd-font-size-16);
+  }
+}
+/* A customer story's title set like a paragraph, so the logo above it leads (the kit's 1.9, design lead, 2026-12-16;
+   18px in the text color until then): 16px at the paragraph's line height and in its color, indigo on hover, in the
+   grid and the list. A demo's title keeps the heading's size. */
+a.filterable-index__card > .filterable-index__title {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-16);
+  line-height: var(--qd-line-height-150);
+}
+a.filterable-index__card:hover > .filterable-index__title {
+  color: var(--web-link);
+}
+.filterable-index__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--qd-spacing-4) var(--qd-spacing-12);
+
+  [data-view="grid"] & {
+    margin-block-start: auto;
+    padding-block-start: var(--qd-spacing-12);
+    border-block-start: 1px solid var(--web-line);
+  }
+}
+.filterable-index__facet {
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.filterable-index__meta-end {
+  margin-inline-start: auto;
+}
+.filterable-index__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-spacing-16);
+  padding: var(--qd-spacing-64) var(--qd-spacing-24);
+  border-radius: var(--radius-xl);
+  text-align: center;
+}
+
+/* A customer's logo at an even optical size in the 32px row (components/customer-logo.html balance): in its colors on
+   light, in the text color on dark, where most color files lose their dark parts (design lead, 2026-12-05). */
+/* As wide as the card allows: the optical size keeps a wide wordmark short (the kit's 1.9; 9rem at most until then). */
+.filterable-index__logo {
+  --customer-logo-max-width: 100%;
+  max-inline-size: 100%;
+  inline-size: auto;
+}
+:root:not([data-theme="light"]) .filterable-index__logo--light,
+[data-theme="light"] .filterable-index__logo--dark {
+  display: none;
+}
+
+/* A demo's card: the screenshot on top (beside the text from md in the list), the title's link stretched over the
+   card, the GitHub link above it as its own target, with its own focus ring: the card's ring shows only for the
+   title's link (the kit's 1.6, the review, 2026-12-09). */
+.filterable-index__demo {
+  position: relative;
+
+  &:has(h3 > a:focus-visible) {
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+  [data-view="list"] & {
+    @media (width >= 768px) {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--qd-spacing-24);
+    }
+  }
+}
+.filterable-index__shot {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 200 / 74;
+  object-fit: cover;
+  border: 1px solid var(--web-line);
+  border-radius: var(--radius-lg);
+
+  [data-view="list"] & {
+    @media (width >= 768px) {
+      inline-size: 14rem;
+      flex-shrink: 0;
+    }
+  }
+}
+.filterable-index__demo-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qd-spacing-8);
+  align-self: stretch;
+}
+.filterable-index__demo .filterable-index__title {
+  flex: 0 0 auto;
+  --web-heading-weight: initial;
+}
+.filterable-index__demo:hover .filterable-index__title {
+  color: var(--web-link);
+}
+.filterable-index__stretch {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-xl);
+  }
+}
+.filterable-index__meta[data-footer] {
+  margin-block-start: auto;
+  padding-block-start: var(--qd-spacing-12);
+  border-block-start: 1px solid var(--web-line);
+}
+.filterable-index__github {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  margin-inline-start: auto;
+  border-radius: var(--radius-md);
+  color: var(--muted-foreground);
+  outline: none;
+
+  &:hover {
+    color: var(--foreground);
+  }
+  &:focus-visible {
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+}
+
+/* header (the kit's proposal, PMM 2026-12-07): a heading over the filters and results, the grid's gap above them. */
+.filterable-index__header {
+  margin-block-end: var(--qd-spacing-40);
+
+  @media (width >= 1024px) {
+    margin-block-end: var(--qd-spacing-48);
+  }
+}
+
+/* A benchmark's card (the kit's BenchmarkCard, proposal, PMM 2026-12-10): the chart, the name, the figure and its
+   line, the footer. In the list, the name beside the figure from md and no chart. */
+.filterable-index__benchmark {
+  text-align: start;
+}
+[data-view="list"] [data-grid-only] {
+  display: none;
+}
+.filterable-index__bench-name {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: var(--qd-font-size-18);
+  font-weight: var(--qd-font-weight-medium);
+  letter-spacing: -0.025em;
+  line-height: 1.75rem;
+
+  .filterable-index__hero + & {
+    font-size: var(--qd-font-size-16);
+    line-height: 1.5rem;
+  }
+  [data-view="list"] & {
+    font-size: var(--qd-font-size-18);
+
+    @media (width >= 768px) {
+      flex-shrink: 0;
+      inline-size: 11rem;
+    }
+  }
+}
+.filterable-index__bench-title {
+  flex: 1;
+  font-size: var(--qd-font-size-18);
+  line-height: 1.375;
+  transition: color 150ms;
+
+  a:hover > & {
+    color: var(--web-link);
+  }
+  &[data-quiet],
+  [data-view="list"] & {
+    color: var(--muted-foreground);
+    font-size: var(--qd-font-size-16);
+  }
+}
+.filterable-index__stat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+  margin: 0;
+
+  [data-view="list"] & {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--qd-spacing-12);
+  }
+}
+.filterable-index__stat-figure {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-display);
+  font-size: 1.875rem;
+  font-weight: var(--qd-font-weight-medium);
+  letter-spacing: -0.025em;
+  /* The kit writes leading-none before text-3xl, and its cn() (tailwind-merge) drops the leading for the size's own. */
+  line-height: 2.25rem;
+  transition: color 150ms;
+
+  [data-view="list"] & {
+    font-size: var(--qd-font-size-24);
+    line-height: 2rem; /* the kit's text-2xl sets it */
+  }
+  [data-view="list"] a:hover & {
+    color: var(--web-link);
+  }
+  [data-size="dialog"] & {
+    font-size: var(--qd-font-size-48);
+    line-height: 1; /* the kit's text-5xl sets it */
+  }
+}
+.filterable-index__stat-label {
+  color: color-mix(in oklab, var(--foreground) 85%, transparent);
+  font-size: var(--qd-font-size-16);
+  line-height: 1.5rem; /* as the figure's: the kit's text-base wins over its leading-snug */
+
+  [data-view="list"] & {
+    font-size: var(--qd-font-size-14);
+    line-height: var(--qd-line-height-150); /* the kit's type.small */
+  }
+  [data-size="dialog"] & {
+    font-size: var(--qd-font-size-18);
+    line-height: 1.75rem; /* the kit's text-lg */
+  }
+}
+.filterable-index__benchmark .filterable-index__meta {
+  color: color-mix(in oklab, var(--foreground) 70%, transparent);
+}
+
+/* The summary dialog: the design system's Dialog (max 42rem, 24px inside, 32px from md), over the overlay. */
+.filterable-index__dialog {
+  inline-size: calc(100% - 2rem);
+  max-inline-size: 42rem;
+  max-block-size: calc(100dvh - 2rem);
+  margin: auto;
+  padding: var(--qd-spacing-24);
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--popover);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent),
+    inset 0 1px 0 var(--qd-ui-top-light),
+    0 24px 48px -12px rgb(0 0 0 / 0.4);
+  color: var(--popover-foreground);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qd-spacing-24);
+  }
+  &::backdrop {
+    background: var(--qd-ui-overlay);
+  }
+  @media (width >= 768px) {
+    padding: var(--qd-spacing-32);
+  }
+}
+.filterable-index__dialog-head {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-12);
+  padding-inline-end: var(--qd-spacing-32);
+}
+.filterable-index__dialog-kicker {
+  font-family: var(--qd-font-family-mono);
+  text-transform: uppercase;
+}
+.filterable-index__dialog-title {
+  font-size: var(--qd-font-size-20);
+}
+.filterable-index__dialog-text {
+  color: var(--foreground);
+}
+.filterable-index__dialog-close {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--qd-spacing-8));
+  inset-inline-end: calc(-1 * var(--qd-spacing-8));
+  display: grid;
+  place-items: center;
+  inline-size: var(--qd-spacing-32);
+  block-size: var(--qd-spacing-32);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--accent);
+    color: var(--foreground);
+  }
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 var(--qd-ui-focus-width) var(--qd-ui-focus-color);
+  }
+}
+.filterable-index__dialog-hero {
+  display: grid;
+  gap: 20px;
+
+  @media (width >= 640px) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+.filterable-index__dialog-summary {
+  color: color-mix(in oklab, var(--foreground) 85%, transparent);
+}
+.filterable-index__dialog-facts {
+  display: grid;
+  margin: 0;
+  border-block-start: 1px solid var(--web-line);
+  border-inline-start: 1px solid var(--web-line);
+
+  @media (width >= 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--qd-spacing-4);
+    padding: var(--qd-spacing-12) var(--qd-spacing-16);
+    border-block-end: 1px solid var(--web-line);
+    border-inline-end: 1px solid var(--web-line);
+  }
+  dt {
+    font-family: var(--qd-font-family-mono);
+    text-transform: uppercase;
+  }
+  dd {
+    margin: 0;
+    color: var(--foreground);
+  }
+}
+.filterable-index__dialog-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--qd-spacing-8);
+
+  svg {
+    flex-shrink: 0;
+    margin-block-start: 2px;
+    color: var(--web-indigo);
+  }
+}
+.filterable-index__dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qd-spacing-16);
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--web-line);
+
+  > :last-child {
+    margin-inline-start: auto;
+  }
+}
+.filterable-index__dialog-step {
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-8);
+
+  &[hidden] {
+    display: none;
+  }
+}
+.filterable-index__dialog-at {
+  min-inline-size: 3.5rem;
+  font-family: var(--qd-font-family-mono);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}

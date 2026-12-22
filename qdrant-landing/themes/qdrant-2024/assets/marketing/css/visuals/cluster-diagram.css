@@ -1,0 +1,189 @@
+/* Small cluster diagrams (partials/marketing/visuals/cluster-diagram.html): three nodes with their shard
+   replicas, or a request's lines to the nodes with one node down. Kit: web/visuals/cluster-diagram.tsx, in the
+   diagram system's default style, Plated (2026-12-10): each node a plate on the 16px grid, its label a filled indigo
+   tag, its shards filled chips with 4px corners, the request landing on each node at a filled indigo hexagon.
+
+   The kit's light: variants, as values by theme, so nothing below selects on a theme:
+   - edge: the tags, indigo-400 on dark, 600 on light (with the page's background color as their text).
+   - chip: a shard, the indigo family's faint tint, indigo-400 at 16% on dark, 600 at 10% on light.
+   - down-line: the line to a node that's down, neutral-600 on dark, 400 on light. */
+:root,
+[data-theme="dark"] {
+  --cluster-diagram-edge: var(--qd-color-indigo-400);
+  --cluster-diagram-chip: color-mix(in oklab, var(--qd-color-indigo-400) 16%, transparent);
+  --cluster-diagram-down-line: var(--qd-color-neutral-600);
+}
+[data-theme="light"] {
+  --cluster-diagram-edge: var(--qd-color-indigo-600);
+  --cluster-diagram-chip: color-mix(in oklab, var(--qd-color-indigo-600) 10%, transparent);
+  --cluster-diagram-down-line: var(--qd-color-neutral-400);
+}
+
+/* Centered in its slot, at most 20rem wide, on the default style's field: 1px squares every 16px (the kit's
+   DiagramGrid). */
+.cluster-diagram {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-inline-size: calc(var(--spacing) * 80);
+  margin-inline: auto;
+  padding: calc(var(--spacing) * 4) var(--spacing);
+
+  @media (width >= 1280px) {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+}
+.cluster-diagram__body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+}
+.cluster-diagram__spacer {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  inline-size: 100%;
+  visibility: hidden;
+
+  @media (width >= 768px) {
+    display: flex;
+  }
+}
+
+/* The three nodes, plates 6px apart (8px from sm). */
+.cluster-diagram__nodes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  inline-size: 100%;
+  padding-block-start: 6px;
+
+  @media (width >= 640px) {
+    gap: calc(var(--spacing) * 2);
+  }
+}
+.cluster-diagram__node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 4) var(--spacing);
+  border-radius: var(--radius-md);
+}
+.cluster-diagram__shards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  inline-size: 100%;
+}
+
+/* A node or request label: a filled mono tag with 4px corners, indigo with the page's background color as its text,
+   or the muted fill with the muted text when its node is down. */
+.cluster-diagram__tag {
+  position: relative;
+  padding-block: var(--spacing);
+  border-radius: var(--radius-sm);
+  background: var(--cluster-diagram-edge);
+  color: var(--background);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-14);
+  line-height: var(--qd-line-height-150);
+  text-align: center;
+
+  &[data-role="node"] {
+    inline-size: calc(var(--spacing) * 12);
+  }
+  &[data-role="request"] {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  &[data-down] {
+    background: var(--muted);
+    color: var(--muted-foreground);
+  }
+}
+.cluster-diagram__shard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  max-inline-size: calc(var(--spacing) * 20);
+  block-size: calc(var(--spacing) * 6);
+  border-radius: var(--radius-sm);
+  background: var(--cluster-diagram-chip);
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: var(--qd-line-height-150);
+  white-space: nowrap;
+
+  &[data-down] {
+    background: color-mix(in oklab, var(--muted) 60%, transparent);
+    color: var(--muted-foreground);
+  }
+}
+
+/* The request's lines to the three nodes, each landing on a hexagon node: filled indigo on the nodes that are up, gray
+   on the node that's down, whose line is gray. */
+.cluster-diagram__connectors {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: calc(var(--spacing) * 8);
+}
+.cluster-diagram__trunk,
+.cluster-diagram__drop {
+  position: absolute;
+  inset-inline-start: 50%;
+  border-inline-start: 1px solid var(--muted-foreground);
+}
+.cluster-diagram__trunk {
+  inset-block: 0 50%;
+}
+.cluster-diagram__drop {
+  inset-block: 50% 0;
+
+  &[data-down] {
+    border-color: var(--cluster-diagram-down-line);
+  }
+}
+.cluster-diagram__branch {
+  position: absolute;
+  inset-block: 50% 0;
+  border-block-start: 1px solid var(--muted-foreground);
+
+  &[data-side="start"] {
+    inset-inline: calc(100% / 6) 50%;
+    border-inline-start: 1px solid var(--muted-foreground);
+    border-start-start-radius: var(--radius-md);
+  }
+  &[data-side="end"] {
+    inset-inline: 50% calc(100% / 6);
+    border-inline-end: 1px solid var(--muted-foreground);
+    border-start-end-radius: var(--radius-md);
+  }
+}
+.cluster-diagram__landing {
+  position: absolute;
+  inset-block-end: 0;
+  inline-size: 10.5px;
+  block-size: 12px;
+  translate: -50% 50%;
+
+  &[data-at="start"] {
+    inset-inline-start: calc(100% / 6);
+  }
+  &[data-at="middle"] {
+    inset-inline-start: 50%;
+  }
+  &[data-at="end"] {
+    inset-inline-start: calc(500% / 6);
+  }
+  &[data-down] {
+    --web-hex-fill: var(--qd-color-neutral-500);
+  }
+}

@@ -1,0 +1,25 @@
+{{- /*
+  tenant-keys: the home's Multitenancy tile, tenants as a payload field in one collection (the kit's TenantKeys,
+  web/visuals/home-relaunch.tsx, ported by hand: keep it in step on a kit bump). Two rows of tenants' payload tags
+  drifting sideways, one left and one right, on the elevated surface (web.css, .web-elevated), each row drawn twice so
+  a lap ends where it began (.web-marquee-track), 72s a lap; still for reduced motion. The rows fill a compact bento
+  tile's 128px visual slot and reach out over its 20px padding, so the tile's edges cut the tags. Screen readers get
+  one list.
+
+  Params:
+    page  Page  required
+*/ -}}
+{{- $rows := slice (slice "tenant_a" "tenant_b" "tenant_c" "tenant_d") (slice "tenant_e" "tenant_f" "tenant_g" "tenant_h") -}}
+<div class="tenant-keys">
+  <ul class="visually-hidden" aria-label="Tenants, each by its payload's group_id">
+    {{- range $rows }}{{ range . }}<li>"group_id": "{{ . }}"</li>{{ end }}{{ end }}
+  </ul>
+  {{- range $i, $row := $rows }}
+  <div class="tenant-keys__row web-marquee-track{{ if eq $i 1 }} web-marquee-reverse{{ end }}" aria-hidden="true">
+    {{- range (append $row $row) }}
+    <span class="tenant-keys__tag web-elevated"><span class="tenant-keys__key">"group_id":&nbsp;</span>"{{ . }}"</span>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+{{- /* */ -}}

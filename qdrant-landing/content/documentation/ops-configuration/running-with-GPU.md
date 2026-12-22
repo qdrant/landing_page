@@ -9,6 +9,8 @@ aliases:
   - /documentation/ops-configuration/running-with-gpu
   - /documentation/operations/running-with-GPU
   - /documentation/operations/running-with-gpu
+  - /documentation/operations/running-with-GPU/
+  - /documentation/guides/gpu/
 ---
 
 # Running Qdrant with GPU Support {version="1.13.0"}

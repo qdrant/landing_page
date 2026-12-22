@@ -6,6 +6,7 @@ weight: 210
 partition: deploy
 aliases:
   - /documentation/cloud/qdrant-cloud-setup/
+  - /documentation/cloud-rbac/
 ---
 
 # Setting up a Qdrant Cloud Account

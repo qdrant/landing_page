@@ -21,6 +21,8 @@
     - [Documentation sidebar](#documentation-sidebar)
       - [Delimiter](#delimiter)
       - [External link](#external-link)
+      - [Reference](#reference)
+      - [Learning Content: Hosted in Learn, Listed Everywhere](#learning-content-hosted-in-learn-listed-everywhere)
       - [Params](#params)
   - [Blog](#blog)
     - [Images](#images)
@@ -338,6 +340,18 @@ hugo new --kind external-link documentation/<link-title>.md
 
 It will create a file `content/documentation/<link-title>.md`. Open it and set the `external_link` parameter to the desired value.
 
+#### Reference
+
+A reference file lists a page from another part of the docs in this sidebar, without moving it. Copy `ref-faq.md` and set `reference` (the target's source path, such as `/documentation/faq`), `weight`, and `partition`. Add `expand: true` to show a target section as a dropdown of its pages. A reference publishes no page, so it adds no URL.
+
+#### Learning Content: Hosted in Learn, Listed Everywhere
+
+Guides and tutorials are hosted in Learn (`partition: learn`). Develop, Deploy, and Ecosystem list guide topics and tutorial categories with expanded reference files named `ref-<part>-<guides|tutorials>-<topic>.md`. To show a topic or category in another sidebar, add a reference file; do not move the pages. Guides on search design, evaluation, and tuning go in Develop, deployment and operations guides in Deploy, and industry guides (`guide_group: industry`) in Ecosystem. Tutorial categories are use cases. Develop lists Get Started, Search Quality, RAG & Agents, Multimodal Search, Recommendations, and Filtering & Data Modeling. Ecosystem lists RAG & Agents and Data Ingestion. Deploy lists Operations & Scale.
+
+A section is a tutorial category when its `_index.md` sets `learning_kind: examples`. Except for Operations & Scale, the categories (`tutorials-get-started/` and the others) hold only reference files with `learning_kind: reference`, one per tutorial, and the reference's `weight` sets the order. The tutorial files stay in their original folders (`tutorials-basics/`, `tutorials-develop/`, `tutorials-search-engineering/`, `tutorials-build-essentials/`, `examples/`, `send-data/`, and `search-precision/`), which are not categories and are never rendered. To add a tutorial, put the file in one of those folders with `partition: learn`, then add a reference file to one category. A category page lists its tutorials with `{{< tutorial-list >}}`. For a multipart series, add a reference for the first part only: the other parts set `nav_parent` to the first part's file name and take its category, breadcrumbs, and sidebar entry. The build fails, naming the file, when a guide or tutorial is not hosted in Learn, or a topic or category is in no sidebar.
+
+A Learn page opened from a Develop, Deploy, or Ecosystem sidebar or page keeps that sidebar; direct visits and crawlers get the Learn sidebar (`documentation/learn/context.html`, `assets/docs/js/nav-intent.js`, and `assets/docs/js/learn-context.js`). A script that writes `history.state` on a docs page must keep the tab with `keepContextState()` from `assets/docs/js/nav-context-keys.js`.
+
 #### Params
 
 Additionally, to the standard Hugo front matter params, we have the following params:
@@ -352,7 +366,7 @@ If `true`, the page will not be shown in the sidebar. It can be used in regular 
 
 The Learn portal (`/learn/`) groups four resources: Guides, Tutorials & Examples, Courses, and Technical Articles, with a link to videos on YouTube. The sidebar for `partition: learn` pages is built by `themes/qdrant-2024/layouts/partials/documentation/learn-menu.html` from the content below.
 
-Search on `partition: learn` pages covers Articles, Courses, guide sections, and pages marked `learning_kind: examples`. The `learn-search-sections` meta tag supplies those paths because tutorials retain their Develop or Ecosystem partitions. Develop and Deploy continue to share the `develop,deploy,cloud,qdrant` documentation search scope.
+Search on `partition: learn` pages covers Articles, Courses, guide sections, and tutorial sections; the `learn-search-sections` meta tag supplies those paths. Develop and Deploy continue to share the `develop,deploy,cloud,qdrant` documentation search scope.
 
 The Guides and Tutorials & Examples hubs show the three most recently published dated pages in their collections. Set `date` (or `publishDate`) in a page's front matter to include it; undated pages remain in the full listings. Content moves do not reset publication dates. The initial three tutorial dates come from their original addition commits.
 
@@ -369,6 +383,7 @@ Choose the directory that matches the guide:
 | Search Tuning | `search-tuning/` |
 | Deploy and Scale | `deploy-and-scale/` |
 | Operate and Maintain | `operate-and-maintain/` |
+| E-commerce Search (industry) | `ecommerce-search/` |
 
 1. Fill in the title, `short_description` (card summary), `description` (search/social summary), and Markdown body. Keep the guide directly inside its topic directory.
 2. Set `date` to the publication date, remove or update any copied `publishDate`, and choose a unique positive `weight` within the topic. Lower weights appear first; gaps such as 10, 20, 30 make later insertions easier.
@@ -383,22 +398,21 @@ The topic's `_index.md` cascades `partition: learn` and `learning_kind: guides` 
 
 Set `guide_series: true` only on pages that form an ordered series. The section's `guide_series_title` names the series, and `weight` sets the order of the numbered cards and the previous/next links. Standalone guides do not need this flag.
 
-To add a new topic, copy an existing topic's `_index.md` into a new directory under `content/documentation/`. Update its title, descriptions, weight, icon, banner links, and `guide-cards` section path. Retain `partition: learn`, `learning_kind: guides`, their `cascade` defaults, and `layout: guides`. The overview and sidebar discover the new topic automatically; `layout: guides` also generates its Markdown directory.
+To add a new topic, copy an existing topic's `_index.md` into a new directory under `content/documentation/`. Update its title, descriptions, weight, icon, banner links, and `guide-cards` section path. Retain `partition: learn`, `learning_kind: guides`, their `cascade` defaults, and `layout: guides`. The overview and sidebar discover the new topic automatically; `layout: guides` also generates its Markdown directory. Set `guide_group: industry` on an industry topic, and add a reference file for the topic in a docs sidebar.
 
 When moving an existing page into a guide topic, preserve its original date, add its former URL to `aliases`, add a wildcard redirect in `static/_redirects` (`/old-path/* /new-path/:splat 301!`), and update internal links. The wildcard covers HTML and Markdown, and `301!` takes precedence over Hugo's generated alias files. Put specific page redirects before broader section redirects.
 
 #### Tutorials & Examples
 
-`/learn/examples/` automatically lists published pages marked `learning_kind: examples`, ordered by title. The existing `tutorials-*` sections and `documentation/examples/` supply that marker through their `_index.md` cascade. Pages retain their original URLs and Develop or Ecosystem navigation.
+`/learn/examples/` automatically lists published pages marked `learning_kind: examples`, ordered by title. The existing `tutorials-*` sections and `documentation/examples/` supply that marker through their `_index.md` cascade. Pages keep their original URLs.
 
 To add a tutorial:
 
 1. Create a Markdown page in the appropriate tutorial section, or copy an existing tutorial and remove its old aliases and publication dates. Use `draft: true` while writing.
-2. Fill in `title`, `short_description` (or `description`), `goal`, and `stack`. Reuse an existing goal where appropriate. Add optional `keywords` for collection search and `example_resources` for direct code or notebook links.
+2. Fill in `title`, `short_description` (or `description`), and `stack`. A reference file in a category sets its category. Add optional `keywords` for collection search and `example_resources` for direct code or notebook links.
 3. Set `date` (or `publishDate`) to the publication date and preview with the existing Hugo server (`--buildDrafts` / `-D` includes drafts). Set `draft: false` when ready and submit the normal content PR.
 
 ```yaml
-goal: Search Quality
 stack:
   - Python
   - FastEmbed
@@ -408,11 +422,13 @@ example_resources:
     url: https://github.com/qdrant/examples/blob/master/code-search/code-search.ipynb
 ```
 
-No separate catalog entry is needed. The listing, Goal and Stack filters, Learn sidebar categories, Learn search scope, and Markdown directory all use the same discovered pages. Recently Published selects the three newest dated tutorials by `PublishDate`; editing a tutorial does not change its publication date. Normal builds exclude drafts and future publications.
+No separate catalog entry is needed. The listing, Category and Stack filters, Learn search scope, and Markdown directory all use the same discovered pages. Recently Published selects the three newest dated tutorials by `PublishDate`; editing a tutorial does not change its publication date. Normal builds exclude drafts and future publications.
 
-A tutorial outside these sections can opt in by setting `learning_kind: examples` in its front matter. A non-tutorial inside them can opt out with `learning_kind: reference`. Keep `hideInSidebar` for controlling the documentation sidebar; it does not exclude a tutorial from Learn.
+A tutorial outside these sections can opt in by setting `learning_kind: examples` and `partition: learn` in its front matter. A non-tutorial inside them can opt out with `learning_kind: reference`. `hideInSidebar` hides a tutorial from every sidebar, including Learn, but not from the gallery.
 
-The build reports missing goals, stacks, or descriptions, and resource URLs that no longer appear in the tutorial body. `example_resources` is separate from Hugo's reserved `resources` field for page bundle configuration.
+The build reports missing stacks or descriptions, and resource URLs that no longer appear in the tutorial body. `example_resources` is separate from Hugo's reserved `resources` field for page bundle configuration.
+
+Only `tutorials-search-engineering/_index.md` may declare the old hub aliases `/documentation/how-to/` and `/documentation/tutorials/`. Hugo writes one alias page per URL, so a second page with the same alias overwrites it.
 
 #### Courses
 
@@ -1026,6 +1042,10 @@ Run `qcloud cluster create`.
 
 ## SEO
 
+### Redirects
+
+When a page moves, add its old URL to the page's `aliases`. In the Netlify build, `automation/alias-redirects.sh` turns each alias into a forced 301 in the published `_redirects`, at the `# @alias-redirects` line of `static/_redirects`. It also writes rules for the old Markdown URLs, `/old/index.md` and `/old.md`. Write a rule by hand for anything else, such as a moved section. The build stops when an alias is also a page URL.
+
 ### Structured data (Schema.org, JSON-LD)
 
 Structured data is a standardized format for providing information about a page and classifying the page content. It is used by search engines to understand the content of the page and to display rich snippets in search results.
@@ -1062,6 +1082,8 @@ seo_schema_json:
   - schema/schema-organization.json
   - schema/product-schema.json
 ```
+
+Pages with docs breadcrumbs also get a `BreadcrumbList` built from the same trail as the visible breadcrumbs, in `themes/qdrant-2024/layouts/partials/documentation/breadcrumb-trail.html`. Change a trail there.
 
 If you want to add a new schema, create a new JSON file in the `qdrant-landing/assets/schema` directory and add the path to the `seo_schema_json` parameter.
 

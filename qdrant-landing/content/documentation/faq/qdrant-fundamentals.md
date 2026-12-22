@@ -202,7 +202,7 @@ Yes. Qdrant internally sets `ef = max(ef, limit)` so that the candidate list is 
 
 ### What is the default value of `hnsw_ef` during search?
 
-By default, `hnsw_ef` equals `ef_construct` (default: 100). `ef_construct` is a collection-level configuration that controls the number of neighbors considered during graph construction. `hnsw_ef` is the per-query parameter controlling the size of the dynamic candidate list during search.
+By default, `hnsw_ef` equals `ef_construct` (default: 100, or the value derived from `indexing_effort`). `ef_construct` is a collection-level configuration that controls the number of neighbors considered during graph construction. `hnsw_ef` is the per-query parameter controlling the size of the dynamic candidate list during search.
 
 ### What are the default `rescore` values for different quantization methods?
 

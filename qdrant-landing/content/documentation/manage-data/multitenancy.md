@@ -7,6 +7,8 @@ cta: "Set up tenant isolation on a free Cloud cluster in minutes."
 aliases:
   - ../tutorials/multiple-partitions
   - /tutorials/multiple-partitions/
+  - /documentation/guides/multiple-partitions/
+  - /documentation/guides/multitenancy/
 ---
 
 # Configure Multitenancy
@@ -24,6 +26,8 @@ Instead, keep all tenants in a single collection and use one of these three appr
 - [**Partition by payload**](#partition-by-payload) filters points by a payload field that identifies the tenant. This is efficient for a large number of small, similarly-sized tenants.
 - [**User-defined sharding**](#user-defined-sharding) gives each tenant its own dedicated shard. This trades some resource overhead for stronger isolation, and is best suited to a smaller number of larger tenants.
 - [**Tiered multitenancy**](#tiered-multitenancy) combines the two: small tenants share a single shard while large tenants get promoted to their own dedicated shard.
+
+To choose between these approaches and separate collections for your tenant sizes and isolation requirements, see [Choose a Multitenancy Design](/documentation/deploy-and-scale/multitenant-search/).
 
 ## Partition by Payload
 
@@ -74,6 +78,12 @@ To implement this approach:
 {{< code-snippet path="/documentation/headless/snippets/create-collection/with-disabled-global-hnsw/" >}}
 
 Setting `m` to 0 isn't the same as exact search. If the effective `payload_m` is positive, Qdrant still builds payload-aware links for indexed payload fields with HNSW enabled.
+
+### Enforce Tenant Filters {version="1.21.0"}
+
+To make sure that no read runs without a tenant filter, enable the `require_tenant_filter` [strict mode](/documentation/ops-configuration/administration/#require-a-tenant-filter) option on the collection. Qdrant then rejects filter-based reads that don't match on a tenant key.
+
+{{< code-snippet path="/documentation/headless/snippets/strict-mode/require-tenant-filter/" >}}
 
 ### Limitations
 
@@ -211,3 +221,4 @@ You can now [create replicas](/documentation/scaling/distributed_deployment/#cre
   This means all small tenants sharing the fallback shard must fit within the storage and write capacity of a single shard, and thus that of a single node. The same applies to dedicated tenant shards. We plan to remove this restriction in a future release.
 - Similar to collections, dedicated shards introduce some resource overhead. Don't create more than a thousand dedicated shards per cluster. The recommended threshold for promoting a tenant is the same as the indexing threshold for a single collection, which is approximately 20,000 points.
 
+**See also:** the [Multitenancy with Qdrant](/documentation/examples/multitenancy/) tutorial for a worked end-to-end example.

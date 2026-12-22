@@ -6,7 +6,6 @@ weight: 20
 social_preview_image: /documentation/examples/agentic-rag-camelai-discord/social-preview.png
 aliases:
   - /documentation/agentic-rag-camelai-discord/
-goal: RAG & Agents
 stack:
   - Python
   - Qdrant

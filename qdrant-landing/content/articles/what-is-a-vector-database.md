@@ -602,7 +602,7 @@ An embedding model creates the vectors. Your application can run the model befor
 
 As we've seen in this article, a vector database is definitely not **just** a database as we traditionally know it. It opens up a world of possibilities, from advanced similarity search to hybrid search that allows content retrieval with both context and precision.
 
-But there’s no better way to learn than by doing. Try building a [semantic search engine](https://qdrant.tech/documentation/tutorials/search-beginners/) or experiment deploying a [hybrid search service](https://qdrant.tech/documentation/tutorials/hybrid-search-fastembed/) from zero. You'll realize there are endless ways you can take advantage of vectors.
+But there’s no better way to learn than by doing. Try building a [semantic search engine](https://qdrant.tech/documentation/tutorials-basics/search-beginners/) or experiment deploying a [hybrid search service](https://qdrant.tech/documentation/tutorials-develop/hybrid-search-fastembed/) from zero. You'll realize there are endless ways you can take advantage of vectors.
 
 Phew! I hope you found some of the concepts here useful. If you have any questions feel free to send them in our [Discord Community](https://discord.com/invite/qdrant) where our team will be more than happy to help you out! 
 

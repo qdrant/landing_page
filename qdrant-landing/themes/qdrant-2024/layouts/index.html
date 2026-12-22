@@ -1,20 +1,9 @@
-{{ define "main" }}
-  {{ partial "marketing/site-header" . }}
-  {{ partial "marketing/home/hero" . }}
-  {{ partial "marketing/home/customers" . }}
+{{- /* The home page, on the marketing design: the page shell (partials/marketing/shell-start.html and
+       shell-end.html, as layouts/marketing/baseof.html) around the sections of content/_index.md.
 
-  {{ partial "marketing/home/why-qdrant" . }}
-  {{ partial "marketing/home/case-studies" . }}
-  {{ partial "marketing/home/enterprise-capabilities" . }}
-  {{ partial "marketing/home/enterprise-ready" . }}
-  {{ with (.Site.GetPage "/headless/main/canva") }}
-    {{ partial "marketing/testimonial-light" (dict "context" . "class" "customers-testimonial pb-5 pb-lg-7") }}
-  {{ end }}
-  {{ partial "marketing/home/performance-by-design" . }}
-  {{ partial "marketing/home/engineered-for-builders" . }}
-  {{ partial "marketing/home/integrations-logos" . }}
-  {{ partial "marketing/home/solutions" . }}
-  {{ with (.Site.GetPage "/headless/main/cta-banner") }}
-    {{ partial "marketing/cta-banner" . }}
-  {{ end }}
-{{ end }}
+       Not through `type: marketing/home`: a type on the home page moves the template lookup's root for every page
+       under it, so every page without a type of its own (the documentation) would take marketing's render hooks
+       and shortcodes. With no `define`, this template takes no baseof. */ -}}
+{{ partial "marketing/shell-start.html" . }}
+      {{ partial "marketing/sections.html" . }}
+{{ partial "marketing/shell-end.html" . -}}

@@ -9,5 +9,5 @@ learning_kind: reference
 build:
   publishResources: false
   render: never
-partition: develop
+partition: learn
 ---
