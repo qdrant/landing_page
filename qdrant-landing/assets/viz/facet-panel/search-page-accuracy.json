@@ -1,0 +1,30 @@
+{
+  "title": "How close each way is to the true counts",
+  "kind": "grouped-columns",
+  "group": "way",
+  "series": "statistic",
+  "colors": [
+    0,
+    1
+  ],
+  "width": 900,
+  "height": 480,
+  "textScale": 1.5,
+  "legendLayout": "auto",
+  "views": [
+    {
+      "label": "Share gap",
+      "subtitle": "percentage points away from the true shares, lower is better",
+      "y": "share gap",
+      "yLabel": "percentage points",
+      "yMax": 25
+    },
+    {
+      "label": "Top 3 match",
+      "subtitle": "percent of the true top 3 values that the way shows, higher is better",
+      "y": "top 3 match",
+      "yLabel": "percent",
+      "yMax": 100
+    }
+  ]
+}

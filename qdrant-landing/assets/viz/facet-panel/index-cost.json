@@ -1,0 +1,50 @@
+{
+  "title": "Cost of the indexes",
+  "kind": "lines-facet",
+  "facet": "metric",
+  "facetLabel": "{}",
+  "x": "indexes",
+  "xLabel": "indexes created",
+  "yLabel": "",
+  "yScale": "linear",
+  "yDomains": {
+    "Memory added (GB)": [
+      0,
+      26
+    ],
+    "Build time (minutes)": [
+      0,
+      90
+    ]
+  },
+  "yLabels": {
+    "Memory added (GB)": "memory added (GB)",
+    "Build time (minutes)": "minutes"
+  },
+  "yTicks": {
+    "Memory added (GB)": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "Build time (minutes)": [
+      0,
+      20,
+      40,
+      60,
+      80
+    ]
+  },
+  "series": [
+    "Tag list",
+    "Attribute fields",
+    "Shared fields"
+  ],
+  "unit": "",
+  "subtitle": "one index for the tag list, one for each attribute, one for each shared field",
+  "height": 380,
+  "width": 900
+}

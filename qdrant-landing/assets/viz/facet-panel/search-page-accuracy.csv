@@ -1,0 +1,11 @@
+way,statistic,share gap,top 3 match
+Count 100,Average,7.6,34
+Count 100,Worst 5% of queries,20.1,13
+Count 500,Average,5.0,51
+Count 500,Worst 5% of queries,14.9,30
+Count 1000,Average,4.0,59
+Count 1000,Worst 5% of queries,12.5,37
+Direct,Average,1.2,78
+Direct,Worst 5% of queries,2.8,59
+Two-step,Average,1.5,77
+Two-step,Worst 5% of queries,3.9,57
