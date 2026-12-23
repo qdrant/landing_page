@@ -65,11 +65,13 @@
       {{- end }}
       <div class="footer__compliance web-plate">
         <p class="footer__card-title">{{ $data.badgesTitle | default "Security and compliance" }}</p>
-        <ul class="footer__badges" aria-label="{{ $data.badgesLabel | default "Compliance" }}">
-          {{- range $data.badges }}
-          <li>{{ partial "marketing/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/badges/%s.svg" .file) "label" .name "width" "var(--footer-badge-size)" "height" "var(--footer-badge-size)") }}</li>
-          {{- end }}
-        </ul>
+        <a href="https://qdrant.to/trust-center" target="_blank">
+          <ul class="footer__badges" aria-label="{{ $data.badgesLabel | default "Compliance" }}">
+            {{- range $data.badges }}
+            <li>{{ partial "marketing/components/mono-image.html" (dict "src" (printf "brand-kit/web/assets/badges/%s.svg" .file) "label" .name "width" "var(--footer-badge-size)" "height" "var(--footer-badge-size)") }}</li>
+            {{- end }}
+          </ul>
+        </a>
       </div>
     </div>
     {{- end }}
