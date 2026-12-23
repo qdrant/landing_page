@@ -1,7 +1,4 @@
-{{- /*
-  The quote shortcode's HTML (shortcodes/quote.html), as a partial so the shortcode's Markdown variant
-  (layouts/shortcodes/quote.markdown.md) renders the same block. Params: the shortcode's context, passed as is.
-*/ -}}
+{{- /* HTML rendering for customer quotes. */ -}}
 {{- $page := .Page -}}
 {{- $text := .Get "text" | default "" -}}
 {{- $name := .Get "name" -}}
