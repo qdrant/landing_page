@@ -45,8 +45,25 @@ Steps
    ```
 5. Build what the project needs with the Qdrant client and Cloud Inference, following
    https://qdrant.tech/llms.txt. Don't change or delete collections you didn't create.
-6. Test it end to end, then tell me: "Qdrant is set up on <cluster>. Test: <query> → <top result>."
+6. Test it end to end with one real search, worded differently from the stored text. Pass means: the search
+   returns the matching item first, `.env` exists and is git-ignored, and no key appears in this chat or in
+   any file git tracks. If it fails, match the symptom under Troubleshooting, fix it, and test once more.
+7. Tell me in one short paragraph: "Qdrant is set up on <cluster>. Test: <query> → <top result>." Then offer
+   one next step that fits the project: hybrid search (keywords plus meaning), filtering by a field such as
+   category or date, or a paid cluster with backups and high availability when it goes to production.
 Local: follow https://qdrant.tech/llms.txt.
+
+Troubleshooting
+- `qcloud: command not found` right after the install: the installer puts it in `~/.local/bin`, which may not
+  be on PATH yet. Run it as `~/.local/bin/qcloud`.
+- `qcloud auth login` seems stuck: it is waiting for me to approve in the browser. Don't stop it; tell me the
+  code again.
+- Creating a free cluster fails: the account may already have its free cluster. Ask me which existing cluster to
+  use instead. Never create a paid cluster without asking.
+- A new key returns 401 or 403: keys can take a few seconds to work everywhere. Wait 5 seconds and try again,
+  up to 5 times, before creating another key.
+- A Cloud Inference model is rejected: free clusters offer a subset of the hosted models. Pick one from
+  https://qdrant.tech/llms.txt that the error or the docs list as available.
 
 Reading pages
 - Whenever you read a page in these instructions, read its full text, never a summary. Use a fetch tool that
