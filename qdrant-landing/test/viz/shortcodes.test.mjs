@@ -136,3 +136,28 @@ test('the view toggle is a drawing affordance, not data', () => {
   assert.match(md, /\| engine \| config \| recall_at_10 \| throughput_qps \|/,
     'Markdown must carry every view column');
 });
+
+test('shortcodes preserve content without HTML widgets or syntax highlighting in Markdown', () => {
+  const read = (path) => readFileSync(join(buildSite(), path), 'utf8');
+  const page = (path) => read(join(path, 'index.md'));
+
+  // Authored HTML and code examples are allowed. Check for generated markup only.
+  const leaks = everyBuiltMarkdownFile().filter((file) =>
+    /data-shortcode="|<pre [^>]*class="chroma"|<figure class="(?:snr|sef)-figure"/.test(readFileSync(file, 'utf8')));
+  assert.deepEqual(leaks, []);
+
+  const md = getFixtureMarkdown();
+  assert.ok(md.includes('### Example input\n\nKeep the comparison literal.\n\n```text\nx < y && y > z\n```'));
+  assert.ok(md.includes('### Next step\n\nSee [the guide](https://qdrant.tech/documentation/index.md).'));
+  assert.equal(read('blog/viz-fixtures.md'), md);
+  assert.match(getFixtureHtml(), /class="chroma"/);
+  assert.match(md, /^Day 7$/m);
+  assert.ok(md.includes('### Lesson\n\n- First topic\n\n[Get Started](https://qdrant.tech/course/index.md)'));
+  assert.ok(md.includes('![See the article.](/articles_data/minicoil/models_evolution.png)\n\nSee [the article](https://qdrant.tech/articles/minicoil/index.md).'));
+  assert.ok(md.includes('[Watch on YouTube](https://www.youtube.com/watch?v=lJ7mkvHETfg)'));
+  assert.ok(md.includes('> Line one.\n> Line two.\n>\n> [Author](https://example.com/), Engineer, Example'));
+
+  const diagrams = page('articles/modern-sparse-neural-retrieval');
+  assert.match(diagrams, /Qdrant → 2 42/);
+  assert.ok(diagrams.includes('tf(t, d)) / (k₁'));
+});

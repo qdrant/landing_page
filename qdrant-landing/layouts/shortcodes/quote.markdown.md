@@ -1,4 +1,5 @@
-{{- /* The quote shortcode in Markdown output: the same HTML block as the old design's (partials/common/quote.html), so a
-       page's index.md doesn't change with the page's design (marketing pages draw quotes with their own shortcode,
-       themes/qdrant-2024/layouts/marketing/_shortcodes/quote.html). */ -}}
-{{- partial "common/quote.html" . -}}
+> {{ replace (strings.TrimSpace (.Get "text")) "\n" "\n> " }}
+{{ with .Get "name" -}}
+>
+> {{ with $.Get "name_url" }}[{{ $.Get "name" }}]({{ . }}){{ else }}{{ . }}{{ end }}{{ with $.Get "role" }}, {{ . }}{{ end }}{{ with $.Get "company" }}, {{ . }}{{ end }}
+{{ end -}}
