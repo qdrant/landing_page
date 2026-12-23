@@ -1,0 +1,52 @@
+/* splade-pipeline island. Scoped under .ns; controls, frames and tokens come from the shared island styles. */
+.ns { display: block; --ns-bg: #ffffff; }
+html[data-theme='dark'] .ns { --ns-bg: #0b0f19; }
+@media (prefers-color-scheme: dark) { html:not([data-theme='light']) .ns { --ns-bg: #0b0f19; } }
+
+.ns__stage rect { fill: var(--ns-bg); stroke: var(--qi-border); stroke-width: 1.5; transition: fill 0.3s, stroke 0.3s; }
+.ns__stage text { fill: var(--qi-muted); font-family: var(--qi-mono); font-size: 13px; font-weight: 600; }
+.ns__stage.is-done rect { fill: var(--qi-surface); stroke: var(--qi-line); }
+.ns__stage.is-done text { fill: var(--qi-fg); }
+.ns__stage.is-active rect { fill: var(--qi-cat-1); fill-opacity: 0.16; stroke: var(--qi-cat-1); stroke-width: 2; }
+.ns__stage.is-active text { fill: var(--qi-fg); }
+
+.ns__cell { fill: var(--ns-bg); stroke: var(--qi-line); stroke-width: 1.5; }
+.ns__cell.is-pad { stroke-dasharray: 5 4; stroke: var(--qi-border); }
+.ns__cell.is-hot { stroke: var(--qi-accent); stroke-width: 2.5; }
+.ns__tok { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 15px; font-weight: 600; }
+.ns__tok.is-pad { fill: var(--qi-muted); font-weight: 400; }
+.ns__bar { fill: var(--qi-cat-1); fill-opacity: 0.75; }
+.ns__bar.is-pad { fill: var(--qi-line); fill-opacity: 0.6; }
+.ns__text { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 15px; }
+.ns__note { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 13px; }
+.ns__label { fill: var(--qi-muted); font-family: var(--qi-mono); font-size: 13px; }
+.ns__shape { fill: var(--qi-cat-1); font-family: var(--qi-mono); font-size: 13px; font-weight: 600; }
+.ns__arrow { fill: none; stroke: var(--qi-line); stroke-width: 1.5; marker-end: none; }
+.ns__link { fill: none; stroke: var(--qi-accent); stroke-width: 2; }
+.ns__dot { fill: var(--qi-accent); }
+.ns__mask { fill: var(--ns-bg); stroke: var(--qi-border); stroke-width: 1.5; }
+.ns__mask.is-pad { stroke-dasharray: 5 4; }
+.ns__masktext { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 13px; }
+.ns__word { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 15px; font-weight: 600; }
+.ns__word.is-zero { fill: var(--qi-muted); font-weight: 400; }
+.ns__axis { stroke: var(--qi-line); stroke-width: 1.5; }
+.ns__score { fill: var(--qi-cat-3); fill-opacity: 0.8; }
+.ns__score.is-neg { fill: var(--qi-line); }
+.ns__value { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 13px; }
+.ns__head { fill: var(--qi-muted); font-family: var(--qi-mono); font-size: 13px; font-weight: 600; }
+.ns__val { fill: var(--ns-bg); stroke: var(--qi-border); stroke-width: 1.5; }
+.ns__val.is-max { stroke: var(--qi-accent); stroke-width: 2.5; }
+.ns__valtext { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 14px; }
+.ns__valtext.is-zero { fill: var(--qi-muted); }
+.ns__valtext.is-strong { font-weight: 600; }
+.ns__chip { fill: var(--qi-cat-3); fill-opacity: 0.18; stroke: var(--qi-cat-3); stroke-width: 1.5; }
+.ns__chiptext { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 14px; font-weight: 600; }
+
+/* Controls: solid buttons, with Step as the primary one. */
+.ns .qi-group .qi-chip { padding: 8px 18px; border: 1.5px solid var(--qi-fg); border-radius: var(--qi-radius); background: var(--qi-surface); color: var(--qi-fg); font-size: 14px; font-weight: 600; line-height: 20px; }
+.ns .qi-group .qi-chip:hover:not(:disabled) { background: var(--qi-border); color: var(--qi-fg); border-color: var(--qi-fg); }
+.ns .qi-group .qi-chip--primary { background: var(--qi-fg); color: var(--qi-surface); }
+.ns .qi-group .qi-chip--primary:hover:not(:disabled) { background: var(--qi-fg); color: var(--qi-surface); opacity: 0.88; }
+.ns .qi-group .qi-chip:disabled { opacity: 0.4; cursor: default; }
+.ns .qi-status { min-height: calc(3 * 1.45em); }
+@media (prefers-reduced-motion: reduce) { .ns * { transition: none !important; } }
