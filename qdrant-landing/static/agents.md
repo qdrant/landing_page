@@ -1,4 +1,7 @@
-Set up Qdrant (vector search) for this project.
+# Set up Qdrant
+
+Qdrant is a vector search engine. The user sent you here to set up Qdrant for their project. Follow these
+instructions. "I" and "me" mean the user.
 
 About Qdrant
 - Qdrant Cloud has free clusters. They need no Docker, no server and no embedding model on this machine:
@@ -44,3 +47,9 @@ Steps
    https://qdrant.tech/llms.txt. Don't change or delete collections you didn't create.
 6. Test it end to end, then tell me: "Qdrant is set up on <cluster>. Test: <query> → <top result>."
 Local: follow https://qdrant.tech/llms.txt.
+
+Reading pages
+- Whenever you read a page in these instructions, read its full text, never a summary. Use a fetch tool that
+  returns the whole page, or `curl -fsSL <URL>` if you can run commands. If one method fails, try the other.
+- If both fail, tell me: "I can't reach qdrant.tech from here. Allow `qdrant.tech` in this environment's network
+  settings, or open <URL> in your browser and paste the page's text here." Then wait for my reply.
