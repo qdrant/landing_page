@@ -13,16 +13,17 @@ Qdrant is available as a vector store in Mastra node to augment application with
 ## Setup
 
 ```bash
-npm install @mastra/core
+npm install @mastra/core @mastra/qdrant
 ```
 
 ## Usage
 
 ```typescript
-import { QdrantVector } from "@mastra/rag";
+import { QdrantVector } from "@mastra/qdrant";
 
 const qdrant = new QdrantVector({
-  url: "https://xyz-example.eu-central.aws.cloud.qdrant.io:6333"
+  id: "qdrant",
+  url: "https://xyz-example.eu-central.aws.cloud.qdrant.io:6333",
   apiKey: "<YOUR_API_KEY>",
   https: true
 });
@@ -32,6 +33,7 @@ const qdrant = new QdrantVector({
 
 | Name   | Type      | Description                                                                                           |
 |--------|-----------|-------------------------------------------------------------------------------------------------------|
+| `id`   | `string`  | Unique identifier for this vector store instance                                                      |
 | `url`  | `string`  | REST URL of the Qdrant instance. Eg. <https://xyz-example.eu-central.aws.cloud.qdrant.io:6333>         |
 | `apiKey` | `string` | Optional Qdrant API key                                                                              |
 | `https` | `boolean` | Whether to use TLS when setting up the connection. Recommended.                                     |
