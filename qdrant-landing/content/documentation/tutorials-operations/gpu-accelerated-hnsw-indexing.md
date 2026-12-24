@@ -38,18 +38,7 @@ You can set up a GPU-powered cluster on Qdrant Cloud either through the [dedicat
 
 ### Install the CLI
 
-Install `qcloud` from [GitHub Releases](https://github.com/qdrant/qcloud-cli/releases), or using `go`:
-
-```bash
-go install github.com/qdrant/qcloud-cli/cmd/qcloud@latest
-```
-
-To install from GitHub Releases instead:
-
-```bash
-curl -L https://github.com/qdrant/qcloud-cli/releases/download/v0.25.0/qcloud-linux-amd64.tar.gz | tar -xz
-sudo mv qcloud /usr/local/bin/qcloud
-```
+Install `qcloud` with Homebrew or the install script. Refer to [Installation](/documentation/cloud-automation/cloud-cli/#installation) for the options.
 
 Check the installation:
 
