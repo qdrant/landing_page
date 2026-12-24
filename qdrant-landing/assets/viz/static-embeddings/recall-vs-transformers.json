@@ -11,5 +11,6 @@
   "height": 420,
   "stacked": true,
   "textScale": 1.3,
-  "legendLayout": "auto"
+  "legendLayout": "auto",
+  "mobile": "scroll"
 }

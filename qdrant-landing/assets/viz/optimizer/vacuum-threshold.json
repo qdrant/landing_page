@@ -22,5 +22,6 @@
   ],
   "tooltip": {
     "p95_ms": "p95"
-  }
+  },
+  "mobile": "scroll"
 }

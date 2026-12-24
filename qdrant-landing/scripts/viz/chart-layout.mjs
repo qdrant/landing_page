@@ -47,7 +47,7 @@ export function chartLayout(spec, series, type, groups = []) {
       throw new Error(`${spec.id}: y-axis label does not fit; shorten the label or increase height`);
     }
   }
-  const groupWidth = (width - left - 36) / groups.length;
+  const groupWidth = groups.length ? (width - left - 36) / groups.length : Infinity;
   if (groups.some(group => advance(String(group), type.axis) > groupWidth - 8)) {
     throw new Error(`${spec.id}: group labels do not fit; shorten the labels or increase width`);
   }

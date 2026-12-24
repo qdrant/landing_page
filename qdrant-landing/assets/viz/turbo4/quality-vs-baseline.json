@@ -12,5 +12,6 @@
     1,
     2
   ],
-  "height": 400
+  "height": 400,
+  "mobile": "scroll"
 }

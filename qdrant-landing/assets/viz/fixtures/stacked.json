@@ -11,5 +11,6 @@
   "height": 400,
   "stacked": true,
   "stackTotals": true,
-  "totalUnit": " u"
+  "totalUnit": " u",
+  "mobile": "scroll"
 }

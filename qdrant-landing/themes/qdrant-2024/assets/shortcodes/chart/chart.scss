@@ -71,6 +71,10 @@ html .viz-tip[data-viz-theme='light'] {
   overflow: visible;
 }
 
+.viz-figure__svg--mobile {
+  display: none;
+}
+
 // Scoped under .viz-figure to outrank `.qdrant-post__content figcaption`, which
 // is (0,1,1) and would otherwise win.
 .viz-figure .viz-figure__caption {
@@ -188,6 +192,16 @@ html .viz-tip[data-viz-theme='light'] {
   .viz-figure--mobile-fit .viz-figure__svg {
     width: 100%;
     max-width: 100%;
+  }
+
+  .viz-figure--responsive {
+    .viz-figure__scroll { overflow-x: hidden; }
+    .viz-figure__svg--desktop { display: none; }
+    .viz-figure__svg--mobile {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
   }
 
   .viz-figure .viz-figure__caption {

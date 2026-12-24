@@ -11,9 +11,11 @@
   the numbers are the artifact, the claim about them is not.
 
   Params:
-    svg      inner SVG markup, WITHOUT the outer <svg> tag
-    viewBox  viewBox value for the outer <svg>, e.g. "0 0 800 320"
-    caption  required, non-empty
+    svg           desktop inner SVG markup, WITHOUT the outer <svg> tag
+    viewBox       desktop viewBox value, e.g. "0 0 800 320"
+    mobileSvg     optional mobile inner SVG markup
+    mobileViewBox optional mobile viewBox value
+    caption       required, non-empty
     id       page-unique slug used to build the title element id
     class    optional extra class on the <figure>
     views    optional slice of view labels; renders the toggle above the chart
@@ -43,11 +45,18 @@
   </div>
   {{- end }}
   <div class="viz-figure__scroll">
-    <svg class="viz-figure__svg" viewBox="{{ .viewBox }}" role="img"
+    <svg class="viz-figure__svg viz-figure__svg--desktop" viewBox="{{ .viewBox }}" role="img"
          aria-labelledby="viz-cap-{{ $id }}" xmlns="http://www.w3.org/2000/svg"
          preserveAspectRatio="xMidYMid meet">
       {{ .svg | safeHTML }}
     </svg>
+    {{- with .mobileSvg }}
+    <svg class="viz-figure__svg viz-figure__svg--mobile" viewBox="{{ $.mobileViewBox }}" role="img"
+         aria-labelledby="viz-cap-{{ $id }}" xmlns="http://www.w3.org/2000/svg"
+         preserveAspectRatio="xMidYMid meet">
+      {{ . | safeHTML }}
+    </svg>
+    {{- end }}
   </div>
   <figcaption class="viz-figure__caption" id="viz-cap-{{ $id }}"
     {{- with .captions }} data-viz-captions="{{ (jsonify .) }}"{{ end }}>{{ $caption }}</figcaption>

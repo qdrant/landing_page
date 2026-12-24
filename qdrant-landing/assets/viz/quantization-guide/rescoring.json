@@ -40,5 +40,6 @@
       "yLabel": "recall@10 vs exact float32",
       "yMax": 1.0
     }
-  ]
+  ],
+  "mobile": "scroll"
 }

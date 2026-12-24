@@ -39,9 +39,18 @@ test('Hugo uses generated height and retains view captions and agent-readable da
   const root = buildSite();
   const html = readFileSync(`${root}/blog/viz-typography-fixture/index.html`, 'utf8');
   const doc = new JSDOM(html).window.document;
-  const svg = doc.querySelector('[aria-labelledby="viz-cap-fixtures-flexible"]');
+  const figure = doc.querySelector('.viz-figure--responsive');
+  const svg = figure.querySelector('.viz-figure__svg--desktop');
+  const mobile = figure.querySelector('.viz-figure__svg--mobile');
   const height = svg.querySelector('[data-viz-height]').getAttribute('data-viz-height');
+  const mobileHeight = mobile.querySelector('[data-viz-height]').getAttribute('data-viz-height');
   assert.equal(svg.getAttribute('viewBox'), `0 0 800 ${height}`);
+  assert.equal(mobile.getAttribute('viewBox'), `0 0 480 ${mobileHeight}`);
+  assert.equal(mobile.querySelectorAll('[data-viz-view]').length, svg.querySelectorAll('[data-viz-view]').length);
+  assert.deepEqual(
+    [...mobile.querySelectorAll('[data-viz-rows]')].map(zone => zone.getAttribute('data-viz-rows')),
+    [...svg.querySelectorAll('[data-viz-rows]')].map(zone => zone.getAttribute('data-viz-rows')),
+  );
   for (const view of svg.querySelectorAll('[data-viz-view]')) {
     const positions = [...view.querySelectorAll('[data-viz-legend]')].map(g => g.getAttribute('transform').split(',')[1]);
     assert.equal(positions.length, 3);
@@ -68,6 +77,18 @@ test('mobile-fit charts keep every category in the phone column and can show exa
   assert.match(charts[1].textContent, /cohere \.99/);
   const markdown = readFileSync(`${buildSite()}/blog/pipnn-faster-index-builds/index.md`, 'utf8');
   assert.match(markdown, /cohere @ 0\.99/);
+});
+
+test('a mobile line chart moves its own crosshair, not the hidden desktop one', () => {
+  const zone = '<rect data-viz-zone data-viz-key="a" data-viz-title="Example" data-viz-rows="[]" data-viz-x="42" data-viz-panel="0" tabindex="0" />';
+  const line = '<line data-viz-crosshair="0" opacity="0" />';
+  const dom = new JSDOM(`<figure data-viz><svg class="desktop">${line}${zone}</svg><svg class="mobile">${line}${zone}</svg></figure>`, { runScripts: 'outside-only' });
+  dom.window.eval(readFileSync('themes/qdrant-2024/assets/shortcodes/chart/chart.js', 'utf8'));
+  const mobileZone = dom.window.document.querySelector('.mobile [data-viz-zone]');
+  mobileZone.dispatchEvent(new dom.window.MouseEvent('pointerenter', { clientX: 10, clientY: 10 }));
+  assert.equal(dom.window.document.querySelector('.desktop [data-viz-crosshair]').getAttribute('opacity'), '0');
+  assert.equal(dom.window.document.querySelector('.mobile [data-viz-crosshair]').getAttribute('opacity'), '1');
+  dom.window.close();
 });
 
 test('tooltip inherits a light blog host and clears that override on theme-aware pages', () => {
