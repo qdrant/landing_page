@@ -464,19 +464,17 @@ You can disable the creation of extra edges for an indexed payload field by sett
 Rebuilding the HNSW index is resource-intensive and can take a long time. Avoid it when possible.
 </aside>
 
-There may be cases when you need to rebuild the HNSW index, for example, when you create a new payload index and want to take advantage of filter-aware edges in the HNSW graph. To rebuild an HNSW index, make a small change to its HNSW configuration, for example by bumping `ef_construct` by `1`. This forces the [optimizer](/documentation/ops-optimization/optimizer/#config-mismatch-optimizer) to re-index all segments.
+If you create a payload index after the HNSW graph is built, the graph has no filter-aware edges for that field. To add them, make a small change to the HNSW configuration: increase `full_scan_threshold` by `1`. This makes the [optimizer](/documentation/ops-optimization/optimizer/#config-mismatch-optimizer) rebuild every segment, which builds the filter-aware edges for all payload indexes. Qdrant usually keeps the existing main graph and only builds the new edges, so this does less work than changing `m` or `ef_construct`, which makes Qdrant build the main graph from scratch. A change of 1 KB barely affects when Qdrant searches with a full scan instead of the HNSW index.
 
-First, retrieve the current value of `ef_construct`. As of 1.21.0, `ef_construct` is unset by default, and Qdrant derives it from [`indexing_effort`](#indexing-effort): 64 for `low`, 100 for `medium` (the default), 200 for `high`, and 400 for `xhigh`. If `ef_construct` is unset, use the derived value. Setting `ef_construct` to the value it already resolves to doesn't trigger a rebuild:
+First, retrieve the current value of `full_scan_threshold`:
 
-{{< code-snippet path="/documentation/headless/snippets/update-collection/increment-ef-construct/" block="get-current-value" >}}
+{{< code-snippet path="/documentation/headless/snippets/update-collection/increment-full-scan-threshold/" block="get-current-value" >}}
 
-Next, update the collection with the value of `ef_construct` incremented by `1`:
+Next, update the collection with the value of `full_scan_threshold` incremented by `1`:
 
-{{< code-snippet path="/documentation/headless/snippets/update-collection/increment-ef-construct/" block="update-collection" >}}
+{{< code-snippet path="/documentation/headless/snippets/update-collection/increment-full-scan-threshold/" block="update-collection" >}}
 
-Don’t immediately revert the value of `ef_construct` to its original value. Keep it set to the new value.
-
-As of 1.21.0, Qdrant builds large segments with [PiPNN](#indexing-algorithm-and-pipnn) by default, which ignores `ef_construct`, so a changed `ef_construct` no longer changes the rebuilt graph of a large segment. The change still triggers the rebuild.
+Don't immediately revert `full_scan_threshold` to its original value, because that triggers another rebuild. Keep it set to the new value.
 
 ## Sparse Vector Index {version="1.7.0"}
 

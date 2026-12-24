@@ -1,0 +1,1 @@
+This code snippet retrieves the current `full_scan_threshold` of a collection and increases it by 1. The changed HNSW configuration makes Qdrant rebuild the HNSW index of every segment, which adds filter-aware edges for payload indexes created after the graph was built.
