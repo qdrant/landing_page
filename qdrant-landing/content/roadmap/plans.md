@@ -21,7 +21,7 @@ stages:
   - product: qdrant
     area: Performance
     title: Faster Index Builds
-    description: New ways to construct the vector index, including PiPNN and building the graph from half-precision vectors, cut index build time without lowering search quality.
+    description: Build the vector index from half-precision vectors to cut build time further, while search still uses the full-precision vectors.
   - product: qdrant
     area: Search
     title: Regex Filters
@@ -39,14 +39,6 @@ stages:
     area: Storage
     title: Universal IO
     description: One I/O layer for every storage component, which lays the groundwork for reading vectors, payloads, and indexes from different storage backends.
-  - product: qdrant
-    area: Scalability
-    title: Faster Resharding
-    description: Change the number of shards in a running collection in less time.
-  - product: qdrant
-    area: Multitenancy
-    title: Enforced Tenant Filters
-    description: A strict mode option that rejects searches without a tenant filter in multitenant collections, so no request can accidentally read across tenants.
   - product: cloud
     area: Deployment
     title: Qdrant Serverless
@@ -68,10 +60,6 @@ stages:
   title: Planned
   description: Next on our list for the near future. Scope and order may still change.
   items:
-  - product: qdrant
-    area: Search
-    title: Prefetch Scores in Query Results
-    description: Return the score from each prefetch stage alongside the final score, so you can feed dense, sparse, and fused scores into your own reranking.
   - product: qdrant
     area: Search
     title: Default Inference Settings per Collection
