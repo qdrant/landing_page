@@ -121,6 +121,8 @@ The distance function for sparse vectors is always `Dot` and does not need to be
 
 However, there are optional parameters to tune the underlying [sparse vector index](/documentation/manage-data/indexing/#sparse-vector-index).
 
+As of v1.21, points that score exactly 0 against the query, including points that share no indices with it, are not returned, so a search can return fewer than `limit` points (see [qdrant/qdrant#12263](https://github.com/qdrant/qdrant/issues/12263)). Negative scores are returned.
+
 ### Create Collection from Another Collection
 
 To create a collection from another collection, use the [Migration Tool](https://github.com/qdrant/migration/). You can use it to either copy a collection within the same Qdrant instance or to copy a collection to another instance.
