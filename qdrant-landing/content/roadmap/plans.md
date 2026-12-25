@@ -39,10 +39,6 @@ stages:
     area: Storage
     title: Universal IO
     description: One I/O layer for every storage component, which lays the groundwork for reading vectors, payloads, and indexes from different storage backends.
-  - product: qdrant
-    area: Scalability
-    title: Faster Resharding
-    description: Change the number of shards in a running collection in less time.
   - product: cloud
     area: Deployment
     title: Qdrant Serverless
