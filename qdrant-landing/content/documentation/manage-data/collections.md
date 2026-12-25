@@ -116,9 +116,9 @@ Outside of a unique name, there are no required configuration parameters for spa
 
 The distance function for sparse vectors is always `Dot` and does not need to be specified.
 
-Due to the fact that a dot product of zero will always be dropped in order to maintain high performance, even if the `limit` is not completely filled with non-zero points, the zeros will still be dropped.
-
 However, there are optional parameters to tune the underlying [sparse vector index](/documentation/manage-data/indexing/#sparse-vector-index).
+
+As of v1.21, points that score exactly 0 against the query, including points that share no indices with it, are not returned, so a search can return fewer than `limit` points (see [qdrant/qdrant#12263](https://github.com/qdrant/qdrant/issues/12263)). Negative scores are returned.
 
 ### Create Collection from Another Collection
 
