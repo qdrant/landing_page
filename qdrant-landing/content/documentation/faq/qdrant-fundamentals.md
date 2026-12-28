@@ -312,7 +312,7 @@ You should always index first if you know your filters upfront. If you need to i
 
 ### If I need to add a payload index after the HNSW index has already been built, how do I trigger a full reindex?
 
-Changing `m` or `ef_construct` automatically triggers a full background HNSW rebuild. For cases where only a payload index is being added, make a minimal change to `ef_construct` (for example, from 100 to 101). Queries continue to be served by the old index until the new index is complete, so there is no downtime. Don't immediately change the value of `ef_construct` back to its original value, but keep it set to the new value.
+Make a minimal change to the HNSW configuration: [increase `full_scan_threshold` by 1](/documentation/manage-data/indexing/#rebuild-the-hnsw-index). This triggers a background rebuild that adds the filter-aware edges. Queries continue to be served by the old index until the new index is complete, so there is no downtime. Don't immediately change `full_scan_threshold` back to its original value, but keep it set to the new value.
 
 ### Should I create one Qdrant collection per user? 
 No. Creating one collection per user is more resource intensive. 
