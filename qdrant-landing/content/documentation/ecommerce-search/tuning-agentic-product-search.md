@@ -265,6 +265,16 @@ These are offline search-focused metrics, so they do not tell you about purchase
 
 **Log, log, log...!** Set up logging and tracing from the very beginning. A/B testing wasn't trivial before, and now with agentic tool calling, it gets even less trivial, so you need some logged patterns to make business decisions on.
 
+**What it looks like in practice.** To make the numbers concrete, we connected the baseline and the tuned pipeline to Muse, a shopping agent, and gave it the same request both times: "I need a kid's pajama for my child that has dinosaurs on it. Best if it has a triceratops or a t-rex, they are my child's favorites."
+
+With the baseline pipeline, the agent showed four products, but the first one is a space shuttle and planets set that only carries "T-Rex" in its title, so the photo does not match the text, and the products with a triceratops are nowhere to be found.
+
+![Muse shows four pajama sets for the dinosaur request with the baseline pipeline. The first is a space shuttle set with T-Rex in its title, the others have dinosaur prints, and none shows a triceratops.](/docs/ecommerce-search/muse-before.png)
+
+With the tuned pipeline, all four products have dinosaurs in the photo, and they include a T-Rex set and a triceratops set, which are exactly the two dinosaurs the request names.
+
+![Muse shows four pajama sets for the dinosaur request with the tuned pipeline. All four have dinosaur prints, one with a T-Rex and one with a triceratops.](/docs/ecommerce-search/muse-after.png)
+
 In any case:
 
 - Run every step on the fashion catalog with the [UCP demo](https://github.com/qdrant-labs/ucp-qdrant-demo), then on your own data.
