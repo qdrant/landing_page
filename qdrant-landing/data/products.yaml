@@ -10,6 +10,8 @@
   label: Serverless
 - key: cloud
   label: Qdrant Cloud
+- key: managed-cloud
+  label: Managed Cloud
 - key: hybrid-cloud
   label: Hybrid Cloud
 - key: private-cloud

@@ -42,9 +42,11 @@ To properly secure your own instance, we strongly recommend taking the following
 
 ## Authentication
 
-By default, an open source Qdrant deployment accepts requests from anyone who can reach it. To secure your instance, enable API key authentication. On Qdrant Cloud, API key authentication is enabled by default.
+By default, an open source Qdrant deployment accepts requests from anyone who can reach it. To secure your instance, enable API key authentication.
 
-Qdrant supports three types of API key:
+<aside role="status"><strong>Using Qdrant Managed Cloud?</strong> Authentication is always enabled. You create and revoke Database API keys in the Cloud Console, with the <code>qcloud</code> CLI, or through the Cloud API. See <a href="/documentation/cloud/authentication/">Database Authentication in Qdrant Managed Cloud</a>. Sections on this page that don't apply to Managed Cloud are marked.</aside>
+
+On deployments that you manage yourself, Qdrant supports three types of API key:
 
 - **[Admin API Key](#admin-api-key)**: Grants full access to all operations and collections.
 - **[Read-Only API Key](#read-only-api-key)**: Grants read-only access to all operations and collections. This key can be used for services or users that only need to query data.
@@ -52,7 +54,7 @@ Qdrant supports three types of API key:
 
 ### Authenticate with an API Key
 
-To authenticate with an API key, whether it's an admin key, read-only key, or granular access token, provide it in the `api-key` request header:
+You authenticate the same way on every deployment type. To authenticate with an API key, whether it's an admin key, read-only key, granular access token, or Managed Cloud Database API key, provide it in the `api-key` request header:
 
 {{< code-snippet path="/documentation/headless/snippets/authentication/api-key/" >}}
 
@@ -60,7 +62,9 @@ Alternatively, use the `Authorization: Bearer` header:
 
 {{< code-snippet path="/documentation/headless/snippets/authentication/bearer/" >}}
 
-### Admin API Key {version="1.2.0"}
+### Admin API Key {products="!managed-cloud" version="1.2.0"}
+
+On Managed Cloud, create a [Database API key](/documentation/cloud/authentication/#create-database-api-keys) with cluster-wide manage permissions instead.
 
 The admin API key is the primary key that grants full access to all operations and collections. It is configured with the `api_key` setting in the configuration file.
 
@@ -86,14 +90,11 @@ docker run -p 6333:6333 \
 
 <aside role="alert"><a href="#tls">TLS</a> must be used to prevent leaking the API key over an unencrypted connection.</aside>
 
-For using API key based authentication on Qdrant Cloud, see the Cloud
-[Authentication](/documentation/cloud/authentication/)
-section.
-
-
 <aside role="alert">Internal gRPC uses port 6335 by default if running in distributed mode. As of v1.20.0, the internal API requires an API key by default, but only when you configure an API key. Without an API key, internal communication channels are <strong>not</strong> protected. In versions before v1.20.0, they are not protected by an API key nor bearer tokens by default. You must ensure that this port is not publicly reachable and can only be used for node communication. For details, see <a href="#enforce-authentication-on-internal-communication">Enforce Authentication on Internal Communication</a>.</aside>
 
-#### Rotate an Admin API Key {version="1.17.0"}
+#### Rotate an Admin API Key {products="!managed-cloud" version="1.17.0"}
+
+On Managed Cloud, see [Rotate and Revoke Keys](/documentation/cloud/authentication/#rotate-and-revoke-keys).
 
 In a distributed deployment, you can rotate an admin API key without downtime. Use the `alt_api_key` setting to temporarily configure a second API key that acts identically to the primary `api_key`, allowing both the old and new API keys to be active at the same time.
 
@@ -113,7 +114,9 @@ To rotate an API key without downtime:
 
 <aside role="alert">When <a href="#enforce-authentication-on-internal-communication">internal authentication</a> is enforced, which is the default as of v1.20.0, every peer must accept the key its peers send. Configure both keys on every peer before you promote the new key. Keep the old key as <code>alt_api_key</code> until every peer uses the new key. Otherwise, peers can't reach each other during the rotation.</aside>
 
-#### Enforce Authentication on Internal Communication {version="1.18.0"}
+#### Enforce Authentication on Internal Communication {products="!managed-cloud" version="1.18.0"}
+
+On Managed Cloud, Qdrant manages the communication between nodes for you.
 
 *Enabled by default as of v1.20.0.*
 
@@ -151,7 +154,9 @@ Every peer must accept the key its peers send. Set the same `api_key` on every p
 
 <aside role="alert">Enforcing authentication does not replace network isolation for the internal port. Keep port 6335 unreachable from outside the cluster, and enable <a href="#tls">TLS for internal communication</a> so the API key is not sent in plain text between peers.</aside>
 
-### Read-Only API Key {version="1.7.0"}
+### Read-Only API Key {products="!managed-cloud" version="1.7.0"}
+
+On Managed Cloud, create a [Database API key](/documentation/cloud/authentication/#create-database-api-keys) with cluster-wide read-only permissions instead.
 
 Qdrant also supports a read-only API key.
 This key can be used to access read-only operations on the instance.
@@ -173,7 +178,9 @@ Admin and read-only API keys can be used simultaneously.
 
 Granular access API keys let you assign read or write permissions on individual collections, enabling [Role-based access control (RBAC)](https://en.wikipedia.org/wiki/Role-based_access_control). They're built on the [JSON Web Tokens (JWT)](https://jwt.io/) standard.
 
-On Qdrant Cloud, granular access API key authentication is enabled by default. To enable granular access API key authentication on open source Qdrant instances, specify an `api-key` and enable the `jwt_rbac` feature in the configuration:
+On Managed Cloud, Qdrant Cloud creates and signs these keys for you. You can't sign your own JWTs or use the `value_exists` claim. To create a key, see [Create Database API Keys](/documentation/cloud/authentication/#create-database-api-keys). To revoke access, [delete the key](/documentation/cloud/authentication/#rotate-and-revoke-keys).
+
+On deployments that you manage yourself, granular access API keys are JWTs that you sign. To enable them, specify an `api_key` and enable the `jwt_rbac` feature in the configuration:
 
 ```yaml
 service:
@@ -192,7 +199,9 @@ The `api_key` you set in the configuration will be used to encode and decode the
 
 As of 1.21.0, two options harden JWT authentication: `jwt_require_access_claim` rejects tokens without an `access` claim, and `jwt_secret` signs tokens with a secret that is separate from the API key. Refer to [JWT Configuration](#jwt-configuration) and [Sign JWTs with a Separate Secret](#sign-jwts-with-a-separate-secret).
 
-#### Generating JSON Web Tokens
+#### Generating JSON Web Tokens {products="!managed-cloud"}
+
+Managed Cloud rejects JWTs that you sign yourself. [Create a Database API key](/documentation/cloud/authentication/#create-database-api-keys) instead.
 
 JWTs can be generated with the admin API key, or with the [`jwt_secret`](#sign-jwts-with-a-separate-secret) if you set one. You can use any of the existing libraries and tools to generate tokens. You can also use the Qdrant Web UI to generate JWTs by selecting **Access Tokens**, unless you set `jwt_secret`.
 
@@ -239,7 +248,9 @@ jwt encode --payload '{
 
 If you set a `jwt_secret`, use it as the `--secret`.
 
-#### Sign JWTs with a Separate Secret {version="1.21.0"}
+#### Sign JWTs with a Separate Secret {products="!managed-cloud" version="1.21.0"}
+
+On Managed Cloud, Qdrant Cloud manages the signing secret for you.
 
 By default, Qdrant signs and verifies JWTs with the `api_key`. Anyone who holds a token can try to guess that key offline, the key also gives access to the internal (peer-to-peer) API, and rotating it invalidates every JWT.
 
@@ -273,7 +284,9 @@ To rotate the secret without downtime, use the `alt_jwt_secret` setting, or the 
 
 To migrate from tokens signed with the API key, set the new secret as `jwt_secret`, and set the API key that signed the existing tokens as `alt_jwt_secret`. The existing tokens stay valid until you remove `alt_jwt_secret`.
 
-#### JWT Configuration
+#### JWT Configuration {products="!managed-cloud"}
+
+On Managed Cloud, you choose the expiration and access level when you [create a Database API key](/documentation/cloud/authentication/#create-database-api-keys). The `value_exists` claim is not available. To revoke access, [delete the key](/documentation/cloud/authentication/#rotate-and-revoke-keys).
 
 These are the available options, or **claims** in the JWT lingo. You can use them in the JWT payload to define its functionality.
 
@@ -354,6 +367,8 @@ These are the available options, or **claims** in the JWT lingo. You can use the
 Check out this table to see which actions are allowed or denied based on the access level.
 
 This is also applicable to using api keys instead of tokens. In that case, `api_key` maps to **manage**, while `read_only_api_key` maps to **read-only**.
+
+On Managed Cloud, the table applies to [Database API keys](/documentation/cloud/authentication/). Keys with cluster-wide permissions map to **manage** or **read-only**, and keys restricted to specific collections map to **collection read-write** or **collection read-only**.
 
 <div style="text-align: right"> <strong>Symbols:</strong> ✅ Allowed | ❌ Denied | 🟡 Allowed, but filtered </div>
 
