@@ -19,13 +19,13 @@ The Zespan SDK patches the Qdrant client, so the retrieval step of a run is in t
 pip install zespan qdrant-client
 ```
 
-1. Create a project at [app.zespan.com](https://app.zespan.com) and export its API key:
+2. Create a project at [app.zespan.com](https://app.zespan.com) and export its API key:
 
 ```console
 export ZESPAN_API_KEY="zsp_..."
 ```
 
-1. Initialize Zespan and use Qdrant as usual. This example runs Qdrant in memory:
+3. Initialize Zespan and use Qdrant as usual. This example runs Qdrant in memory:
 
 ```python
 import os
