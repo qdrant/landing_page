@@ -20,6 +20,29 @@ products:
   tone: purple
 emptyText: No releases for this product in this year.
 entries:
+- id: qdrant-v1.21.0
+  product: qdrant
+  date: "2026-12-21"
+  title: v1.21.0
+  kind: Release
+  highlights:
+  - Index builds 5 to 8 times faster with [PiPNN](/documentation/manage-data/indexing/#indexing-algorithm-and-pipnn), the new default indexing algorithm, and a configurable [indexing effort](/documentation/manage-data/indexing/#indexing-effort)
+  - Faster indexing of full-text and multi-valued payload fields, and fewer segment rewrites by the [merge optimizer](/documentation/ops-optimization/optimizer/#merge-optimizer)
+  - "[Approximate sparse search](/documentation/search/text-search/sparse-vector-search/#approximate-sparse-search) for faster long sparse queries"
+  - Faster [rescoring](/documentation/manage-data/quantization/#rescoring-strategy) with quantization, done per shard instead of per segment
+  - "[Per-prefetch scores](/documentation/search/hybrid-queries/#return-prefetch-scores), [weighted DBSF fusion](/documentation/search/hybrid-queries/#weighted-dbsf), and [partial results in batch queries](/documentation/search/search/#handle-errors-per-query)"
+  links:
+  - { label: Read the release post, href: /blog/qdrant-1.21.x/ }
+  - { label: Full release notes, href: https://github.com/qdrant/qdrant/releases/tag/v1.21.0 }
+- id: qdrant-v1.20.4
+  product: qdrant
+  date: "2026-12-15"
+  title: v1.20.4
+  kind: Patch
+  highlights:
+  - Fix consensus getting stuck when deleting a named vector from a collection with deferred points
+  links:
+  - { label: Full release notes, href: https://github.com/qdrant/qdrant/releases/tag/v1.20.4 }
 - id: cloud-free-usage-of-cloud-inference-embedding-models
   product: cloud
   date: "2026-12-02"
