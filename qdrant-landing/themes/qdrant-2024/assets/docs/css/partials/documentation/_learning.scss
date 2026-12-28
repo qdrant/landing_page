@@ -196,10 +196,29 @@
 }
 
 .docs-menu__guide-heading {
-  margin: $spacer * 0.75 0 0;
+  display: flex;
+  align-items: center;
+  gap: $spacer * 0.75;
+  margin: $spacer 0 0;
   padding: 0 $spacer * 0.5;
-  font-size: pxToRem(13);
+  color: $neutral-70;
+  font-size: pxToRem(12);
   font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.3;
+  }
+
+  [data-theme='light'] & {
+    color: $neutral-50;
+  }
 }
 
 // Leave room for the disclosure arrow when a guide topic wraps.
