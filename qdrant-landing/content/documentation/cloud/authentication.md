@@ -69,8 +69,6 @@ List the keys of a cluster with `qcloud cluster key list <CLUSTER_ID>`. The CLI 
 
 Database API keys with granular access control start with `eyJhb` and require cluster version **v1.11.0** or later. See the [Table of Access](/documentation/security/#table-of-access) for the actions each permission level allows.
 
-These keys use the JSON Web Token (JWT) format, but only Qdrant Cloud can create them. Managed Cloud rejects JWTs that you sign yourself, and doesn't support the `value_exists` claim that is available on [deployments you manage yourself](/documentation/security/#jwt-configuration). To revoke access, [delete the key](#rotate-and-revoke-keys).
-
 A new key can take a few seconds to become active. If the first request returns `403`, retry. Once a key passes its expiration, requests with it also return `403`.
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/3c-8tcBIVdQ?si=OoyobgPTU-DHIhee" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
