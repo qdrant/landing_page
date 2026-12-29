@@ -1,5 +1,6 @@
 ---
 title: Cloud Inference
+short_description: "Choose a hosted embedding model and use it to index and query data on Qdrant Managed Cloud."
 weight: 30
 ---
 

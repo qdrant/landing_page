@@ -1,5 +1,6 @@
 ---
 title: Matryoshka Models
+short_description: "Choose a smaller vector dimension for a Matryoshka model to reduce storage and search costs."
 weight: 50
 ---
 
