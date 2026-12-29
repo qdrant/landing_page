@@ -250,6 +250,21 @@ operator:
             # when set, the value is passed to Qdrant cluster config as `inference.address` config param
             # if QdrantCluster instance has `.spec.config.inference.enabled` field set
             address: ~
+          # Recovering snapshots from remote URLs
+          snapshotUrlRecovery:
+            # Remote URLs that snapshots may be recovered from, written to
+            # `service.snapshot_url_recovery_allowlist` of every cluster on Qdrant v1.21.0 or later.
+            # Older clusters are left unchanged, so setting this does not restart them.
+            # Not set (default): no restriction. An empty list ([]) allows no remote URL.
+            # Each entry is scheme://host[:port][/path/prefix], scheme http or https, with `*` allowed
+            # in the host and the path. The operator refuses to start on an invalid entry.
+            # Do not list the snapshot bucket or credential endpoints of the clusters: Qdrant reaches
+            # them without going through this list, and listing them would let users fetch them.
+            # Example:
+            # allowlist:
+            #   - https://snapshots.example.com/public
+            #   - https://*.storage.example.com/snapshots-*
+            #allowlist:
         # Scheduling config contains the settings specific for scheduling
         scheduling:
           # Default topology spread constraints (list from type corev1.TopologySpreadConstraint)
