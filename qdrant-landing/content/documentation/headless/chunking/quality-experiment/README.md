@@ -44,8 +44,6 @@ This is one historical speech and a small synthetic question set. Results do
 not establish a universally best chunker or the factual accuracy of statements
 made in the speech.
 
-For the separate annotation-only time-window check, see [the temporal experiment](README-temporal.md).
-
 ## Rebuild the download
 
 In the docs checkout, run `python3 build_bundle.py` from this source directory after updating the experiment files. Commit the regenerated archive in `static/guides_data/chunking/` with the source changes.
