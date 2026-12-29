@@ -1,3 +1,3 @@
 ```python
-pip install "git+https://github.com/qdrant/qdrant-client.git@dev"
+pip install "qdrant-client>=1.21.0"
 ```

@@ -1,1 +1,1 @@
-Install the Qdrant Serverless client from its development branch.
+Install the Qdrant client, version 1.21.0 or later, which includes the Serverless client.

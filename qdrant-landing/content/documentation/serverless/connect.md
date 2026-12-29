@@ -7,7 +7,7 @@ weight: 20
 
 # Connect to a Space
 
-Serverless uses its own client, separate from the client you use with a dedicated cluster: `QdrantServerless` in Python and Rust, `serverless.Client` in Go, and `QdrantServerlessClient` in Java and .NET. Queries work the same way, but collection management does not. See [Manage Collections](/documentation/serverless/collections/).
+Serverless uses its own client class, separate from the one you use with a dedicated cluster: `QdrantServerless` in Python and Rust, `serverless.Client` in Go, and `QdrantServerlessClient` in Java and .NET. Queries work the same way, but collection management does not. See [Manage Collections](/documentation/serverless/collections/).
 
 ## What You Need
 
@@ -22,7 +22,7 @@ The endpoint is served over HTTPS on port 443, with no separate REST or gRPC por
 
 ## Install the Client
 
-Install the client from its development branch.
+The Serverless client is part of the Qdrant client library. Install version 1.21.0 or later.
 
 {{< code-snippet path="/documentation/headless/snippets/serverless/install-client/" >}}
 

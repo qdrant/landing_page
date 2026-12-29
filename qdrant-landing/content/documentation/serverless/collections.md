@@ -77,7 +77,7 @@ Payload indexes are configured per field. You choose the kind of filtering each 
 - **Geo** for radius, bounding box, and polygon filters
 - **Bool** for exact matches on booleans
 
-A text index takes further options: the tokenizer (`Prefix`, `Whitespace`, `Word`, or `Multilingual`), lowercasing, phrase matching, minimum and maximum token length, accent folding, stopwords by language or custom list, and Snowball stemming.
+A text index takes further options: the tokenizer (`Prefix`, `Whitespace`, `Word`, `Multilingual`, or `Code`), lowercasing, phrase matching, minimum and maximum token length, accent folding, stopwords by language or custom list, and Snowball stemming.
 
 ## List and Inspect Collections
 
