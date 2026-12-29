@@ -70,14 +70,16 @@ That left Supernova with at most 20,000 candidates per query. Merging the result
 
 ## Who missed the five?
 
-Say the five pairs only the cheaper index found belong in the top 100, along with the 95 both indexes returned. The cheaper index scored **100% recall**. Production scored **95%**. We nearly counted every improvement as a mistake.
+Suppose exact search confirms all five pairs unique to the cheaper index belong in the top 100, along with the 95 both returned. The cheaper index scored **100% recall**. Production scored **95%**. We nearly counted every improvement as a mistake.
 
-Someone could invent a better index next year. Seth's team has already computed the answers we'll use to test it on FineWeb.
+Now imagine I'm selling you that cheaper index. I can show you 100% recall on this search, give you the exact results to prove it, and quietly leave out every query where my index fell apart.
 
-You can do the same with your own data. [Use Supernova to compute ground truth](https://github.com/qdrant-labs/supernova/blob/master/docs/brute-force/overview.md) once for a snapshot of your catalog. Keep the queries, filters, and scoring fixed, and you can reuse those answers across every index you test.
+**You can measure recall perfectly and still cherry-pick the benchmark.**
 
-I'd like to see every public benchmark, including ours at Qdrant, ship with the queries, their filters, and two lists of IDs per query. What did the engine return? What did exact search return?
+With Supernova, Seth's team could compute the answers for 120,000 searches *before anyone picked a winner*. That $32.41 bought them ground truth they can reuse even for an index someone invents next year, as long as the data, queries, filters, and scoring stay the same.
 
-Seth's team used 20 GPUs to compute those answers. You can check the recall math on your laptop.
+So before you renew, pick the searches both providers will have to answer. Sample real traffic, keep the filters, and [run exact search with Supernova](https://github.com/qdrant-labs/supernova/blob/master/docs/brute-force/overview.md) against the full catalog. Score both providers on every query you picked.
 
-**If we claim 95% recall on that search, you should be able to tell us which five we missed.**
+I'd hold public benchmarks to the same standard, including ours at Qdrant. Publish the query set, filters, and selection criteria up front. Then release the IDs each engine returned alongside the exact matches for every query. Seth's team used 20 GPUs to compute ground truth. You can check the recall math on your laptop.
+
+**You should be able to spot the five pairs we missed just as easily as the five queries we left out.**
