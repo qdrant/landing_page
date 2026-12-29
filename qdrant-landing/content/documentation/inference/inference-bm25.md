@@ -1,5 +1,6 @@
 ---
 title: BM25
+short_description: "Generate sparse vectors with qdrant/bm25 on the server. For BM25 ranking on existing payload text, see Full-Text Search."
 weight: 20
 ---
 
