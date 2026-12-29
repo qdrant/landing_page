@@ -3,8 +3,8 @@ title: "What Does It Cost to Know the Right Answer at 10 Billion Vectors?"
 slug: supernova-10b
 short_description: "Two indexes agree on 95 of the top 100 results. Which one missed the other five? Seth Ockerman and his coauthors built Supernova to answer that question at 10 billion vectors."
 description: "Seth Ockerman and his coauthors used Supernova to compute exact ground truth for 120,000 searches over 10 billion vectors in 41.6 minutes for $32.41 in EC2 compute."
-preview_image: /blog/supernova-10b/hero.png
-social_preview_image: /blog/supernova-10b/hero.png
+preview_image: /blog/supernova-10b/hero.jpg
+social_preview_image: /blog/supernova-10b/hero.jpg
 date: 2026-12-28
 author: Dylan Couzon
 author_profile: dylan-couzon
