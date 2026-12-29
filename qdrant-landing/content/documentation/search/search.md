@@ -91,18 +91,39 @@ REST API - API Schema definition is available [here](https://api.qdrant.tech/api
 In this example, we are looking for vectors similar to vector `[0.2, 0.1, 0.9, 0.7]`.
 Parameter `limit` (or its alias - `top`) specifies the amount of most similar results we would like to retrieve.
 
-### Search Parameters {products="!serverless"}
+### Search Parameters
 
-Values under the key `params` specify custom parameters for the search.
-Currently, it could be:
+Use the `params` object to override query defaults. It accepts the following parameters.
 
-* `hnsw_ef` - value that specifies `ef` parameter of the HNSW algorithm.
-* `exact` - option to not use the approximate search (ANN). If set to true, the search may run for a long as it performs a full scan to retrieve exact results. Cannot be combined with `max_sparse_dims`.
-* `indexed_only` - With this option you can disable the search in those segments where vector index is not built yet. This may be useful if you want to minimize the impact to the search performance whilst the collection is also being updated. Using this option may lead to a partial result if the collection is not fully indexed yet, consider using it only if eventual consistency is acceptable for your use case.
-* `quantization` - parameters related to quantization. See [Searching with Quantization](/documentation/manage-data/quantization/#searching-with-quantization) guide.
-* `acorn` - parameters related to the [ACORN search algorithm](#acorn-search-algorithm).
-* `max_sparse_dims` - as of 1.21.0, keeps only the given number of the largest-weight non-zero dimensions of a sparse query, which makes the search approximate. Unset by default, so sparse search stays exact unless you set it. Refer to [Approximate Sparse Search](/documentation/search/text-search/sparse-vector-search/#approximate-sparse-search).
-* `idf` - which population the statistics for BM25 text queries and sparse vector IDF are computed over. See [Per-Tenant Scoring Statistics](/documentation/manage-data/multitenancy/#per-tenant-scoring-statistics).
+#### `hnsw_ef` {products="!serverless"}
+
+The number of candidates that Qdrant evaluates while searching the HNSW graph. [A higher value can improve recall](/documentation/search-tuning/candidate-depth/#raise-hnsw_ef-only-when-recall-is-still-climbing), but increases latency. Defaults to the collection's `ef_construct` value.
+
+#### `exact`
+
+If set to `true`, Qdrant performs a full scan instead of an approximate search (ANN). Results are exact, but the search may run for a long time. Cannot be combined with [`max_sparse_dims`](#max_sparse_dims).
+
+On Serverless, you can only use `exact` on a dense vector when rescoring prefetch results.
+
+#### `indexed_only` {products="!serverless"}
+
+If set to `true`, Qdrant skips segments that don't have a vector index yet. This minimizes the impact on search performance while the collection is being updated. Results may be partial if the collection isn't fully indexed, so only use this option if eventual consistency is acceptable for your use case.
+
+#### `quantization` {products="!serverless"}
+
+Parameters related to quantization. See [Searching with Quantization](/documentation/manage-data/quantization/#searching-with-quantization).
+
+#### `acorn` {products="clusters[1.16.0],!serverless"}
+
+Parameters related to the [ACORN search algorithm](#acorn-search-algorithm).
+
+#### `max_sparse_dims` {version="1.21.0"}
+
+Keeps only the given number of the largest-weight non-zero dimensions of a sparse query, which makes the search approximate. Unset by default, so sparse search is exact unless you set it. See [Approximate Sparse Search](/documentation/search/text-search/sparse-vector-search/#approximate-sparse-search).
+
+#### `idf` {version="1.19.0"}
+
+Limits the data used to compute statistics for BM25 text queries and sparse vector IDF to the points that match a filter. Defaults to `global`, which uses the whole shard. See [Per-Tenant Scoring Statistics](/documentation/manage-data/multitenancy/#per-tenant-scoring-statistics).
 
 ### Search Results and Vector Types
 
