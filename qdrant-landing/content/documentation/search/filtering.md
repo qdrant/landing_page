@@ -236,9 +236,9 @@ Without a full-text index, Qdrant applies the `word` tokenizer and lowercases th
 
 #### Full-Text Any {version="1.16.0"}
 
-The `text_any` full-text match condition is similar to the `text` condition, but with a key difference: while `text` only matches text fields that contain *all* the query terms, `text_any` matches fields that contain *any* of the query terms. In other words, even if a text field contains just one of the query terms, it is considered a match.
+The `text_any` condition matches fields that contain *any* of the query terms, while `text` requires *all* of them. Both filter results without changing scores. To rank matches by relevance in Qdrant v1.20+, use a [BM25 text query](/documentation/search/text-search/full-text-search/#query-a-text-field).
 
-For example, a query for `good cheap` matches `cheap hardware` as well as `good performance`.
+For example, a `text_any` filter for `good cheap` matches both `cheap hardware` and `good performance`.
 
 {{< code-snippet path="/documentation/headless/snippets/filter-condition/full-text-match-any/" >}}
 

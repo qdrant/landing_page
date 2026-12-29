@@ -61,7 +61,7 @@ Because $w_r$ defaults to 1, without setting explicit weights, the formula can b
 
 $$ score(d\in D) = \sum_{r_d\in R(d)} \frac{1}{k + r_d} $$
 
-Here is an example of RRF for a query containing two prefetches: a BM25 text query on the `title` payload field and a dense vector query.
+This example uses RRF to combine two prefetches, a BM25 text query on the `title` payload field and a dense vector query. In Qdrant v1.20+, [enable BM25 scoring on a full-text index](/documentation/search/text-search/hybrid-search/) for `title`. Qdrant builds the index from the stored text, so you do not need to generate sparse vectors or upload the text again.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/hybrid-rrf/" >}}
 
