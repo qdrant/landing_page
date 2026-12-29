@@ -199,11 +199,11 @@ The `ChromaCloud*` functions call Chroma's hosted embedding API at `embed.trychr
 
 With [Qdrant Cloud Inference](/documentation/embeddings/qdrant-cloud-inference/), pass a `Document` containing text and a model name when inserting records or searching. In Python, configure the client with `cloud_inference=True`.
 
-Hosted models require no additional provider API key. Relevant options from the [model catalog](/documentation/embeddings/qdrant-cloud-inference/#models) include:
+Hosted models are free to use and require no additional provider API key. Relevant options from the [model catalog](/documentation/embeddings/qdrant-cloud-inference/#models) include:
 
-- `sentence-transformers/all-minilm-l6-v2`: the model used by Chroma's default embedding function; free.
+- `sentence-transformers/all-minilm-l6-v2`: the model used by Chroma's default embedding function.
 - `prithivida/splade_pp_en_v1`: the model used by Chroma Cloud SPLADE.
-- `qdrant/bm25`: server-side BM25 sparse-vector generation; free. It replaces Chroma's BM25 functions on English text, but can tokenize accented and other non-ASCII characters differently. For other text, use FastEmbed or compare the vectors for a sample of documents first.
+- `qdrant/bm25`: server-side BM25 sparse-vector generation. It replaces Chroma's BM25 functions on English text, but can tokenize accented and other non-ASCII characters differently. For other text, use FastEmbed or compare the vectors for a sample of documents first.
 
 <aside role="status">
 <strong>Optional: BM25 on a full-text index.</strong> Qdrant 1.20 can compute BM25 from a <a href="/documentation/search/text-search/full-text-search/">full-text index</a> on the migrated text, with no sparse vectors to generate. To switch after cutover, follow the <a href="/documentation/search/text-search/full-text-search/#migrate-from-sparse-vector-bm25">migration path</a>.
