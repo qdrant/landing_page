@@ -1,0 +1,84 @@
+/* Static comparison: no island loader or controls. Its SVG takes
+   its color-scheme from the docs surface, including the no-JavaScript default. */
+.documentation .chunking-strategy-comparison {
+  display: block;
+  width: 100%;
+  margin: 1.5rem 0;
+}
+
+.documentation img[src*='/guides_data/chunking/strategy-comparison'] {
+  display: block;
+  width: 100%;
+  height: auto;
+  color-scheme: dark;
+}
+
+html[data-theme='light'] .documentation img[src*='/guides_data/chunking/strategy-comparison'] {
+  color-scheme: light;
+}
+
+/* Match the docs accordion's dark card while retaining native disclosure. */
+.documentation .chunking-details {
+  margin: 0 0 2rem;
+  padding: 0 2rem;
+  min-width: 0;
+  border: 1px solid #161e33;
+  border-radius: 12px;
+  background: linear-gradient(#161e33, #0e1424);
+  color: #aeb7ce;
+}
+
+.documentation .chunking-details > summary {
+  position: relative;
+  display: block;
+  margin: 0 -2rem;
+  padding: 2rem 4rem 2rem 2rem;
+  color: #e1e5f0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+
+.documentation .chunking-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.documentation .chunking-details > summary::after {
+  position: absolute;
+  top: 50%;
+  right: 2rem;
+  width: .65rem;
+  height: .65rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  content: "";
+}
+
+.documentation .chunking-details[open] {
+  padding-bottom: 2rem;
+}
+
+.documentation .chunking-details[open] > summary::after {
+  transform: translateY(-30%) rotate(225deg);
+}
+
+.documentation .chunking-details > p {
+  color: inherit;
+}
+
+.documentation .chunking-details > p a {
+  color: #c9c4ff;
+}
+
+.documentation .chunking-details pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.documentation .chunking-details pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
