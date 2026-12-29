@@ -47,11 +47,22 @@ The product-search examples make that difference concrete. For each query, one r
 
 For "french molding," sparse retrieval follows the terms "french" and "mold" to the wrong product. For "bathroom vanity knobs," dense retrieval finds the right category, while sparse retrieval follows "knobs" to the relevant product.
 
-Learned sparse models change what the sparse side matches. [miniCOIL](/documentation/fastembed/fastembed-minicoil/) keeps BM25's term matching but reweights each term by context, so "bat" in a sports listing and "bat" in a wildlife guide no longer share one weight. [SPLADE](/documentation/fastembed/fastembed-splade/) adds related terms that the text never used. This recovers synonyms and moves sparse retrieval closer to what the dense retriever already covers. Start with BM25, which needs no model at query time, then measure a learned model against it before adopting one.
+Learned sparse models change what the sparse side matches. [miniCOIL](/documentation/fastembed/fastembed-minicoil/) keeps BM25's term matching but reweights each term by context, so "bat" in a sports listing and "bat" in a wildlife guide no longer share one weight. [SPLADE](/documentation/fastembed/fastembed-splade/) adds related terms that the text never used. This recovers synonyms and moves sparse retrieval closer to what the dense retriever already covers. Start with BM25, then measure a learned model against it before adopting one.
+
+Choose based on what you need to match and where you store the text.
+
+| What you need | What to use |
+|---|---|
+| Rank text stored in a payload field | [BM25 on a full-text index](/documentation/search/text-search/full-text-search/#bm25) with `scoring` enabled (Qdrant v1.20+). |
+| Rank documents without storing their text in the payload | [BM25 inference](/documentation/inference/inference-bm25/) with `Qdrant/bm25` to generate sparse vectors for documents and queries. |
+| Weight terms by context or match related terms | [Learned sparse vectors](/documentation/search/text-search/sparse-vector-search/) from miniCOIL or SPLADE. |
+| Require an exact SKU match | A [match filter](/documentation/search/filtering/#match) on a `keyword` field. It restricts results without changing their scores. |
+
+If the text is already in your payload, you can [combine dense retrieval with BM25](/documentation/search/text-search/hybrid-search/) without generating sparse vectors or uploading the text again.
 
 ## Fusion Merges Two Rankings Into One
 
-In Qdrant, a prefetch runs a search and passes its candidates to the main query. Hybrid search uses one prefetch for dense retrieval and another for sparse retrieval. Fusion combines their candidate lists into one ordering.
+In Qdrant, a prefetch runs a search and passes its candidates to the main query. To combine dense retrieval with BM25, run one prefetch for the dense vector and another for the BM25 ranking. Fusion combines their candidate lists into one ordering.
 
 Dense similarity and BM25 scores use different scales. Dense similarity is bounded, while BM25's magnitude depends on how many query terms match and how rare they are in the corpus. A fixed weight on the raw scores may balance one query but let BM25 dominate another. No single raw-score weight preserves the same balance across both.
 
@@ -79,20 +90,9 @@ If a relevant document falls below a prefetch cutoff, increasing one or both pre
 
 ## What a Second Retriever Costs
 
-If your text is already in the payload, you can [combine dense retrieval with BM25](/documentation/search/text-search/hybrid-search/) without generating sparse vectors or uploading the text again.
+Combining dense retrieval with BM25 requires a second index and an extra search per hybrid query. The benchmarks and Python example in this guide use BM25 sparse vectors. On one container serving one request at a time, the extra search raised median query latency by 0.60 to 1.47 ms. Measure the cost under your own concurrency and shard layout.
 
-| What you need | What to use |
-|---|---|
-| Rank text stored in a payload field | [BM25 on a full-text index](/documentation/search/text-search/full-text-search/#bm25) with `scoring` enabled (Qdrant v1.20+). |
-| Rank documents without storing their text in the payload | [BM25 inference](/documentation/inference/inference-bm25/) with `Qdrant/bm25` to generate sparse vectors for documents and queries. |
-| Weight terms by context or match related terms | [Learned sparse vectors](/documentation/search/text-search/sparse-vector-search/) from miniCOIL or SPLADE. |
-| Require an exact SKU match | A [match filter](/documentation/search/filtering/#match) on a `keyword` field. It restricts results without changing their scores. |
-
-Both BM25 approaches add a second index and another search per query. If you already store the text in the payload, start with a full-text index.
-
-The benchmarks in this guide use BM25 sparse vectors, so the following example uses the same setup. On one container serving one request at a time, the extra search raised median query latency by 0.60 to 1.47 ms. Measure the cost under your own concurrency and shard layout.
-
-Since Qdrant v1.18, you can add a named sparse vector with `create_vector_name` without recreating the collection. You still need to generate and upload sparse vectors for existing points. [Update Vector Schema](/documentation/manage-data/collections/#update-vector-schema) covers the call.
+Since Qdrant v1.18, you can add a named sparse vector with `create_vector_name` without recreating the collection. You still need to populate the new vector for existing points. Qdrant can generate it from the text you send. [Update Vector Schema](/documentation/manage-data/collections/#update-vector-schema) covers the call.
 
 A new collection declares both vector types from the start. The sparse vector needs the IDF modifier, which gives rare terms more weight than common ones. Without it, a common word can count as much as a part number.
 
