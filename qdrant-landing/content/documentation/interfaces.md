@@ -107,6 +107,8 @@ Dedicated clusters, Serverless, and Edge share the same query API, but some feat
 | Change a schema after creation | Yes | No | Yes |
 | Update and delete by filter | Depends on strict mode | No | Yes |
 | Lookups | Yes | No | No |
+| [Prefetch scores](/documentation/search/hybrid-queries/#return-prefetch-scores) | Yes | No | Yes |
+| [Per-query errors in a batch](/documentation/search/search/#handle-errors-per-query) | Yes | No | No |
 | Exact search | Depends on strict mode | Only when rescoring prefetch results | Yes |
 | Filter on a field without a payload index | Depends on strict mode | No | Yes |
 | Read consistency and shard selection | Yes | Not applicable | Not applicable |
