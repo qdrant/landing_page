@@ -34,7 +34,7 @@ Compared with either retriever alone, hybrid search adds storage, indexing, and 
 
 Dense retrieval embeds the query and each document, then ranks the documents by vector similarity. The model can place paraphrases near each other, but exact strings may lose influence among documents with similar meanings.
 
-Sparse retrieval represents text as weighted terms and scores the overlap between the query and document. BM25 sets those weights from term frequency, inverse document frequency, and document length. It requires no model inference.
+Sparse retrieval represents text as weighted terms and scores the overlap between the query and document. BM25 sets those weights from term frequency, inverse document frequency, and document length. BM25 requires no trained model.
 
 The product-search examples make that difference concrete. For each query, one retriever ranks a relevant product first, while the other ranks an irrelevant product first.
 
@@ -88,7 +88,9 @@ If your text is already in the payload, you can [combine dense retrieval with BM
 | Weight terms by context or match related terms | [Learned sparse vectors](/documentation/search/text-search/sparse-vector-search/) from miniCOIL or SPLADE. |
 | Require an exact SKU match | A [match filter](/documentation/search/filtering/#match) on a `keyword` field. It restricts results without changing their scores. |
 
-Both BM25 approaches add a second index and another search per query to a dense-only collection. The example and measurements here use BM25 inference, which adds one sparse vector per point. On one container serving one request at a time, the extra search raised median query latency by 0.60 to 1.47 ms. Measure the cost under your own concurrency and shard layout.
+Both BM25 approaches add a second index and another search per query. If you already store the text in the payload, start with a full-text index.
+
+The benchmarks in this guide use BM25 sparse vectors, so the following example uses the same setup. On one container serving one request at a time, the extra search raised median query latency by 0.60 to 1.47 ms. Measure the cost under your own concurrency and shard layout.
 
 Since Qdrant v1.18, you can add a named sparse vector with `create_vector_name` without recreating the collection. You still need to generate and upload sparse vectors for existing points. [Update Vector Schema](/documentation/manage-data/collections/#update-vector-schema) covers the call.
 
