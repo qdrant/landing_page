@@ -43,25 +43,6 @@ ${drawing.join('\n')}
 `;
 }
 
-function decisionFlow() {
-  const drawing = [];
-  const steps = [
-    'Inspect sources',
-    'Choose boundary',
-    'Evaluate chunk quality',
-    'Speed up chunking',
-  ];
-  steps.forEach((label, index) => {
-    const y = 20 + index * 64;
-    drawing.push(rect(80, y, 480, 48, color.muted, { opacity: 0.03 }));
-    drawing.push(text(320, y + 33, label, { anchor: 'middle', weight: 600 }));
-    if (index < steps.length - 1) drawing.push(line(320, y + 50, 320, y + 62, { arrow: true }));
-  });
-  return document('Four decisions for setting up chunking',
-    'Inspect sources, choose boundary, evaluate chunk quality, and speed up chunking. Check retrieval quality at a fixed text budget before optimizing ingestion.',
-    296, drawing);
-}
-
 function fixed() {
   const wordCount = 31;
   const x = index => 36 + (index - 1) * 568 / wordCount;
@@ -261,7 +242,7 @@ function recursive() {
     400, drawing);
 }
 
-for (const [name, render] of Object.entries({ 'decision-flow': decisionFlow, fixed, sentence, paragraph, 'sliding-window': slidingWindow, semantic, agentic, recursive })) {
+for (const [name, render] of Object.entries({ fixed, sentence, paragraph, 'sliding-window': slidingWindow, semantic, agentic, recursive })) {
   const svg = render();
   await writeFile(new URL(`${name}.svg`, destination), svg);
   console.log(`${name}.svg: ${svg.match(/viewBox="([^"]+)"/)[1]}, embedded Geist Mono`);

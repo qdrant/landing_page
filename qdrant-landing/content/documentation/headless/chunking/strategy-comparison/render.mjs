@@ -1,14 +1,13 @@
 // Run from any directory: node <path>/strategy-comparison/render.mjs
-// Static, editable SVGs. The host owns the background; image color-scheme
-// selects the shared light/dark foreground roles, including with no JavaScript.
-// Colors are Qdrant palette tokens: neutral N30/N40/N80/N94 and primary P50.
-// No font is embedded: an SVG used as an image cannot load the page's fonts, so
-// the text falls back through the font stacks below.
+// Static, editable SVGs. Each figure owns its surface and follows the host
+// color-scheme. Colors mirror the shared light and dark graphic tokens.
 import assert from 'node:assert/strict';
-import { writeFile } from 'node:fs/promises';
-import { WORDS, STRATEGIES, repeatedPositions } from './model.mjs';
+import { readFile, writeFile } from 'node:fs/promises';
+import { WORDS, PARAGRAPH_RANGES, STRATEGIES, repeatedPositions } from './model.mjs';
 
 const destination = new URL('../../../../../static/guides_data/chunking/', import.meta.url);
+// Subset of the site's Geist Mono variable font (U+0020–007E and U+2013).
+const font = await readFile(new URL('geist-mono-ascii.woff2', import.meta.url), 'base64');
 assert.equal(WORDS.length, 41, 'Keep the illustrated word positions synchronized with the prose.');
 
 const escape = value => String(value).replace(/[&<>"']/g, character => ({
@@ -16,18 +15,17 @@ const escape = value => String(value).replace(/[&<>"']/g, character => ({
 })[character]);
 const n = value => Number(value.toFixed(2));
 
-// Desktop panels use the full article column, so labels have room and the three
+// Desktop panels use the full article column, so labels have room and both
 // panels share one scale. The viewBox is wider than the column, never narrower.
 const WIDTH = 880;
 
 const panels = [
   { id: 'windows', title: 'Length and overlap', strategies: ['fixed', 'sliding-window'] },
   { id: 'structure', title: 'Document structure', strategies: ['sentence', 'paragraph', 'recursive'] },
-  { id: 'models', title: 'Model-selected boundaries', strategies: ['semantic', 'agentic'] },
 ];
 
 function render(mobile, panel) {
-  const strategies = panel ? panel.strategies.map(id => STRATEGIES.find(strategy => strategy.id === id)) : STRATEGIES;
+  const strategies = panel.strategies.map(id => STRATEGIES.find(strategy => strategy.id === id));
   const width = mobile ? 360 : WIDTH;
   const inset = mobile ? 12 : 20;
   const plotWidth = width - inset * 2;
@@ -41,22 +39,17 @@ function render(mobile, panel) {
   const text = (left, top, value, { size = fontSize, weight = 400, fill = 'var(--ink)', anchor = 'start', heading = false } = {}) =>
     drawing.push(`<text${heading ? ' class="heading"' : ''} x="${n(left)}" y="${n(top)}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${escape(value)}</text>`);
 
-  text(inset, 26, panel?.title ?? 'Same passage, different boundaries', { weight: 600, heading: true });
-  text(inset, 54, panel ? 'Source word position (1–41)' : '41 source words, not model tokens', { size: labelSize });
-  if (!panel) {
-    text(inset, 82, 'Export 1–35 | Billing 36–41', { size: labelSize });
-    text(inset, 110, 'Each bar is one chunk.', { size: labelSize });
-  }
-
-  const axisTop = panel ? 87 : 143;
-  [1, 10, 20, 30, 41].forEach(word => {
-    const left = x(word - 0.5);
-    text(left, axisTop, word, { size: labelSize, anchor: word === 1 ? 'start' : word === 41 ? 'end' : 'middle' });
-    drawing.push(`<path d="M${n(left)} ${axisTop + 6}v8" stroke="var(--muted)" stroke-width="1.5"/>`);
+  text(inset, 26, panel.title, { weight: 600, heading: true });
+  text(inset, 54, 'Handbook passage (41 words)', { size: labelSize, fill: 'var(--muted)' });
+  const sourceLabels = ['Borrowing', 'Transport', 'Remote'];
+  PARAGRAPH_RANGES.forEach(([start, end], index) => {
+    const left = x(start) + 2;
+    const right = x(end) - 2;
+    text((left + right) / 2, 87, sourceLabels[index], { size: mobile ? 13 : 16, anchor: 'middle' });
+    drawing.push(`<path class="source-range" d="M${n(left)} 95v6H${n(right)}v-6"/>`);
   });
-  drawing.push(`<path d="M${inset} ${axisTop + 14}H${width - inset}" stroke="var(--muted)" stroke-width="1.5"/>`);
 
-  let top = axisTop + 42;
+  let top = 129;
   for (const strategy of strategies) {
     const sliding = strategy.id === 'sliding-window';
     drawing.push(`<g id="${strategy.id}" aria-label="${escape(strategy.name)}">`);
@@ -73,7 +66,7 @@ function render(mobile, panel) {
       text(shortLast ? right : (left + right) / 2, y - 7, range, {
         size: labelSize, anchor: shortLast ? 'end' : 'middle',
       });
-      drawing.push(`<rect class="chunk-${index % 2}" x="${n(left)}" y="${y}" width="${n(right - left)}" height="${barHeight}" rx="2"/>`);
+      drawing.push(`<rect class="chunk" x="${n(left)}" y="${y}" width="${n(right - left)}" height="${barHeight}" rx="2"/>`);
       // Overlap is the only strong color: the words this chunk shares with its neighbors.
       const next = strategy.ranges[index + 1];
       const shared = [...repeatedPositions(strategy.ranges, index),
@@ -97,34 +90,33 @@ function render(mobile, panel) {
     drawing.push('</g>');
     top += rowGap + (sliding ? trackGap + 28 : 0);
   }
-  if (!panel) {
-    text(inset, top - 3, 'Semantic / agentic: illustrative.', { size: labelSize });
-    text(inset, top + 23, 'Equal spans can use different rules.', { size: labelSize });
-  }
-  const height = top + (panel ? 15 : 39);
+  const height = top + 15;
+  drawing.unshift(`<rect class="frame" x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="6"/>`);
   const rangesDescription = strategies.map(strategy => `${strategy.name} (${strategy.setting}): ${strategy.ranges.map(([start, end]) => `${start + 1}–${end}`).join(', ')}.`).join(' ');
-  const description = rangesDescription + (panel
-    ? ' All rows use the same 41 source words, excluding headings, on the same word-position scale. Export occupies words 1–35; Billing occupies words 36–41. Each bar is one chunk.'
-      + (strategies.some(strategy => strategy.id === 'sliding-window') ? ' Red spans mark the four words that neighboring sliding windows share, for 16 repeated word appearances.' : '')
-      + (strategies.some(strategy => strategy.id === 'semantic' || strategy.id === 'agentic') ? ' Semantic and agentic outputs are illustrative, not model measurements.' : '')
-      + ' These configurations explain boundaries, not comparative retrieval performance.'
-    : ' All rows use the same source-word position scale. Red spans mark the four words that neighboring sliding windows share, for 16 repeated word appearances. Semantic and agentic outputs are illustrative, not model measurements. These configurations explain boundaries, not comparative retrieval performance.');
+  const description = 'The source row labels the borrowing instructions (words 1–18), transport instructions (19–35), and remote reminder (36–41). Each bar marks the words included in one chunk. '
+    + rangesDescription
+    + (panel.id === 'windows' ? ' Stripes mark the four words shared by neighboring sliding windows.' : '');
+
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">
-<title id="title">${escape(panel ? `${panel.title} on the same export passage` : 'Seven chunking strategies on the same export passage')}</title>
+<title id="title">${escape(`${panel.title} on the disco ball handbook passage`)}</title>
 <desc id="desc">${escape(description)}</desc>
 <!-- Generated by content/documentation/headless/chunking/strategy-comparison/render.mjs.
-     Transparent background, editable text and shapes, no embedded fonts.
-     Colors follow the Qdrant palette (N30, N40, N80, N94, P50). -->
+     Self-contained theme-aware surface with editable text and shapes. -->
+<defs>
+  <pattern id="overlap-stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <path d="M0 0V6" stroke="var(--accent)" stroke-width="3"/>
+  </pattern>
+</defs>
 <style>
-:root{--ink:#28324D;--muted:#576280;--chunk-a:#E1E5F0;--chunk-b:#B4BACC;--accent:#DC244C}
-@media(prefers-color-scheme:dark){:root{--ink:#E1E5F0;--muted:#8F98B2;--chunk-a:#28324D;--chunk-b:#3D4866}}
-.chunk-0,.chunk-1{stroke:var(--ink);stroke-width:2}
-.chunk-0{fill:var(--chunk-a)}
-.chunk-1{fill:var(--chunk-b)}
-.overlap{fill:var(--accent);fill-opacity:.85;stroke:var(--accent);stroke-width:2}
+@font-face{font-family:'Geist Mono';src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:100 900}
+:root{--ink:#303547;--muted:#656b7f;--surface:#f0f3fa;--border:#d3d9eb;--chunk:#d3d9eb;--accent:#dc244c}
+@media(prefers-color-scheme:dark){:root{--ink:#e2e7f5;--muted:#898ea3;--surface:#111824;--border:#303547;--chunk:#303547}}
+.frame{fill:var(--surface);stroke:var(--border)}
+.source-range{fill:none;stroke:var(--muted);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.chunk{fill:var(--chunk);stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.overlap{fill:url(#overlap-stripes);stroke:var(--accent);stroke-width:1.5;vector-effect:non-scaling-stroke}
 text{font-family:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.heading{font-family:'Mona Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
 </style>
 ${drawing.join('\n')}
 </svg>
