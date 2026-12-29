@@ -11,8 +11,8 @@ items:
   - title: Choose dense, sparse, or multimodal models.
     text: Use models hosted in Qdrant Cloud, or route requests to OpenAI, Cohere, or Jina.
     icon: puzzle
-  - title: Start on free models.
-    text: Several embedding models are free to use, including on free clusters.
+  - title: Use hosted models for free.
+    text: Qdrant-hosted embedding models are free to use. Free clusters can use a subset.
     icon: shield-check
 columns: 3
 appearance: cards

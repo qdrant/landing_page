@@ -1239,7 +1239,7 @@ sections:
                   - Flexible Vertical and Horizontal Scaling
                   - Highly Available Setups
                   - Backup & Disaster Recovery
-                  - Free Tokens for Paid Inference Models
+                  - Free Cloud Inference on All Qdrant-Hosted Models
                   - 99.5% Uptime SLA
                 note: Subscribe on Marketplace.
                 cta: { label: Deploy on Cloud, href: "https://cloud.qdrant.io" }

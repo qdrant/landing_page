@@ -14,11 +14,11 @@ categories:
   - question: Which clients and SDKs do you support?
     answer: Official SDKs for Python, TypeScript, Rust, Go, Java, and .NET. The REST and gRPC APIs are documented and identical to open-source Qdrant, so any community client built against the OSS engine works against Cloud.
   - question: Can I bring my own embedding model?
-    answer: Yes. Qdrant Cloud is model-agnostic, so you can bring vectors from OpenAI, Cohere, Voyage, or your own fine-tunes. If you want one less vendor, Qdrant Cloud Inference generates text and image embeddings inside the cluster using models like MiniLM, SPLADE, BM25, Mixedbread Embed-Large, and CLIP. Paid clusters get up to 5 million free tokens per model per month, with no token cap on BM25.
+    answer: Yes. Qdrant Cloud is model-agnostic, so you can bring vectors from OpenAI, Cohere, Voyage, or your own fine-tunes. If you want one less vendor, Qdrant Cloud Inference generates text embeddings using hosted models like MiniLM, SPLADE, and Mixedbread Embed-Large. Hosted models are free to use. Free-tier clusters can only use a subset of the models.
 - label: Pricing and Billing
   items:
   - question: How is pricing calculated?
-    answer: 'Resource-based: vCPU, RAM, and storage, billed hourly. Cloud Inference adds usage charges only when you call paid embedding models. The pricing page has a sizing calculator.'
+    answer: 'Resource-based: vCPU, RAM, and storage, billed hourly. Qdrant-hosted Cloud Inference models carry no token charges. External providers bill you directly. The pricing page has a sizing calculator.'
   - question: Are there overage charges or surprise bills?
     answer: No. Cluster sizes are explicit and any change needs your authorization. Capacity alerts fire at 80% so you can upgrade on your own terms before anything breaks.
   - question: Do you offer startup or research discounts?
