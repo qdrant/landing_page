@@ -1,5 +1,5 @@
 import { addGA4Properties, getCookie, getUTMParams, tagCloudUILinksWithAnonymousId } from './tracking-helpers';
-import { registerAndCall, setOneTrustDataSubjectId } from './onetrust-helpers';
+import { hasAnalyticsConsent, registerAndCall, setOneTrustDataSubjectId } from './onetrust-helpers';
 
 const PAGES_SESSION_STORAGE_KEY = 'segmentPages';
 const INTERACTIONS_SESSION_STORAGE_KEY = 'segmentInteractions';
@@ -57,7 +57,7 @@ const deriveLabel = (el) =>
 
 const emitInteraction = (payload) => {
   // If consented to tracking the track
-  if (getCookie('cookie-consent')) {
+  if (hasAnalyticsConsent()) {
     trackInteractionEvent(payload);
   } else { // If no consent yet the store in sessionStorage in case of later consent
     createSegmentStoredInteraction(payload);
@@ -86,7 +86,7 @@ const handleClickInteraction = (event) => {
   trackClickOn(el);
 
   // If element can be clicked more than once (ie user remains on same page)
-  if (getCookie('cookie-consent') && !el.hasAttribute('data-metric-keep')) {
+  if (hasAnalyticsConsent() && !el.hasAttribute('data-metric-keep')) {
     el.removeEventListener('click', handleClickInteraction);
   }
 };
@@ -272,7 +272,11 @@ const trackPageView = () => {
   removeSegmentStoredPages(); // TODO: Remove this end of April 2025
 }
 
-const trackStoredInteractions = () => {
+// Called on page load and again when consent changes, so events stored on this
+// page are sent as soon as the visitor accepts, not on their next page view.
+export const trackStoredInteractions = () => {
+  if (!hasAnalyticsConsent()) return; // keep them stored until consent
+
   // Iterate over all stored interactions
   getSegmentStoredInteractions().forEach(interactionPayload => {
     trackInteractionEvent(interactionPayload);
