@@ -292,7 +292,7 @@ async def poll_for_optimizations(
     idle_its = 0
     while iterations < max_iterations:
         optimizations, coll_info = await asyncio.gather(client.get_optimizations(
-            collection_name=collection_name, _with="completed,queued,idle_segments"
+            collection_name=collection_name, with_=["completed", "queued", "idle_segments"]
         ), client.get_collection(collection_name=collection_name))
         yield OptimizationProgress(response=optimizations, timestamp=time.time())
         if len(optimizations.running) == 0 and len(optimizations.queued or []) == 0 and optimizations.summary.idle_segments == coll_info.segments_count:
