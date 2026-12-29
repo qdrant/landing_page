@@ -212,7 +212,7 @@ The previous example puts the fusion inside a prefetch. In a multi-shard collect
 
 To fuse across shards, make the fusion the main query. A main query is a single operation, so it cannot be both a fusion and a formula. To keep a formula rescore over fused results, use a single shard.
 
-## Return Prefetch Scores {version="1.21.0"}
+## Return Prefetch Scores {products="clusters[1.21.0],!serverless"}
 
 By default, Qdrant returns only the final score after fusion or rescoring. To also get individual prefetch scores for debugging or reranking, set `with_prefetch_scores` to `true`.
 

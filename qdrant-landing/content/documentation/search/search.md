@@ -190,7 +190,7 @@ It is possible to target nested fields using a dot notation:
 
 Accessing array elements by index is currently not supported.
 
-For [hybrid and multi-stage queries](/documentation/search/hybrid-queries/), `with_prefetch_scores` also returns the score of each point in every prefetch. Refer to [Return Prefetch Scores](/documentation/search/hybrid-queries/#return-prefetch-scores).
+For [hybrid and multi-stage queries](/documentation/search/hybrid-queries/), `with_prefetch_scores` also returns the score of each point in every prefetch. Serverless doesn't support this option. Refer to [Return Prefetch Scores](/documentation/search/hybrid-queries/#return-prefetch-scores).
 
 ### ACORN Search Algorithm {products="clusters[1.16.0],!serverless"}
 
@@ -263,7 +263,7 @@ The result of this API contains one array per search requests.
 }
 ```
 
-### Handle Errors Per Query {version="1.21.0"}
+### Handle Errors Per Query {products="clusters[1.21.0],!serverless"}
 
 By default (`"on_error": "fail_batch"`), one failing query fails the whole batch. With `"on_error": "fail_query"`, only that query fails and the others still return results:
 
