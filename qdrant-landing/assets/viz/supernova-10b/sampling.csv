@@ -1,0 +1,6 @@
+sample,vectors,expected_top_100_kept
+1%,100M,1
+5%,500M,5
+10%,1B,10
+50%,5B,50
+100%,10B,100
