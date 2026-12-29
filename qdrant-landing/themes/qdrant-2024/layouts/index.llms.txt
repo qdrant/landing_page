@@ -93,8 +93,8 @@
 
 {{- /*
   A page as a link, then every page under it, nested, unless `flat`.
-  A section that is never rendered itself (an `is_empty` group such as the
-  FAQ) is not listed, but its pages are, even when `flat`.
+  Skip excluded subtrees. For a section with no page of its own (Search
+  redirects, FAQ never renders), list its children even when `flat`.
 */ -}}
 {{- define "_partials/llms-tree" -}}
 {{- $p := .page -}}
@@ -108,9 +108,9 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- $listed := and $p (not $p.Params.sitemapExclude) (not $p.Sitemap.Disable) -}}
-{{- $rendered := $listed -}}
-{{- with and $listed $p.Params.build -}}
+{{- $include := and $p (not $p.Params.sitemapExclude) -}}
+{{- $rendered := and $include (not $p.Sitemap.Disable) -}}
+{{- with and $rendered $p.Params.build -}}
   {{- if in (slice "never" "link") (.render | default "always") -}}{{- $rendered = false -}}{{- end -}}
 {{- end -}}
 {{- $indent := .indent -}}
@@ -122,7 +122,7 @@
 {{- end -}}
 {{- $indent = printf "%s  " .indent -}}
 {{- end -}}
-{{- if and $listed (or (not .flat) (not $rendered)) -}}
+{{- if and $include (or (not .flat) (not $rendered)) -}}
 {{- $flat := .flat -}}
 {{- range $p.Pages.ByWeight -}}
   {{- /* Other parts skip Learn-hosted pages that sit in their folders. */ -}}
