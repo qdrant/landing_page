@@ -79,9 +79,18 @@ If a relevant document falls below a prefetch cutoff, increasing one or both pre
 
 ## What a Second Retriever Costs
 
-The setup that follows starts with a dense-only collection and adds BM25 as the second retriever. That means adding a sparse vector per point, a second index, and another search on every query. On one container serving one request at a time, the extra search raised median query latency by 0.60 to 1.47 ms. Measure the cost under your own concurrency and shard layout.
+If your text is already in the payload, you can [combine dense retrieval with BM25](/documentation/search/text-search/hybrid-search/) without generating sparse vectors or uploading the text again.
 
-Since Qdrant v1.18, you can add the sparse vector to an existing dense-only collection with `create_vector_name`, without recreating the collection. Existing points have no sparse value until you upsert them again, so adding BM25 still means one pass over your data. [Update Vector Schema](/documentation/manage-data/collections/#update-vector-schema) covers the call.
+| What you need | What to use |
+|---|---|
+| Rank text stored in a payload field | [BM25 on a full-text index](/documentation/search/text-search/full-text-search/#bm25) with `scoring` enabled (Qdrant v1.20+). |
+| Rank documents without storing their text in the payload | [BM25 inference](/documentation/inference/inference-bm25/) with `Qdrant/bm25` to generate sparse vectors for documents and queries. |
+| Weight terms by context or match related terms | [Learned sparse vectors](/documentation/search/text-search/sparse-vector-search/) from miniCOIL or SPLADE. |
+| Require an exact SKU match | A [match filter](/documentation/search/filtering/#match) on a `keyword` field. It restricts results without changing their scores. |
+
+Both BM25 approaches add a second index and another search per query to a dense-only collection. The example and measurements here use BM25 inference, which adds one sparse vector per point. On one container serving one request at a time, the extra search raised median query latency by 0.60 to 1.47 ms. Measure the cost under your own concurrency and shard layout.
+
+Since Qdrant v1.18, you can add a named sparse vector with `create_vector_name` without recreating the collection. You still need to generate and upload sparse vectors for existing points. [Update Vector Schema](/documentation/manage-data/collections/#update-vector-schema) covers the call.
 
 A new collection declares both vector types from the start. The sparse vector needs the IDF modifier, which gives rare terms more weight than common ones. Without it, a common word can count as much as a part number.
 
@@ -105,7 +114,7 @@ client.create_collection(
 )
 ```
 
-The [hybrid search documentation](/documentation/search/text-search/hybrid-search/) covers indexing text and producing BM25 sparse vectors in every supported language.
+After you upsert the products, query both named vectors in one request.
 
 ```python
 from your_embedding_models import dense_embed
