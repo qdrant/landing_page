@@ -20,7 +20,7 @@ With exact search, you can compute the right answers once and use them to score 
 
 We ran into this last summer while working on [Qdrant-FineWeb-10B](/blog/qdrant-fineweb-10b-release/). The 10 billion vectors were only half the benchmark. Before we could release it in September, we needed an answer key for 120,000 queries.
 
-[Seth Ockerman](https://www.linkedin.com/in/sethockerman/), a computer science PhD student at UW-Madison, says the team initially expected to spend over **$5,000** on compute just to generate that answer key. He and Nathan LeRoy built [Supernova](https://github.com/qdrant-labs/supernova), Qdrant's open-source benchmarking toolkit, to bring that cost down.
+To compute those answers, [Seth Ockerman](https://www.linkedin.com/in/sethockerman/), a computer science PhD student at UW-Madison, and Nathan LeRoy built [Supernova](https://github.com/qdrant-labs/supernova), Qdrant's open-source benchmarking toolkit.
 
 In [their paper](https://arxiv.org/abs/2612.37646), Seth and his coauthors report running all 120,000 searches in **41.6 minutes for $32.41** in active EC2 compute. That includes the final merge and excludes startup and embedding generation.
 
