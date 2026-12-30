@@ -48,7 +48,7 @@ dense_size = points * replication_factor * dimensions * bytes_per_dim
 - **Disk only grows.** You can add disk space but not remove it, so add it in steps.
 - **Trade RAM for disk when cost matters.** [Quantization](/documentation/manage-data/quantization/) and the `cold` [memory tier](/documentation/manage-data/storage/#configuring-memmap-storage) reduce memory use. Plan more disk per GB of RAM when you use them.
 
-The full formulas for sparse vectors, payloads, and indexes are in [Capacity Planning](/documentation/capacity-planning/). To get a cost estimate, use the [Pricing Calculator](https://cloud.qdrant.io/calculator) or the [Sizing Calculator](https://sizing.qdrant.tech/estimate).
+The full formulas for sparse vectors, payloads, and indexes are in [Capacity Planning](/documentation/capacity-planning/). To get a cost estimate, use the [Pricing Calculator](https://cloud.qdrant.io/calculator).
 
 ## Create a Cluster
 
