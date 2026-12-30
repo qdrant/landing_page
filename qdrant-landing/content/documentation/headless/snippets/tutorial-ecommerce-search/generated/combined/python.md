@@ -1,62 +1,27 @@
 ```python
-from qdrant_client import models
-
-# Inputs: client and query_vector, plus COLLECTION, SHOPPER_LOCATION, TOP_K, EXACT,
-# CANDIDATE_LIMIT, and make_eligibility_filter() from the Step 2 snippet.
-RETURNS_WEIGHT = 0.08
-GEO_WEIGHT = 0.15
-DISTANCE_SCALE_M = 5_000.0
-
-returns_condition = models.FieldCondition(
-    key="free_returns", match=models.MatchValue(value=True)
+scale_m = 5_000
+distance = models.GeoDistance(
+    geo_distance=models.GeoDistanceParams(
+        origin=shopper, to="pickup_location",
+    )
 )
+params = models.DecayParamsExpression(
+    x=distance,
+    target=0,
+    scale=scale_m,  # Distance in meters
+    midpoint=0.5,  # Half the bonus at this distance
+)
+decay = models.GaussDecayExpression(gauss_decay=params)
 
-def make_proximity(origin: models.GeoPoint) -> models.GaussDecayExpression:
-    return models.GaussDecayExpression(
-        gauss_decay=models.DecayParamsExpression(
-            x=models.GeoDistance(
-                geo_distance=models.GeoDistanceParams(
-                    origin=origin, to="pickup_location"
-                )
-            ),
-            target=0.0,
-            scale=DISTANCE_SCALE_M,
-            midpoint=0.5,
-        )
+def with_proximity(weight: float) -> models.FormulaQuery:
+    proximity = models.MultExpression(mult=[weight, decay])
+    score = models.SumExpression(
+        sum=["$score", bonus, proximity],
     )
+    return models.FormulaQuery(formula=score)
 
-async def rank_products(
-    origin: models.GeoPoint = SHOPPER_LOCATION,
-    returns_weight: float = RETURNS_WEIGHT,
-    geo_weight: float = GEO_WEIGHT,
-    candidate_limit: int = CANDIDATE_LIMIT,
-    limit: int = TOP_K,
-) -> list[models.ScoredPoint]:
-    response = await client.query_points(
-        collection_name=COLLECTION,
-        prefetch=models.Prefetch(
-            query=query_vector,
-            filter=make_eligibility_filter(origin),
-            params=EXACT,
-            limit=candidate_limit,
-        ),
-        query=models.FormulaQuery(
-            formula=models.SumExpression(
-                sum=[
-                    "$score",
-                    models.MultExpression(mult=[returns_weight, returns_condition]),
-                    models.MultExpression(
-                        mult=[geo_weight, make_proximity(origin)]
-                    ),
-                ]
-            )
-        ),
-        limit=limit,
-        with_payload=True,
-    )
-    return response.points
-
-combined = await rank_products()
-for point in combined:
-    print(f"{point.score:.3f}  {(point.payload or {})['product_name']}")
+proximity_weight = 0.06
+combined = with_proximity(proximity_weight)
+ranked = rank_offers(combined)
+show("Free returns and proximity", ranked)
 ```

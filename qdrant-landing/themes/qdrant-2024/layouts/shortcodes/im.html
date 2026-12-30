@@ -72,13 +72,15 @@
 </div>
 {{- else if eq $kind "section" -}}
 {{- $align := .Get "align" | default "left" -}}
-<section class="im-section{{ if .Get "glow" }} im-lights{{ end }}{{ if .Get "compact" }} im-section--compact{{ end }}{{ if .Get "sub" }} im-section--sub{{ end }}"{{ with .Get "id" }} id="{{ . }}"{{ end }}>
+{{- $headingAnchor := and (eq $page.Params.tutorial_style "interactive") (.Get "title") (.Get "id") -}}
+<section class="im-section{{ if .Get "glow" }} im-lights{{ end }}{{ if .Get "compact" }} im-section--compact{{ end }}{{ if .Get "sub" }} im-section--sub{{ end }}"{{ if not $headingAnchor }}{{ with .Get "id" }} id="{{ . }}"{{ end }}{{ end }}>
   <div class="im-wrap">
     {{ if or (.Get "eyebrow") (.Get "title") (.Get "intro") }}
     <div class="im-head im-head--{{ $align }}">
-      <div>
+      {{/* AnchorJS links the title to the start of the step, including its eyebrow. */}}
+      <div{{ with $headingAnchor }} id="{{ . }}"{{ end }}>
         {{ with .Get "eyebrow" }}<span class="im-eyebrow">{{ . }}</span>{{ end }}
-        {{ with .Get "title" }}<h2>{{ . }}</h2>{{ end }}
+        {{ with .Get "title" }}<h2{{ with $headingAnchor }} data-anchor-id="{{ . }}"{{ end }}>{{ . }}</h2>{{ end }}
         {{ if ne $align "split" }}{{ with .Get "intro" }}<p class="im-sub">{{ $page.RenderString $inline . }}</p>{{ end }}{{ end }}
       </div>
       {{ if eq $align "split" }}

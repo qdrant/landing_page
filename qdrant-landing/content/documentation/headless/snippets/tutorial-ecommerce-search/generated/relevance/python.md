@@ -1,31 +1,20 @@
 ```python
-# Inputs: label_by_id (product ID to WANDS label), filtered (all eligible offers from
-# the Step 2 snippet), combined (the top five from the Step 4 snippet), and TOP_K.
-GRADE = {"Exact": 2, "Partial": 1, "Irrelevant": 0}
+from math import log2
 
-def dcg(grades: list[int]) -> float:
+def dcg(values: list[int]) -> float:
+    # Give higher ranks more credit.
     return sum(
-        (2**grade - 1) / math.log2(rank + 2) for rank, grade in enumerate(grades)
+        (2**grade - 1) / log2(rank + 1)
+        for rank, grade in enumerate(values, 1)
     )
 
-eligible_grades = sorted(
-    (GRADE[label_by_id[point.id]] for point in filtered), reverse=True
-)
-ideal_dcg = dcg(eligible_grades[:TOP_K])
-audit_rows = []
-for policy, hits in [
-    ("semantic + eligibility", filtered[:TOP_K]),
-    ("combined", combined),
-]:
-    grades = [GRADE[label_by_id[point.id]] for point in hits]
-    audit_rows.append(
-        {
-            "policy": policy,
-            "NDCG@5 (eligible judged pool)": dcg(grades) / ideal_dcg
-            if ideal_dcg
-            else None,
-            "labels in rank order": [label_by_id[point.id] for point in hits],
-        }
-    )
-print(pd.DataFrame(audit_rows).round(4))
+# WANDS labels are specific to the original query.
+if query_text == "writing desk":
+    grades_in_stock = [labels[int(hit.id)] for hit in reference]
+    ideal = sorted(grades_in_stock, reverse=True)[:5]
+    for name, hits in [("Filtered", reference[:5]), ("Boosted", ranked)]:
+        scores = [labels[int(hit.id)] for hit in hits]
+        print(name, "NDCG@5:", dcg(scores) / dcg(ideal))
+else:
+    print("NDCG skipped: no ratings for this query.")
 ```

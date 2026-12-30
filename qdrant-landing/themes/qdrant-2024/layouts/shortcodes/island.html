@@ -25,6 +25,10 @@
     title   Optional. Shared caption (markdown) for the island and its fallback.
     width   Optional. "600" -> 600px, "90%" -> 90%; sizes the illustration and centers it. Empty -> full width.
     ratio   Optional. Reserved aspect-ratio of the illustration. Default "16 / 9".
+    baselineSnippet  Optional read-only starting point for comparing two queries.
+    liveSnippet  Optional generated snippet, e.g. "my-tutorial/generated/example/python.md".
+                 The island moves its highlighted block into place when ready.
+    Both snippet types include the same code in Markdown and the no-JavaScript fallback.
     Any other named param is an option for the island itself: it reaches
     mount(node, ctx) as a string in ctx.options, e.g. controls="false" ->
     ctx.options.controls === "false". Each island documents its own options.
@@ -71,9 +75,14 @@
 {{- $ratio := .Get "ratio" | default "16 / 9" -}}
 {{- $title := .Get "title" | default "" -}}
 {{- $fallback := trim (.Inner | default "") "\n " -}}
+{{- $snippet := "" -}}
+{{- with or (.Get "baselineSnippet") (.Get "liveSnippet") -}}
+  {{- $file := printf "content/documentation/headless/snippets/%s" . -}}
+  {{- $snippet = $page.RenderString (partial "common/code-blocks/highlight-lines.html" (dict "source" (readFile $file) "lines" ($.Get "highlightLines"))) -}}
+{{- end -}}
 {{- $options := dict -}}
 {{- range $k, $v := .Params -}}
-  {{- if not (in (slice "path" "title" "width" "ratio") $k) -}}
+  {{- if not (in (slice "path" "title" "width" "ratio" "liveSnippet" "baselineSnippet" "highlightLines") $k) -}}
     {{- $options = merge $options (dict $k (string $v)) -}}
   {{- end -}}
 {{- end -}}
@@ -101,7 +110,14 @@
       <span class="island__spinner-dot"></span>
       <span class="island__spinner-dot"></span>
     </div>
-    <div class="island__mount"></div>
+    <div class="island__mount">
+      {{- if .Get "baselineSnippet" -}}
+        <div data-baseline hidden>{{ $snippet }}</div>
+      {{- else if .Get "liveSnippet" -}}
+        <qdrant-live-code hidden data-shortcode="live-code">{{ $snippet }}</qdrant-live-code>
+      {{- end -}}
+    </div>
   </div>
+  {{ if $snippet }}<div class="island__snippet">{{ $snippet }}</div>{{ end }}
   {{ with $title }}<figcaption class="island__caption">{{ $page.RenderString . }}</figcaption>{{ end }}
 </figure>

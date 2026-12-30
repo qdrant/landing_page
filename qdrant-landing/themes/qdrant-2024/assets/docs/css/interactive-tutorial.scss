@@ -1,0 +1,279 @@
+// Geo Search's immersive components in the space beside the docs sidebar.
+@use 'immersive';
+@use 'bootstrap-tools' as docs;
+
+// Let the immersive sections paint to the edges of the reading pane.
+// The gutters and reading width belong to their contents.
+.documentation .documentation__container,
+.documentation .documentation__content {
+  padding-inline: 0;
+}
+
+.docs-tutorial {
+  container-type: inline-size;
+  --tutorial-gutter: 1rem;
+
+  @include docs.media-breakpoint-up(xl) {
+    --tutorial-gutter: 2.5rem;
+  }
+
+  .docs-page-top,
+  .im-wrap,
+  &__end,
+  .docs-footer {
+    max-width: min(1110px, 100% - 2 * var(--tutorial-gutter));
+    margin-inline: auto;
+  }
+
+  .im-wrap {
+    container-type: inline-size;
+    padding-inline: 0;
+  }
+
+  .docs-page-top {
+    margin-bottom: 1rem;
+  }
+
+  // The breadcrumb row owns the copy button at every width without a right rail.
+  .docs-page-top__actions {
+    display: flex;
+  }
+
+  &__end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 2rem;
+    border-top: 1px solid docs.$neutral-20;
+
+    .docs-feedback {
+      padding: 0;
+    }
+
+    @include docs.media-breakpoint-down(lg) {
+      justify-content: center;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    .table-of-contents__link {
+      margin: 0;
+    }
+  }
+}
+
+.im {
+  // Match the documentation background in both themes.
+  background: transparent;
+
+  .im-hero__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5cqi, 4rem);
+    padding-block: clamp(3rem, 7cqi, 6rem);
+
+    &:not(:has(> :last-child > *)) {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  // AnchorJS inherits the first line's height even when its icon is smaller.
+  h1,
+  h2 {
+    line-height: 1.1em;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 4.8cqi, 3.5rem);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4cqi, 3rem);
+  }
+
+  .im-head h2:first-child {
+    margin-top: 0;
+  }
+
+  // Match the guide heading sizes used by AnchorJS. Leave room for the
+  // left-hand link when the tutorial gutter narrows to 1rem.
+  h1 .anchorjs-link {
+    font-size: docs.$spacer * 2 !important;
+  }
+
+  h2 .anchorjs-link {
+    font-size: docs.$spacer * 1.75 !important;
+  }
+
+  h3 .anchorjs-link {
+    font-size: docs.$spacer * 1.5 !important;
+  }
+
+  @include docs.media-breakpoint-down(xl) {
+    .im-eyebrow,
+    h1,
+    h2 {
+      padding-left: 1.25rem;
+    }
+  }
+
+  .im-section--compact {
+    padding-block: clamp(1.75rem, 4cqi, 2.5rem);
+  }
+
+  .im-section--compact .im-cells {
+    margin-top: 1.5rem;
+  }
+
+  .im-hero .im-frame {
+    padding: clamp(1rem, 2cqi, 1.5rem);
+    border-radius: 1rem;
+    box-shadow: 0 40px 80px -40px var(--im-glow-a);
+  }
+
+  // Let text fallbacks wrap without clipping on narrow screens.
+  .island__fallback:not(:has(img)) {
+    position: static;
+  }
+
+  .im-frame {
+    h3 {
+      font-size: 1.375rem;
+      margin: 0;
+    }
+
+    p {
+      margin: 0.75rem 0 0;
+      color: var(--im-muted);
+      font-size: 1rem;
+    }
+
+    table {
+      width: 100%;
+      margin-block: 1.25rem;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      text-wrap: balance;
+
+      &:last-of-type {
+        margin-bottom: 0;
+      }
+    }
+
+    th,
+    td {
+      padding: 0.625rem 0.25rem;
+      border-bottom: 1px solid var(--im-line-2);
+    }
+
+    th {
+      color: var(--im-muted);
+      font-weight: 500;
+    }
+
+    > table tr:has(td strong) {
+      background: var(--im-violet-soft);
+    }
+  }
+
+  .chroma .line {
+    font-size: 0.875rem;
+  }
+
+  .chroma .line.hl {
+    margin-left: -0.5rem;
+    padding-left: 0.5rem;
+    background-color: rgba(139, 123, 255, 0.16);
+    box-shadow: -3px 0 #a99bff;
+  }
+
+  // Let the shared immersive code styles wrap long lines in narrow cells.
+  .chroma .line .cl {
+    min-width: 0;
+  }
+
+  .chroma .line:first-child {
+    padding-right: 2rem;
+  }
+
+  .tabs__panel {
+    color: docs.$neutral-70;
+  }
+
+  // Use the docs article link treatment for prose, including links in tabs.
+  .im-body a:not([class]) {
+    color: docs.$link-color;
+    text-decoration: docs.$link-decoration;
+    text-underline-offset: auto;
+
+    &:hover {
+      color: docs.$link-hover-color;
+      text-decoration: underline;
+    }
+
+    > code {
+      color: inherit;
+    }
+  }
+
+  // Keep every step readable without JavaScript.
+  @media (scripting: none) {
+    // Without the theme switcher the docs shell defaults to dark.
+    html:not([data-theme]) & { @include immersive.im-dark; }
+
+    .tabs__list { display: none; }
+
+    .tabs__panel {
+      // Override Bootstrap's [hidden] utility when tabs cannot be switched.
+      display: block !important;
+      content-visibility: visible;
+      padding: 0;
+      border: none;
+
+      &::before {
+        content: attr(data-label);
+        display: block;
+        margin-block: 1rem 0.5rem;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .im-section > .im-wrap > .highlight {
+    margin-top: 1.5rem;
+  }
+}
+
+[data-theme='light'] .im .tabs__panel {
+  color: docs.$neutral-30;
+}
+
+[data-theme='light'] .docs-tutorial__end {
+  border-color: docs.$neutral-90;
+}
+
+@container (max-width: 852px) {
+  .im .im-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 500px) {
+  .im .tabs__list::after { flex: none; }
+
+  .im .tabs__tab {
+    flex: 1;
+    padding-inline: 0.25rem;
+    white-space: normal;
+  }
+}

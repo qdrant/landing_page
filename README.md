@@ -430,6 +430,30 @@ The build reports missing stacks or descriptions, and resource URLs that no long
 
 Only `tutorials-search-engineering/_index.md` may declare the old hub aliases `/documentation/how-to/` and `/documentation/tutorials/`. Hugo writes one alias page per URL, so a second page with the same alias overwrites it.
 
+##### Interactive tutorials in the docs layout
+
+Run this from `qdrant-landing/` to create a draft.
+
+```bash
+hugo new content --kind interactive-tutorial documentation/tutorials-search-engineering/my-tutorial.md
+```
+
+Create the category reference in the same change. For example, copy [the Search Quality reference](qdrant-landing/content/documentation/tutorials-search-quality/ref-ecommerce-search.md) to `content/documentation/tutorials-search-quality/ref-my-tutorial.md`, set `reference: /documentation/tutorials-search-engineering/my-tutorial`, and choose a sidebar `weight`.
+
+Keep `draft: true` on **both files** until publication. The draft preview needs the reference to place the tutorial in a category. Production excludes the draft page, so a published reference to it breaks the build. Publish both files together.
+
+The page keeps the regular docs header, breadcrumbs, left sidebar, feedback, and footer. Use a short `nav_title` for the sidebar and final breadcrumb. Copy as Markdown shares the breadcrumb row on desktop and sits under it on phones. The other page actions follow the tutorial.
+
+- Set `tutorial_style: interactive` on a regular tutorial. Leave `layout` unset. Only opted-in pages load the tutorial styles and only those with islands load the navigation adjustment.
+- Use the flat `im` hero and end-hero pair for the page title, lead, and links. Place an optional `frame` with a Markdown table, a `card` with a snippet, or an `island` beside the text. Use `im` section and end-section pairs for steps. Link hero buttons directly to section IDs, such as `#setup`. The same components as [Geo Search](qdrant-landing/content/documentation/tutorials-search-engineering/geo-search.md) produce plain headings in Markdown.
+- Keep prose, `code-snippet`, `prompt`, and `island` calls in normal Markdown with blank lines between them. Give each island a text fallback or an image with alt text that explains the result. Size interactive layouts with container queries against the article width, which changes when the sidebars appear.
+- Keep the core query visible. Use [tabs](#-tabs) for alternative ways to follow along. Show Qdrant Cloud before Local Qdrant. Keep each setup self-contained and include shared Python blocks only once in Markdown. Separate consecutive snippets with prose so they stay in reading order instead of becoming language tabs.
+- Wrap browser controls, download links, and instructions for using Copy as Markdown in `{{< web-only >}}...{{< /web-only >}}`. Use `agents-only` for the filename, execution order, and expected results. Keep one copy of each shared snippet outside both wrappers. Wrap any repeated copies in `web-only`. Test the code in order from the generated `index.md`.
+- To emphasize changes between examples, add `highlightLines="8-12 16-17"` to a single-language `code-snippet` or an `island` with a snippet. Count from the first line of generated code, including blank lines. Chroma highlights those lines in HTML only. Copied code and Markdown stay plain.
+- For editable Python, add `liveSnippet="tutorial-ecommerce-search/generated/filter/python.md"` to the island. The path is relative to `content/documentation/headless/snippets/`. For a read-only example, use `baselineSnippet` instead. The island receives the highlighted block under `[data-baseline]`. Both options include the same code in Markdown and the no-JavaScript fallback. Show one complete, copyable implementation per step so an edit cannot be overwritten by a second copy of the defaults. See [the live code editor](qdrant-landing/themes/qdrant-2024/assets/shortcodes/live-code/README.md) for numeric fields, optional lines, choices, and preview callbacks.
+- Use `{{< im kind="cells" cols=2 >}}` to compare options. For an explanation beside a result, use `pairs=true` on the first `cell` to separate its paragraphs and wrap the table or figure in a `frame` inside the second cell. The [starter template](qdrant-landing/archetypes/interactive-tutorial.md) shows the complete pattern. Keep each cell understandable in sequence on phones and in Markdown.
+- For related links, see the optional `im` cells in [the e-commerce tutorial](qdrant-landing/content/documentation/tutorials-search-engineering/ecommerce-search.md). Preview both HTML and `index.md`. Check the first jump to a late step on a phone and desktop before the figures have loaded.
+
 #### Courses
 
 The sidebar lists each section of `content/course/` by `weight`. To add an external course, create a page in `content/learn/` with `type: external-link`, `external_url`, `weight`, `partition: learn`, and `sitemapExclude: true`. The `ref-courses-*.md` files are examples.
@@ -1038,7 +1062,7 @@ Run `qcloud cluster create`.
 - Write the tab content as regular Markdown. `code-snippet` works inside a tab. Other shortcodes that output indented HTML don't yet: see how `code-snippet.html` de-indents its output.
 - Leave a blank line after a shortcode inside a tab, or the text that follows renders as raw text.
 - Use `{{< >}}`, not `{{% %}}`. Headings inside a tab don't appear in the page's table of contents.
-- In the Markdown version of a page (`index.md`), every tab appears in order, under its label in bold.
+- In the Markdown version of a page (`index.md`), each tab appears in order under its bold label. Tabs containing only `web-only` content are omitted.
 
 ## SEO
 

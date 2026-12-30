@@ -1,0 +1,26 @@
+{{- /* Shared by the docs and article rail, and the interactive tutorial footer. */ -}}
+{{- with .page -}}
+<li class="table-of-contents__link">
+  <a href="{{ .Permalink }}index.md" target="_blank">
+    {{ partial "common/svg" "markdown.svg" }}
+    View as Markdown
+  </a>
+</li>
+{{ if and $.copy (.OutputFormats.Get "markdown") }}
+  <li class="table-of-contents__link">
+    {{ partial "common/copy-markdown/button.html" (dict "page" . "glyph" "outline") }}
+  </li>
+{{ end }}
+<li class="table-of-contents__link">
+  <a href="{{ .Site.Params.githubDocPrefix }}{{ path.Clean .File.Path }}" target="_blank">
+    {{ partial "common/svg" "github.svg" }}
+    Edit on Github
+  </a>
+</li>
+<li class="table-of-contents__link">
+  <a href="{{ .Site.Params.githubIssueLink }}" target="_blank">
+    {{ partial "common/svg" "bug.svg" }}
+    Create an issue
+  </a>
+</li>
+{{- end -}}

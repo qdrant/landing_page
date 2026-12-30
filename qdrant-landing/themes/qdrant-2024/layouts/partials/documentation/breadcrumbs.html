@@ -1,10 +1,14 @@
 {{- $trail := partial "documentation/breadcrumb-trail.html" . -}}
+{{- $title := .Params.title -}}
+{{- if eq .Params.tutorial_style "interactive" -}}
+  {{- $title = .Params.nav_title | default $title -}}
+{{- end -}}
 <ul class="docs-breadcrumbs">
   {{ range $trail }}
     <li class="docs-breadcrumbs__crumb"><a href="{{ .url }}">{{ .name }}</a></li>
     <li class="docs-breadcrumbs__crumb-separator"></li>
   {{ end }}
-  <li class="docs-breadcrumbs__crumb">{{ .Params.title | safeHTML }}</li>
+  <li class="docs-breadcrumbs__crumb">{{ $title | safeHTML }}</li>
 </ul>
 {{- /* The same trail as BreadcrumbList structured data, ending with this page. */ -}}
 {{- $items := slice -}}

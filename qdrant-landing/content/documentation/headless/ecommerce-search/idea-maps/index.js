@@ -16,7 +16,7 @@
  * OpenStreetMap data from amsterdam-basemap.json. (c) OpenStreetMap contributors, ODbL.
  *
  * Boost map: score = similarity + w_returns * free_returns + w_geo * decay(distance),
- * with the tutorial defaults 0.08 and 0.15 and the Gaussian decay of the
+ * with the stronger proximity boost from Step 5 (0.08 and 0.15) and the Gaussian decay of the
  * tutorial (scale 5 km, midpoint 0.5).
  *
  * Styles read the --im-* tokens of the immersive layout.
@@ -130,9 +130,8 @@ export async function mount(node) {
   });
 
   node.classList.add('eci');
-  node.replaceChildren();
   const grid = html('div', { class: 'eci-grid' });
-  node.append(grid);
+  node.replaceChildren(grid);
 
   const km = (v) => (v / 100).toFixed(2);
   const polyPath = (polys) => polys.map((rs) => rs.map((r) => 'M' + r.map((v, i) => (i % 2 ? ',' : i ? 'L' : '') + km(v)).join('') + 'Z').join('')).join('');
@@ -202,20 +201,22 @@ export async function mount(node) {
     return p;
   }
 
-  const A = panel('filter', 'Geo Filter Removes Offers', 'Map with an adjustable radius that keeps nearby offers and removes the others');
-  const B = panel('boost', 'Score Boosting Reorders Offers', 'Map where free returns and proximity reorder the offers inside a 15-kilometer radius');
-  const C = panel('decay', 'Decay Function Fades the Bonus', 'Map where a decay function turns distance into a bonus');
+  const A = panel('filter', 'Filter by Pickup Radius', 'Map with an adjustable radius that keeps nearby offers and removes the others');
+  const B = panel('boost', 'Boost Preferred Offers', 'Map where free returns and proximity reorder the offers inside a 15-kilometer radius');
+  const C = panel('decay', 'Extend the Reach of the Bonus', 'Map where increasing the scale lets farther offers keep more of the proximity bonus');
 
   const sA = slider('Radius', 2, 20, 0.5, RADIUS, 'Pickup radius in kilometers');
   const aInfo = html('span', { class: 'eci-info' });
   A.extra.append(sA.row, aInfo);
   A.radius = RADIUS;
-  const sBr = slider('Free returns', 0, 0.3, 0.01, 0.08, 'Free-returns weight');
-  const sBg = slider('Proximity', 0, 0.5, 0.01, 0.15, 'Proximity weight');
-  B.extra.append(sBr.row, sBg.row);
-  B.wr = 0.08;
-  B.wg = 0.15;
-  const sC = slider('Scale', 1, 15, 0.5, SCALE, 'Decay scale in kilometers');
+  const sBr = slider('Free returns', 0, 0.3, 0.01, RETURNS_W, 'Free-returns weight');
+  const sBg = slider('Proximity', 0, 0.5, 0.01, GEO_W, 'Proximity weight');
+  sBr.row.classList.add('eci-returns');
+  const bInfo = html('span', { class: 'eci-info' });
+  B.extra.append(sBr.row, sBg.row, bInfo);
+  B.wr = RETURNS_W;
+  B.wg = GEO_W;
+  const sC = slider('Half bonus at', 1, 15, 0.5, SCALE, 'Distance in kilometers where offers get half the bonus');
   const cInfo = html('span', { class: 'eci-info' });
   C.extra.append(sC.row, cInfo);
   C.scale = SCALE;
@@ -269,7 +270,7 @@ export async function mount(node) {
     items.forEach((o, k) => {
       const ok = dist(A, o) <= A.radius;
       if (ok) n++;
-      place(A, k, 4.5, ok ? (o.ret ? 'is-ret' : '') : 'is-off');
+      place(A, k, 4.5, ok ? '' : 'is-off');
     });
     // The best text match is ringed: red when the filter removes it, teal when it stays.
     const best = items[0];
@@ -277,7 +278,7 @@ export async function mount(node) {
     sA.out.textContent = `${A.radius.toFixed(1)} km`;
     sA.input.value = String(A.radius);
     sA.input.setAttribute('aria-valuetext', `${A.radius.toFixed(1)} kilometers`);
-    aInfo.textContent = `${n} of ${items.length} offers eligible`;
+    aInfo.textContent = `${n} of ${items.length} in range · Best match ${dist(A, best) > A.radius ? 'excluded' : 'kept'}`;
   }
 
   function renderB() {
@@ -294,14 +295,25 @@ export async function mount(node) {
     sBr.out.textContent = B.wr.toFixed(2);
     sBg.out.textContent = B.wg.toFixed(2);
     if (!scored.length) {
+      bInfo.textContent = 'No offers in range';
       B.svg.setAttribute('aria-label', 'Map with no eligible offers inside the radius');
       return;
     }
+    const winner = scored[0];
+    const rank = 1 + scored.filter((s) => s.o.sim > winner.o.sim).length;
+    const change = rank === 1 ? 'Stays #1' : `#${rank} → #1`;
+    const bonus = winner.score - winner.o.sim;
+    bInfo.textContent = bonus
+      ? `${change} · ${winner.o.sim.toFixed(3)} + ${bonus.toFixed(3)} = ${winner.score.toFixed(3)}`
+      : 'The best match wins without a bonus';
     const lo = Math.min(...scored.map((s) => s.score));
     const hi = Math.max(...scored.map((s) => s.score));
     scored.forEach((s) => place(B, s.k, 3.2 + (6.5 * (s.score - lo)) / (hi - lo || 1), s.o.ret ? 'is-ret' : ''));
-    // Rank badges sit above their offers and are pushed apart where offers crowd together.
-    const badges = scored.slice(0, 3).map((s) => ({ s, x: X(B, s.o.x), y: Y(B, s.o.y) - 18 }));
+    // Place ranks outward from the shopper, then separate crowded badges.
+    const badges = scored.slice(0, 5).map((s) => {
+      const angle = Math.atan2(B.pin.y - s.o.y, s.o.x - B.pin.x);
+      return { s, x: X(B, s.o.x) + 21 * Math.cos(angle), y: Y(B, s.o.y) + 21 * Math.sin(angle) };
+    });
     for (let it = 0; it < 30; it++)
       for (let i = 0; i < badges.length; i++)
         for (let j = i + 1; j < badges.length; j++) {
@@ -322,18 +334,27 @@ export async function mount(node) {
       el('circle', { r: 9.5 }, g);
       el('text', { 'text-anchor': 'middle', y: 4 }, g).textContent = String(i + 1);
     });
-    B.svg.setAttribute('aria-label', `Map where the top three offers are ${scored.slice(0, 3).map((s) => s.o.name).join(', ')}`);
+    B.svg.setAttribute('aria-label', `Top offers in rank order: ${badges.map(({ s }) => s.o.name).join(', ')}`);
   }
 
   function renderC() {
     size(C);
     setHeat(C, C.scale);
     circle(C.zone, C, C.scale);
-    items.forEach((o, k) => place(C, k, 2.5 + 7.5 * decayAt(dist(C, o), C.scale), o.ret ? 'is-ret' : ''));
+    items.forEach((o, k) => place(C, k, 2.5 + 7.5 * decayAt(dist(C, o), C.scale), ''));
+    // Track the same offer as the shopper moves or the scale changes.
+    const sample = items[1];
+    const km = dist(C, sample);
+    const share = Math.round(100 * decayAt(km, C.scale));
+    const x = X(C, sample.x);
+    const y = Y(C, sample.y);
+    C.rankLayer.replaceChildren();
+    el('circle', { class: 'eci-sample', cx: x, cy: y, r: 12 }, C.rankLayer);
+    el('text', { class: 'eci-share', x: x + 16, y: y + 5 }, C.rankLayer).textContent = `${share}%`;
     sC.out.textContent = `${C.scale.toFixed(1)} km`;
     sC.input.value = String(C.scale);
     sC.input.setAttribute('aria-valuetext', `${C.scale.toFixed(1)} kilometers`);
-    cInfo.textContent = `Half the bonus at ${C.scale.toFixed(1)} km, a tenth at ${(C.scale * Math.sqrt(Math.log(0.1) / Math.log(0.5))).toFixed(1)} km`;
+    cInfo.textContent = `At ${km.toFixed(1)} km, this offer gets ${share}% of the bonus`;
   }
 
   const renderers = new Map([[A, renderA], [B, renderB], [C, renderC]]);

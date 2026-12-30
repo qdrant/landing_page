@@ -6,7 +6,7 @@ loads it; the marketing design, the blog included, has none.
 
 | File | What it does |
 |---|---|
-| `heading-anchors.js` | Adds the links with the `anchor-js` library to headings in `.documentation-article`, and copies the URL on click. Its `.qdrant-post__body` selector is left from the old design's post layout, which no template renders now. |
+| `heading-anchors.js` | Adds the links with the `anchor-js` library to headings in `.documentation-article` and interactive tutorials (`.docs-tutorial .im-body`), and copies the URL on click. Its `.qdrant-post__body` selector is left from the old design's post layout, which no template renders now. |
 | `heading-anchors.scss` | The "Copied" toast. |
 
 ## How a part uses it

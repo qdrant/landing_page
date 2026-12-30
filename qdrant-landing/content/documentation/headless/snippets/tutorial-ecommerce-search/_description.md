@@ -1,1 +1,1 @@
-Search real WANDS products with simulated pickup offers. Apply stock and radius filters, then combine free-returns and geographic score boosts. These Python blocks accompany the e-commerce search tutorial and its runnable notebook.
+Rank product offers with stock and pickup filters, a free returns bonus, and Gaussian distance decay. Compare candidate limits, recall@5, and NDCG@5 using Wayfair WANDS.

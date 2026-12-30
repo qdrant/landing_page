@@ -10,36 +10,27 @@
  *
  * with decay(d) = exp(ln(0.5) * (d / 5000 m)^2), the Gaussian decay of the
  * tutorial (scale 5 km, midpoint 0.5), over the products that pass the stock and
- * 15 km pickup requirements from the default shopper location. The numbers match
- * the notebook run: with the tutorial weights (0.08 and 0.15) the top five are
- * products 18777, 24264, 12456, 32394, and 9000.
+ * 15 km pickup requirements from the default shopper location.
  *
  * Real data: product names, WANDS labels, and the cosine similarity to the query
- * from BGE small English v1.5, exported from the companion notebook run
+ * from BGE small English v1.5, stored in the static fixture
  * (static/articles_data/ecommerce-search/wands-418.json). Simulated, as in the
  * tutorial: pickup coordinates, stock, and free returns.
  *
- * NDCG@5 follows the notebook: gain 2^grade - 1 (Exact 2, Partial 1,
- * Irrelevant 0), discount log2(rank + 1), normalized by the best top five of the
- * same eligible pool.
- *
- * Styles read the --im-* tokens of the immersive layout, so this island belongs
- * inside that layout.
+ * Colors follow the documentation theme.
  */
 
 const DATA_URL = '/articles_data/ecommerce-search/wands-418.json';
 const NS = 'http://www.w3.org/2000/svg';
-const LABELS = ['Irrelevant', 'Partial', 'Exact'];
 const MAX_DISTANCE_M = 15000;
-const DISTANCE_SCALE_M = 5000;
-const SHOWN = 8;
-// The same ranges and steps as the weight sliders of the idea maps.
+const CANDIDATES = 25; // Same prefetch limit as rank_offers in the tutorial.
+const SHOWN = 5;
 const RETURNS_MAX = 0.3;
 const GEO_MAX = 0.5;
-const PRESETS = [
-  ['Similarity only', 0, 0],
-  ['Tutorial weights', 0.08, 0.15],
-];
+
+// Steps can load in any order. Reuse earlier edits as the Python script does.
+let returnsWeight = 0.08;
+let refreshProximity;
 
 function html(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -68,10 +59,63 @@ function haversine(lat1, lon1, lat2, lon2) {
   return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-const decay = (meters) => Math.exp(Math.log(0.5) * (meters / DISTANCE_SCALE_M) ** 2);
-const dcg = (grades) => grades.reduce((sum, g, rank) => sum + (2 ** g - 1) / Math.log2(rank + 2), 0);
+// All three profiles have a midpoint of 0.5 at one scale.
+const profiles = {
+  GaussDecayExpression: x => 0.5 ** (x * x),
+  ExpDecayExpression: x => 0.5 ** x,
+  LinDecayExpression: x => Math.max(0, 1 - 0.5 * x),
+};
 
-export async function mount(node) {
+function offerName(offer) {
+  const name = offer.name.replace(/ writing desk.*/, '');
+  return name[0].toUpperCase() + name.slice(1);
+}
+
+// Step 3 isolates a single bonus. Keep the candidates and their original
+// scores fixed so every rank change can be traced to the returns policy.
+function mountReturns(node, code, pool) {
+  const results = html('div', { class: 'ecs-pane ecs-returns' });
+  const summary = html('div', { class: 'ecs-summary', role: 'status' });
+  const table = html('table', { class: 'ecs-offers' });
+  const head = html('tr');
+  for (const title of ['Rank', 'Offer', 'Score']) {
+    head.append(html('th', { scope: 'col', text: title }));
+  }
+  const body = html('tbody');
+  table.append(html('thead', {}, head), body);
+  results.append(html('span', { class: 'ecs-title', text: 'Top 5 by final score' }), table, summary);
+  node.replaceChildren(html('div', { class: 'ecs-lab ecs-body' },
+    html('div', { class: 'ecs-pane' }, html('span', { class: 'ecs-title', text: 'Boost free returns' }), code),
+    results
+  ));
+
+  code.configure({
+    returns_weight: { label: 'Free returns weight', min: 0, max: RETURNS_MAX, decimals: 2 },
+  }, ({ returns_weight: weight }) => {
+    returnsWeight = weight;
+    refreshProximity?.();
+    const top = pool.map(p => ({ ...p, score: p.sim + weight * p.ret }))
+      .sort((a, b) => b.score - a.score).slice(0, SHOWN);
+    body.replaceChildren(...top.map((p, i) => {
+      const rank = i + 1;
+      const change = p.simRank === rank ? String(rank) : `${p.simRank} → ${rank}`;
+      const offer = html('th', { scope: 'row', text: offerName(p), title: p.name });
+      if (p.ret) offer.append(html('span', { class: 'ecs-perk', text: 'Free returns' }));
+      return html('tr', {},
+        html('td', { text: change, 'aria-label': `Rank ${p.simRank} before boosting, ${rank} after` }),
+        offer,
+        html('td', { text: p.score.toFixed(3) })
+      );
+    }));
+
+    const preferred = top.find(p => p.ret);
+    summary.textContent = weight === 0
+      ? 'With no bonus, similarity alone determines the order.'
+      : `${offerName(preferred)}: ${preferred.sim.toFixed(3)} + ${weight.toFixed(2)} = ${preferred.score.toFixed(3)}`;
+  });
+}
+
+export async function mount(node, { options }) {
   let data;
   try {
     const response = await fetch(DATA_URL);
@@ -85,107 +129,53 @@ export async function mount(node) {
 
   // Candidates: stock and pickup radius, as in the tutorial's eligibility filter.
   const [lat0, lon0] = data.origin;
-  const pool = [];
+  const eligible = [];
   for (let i = 0; i < data.id.length; i++) {
     if (data.lat[i] === null || (data.flags[i] & 1) === 0) continue;
     const d = haversine(lat0, lon0, data.lat[i], data.lon[i]);
     if (d > MAX_DISTANCE_M) continue;
-    pool.push({
+    eligible.push({
       id: data.id[i],
       name: data.name[i],
-      label: data.label[i],
       sim: data.sim[i],
       ret: (data.flags[i] >> 1) & 1,
       d,
-      decay: decay(d),
     });
   }
-  const simOrder = pool.slice().sort((a, b) => b.sim - a.sim);
-  simOrder.forEach((p, r) => {
-    p.simRank = r + 1;
-  });
-  const idealDcg = dcg(
-    pool
-      .map((p) => p.label)
-      .sort((a, b) => b - a)
-      .slice(0, 5)
-  );
 
-  const state = { returns: 0.08, geo: 0.15 };
-
-  /* ---- DOM ---------------------------------------------------------------- */
+  const pool = eligible.sort((a, b) => b.sim - a.sim).slice(0, CANDIDATES);
+  const code = node.querySelector('qdrant-live-code');
   node.classList.add('ecs');
+  if (options.mode === 'returns') {
+    pool.forEach((p, r) => { p.simRank = r + 1; });
+    mountReturns(node, code, pool);
+    node.dispatchEvent(new CustomEvent('island:ready', { bubbles: true }));
+    return;
+  }
+
   node.replaceChildren();
   const lab = html('div', { class: 'ecs-lab' });
   node.append(lab);
 
-  const bar = html('div', { class: 'ecs-bar' });
-  const mkSlider = (label, key, max, ariaLabel) => {
-    const input = html('input', { type: 'range', min: '0', max: String(max), step: '0.01', 'aria-label': ariaLabel });
-    const value = html('span', { class: 'ecs-val' });
-    input.addEventListener('input', () => {
-      state[key] = Number(input.value);
-      render();
-    });
-    const group = html('div', { class: 'ecs-slider' }, html('span', { class: 'ecs-label', text: label }), html('div', { class: 'ecs-slider-row' }, input, value));
-    return { group, input, value };
-  };
-  const returnsCtl = mkSlider('Free returns weight', 'returns', RETURNS_MAX, 'Free returns bonus weight');
-  const geoCtl = mkSlider('Proximity weight', 'geo', GEO_MAX, 'Proximity bonus weight');
-  const presetGroup = html('div', { class: 'ecs-grp' });
-  const presetChips = html('div', { class: 'ecs-chips', role: 'group', 'aria-label': 'Weight presets' });
-  const presetButtons = PRESETS.map(([name, r, g]) => {
-    const b = html('button', { class: 'ecs-chip', type: 'button', 'aria-pressed': 'false', text: name });
-    b.addEventListener('click', () => {
-      state.returns = r;
-      state.geo = g;
-      render();
-    });
-    presetChips.append(b);
-    return b;
-  });
-  presetGroup.append(presetChips);
-  bar.append(presetGroup, returnsCtl.group, geoCtl.group);
-
-  const formula = html('div', { class: 'ecs-formula' });
-  const formulaRule = html('div', { class: 'ecs-formula-rule' });
-  formulaRule.append(
-    html('span', { class: 'ecs-f-k', text: 'score' }),
-    document.createTextNode(' = '),
-    html('span', { class: 'ecs-f-s0', text: 'similarity' }),
-    document.createTextNode(' + '),
-    html('span', { class: 'ecs-f-s1', text: 'returns weight × free returns' }),
-    document.createTextNode(' + '),
-    html('span', { class: 'ecs-f-s2', text: 'proximity weight × decay' })
-  );
-  const formulaLive = html('div', { class: 'ecs-formula-live' });
-  formula.append(
-    formulaRule,
-    html('div', { class: 'ecs-formula-note', text: 'free returns is 1 or 0, and decay = 0.5 ^ ((distance / 5 km) ^ 2), which is 1 at the shopper and 0.5 at 5 km.' }),
-    formulaLive
-  );
-
   const body = html('div', { class: 'ecs-body' });
-  const left = html('div', { class: 'ecs-pane' });
-  const right = html('div', { class: 'ecs-pane' });
-  left.append(
-    html('div', { class: 'ecs-pane-head' }, html('span', { class: 'ecs-title', text: 'Top 8 by final score' }))
-  );
+  const formula = html('div', { class: 'ecs-pane ecs-formula' });
+  const formulaLive = html('div', { class: 'ecs-formula-live' });
+  formula.append(html('span', { class: 'ecs-title', text: 'Boost nearby offers' }), code, formulaLive);
+  const results = html('div', { class: 'ecs-pane' });
+  results.append(html('span', { class: 'ecs-title', text: 'Top 5 by final score' }));
+
   const rows = html('ol', { class: 'ecs-rows' });
-  left.append(rows);
-  const axis = html('div', { class: 'ecs-axis' });
-  left.append(axis);
+  results.append(rows);
   const legend = html('div', { class: 'ecs-legend' });
+  const returnsLabel = document.createTextNode('');
   [
     ['ecs-s0', 'Similarity'],
-    ['ecs-s1', 'Free-returns bonus'],
+    ['ecs-s1', returnsLabel],
     ['ecs-s2', 'Proximity bonus'],
-  ].forEach(([cls, text]) => legend.append(html('span', { class: 'ecs-key' }, html('i', { class: `ecs-swatch ${cls}` }), document.createTextNode(text))));
-  left.append(legend);
+  ].forEach(([cls, text]) => legend.append(html('span', { class: 'ecs-key' }, html('i', { class: `ecs-swatch ${cls}` }), text)));
+  results.append(legend);
 
-  right.append(
-    html('div', { class: 'ecs-pane-head' }, html('span', { class: 'ecs-title', text: 'Proximity decay' }))
-  );
+  results.append(html('span', { class: 'ecs-title', text: 'Share of proximity bonus' }));
   const W = 320;
   const H = 210;
   const M = { l: 40, r: 12, t: 12, b: 36 };
@@ -205,42 +195,45 @@ export async function mount(node) {
   }
   const xl = el('text', { x: (M.l + W - M.r) / 2, y: H - 4, class: 'ecs-tick', 'text-anchor': 'middle' }, curve);
   xl.textContent = 'Distance from shopper (km)';
-  let d = '';
-  for (let k = 0; k <= 200; k++) {
-    const km = (k / 200) * XMAX;
-    d += `${k ? 'L' : 'M'}${sx(km).toFixed(1)} ${sy(decay(km * 1000)).toFixed(1)}`;
-  }
-  el('path', { d, class: 'ecs-curve' }, curve);
+  const path = el('path', { class: 'ecs-curve' }, curve);
   el('line', { x1: sx(15), x2: sx(15), y1: M.t, y2: H - M.b, class: 'ecs-cutoff' }, curve);
   const ct = el('text', { x: sx(15) + 6, y: M.t + 14, class: 'ecs-note' }, curve);
   ct.textContent = 'Filtered out';
   const hl = el('line', { x1: M.l, x2: sx(5), y1: sy(0.5), y2: sy(0.5), class: 'ecs-half' }, curve);
   hl.setAttribute('stroke-dasharray', '3 3');
   const ht = el('text', { x: sx(5) + 6, y: sy(0.5) - 6, class: 'ecs-note' }, curve);
-  ht.textContent = 'Half the bonus at 5 km';
+
   const dotLayer = el('g', {}, curve);
-  right.append(curve);
-  const metrics = html('div', { class: 'ecs-metrics' });
-  right.append(metrics);
-  body.append(left, right);
+  results.append(curve);
+  body.append(formula, results);
   const status = html('div', { class: 'ecs-sr', role: 'status', 'aria-live': 'polite' });
-  lab.append(bar, formula, body, status);
+  lab.append(body, status);
 
   /* ---- render --------------------------------------------------------------- */
-  const fmt = (v, p = 4) => v.toFixed(p);
-  function render() {
-    const scored = pool
-      .map((p) => ({ p, rb: state.returns * p.ret, gb: state.geo * p.decay }))
+  const fmt = (v, p = 3) => v.toFixed(p);
+  function render({ proximity_weight: geo, scale_m, decay }) {
+    const share = meters => profiles[decay](meters / scale_m);
+    const half = scale_m / 1000;
+    hl.setAttribute('x2', sx(half));
+    ht.setAttribute('x', sx(half) + (half > 7 ? -6 : 6));
+    ht.setAttribute('text-anchor', half > 7 ? 'end' : 'start');
+    ht.textContent = `50% at ${half} km`;
+    curve.setAttribute('aria-label', `Half the proximity bonus remains at ${half} km. Offers beyond 15 km are excluded.`);
+    path.setAttribute('d', Array.from({ length: 201 }, (_, i) => {
+      const km = i * XMAX / 200;
+      return `${i ? 'L' : 'M'}${sx(km).toFixed(1)} ${sy(share(km * 1000)).toFixed(1)}`;
+    }).join(''));
+
+    const top = pool
+      .map((p) => ({ p, rb: returnsWeight * p.ret, gb: geo * share(p.d) }))
       .map((s) => ({ ...s, score: s.p.sim + s.rb + s.gb }))
-      .sort((a, b) => b.score - a.score);
-    const top = scored.slice(0, SHOWN);
+      .sort((a, b) => b.score - a.score)
+      .slice(0, SHOWN);
     const maxTotal = Math.max(...top.map((s) => s.score));
     const domain = Math.max(1.2, Math.ceil(maxTotal * 5) / 5);
 
     rows.replaceChildren();
     top.forEach((s, i) => {
-      const moved = s.p.simRank - (i + 1);
-      const change = moved > 0 ? `▲ ${moved}` : moved < 0 ? `▼ ${-moved}` : '=';
       const seg = (v, cls) => html('span', { class: `ecs-seg ${cls}`, style: `width:${((v / domain) * 100).toFixed(2)}%` });
       const track = html('span', { class: 'ecs-track' }, seg(s.p.sim, 'ecs-s0'), seg(s.rb, 'ecs-s1'), seg(s.gb, 'ecs-s2'));
       rows.append(
@@ -248,50 +241,40 @@ export async function mount(node) {
           'li',
           { class: 'ecs-row', title: `Product ${s.p.id}: similarity ${fmt(s.p.sim)}, returns ${fmt(s.rb)}, proximity ${fmt(s.gb)}, distance ${(s.p.d / 1000).toFixed(1)} km` },
           html('span', { class: 'ecs-rank', text: String(i + 1) }),
-          html('span', { class: 'ecs-main' }, html('span', { class: 'ecs-name-row' }, html('span', { class: 'ecs-name', text: s.p.name }), html('span', { class: `ecs-badge l${s.p.label}`, text: LABELS[s.p.label] })), track),
-          html('span', { class: 'ecs-score', text: fmt(s.score) }),
-          html('span', { class: `ecs-change${moved > 0 ? ' is-up' : moved < 0 ? ' is-down' : ''}`, text: change, 'aria-label': moved === 0 ? 'Same rank as similarity only' : `Similarity-only rank was ${s.p.simRank}` })
+          html('span', { class: 'ecs-main' }, html('span', { class: 'ecs-name-row' }, html('span', { class: 'ecs-name', text: s.p.name }), html('span', { class: 'ecs-distance', text: `${(s.p.d / 1000).toFixed(1)} km` })), track),
+          html('span', { class: 'ecs-score', text: fmt(s.score) })
         )
       );
     });
-    axis.replaceChildren(html('span', { text: '0' }), html('span', { text: `score ${domain.toFixed(1)}` }));
 
     dotLayer.replaceChildren();
     top.forEach((s, i) => {
       const x = sx(s.p.d / 1000);
-      const y = sy(s.p.decay);
-      const dot = el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 4.5, class: `ecs-dot l${s.p.label}` }, dotLayer);
+      const y = sy(share(s.p.d));
+      const dot = el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 4.5, class: 'ecs-dot' }, dotLayer);
       const tip = el('title', {}, dot);
       tip.textContent = `Result ${i + 1}: ${(s.p.d / 1000).toFixed(1)} km`;
     });
 
+    returnsLabel.textContent = `Free returns (+${returnsWeight.toFixed(2)})`;
     const lead = top[0];
     formulaLive.replaceChildren(
-      html('span', { class: 'ecs-f-lead', text: 'Result 1:' }),
-      document.createTextNode(` ${fmt(lead.p.sim)} + ${state.returns.toFixed(2)} × ${lead.p.ret} + ${state.geo.toFixed(2)} × ${lead.p.decay.toFixed(4)} = `),
+      html('span', { class: 'ecs-f-lead', text: `${lead.p.name} (${(lead.p.d / 1000).toFixed(1)} km)` }),
+      document.createTextNode(`  ${fmt(lead.p.sim)} + ${fmt(lead.rb)} + ${fmt(lead.gb)} ≈ `),
       html('strong', { text: fmt(lead.score) })
     );
 
-    const top5 = scored.slice(0, 5);
-    const ndcg = idealDcg ? dcg(top5.map((s) => s.p.label)) / idealDcg : 0;
-    const exact = top5.filter((s) => s.p.label === 2).length;
-    const baseTop5 = new Set(simOrder.slice(0, 5).map((p) => p.id));
-    const fresh = top5.filter((s) => !baseTop5.has(s.p.id)).length;
-    const metric = (v, k) => html('div', { class: 'ecs-metric' }, html('div', { class: 'ecs-metric-v', text: v }), html('div', { class: 'ecs-metric-k', text: k }));
-    metrics.replaceChildren(
-      metric(ndcg.toFixed(2), 'NDCG@5 against WANDS labels'),
-      metric(`${exact} of 5`, 'Exact matches in the top 5'),
-      metric(`${fresh} of 5`, 'top 5 products not in the similarity-only top 5')
-    );
-
-    returnsCtl.input.value = String(state.returns);
-    geoCtl.input.value = String(state.geo);
-    returnsCtl.value.textContent = state.returns.toFixed(2);
-    geoCtl.value.textContent = state.geo.toFixed(2);
-    presetButtons.forEach((b, k) => b.setAttribute('aria-pressed', String(Math.abs(PRESETS[k][1] - state.returns) < 0.005 && Math.abs(PRESETS[k][2] - state.geo) < 0.005)));
-    status.textContent = `Returns weight ${state.returns.toFixed(2)}, proximity weight ${state.geo.toFixed(2)}. First result: ${top[0].p.name}, score ${fmt(top[0].score)}. NDCG@5 ${ndcg.toFixed(2)}. ${fresh} of the top 5 are not in the similarity-only top 5.`;
+    status.textContent = `First result: ${lead.p.name}, score ${fmt(lead.score)}, including a proximity bonus of ${fmt(lead.gb)}.`;
   }
 
-  render();
+  code.configure({
+    scale_m: { label: 'Half-bonus distance in meters', min: 1000, max: 15000 },
+    decay: {
+      label: 'Decay function', linked: true,
+      options: { GaussDecayExpression: 'gauss_decay', ExpDecayExpression: 'exp_decay', LinDecayExpression: 'lin_decay' },
+    },
+    proximity_weight: { label: 'Proximity weight', min: 0, max: GEO_MAX, decimals: 2 },
+  }, render);
+  refreshProximity = () => render(code.values);
   node.dispatchEvent(new CustomEvent('island:ready', { bubbles: true }));
 }

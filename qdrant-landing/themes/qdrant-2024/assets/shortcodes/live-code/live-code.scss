@@ -1,0 +1,85 @@
+qdrant-live-code:not([hidden]) {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--im-line-2);
+  border-radius: 10px;
+  background: #111827;
+  color: #e0e6f2;
+
+  .highlight { margin: 0; border-radius: 0; }
+
+  .chroma .line .cl {
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .live-code__setting + .live-code__setting { margin-top: 4px; }
+  .live-code__setting select { max-width: 100%; }
+  button, select { cursor: pointer; }
+
+  .live-code__optional {
+    position: relative;
+    cursor: pointer;
+    white-space: pre;
+    input {
+      position: absolute;
+      left: calc(var(--indent) - 3ch);
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      color-scheme: dark;
+      accent-color: #7563ff;
+      cursor: pointer;
+    }
+    &:has(input:not(:checked))::after {
+      content: attr(data-source);
+      padding-left: var(--indent);
+      color: #a1aac0;
+      text-decoration: line-through;
+    }
+  }
+
+  .live-code__bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    font: 500 13px/1.4 var(--im-font);
+    span { flex: 1; color: #b5bdd0; }
+    button { border: none; padding: 2px; background: none; color: inherit; white-space: nowrap; }
+    button:hover { text-decoration: underline; }
+  }
+
+  &[data-invalid] .live-code__bar span { color: #ffa9a9; }
+
+  .live-code__control {
+    border: 1px solid #7468dd;
+    padding: 0 5px;
+    border-radius: 5px;
+    font: inherit;
+    color: #ece9ff;
+    background: #292752;
+    vertical-align: baseline;
+    &:focus-visible { outline: 2px solid #84caff; }
+    &[aria-invalid=true] { border-color: #ff807c; }
+  }
+  input.live-code__control { width: calc(7ch + 12px); }
+  textarea {
+    display: block;
+    white-space: pre;
+    width: 100%;
+    height: 21rem;
+    resize: vertical;
+    border: none;
+    padding: 16px 46px 16px 16px;
+    color: inherit;
+    background: #161f32;
+    font: 400 14px/1.65 var(--im-mono);
+    &:focus-visible { outline: 2px solid #84caff; outline-offset: -2px; }
+  }
+  [hidden] { display: none; }
+}
