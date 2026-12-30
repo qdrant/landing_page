@@ -15,7 +15,7 @@
 {{- $id := .Get 0 -}}
 {{- $p := site.GetPage (printf "documentation/headless/prompts/%s" $id) -}}
 {{- with $p }}
-> Prompt: {{ .Title }}
+> Prompt: [{{ .Title }}]({{ ($.Page.OutputFormats.Get "html").Permalink }}#prompt-{{ $id }})
 {{- range .Params.skills }}
 > Related agent skill: https://skills.qdrant.tech/{{ . }}/SKILL.md
 {{- end }}

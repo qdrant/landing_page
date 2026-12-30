@@ -11,7 +11,7 @@
 {{ with .Get "lead" }}{{ . }}
 
 {{ end -}}
-{{- range slice "primary" "secondary" }}{{ with $.Get . }}{{ $p := split . "|" }}- [{{ index $p 0 }}]({{ index $p 1 }})
+{{- range slice "primary" "secondary" }}{{ with $.Get . }}{{ $p := split . "|" }}- [{{ index $p 0 }}]({{ if hasPrefix (index $p 1) "#" }}{{ ($.Page.OutputFormats.Get "html").Permalink }}{{ end }}{{ index $p 1 }})
 {{ end }}{{ end }}
 {{ with .Get "note" }}{{ . }}
 
