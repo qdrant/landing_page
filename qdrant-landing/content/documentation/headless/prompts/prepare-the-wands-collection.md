@@ -2,6 +2,9 @@
 title: "Explore the rankings"
 page: /documentation/tutorials-search-engineering/ecommerce-search/
 ---
-Walk me through this tutorial using the Markdown I shared. If you need the Markdown, ask me for it. Use Docker and uv unless I ask for Qdrant Cloud. For Cloud, read QDRANT_URL and QDRANT_API_KEY from the environment and run the script with --cloud. Never print the key. Run the tutorial in a fresh folder and leave my existing files and containers alone.
+Walk me through this tutorial one step at a time. First, ask whether I want to use Qdrant Cloud or run Qdrant locally with Docker.
+https://qdrant.tech/documentation/tutorials-search-engineering/ecommerce-search/index.md
 
-Before each filter or boost, ask me which product I think will win. Check my prediction against Qdrant and explain the scores. Show me what a smaller prefetch misses and what the relevance ratings can't tell us. Stop only the container you started.
+For Cloud, use Qdrant Cloud MCP or the qcloud CLI. Ask before creating a free cluster. Keep keys out of chat and logs.
+
+Run the code in a fresh folder. Show me what changes at each step, why it matters, and how I'd apply it to my own data. Leave existing resources alone and stop only the container you started.
