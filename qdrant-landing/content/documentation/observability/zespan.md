@@ -7,7 +7,7 @@ weight: 6
 
 # Zespan
 
-Your agent gave a wrong answer. Did Qdrant return the wrong text, or did the model ignore the right one? [Zespan](https://zespan.com) shows both side by side: what was retrieved, with scores, and what the agent said, so you can see which one to fix.
+[Zespan](https://zespan.com) is a reliability platform for AI agents. It records each step of an agent run, such as model calls, tool calls and Qdrant queries, in one trace. For each Qdrant query, the trace shows which points were retrieved, with their scores, next to the model's answer.
 
 The Zespan SDK patches the Qdrant client, so the retrieval step of a run is in the trace next to the model calls, without changes to your Qdrant calls. In Python, `query_points()` is recorded as a `retriever` span and `upsert()` as an `embedding` span. A TypeScript SDK is also available, see the [Zespan Qdrant guide](https://docs.zespan.com/sdk/integrations/qdrant).
 
