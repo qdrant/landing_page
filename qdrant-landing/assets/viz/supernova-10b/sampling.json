@@ -1,0 +1,29 @@
+{
+  "title": "How sampling changes the top 100",
+  "kind": "columns-2panel",
+  "horizontal": true,
+  "labelTop": "sample",
+  "labelBottom": "vectors",
+  "colors": [
+    1,
+    1,
+    1,
+    1,
+    "muted"
+  ],
+  "height": 338,
+  "width": 320,
+  "tooltip": {
+    "expected_top_100_kept": "Expected matches kept out of 100"
+  },
+  "yMax": 100,
+  "panels": [
+    {
+      "title": "How many of the top 100 survive?",
+      "subtitle": "Sample size out of 10 billion vectors",
+      "y": "expected_top_100_kept",
+      "axis": "Expected number of matches kept",
+      "unit": ""
+    }
+  ]
+}
