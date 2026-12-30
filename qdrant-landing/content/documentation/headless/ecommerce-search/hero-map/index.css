@@ -2,7 +2,7 @@
    Colors are the --im-* tokens of the immersive layout, so both themes work. */
 
 .ecg { display: block; text-align: left; container-type: inline-size; margin-top: 10px; }
-.ecg .ecg-map { border-radius: 10px; overflow: hidden; user-select: none; }
+.ecg .ecg-map { position: relative; border-radius: 10px; overflow: hidden; user-select: none; }
 .ecg .ecg-svg { display: block; width: 100%; touch-action: none; cursor: crosshair; }
 .ecg .ecg-land { fill: color-mix(in srgb, var(--im-fg) 13%, var(--im-bg)); }
 .ecg .ecg-urban { fill: color-mix(in srgb, var(--im-fg) 7%, transparent); stroke: none; }
@@ -31,12 +31,44 @@
 .ecg .ecg-pin-dot { fill: var(--im-orange); }
 .ecg .ecg-you { font: 600 12px var(--im-font); fill: var(--im-fg); paint-order: stroke; stroke: var(--im-surface); stroke-width: 3px; }
 
-.ecg .ecg-hint { color: var(--im-muted); font-size: 14px; margin: 6px 0 8px; text-align: center; }
+.ecg .ecg-radius {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--im-bg);
+  color: var(--im-fg);
+  font: 500 12px/1.4 var(--im-font);
+  pointer-events: none;
+}
+.ecg .ecg-radius.is-right { left: auto; right: 6px; }
+.ecg .ecg-key {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  color: var(--im-muted);
+  font: 400 13px/1.4 var(--im-font);
+  margin: 8px 0;
+}
+.ecg .ecg-hint { margin-right: auto; }
+.ecg .ecg-match { --segment: var(--im-border-strong); }
+.ecg .ecg-bonus { --segment: var(--im-sky); }
+.ecg .ecg-key :is(.ecg-match, .ecg-bonus)::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 5px;
+  background: var(--segment);
+}
 .ecg .ecg-results { padding: 0; margin: 0; list-style: none; counter-reset: rank; }
 .ecg .ecg-results li:not([hidden]) {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto auto;
-  gap: 10px;
+  gap: 4px 10px;
   align-items: center;
   padding: 5px 8px;
   margin: 0;
@@ -45,6 +77,7 @@
   counter-increment: rank;
 }
 .ecg .ecg-results li::before {
+  grid-row: 1 / 3;
   content: counter(rank);
   display: grid;
   place-items: center;
@@ -56,15 +89,23 @@
 }
 .ecg .ecg-results li:first-child { background: var(--im-violet-soft); border-radius: 8px; }
 .ecg .ecg-results li:first-child::before { background: #6047ff; color: white; border-color: transparent; }
-.ecg .ecg-results li > strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ecg .ecg-results li > span { font-size: 13px; color: var(--im-muted); margin-right: 6px; }
-.ecg .ecg-score { text-align: right; font: 500 14px/1.35 var(--im-mono); }
-.ecg .ecg-score span + span { color: var(--im-teal); }
-@container (max-width: 410px) {
-  .ecg .ecg-results li:not([hidden]) { padding: 4px; gap: 7px; font-size: 14px; }
+.ecg .ecg-results li > strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ecg .ecg-results li > span { font-size: 13px; color: var(--im-muted); }
+.ecg .ecg-track {
+  display: flex;
+  grid-column: 2 / 4;
+  height: 6px;
+  background: var(--im-surface-2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.ecg .ecg-track span { background: var(--segment); }
+.ecg .ecg-score { grid-area: 1 / 4 / 3; font: 600 14px/1.35 var(--im-mono); }
+@container (max-width: 435px) {
+  .ecg .ecg-hint span { display: none; }
+  .ecg .ecg-results li:not([hidden]) { padding: 4px; column-gap: 7px; font-size: 14px; }
   .ecg .ecg-score { font-size: 13px; }
-  .ecg .ecg-score span { display: none; }
-  .ecg .ecg-hint { font-size: 13px; }
+  .ecg .ecg-key { gap: 8px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ecg .ecg-dot { transition: none; }

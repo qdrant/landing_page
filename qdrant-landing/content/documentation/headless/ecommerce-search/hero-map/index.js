@@ -112,7 +112,8 @@ export async function mount(node) {
   frame.append(mapBox);
 
   const svg = el('svg', { class: 'ecg-svg', role: 'application', tabindex: '0', 'aria-label': 'Map of Amsterdam and its surroundings with simulated pickup offers. Drag the shopper pin, or use the arrow keys, to move it.' }, null);
-  mapBox.append(svg);
+  const radius = html('span', { class: 'ecg-radius', text: `${RADIUS} km radius` });
+  mapBox.append(svg, radius);
   const defs = el('defs', {}, svg);
   const grad = el('radialGradient', { id: 'ecg-decay' }, defs);
   for (let k = 0; k <= 10; k++) {
@@ -147,7 +148,11 @@ export async function mount(node) {
     return c;
   });
   const rankLayer = el('g', {}, svg);
-  frame.append(html('div', { class: 'ecg-hint', text: 'Drag the pin · 15 km radius · Fictional shops' }));
+  frame.append(html('div', { class: 'ecg-key' },
+    html('span', { class: 'ecg-hint' }, 'Drag the pin', html('span', { text: ' to change your location.' })),
+    html('span', { class: 'ecg-match', text: 'Match' }),
+    html('span', { class: 'ecg-bonus', text: 'Proximity bonus' })
+  ));
   const list = html('ol', { class: 'ecg-results', 'aria-label': 'Top florists by match score plus proximity bonus' });
   frame.append(list);
   const ranks = [0, 1, 2].map((k) => {
@@ -157,15 +162,15 @@ export async function mount(node) {
     el('circle', { r: 11 }, badge);
     const t = el('text', { 'text-anchor': 'middle', y: 4 }, badge);
     t.textContent = String(k + 1);
-    const name = html('strong');
+    const name = html('strong', { 'aria-live': 'polite' });
     const distance = html('span');
-    const bonus = html('span');
-    const similarity = html('span');
-    const total = html('strong');
-    name.setAttribute('aria-live', 'polite');
-    const row = html('li', {}, name, distance, html('div', { class: 'ecg-score' }, similarity, bonus, total));
+    const bonus = html('span', { class: 'ecg-bonus' });
+    const similarity = html('span', { class: 'ecg-match' });
+    const track = html('span', { class: 'ecg-track', role: 'img' }, similarity, bonus);
+    const total = html('strong', { class: 'ecg-score' });
+    const row = html('li', {}, name, distance, total, track);
     list.append(row);
-    return { g, line, badge, row, name, distance, similarity, bonus, total };
+    return { g, line, badge, row, name, distance, similarity, bonus, track, total };
   });
   const pin = el('g', { class: 'ecg-pin' }, svg);
   el('circle', { r: 10, class: 'ecg-pin-ring' }, pin);
@@ -228,9 +233,11 @@ export async function mount(node) {
     });
     const top = rows.filter(r => r.d <= RADIUS).sort((a, b) => b.score - a.score).slice(0, ranks.length);
 
+    radius.classList.toggle('is-right', sx < 0 && sy > 10);
+
     // Offset crowded badges, keeping a leader line to the actual pickup.
     const occupied = [[px(sx), py(sy)], [px(sx), py(sy) + 21]];
-    ranks.forEach(({ g, line, badge, row, name, distance, similarity, bonus, total }, k) => {
+    ranks.forEach(({ g, line, badge, row, name, distance, similarity, bonus, track, total }, k) => {
       const result = top[k];
       row.hidden = !result;
       g.style.display = result ? '' : 'none';
@@ -250,11 +257,13 @@ export async function mount(node) {
         name.textContent = result.p.name;
         name.setAttribute('aria-label', result.p.name);
         name.title = result.p.name;
-        similarity.textContent = result.p.sim.toFixed(3);
+        similarity.style.width = `${100 * result.p.sim / (1 + GEO_W)}%`;
       }
       distance.textContent = result.d.toFixed(1) + ' km';
-      bonus.textContent = ' + ' + result.bonus.toFixed(3);
-      total.textContent = ' ≈ ' + result.score.toFixed(3);
+      bonus.style.width = `${100 * result.bonus / (1 + GEO_W)}%`;
+      track.title = `Match ${result.p.sim.toFixed(3)} + proximity bonus ${result.bonus.toFixed(3)}`;
+      track.setAttribute('aria-label', track.title);
+      total.textContent = result.score.toFixed(3);
     });
   }
 
