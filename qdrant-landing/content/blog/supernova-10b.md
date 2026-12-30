@@ -1,11 +1,11 @@
 ---
 title: "What Does It Cost to Know the Right Answer at 10 Billion Vectors?"
 slug: supernova-10b
-short_description: "A new index returns different results. How do you tell if it found something production missed? Seth Ockerman and his coauthors used Supernova to compute exact answers at 10 billion vectors."
-description: "Seth Ockerman and his coauthors used Supernova to compute exact ground truth for 120,000 searches over 10 billion vectors in 41.6 minutes for $32.41 in EC2 compute."
+short_description: "A new index returns different results. How do you tell if it found something production missed? Seth Ockerman and Nathan LeRoy built Supernova to answer that question at the scale of 10 billion vectors."
+description: "Seth Ockerman and his coauthors used Supernova to compute exact results for 120,000 searches over 10 billion vectors in 41.6 minutes for $32.41 in active EC2 compute."
 preview_image: /blog/supernova-10b/hero.jpg
 social_preview_image: /blog/supernova-10b/hero.jpg
-date: 2026-12-28
+date: 2026-12-30
 author: Dylan Couzon
 author_profile: dylan-couzon
 tags:
@@ -16,9 +16,13 @@ tags:
 
 If you're testing a new search index, it's tempting to use production as the answer key. The trouble is that every time the new index finds a better match than production did, your benchmark counts it as a mistake.
 
-With exact search, you can compute the right answers once and use them to score every index you test. But how much does that cost when each query has to run against 10 billion vectors?
+With exact search, you can compute the right answers once and use them to score every index you test. This is fine in theory, but when your dataset contains over 50 TiB of data, you have a very expensive problem on your hands.
 
-In September, we [released Qdrant-FineWeb-10B](/blog/qdrant-fineweb-10b-release/) with exact answers for 120,000 searches. [Seth Ockerman](https://www.linkedin.com/in/sethockerman/) and his coauthors used [Supernova](https://github.com/qdrant-labs/supernova), our open-source benchmarking toolkit, to compute them. Their [new paper](https://arxiv.org/abs/2612.37646) puts the bill at **$32.41 in active EC2 compute** for the searches and final merge, excluding startup and embedding generation.
+We ran into this last summer while working on [Qdrant-FineWeb-10B](/blog/qdrant-fineweb-10b-release/). The 10 billion vectors were only half the benchmark. Before we could release it in September, we needed an answer key for 120,000 queries.
+
+[Seth Ockerman](https://www.linkedin.com/in/sethockerman/), a computer science PhD student at UW-Madison, says the team initially expected to spend over **$5,000** on compute just to generate that answer key. He and Nathan LeRoy built [Supernova](https://github.com/qdrant-labs/supernova), Qdrant's open-source benchmarking toolkit, to bring that cost down.
+
+In [their paper](https://arxiv.org/abs/2612.37646), Seth and his coauthors report running all 120,000 searches in **41.6 minutes for $32.41** in active EC2 compute. That includes the final merge and excludes startup and embedding generation.
 
 ## What does 95% recall actually mean?
 
@@ -42,15 +46,15 @@ I'd sample the queries instead. Pick real searches from the logs, keep their fil
 
 When you're building a benchmark, you have one luxury you rarely get in production. You know every query you're going to run before you start.
 
-For Seth's team, that meant 100,000 dense, 10,000 sparse, and 10,000 filtered searches over [Qdrant-FineWeb-10B](https://huggingface.co/datasets/Qdrant/FineWeb-10B). Running those workloads separately would mean reading some of the same data several times. Supernova can run all three in one pass, loading each batch of vectors once and sharing scoring work across searches that use the same vectors and distance metric.
+For [Qdrant-FineWeb-10B](https://huggingface.co/datasets/Qdrant/FineWeb-10B), the team ran 100,000 dense, 10,000 sparse, and 10,000 filtered searches, requesting up to 1,000 results per query. Running those workloads separately would mean reading some of the same data several times. Supernova can run all three in one pass, loading each batch of vectors once and sharing scoring work across searches that use the same vectors and distance metric.
 
-The team split the collection across 20 NVIDIA A10G GPUs on EC2. As each GPU worked through its share, it kept the best 1,000 matches per query and shared the score to beat with the others.
+Supernova split the collection across 20 NVIDIA A10G GPUs on EC2. As each GPU worked through its share, it kept the best 1,000 matches per query and shared the score to beat with the others.
 
 Say one GPU finds 1,000 matches for a query that all score at least 0.8. **Now every GPU knows that anything scoring below 0.8 is out of the running.** If Supernova can establish that even the best possible score in a block of vectors falls below that cutoff, it can skip scoring the block at full precision.
 
 Our random sample could have left out the perfect pair of shoes. With *pruning*, Supernova skips work only when it knows the answer can't change. In a [separate test on 100 million vectors](https://arxiv.org/pdf/2612.37646#page=10), pruning cut dense search time from **1,019 seconds to 464 seconds**.
 
-For the full 10 billion, Supernova only had to merge each GPU's top 1,000, or at most 20,000 candidates per query. Combining the results for all 120,000 searches took about **66 seconds**.
+For the full 10 billion, Supernova only had to merge each GPU's top 1,000, or at most 20,000 candidates per query. Combining the results for all 120,000 searches took approximately **66 seconds**.
 
 ## Who missed the five?
 
