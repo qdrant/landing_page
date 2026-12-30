@@ -137,7 +137,7 @@ response = client.query_points(
         )
     ],
     query=models.FusionQuery(fusion=models.Fusion.RRF),
-    filter=models.Filter(
+    query_filter=models.Filter(
         must=[
             models.FieldCondition(
                 key="price",
