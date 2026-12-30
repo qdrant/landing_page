@@ -9,9 +9,20 @@
 
 
       <div class="documentation__content">
-        <!--        todo: update this and styles to support both types of content on the same page-->
-        <div class="documentation__content-wrapper">
-          {{ if eq .Section "articles" }}
+        {{ $interactive := eq .Params.tutorial_style "interactive" }}
+        <div class="{{ if $interactive }}docs-tutorial{{ else }}documentation__content-wrapper{{ end }}">
+          {{ if $interactive }}
+            {{ partial "documentation/page-top.html" (dict "page" . "breadcrumbs" (ne .Params.breadcrumb false)) }}
+            {{ partial "documentation/immersive-body.html" . }}
+            <div class="docs-tutorial__end">
+              {{ if not (eq .Params.feedback false) }}
+                {{ partial "documentation/feedback.html" . }}
+              {{ end }}
+              <ul class="docs-tutorial__actions">
+                {{ partial "common/page-actions.html" (dict "page" . "copy" false) }}
+              </ul>
+            </div>
+          {{ else if eq .Section "articles" }}
             {{ if .Params.isMainPage }}
               {{ partial "documentation/articles/hub" . }}
             {{ else if .Params.isCategoryPage }}

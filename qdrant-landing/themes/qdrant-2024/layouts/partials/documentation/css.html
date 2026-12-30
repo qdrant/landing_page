@@ -53,6 +53,9 @@
 {{ if eq .Params.layout "immersive" }}
   {{ $immersiveCss := resources.Get "docs/css/immersive.scss" | toCSS $opts | minify | resources.Fingerprint "sha512" }}
   <link href="{{ $immersiveCss.RelPermalink }}" rel="stylesheet" integrity="{{ $immersiveCss.Data.Integrity }}" />
+{{ else if eq .Params.tutorial_style "interactive" }}
+  {{ $tutorialCss := resources.Get "docs/css/interactive-tutorial.scss" | toCSS $opts | minify | resources.Fingerprint "sha512" }}
+  <link href="{{ $tutorialCss.RelPermalink }}" rel="stylesheet" integrity="{{ $tutorialCss.Data.Integrity }}" />
 {{ end }}
 
 <!--Articles also need the article listing and post styles-->

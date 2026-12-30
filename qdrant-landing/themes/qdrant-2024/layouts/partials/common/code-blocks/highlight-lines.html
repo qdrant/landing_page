@@ -1,0 +1,6 @@
+{{- /* Add Chroma line ranges to a generated Markdown fence for HTML only. */ -}}
+{{- $source := .source -}}
+{{- with .lines -}}
+  {{- $source = replaceRE "^(```[^\\n]+)" (printf "${1} {hl_lines=%q}" .) $source 1 -}}
+{{- end -}}
+{{- return $source -}}

@@ -33,6 +33,7 @@ layouts/partials/common/shortcode-assets/     names.html, css.html, js.html
 | `tabs` | yes | yes | marker | |
 | `chart` | yes | yes | `.HasShortcode "chart"` | |
 | `island` | yes | yes | `.HasShortcode "island"` | |
+| [`live-code`](live-code/README.md) | yes | yes | `data-shortcode="live-code"` | Islands with `liveSnippet` |
 
 The example pages are in `SHORTCODE_ROUTES` in `qdrant-landing/tests/routes.ts`.
 

@@ -8,11 +8,13 @@
   docs mirror) — it would just dump the `<figure class="island">…` shell with
   dead data-island-src/css asset URLs.
 
-  So in Markdown output an island degrades to what its fallback already is: a
-  regular Markdown image, followed by the shared `title` as an italic caption.
+  Publish the generated code once, followed by the fallback and caption.
 */ -}}
 {{- $fallback := trim (.Inner | default "") "\n " -}}
 {{- $title := trim (.Get "title" | default "") " " -}}
+{{ with or (.Get "baselineSnippet") (.Get "liveSnippet") }}
+{{ readFile (printf "content/documentation/headless/snippets/%s" .) }}
+{{ end -}}
 {{ $fallback }}
 {{- with $title }}
 

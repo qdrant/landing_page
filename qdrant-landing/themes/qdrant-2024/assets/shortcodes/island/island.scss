@@ -63,6 +63,7 @@
 // there is no fallback flash: with JS, the loader shows while the island loads
 // and the fallback stays hidden; it returns only on failure. Without JS, only
 // the fallback shows (the spinner never appears).
+.islands-js .island:not(.is-failed) .island__snippet,
 .islands-js .island__fallback {
   display: none;
 }
