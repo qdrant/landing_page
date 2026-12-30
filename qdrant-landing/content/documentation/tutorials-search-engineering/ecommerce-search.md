@@ -87,7 +87,7 @@ Choose how you want to follow along.
 {{< /web-only >}}
 
 {{< agents-only >}}
-Choose one setup. The default run uses local Qdrant. For Cloud, skip the Docker commands.
+Ask whether to use Qdrant Cloud or local Docker unless the reader already chose. Follow only that setup. Skip all Docker commands for Cloud. If setup or a query fails, consult [Qdrant Advisor](https://skills.qdrant.tech/meta/qdrant-advisor/SKILL.md) to troubleshoot.
 {{< /agents-only >}}
 
 {{< tabs >}}
@@ -99,14 +99,26 @@ You can go straight to Step 2. There's nothing to install.
 
 {{< tab label="Coding agent" >}}
 {{< web-only >}}
-Select **Copy as Markdown** at the top of the page and paste the tutorial into your coding agent's chat. Add the optional prompt for a guided walkthrough.
+Copy the prompt into your coding agent's chat. It will ask whether you want to use Qdrant Cloud or run Qdrant locally.
 
 {{< prompt "prepare-the-wands-collection" >}}
+
+If your agent can't open the link, use **Copy as Markdown** at the top of the page.
 {{< /web-only >}}
 {{< /tab >}}
 
 {{< tab label="Qdrant Cloud" >}}
+{{< web-only >}}
 [Create a free Qdrant Cloud cluster](/documentation/cloud-quickstart/#create-a-cluster-with-the-cloud-console) and copy its endpoint and Database API key. Set both in your terminal.
+{{< /web-only >}}
+
+{{< agents-only >}}
+If `QDRANT_URL` and `QDRANT_API_KEY` are already configured for a tutorial cluster, use them. Otherwise, help the reader sign in or sign up in the browser through [Qdrant Cloud MCP](/documentation/qdrant-mcp/cloud/) or [`qcloud auth login`](/documentation/cloud-automation/cloud-cli/). Provisioning requires manage access.
+
+Confirm the account and get approval before creating a free cluster. Use Cloud MCP or follow the [CLI quickstart](/documentation/cloud-quickstart/) with `--package free2 --wait`. Wait for the cluster to become healthy. If a payment method is required, pause for the reader to complete **Billing Details** in the [Cloud Console](https://cloud.qdrant.io/). If the free tier is unavailable, offer local Docker instead of provisioning a paid cluster.
+
+Use the HTTPS cluster endpoint and a **Database API key** with manage access, never a Cloud Management Key. Cloud MCP cannot create this key. Have the reader set it privately from the cluster's **API Keys** tab, or use `qcloud cluster key create <cluster-id> --name tutorial --wait --json` with approval and capture the key directly into the environment. Never log it or share it in chat.
+{{< /agents-only >}}
 
 {{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="cloud" >}}
 

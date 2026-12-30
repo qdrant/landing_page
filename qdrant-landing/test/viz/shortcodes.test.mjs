@@ -164,7 +164,8 @@ test('shortcodes preserve content without HTML widgets or syntax highlighting in
 });
 
 test('interactive tutorial setup and editable examples form one ordered script in Markdown', () => {
-  const dir = join(buildSite(), 'documentation/tutorials-search-engineering/ecommerce-search');
+  const path = 'documentation/tutorials-search-engineering/ecommerce-search';
+  const dir = join(buildSite(), path);
   const md = readFileSync(join(dir, 'index.md'), 'utf8');
   const doc = new JSDOM(readFileSync(join(dir, 'index.html'), 'utf8')).window.document;
   const article = doc.querySelector('.docs-tutorial .im-body');
@@ -173,7 +174,11 @@ test('interactive tutorial setup and editable examples form one ordered script i
   assert.doesNotMatch(md, /\*\*(Browser|Coding agent):\*\*|Copy as Markdown|hl_lines/);
   assert.match(md, /\*\*Qdrant Cloud:\*\*[\s\S]*\*\*Local Qdrant:\*\*[\s\S]*### Run the tutorial/);
   assert.doesNotMatch(article.textContent, /The nine Python blocks/);
-  assert.match(article.textContent, /Copy as Markdown/);
+  const agent = article.querySelectorAll('[role="tabpanel"]')[1];
+  const prompt = agent.querySelector('.prompt pre').textContent;
+  assert.ok(prompt.includes(`https://qdrant.tech/${path}/index.md`));
+  assert.ok(!md.includes(prompt.trim().split('\n')[0]), 'the copied prompt must stay out of Markdown');
+  assert.match(agent.textContent, /Copy as Markdown/);
 
   // Cloud and local repeat setup in their tabs. Each island has a no-JS copy too.
   const blocks = [...md.matchAll(/^```python\n([\s\S]*?)^```/gm)].map(match => match[1].trim());

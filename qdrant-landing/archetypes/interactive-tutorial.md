@@ -32,6 +32,10 @@ Explain what the reader will build and which decision the results will help them
 Choose how you want to follow along.
 {{ "{{<" }} /web-only >}}
 
+{{ "{{<" }} agents-only >}}
+Ask whether to use Qdrant Cloud or local Docker unless the reader already chose. Follow only that setup. Skip all Docker commands for Cloud. If setup or a query fails, consult [Qdrant Advisor](https://skills.qdrant.tech/meta/qdrant-advisor/SKILL.md) to troubleshoot.
+{{ "{{<" }} /agents-only >}}
+
 {{ "{{<" }} tabs >}}
 {{ "{{<" }} tab label="Browser" >}}
 {{ "{{<" }} web-only >}}
@@ -41,11 +45,19 @@ Explain what the reader can try directly on the page.
 
 {{ "{{<" }} tab label="Coding agent" >}}
 {{ "{{<" }} web-only >}}
-Select **Copy as Markdown** at the top of the page and paste the tutorial into your coding agent's chat.
+Copy the prompt into your coding agent's chat. It will ask whether you want to use Qdrant Cloud or run Qdrant locally.
+
+<!-- Insert the prompt shortcode here. Create its file in documentation/headless/prompts/ with the full tutorial index.md URL. Ask the agent to explain what changes, why it matters, and how to apply it to the reader's data. See the README. -->
+
+If your agent can't open the link, use **Copy as Markdown** at the top of the page.
 {{ "{{<" }} /web-only >}}
 {{ "{{<" }} /tab >}}
 
 {{ "{{<" }} tab label="Qdrant Cloud" >}}
+{{ "{{<" }} agents-only >}}
+Describe how to use an existing cluster or provision a free one with approval through Cloud MCP or qcloud. Cover sign-in, billing, readiness, and how to supply a Database API key privately.
+{{ "{{<" }} /agents-only >}}
+
 Link to the [Cloud Quickstart](/documentation/cloud-quickstart/) and show how to configure the cluster endpoint and Database API key.
 {{ "{{<" }} /tab >}}
 
