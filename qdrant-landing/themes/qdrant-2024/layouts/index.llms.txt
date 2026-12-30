@@ -13,11 +13,21 @@
   published from this template with resources.FromString, so they need no
   output format of their own.
 */ -}}
+{{- $root := partial "llms-root" . -}}
+{{- /* Measure production size even when deploy previews use longer URLs. */ -}}
+{{- $bytes := len (replace $root site.BaseURL "https://qdrant.tech/") -}}
+{{- if gt $bytes 32768 -}}
+  {{- warnf "llms.txt is %d bytes, over the 32 KiB target. Move detail to the section indexes." $bytes -}}
+{{- end -}}
+{{- $root -}}
+
+{{- define "_partials/llms-root" -}}
 {{ $brief := (site.GetPage "/headless/llms").RawContent | strings.TrimSpace -}}
 {{- $everything := "" -}}
 {{ $brief }}
 
-**How to navigate.** Follow the Markdown links below. For nested pages, open the full index at the end of each section. For tutorial series, follow the links in Part 1. Fetch {{ absURL "llms-full.txt" }} for this brief and all indexes in one file. For task guidance, search https://skills.qdrant.tech/search?query=your+query+here.
+**How to navigate.** Follow the Markdown links in each section. For nested pages, open the full index at the end of each section. For tutorial series, follow the links in Part 1. Fetch {{ absURL "llms-full.txt" }} for this brief and all indexes in one file. For task guidance, search https://skills.qdrant.tech/search?query=your+query+here.
+{{ $listed := slice -}}
 {{ $docs := site.GetPage "/documentation" -}}
 {{- range slice
   (dict "name" "Develop" "key" "develop" "landing" "/documentation" "hint" "a specific data, indexing, or search feature, the Inference API, Qdrant Edge, or FastEmbed")
@@ -41,6 +51,7 @@
     {{- $full = printf "%s%s" $full (partial "llms-tree" (dict "page" $p "indent" "" "flat" $isRef "part" $part)) -}}
   {{- end -}}
 {{- end }}
+{{- $listed = $listed | append (split $top "\n") }}
 ## {{ .name }}
 
 {{ partial "llms-entry" (site.GetPage .landing) -}}
@@ -59,7 +70,9 @@
   {{- $learnTop = printf "%s%s" $learnTop (partial "llms-tree" (dict "page" . "indent" "" "flat" true "part" "learn")) -}}
   {{- $learnFull = printf "%s\n## %s\n\n%s" $learnFull .Title (partial "llms-tree" (dict "page" . "indent" "" "part" "learn")) -}}
 {{- end -}}
-{{ $learnTop }}
+{{- /* Omit entries already listed in the docs sections from the root only. */ -}}
+{{ delimit (complement $listed (split $learnTop "\n")) "\n" }}
+
 {{ partial "llms-index-link" (dict "part" (dict "name" "Learn" "key" "learn" "hint" "a guide on evaluating, tuning, or running search in production, a step-by-step tutorial, or a Qdrant Academy lesson") "body" $learnFull) }}
 {{- $everything = printf "%s\n## Learn\n\n%s%s" $everything (partial "llms-entry" (site.GetPage "/documentation/guides-tab")) (replaceRE `(?m)^## ` "### " $learnFull) -}}
 ## Articles
@@ -90,6 +103,7 @@
 - [API Reference](https://api.qdrant.tech/llms.txt): REST and gRPC API reference for Qdrant, every endpoint in Markdown.
 {{ partial "llms-entry" (site.GetPage "/legal/terms_and_conditions") -}}
 - [Trust Center](https://app.drata.com/trust/9cbbb75b-0c38-11ee-865f-029d78a187d9): Qdrant security, compliance reports, and certifications.
+{{- end -}}
 
 {{- /*
   A page as a link, then every page under it, nested, unless `flat`.
