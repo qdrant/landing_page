@@ -12,6 +12,7 @@ partition: ecosystem
 | ------------------------------- | -------------------------------------------------------------------------------------------------- |
 | [Airbyte](/documentation/data-management/airbyte/)           | Data integration platform specialising in ELT pipelines.                                           |
 | [Airflow](/documentation/data-management/airflow/)           | Platform designed for developing, scheduling, and monitoring batch-oriented workflows.             |
+| [Automatio](/documentation/data-management/automatio/)       | Web search and page reading API, returns pages as markdown.                                        |
 | [Chonkie](/documentation/data-management/chonkie/)           | No-nonsense, ultra-light and lightning fast RAG pipelines library.                                |
 | [CocoIndex](/documentation/data-management/cocoindex/)           | High performance ETL framework to transform data for AI, with real-time incremental processing     |
 | [Connect](/documentation/data-management/redpanda/)          | Declarative data-agnostic streaming service for efficient, stateless processing.                   |
