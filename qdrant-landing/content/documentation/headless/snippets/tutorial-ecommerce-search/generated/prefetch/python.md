@@ -1,9 +1,8 @@
 ```python
-area = models.GeoRadius(
-    center=shopper,
-    radius=15_000,
+# Compare boosts on the same set of in-stock offers within 15 km.
+eligible = models.Filter(
+    must=[within_radius(15_000), stock],
 )
-eligible = offer_filter(area)
 
 def rank_offers(
     formula: models.FormulaQuery,

@@ -1,8 +1,10 @@
+@use '../../lib/tools' as *;
+
 qdrant-live-code:not([hidden]) {
   display: block;
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--im-line-2);
+  border: 1px solid $neutral-30;
   border-radius: 10px;
   background: #111827;
   color: #e0e6f2;
@@ -48,7 +50,9 @@ qdrant-live-code:not([hidden]) {
     align-items: center;
     gap: 12px;
     padding: 10px 14px;
-    font: 500 13px/1.4 var(--im-font);
+    font-size: pxToRem(13);
+    font-weight: 500;
+    line-height: 1.4;
     span { flex: 1; color: #b5bdd0; }
     button { border: none; padding: 2px; background: none; color: inherit; white-space: nowrap; }
     button:hover { text-decoration: underline; }
@@ -77,9 +81,11 @@ qdrant-live-code:not([hidden]) {
     border: none;
     padding: 16px 46px 16px 16px;
     color: inherit;
-    background: #161f32;
-    font: 400 14px/1.65 var(--im-mono);
+    background: $neutral-20;
+    font: $font-weight-base #{$font-size-s}/1.65 $font-family-code;
     &:focus-visible { outline: 2px solid #84caff; outline-offset: -2px; }
   }
   [hidden] { display: none; }
 }
+
+[data-theme='light'] qdrant-live-code:not([hidden]) { border-color: $neutral-90; }

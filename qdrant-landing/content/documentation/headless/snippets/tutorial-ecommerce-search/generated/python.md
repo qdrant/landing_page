@@ -111,34 +111,34 @@ baseline = client.query_points(
 ).points
 show(f"Similarity only: {query_text}", baseline)
 
-area = models.GeoRadius(
-    center=shopper,
+def within_radius(radius: int) -> models.FieldCondition:
+    return models.FieldCondition(
+        key="pickup_location",
+        geo_radius=models.GeoRadius(center=shopper, radius=radius),
+    )
+
+nearby = within_radius(
     radius=5_000,  # Meters from the shopper
 )
-
-def offer_filter(area: models.GeoRadius) -> models.Filter:
-    nearby = models.FieldCondition(
-        key="pickup_location", geo_radius=area,
-    )
-    stock = models.FieldCondition(
-        key="in_stock",
-        match=models.MatchValue(value=True),
-    )
-    # Both conditions must match the same offer.
-    return models.Filter(
-        must=[
-            nearby,
-            stock,
-        ],
-    )
+stock = models.FieldCondition(
+    key="in_stock",
+    match=models.MatchValue(value=True),
+)
+# Both conditions must match the same offer.
+requirements = models.Filter(
+    must=[
+        nearby,
+        stock,
+    ],
+)
 
 filtered = client.query_points(
     collection_name=collection,
     query=query_vector,
-    query_filter=offer_filter(area),
+    query_filter=requirements,
     limit=5,
 ).points
-show("Filtered offers", filtered, offer_filter(area))
+show("Filtered offers", filtered, requirements)
 
 returns_weight = 0.08
 free_returns = models.FieldCondition(
@@ -153,11 +153,10 @@ returns_only = models.FormulaQuery(
     formula=models.SumExpression(sum=["$score", bonus])
 )
 
-area = models.GeoRadius(
-    center=shopper,
-    radius=15_000,
+# Compare boosts on the same set of in-stock offers within 15 km.
+eligible = models.Filter(
+    must=[within_radius(15_000), stock],
 )
-eligible = offer_filter(area)
 
 def rank_offers(
     formula: models.FormulaQuery,

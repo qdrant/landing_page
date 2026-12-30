@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { JSDOM } from 'jsdom';
 import { buildSite, getFixtureHtml, getFixtureMarkdown, everyBuiltMarkdownFile } from './helpers.mjs';
 
 test('viz.json defines a palette and is valid JSON', () => {
@@ -160,4 +161,44 @@ test('shortcodes preserve content without HTML widgets or syntax highlighting in
   const diagrams = page('articles/modern-sparse-neural-retrieval');
   assert.match(diagrams, /Qdrant → 2 42/);
   assert.ok(diagrams.includes('tf(t, d)) / (k₁'));
+});
+
+test('interactive tutorial setup and editable examples form one ordered script in Markdown', () => {
+  const dir = join(buildSite(), 'documentation/tutorials-search-engineering/ecommerce-search');
+  const md = readFileSync(join(dir, 'index.md'), 'utf8');
+  const doc = new JSDOM(readFileSync(join(dir, 'index.html'), 'utf8')).window.document;
+  const article = doc.querySelector('.docs-tutorial .im-body');
+  const tabs = [...article.querySelectorAll('[role="tab"]')].map(tab => tab.textContent.trim());
+  assert.deepEqual(tabs, ['Browser', 'Coding agent', 'Qdrant Cloud', 'Local Qdrant']);
+  assert.doesNotMatch(md, /\*\*(Browser|Coding agent):\*\*|Copy as Markdown|hl_lines/);
+  assert.match(md, /\*\*Qdrant Cloud:\*\*[\s\S]*\*\*Local Qdrant:\*\*[\s\S]*### Run the tutorial/);
+  assert.doesNotMatch(article.textContent, /The nine Python blocks/);
+  assert.match(article.textContent, /Copy as Markdown/);
+
+  // Cloud and local repeat setup in their tabs. Each island has a no-JS copy too.
+  const blocks = [...md.matchAll(/^```python\n([\s\S]*?)^```/gm)].map(match => match[1].trim());
+  const code = [...article.querySelectorAll('code.language-python')];
+  const defaults = code.filter(el => !el.closest('.island__snippet')).map(el => el.textContent.trim());
+  assert.equal(blocks.length, 9);
+  assert.deepEqual(defaults, [blocks[0], ...blocks]);
+  const examples = [...article.querySelectorAll('.island__mount code.language-python')];
+  assert.ok(examples.length > 0);
+  for (const example of examples) {
+    const fallback = example.closest('.island').querySelector('.island__snippet code');
+    assert.equal(fallback?.textContent, example.textContent);
+  }
+});
+
+test('interactive tutorial assets stay off ordinary docs and older tutorials', () => {
+  const docs = join(buildSite(), 'documentation');
+  const html = path => readFileSync(join(docs, path, 'index.html'), 'utf8');
+  const tutorial = html('tutorials-search-engineering/ecommerce-search');
+  assert.match(tutorial, /docs\/js\/interactive-tutorial\./);
+  assert.match(tutorial, /docs\/css\/interactive-tutorial\./);
+  assert.match(tutorial, /shortcodes\/live-code\//);
+  for (const path of ['search/filtering', 'tutorials-search-engineering/ann-recall', 'tutorials-search-engineering/geo-search']) {
+    const page = html(path);
+    assert.match(page, /<article class="(?:documentation-article|im-body)"/);
+    assert.doesNotMatch(page, /docs-tutorial|interactive-tutorial\.|shortcodes\/live-code\//);
+  }
 });

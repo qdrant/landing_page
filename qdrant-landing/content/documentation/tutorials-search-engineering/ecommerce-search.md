@@ -197,7 +197,7 @@ At `radius=15_000`, Dells drops back to fifth. The four stronger matches qualify
     compact=true
 >}}
 
-Keep the stock filter and the 15 km radius. The strongest match scores 0.950 without free returns. Brookshire offers free returns but ranks third at 0.884.
+To isolate the effect of boosting, start with in-stock offers within 15 km. The strongest match scores 0.950 without free returns. Brookshire offers free returns but ranks third at 0.884.
 
 Filtering for free returns would remove the strongest match. Instead, use [`FormulaQuery`](/documentation/search/search-relevance/) to add `returns_weight` to the similarity score (`$score`) only for offers with free returns.
 
@@ -219,7 +219,7 @@ A product ranked sixth by similarity could be your best offer after boosting. If
 
 Move the filtered vector search into [`Prefetch`](/documentation/search/hybrid-queries/) and pass the scoring formula as `query`. In this example, Qdrant retrieves 25 candidates, applies the boost, and returns the five highest-scoring offers in a single request.
 
-{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="prefetch" highlightLines="3 9 11-15 18-19" >}}
+{{< code-snippet path="/documentation/headless/snippets/tutorial-ecommerce-search/" block="prefetch" highlightLines="2-4 8 10-14 17-18" >}}
 
 A fixed bonus leaves the gap between two qualifying offers unchanged. Brookshire and Dells both offer free returns, so raising the weight can never change their order.
 
