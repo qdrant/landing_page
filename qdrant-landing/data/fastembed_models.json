@@ -1,5 +1,5 @@
 {
-  "version": "0.10.0",
+  "version": "0.10.1",
   "classes": [
     {
       "name": "TextEmbedding",
@@ -153,6 +153,16 @@
           "model": "Qdrant/constella-zero",
           "license": "mit",
           "dimensions": 1024
+        },
+        {
+          "model": "Qdrant/polaris-embed-base-en-v1",
+          "license": "apache-2.0",
+          "dimensions": 768
+        },
+        {
+          "model": "Qdrant/polaris-embed-base-en-v1-Q",
+          "license": "apache-2.0",
+          "dimensions": 768
         },
         {
           "model": "Qdrant/stella-en-400M-v5-doc-onnx",
