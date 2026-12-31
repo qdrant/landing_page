@@ -152,7 +152,7 @@ See [Configuring TLS for Inter-cluster Communication](/documentation/private-clo
 
 ## Audit Logging
 
-Audit logging records API operations that require authentication or authorization as JSON entries. It is disabled by default and is enabled per cluster with `spec.config.audit` on the `QdrantCluster`. See [Audit Logging](/documentation/private-cloud/logging-monitoring/#audit-logging) for the configuration and for how to collect the entries.
+Audit logging records access-checked API requests as JSON entries, excluding authenticated telemetry and metrics requests. It is disabled by default and is enabled per cluster with `spec.config.audit` on the `QdrantCluster`. See [Audit Logging](/documentation/private-cloud/logging-monitoring/#audit-logging) for the configuration and for how to collect the entries.
 
 ## GPU support
 

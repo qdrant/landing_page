@@ -301,7 +301,7 @@ Add the labels on the Cluster Details page.
 
 ## Audit Logging
 
-You can activate audit logs for your cluster. Audit logs provide a record of all API calls made to the cluster. This is useful for security and compliance purposes.
+You can activate audit logs for your cluster. Audit logs record access-checked API requests, excluding authenticated telemetry and metrics requests. This is useful for security and compliance purposes. See [Audit Logging](/documentation/security/#audit-logging) for details.
 
 Audit logs are available for all paid clusters, starting with Qdrant v1.17.0; the endpoint for downloading logs is available from Qdrant v1.17.1.
 

@@ -24,7 +24,7 @@ Qdrant is committed to maintaining high standards of security and compliance. We
 | IP restrictions | Allows connections only from the IP ranges you list | [Connect to a Cluster](/documentation/cloud/cluster-access/#restrict-access-by-ip-range) |
 | Database API keys | Grants per-collection or read-only access, with expiration. Keys are never stored in plaintext | [Authentication](/documentation/cloud/authentication/) |
 | Console access | Sets what each user can do with role-based access control. Premium customers can add SSO | [Cloud RBAC](/documentation/cloud-account-setup/rbac/), [SSO](/documentation/cloud-premium/#enterprise-single-sign-on-sso) |
-| Audit logging | Records each API call with its action, time, key or user ID, result, and IP address. Available on paid clusters | [Configure Clusters](/documentation/cloud/configure-cluster/#audit-logging) |
+| Audit logging | Records access-checked API requests, excluding authenticated telemetry and metrics requests, with their action, time, key or user ID, result, and IP address. Available on paid clusters | [Configure Clusters](/documentation/cloud/configure-cluster/#audit-logging) |
 | Private network connectivity | Keeps traffic on the cloud provider's network. Premium only | [Premium Tier](/documentation/cloud-premium/#private-network-connectivity) |
 
 ## Security Considerations

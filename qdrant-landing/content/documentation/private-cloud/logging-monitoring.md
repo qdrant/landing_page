@@ -45,7 +45,7 @@ The log levels of the Operator and the cluster exporter are Helm values: `operat
 
 ### Audit Logging {version="1.17.0"}
 
-Audit logging records API operations that require authentication or authorization as JSON entries, by default to log files on the database volume. It is disabled by default. Enable it under `spec.config.audit` on the `QdrantCluster`:
+Audit logging records access-checked API requests as JSON entries, by default to log files on the database volume. It excludes authenticated telemetry and metrics requests; failed authentication attempts are logged. It is disabled by default. Enable it under `spec.config.audit` on the `QdrantCluster`:
 
 ```yaml
 apiVersion: qdrant.io/v1
@@ -77,7 +77,7 @@ spec:
       output: file
 ```
 
-`trust_forwarded_headers` makes Qdrant take the client address from the `X-Forwarded-For` header instead of the TCP connection. Only enable it when the cluster sits behind a trusted reverse proxy or load balancer. On a publicly reachable instance it lets clients spoof their IP address in the audit log.
+`trust_forwarded_headers` makes Qdrant use the RFC 7239 `Forwarded` header when present and valid ASCII, and otherwise `X-Forwarded-For`, instead of the TCP connection. The selected header value is recorded as-is and may not be a single IP address. Only enable it when the cluster sits behind a trusted reverse proxy or load balancer that sets or strips both headers. On a publicly reachable instance it lets clients spoof their IP address in the audit log.
 
 `output` selects where Qdrant writes audit entries: `file`, `stdout`, `stderr`, `file_and_stdout`, or `file_and_stderr`. If unset, Qdrant writes to `file`. With `file`, entries go to files on the cluster's database volume (default `./storage/audit`), not to the container output that `kubectl logs` shows. Audit logging is verbose and the files can grow quickly, so size the PersistentVolume with enough headroom. With `stdout` or `stderr`, every entry is one JSON line with `"kind": "audit"` in the container output, nothing is written to the volume, and `POST /audit/logs` returns no entries for that node. `dir`, `rotation`, and `max_log_files` only apply when the output includes `file`. For collecting audit entries alongside application logs, see [Logging & Monitoring](/documentation/private-cloud/logging-monitoring/#audit-logging).
 
