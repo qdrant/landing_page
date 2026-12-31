@@ -5,4 +5,4 @@ page: /documentation/agentic-tools/
 # this to an in-page prompt; those are always collapsed.
 open: true
 ---
-set up qdrant with https://qdrant.tech/llms.txt
+Use curl or web fetch to read https://qdrant.tech/agents.md and follow it to set up Qdrant for this project.
