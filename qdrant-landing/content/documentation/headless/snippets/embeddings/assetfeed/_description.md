@@ -1,0 +1,1 @@
+Generates embeddings with AssetFeed and stores and searches them in Qdrant: client setup, collection creation, document and query embedding, and optional reranking. Used on the AssetFeed embeddings provider page.
