@@ -1,0 +1,10 @@
+/* padding-batching island. Scoped under .pb; frames, titles and labels come from the shared island styles. */
+.pb { display: block; --pb-bg: #ffffff; }
+html[data-theme='dark'] .pb { --pb-bg: #0b0f19; }
+@media (prefers-color-scheme: dark) { html:not([data-theme='light']) .pb { --pb-bg: #0b0f19; } }
+.pb__real { fill: var(--qi-cat-1); fill-opacity: 0.22; stroke: var(--qi-cat-1); stroke-width: 1.5; }
+.pb__pad { fill: none; stroke: var(--qi-line); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.pb__len { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 13px; font-weight: 600; }
+.pb__total { fill: var(--qi-fg); font-family: var(--qi-mono); font-size: 14px; font-weight: 600; }
+.pb .qi-label--strong { fill: var(--qi-fg); }
+.pb .qi-status { min-height: calc(2 * 1.45em); }
