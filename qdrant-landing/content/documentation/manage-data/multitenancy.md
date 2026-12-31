@@ -1,7 +1,7 @@
 ---
 title: Multitenancy
-short_description: "Partition tenants in a single Qdrant collection with payload-based filtering and per-tenant indexes for clean isolation."
-description: "Set up Qdrant multitenancy with payload-based partitioning and per-tenant indexes for tenant isolation, predictable performance, and lower cluster overhead."
+short_description: "Isolate tenants on dedicated clusters with payload partitioning or shards, and on Serverless with one collection per tenant."
+description: "Set up Qdrant multitenancy: payload-based partitioning, user-defined sharding, and tiered multitenancy on dedicated clusters, and one collection per tenant on Serverless."
 weight: 40
 cta: "Set up tenant isolation on a free Cloud cluster in minutes."
 aliases:
@@ -13,9 +13,14 @@ aliases:
 
 # Configure Multitenancy
 
-Many applications serve multiple users, customers, or organizations ("tenants") from a shared deployment. Each tenant's data must stay isolated: when a tenant searches, they should only see their own data. Qdrant offers several solutions for keeping tenants' data separated within a shared deployment.
+Many applications serve multiple users, customers, or organizations ("tenants") from a shared deployment. Each tenant's data must stay isolated, so a search for one tenant only returns that tenant's data. How you isolate tenants depends on how you've deployed Qdrant:
 
-Creating a separate collection for each tenant is rarely the most efficient approach. Each collection carries its own resource overhead, so creating many collections can quickly become expensive. Only create multiple collections when you have a limited number of tenants that need strict isolation.
+- On a [dedicated cluster](#multitenancy-on-dedicated-clusters), keep tenants in a shared collection and separate them by payload, by shard, or both.
+- On [Serverless](#multitenancy-on-serverless), give each tenant its own collection.
+
+## Multitenancy on Dedicated Clusters {products="clusters"}
+
+On a dedicated cluster, creating a separate collection for each tenant is rarely the most efficient approach. Each collection carries its own resource overhead, so creating many collections can quickly become expensive. Only create multiple collections when you have a limited number of tenants that need strict isolation.
 
 <aside role="status">
 Qdrant Cloud <a href="/documentation/cloud/configure-cluster/">limits each cluster to a maximum of 1000 collections</a> by default.
@@ -29,7 +34,7 @@ Instead, keep all tenants in a single collection and use one of these three appr
 
 To choose between these approaches and separate collections for your tenant sizes and isolation requirements, see [Choose a Multitenancy Design](/documentation/deploy-and-scale/multitenant-search/).
 
-## Partition by Payload
+### Partition by Payload
 
 To partition data in a shared collection, add a payload field that identifies the tenant to each point. You can then filter by this field to ensure that each tenant only sees their own data.
 
@@ -64,7 +69,7 @@ Query with a filter on the tenant field (`group_id`) to return only one tenant's
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/with-filter-by-group-id/" >}}
 
-### Calibrate Performance
+#### Calibrate Performance
 
 Indexing speed can become a bottleneck when many tenants share a collection, since their vectors are all indexed together. To avoid this bottleneck, consider disabling the global vector index for the collection and building it only for individual groups instead.
 
@@ -79,20 +84,20 @@ To implement this approach:
 
 Setting `m` to 0 isn't the same as exact search. If the effective `payload_m` is positive, Qdrant still builds payload-aware links for indexed payload fields with HNSW enabled.
 
-### Enforce Tenant Filters {version="1.21.0"}
+#### Enforce Tenant Filters {version="1.21.0"}
 
 To make sure that no read runs without a tenant filter, enable the `require_tenant_filter` [strict mode](/documentation/ops-configuration/administration/#require-a-tenant-filter) option on the collection. Qdrant then rejects filter-based reads that don't match on a tenant key.
 
 {{< code-snippet path="/documentation/headless/snippets/strict-mode/require-tenant-filter/" >}}
 
-### Limitations
+#### Limitations
 
 - Global requests (without the `group_id` filter) are slower, since they require scanning all groups to identify the nearest neighbors.
 - When using [BM25 full-text search](/documentation/search/text-search/full-text-search/), or [sparse vector search](/documentation/search/text-search/sparse-vector-search/) with the [IDF modifier](/documentation/manage-data/indexing/#idf-modifier), payload-based partitioning alone doesn't isolate scoring statistics. By default, all tenants share the same shard-wide statistics. Use the [`idf` search parameter](#per-tenant-scoring-statistics) to scope statistics to a single tenant.
 
 <span id="per-tenant-idf-statistics"></span>
 
-### Per-Tenant Scoring Statistics {version="1.19.0"}
+#### Per-Tenant Scoring Statistics {version="1.19.0"}
 
 [BM25 full-text search](/documentation/search/text-search/full-text-search/) and sparse vector searches with the [IDF modifier](/documentation/manage-data/indexing/#idf-modifier), such as [miniCOIL](/documentation/search/text-search/sparse-vector-search/#minicoil), score matching documents with statistics computed over the stored data:
 
@@ -114,7 +119,7 @@ This filter is independent of the retrieval filter. The filter that determines t
 - If the corpus filter matches no points, the statistics do not fall back to shard-wide statistics. Instead, every term gets the same constant weight, so ranking degenerates to plain TF with no rarity signal. For BM25 text queries, document length normalization is also disabled.
 - When using [user-defined sharding](#user-defined-sharding), routing a search request to a single tenant's dedicated shard already scopes IDF to that tenant's data. This shard locality also applies to the `idf` filter: if it matches points that live in a different shard than the one being queried, Qdrant does not reach across shards to satisfy it. It silently computes statistics from whatever overlap exists locally, which can be empty or partial.
 
-## User-Defined Sharding {version="1.7.0"}
+### User-Defined Sharding {version="1.7.0"}
 
 Instead of filtering tenants by a payload field, another way to separate tenants is to give each tenant its own dedicated shard. Qdrant lets you specify the shard for each point individually, so operations for a tenant only ever touch that tenant's shard. This trades some resource overhead (each shard has its own storage and index structures) for stronger isolation, and works best for a modest number of large tenants.
 
@@ -134,7 +139,7 @@ Specify the same `shard_key` in query requests to search only within that tenant
 
 Shards require significant resources, so keep the number of tenants low enough that each can have its own shard. For large numbers of tenants, use [partition by payload](#partition-by-payload) or [tiered multitenancy](#tiered-multitenancy) instead.
 
-## Tiered Multitenancy {version="1.16.0"}
+### Tiered Multitenancy {version="1.16.0"}
 
 In some real-world applications, tenants aren't always equally distributed. For example, a SaaS application might have a few large customers and many small ones.
 Large tenants might require more resources and isolation, while small tenants shouldn't add too much overhead.
@@ -157,7 +162,7 @@ There are three components in Qdrant that allow you to implement tiered multiten
 ![Tiered multitenancy with tenant promotion](/docs/tenant-promotion.png)
 {{< /island >}}
 
-### Configure Tiered Multitenancy
+#### Configure Tiered Multitenancy
 
 To take advantage of tiered multitenancy, you need to create a collection with user-defined sharding and create a fallback shard in it.
 
@@ -176,7 +181,7 @@ Since the collection will allow both dedicated and shared tenants, you still nee
 
 {{< code-snippet path="/documentation/headless/snippets/create-payload-index/with-group-id-as-tenant/" >}}
 
-### Write to a Tiered Multitenant Collection
+#### Write to a Tiered Multitenant Collection
 
 Now you can start uploading data into the collection. Specify a **shard key selector** in each request to reach the correct shard. The shard key selector needs to specify two keys:
 
@@ -190,13 +195,13 @@ The routing logic works as follows:
 - If the `target` shard exists and is active, the request routes to it.
 - If the `target` shard does not exist, the request routes to the `fallback` shard.
 
-### Query Tiered Multitenant Collection
+#### Query Tiered Multitenant Collection
 
 When querying points, specify the same shard key selector and filter on the tenant field (`group_id` in this example). The tenant filter value must match the `target` shard key.
 
 {{< code-snippet path="/documentation/headless/snippets/query-points/with-filter-by-group-id-and-fallback-shard-key/" >}}
 
-### Promote Tenant to Dedicated Shard
+#### Promote Tenant to Dedicated Shard
 
 When a tenant grows large enough, you can promote it to its own dedicated shard.
 To do this, first create a new shard for the tenant:
@@ -214,7 +219,7 @@ At this point it's safe to delete the tenant's data from the shared fallback sha
 
 You can now [create replicas](/documentation/scaling/distributed_deployment/#creating-new-shard-replicas) for the new shard.
 
-### Limitations
+#### Limitations
 
 - The fallback shard and the dedicated tenant shards must have a `shards_number` of 1. A new dedicated tenant shard also needs to have a `replication_factor` of 1 at creation time. This is because the shard transfer mechanism only works with single shards. If you wish, you can increase the replication factor after the point transfer is complete.
 
@@ -222,3 +227,23 @@ You can now [create replicas](/documentation/scaling/distributed_deployment/#cre
 - Similar to collections, dedicated shards introduce some resource overhead. Don't create more than a thousand dedicated shards per cluster. The recommended threshold for promoting a tenant is the same as the indexing threshold for a single collection, which is approximately 20,000 points.
 
 **See also:** the [Multitenancy with Qdrant](/documentation/examples/multitenancy/) tutorial for a worked end-to-end example.
+
+## Multitenancy on Serverless {products="serverless"}
+
+On Serverless, give each tenant its own collection. At search time, a query on one tenant's collection can't return another tenant's points, even if your application leaves out a filter.
+
+### Create a Collection per Tenant
+
+Name each collection after its tenant, for example `tenant-acme`, and create it when the tenant signs up. Give every tenant's collection the same configuration, so your application can work with all tenants in the same way.
+
+{{< code-snippet path="/documentation/headless/snippets/serverless/multitenancy/create-tenant-collection/" >}}
+
+To search a tenant's data, query that tenant's collection:
+
+{{< code-snippet path="/documentation/headless/snippets/serverless/multitenancy/query-tenant-collection/" >}}
+
+### Manage Tenants
+
+Because each tenant has its own collection, you can manage tenants with collection-level features. To limit an application or a tenant to its own data, create an API key scoped to that tenant's collection. See [Secure a Space](/documentation/serverless/security/). To remove a tenant and all of its data, [delete its collection](/documentation/serverless/collections/#delete-a-collection).
+
+To move tenants from a shared collection on a dedicated cluster, see [Migrate Multitenant Collections](/documentation/serverless/migrate/#migrate-multitenant-collections).
