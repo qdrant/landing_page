@@ -1,0 +1,31 @@
+```rust
+use qdrant_client::serverless::{
+    Expression, FormulaBuilder, PrefetchQueryBuilder, QdrantServerless, QueryPointsBuilder,
+};
+
+let _best_match = client
+    .query(
+        QueryPointsBuilder::new("{collection_name}")
+            .add_prefetch(
+                PrefetchQueryBuilder::default()
+                    .query(vec![0.1, 0.45, 0.67])
+                    .using("title")
+                    .limit(50u64),
+            )
+            .add_prefetch(
+                PrefetchQueryBuilder::default()
+                    .query(vec![0.1, 0.45, 0.67])
+                    .using("summary")
+                    .limit(50u64),
+            )
+            .query(
+                FormulaBuilder::new(Expression::max_with([
+                    Expression::variable("$score[0]"),
+                    Expression::variable("$score[1]"),
+                ]))
+                // used when a point is missing from the second prefetch
+                .add_default("$score[1]", -1e30),
+            ),
+    )
+    .await?;
+```

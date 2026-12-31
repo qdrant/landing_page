@@ -61,9 +61,9 @@
 
 <!-- Canonical deployment type order — edit here to add or reorder types -->
 {{ $deploymentTypes := slice
-  (dict "dir" "_server"     "label" "Qdrant Server")
+  (dict "dir" "_server"     "label" "Dedicated Clusters")
   (dict "dir" "_edge"       "label" "Qdrant Edge")
-  (dict "dir" "_serverless" "label" "Qdrant Serverless")
+  (dict "dir" "_serverless" "label" "Serverless")
 }}
 
 {{ $basePath := printf "content/%s" $path }}
@@ -191,11 +191,10 @@
     {{ end }}
 
     {{ if ge (len $availableTypes) 2 }}
-    <div class="deployment-strip">
-      <span class="deployment-strip__label">Deployment type:</span>
+    <div class="deployment-strip" role="group" aria-label="Deployment type">
       {{ range $availableTypes }}
         {{ $deploymentKey := strings.TrimPrefix "_" .dir }}
-        <button class="deployment-strip__btn{{ if eq .dir $defaultDir }} active{{ end }}" data-deployment="{{ $deploymentKey }}">{{ .label }}</button>
+        <button type="button" class="deployment-strip__btn{{ if eq .dir $defaultDir }} active{{ end }}" aria-pressed="{{ if eq .dir $defaultDir }}true{{ else }}false{{ end }}" data-deployment="{{ $deploymentKey }}">{{ .label }}</button>
       {{ end }}
     </div>
     {{ end }}

@@ -1,0 +1,16 @@
+```csharp
+using Qdrant.Client;
+using Qdrant.Client.Grpc;
+
+await client.QueryAsync(
+    collectionName: "books",
+    query: new Document
+    {
+        Text = "村上春樹",
+        Model = "qdrant/bm25",
+        Options = { ["tokenizer"] = "multilingual" },
+    },
+    usingVector: "author-bm25",
+    limit: 10
+);
+```

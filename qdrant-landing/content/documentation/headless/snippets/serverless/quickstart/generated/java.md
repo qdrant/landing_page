@@ -1,17 +1,33 @@
 ```java
-import static io.qdrant.client.PointIdFactory.*;
-import static io.qdrant.client.QueryFactory.*;
-import static io.qdrant.client.ServerlessPayloadIndexFactory.*;
-import static io.qdrant.client.ValueFactory.*;
-import static io.qdrant.client.VectorFactory.*;
-import static io.qdrant.client.VectorsFactory.*;
-import static io.qdrant.client.WithPayloadSelectorFactory.*;
+import static io.qdrant.client.PointIdFactory.id;
+import static io.qdrant.client.QueryFactory.fusion;
+import static io.qdrant.client.QueryFactory.nearest;
+import static io.qdrant.client.QueryFactory.text;
+import static io.qdrant.client.ServerlessPayloadIndexFactory.text;
+import static io.qdrant.client.ValueFactory.value;
+import static io.qdrant.client.VectorFactory.vector;
+import static io.qdrant.client.VectorsFactory.namedVectors;
+import static io.qdrant.client.WithPayloadSelectorFactory.enable;
 
 import io.qdrant.client.QdrantServerlessClient;
-import io.qdrant.client.grpc.JsonWithInt.*;
-import io.qdrant.client.grpc.Points.*;
-import io.qdrant.client.grpc.serverless.ServerlessCollections.*;
-import java.util.*;
+import io.qdrant.client.grpc.JsonWithInt.Value;
+import io.qdrant.client.grpc.Points.Document;
+import io.qdrant.client.grpc.Points.Fusion;
+import io.qdrant.client.grpc.Points.PointStruct;
+import io.qdrant.client.grpc.Points.PrefetchQuery;
+import io.qdrant.client.grpc.Points.QueryPoints;
+import io.qdrant.client.grpc.Points.ScoredPoint;
+import io.qdrant.client.grpc.serverless.ServerlessCollections.CollectionConfig;
+import io.qdrant.client.grpc.serverless.ServerlessCollections.DenseVectorConfig;
+import io.qdrant.client.grpc.serverless.ServerlessCollections.Distance;
+import io.qdrant.client.grpc.serverless.ServerlessCollections.StopwordsSet;
+import io.qdrant.client.grpc.serverless.ServerlessCollections.TextIndex;
+import io.qdrant.client.grpc.serverless.ServerlessCollections.TextScoringParams;
+import io.qdrant.client.grpc.serverless.ServerlessCollections.TextScoringType;
+import io.qdrant.client.grpc.serverless.ServerlessCollections.Tokenizer;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 QdrantServerlessClient client =
     new QdrantServerlessClient(
@@ -32,8 +48,9 @@ if (!client.collectionExistsAsync("menu").get()) {
                     text(
                         TextIndex.newBuilder()
                             .setTokenizer(Tokenizer.WORD)
-                            .setStopwords(StopwordsSet.newBuilder().addLanguages("english"))
-                            .setScoring(TextScoringParams.newBuilder().setType(TextScoringType.BM25))
+                            .setStopwords(StopwordsSet.newBuilder().addLanguages("english").build())
+                            .setScoring(
+                                TextScoringParams.newBuilder().setType(TextScoringType.BM25).build())
                             .build()))
                 .build())
         .get();

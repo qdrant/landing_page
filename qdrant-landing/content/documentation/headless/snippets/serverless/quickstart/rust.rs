@@ -64,7 +64,7 @@ pub async fn main() -> anyhow::Result<()> {
     }
 
     client
-        .upsert_points(UpsertPointsBuilder::new("menu", points))
+        .upsert_points(UpsertPointsBuilder::new("menu", points).wait(true))
         .await?;
     // @block-end ingest
 

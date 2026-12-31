@@ -1,0 +1,30 @@
+```csharp
+using Qdrant.Client;
+using Qdrant.Client.Grpc;
+
+await client.QueryAsync(
+    collectionName: "{collection_name}",
+    prefetch:
+    [
+        new PrefetchQuery { Query = new float[] { 0.1f, 0.45f, 0.67f }, Limit = 50 },
+    ],
+    query: new Formula
+    {
+        Expression = new SumExpression
+        {
+            Sum =
+            {
+                "$score",
+                new MinExpression
+                {
+                    Min =
+                    {
+                        2.0f, // the boost can't exceed this value
+                        new MultExpression { Mult = { 0.1f, "log_views" } },
+                    },
+                },
+            },
+        },
+    }
+);
+```

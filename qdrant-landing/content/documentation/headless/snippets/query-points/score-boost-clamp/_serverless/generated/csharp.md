@@ -1,0 +1,27 @@
+```csharp
+using Qdrant.Client;
+using Qdrant.Client.Grpc;
+
+await client.QueryAsync(
+    collectionName: "{collection_name}",
+    prefetch:
+    [
+        new PrefetchQuery { Query = new float[] { 0.1f, 0.45f, 0.67f }, Limit = 50 },
+    ],
+    query: new Formula
+    {
+        Expression = new SumExpression
+        {
+            Sum =
+            {
+                "$score",
+                // clamp `rating` into the range [0, 1]
+                new MaxExpression
+                {
+                    Max = { 0.0f, new MinExpression { Min = { 1.0f, "rating" } } },
+                },
+            },
+        },
+    }
+);
+```

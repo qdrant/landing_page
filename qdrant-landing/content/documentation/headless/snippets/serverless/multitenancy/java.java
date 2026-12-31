@@ -2,6 +2,7 @@ package com.example.snippets_amalgamation;
 
 // @block-start create-tenant-collection
 import static io.qdrant.client.QueryFactory.nearest;
+import static io.qdrant.client.WithPayloadSelectorFactory.enable;
 
 import io.qdrant.client.QdrantServerlessClient;
 import io.qdrant.client.grpc.Points.Document;
@@ -37,6 +38,7 @@ public class Snippet {
                                     .setModel("sentence-transformers/all-minilm-l6-v2")
                                     .build()))
                         .setLimit(10)
+                        .setWithPayload(enable(true))
                         .build())
                 .get();
         // @block-end query-tenant-collection

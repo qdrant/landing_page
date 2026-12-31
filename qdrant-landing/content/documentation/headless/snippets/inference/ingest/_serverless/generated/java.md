@@ -1,0 +1,29 @@
+```java
+import static io.qdrant.client.PointIdFactory.id;
+import static io.qdrant.client.VectorFactory.vector;
+import static io.qdrant.client.VectorsFactory.namedVectors;
+
+import io.qdrant.client.QdrantServerlessClient;
+import io.qdrant.client.grpc.Points.Document;
+import io.qdrant.client.grpc.Points.PointStruct;
+import java.util.List;
+import java.util.Map;
+
+client
+    .upsertAsync(
+        "{collection_name}",
+        List.of(
+            PointStruct.newBuilder()
+                .setId(id(1))
+                .setVectors(
+                    namedVectors(
+                        Map.of(
+                            "my-bm25-vector",
+                            vector(
+                                Document.newBuilder()
+                                    .setModel("qdrant/bm25")
+                                    .setText("Recipe for baking chocolate chip cookies")
+                                    .build()))))
+                .build()))
+    .get();
+```

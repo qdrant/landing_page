@@ -24,11 +24,10 @@ public class Snippet
                 new()
                 {
                     Using = "title",
-                    Query = new Query { Text = new TextQuery { Query = "time travel" } },
+                    Query = new TextQuery { Query = "time travel" },
                 },
             },
             query: Fusion.Rrf,
-            payloadSelector: true,
             limit: 10
         );
     }

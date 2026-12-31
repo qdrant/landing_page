@@ -1,0 +1,17 @@
+```csharp
+using Qdrant.Client;
+using Qdrant.Client.Grpc;
+
+await client.UpsertAsync(
+	collectionName: "{collection_name}",
+	points: new List<PointStruct>
+	{
+		new()
+		{
+			Id = Guid.Parse("5c56c793-69f3-4fbf-87e6-c4bf54c28c26"),
+			Vectors = new[] { 0.9f, 0.1f, 0.1f },
+			Payload = { ["color"] = "red" }
+		}
+	}
+);
+```

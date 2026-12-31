@@ -1,6 +1,8 @@
 package com.example.snippets_amalgamation;
 
+import static io.qdrant.client.QueryFactory.fusion;
 import static io.qdrant.client.QueryFactory.nearest;
+import static io.qdrant.client.QueryFactory.text;
 import static io.qdrant.client.WithPayloadSelectorFactory.enable;
 
 import io.qdrant.client.QdrantClient;
@@ -27,10 +29,7 @@ public class Snippet {
     PrefetchQuery bm25Prefetch =
         PrefetchQuery.newBuilder()
             .setUsing("title")
-            .setQuery(
-                Query.newBuilder()
-                    .setText(TextQuery.newBuilder().setQuery("time travel").build())
-                    .build())
+            .setQuery(text("time travel"))
             .build();
 
     client
@@ -39,7 +38,7 @@ public class Snippet {
                 .setCollectionName("books")
                 .addPrefetch(densePrefetch)
                 .addPrefetch(bm25Prefetch)
-                .setQuery(Query.newBuilder().setFusion(Fusion.RRF).build())
+                .setQuery(fusion(Fusion.RRF))
                 .setLimit(10)
                 .setWithPayload(enable(true))
                 .build())

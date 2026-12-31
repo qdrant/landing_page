@@ -8,7 +8,7 @@ client.query(
     QueryPointsBuilder::new("{collection_name}")
         .add_prefetch(PrefetchQueryBuilder::default()
             .query(Query::new_nearest(vec![1.0, 23.0, 45.0, 67.0]))
-            .using("mlr_byte")
+            .using("mrl_byte")
             .limit(1000u64)
         )
         .query(Query::new_nearest(vec![0.01, 0.299, 0.45, 0.67]))

@@ -1,14 +1,12 @@
 package com.example.snippets_amalgamation;
 
 import static io.qdrant.client.QueryFactory.nearest;
+import static io.qdrant.client.QueryFactory.text;
 
 import io.qdrant.client.QdrantClient;
 import io.qdrant.client.QdrantGrpcClient;
 import io.qdrant.client.grpc.Points.PrefetchQuery;
-import io.qdrant.client.grpc.Points.Query;
 import io.qdrant.client.grpc.Points.QueryPoints;
-import io.qdrant.client.grpc.Points.TextQuery;
-import java.util.List;
 
 public class Snippet {
   public static void run() throws Exception {
@@ -21,14 +19,11 @@ public class Snippet {
                 .setCollectionName("{collection_name}")
                 .addPrefetch(
                     PrefetchQuery.newBuilder()
-                        .setQuery(
-                            Query.newBuilder()
-                                .setText(TextQuery.newBuilder().setQuery("time travel").build())
-                                .build())
+                        .setQuery(text("time travel"))
                         .setUsing("title")
                         .setLimit(100)
                         .build())
-                .setQuery(nearest(List.of(0.01f, 0.45f, 0.67f)))
+                .setQuery(nearest(0.01f, 0.45f, 0.67f))
                 .setUsing("dense")
                 .setLimit(10)
                 .build())
