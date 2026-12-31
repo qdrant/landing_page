@@ -147,7 +147,7 @@ There are a few ways to build search architectures around this idea:
 To get the best of all worlds, Qdrant has a convenient interface to perform the queries in stages,
 such that the coarse results are fetched first, and then they are refined later with larger vectors.
 
-<aside role="status">Disable the HNSW index for vectors used only for rescoring by setting <code>m=0</code> in the vector's HNSW configuration. Rescoring does not use the HNSW index, so disabling it will free up memory.</aside>
+<aside role="status">On dedicated clusters, disable the HNSW index for vectors used only for rescoring by setting <code>m=0</code> in the vector's HNSW configuration. Rescoring does not use the HNSW index, so disabling it will free up memory.</aside>
 
 ### Re-Scoring Examples
 
@@ -212,7 +212,7 @@ The previous example puts the fusion inside a prefetch. In a multi-shard collect
 
 To fuse across shards, make the fusion the main query. A main query is a single operation, so it cannot be both a fusion and a formula. To keep a formula rescore over fused results, use a single shard.
 
-## Return Prefetch Scores {version="1.21.0"}
+## Return Prefetch Scores {products="clusters[1.21.0],!serverless"}
 
 By default, Qdrant returns only the final score after fusion or rescoring. To also get individual prefetch scores for debugging or reranking, set `with_prefetch_scores` to `true`.
 
