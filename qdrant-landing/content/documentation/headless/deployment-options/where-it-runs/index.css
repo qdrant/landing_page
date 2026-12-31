@@ -1,0 +1,96 @@
+/* where-it-runs island. Scoped under .qi-dpo. Controls, labels and status come
+   from the shared island design system (island.scss); this file only styles
+   the parts of the diagram. Your side (application, zones, arrows) is
+   neutral; Qdrant's compute (nodes, Serverless compute, Qdrant Edge) is neon
+   blue; storage (disks, object storage, local storage) is outlined in the
+   foreground color. */
+
+.qi-dpo {
+  display: block;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--qi-border);
+  border-radius: 8px;
+}
+
+/* Zones: where things run. A neutral tint with a thin border. The open zone
+   (dedicated clusters, which run in Qdrant Cloud or on your infrastructure)
+   has a dashed border. */
+.qi-dpo__zone {
+  fill: color-mix(in srgb, var(--qi-line) 10%, transparent);
+  stroke: var(--qi-line);
+  stroke-width: 1;
+}
+.qi-dpo__zone--open {
+  stroke-dasharray: 6 4;
+}
+.qi-dpo__zone-label,
+.qi-dpo__frame-label {
+  fill: var(--qi-muted);
+  font-family: var(--qi-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Frames: a cluster, an application process. Dashed, no fill. */
+.qi-dpo__frame {
+  fill: none;
+  stroke: var(--qi-line);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+
+/* Boxes */
+.qi-dpo__box {
+  stroke-width: 1.5;
+}
+.qi-dpo__box--app {
+  fill: var(--qi-surface);
+  stroke: var(--qi-muted);
+}
+.qi-dpo__box--qdrant {
+  fill: color-mix(in srgb, var(--qi-cat-1) 14%, var(--qi-surface));
+  stroke: var(--qi-cat-1);
+}
+.qi-dpo__name {
+  fill: var(--qi-fg);
+  font-family: var(--qi-mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+.qi-dpo__sub {
+  fill: var(--qi-muted);
+  font-family: var(--qi-mono);
+  font-size: 12px;
+}
+
+/* Storage */
+.qi-dpo__box--store {
+  fill: var(--qi-surface);
+  stroke: var(--qi-fg);
+  stroke-width: 1.5;
+}
+
+/* Connections */
+.qi-dpo__link {
+  stroke: var(--qi-line);
+  stroke-width: 1.5;
+}
+.qi-dpo__arrow {
+  stroke: var(--qi-muted);
+  stroke-width: 2;
+}
+.qi-dpo__head {
+  fill: var(--qi-muted);
+}
+.qi-dpo__arrow-label {
+  fill: var(--qi-muted);
+}
+
+/* Caption: at most three lines, reserved so switching views never reflows. */
+.qi-dpo__status {
+  min-height: calc(3 * 1.45em);
+}
+.qi-dpo.is-narrow .qi-dpo__status {
+  min-height: calc(6 * 1.45em);
+}

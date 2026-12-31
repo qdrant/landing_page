@@ -130,7 +130,7 @@ The [support bundle script](https://github.com/qdrant/qdrant-cloud-support-tools
   content: The uptime SLA doesn't cover clusters running a version older than the current minor version and the 3 before it. Newer versions also include fixes that often resolve issues before you need a ticket.
 - icon: /icons/outline/cloud-hybrid-blue.svg
   title: Hybrid Cloud and Private Cloud
-  content: "Your support plan applies, including 24/7 and migration support on Premium. The uptime SLA doesn't, because these clusters run on your infrastructure. See [Shared Responsibility](/documentation/shared-responsibility/)."
+  content: "Your support plan applies, including 24/7 and migration support on Premium. The uptime SLA doesn't, because these clusters run on your infrastructure. See [Shared Responsibility](/documentation/deployment-options/shared-responsibility/)."
 - icon: /icons/outline/money-growth-blue.svg
   title: Claim Service Credits
   content: If a Managed Cloud cluster misses its uptime commitment, open a ticket within 3 working days on Standard or 5 on Premium, with the details in section 9 of the SLA.
