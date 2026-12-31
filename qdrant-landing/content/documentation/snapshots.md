@@ -117,7 +117,7 @@ For example:
 
 The target collection **must** be absent otherwise the program will exit with an error.
 
-If you wish instead to overwrite an existing collection, use the `--force_snapshot` flag with caution.
+If you wish instead to overwrite an existing collection, use the `--force-snapshot` flag with caution.
 
 ### Snapshot priority
 
