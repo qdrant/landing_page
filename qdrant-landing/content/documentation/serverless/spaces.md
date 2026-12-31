@@ -103,7 +103,7 @@ This limit caps the storage of all collections in the space together. It's unlim
 
 ### Max Monthly Spend for Searches and Writes
 
-This limit caps what searches and writes cost in a calendar month, in UTC. Storage doesn't count toward it. It's unlimited by default. When spend reaches the limit, the space does one of the following:
+This limit caps what searches and writes cost in a calendar month, in UTC. Storage is billed separately and doesn't count toward it. It's unlimited by default. When spend reaches the limit, the space does one of the following:
 
 - With **Block Reads and Writes**, the space rejects all reads and writes, deletes included, until the next month starts.
 - With **Alert Only**, you get an alert and nothing is blocked.

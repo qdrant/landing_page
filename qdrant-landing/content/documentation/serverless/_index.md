@@ -10,7 +10,7 @@ partition: deploy
 
 # Qdrant Serverless
 
-Qdrant Serverless is vector search with no nodes to provision, no capacity to plan, and no index parameters to tune. You choose a precision tier for each vector. Qdrant handles quantization and HNSW tuning, and scales capacity with demand.
+Qdrant Serverless is vector search with no nodes to provision, no capacity to plan, and no index parameters to tune. You choose a precision tier for each vector. Qdrant handles quantization and HNSW tuning, and scales capacity with demand. Your data lives in object storage, which is cheaper than the dedicated disks of a cluster.
 
 Serverless has the same retrieval features as a dedicated cluster: dense and sparse vectors, multivectors, payload filtering, and hybrid queries.
 
@@ -18,7 +18,7 @@ Serverless has the same retrieval features as a dedicated cluster: dense and spa
 
 Serverless fits workloads where data size and traffic are hard to predict, or vary widely from one part of the workload to another. The platform scales capacity up and down with demand, so you don't size for the peak and then carry that capacity through quiet periods.
 
-- **Large multi-tenant applications.** Many tenants, each with different data sizes and traffic patterns, are hard to size on a fixed cluster. On Serverless, small and large tenants share a space without per-tenant capacity planning. There's no practical limit on the number of collections in a space, so [use one collection per tenant](/documentation/manage-data/multitenancy/#multitenancy-on-serverless).
+- **Large multitenant applications.** Many tenants, each with different data sizes and traffic patterns, are hard to size on a fixed cluster. On Serverless, small and large tenants share a space without per-tenant capacity planning. There's no practical limit on the number of collections in a space, so [use one collection per tenant](/documentation/manage-data/multitenancy/#multitenancy-on-serverless).
 - **Low or uneven search traffic.** Workloads with low query volume, or traffic that arrives in bursts, don't need a cluster sized for the busiest hour. Capacity follows the traffic as it rises and falls.
 - **Constantly changing data volumes.** When the amount of data grows and shrinks all the time, you don't resize nodes or plan storage ahead. The platform adjusts quantization, indexing, and memory tiering as your collections change.
 
@@ -30,6 +30,12 @@ Use a dedicated cluster instead for larger single-tenant workloads, especially w
 - Audit logging, private links, or encryption with customer-managed keys
 
 For all differences, see [Limitations and Differences](#limitations-and-differences). For a side-by-side comparison, see [Dedicated Clusters or Serverless](/documentation/managed-cloud/#dedicated-clusters-or-serverless).
+
+## How Serverless Works
+
+Serverless is built on an [architecture](/documentation/serverless/architecture/) that separates storage from compute. Your collections live in object storage, not on the disks of a fixed set of nodes. Search workers hold no data of their own: they load a collection into memory and a local disk cache when it's queried, and release it again when it goes idle. Writes, indexing, and search run as separate services, so heavy writes don't take capacity from searches, and each part scales on its own.
+
+This design is what lets you pay for the storage you use and the requests you send, instead of for provisioned capacity. It also explains the [delayed update visibility](#delayed-update-visibility) and the slower first query on a collection that hasn't been used recently.
 
 ## Who Manages What
 
@@ -73,7 +79,15 @@ These tiers are available:
 - Medium
 - Low
 
-We do not publish the exact configuration for each tier. To choose a precision tier, benchmark against your data to get to the precision you need.
+A lower tier is cheaper and uses less memory, at some loss of recall. For what each tier keeps in memory and what that means for cost, see [Precision Tiers, Cost, and Memory](/documentation/serverless/architecture/#precision-tiers-cost-and-memory). We do not publish the exact configuration for each tier. To choose a precision tier, benchmark against your data, and pick the lowest tier that gives you the recall you need.
+
+{{< island
+    path="content/documentation/headless/serverless-architecture/precision-tiers"
+    ratio="960 / 349"
+    title="Move the slider to compare the cost and recall of each precision tier."
+>}}
+![A slider with the four precision tiers, from Low on the left to Full on the right, set to High, the default. Under it, a cost bar and a recall bar, not to scale. Lower tiers have a shorter cost bar and a shorter recall bar.](/documentation/serverless/architecture-precision-tiers.svg)
+{{< /island >}}
 
 ## Limitations and Differences
 
@@ -98,10 +112,10 @@ To change a schema, create a new collection with the configuration you want, upl
 
 #### Delayed Update Visibility
 
-Serverless separates the write path from the read path. An update goes onto a queue, a background updater applies it to storage, and search workers reload changed data on their next check. With `wait=false`, a point isn't searchable the moment the update call returns.
+Serverless [separates the write path from the read path](/documentation/serverless/architecture/). An update is recorded in object storage, applied to the collection in the background, and picked up by search workers on their next check, every few seconds. With `wait=false`, a point isn't searchable the moment the update call returns.
 
 - Setting `wait=true` makes the call return only after the update is applied and the search workers have loaded it, so the point is searchable when the call returns. The client libraries don't all default to the same `wait` value. See [Updates](/documentation/interfaces/#updates) in API & SDKs.
-- Under a heavy write load, Serverless defers new points until they're indexed. Deferred points aren't searchable yet, and an updated point keeps returning its previous version until the new one is indexed. `wait=true` doesn't wait for indexing, so this can happen even with `wait=true`.
+- Under a heavy write load, Serverless defers new points until they're indexed. Deferred points aren't searchable yet, and an updated point keeps returning its previous version until the new one is indexed. With `wait=true`, a write that adds deferred points doesn't complete: the call waits, then returns the status `wait_timeout`, or a timeout error if the request doesn't set `timeout`. The write is stored either way.
 - The point count reflects the last applied write. On a new collection it's absent until the updater has written statistics; a missing or stale count is normal.
 
 Write your application so it tolerates this delay. Reading a point back immediately after writing it and treating a miss as an error will produce false failures.

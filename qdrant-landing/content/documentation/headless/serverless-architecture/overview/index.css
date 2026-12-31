@@ -1,0 +1,185 @@
+/* overview island. Scoped under .qi-saf. Controls, labels and status come from
+   the shared island design system (island.scss); this file only styles the
+   parts of the diagram, the dots, and the step list. The write path is neon
+   blue and the read path cyan in both themes; shared parts are neutral. The
+   background checks are dashed cyan. */
+
+.qi-saf {
+  display: block;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid var(--qi-border);
+  border-radius: 8px;
+}
+
+.qi-saf__k--neutral,
+.qi-saf__k--store {
+  --saf-c: var(--qi-muted);
+}
+.qi-saf__k--write {
+  --saf-c: var(--qi-cat-1);
+}
+.qi-saf__k--read {
+  --saf-c: var(--qi-cat-3);
+}
+/* The flow's color, for the arrows it lights up. */
+.qi-saf__stage[data-kind='write'] {
+  --saf-flow: var(--qi-cat-1);
+}
+.qi-saf__stage[data-kind='read'] {
+  --saf-flow: var(--qi-cat-3);
+}
+
+.qi-saf .qi-chip__swatch {
+  background: var(--saf-c);
+}
+
+/* Request types on the left, playback in the top right corner. */
+.qi-saf__controls {
+  align-items: flex-start;
+}
+
+/* Request types: writes on one row, reads on the next. */
+.qi-saf__types {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Parts */
+.qi-saf__box {
+  fill: color-mix(in srgb, var(--saf-c) 12%, var(--qi-surface));
+  stroke: var(--saf-c);
+  stroke-width: 1.5;
+  transition: stroke-width 0.2s ease;
+}
+.qi-saf__k--store .qi-saf__box {
+  fill: var(--qi-surface);
+  stroke: var(--qi-fg);
+}
+.qi-saf__part.is-hot .qi-saf__box,
+.qi-saf__worker.is-busy .qi-saf__box {
+  stroke-width: 3;
+}
+.qi-saf__frame {
+  fill: none;
+  stroke: var(--qi-line);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+.qi-saf__frame-label {
+  fill: var(--qi-muted);
+  font-family: var(--qi-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+.qi-saf__name {
+  fill: var(--qi-fg);
+  font-family: var(--qi-mono);
+  font-size: 15px;
+  font-weight: 600;
+}
+.qi-saf__name--sm {
+  font-size: 13px;
+}
+
+/* Workers: empty when the worker doesn't hold your collection (cold),
+   light when it holds other collections, filled when your collection is warm. */
+.qi-saf__worker .qi-saf__box {
+  fill: var(--qi-surface);
+  transition:
+    fill 0.5s ease,
+    stroke-width 0.2s ease;
+}
+.qi-saf__worker.is-other .qi-saf__box {
+  fill: color-mix(in srgb, var(--qi-cat-3) 16%, var(--qi-surface));
+}
+.qi-saf__worker.is-warm .qi-saf__box {
+  fill: color-mix(in srgb, var(--qi-cat-3) 38%, var(--qi-surface));
+}
+.qi-saf__worker.is-busy .qi-saf__box {
+  animation: qi-saf-pulse 0.7s ease-in-out 2;
+}
+@keyframes qi-saf-pulse {
+  50% {
+    fill: color-mix(in srgb, var(--qi-cat-3) 70%, var(--qi-surface));
+  }
+}
+/* Arrows. Unused arrows stay as they are; the ones a step uses take the
+   flow's color and get thicker. */
+.qi-saf__edge {
+  fill: none;
+  stroke: var(--qi-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition:
+    stroke 0.25s ease,
+    stroke-width 0.25s ease;
+}
+.qi-saf__edge-g.is-on .qi-saf__edge {
+  stroke: var(--saf-flow);
+  stroke-width: 3;
+}
+.qi-saf__edge-g.is-on .qi-saf__edge-label {
+  fill: var(--qi-fg);
+}
+/* Arrowheads: grey by default; the island swaps in the flow's color for the
+   arrows a step uses. */
+.qi-saf__head--edge {
+  fill: var(--qi-line);
+}
+.qi-saf__head--write {
+  fill: var(--qi-cat-1);
+}
+.qi-saf__head--read {
+  fill: var(--qi-cat-3);
+}
+.qi-saf__head--check {
+  fill: var(--qi-cat-3);
+}
+.qi-saf__check {
+  fill: none;
+  stroke: var(--qi-cat-3);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+  opacity: 0.7;
+}
+.qi-saf__check-label {
+  fill: var(--qi-cat-3);
+}
+
+/* Dots */
+.qi-saf__dot circle {
+  fill: var(--saf-c);
+  stroke: var(--qi-surface);
+  stroke-width: 3;
+}
+.qi-saf__dot.is-reply circle {
+  fill: var(--qi-surface);
+  stroke: var(--saf-c);
+  stroke-width: 4;
+}
+.qi-saf__dot.is-bg circle {
+  opacity: 0.55;
+}
+.qi-saf__bgdot circle {
+  fill: var(--qi-surface);
+  stroke: var(--qi-cat-3);
+  stroke-width: 2;
+  opacity: 0.85;
+}
+
+/* Caption: a summary of the whole request, at most three lines. */
+.qi-saf__status {
+  min-height: calc(3 * 1.45em);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qi-saf__box,
+  .qi-saf__worker .qi-saf__box,
+  .qi-saf__edge {
+    transition: none;
+  }
+  .qi-saf__worker.is-busy .qi-saf__box {
+    animation: none;
+  }
+}
