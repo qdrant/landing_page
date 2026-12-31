@@ -34,7 +34,7 @@ Restrictions](/documentation/cloud/configure-cluster/#client-ip-restrictions).
 To properly secure your own instance, we strongly recommend taking the following steps:
 
 1. [Authentication](#authentication): Set up an API key to prevent unauthorized access.  
-1. [Audit Logging](#audit-logging): Record all API operations to a log file for compliance and forensics.
+1. [Audit Logging](#audit-logging): Record access-checked API requests to a log file for compliance and forensics, excluding authenticated requests to `/metrics`, `/telemetry`, and `/cluster/telemetry`.
 1. [Network Bind](#network-bind): Bind to a specific network interface or IP address.  
    When developing locally, bind to `127.0.0.1` to prevent all external access.
    When deploying to production, bind to a private network interface or IP.
@@ -420,7 +420,9 @@ On Managed Cloud, the table applies to [Database API keys](/documentation/cloud/
 
 ## Audit Logging {version="1.17.0"}
 
-Audit logging records all API operations that require authentication or authorization, and writes them in JSON format, by default to log files.
+Audit logging records access-checked API requests, except for authenticated requests to `/metrics`, `/telemetry`, and `/cluster/telemetry`. Failed authentication attempts are also logged. Entries are written in JSON format, by default to log files.
+
+Requests to these endpoints still run access checks, but no audit entry is written, including denied requests such as a collection-scoped key calling `/metrics`.
 
 Audit logging is not enabled by default. To enable it, use the following configuration options:
 
@@ -431,13 +433,20 @@ audit:
   rotation: daily
   max_log_files: 7
   # Only enable when Qdrant is behind a trusted reverse proxy or load balancer.
-  # When true, the client IP is taken from the X-Forwarded-For header instead of
-  # the TCP connection. Enabling this on a publicly reachable instance allows
-  # clients to spoof their IP address in audit logs.
+  # Enabling this on a publicly reachable instance allows clients to spoof
+  # their IP address in audit logs.
   trust_forwarded_headers: false
+  # Include the API path (REST path or gRPC method) as the `api` field when available.
+  # Denied authentication entries always include `api`.
+  # Default: true
+  log_api: true
   # Where to write audit log entries: file, stdout, stderr, file_and_stdout, or file_and_stderr
   output: file
 ```
+
+With `trust_forwarded_headers: true`, Qdrant uses the RFC 7239 `Forwarded` header when present and valid ASCII, and otherwise falls back to `X-Forwarded-For`. The selected header value is recorded as-is and may not be a single IP address. Only enable this behind a trusted proxy, and make sure the proxy sets or strips both `Forwarded` and `X-Forwarded-For`.
+
+`audit.log_api` (default `true`) controls whether the `api` field is included in entries for audit-logged operations when an API path is available. Denied authentication entries always include `api`; the `method` field is not available for them.
 
 By default, audit logs are rotated daily, and the seven most recent log files are kept. To configure hourly rotation, set `rotation` to `hourly`. When the number of log files exceeds `max_log_files`, the oldest log file is deleted.
 
@@ -484,11 +493,12 @@ Entries are returned in reverse-chronological order (newest first). Each entry h
 | Field | Type | Description |
 |---|---|---|
 | `timestamp` | ISO-8601 | When the access check occurred. |
-| `method` | string | API method name, for example `upsert_points`, `search_points`. |
+| `method` | string | Internal operation name, for example `list_collections`, `upsert_points`, or `search_points`. Not included in entries for denied authentication requests. |
+| `api` | string | API path or gRPC method for the request, for example `/collections` or `/qdrant.Points/Upsert`. Included when `audit.log_api` is `true` and an API path is available; denied authentication entries always include it. |
 | `auth_type` | `"Jwt"` \| `"ApiKey"` \| `"None"` | How the request was authenticated. |
 | `result` | `"ok"` \| `"denied"` | Whether access was granted. |
 | `subject` | string | JWT `sub` claim. Only present for JWT-authenticated requests. |
-| `remote` | string | Client IP address, if available. |
+| `remote` | string | Client IP address from the TCP connection, or the raw selected forwarded-header value when `trust_forwarded_headers` is enabled. The raw value may not be a single IP address. |
 | `collection` | string | Collection name, for collection-scoped operations. |
 | `tracing_id` | string | Value of the `x-request-id`, `x-tracing-id`, or `traceparent` request header. |
 | `error` | string | Reason access was denied. Only present when `result` is `"denied"`. |

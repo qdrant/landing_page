@@ -361,7 +361,7 @@ step certificate create mydomain.com qdrant-nodes.crt qdrant-nodes.key \
 
 ## Audit Logging
 
-Audit logging records API operations that require authentication or authorization. See [Audit Logging](/documentation/private-cloud/logging-monitoring/#audit-logging).
+Audit logging records access-checked API requests, excluding authenticated telemetry and metrics requests. See [Audit Logging](/documentation/private-cloud/logging-monitoring/#audit-logging).
 
 ## Verifying Container Images
 
