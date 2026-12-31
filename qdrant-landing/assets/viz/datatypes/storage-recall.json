@@ -26,5 +26,6 @@
   "tooltip": {
     "storage_mb": "storage",
     "recall": "recall@100"
-  }
+  },
+  "mobile": "scroll"
 }

@@ -22,5 +22,6 @@
       ]
     }
   ],
-  "tooltip": { "recall_at_10": "recall@10", "throughput_qps": "throughput" }
+  "tooltip": { "recall_at_10": "recall@10", "throughput_qps": "throughput" },
+  "mobile": "scroll"
 }

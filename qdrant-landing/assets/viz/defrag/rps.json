@@ -22,5 +22,6 @@
   "height": 360,
   "unit": "RPS",
   "subtitle": "higher is better",
-  "xSuffix": "%"
+  "xSuffix": "%",
+  "mobile": "scroll"
 }

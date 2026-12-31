@@ -27,5 +27,10 @@
     }
   ],
   "textScale": 1.4,
-  "legendLayout": "auto"
+  "legendLayout": "auto",
+  "mobile": {
+    "width": 480,
+    "textScale": 1.2,
+    "legendLayout": "stacked"
+  }
 }

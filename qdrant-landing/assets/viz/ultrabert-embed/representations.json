@@ -14,5 +14,13 @@
   "width": 760,
   "height": 420,
   "textScale": 1.1,
-  "legendLayout": "auto"
+  "legendLayout": "auto",
+  "mobile": {
+    "width": 720,
+    "textScale": 1.4,
+    "legendLayout": "auto",
+    "groupLabels": {
+      "SummScreen": "Summ."
+    }
+  }
 }

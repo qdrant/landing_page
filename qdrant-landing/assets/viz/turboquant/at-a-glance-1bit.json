@@ -9,5 +9,6 @@
   "yMin": 0,
   "yMax": 1,
   "colors": [0, "muted"],
-  "height": 400
+  "height": 400,
+  "mobile": "scroll"
 }
