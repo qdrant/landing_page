@@ -34,6 +34,18 @@ entries:
   links:
   - { label: Read the release post, href: /blog/qdrant-1.21.x/ }
   - { label: Full release notes, href: https://github.com/qdrant/qdrant/releases/tag/v1.21.0 }
+- id: private-cloud-1.18.0
+  product: private-cloud
+  date: "2026-12-21"
+  title: 1.18.0
+  kind: Release
+  highlights:
+  - Restrict the remote URLs that snapshots can be recovered from with `operator.settings.features.clusterManagement.qdrant.snapshotUrlRecovery.allowlist`, for clusters on Qdrant v1.21.0 or later
+  - Fix resharding losing point deletes during shard migration
+  - The operator now recreates pods that run with mixed image digests instead of reporting the cluster as healthy
+  - The cluster manager now aborts shard transfers left behind by a removed peer
+  links:
+  - { label: Full release notes, href: /documentation/private-cloud/changelog/#1180-2026-12-21 }
 - id: qdrant-v1.20.4
   product: qdrant
   date: "2026-12-15"
