@@ -67,6 +67,8 @@ ulimit -n 10000
 
 Please note, the command should be executed before you run Qdrant server.
 
+As of 1.21.0, you can instead set `resource_limits.raise_open_files_limit` to `true`, or set the `QDRANT__RESOURCE_LIMITS__RAISE_OPEN_FILES_LIMIT=true` environment variable. At startup, Qdrant then raises the soft limit on open files to the hard limit. This helps when the hard limit is already high but the soft limit is low or when the image has no shell to run `ulimit`, such as a distroless image. The setting works only on Unix and doesn't raise the hard limit. If the hard limit is too low as well, you still need `--ulimit` or a system-level change.
+
 ## Insufficient storage (HTTP 507) {version="1.19.0"}
 
 When nodes have been configured with a [resource quotas](/documentation/ops-configuration/quotas/) no nodes may be availabe with replicas that accept writes. In that case, clients see an HTTP 507 Insufficient Storage, or gRPC `ResourceExhausted` error:

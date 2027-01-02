@@ -92,3 +92,5 @@ This enables you to [access any of the embedding models provided by these provid
 #### Billing for External Models
 
 To use an external provider's embedding model, you need an API key from that provider. Billing is managed directly through the external provider, based on API key usage. Refer to each external embedding model provider's website for pricing details.
+
+**See also:** the [Hybrid Search with Dense Vectors and BM25](/documentation/tutorials-basics/cloud-inference-hybrid-search/) tutorial, which uses Cloud Inference end to end.

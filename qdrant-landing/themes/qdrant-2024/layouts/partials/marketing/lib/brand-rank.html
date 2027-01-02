@@ -1,0 +1,15 @@
+{{- /*
+  brand-rank: how a link ranks as a brand action (the kit's brandRank, web/lib/link-button.tsx): a button that reaches
+  the reader's account or Qdrant's people is the primary button wherever it sits (design lead, 2026-12-04), told by
+  where it goes, not its label. 1 sign up (Qdrant Cloud and its sign-up), 2 contact, 3 log in; 0 for any other link.
+
+  Params: the href (string)
+  Returns: int
+*/ -}}
+{{- $href := . | default "" -}}
+{{- $rank := 0 -}}
+{{- if findRE `^https://cloud\.qdrant\.io/?(signup/?)?([?#].*)?$` $href 1 }}{{ $rank = 1 }}
+{{- else if findRE `(^|qdrant\.tech)/contact-us\b` $href 1 }}{{ $rank = 2 }}
+{{- else if findRE `^https://(login\.)?cloud\.qdrant\.io/login/?([?#].*)?$` $href 1 }}{{ $rank = 3 }}
+{{- end -}}
+{{- return $rank -}}

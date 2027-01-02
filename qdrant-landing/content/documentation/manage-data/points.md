@@ -235,7 +235,7 @@ Qdrant uses the following JSON representation throughout its APIs.
 ```
 
 The `indices` and `values` arrays must have the same length.
-And the `indices` must be unique.
+And the `indices` must be unique, and the `values` must be finite.
 
 If the `indices` are not sorted, Qdrant will sort them internally so you may not rely on the order of the elements.
 

@@ -1,0 +1,31 @@
+{{- /*
+  console-create-cluster: the Qdrant Cloud Console's create-cluster screen opened at its cloud provider and region: the
+  app laid out 1100 by 680 and scaled to 65%, set in from the frame's top-left corner and cropped by its right and bottom
+  edges. Product UI, so its accent is indigo (data-context="product"); one image for assistive tech, inert inside. A
+  visual for a section's `visual` slot: 516 by 460, narrower on a phone.
+  Kit: web/visuals/resilience.tsx (ConsoleCreateCluster: ProductInset around ProductApp start { screen:
+  "create-cluster", focus: "provider" }), drawn with the Console port's lib/console-create-cluster.html in its starting
+  state (data/marketing/console.yaml, createStart). CSS: css/visuals/console.css and console-app.css. Its cut edges
+  never slice a control and fade into the frame, and the screen opens at its provider card (<qd-clean-cut
+  data-start="provider">, js/clean-cut.js: the kit's web/visuals/clean-cut.ts in ProductInset, 2026-12-01, and the
+  product route's scrollToAnchor). Without the script the screen shows from its top.
+
+  Params:
+    page  Page  required
+
+  Example:
+    {{ partial "marketing/visuals/console-create-cluster.html" (dict "page" .page) }}
+*/ -}}
+{{- partial "marketing/require-js.html" (dict "page" .page "name" "clean-cut") -}}
+{{- $n := .page.Store.Get "consoleStillCount" | default 0 -}}
+{{- .page.Store.Set "consoleStillCount" (add $n 1) -}}
+<qd-clean-cut class="console-frame" data-start="provider" style="--console-app-width: 1100px; --console-app-h: 680px; --console-zoom: 0.65">
+  <div class="console-window" data-cut-box role="img" aria-label="Qdrant Cloud console: Create a Cluster" data-context="product">
+    <div class="console-inset__app" inert>
+      <div class="console-app" data-screen="create-cluster">
+      {{- partial "marketing/lib/console-create-cluster.html" (dict "id" (printf "console-still-%d" $n)) }}
+      </div>
+    </div>
+  </div>
+</qd-clean-cut>
+{{- /* */ -}}

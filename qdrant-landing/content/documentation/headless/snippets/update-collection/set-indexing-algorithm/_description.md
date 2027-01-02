@@ -1,0 +1,1 @@
+This code snippet demonstrates how to set the `indexing_algorithm` parameter of the HNSW configuration of an existing collection to `hnsw`, so that Qdrant builds every graph with HNSW insertion instead of PiPNN. Changing it triggers an HNSW rebuild.

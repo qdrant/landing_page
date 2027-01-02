@@ -1,0 +1,80 @@
+{{- /*
+  sso-providers: the home's Security tile, its single sign-on providers on an arc (the kit's SsoProviders,
+  web/visuals/home-relaunch.tsx, ported by hand: keep the constants in step on a kit bump). LDAP, Okta, Microsoft
+  (Active Directory and Azure AD), SAML, and OIDC as chips on the elevated surface (web.css, .web-elevated), set on a
+  circle of radius 260 drawn across the tile's whole width, the line passing behind them as a bridge's truss in the
+  polygon style: the arc and a chord 44 units inside it, zigzag diagonals between them, in the scene's label color
+  (the chords at 18%, the diagonals at 10%), over the polygon objects' glass, fading out downward. One SVG in a
+  388 by 190 box that scales as one drawing, so the chips shrink with it on a narrow tile, reaching out over the tile's
+  24px padding (sections/bento.html, compact).
+
+  Params:
+    page  Page  required
+*/ -}}
+{{- $w := 388.0 }}{{ $h := 190.0 }}{{ $cx := 194.0 }}{{ $r := 260.0 }}{{ $cy := add 44.0 $r -}}
+{{- $chipH := 40.0 -}}
+{{- /* The truss's chords: points on circles about the arc's center every 8 degrees from straight up, 100 degrees each
+       way (past where the circle leaves the tile), the bottom one 44 units inside, between the top one's points. */ -}}
+{{- $step := 8 }}{{ $span := 100 }}{{ $depth := 44.0 -}}
+{{- $upper := slice }}{{ $lower := slice -}}
+{{- range $k := seq 0 (div (mul $span 2) $step) -}}
+  {{- $a := math.ToRadians (float (add (mul -1 $span) (mul $k $step))) -}}
+  {{- $upper = $upper | append (dict "x" (add $cx (mul $r (math.Sin $a))) "y" (sub $cy (mul $r (math.Cos $a)))) -}}
+  {{- if lt $k (div (mul $span 2) $step) -}}
+    {{- $b := math.ToRadians (float (add (add (mul -1 $span) (mul $k $step)) (div $step 2))) -}}
+    {{- $lr := sub $r $depth -}}
+    {{- $lower = $lower | append (dict "x" (add $cx (mul $lr (math.Sin $b))) "y" (sub $cy (mul $lr (math.Cos $b)))) -}}
+  {{- end -}}
+{{- end -}}
+{{- /* The chords as paths, straight segments only; the zigzag runs between them; the outline, for the glass, goes along
+       the top chord and back along the bottom one. */ -}}
+{{- $top := slice }}{{ range $i, $q := $upper }}{{ $top = $top | append (printf "%s%.1f,%.1f" (cond (eq $i 0) "M" "L") $q.x $q.y) }}{{ end -}}
+{{- $bottom := slice }}{{ range $i, $q := $lower }}{{ $bottom = $bottom | append (printf "%s%.1f,%.1f" (cond (eq $i 0) "M" "L") $q.x $q.y) }}{{ end -}}
+{{- $zig := slice -}}
+{{- range $i, $q := $upper -}}
+  {{- $zig = $zig | append (printf "%s%.1f,%.1f" (cond (eq $i 0) "M" "L") $q.x $q.y) -}}
+  {{- if lt $i (len $lower) }}{{ $p := index $lower $i }}{{ $zig = $zig | append (printf "L%.1f,%.1f" $p.x $p.y) }}{{ end -}}
+{{- end -}}
+{{- $back := slice }}{{ range $q := collections.Reverse $lower }}{{ $back = $back | append (printf "L%.1f,%.1f" $q.x $q.y) }}{{ end -}}
+{{- $outline := printf "%s %s Z" (delimit $top " ") (delimit $back " ") -}}
+{{- /* The chips, each where the circle crosses its x (the kit's ARC_X), its width in the box's units. */ -}}
+{{- $chips := slice
+      (dict "x" 46.0 "w" 58.0 "text" "LDAP")
+      (dict "x" 105.0 "w" 46.0 "logo" "brand-kit/web/assets/logos/integrations/okta.svg" "label" "Okta" "lw" "24px" "lh" "24px")
+      (dict "x" 188.0 "w" 106.0 "logo" "brand-kit/web/assets/logos/customers/microsoft-mono.svg" "label" "Microsoft Active Directory and Azure AD" "lw" "77px" "lh" "16px")
+      (dict "x" 277.0 "w" 58.0 "text" "SAML")
+      (dict "x" 342.0 "w" 58.0 "text" "OIDC") -}}
+<div class="sso-providers">
+  <svg class="sso-providers__drawing" viewBox="0 0 {{ $w }} {{ $h }}" overflow="visible" role="list" aria-label="Single sign-on providers">
+    <defs>
+      <linearGradient id="sso-providers-fade-g" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="250">
+        <stop offset="0" stop-color="white"/>
+        <stop offset="1" stop-color="white" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="sso-providers-fade" maskUnits="userSpaceOnUse" x="-100" y="-50" width="{{ add $w 200 }}" height="400">
+        <rect x="-100" y="-50" width="{{ add $w 200 }}" height="400" fill="url(#sso-providers-fade-g)"/>
+      </mask>
+      <linearGradient id="sso-providers-glass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" class="sso-providers__glass-a"/>
+        <stop offset="1" class="sso-providers__glass-b"/>
+      </linearGradient>
+    </defs>
+    <g mask="url(#sso-providers-fade)" aria-hidden="true">
+      <path d="{{ $outline }}" fill="url(#sso-providers-glass)"/>
+      <path class="sso-providers__chord" d="{{ delimit $top " " }}"/>
+      <path class="sso-providers__chord" d="{{ delimit $bottom " " }}"/>
+      <path class="sso-providers__diagonal" d="{{ delimit $zig " " }}"/>
+    </g>
+    {{- range $chips }}
+    {{- $dx := sub .x $cx }}
+    {{- $y := sub $cy (math.Sqrt (sub (mul $r $r) (mul $dx $dx))) }}
+    <foreignObject role="listitem" x="{{ sub .x (div .w 2) }}" y="{{ printf "%.2f" (sub $y (div $chipH 2)) }}" width="{{ .w }}" height="{{ $chipH }}" overflow="visible">
+      <div class="sso-providers__chip web-elevated">
+        {{- with .text }}<span class="sso-providers__name">{{ . }}</span>
+        {{- else }}{{ partial "marketing/components/mono-image.html" (dict "src" .logo "label" .label "width" .lw "height" .lh) }}{{ end -}}
+      </div>
+    </foreignObject>
+    {{- end }}
+  </svg>
+</div>
+{{- /* */ -}}

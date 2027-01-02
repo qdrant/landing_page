@@ -8,7 +8,6 @@ weight: 5
 date: 2025-02-04T18:29:42-05:00
 preview_image: /documentation/examples/graphrag-qdrant-neo4j/social_preview.png
 social_preview_image: /documentation/examples/graphrag-qdrant-neo4j/social_preview.png
-goal: RAG & Agents
 stack:
   - Python
   - Neo4j

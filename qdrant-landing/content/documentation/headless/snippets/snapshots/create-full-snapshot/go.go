@@ -14,5 +14,5 @@ func Main() {
 
 	if err != nil { panic(err) } // @hide
 
-	client.CreateFullSnapshot(context.Background())
+	client.CreateFullSnapshot(context.Background(), &qdrant.CreateFullSnapshotRequest{})
 }

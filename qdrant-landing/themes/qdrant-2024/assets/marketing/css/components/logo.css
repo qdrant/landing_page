@@ -1,0 +1,15 @@
+/* The Qdrant logo from the kit's brand-assets/logo: the version for dark backgrounds on dark, the one for light
+   backgrounds on light. It is never redrawn or recolored, so it swaps files instead of taking a color: the one
+   place a component has to know the theme. Size it with --logo-height. */
+.logo {
+  display: inline-flex;
+  block-size: var(--logo-height, 28px);
+}
+.logo__image {
+  block-size: 100%;
+  inline-size: auto;
+}
+:root:not([data-theme="light"]) .logo__image[data-theme-variant="light"],
+[data-theme="light"] .logo__image[data-theme-variant="dark"] {
+  display: none;
+}

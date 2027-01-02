@@ -69,7 +69,7 @@ Re-embedding has a cost you can estimate up front: one embedding call per docume
 
 ### Bring Your AI Engine Knowledge from Chroma Cloud to Qdrant in the Plugin Settings
 
-[AI Engine](https://wordpress.org/plugins/ai-engine/) is the WordPress AI plugin by Jordy Meow, used on more than 100,000 WordPress sites across its free and Pro versions. It builds the re-embed route into its own settings, so a site owner switches their knowledge base to Qdrant from the plugin. AI Engine stores each knowledge entry's text in WordPress, so it re-embeds that text into Qdrant with the embedding model your site already uses. When you create a new knowledge environment, AI Engine marks Qdrant as its **Recommended cloud**.
+[AI Engine](https://meowapps.com/ai-engine/) is the WordPress AI plugin by Jordy Meow, used on more than 100,000 WordPress sites across its free and Pro versions. It builds the re-embed route into its own settings, so a site owner switches their knowledge base to Qdrant from the plugin. AI Engine stores each knowledge entry's text in WordPress, so it re-embeds that text into Qdrant with the embedding model your site already uses. When you create a new knowledge environment, AI Engine marks Qdrant as its **Recommended cloud**.
 
 1. Update AI Engine to version 3.9.8 or later, so that when you move the environment, it also switches its automatic sync to Qdrant. Chroma Cloud environments show a closing notice with a **Move this environment** button.
 2. [Create a free Qdrant Cloud cluster](https://cloud.qdrant.io/signup) and copy its Cluster URL and an API key. AI Engine creates the collection on its first write.

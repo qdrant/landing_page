@@ -1,9 +1,10 @@
 ---
-label: Qdrant Vector Search Engine
+section: hero
+weight: 10
+layout: centered
 title: Choosing an Open Source Vector Database? Start Free on Qdrant Cloud
 description: Qdrant is an open source vector search engine under Apache 2.0 that keeps results complete under tight filters. Start a free cluster on Qdrant Cloud.
-button:
-  text: Start Free
-  url: https://cloud.qdrant.io/signup
-sitemapExclude: true
+primary:
+  label: Start Free
+  href: https://cloud.qdrant.io/signup
 ---

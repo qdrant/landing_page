@@ -24,7 +24,7 @@ While we use approximate search for dense vectors, we use exact search for spars
 
 Yet approximate search for sparse vectors is also possible. A lot of research has gone in this direction in the last few years, mostly due to the rising popularity of neural sparse embedding models such as [SPLADE](https://huggingface.co/naver/splade-v3) or [SlideOn](https://huggingface.co/lightonai/SlideOn). 
 
-One approach caught our eye: [SEISMIC](https://tuskanny.com/papers/Seismic-SIGIR2024.pdf), proposed by the [TusKANNy group](https://tuskanny.com/en/) (Bruch et al., 2024). We adopted one of its measures to make search approximate: cutting the query to its N most relevant dimensions. Starting from Qdrant 1.21.0, it will be exposed as a new search parameter, `max_sparse_dims`.
+One approach caught our eye: [SEISMIC](https://tuskanny.com/papers/Seismic-SIGIR2024.pdf), proposed by the [TusKANNy group](https://tuskanny.com/en/) (Bruch et al., 2024). We adopted one of its measures to make search approximate: cutting the query to its N most relevant dimensions. As of Qdrant 1.21.0, it is exposed as a new search parameter, `max_sparse_dims`.
 
 In this article, we’ll briefly touch upon how exact sparse search works, and then we'll explore how and why we introduced query cutting, the results we achieved with this new feature, and how you can try it yourself.
 
@@ -114,7 +114,7 @@ Now that we understand why this should work *in theory*, let’s take a look at 
 
 Since Qdrant’s exact search is already fast enough (in the benchmarks here, we see p99 being between 19 and 50ms, depending on the sparse neural embedding model used for encoding), benchmarking on short queries (<100 dimensions) might not be the best way to see the speedup, so we look at the long tail and use long documents-as-queries.
 
-We ran benchmarks on 2M pre-computed sparse embeddings from [SPLADE](https://huggingface.co/naver/splade-v3), [Granite-30M](https://huggingface.co/ibm-granite/granite-embedding-30m-english), [SlideOn](https://huggingface.co/lightonai/SlideOn), and [SparseUP](https://huggingface.co/Linkup-Platform/linkup-sparseup-embed-v1), using the Natural Questions dataset and holding out 10 K of its documents to use as queries.  We compare exact search with our query cutting on recall@10, MRR@10, and NDCG@10. 
+We ran benchmarks on 2M pre-computed sparse embeddings from [SPLADE](https://huggingface.co/naver/splade-v3), [Granite-30M](https://huggingface.co/ibm-granite/granite-embedding-30m-english), [SlideOn](https://huggingface.co/lightonai/SlideOn), and [SparseUP](https://www.linkup.so/blog/introducing-sparseup-by-linkup), using the Natural Questions dataset and holding out 10 K of its documents to use as queries.  We compare exact search with our query cutting on recall@10, MRR@10, and NDCG@10. 
 
 {{< island path="content/articles/headless/sparse-query-cutting/recall-speedup-sparse" ratio="760 / 460" title="Recall at 10 against speedup for sparse-only search. Each dot is one cut, and only cuts with 90% recall or more are shown. Switch between p95 and p99 to compare the slow end of the distribution." >}}
 Chart of recall against speedup for four sparse models. The tables that follow list the same values.
@@ -185,44 +185,9 @@ If you’re using BM25 vectors, this is not for you: BM25 follows different assu
 
 ## How To Try It
 
-<!--TODO: Update these instructions to _actual_ Qdrant v1.21 once it is released-->
+This feature is available as of Qdrant v1.21.0, and, if you want to integrate approximate sparse search in your pipeline, you can do so using the `max_sparse_dims` search parameter in your `query_points` calls:
 
-This feature will be stabilized with the upcoming v1.21.0 release, but, in the meantime, it is available in `dev` preview (`qdrant/qdrant:dev`) and supported by the `dev` version of the python client:
-
-```bash
-uv add git+https://github.com/qdrant/qdrant-client --branch dev
-```
-
-If you want to integrate approximate sparse search in your pipeline, you can do so using the `max_sparse_dims` search parameter in your `query_points` calls:
-
-<!--TODO: Update the code snippets to show all the clients (not only python and HTTP) once Qdrant v1.21 is released-->
-
-```python
-client.query_points(
-    collection_name="products-ecommerce",
-    query=models.SparseVector(indices=[...], values=[...]),
-    using="sparse",
-    params=models.SearchParams(max_sparse_dims=128)
-)
-```
-
-You can do the same with a plain HTTP call:
-
-```bash
-curl -X POST ${QDRANT_URL}/collections/products-ecommerce/points/query \
-    --header "Content-Type: application/json" \
-    --header "api-key: $QDRANT_API_KEY" \
-    --data-raw '{
-        "query": {
-            "indices": [...],
-            "values": [...]
-        },
-        "using": "sparse",
-        "params": {
-            "max_sparse_dims": 128
-        }
-    }'
-```
+{{< code-snippet path="/documentation/headless/snippets/query-points/with-max-sparse-dims/" >}}
 
 The parameter applies per request at query time, so you can try it without re-indexing anything. It keeps the N dimensions with the highest absolute weight and drops the rest. N must be at least 1, and you cannot combine it with `exact=True`, because exact search reads everything by definition.
 

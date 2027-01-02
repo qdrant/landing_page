@@ -11,7 +11,6 @@ aliases:
   - /articles/serverless/
   - /documentation/tutorials-develop/serverless-semantic-search/
 weight: 50
-goal: Get Started
 stack:
   - Rust
   - AWS Lambda

@@ -1,0 +1,12 @@
+{{- /*
+  console-status: a status badge in the Console port (visuals/console-app.html, visuals/console-pick-card.html), the
+  kit's StatusBadge (product/lib/parts.tsx): the label on its tint with a dot, success in teal, neutral (an unknown
+  status) in gray. The label says it too, so color is never the only cue.
+
+  Params:
+    label  string  required
+    tone   string  optional: "success" (default) or "neutral"
+*/ -}}
+{{- $tone := .tone | default "success" -}}
+<span class="console-app__status"{{ if ne $tone "success" }} data-tone="{{ $tone }}"{{ end }}><span class="console-app__status-dot" aria-hidden="true"></span>{{ .label }}</span>
+{{- /* */ -}}

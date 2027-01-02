@@ -98,5 +98,6 @@ You can refer to the Camel [documentation](https://docs.camel-ai.org/get_started
 
 ## End-To-End Examples
 
+- [Discord RAG Bot](/documentation/tutorials-build-essentials/agentic-rag-camelai-discord/), a Qdrant tutorial
 - [Camel RAG Cookbook](https://docs.camel-ai.org/cookbooks/advanced_features/agents_with_rag)
 - [Customer Service Discord Bot with Agentic RAG](https://docs.camel-ai.org/cookbooks/applications/customer_service_Discord_bot_with_agentic_RAG)

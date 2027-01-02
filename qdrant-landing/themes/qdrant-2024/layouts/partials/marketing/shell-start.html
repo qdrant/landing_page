@@ -1,0 +1,28 @@
+{{- /* The marketing page shell up to the start of <main>: see layouts/marketing/baseof.html, which puts the page's
+       "main" block between this and shell-end.html, and layouts/index.html (the home page, which can't take a
+       marketing type). Params: the Page. */ -}}
+{{- /* The page's space on every page: the stars, the cursor frame, and the sections' dust patterns (js/page-space.js). */ -}}
+{{- partial "marketing/require-js.html" (dict "page" . "name" "page-space") -}}
+{{- /* The cookie consent banner's look and the footer's Cookie Consent button (js/cookie-consent.js). */ -}}
+{{- partial "marketing/require-js.html" (dict "page" . "name" "cookie-consent") -}}
+{{- if .Params.journeyTracking }}{{ partial "marketing/require-js.html" (dict "page" . "name" "cjp-tracking") }}{{ end -}}
+{{- $navbar := .Params.navbar | default dict -}}
+<!doctype html>
+<html lang="en" data-web data-context="marketing">
+  {{ partial "marketing/head.html" . }}
+  {{- /* data-web-page: the page's root, as the kit's Page (web/lib/page.tsx): the stars measure the sections marked
+         data-web-stars inside it, and the cursor frame answers only its elements. data-dust-hover="vectors": the dust
+         patterns' pointer picks vectors, as on every kit page. */}}
+  {{- /* data-web-diagram-accent: a page's `diagramAccent: indigo` draws the parts Qdrant runs or operates in its
+         diagrams in indigo, not amaranth; only Qdrant's brandmark stays amaranth (the kit's web.css rule, the Hybrid
+         and Private Cloud pages, design lead, 2026-12-15). */}}
+  <body data-web-page data-dust-hover="vectors"{{ with .Params.diagramAccent }} data-web-diagram-accent="{{ . }}"{{ end }}>
+    <qd-stars aria-hidden="true"></qd-stars>
+    <a class="skip-link" href="#main">Skip to content</a>
+    {{- /* What a link from the page's Markdown to another site describes itself with (_markup/render-link.html). */}}
+    <span id="new-tab-note" hidden>Opens in a new tab</span>
+    {{- with .Params.announcement }}
+    {{ partial "marketing/sections/announcement-bar.html" (merge . (dict "page" $)) }}
+    {{- end }}
+    {{ partial "marketing/sections/navbar.html" (dict "page" . "sticky" ($navbar.sticky | default false) "featured" $navbar.featured "paid" ($navbar.paid | default false) "start" $navbar.start) }}
+    <main id="main" class="page-main" tabindex="-1">

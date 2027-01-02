@@ -74,6 +74,8 @@ The API is split into services. These are the ones you use most:
 | `HybridCloudService` | Hybrid Cloud environments |
 | `MonitoringService` | Cluster metrics, logs, and events |
 
+`CreateCluster` creates a managed cluster on the latest Qdrant version. Leave the version unset, or set it to `latest`. Any other version fails with `INVALID_ARGUMENT` and a message that names the version you can use: "New clusters can only run Qdrant `<VERSION>` at the moment. Contact support if you need an older version." Hybrid Cloud clusters can use any version that Qdrant Cloud offers. See [Cluster Options](/documentation/cloud/create-cluster/#cluster-options).
+
 ### Samples
 
 For a complete workflow with `curl`, see [Automate Qdrant Cloud](/documentation/cloud-automation/). For samples with `grpcurl` or the provided SDKs, see the [Qdrant Cloud Public API](https://github.com/qdrant/qdrant-cloud-public-api) repository.

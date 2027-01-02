@@ -1,0 +1,8 @@
+{{- /* The marketing page shell from the end of <main>: see shell-start.html. Params: the Page. */ -}}
+{{- $footer := .Params.footer | default dict }}
+    </main>
+    {{ partial "marketing/sections/footer.html" (dict "page" . "variant" ($footer.variant | default "full") "newsletter" (ne $footer.newsletter false)) }}
+    {{ partial "common/analytics/body.html" . }}
+    {{ partial "marketing/scripts.html" . }}
+  </body>
+</html>

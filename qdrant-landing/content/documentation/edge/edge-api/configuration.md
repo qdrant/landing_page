@@ -186,6 +186,8 @@ pub fn optimize_with_budget(&self, budget: ResourceBudget) -> OperationResult<bo
 
 Create a budget with `ResourceBudget::new(cpu_budget, io_budget)`. `optimize_with_budget` waits until a permit is available. Clones of a `ResourceBudget` share permits, so using the same budget for concurrent calls, such as calls across shards, limits their combined resource usage. `optimize` gives each optimization all the indexing threads it requests.
 
+*Rust only.* To cancel `optimize`, call it on a scoped shard, `shard.with(&scope).optimize()`, where `scope` is an `EdgeScope` with a cancellation flag (`EdgeScope::with_cancellation`). Setting the flag stops the call with `OperationError::Cancelled`. Qdrant rolls back the optimization that was running and keeps those that finished earlier in the same call, and a later `optimize` completes the work.
+
 Call `optimize` at a point when blocking is acceptable, such as after a batch of upserts or during an idle period. Until it runs, newly written vectors are searchable but not yet indexed, which shows up as an `indexed_vectors_count` below `points_count` in [`info`](/documentation/edge/edge-api/shard-lifecycle/#get-shard-information).
 
 ## WAL Options

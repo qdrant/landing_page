@@ -40,6 +40,7 @@ index = VectorStoreIndex.from_vector_store(vector_store=vector_store)
 
 ## Further Reading
 
+- [Chat with PDF Manuals Using Hybrid Search and LlamaIndex](/documentation/examples/hybrid-search-llamaindex-jinaai/), a Qdrant tutorial
 - [LlamaIndex Documentation](https://developers.llamaindex.ai/python/examples/vector_stores/qdrantindexdemo/)
 - [Example Notebook](https://colab.research.google.com/github/run-llama/llama_index/blob/main/docs/examples/vector_stores/QdrantIndexDemo.ipynb)
 - [Source Code](https://github.com/run-llama/llama_index/tree/main/llama-index-integrations/vector_stores/llama-index-vector-stores-qdrant)

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { JSDOM } from 'jsdom';
 import { buildSite, getFixtureHtml, getFixtureMarkdown, everyBuiltMarkdownFile } from './helpers.mjs';
 
 test('viz.json defines a palette and is valid JSON', () => {
@@ -135,4 +136,74 @@ test('the view toggle is a drawing affordance, not data', () => {
   assert.doesNotMatch(md, /viz-toggle|data-viz-view/, 'no toggle markup in Markdown output');
   assert.match(md, /\| engine \| config \| recall_at_10 \| throughput_qps \|/,
     'Markdown must carry every view column');
+});
+
+test('shortcodes preserve content without HTML widgets or syntax highlighting in Markdown', () => {
+  const read = (path) => readFileSync(join(buildSite(), path), 'utf8');
+  const page = (path) => read(join(path, 'index.md'));
+
+  // Authored HTML and code examples are allowed. Check for generated markup only.
+  const leaks = everyBuiltMarkdownFile().filter((file) =>
+    /data-shortcode="|<pre [^>]*class="chroma"|<figure class="(?:snr|sef)-figure"/.test(readFileSync(file, 'utf8')));
+  assert.deepEqual(leaks, []);
+
+  const md = getFixtureMarkdown();
+  assert.ok(md.includes('### Example input\n\nKeep the comparison literal.\n\n```text\nx < y && y > z\n```'));
+  assert.ok(md.includes('### Next step\n\nSee [the guide](https://qdrant.tech/documentation/index.md).'));
+  assert.equal(read('blog/viz-fixtures.md'), md);
+  assert.match(getFixtureHtml(), /class="chroma"/);
+  assert.match(md, /^Day 7$/m);
+  assert.ok(md.includes('### Lesson\n\n- First topic\n\n[Get Started](https://qdrant.tech/course/index.md)'));
+  assert.ok(md.includes('![See the article.](/articles_data/minicoil/models_evolution.png)\n\nSee [the article](https://qdrant.tech/articles/minicoil/index.md).'));
+  assert.ok(md.includes('[Watch on YouTube](https://www.youtube.com/watch?v=lJ7mkvHETfg)'));
+  assert.ok(md.includes('> Line one.\n> Line two.\n>\n> [Author](https://example.com/), Engineer, Example'));
+
+  const diagrams = page('articles/modern-sparse-neural-retrieval');
+  assert.match(diagrams, /Qdrant → 2 42/);
+  assert.ok(diagrams.includes('tf(t, d)) / (k₁'));
+});
+
+test('interactive tutorial setup and editable examples form one ordered script in Markdown', () => {
+  const path = 'documentation/tutorials-search-engineering/ecommerce-search';
+  const dir = join(buildSite(), path);
+  const md = readFileSync(join(dir, 'index.md'), 'utf8');
+  const doc = new JSDOM(readFileSync(join(dir, 'index.html'), 'utf8')).window.document;
+  const article = doc.querySelector('.docs-tutorial .im-body');
+  const tabs = [...article.querySelectorAll('[role="tab"]')].map(tab => tab.textContent.trim());
+  assert.deepEqual(tabs, ['Browser', 'Coding agent', 'Qdrant Cloud', 'Local Qdrant']);
+  assert.doesNotMatch(md, /\*\*(Browser|Coding agent):\*\*|Copy as Markdown|hl_lines/);
+  assert.match(md, /\*\*Qdrant Cloud:\*\*[\s\S]*\*\*Local Qdrant:\*\*[\s\S]*### Run the tutorial/);
+  assert.doesNotMatch(article.textContent, /The nine Python blocks/);
+  const agent = article.querySelectorAll('[role="tabpanel"]')[1];
+  const prompt = agent.querySelector('.prompt pre').textContent;
+  assert.ok(prompt.includes(`https://qdrant.tech/${path}/index.md`));
+  assert.ok(!md.includes(prompt.trim().split('\n')[0]), 'the copied prompt must stay out of Markdown');
+  assert.match(agent.textContent, /Copy as Markdown/);
+
+  // Cloud and local repeat setup in their tabs. Each island has a no-JS copy too.
+  const blocks = [...md.matchAll(/^```python\n([\s\S]*?)^```/gm)].map(match => match[1].trim());
+  const code = [...article.querySelectorAll('code.language-python')];
+  const defaults = code.filter(el => !el.closest('.island__snippet')).map(el => el.textContent.trim());
+  assert.equal(blocks.length, 9);
+  assert.deepEqual(defaults, [blocks[0], ...blocks]);
+  const examples = [...article.querySelectorAll('.island__mount code.language-python')];
+  assert.ok(examples.length > 0);
+  for (const example of examples) {
+    const fallback = example.closest('.island').querySelector('.island__snippet code');
+    assert.equal(fallback?.textContent, example.textContent);
+  }
+});
+
+test('interactive tutorial assets stay off ordinary docs and older tutorials', () => {
+  const docs = join(buildSite(), 'documentation');
+  const html = path => readFileSync(join(docs, path, 'index.html'), 'utf8');
+  const tutorial = html('tutorials-search-engineering/ecommerce-search');
+  assert.match(tutorial, /docs\/js\/interactive-tutorial\./);
+  assert.match(tutorial, /docs\/css\/interactive-tutorial\./);
+  assert.match(tutorial, /shortcodes\/live-code\//);
+  for (const path of ['search/filtering', 'tutorials-search-engineering/ann-recall', 'tutorials-search-engineering/geo-search']) {
+    const page = html(path);
+    assert.match(page, /<article class="(?:documentation-article|im-body)"/);
+    assert.doesNotMatch(page, /docs-tutorial|interactive-tutorial\.|shortcodes\/live-code\//);
+  }
 });

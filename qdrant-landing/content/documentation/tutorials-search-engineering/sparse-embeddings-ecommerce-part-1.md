@@ -8,7 +8,6 @@ weight: 20
 author: Thierry Damiba
 author_link: https://github.com/thierrydamiba
 date: 2026-03-09T00:00:00.000Z
-goal: Search Quality
 stack:
   - Python
 aliases:

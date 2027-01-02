@@ -9,10 +9,6 @@
       {{ end }}
       {{ block "main" . }}{{ end }}
     </main>
-    {{ partial "marketing/footer" . }}
-    {{ if or (in (slice "documentation" "benchmarks") .Section) (and (.IsPage) (in (slice "blog" "articles") .Section)) }}
-      {{ partial "marketing/go-to-top-button" . }}
-    {{ end }}
   </body>
   {{ partial "common/js.html" . }}
 </html>

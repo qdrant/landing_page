@@ -7,6 +7,11 @@
 {{ $indexJs := resources.Get "docs/js/index.js" | js.Build | minify | resources.Fingerprint "sha512" }}
 <script src="{{ $indexJs.RelPermalink }}"></script>
 
+{{- if and (eq .Params.tutorial_style "interactive") (.HasShortcode "island") }}
+  {{ $tutorialJs := resources.Get "docs/js/interactive-tutorial.js" | js.Build | minify | resources.Fingerprint "sha512" }}
+  <script src="{{ $tutorialJs.RelPermalink }}"></script>
+{{ end }}
+
 {{ if .HasShortcode "chart" }}
   <!--Chart hover affordances. The generated SVG is complete without this file,
       so it is purely additive; gate on the shortcode rather than the section,

@@ -1,0 +1,64 @@
+{{- /*
+  console-backup-schedule: the Console's "Set up Backup Schedule" card as the kit's product library draws it
+  (product/console/backups.tsx, BackupScheduleCard), opened without a cluster (from the Backups page), so it asks for
+  one: the backup's name, the cluster (none picked yet), the frequency, the start time and the days of retention,
+  the note that counts the backups the schedule keeps, then Cancel and Set Backup Schedule (disabled until a cluster
+  is picked). Example data: data/marketing/console.yaml (the backup entries, clusters).
+
+  Static: the Resilience page shows it as a picture, inert, as the kit's ConsoleBackupSchedule does
+  (visuals/console-backup-schedule.html). The kit's card checks the retention and recounts the note as it changes;
+  here they show the starting values.
+
+  Params:
+    id  string  required, a prefix for the ids in the card
+*/ -}}
+{{- $d := index hugo.Data "marketing" "console" -}}
+{{- $id := .id -}}
+{{- $frequency := index (where $d.backupFrequencies "value" $d.backupFrequency) 0 -}}
+{{- $days := int $d.backupRetention -}}
+{{- /* Math.max(1, Math.ceil(days * perDay)) */ -}}
+{{- $kept := int (math.Max 1 (math.Ceil (mul (float $days) $frequency.perDay))) -}}
+{{- $clusters := slice (dict "value" "" "label" "Select a cluster") -}}
+{{- range $d.clusters }}{{ $clusters = $clusters | append (dict "value" .name "label" .name) }}{{ end -}}
+{{- $frequencies := slice -}}
+{{- range $d.backupFrequencies }}{{ $frequencies = $frequencies | append (dict "value" .value "label" .label) }}{{ end -}}
+<div class="console-app__card console-app__backup">
+  <div class="console-app__card-header console-app__card-header--action">
+    <div class="console-app__card-title">Set up Backup Schedule</div>
+    <div class="console-app__card-description">Setting a backup schedule will enable backups for your cluster.</div>
+    <div class="console-app__card-action">
+      {{- partial "marketing/components/button.html" (dict "label" "Close" "variant" "ghost" "size" "icon-sm" "icon" "x") -}}
+    </div>
+  </div>
+  <div class="console-app__card-content console-app__backup-fields">
+    <div class="console-app__field">
+      <label class="console-app__label" for="{{ $id }}-name">Backup Name</label>
+      <input class="console-app__input" id="{{ $id }}-name" type="text" value="{{ $d.backupName }}" autocomplete="off" spellcheck="false" />
+      <p class="console-app__field-description">{{ $d.backupNameHelp }}</p>
+    </div>
+    <div class="console-app__field">
+      <span class="console-app__label">Cluster</span>
+      {{ partial "marketing/lib/console-select.html" (dict "id" (printf "%s-cluster" $id) "label" "Cluster" "options" $clusters "value" "" "placeholder" true) }}
+    </div>
+    <div class="console-app__field">
+      <span class="console-app__label">Frequency</span>
+      {{ partial "marketing/lib/console-select.html" (dict "id" (printf "%s-frequency" $id) "label" "Frequency" "options" $frequencies "value" $frequency.value) }}
+    </div>
+    {{- /* The kit's two columns stack under 36rem of the card's container, as at the card's 512px. */}}
+    <div class="console-app__field">
+      <label class="console-app__label" for="{{ $id }}-start">Start Time</label>
+      <input class="console-app__input" id="{{ $id }}-start" type="text" value="{{ $d.backupStartTime }}" autocomplete="off" spellcheck="false" />
+    </div>
+    <div class="console-app__field">
+      <label class="console-app__label" for="{{ $id }}-retention">Days of Retention</label>
+      <input class="console-app__input" id="{{ $id }}-retention" type="text" inputmode="numeric" value="{{ $d.backupRetention }}" autocomplete="off" />
+      <p class="console-app__field-description">Must be a number between 1 and 365</p>
+    </div>
+    <p class="console-app__backup-note console-app__muted">With this schedule and retention period, {{ $kept }} {{ cond (eq $kept 1) "backup" "backups" }} will exist at the same time.</p>
+  </div>
+  <div class="console-app__card-footer">
+    {{ partial "marketing/components/button.html" (dict "label" "Cancel" "variant" "outline" "size" "sm") }}
+    {{ partial "marketing/components/button.html" (dict "label" "Set Backup Schedule" "size" "sm" "attrs" (dict "disabled" "")) }}
+  </div>
+</div>
+{{- /* */ -}}

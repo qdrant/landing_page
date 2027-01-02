@@ -31,7 +31,7 @@ Don't worry if some terms here are new. You'll set up a cluster, get a key that 
 A **cluster** is your personal Qdrant instance in the cloud. Here's how to create one:
 
 1. Sign up at [cloud.qdrant.io](https://cloud.qdrant.io/signup) with email, Google, or GitHub.
-2. Open **Clusters** and select **Create a Free Cluster**. The Free Tier is enough for this whole course, and you won't be asked for a card.
+2. Open **Clusters** and select **Create a Free Cluster**. The Free Tier is enough for this whole course. To create a free cluster, add a credit card on the **Billing Details** screen. You will not be charged.
 
 ![Screenshot of the Qdrant Cloud page for creating a new cluster](/docs/gettingstarted/gui-quickstart/create-cluster.png)
 
@@ -164,7 +164,7 @@ A few habits worth starting now:
 
 ## Qdrant Cloud Inference
 
-This part is optional, but good to know it exists. Normally you turn text or images into vectors yourself before storing them. **[Cloud Inference](/cloud-inference/)** does that step for you inside Qdrant Cloud: you send raw text or images, and Qdrant creates the vectors and stores them in one call. You'll create vectors by hand in the next lessons so you understand what's happening, but this is a shortcut you can reach for later.
+This part is optional, but good to know it exists. Normally you turn text or images into vectors yourself before storing them. **[Cloud Inference](/documentation/inference/cloud-inference/)** does that step for you inside Qdrant Cloud: you send raw text or images, and Qdrant creates the vectors and stores them in one call. You'll create vectors by hand in the next lessons so you understand what's happening, but this is a shortcut you can reach for later.
 
 <div class="video">
 <iframe
@@ -180,7 +180,7 @@ Learn more in the [Qdrant Cloud Inference documentation](/documentation/cloud/in
 
 ## Qdrant Agent Skills
 
-If you're using an AI coding assistant (Claude Code, Cursor, and others) alongside this course, install the [Qdrant Advisor skill](https://qdrant.tech/documentation/skills/#the-qdrant-advisor) early with this simple command:
+If you're using an AI coding assistant (Claude Code, Cursor, and others) alongside this course, install the [Qdrant Advisor skill](https://qdrant.tech/documentation/agentic-tools/skills/#the-qdrant-advisor) early with this simple command:
 
 ```bash
 npx skills add qdrant/skills/meta/qdrant-advisor

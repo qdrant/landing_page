@@ -1,16 +1,16 @@
 ---
-title: Multimodal Search
-short_description: "Build a multimodal, multilingual vector earch application with Cohere Embed 4.0 and Qdrant Cloud Inference that searches across image and text modalities."
+title: "Multimodal Search over Images and Text with Cohere Embed 4"
+nav_title: "Multimodal Search"
+short_description: "Build a multimodal, multilingual vector search application with Cohere Embed 4.0 and Qdrant Cloud Inference that searches across image and text modalities."
 description: "Combine Cohere Embed 4.0 with Qdrant Cloud Inference to power multimodal, multilingual vector search application over images and text using a shared embedding space."
 weight: 25
-partition: develop
+partition: learn
 social_preview_image: /documentation/examples/multimodal-search/social_preview.png
 aliases:
   - /documentation/tutorials/multimodal-search-fastembed/
   - /documentation/advanced-tutorials/multimodal-search-fastembed/
   - /documentation/multimodal-search/
   - /documentation/tutorials-build-essentials/multimodal-search/
-goal: Multimodal Search
 stack:
   - Python
   - Cohere
@@ -20,7 +20,7 @@ example_resources:
     url: https://githubtocolab.com/qdrant/examples/blob/master/multimodal-search/Multimodal_Search_with_Cohere_and_Cloud_Inference.ipynb
 ---
 
-# Multimodal and Multilingual Vector Search with Cohere and Qdrant
+# Multimodal Search over Images and Text with Cohere Embed 4
 
 | Time: 15 min | Level: Beginner |Output: [GitHub](https://github.com/qdrant/examples/blob/master/multimodal-search/Multimodal_Search_with_Cohere_and_Cloud_Inference.ipynb)|[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://githubtocolab.com/qdrant/examples/blob/master/multimodal-search/Multimodal_Search_with_Cohere_and_Cloud_Inference.ipynb)   |
 | --- | ----------- | ----------- | ----------- |
@@ -79,7 +79,7 @@ Cloud Inference accepts images as base64 data URLs, so convert each file before 
 
 ## Upload Data to Qdrant
 
-Upload your images with captions to the collection. Each image and its caption is embedded by Cohere Embed 4.0, through [Cloud Inference](/documentation/inference/external-inference-providers/#cohere), and stored as a [point](/documentation/concepts/points/).
+Upload your images with captions to the collection. Each image and its caption is embedded by Cohere Embed 4.0, through [Cloud Inference](/documentation/inference/external-inference-providers/#cohere), and stored as a [point](/documentation/manage-data/points/).
 
 Pass your Cohere API key through a header, and describe each vector as a `models.Document` (for text) or `models.Image` (for the image), naming the Cohere model and the output dimension you want:
 

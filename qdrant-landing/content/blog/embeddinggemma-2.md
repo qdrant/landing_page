@@ -4,7 +4,7 @@ slug: embeddinggemma-2
 short_description: "We got early access to Google's EmbeddingGemma 2 and tested how far its embeddings compress in Qdrant while keeping retrieval quality."
 description: "Google's EmbeddingGemma 2 in Qdrant: 99% of retrieval quality in 30x less vector RAM, or 94.5% in 77x less with rescoring."
 preview_image: /blog/embeddinggemma-2/hero.jpg
-social_preview_image: /blog/embeddinggemma-2/hero.jpg
+social_preview_image: /blog/embeddinggemma-2/preview/social_preview.jpg
 date: 2026-10-06
 author: Qdrant Team
 featured: true

@@ -15,6 +15,8 @@ keywords:
   - filterable hnsw
   - hnsw
   - query planning
+aliases:
+  - /blog/filtered-vector-search-acorn/
 ---
 
 Filtered vector search breaks when metadata filters turn a healthy nearest-neighbor graph into scattered islands. HNSW's `m` parameter controls how many links each point gets. At Qdrant's default `m=16`, the one-million-point collection benchmarked in this article averaged about 21 links per node on layer 0. Filter out 96% of the points and fewer than one link per node survives on average, so traversal can get stranded before it reaches the true nearest matches.

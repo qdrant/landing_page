@@ -7,17 +7,18 @@ weight: 145
 aliases:
   - /documentation/security
   - /documentation/operations/security
+  - /documentation/guides/security/
 ---
 
 # Security & Access Control
 
-Securing a Qdrant deployment means controlling who can access your data, encrypting traffic, and keeping an audit trail for compliance. To secure your deployments, Qdrant supports [API key authentication](#authentication) (including [read-only API keys](#read-only-api-key) for query-only consumers and [granular access API keys](#granular-access-api-keys) with per-collection read/write scoping), [network binding](#network-bind), [TLS](#tls) for encrypted connections, and [audit logging](#audit-logging) for compliance. On Qdrant Cloud, these features are enabled by default. On self-hosted open source deployments, they must be explicitly configured before going to production.
+Securing a Qdrant deployment means controlling who can access your data, encrypting traffic, and keeping an audit trail for compliance. To secure your deployments, Qdrant supports [API key authentication](#authentication) (including [read-only API keys](#read-only-api-key) for query-only consumers and [granular access API keys](#granular-access-api-keys) with per-collection read/write scoping), [network binding](#network-bind), [TLS](#tls) for encrypted connections, and [audit logging](#audit-logging) for compliance. On Managed Cloud, these features are enabled by default. On self-managed deployments, they must be explicitly configured before going to production.
 
 > For a hands-on tutorial on securing a self-hosted Qdrant instance, see [Secure a Self-Hosted Qdrant Instance](/documentation/tutorials-operations/secure-qdrant/).
 
 ## Secure Your Instance
 
-<aside role="alert">Self-hosted open source deployments are <b>not</b> secure by default and are <b>not</b> production-ready. Qdrant Cloud deployments are always secure and production-ready.</aside>
+<aside role="alert">Self-managed deployments are <b>not</b> secure by default and are <b>not</b> production-ready. Managed Cloud deployments are always secure and production-ready.</aside>
 
 By default, all self-deployed Qdrant instances are not secure. They are open to
 all network interfaces and do not have any kind of authentication configured. They
@@ -26,7 +27,7 @@ therefore take security measures to make your instance production-ready.
 Please read this section carefully for instructions on how to secure
 your instance.
 
-Qdrant Cloud deployments are always secure by default. Refer to
+Managed Cloud deployments are always secure by default. Refer to
 [Authentication](/documentation/cloud/authentication/) and [Client IP
 Restrictions](/documentation/cloud/configure-cluster/#client-ip-restrictions).
 
@@ -41,7 +42,9 @@ To properly secure your own instance, we strongly recommend taking the following
 
 ## Authentication
 
-By default, an open source Qdrant deployment accepts requests from anyone who can reach it. To secure your instance, enable API key authentication. On Qdrant Cloud, API key authentication is enabled by default.
+<aside role="status"><strong>Using Qdrant Managed Cloud?</strong> Authentication is always enabled. You create and revoke Database API keys in the Cloud Console, with the <code>qcloud</code> CLI, or through the Cloud API. See <a href="/documentation/cloud/authentication/">Database Authentication in Qdrant Managed Cloud</a>.</aside>
+
+By default, a self-managed Qdrant deployment accepts requests from anyone who can reach it. To secure your instance, enable API key authentication.
 
 Qdrant supports three types of API key:
 
@@ -51,7 +54,7 @@ Qdrant supports three types of API key:
 
 ### Authenticate with an API Key
 
-To authenticate with an API key, whether it's an admin key, read-only key, or granular access token, provide it in the `api-key` request header:
+To authenticate with an API key, whether it's an admin key, read-only key, granular access token, or Managed Cloud Database API key, provide it in the `api-key` request header:
 
 {{< code-snippet path="/documentation/headless/snippets/authentication/api-key/" >}}
 
@@ -59,7 +62,7 @@ Alternatively, use the `Authorization: Bearer` header:
 
 {{< code-snippet path="/documentation/headless/snippets/authentication/bearer/" >}}
 
-### Admin API Key {version="1.2.0"}
+### Admin API Key {products="!managed-cloud" version="1.2.0"}
 
 The admin API key is the primary key that grants full access to all operations and collections. It is configured with the `api_key` setting in the configuration file.
 
@@ -85,14 +88,9 @@ docker run -p 6333:6333 \
 
 <aside role="alert"><a href="#tls">TLS</a> must be used to prevent leaking the API key over an unencrypted connection.</aside>
 
-For using API key based authentication on Qdrant Cloud, see the Cloud
-[Authentication](/documentation/cloud/authentication/)
-section.
-
-
 <aside role="alert">Internal gRPC uses port 6335 by default if running in distributed mode. As of v1.20.0, the internal API requires an API key by default, but only when you configure an API key. Without an API key, internal communication channels are <strong>not</strong> protected. In versions before v1.20.0, they are not protected by an API key nor bearer tokens by default. You must ensure that this port is not publicly reachable and can only be used for node communication. For details, see <a href="#enforce-authentication-on-internal-communication">Enforce Authentication on Internal Communication</a>.</aside>
 
-#### Rotate an Admin API Key {version="1.17.0"}
+#### Rotate an Admin API Key {products="!managed-cloud" version="1.17.0"}
 
 In a distributed deployment, you can rotate an admin API key without downtime. Use the `alt_api_key` setting to temporarily configure a second API key that acts identically to the primary `api_key`, allowing both the old and new API keys to be active at the same time.
 
@@ -108,11 +106,11 @@ To rotate an API key without downtime:
 2. Switch clients to the new key.
 3. Perform another rolling restart of the peers, promoting the new key to `api_key` and removing `alt_api_key`.
 
-<aside role="alert">JWT tokens are tied to the key they were signed with and are <strong>not</strong> automatically migrated. They must be re-created after switching to the new key.</aside>
+<aside role="alert">JWT tokens are tied to the key they were signed with and are <strong>not</strong> automatically migrated. They must be re-created after switching to the new key. If you sign JWTs with a separate <a href="#sign-jwts-with-a-separate-secret"><code>jwt_secret</code></a>, rotating the API key doesn't affect them.</aside>
 
 <aside role="alert">When <a href="#enforce-authentication-on-internal-communication">internal authentication</a> is enforced, which is the default as of v1.20.0, every peer must accept the key its peers send. Configure both keys on every peer before you promote the new key. Keep the old key as <code>alt_api_key</code> until every peer uses the new key. Otherwise, peers can't reach each other during the rotation.</aside>
 
-#### Enforce Authentication on Internal Communication {version="1.18.0"}
+#### Enforce Authentication on Internal Communication {products="!managed-cloud" version="1.18.0"}
 
 *Enabled by default as of v1.20.0.*
 
@@ -150,7 +148,7 @@ Every peer must accept the key its peers send. Set the same `api_key` on every p
 
 <aside role="alert">Enforcing authentication does not replace network isolation for the internal port. Keep port 6335 unreachable from outside the cluster, and enable <a href="#tls">TLS for internal communication</a> so the API key is not sent in plain text between peers.</aside>
 
-### Read-Only API Key {version="1.7.0"}
+### Read-Only API Key {products="!managed-cloud" version="1.7.0"}
 
 Qdrant also supports a read-only API key.
 This key can be used to access read-only operations on the instance.
@@ -168,11 +166,11 @@ export QDRANT__SERVICE__READ_ONLY_API_KEY=your_secret_read_only_api_key_here
 
 Admin and read-only API keys can be used simultaneously.
 
-### Granular Access API Keys {version="1.9.0"}
+### Granular Access API Keys {products="!managed-cloud" version="1.9.0"}
 
 Granular access API keys let you assign read or write permissions on individual collections, enabling [Role-based access control (RBAC)](https://en.wikipedia.org/wiki/Role-based_access_control). They're built on the [JSON Web Tokens (JWT)](https://jwt.io/) standard.
 
-On Qdrant Cloud, granular access API key authentication is enabled by default. To enable granular access API key authentication on open source Qdrant instances, specify an `api-key` and enable the `jwt_rbac` feature in the configuration:
+To enable granular access API key authentication, specify an `api_key` and enable the `jwt_rbac` feature in the configuration:
 
 ```yaml
 service:
@@ -189,9 +187,11 @@ export QDRANT__SERVICE__JWT_RBAC=true
 
 The `api_key` you set in the configuration will be used to encode and decode the JWTs, so –needless to say– keep it secure. If your `api_key` changes, all existing tokens will be invalid.
 
-#### Generating JSON Web Tokens
+As of 1.21.0, two options harden JWT authentication: `jwt_require_access_claim` rejects tokens without an `access` claim, and `jwt_secret` signs tokens with a secret that is separate from the API key. Refer to [JWT Configuration](#jwt-configuration) and [Sign JWTs with a Separate Secret](#sign-jwts-with-a-separate-secret).
 
-JWTs can be generated with the admin API key. You can use any of the existing libraries and tools to generate tokens. You can also use the Qdrant Web UI to generate JWTs by selecting **Access Tokens**.
+#### Generating JSON Web Tokens {products="!managed-cloud"}
+
+JWTs can be generated with the admin API key, or with the [`jwt_secret`](#sign-jwts-with-a-separate-secret) if you set one. You can use any of the existing libraries and tools to generate tokens. You can also use the Qdrant Web UI to generate JWTs by selecting **Access Tokens**, unless you set `jwt_secret`.
 
 - **JWT Header** - Qdrant uses the `HS256` algorithm to decode the tokens.
 
@@ -212,7 +212,7 @@ JWTs can be generated with the admin API key. You can use any of the existing li
   }
   ```
 
-**Signing the token** - To confirm that the generated token is valid, it needs to be signed with the `api_key` set in the configuration.
+**Signing the token** - To confirm that the generated token is valid, it needs to be signed with the `api_key` set in the configuration, or with the `jwt_secret` if you set one.
 This means that someone who knows the admin API key can authorize the new token for use with the Qdrant instance.
 Qdrant can validate the signature because it knows the admin API key and can decode the token.
 
@@ -234,7 +234,43 @@ jwt encode --payload '{
 }' --secret 'your-api-key'
 ```
 
-#### JWT Configuration
+If you set a `jwt_secret`, use it as the `--secret`.
+
+#### Sign JWTs with a Separate Secret {products="!managed-cloud" version="1.21.0"}
+
+By default, Qdrant signs and verifies JWTs with the `api_key`. Anyone who holds a token can try to guess that key offline, the key also gives access to the internal (peer-to-peer) API, and rotating it invalidates every JWT.
+
+To give JWTs their own secret, set `jwt_secret`:
+
+```yaml
+service:
+  api_key: your_secret_api_key_here
+  jwt_rbac: true
+  jwt_secret: your_secret_jwt_signing_key_here
+```
+
+Or with an environment variable:
+
+```bash
+export QDRANT__SERVICE__JWT_SECRET=your_secret_jwt_signing_key_here
+```
+
+If you set neither `jwt_secret` nor `alt_jwt_secret`, nothing changes, and Qdrant keeps verifying JWTs with the `api_key` or the `alt_api_key`. If you set either of them:
+
+- Qdrant no longer accepts tokens signed with the `api_key` or the `alt_api_key`.
+- The Qdrant Web UI hides its token generator, because it signs tokens with the API key. Qdrant sets `hide_jwt_dashboard` to `true`.
+- An empty value counts as unset, and Qdrant logs a warning.
+- Qdrant logs a warning at startup if a secret is shorter than the recommended length, and names the setting.
+
+To rotate the secret without downtime, use the `alt_jwt_secret` setting, or the `QDRANT__SERVICE__ALT_JWT_SECRET` environment variable:
+
+1. Set the new secret as `alt_jwt_secret` on every peer. Restart one peer at a time (rolling restart). Qdrant accepts tokens signed with either secret.
+2. Switch clients to tokens signed with the new secret.
+3. Swap the two secrets with another rolling restart, so the new secret becomes the `jwt_secret`, and remove the old one when nothing uses it anymore.
+
+To migrate from tokens signed with the API key, set the new secret as `jwt_secret`, and set the API key that signed the existing tokens as `alt_jwt_secret`. The existing tokens stay valid until you remove `alt_jwt_secret`.
+
+#### JWT Configuration {products="!managed-cloud"}
 
 These are the available options, or **claims** in the JWT lingo. You can use them in the JWT payload to define its functionality.
 
@@ -301,11 +337,22 @@ These are the available options, or **claims** in the JWT lingo. You can use the
   }
   ```
 
+  As of 1.21.0, you can set `service.jwt_require_access_claim` to `true`, or the `QDRANT__SERVICE__JWT_REQUIRE_ACCESS_CLAIM` environment variable, to reject tokens without this claim with a 401 error instead. We recommend it as hardening, because a token with a misspelled claim name would otherwise act as an admin token. Claim names are case sensitive, so a claim such as `Access` counts as missing. A token with `"access": null` is rejected either way.
+
+  ```yaml
+  service:
+    jwt_require_access_claim: true
+  ```
+
+  While the option is off, Qdrant logs a warning, at most once every 10 minutes, when it accepts a token that has no `access` claim.
+
 ### Table of Access
 
 Check out this table to see which actions are allowed or denied based on the access level.
 
 This is also applicable to using api keys instead of tokens. In that case, `api_key` maps to **manage**, while `read_only_api_key` maps to **read-only**.
+
+On Managed Cloud, the table applies to [Database API keys](/documentation/cloud/authentication/). Keys with cluster-wide permissions map to **manage** or **read-only**, and keys restricted to specific collections map to **collection read-write** or **collection read-only**.
 
 <div style="text-align: right"> <strong>Symbols:</strong> ✅ Allowed | ❌ Denied | 🟡 Allowed, but filtered </div>
 

@@ -1,0 +1,24 @@
+{{- /*
+  resource-cards-facts: a resource's facts, each labeled in mono capitals when it has a label (the kit's Facts in
+  web/sections/resource-cards.tsx). A description list when every fact has a label (a course's time and what it
+  includes), otherwise a plain list (an article's authors and date), since a <dd> needs its <dt>.
+  Params: the resource (map { meta: slice of { label?, value } }).
+*/ -}}
+{{- with .meta }}
+  {{- $labeled := true }}
+  {{- range . }}{{ if not .label }}{{ $labeled = false }}{{ end }}{{ end }}
+  {{- if $labeled }}
+<dl class="resource-cards__facts">
+    {{- range . }}
+  <div class="text-xsmall resource-cards__fact"><dt class="resource-cards__fact-label">{{ .label }}</dt><dd class="resource-cards__fact-value">{{ .value }}</dd></div>
+    {{- end }}
+</dl>
+  {{- else }}
+<ul class="resource-cards__facts">
+    {{- range . }}
+  <li class="text-xsmall resource-cards__fact">{{ with .label }}<span class="resource-cards__fact-label">{{ . }}</span>{{ end }}<span class="resource-cards__fact-value">{{ .value }}</span></li>
+    {{- end }}
+</ul>
+  {{- end }}
+{{- end }}
+{{- /* */ -}}

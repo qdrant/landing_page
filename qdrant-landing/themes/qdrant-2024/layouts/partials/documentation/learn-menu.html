@@ -1,15 +1,6 @@
+{{ partialCached "documentation/learn/check-placement.html" "check-placement" }}
 {{ $current := .RelPermalink }}
 {{ $isGuide := eq .Params.learning_kind "guides" }}
-{{ $goals := slice }}
-{{ range partialCached "documentation/examples/pages.html" . }}{{ $goals = $goals | append .Params.goal }}{{ end }}
-{{ $goals = sort (uniq $goals) }}
-{{ if in $goals "Get Started" }}
-  {{ $goals = slice "Get Started" | append (collections.Complement (slice "Get Started") $goals) }}
-{{ end }}
-{{ $exampleLinks := slice }}
-{{ range $goals }}
-  {{ $exampleLinks = $exampleLinks | append (dict "title" . "url" (printf "/learn/examples/?%s#example-library" (querify "goal" .)) "goal" . "active" false) }}
-{{ end }}
 {{ $guideLinks := slice }}
 {{ range partialCached "documentation/guides/groups.html" . }}
   {{ $guideLinks = $guideLinks | append (dict "heading" .title) }}
@@ -38,7 +29,7 @@
 {{ end }}
 {{ $items := slice
   (dict "title" "Guides" "url" "/documentation/guides/" "children" $guideLinks)
-  (dict "title" "Tutorials & Examples" "url" "/learn/examples/" "children" $exampleLinks)
+  (dict "title" "Tutorials & Examples" "url" "/learn/examples/" "sections" (partialCached "documentation/learn/tutorial-sections.html" "tutorial-sections"))
   (dict "title" "Courses" "url" "/course/" "children" $courseLinks)
   (dict "title" "Technical Articles" "url" "/articles/" "children" $articleLinks)
 }}
@@ -52,7 +43,7 @@
   </div>
   {{ range $items }}
     <h3 class="docs-menu__links-title">{{ .title }}</h3>
-    <div class="docs-menu__links-group{{ if eq .url $current }} active{{ end }}" {{ if eq .url "/learn/examples/" }}data-example-nav-goal=""{{ end }}>
+    <div class="docs-menu__links-group{{ if eq .url $current }} active{{ end }}">
       <div class="docs-menu__links-group-heading"><a href="{{ .url }}" {{ if eq .url $current }}aria-current="page"{{ end }}>Overview</a></div>
     </div>
     {{ range .children }}
@@ -70,12 +61,16 @@
           </ul>
         </details>
       {{ else }}
-        <div class="docs-menu__links-group{{ if or .active (eq .url $current) }} active{{ end }}{{ if .external }} external-link{{ end }}" {{ with .goal }}data-example-nav-goal="{{ . }}"{{ end }}>
+        <div class="docs-menu__links-group{{ if or .active (eq .url $current) }} active{{ end }}{{ if .external }} external-link{{ end }}">
           <div class="docs-menu__links-group-heading">
             <a href="{{ .url }}" {{ if .external }}target="_blank" rel="noopener"{{ end }} {{ if eq .url $current }}aria-current="page"{{ end }}>{{ .title }}</a>
           </div>
         </div>
       {{ end }}
+    {{ end }}
+    {{/* Tutorial categories use the same dropdown as the Develop, Deploy, and Ecosystem sidebars. */}}
+    {{ range .sections }}
+      {{ partial "documentation/sidebar-section.html" (dict "section" . "current" $ "partition" "learn") }}
     {{ end }}
   {{ end }}
   <h3 class="docs-menu__links-title">Videos</h3>

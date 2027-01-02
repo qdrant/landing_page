@@ -1,0 +1,59 @@
+/* batch-scoring island. Scoped under .sp-bs; controls, frames and tokens come from the shared island styles. */
+.sp-bs { display: block; --sp-bg: #ffffff; --c-love: var(--qi-cat-1); --c-qdr: var(--qi-cat-3); --c-we: var(--qi-cat-2); }
+html[data-theme='dark'] .sp-bs { --sp-bg: #0b0f19; }
+@media (prefers-color-scheme: dark) { html:not([data-theme='light']) .sp-bs { --sp-bg: #0b0f19; } }
+.sp-bs .t { font-family:var(--qi-mono);fill:var(--qi-fg);font-size:18px }
+.sp-bs .t-m { fill:var(--qi-muted) }
+.sp-bs .t-b { font-weight:600 }
+.sp-bs .t-s { font-size:16.5px }
+.sp-bs .t-l { font-size:22px;font-weight:600 }
+.sp-bs .t-c { text-anchor:middle }
+.sp-bs .t-r { text-anchor:end }
+.sp-bs .cell rect.base { fill:var(--sp-bg);stroke:var(--qi-border);stroke-width:1.5;transition:stroke .3s }
+.sp-bs .cell rect.tint { fill:var(--c);opacity:0;transition:opacity .35s }
+.sp-bs .cell.is-done rect.tint { opacity:.18 }
+.sp-bs .cell.is-done rect.base { stroke:var(--c) }
+.sp-bs .cell.is-now rect.base { stroke:var(--qi-accent);stroke-width:3 }
+.sp-bs .cell.is-now rect.tint { opacity:.28 }
+.sp-bs .cell.is-check rect.base { stroke:var(--qi-accent);stroke-width:2.5;stroke-dasharray:5 3 }
+.sp-bs .cell.is-waste rect.base { stroke:var(--qi-accent);stroke-dasharray:5 3 }
+.sp-bs .cell.is-skip { opacity:.4 }
+.sp-bs .cell.is-skip rect.base { stroke-dasharray:4 4;stroke:var(--qi-muted) }
+.sp-bs .cell.is-dim { opacity:.4 }
+.sp-bs .cell .strike { stroke:var(--qi-muted);stroke-width:2;opacity:0 }
+.sp-bs .cell.is-skip .strike { opacity:1 }
+.sp-bs .c-love { --c:var(--c-love) }
+.sp-bs .c-qdr { --c:var(--c-qdr) }
+.sp-bs .c-we { --c:var(--c-we) }
+.sp-bs .lbl-love { fill:var(--c-love) }
+.sp-bs .lbl-qdr { fill:var(--c-qdr) }
+.sp-bs .lbl-we { fill:var(--c-we) }
+.sp-bs .slot rect { fill:var(--sp-bg);stroke:var(--qi-border);stroke-width:1.5 }
+.sp-bs .slot.is-on rect { stroke:var(--qi-fg) }
+.sp-bs .arc { fill:none;stroke:var(--qi-accent);stroke-width:3;opacity:0;transition:opacity .4s }
+.sp-bs .arc.on { opacity:1 }
+.sp-bs .arrowhead { fill:var(--qi-accent) }
+.sp-bs .accent { fill:var(--qi-accent) }
+.sp-bs .band { fill:none;stroke:var(--qi-accent);stroke-width:2;stroke-dasharray:6 4;opacity:0;transition:opacity .3s }
+.sp-bs .band.on { opacity:1 }
+.sp-bs .gap { fill:var(--qi-muted);opacity:0;transition:opacity .3s }
+.sp-bs .gap.on { opacity:.18 }
+.sp-bs .mark { fill:var(--qi-accent);font-family:var(--qi-mono);font-size:15px;font-weight:600;opacity:0;transition:opacity .3s }
+.sp-bs .mark.on { opacity:1 }
+.sp-bs .bar-bg { fill:var(--sp-bg);stroke:var(--qi-border);stroke-width:1.5 }
+.sp-bs .bar { fill:var(--qi-accent);transition:width .4s }
+.sp-bs .link { stroke:var(--qi-line);stroke-width:1.5;fill:none }
+.sp-bs .t-a { fill:var(--qi-accent) }
+@media (prefers-reduced-motion: reduce) { .sp-bs * { transition: none !important; } }
+
+
+/* Controls: solid buttons, with Step as the primary one. */
+.sp-bs .qi-group .qi-chip { padding: 8px 18px; border: 1.5px solid var(--qi-fg); border-radius: var(--qi-radius); background: var(--qi-surface); color: var(--qi-fg); font-size: 14px; font-weight: 600; line-height: 20px; }
+.sp-bs .qi-group .qi-chip:hover:not(:disabled) { background: var(--qi-border); color: var(--qi-fg); border-color: var(--qi-fg); }
+.sp-bs .qi-group .qi-chip--primary { background: var(--qi-fg); color: var(--qi-surface); }
+.sp-bs .qi-group .qi-chip--primary:hover:not(:disabled) { background: var(--qi-fg); color: var(--qi-surface); opacity: 0.88; }
+.sp-bs .qi-group .qi-chip[aria-pressed='true'] { background: var(--qi-fg); color: var(--qi-surface); }
+.sp-bs .qi-group .qi-chip:disabled { opacity: 0.4; cursor: default; }
+
+.sp-bs .qi-status { min-height: calc(3 * 1.45em); }
+.sp-bs .qi-status code { font-family: var(--qi-mono); font-size: 13px; }

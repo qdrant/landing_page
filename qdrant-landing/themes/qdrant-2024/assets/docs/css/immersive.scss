@@ -98,7 +98,7 @@ html[data-theme='dark'] .im {
     box-sizing: border-box;
   }
 
-  a {
+  a:where(:not(.anchorjs-link)) {
     color: inherit;
   }
 

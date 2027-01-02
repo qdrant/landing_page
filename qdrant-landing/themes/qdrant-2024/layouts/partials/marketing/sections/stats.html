@@ -1,0 +1,89 @@
+{{- /*
+  stats: numbers that prove a claim, in mono so they read as data, each with its label or source. Only real figures,
+  with a source. Kit: web/sections/stats.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/stats.
+
+  Params:
+    page    Page    required
+    items   slice   required, maps of { value (optional on a card: a customer's card with only
+                    its logo and result, the kit 2026-12-05), label?, company?, logo? (customer logo id, shown instead of the
+                    company's name), text?, href? }
+    layout  string  optional: "cells" (default, figures in a grid of cards; customers' results, when an item has a
+                    logo or text, laid out like the cards; a figure is 36px, 48px from md, and smaller only when
+                    it's wider than its cell, the kit's 1.8), "cards" (a customer's result on a plate, with its line;
+                    five cards sit three over two; two cards with a header sit beside the heading from lg, tops
+                    aligned, design lead, 2026-12-15, Hybrid Cloud), or "slider" (the results on cards in a row that slides, three in
+                    view, with the arrow buttons on the heading's right; the home, design lead, 2026-12-12). A lead
+                    quote (testimonials `lead`) right after the slider joins its section
+    header  map     optional { kicker?, title, description? }
+
+  A result with an href is a link as a whole, with the clickable cards' hover (web-plate-link) and, in cells and the
+  slider, an arrow in its top-right corner (the kit, design lead, 2026-12-15).
+*/ -}}
+{{- if not .items }}{{ errorf "marketing/stats: items is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "cells" -}}
+{{- if not (in (slice "cells" "cards" "slider") $layout) }}{{ errorf "marketing/stats: layout %q is not cells, cards, or slider" $layout }}{{ end -}}
+{{- $titleId := "" -}}
+{{- with .header }}{{ $titleId = printf "%s-title" (urlize .title) }}{{ end -}}
+{{- $results := false -}}
+{{- /* Two cards sit beside the heading from lg, the heading in the left half and the cards in the right. */ -}}
+{{- $beside := and (eq $layout "cards") (eq (len .items) 2) .header -}}
+{{- range .items }}{{ if or .logo .text }}{{ $results = true }}{{ end }}{{ end -}}
+
+<section class="stats section" data-spacing="compact" data-layout="{{ $layout }}"{{ if eq $layout "slider" }} data-web-results{{ end }}{{ with .id }} id="{{ . }}"{{ end }}{{ with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
+  <div class="section__inner stats__inner"{{ if $beside }} data-beside{{ end }}>
+    {{- if eq $layout "slider" }}
+    {{- partial "marketing/require-js.html" (dict "page" .page "name" "card-slider") }}
+    <qd-card-slider class="card-slider">
+      {{- $buttons := partial "marketing/components/arrow-buttons.html" (dict "label" "results") }}
+      {{- with .header }}
+        {{- partial "marketing/components/section-header.html" (dict "id" $titleId "layout" "action" "kicker" .kicker "title" .title "description" .description "actionsHTML" $buttons) }}
+      {{- else }}
+      <div class="stats__slider-buttons">{{ $buttons }}</div>
+      {{- end }}
+      <div>
+        <ul class="card-slider__track">
+          {{- range .items }}
+          <li class="stats__result web-plate{{ if .href }} web-plate-link{{ end }}">{{ partial "marketing/lib/stats-result.html" . }}</li>
+          {{- end }}
+        </ul>
+      </div>
+    </qd-card-slider>
+    {{- else }}
+    {{- with .header }}
+      {{- partial "marketing/components/section-header.html" (dict "id" $titleId "kicker" .kicker "title" .title "description" .description) }}
+    {{- end }}
+
+    {{- if eq $layout "cards" }}
+    <ul class="stats__cards" data-count="{{ len .items }}">
+      {{- range .items }}
+      <li class="stats__card web-plate{{ if .href }} web-plate-link{{ end }}">
+        {{- $inner := partial "marketing/lib/stats-card.html" . }}
+        {{- with .href }}
+        <a class="stats__card-body" href="{{ . }}"{{ (partial "marketing/lib/external-link.html" .).attrs }}>{{ $inner }}{{ (partial "marketing/lib/external-link.html" .).note }}</a>
+        {{- else }}
+        <div class="stats__card-body">{{ $inner }}</div>
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- else if $results }}
+    {{- /* Customers' results as cells (the kit, design lead, 2026-12-11): laid out like the cards, an odd last cell
+           spanning the two columns until lg. */}}
+    <ul class="stats__cards stats__result-cells web-grid" data-count="{{ len .items }}">
+      {{- range .items }}
+      <li class="stats__result{{ if .href }} web-plate-link{{ end }}">{{ partial "marketing/lib/stats-result.html" . }}</li>
+      {{- end }}
+    </ul>
+    {{- else }}
+    <ul class="stats__cells web-grid" data-count="{{ len .items }}">
+      {{- range .items }}
+      <li class="stats__cell">
+        {{- $inner := printf `<span class="stats__value" style="--n: %d">%s</span>%s` (strings.RuneCount (string .value)) (htmlEscape .value) (cond (isset . "label") (printf `<span class="text-small">%s</span>` (htmlEscape .label)) "") }}
+        {{- with .href }}<a class="stats__cell-link" href="{{ . }}"{{ (partial "marketing/lib/external-link.html" .).attrs }}>{{ $inner | safeHTML }}{{ (partial "marketing/lib/external-link.html" .).note }}</a>{{ else }}{{ $inner | safeHTML }}{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{- end }}
+  </div>
+</section>

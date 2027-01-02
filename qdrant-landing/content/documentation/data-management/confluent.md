@@ -281,5 +281,6 @@ Reference:
 
 ## Further Reading
 
+- [Kafka Streaming into Qdrant](/documentation/tutorials-operations/data-streaming-kafka-qdrant/), a Qdrant tutorial
 - [Kafka Connect Docs](https://docs.confluent.io/platform/current/connect/index.html)
 - [Confluent Connectors Docs](https://docs.confluent.io/cloud/current/connectors/bring-your-connector/custom-connector-qs.html)

@@ -1,0 +1,11 @@
+/* A one-color SVG from the kit (a social mark, a certification badge) drawn in the current text color, so it
+   follows the theme: the file stays as exported and is used as a mask (the kit's MonoImage). The partial sets
+   --mono-image to the file's URL and --mono-image-width and --mono-image-height to its size. */
+.mono-image {
+  display: inline-block;
+  flex-shrink: 0;
+  inline-size: var(--mono-image-width, 20px);
+  block-size: var(--mono-image-height, 20px);
+  background-color: currentColor;
+  mask: var(--mono-image) center / contain no-repeat;
+}

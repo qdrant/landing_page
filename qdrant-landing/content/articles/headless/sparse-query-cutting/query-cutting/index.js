@@ -75,13 +75,20 @@ export function mount(node) {
     return g;
   });
 
+  const captions = CUTS.map(({ keep }) => {
+    const caption = document.createElement('span');
+    const walked = TERMS.slice(0, keep).reduce((s, t) => s + t.len, 0);
+    caption.innerHTML = keep === TERMS.length
+      ? `Without a cut, the query walks all <b>${keep}</b> posting lists: <b>${TOTAL}</b> entries.`
+      : `Keeping the top <b>${keep}</b> terms by weight, the query walks <b>${keep}</b> posting lists and <b>${walked}</b> entries instead of ${TOTAL}, about <b>${(TOTAL / walked).toFixed(1)}×</b> fewer. The dropped terms carry the smallest weights, so they add the least to each score.`;
+    status.append(caption);
+    return caption;
+  });
+
   function render(ci) {
     const { keep } = CUTS[ci];
     rows.forEach((g, i) => g.setAttribute('class', 'qc-row' + (i < keep ? ' is-kept' : ' is-dropped')));
-    const walked = TERMS.slice(0, keep).reduce((s, t) => s + t.len, 0);
-    status.innerHTML = keep === TERMS.length
-      ? `Without a cut, the query walks all <b>${keep}</b> posting lists: <b>${TOTAL}</b> entries.`
-      : `Keeping the top <b>${keep}</b> terms by weight, the query walks <b>${keep}</b> posting lists and <b>${walked}</b> entries instead of ${TOTAL}, about <b>${(TOTAL / walked).toFixed(1)}×</b> fewer. The dropped terms carry the smallest weights, so they add the least to each score.`;
+    captions.forEach((caption, i) => caption.setAttribute('aria-hidden', String(i !== ci)));
     chips.forEach((c, i) => c.setAttribute('aria-pressed', String(i === ci)));
   }
 

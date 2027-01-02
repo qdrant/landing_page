@@ -341,7 +341,7 @@ In this technique, we perform searches near the positive examples while excludin
 Qdrant implements this approach as the [`best_score` strategy](/documentation/search/explore/#best-score-strategy), available since v1.6.
 A candidate that is closer to a negative example than to any positive one gets a negative score, so it ranks below every candidate that is closer to a positive example.
 With no positive examples, every candidate falls into that negative branch, which is why the same strategy returns the farthest points in [dissimilarity search](#dissimilarity-search).
-[Deliver Better Recommendations with Qdrant's New API](/articles/new-recommendation-api/) compares it with `average_vector`.
+[The Recommendation API docs](/documentation/search/explore/#recommendation-api) compare it with `average_vector`.
 
 The same examples with the `best_score` strategy:
 

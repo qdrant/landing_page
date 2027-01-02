@@ -1,0 +1,233 @@
+{{- /*
+  feature-grid: a heading block, then features as cards or cells, each with a marker, a title, a line or two,
+  and optional tag, points, visual, and link. Kit: web/sections/feature-grid.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/feature-grid.
+
+  Params:
+    page        Page    required
+    items       slice   optional (required without a header), features: maps of; with none the section is its
+                        heading alone, for a part that is text only (the kit, 2026-12-05)
+                          { title, text?, icon? (Lucide name), tag?, link? { label, href }, button? bool
+                            (the link as a secondary button, for a card that ends in a call to action, the kit's
+                            1.10, 2026-12-10),
+                            links? [{ label, href, download? bool (the link downloads its file), png? bool (the
+                            href is an SVG and the link downloads it as a PNG drawn in the browser,
+                            components/png-download.html; Brand Resources, the kit's 2026-12-15) }] (several, in a
+                            row), href? (the title itself links), id?,
+                            points? [{ label?, text, icon? }], wide? bool, visual? { name, ... },
+                            visualPlacement? "side" | "center", cover? { name, ... }, plain? bool (the item sits
+                            on the page, not on a card, its edges on the container's, with the heading-to-content
+                            gap under it before the cards; design lead, 2026-12-15, Hybrid Cloud's Cloud Console
+                            row) }
+    header      map     optional { kicker?, title, description?, action? { label, href }, layout? (a section-header
+                        layout: "stacked", "split" (the text and button on the right of the heading from lg),
+                        "split-top", "action", "action-top"; "action" with an action, else "stacked", by default) };
+                        left out when the grid continues the section before it
+    columns     int     optional: 2, 3 (default), or 4 (two across from md, four from lg; with covers four only from
+                        xl, the kit's 1.12)
+    appearance  string  optional: "cards" (default, each on a plate), "cells" (a grid of cards, web.css .web-grid; a
+                        hairline grid until 2026-12-14), "index" (the heading held on the left, sticky from lg, the
+                        features as rows of a hairline list on the right: marker and title, then the text and link
+                        beside them; columns, wide cards and visuals don't apply), or "listing" (the kit's proposal for
+                        the benchmarks page, PMM 2026-12-08: the features grouped by their tag into columns, each a list
+                        of compact rows on plates: a small icon, the name in mono, and its points joined by dots; the
+                        whole row links to the item's href)
+    marker      string  optional: "icon" (default), "number" (01, 02... in mono: 40px in the text color in cards and
+                        cells, read like a large icon; 14px and muted in the index's rows; 2026-12-01), or "none"
+    surface     string  optional: "default" or "raised"
+    id          string  optional, the section's id
+    tight       string  optional: "start", "end", or "both", that side of the section at the compact 80px from lg too,
+                        where it continues the section next to it (layout.css; the kit's Resilience, 2026-12-10)
+
+  A wide card takes the whole row. With a visual at its side, its text is one box at 44ch, 14px, the title balanced
+  (the kit, design lead, 2026-12-15). With a visual placed "center", its points sit around the visual, half on each
+  side, each with its icon on a tile. A cover is a visual across the top of a card, before its marker: a demo's
+  drawing (a diagram with width "full") or a drawing; framed in a hairline, 16px from the card's edges.
+
+  An item's title is one step under the section's heading: an h3 under the header, an h2 when the section has none, so
+  the page's headings never skip a level (the kit's 1.9, the review, 2026-12-09). In a card with points, the text and
+  points start under the title and only the link sits at the bottom (the kit's 1.10, the review, 2026-12-10).
+*/ -}}
+{{- if and (not .items) (not .header) }}{{ errorf "marketing/feature-grid: items or a header is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $page := .page -}}
+{{- $columns := .columns | default 3 | int -}}
+{{- if not (in (slice 2 3 4) $columns) }}{{ errorf "marketing/feature-grid: columns %d is not 2, 3, or 4" $columns }}{{ end -}}
+{{- $appearance := .appearance | default "cards" -}}
+{{- if not (in (slice "cards" "cells" "index" "listing") $appearance) }}{{ errorf "marketing/feature-grid: appearance %q is not cards, cells, index, or listing" $appearance }}{{ end -}}
+{{- $marker := .marker | default "icon" -}}
+{{- $titleId := "" -}}
+{{- with .header }}{{ $titleId = printf "%s-title" (urlize .title) }}{{ end -}}
+{{- $h := cond (not .header) "h2" "h3" -}}
+
+<section class="feature-grid section" data-spacing="default"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}
+  {{- with .tight }} data-tight="{{ . }}"{{ end }}
+  {{- with $titleId }} aria-labelledby="{{ . }}"{{ end }}>
+  <div class="section__inner feature-grid__inner"{{ if eq $appearance "index" }} data-appearance="index"{{ end }}>
+    {{- if eq $appearance "index" }}
+    {{- with .header }}
+    <div class="feature-grid__index-head">
+      {{- partial "marketing/components/section-header.html" (dict "id" $titleId
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    </div>
+    {{- end }}
+    <ul class="feature-grid__index">
+      {{- range $i, $item := .items }}
+        {{- $title := $item.title | htmlEscape }}
+        {{- with $item.href }}{{ $ext := partial "marketing/lib/external-link.html" . }}{{ $title = printf `<a class="web-link-quiet" href="%s"%s>%s%s</a>` (htmlEscape .) (string $ext.attrs) $title (string $ext.note) }}{{ end }}
+      <li class="feature-grid__index-row"{{ with $item.id }} id="{{ . }}"{{ end }}>
+        <div class="feature-grid__index-title">
+          {{- if and (eq $marker "icon") $item.icon }}
+            {{- partial "marketing/components/icon-tile.html" (dict "icon" $item.icon) }}
+          {{- else if ne $marker "none" }}
+          <span class="feature-grid__number" data-size="row">{{ printf "%02d" (add $i 1) }}</span>
+          {{- end }}
+          {{ with $title }}{{ printf `<%s class="heading-card">%s</%s>` $h . $h | safeHTML }}{{ end }}
+        </div>
+        <div class="feature-grid__index-body">
+          {{- with $item.text }}<p class="text-small">{{ partial "marketing/lib/inline.html" . }}</p>{{ end }}
+          {{- with $item.link }}{{ partial "marketing/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+    {{- else if eq $appearance "listing" }}
+    {{- with .header }}
+      {{- partial "marketing/components/section-header.html" (dict "id" $titleId
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    {{- $tags := slice }}
+    {{- range .items }}{{ if not (in $tags (.tag | default "")) }}{{ $tags = $tags | append (.tag | default "") }}{{ end }}{{ end }}
+    <div class="feature-grid__listing"{{ if gt (len $tags) 1 }} data-columns{{ end }}>
+      {{- range $tag := $tags }}
+        {{- $groupItems := slice }}
+        {{- range $.items }}{{ if eq (.tag | default "") $tag }}{{ $groupItems = $groupItems | append . }}{{ end }}{{ end }}
+      <div class="feature-grid__listing-group">
+        {{- with $tag }}
+        {{ printf `<%s class="feature-grid__listing-title">%s<span class="feature-grid__listing-count">%d</span></%s>` $h (htmlEscape .) (len $groupItems) $h | safeHTML }}
+        {{- end }}
+        <ul class="feature-grid__listing-rows">
+          {{- range $groupItems }}
+            {{- $tag := cond (isset . "href") "a" "div" }}
+            {{- $ext := partial "marketing/lib/external-link.html" (.href | default "") }}
+          <li>
+            {{ printf `<%s class="feature-grid__listing-row web-plate%s"%s>` $tag (cond (isset . "href") " web-plate-link" "") (cond (isset . "href") (printf ` href="%s"%s` (htmlEscape (.href | default "")) (string $ext.attrs)) "") | safeHTML }}
+              {{- partial "marketing/icon.html" (dict "name" (.icon | default "circle") "size" 16 "class" "feature-grid__listing-icon") }}
+              <span class="feature-grid__listing-text">
+                <span class="feature-grid__listing-name">{{ .title }}</span>
+                {{- with .points }}
+                <span class="feature-grid__listing-facts">
+                  {{- range $i, $p := . }}<span class="feature-grid__listing-fact">{{ if $i }}<span aria-hidden="true">·</span>{{ end }}{{ $p.text }}</span>{{ end -}}
+                </span>
+                {{- end }}
+              </span>
+            {{ if .href }}{{ $ext.note }}{{ end }}{{ printf "</%s>" $tag | safeHTML }}
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+    {{- else }}
+    {{- with .header }}
+      {{- partial "marketing/components/section-header.html" (dict
+          "layout" (.layout | default (cond (isset . "action") "action" "stacked")) "id" $titleId
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    {{- if .items }}
+    {{- $covers := false }}
+    {{- range .items }}{{ if .cover }}{{ $covers = true }}{{ end }}{{ end }}
+    <ul class="feature-grid__items{{ if eq $appearance "cells" }} web-grid{{ end }}" data-appearance="{{ $appearance }}" data-columns="{{ $columns }}"{{ if $covers }} data-covers{{ end }}>
+      {{- range $i, $item := .items }}
+        {{- $markerHTML := "" }}
+        {{- if and (eq $marker "icon") $item.icon }}
+          {{- $markerHTML = partial "marketing/components/icon-tile.html" (dict "icon" $item.icon) }}
+        {{- else if eq $marker "number" }}
+          {{- $markerHTML = printf `<span class="feature-grid__number">%02d</span>` (add $i 1) | safeHTML }}
+        {{- end }}
+        {{- $tag := "" }}
+        {{- with $item.tag }}{{ $tag = partial "marketing/components/badge.html" (dict "label" . "mono" true "upper" true) }}{{ end }}
+        {{- $link := "" }}
+        {{- if $item.links }}
+          {{- $html := "" }}
+          {{- range $item.links }}
+            {{- if .png }}
+              {{- $html = printf "%s%s" $html (partial "marketing/components/png-download.html" (dict "page" $page "label" .label "href" .href "size" "sm")) }}
+            {{- else }}
+              {{- $html = printf "%s%s" $html (partial "marketing/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm" "download" .download)) }}
+            {{- end }}
+          {{- end }}
+          {{- $link = printf `<div class="feature-grid__links">%s</div>` $html }}
+        {{- else }}
+          {{- with $item.link }}
+            {{- if $item.button }}
+              {{- $link = printf `<span class="feature-grid__button">%s</span>` (partial "marketing/components/button.html" (dict "label" .label "href" .href "variant" "secondary")) }}
+            {{- else }}
+              {{- $link = partial "marketing/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- /* A title that links itself, quiet until hovered (the kit's web-link-quiet). */}}
+        {{- $title := $item.title | htmlEscape }}
+        {{- with $item.href }}{{ $ext := partial "marketing/lib/external-link.html" . }}{{ $title = printf `<a class="web-link-quiet" href="%s"%s>%s%s</a>` (htmlEscape .) (string $ext.attrs) $title (string $ext.note) }}{{ end }}
+        {{- $visual := partial "marketing/lib/visual.html" (dict "page" $page "visual" $item.visual) }}
+        {{- $placement := $item.visualPlacement | default "side" }}
+      <li class="feature-grid__item{{ if and (eq $appearance "cards") (not $item.plain) }} card web-plate web-plate-simple{{ end }}"
+        {{- if $item.wide }} data-wide{{ end }}{{ if $item.plain }} data-plain{{ end }}{{ with $item.id }} id="{{ . }}"{{ end }}>
+        {{- if and $item.wide $visual (eq $placement "center") }}
+          {{- /* A wide card about its visual: the title above, the points around the visual, the link under it. */}}
+          {{- $points := $item.points | default slice }}
+          {{- $half := int (math.Ceil (div (float (len $points)) 2)) }}
+        <div class="feature-grid__centered">
+          <div class="feature-grid__centered-head">
+            {{ $markerHTML }}{{ with $tag }}{{ . }}{{ end }}
+            {{ with $title }}{{ printf `<%s class="heading-card">%s</%s>` $h . $h | safeHTML }}{{ end }}
+            {{- with $item.text }}<p class="text-small">{{ partial "marketing/lib/inline.html" . }}</p>{{ end }}
+          </div>
+          <div class="feature-grid__around">
+            <div class="feature-grid__around-visual">{{ $visual }}</div>
+            <div class="feature-grid__around-side" data-side="start">
+              {{- range first $half $points }}{{ partial "marketing/lib/feature-point.html" (dict "point" . "toward" true) }}{{ end }}
+            </div>
+            <div class="feature-grid__around-side" data-side="end">
+              {{- range after $half $points }}{{ partial "marketing/lib/feature-point.html" (dict "point" .) }}{{ end }}
+            </div>
+          </div>
+          {{ $link | safeHTML }}
+        </div>
+        {{- else if and $item.wide $visual }}
+        <div class="feature-grid__wide">
+          <div class="feature-grid__wide-text">
+            {{ $markerHTML }}
+            <div class="feature-grid__text">
+              {{- with $tag }}<span class="feature-grid__tag">{{ . }}</span>{{ end }}
+              {{ with $title }}{{ printf `<%s class="heading-card">%s</%s>` $h . $h | safeHTML }}{{ end }}
+              {{- with $item.text }}<p class="text-small">{{ partial "marketing/lib/inline.html" . }}</p>{{ end }}
+            </div>
+            {{ partial "marketing/components/feature-points.html" (dict "points" $item.points) }}
+            {{ $link | safeHTML }}
+          </div>
+          <div class="feature-grid__wide-visual">{{ $visual }}</div>
+        </div>
+        {{- else }}
+        {{- with partial "marketing/lib/visual.html" (dict "page" $page "visual" $item.cover) }}
+        <div class="feature-grid__cover">{{ . }}</div>
+        {{- end }}
+        {{ $markerHTML }}
+        <div class="feature-grid__text"{{ if $item.points }} data-points{{ end }}>
+          {{- with $tag }}<span class="feature-grid__tag">{{ . }}</span>{{ end }}
+          {{ with $title }}{{ printf `<%s class="heading-card">%s</%s>` $h . $h | safeHTML }}{{ end }}
+          {{- with $item.text }}<p class="text-small">{{ partial "marketing/lib/inline.html" . }}</p>{{ end }}
+        </div>
+        {{- with $visual }}<div class="feature-grid__visual">{{ . }}</div>{{ end }}
+        {{ partial "marketing/components/feature-points.html" (dict "points" $item.points) }}
+        {{ $link | safeHTML }}
+        {{- end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{- end }}
+  </div>
+</section>

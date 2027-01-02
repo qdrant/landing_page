@@ -11,7 +11,6 @@ aliases:
   - /articles/food-discovery-demo/
   - /articles/new-recommendation-api/
 weight: 5
-goal: Recommendations
 stack:
   - Python
   - FastAPI

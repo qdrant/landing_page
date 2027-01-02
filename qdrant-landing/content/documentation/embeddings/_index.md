@@ -8,6 +8,15 @@ cascade:
   - target:
       kind: page
     hideInSidebar: true
+aliases:
+  - /documentation/embeddings/fusion-embedding-2/
+  - /documentation/embeddings/aleph-alpha/
+  - /documentation/integrations/aleph-alpha/
+  - /documentation/examples/aleph-alpha-search/
+  - /documentation/tutorials/aleph-alpha-search/
+  - /documentation/embeddings/premai/
+  - /documentation/embeddings/mixpeek/
+  - /documentation/embeddings/snowflake/
 ---
 
 # Embedding Providers

@@ -1,0 +1,12 @@
+{{- /* The pages a tutorial category lists, in sidebar order: its own pages and
+       the targets of its `type: reference` files. Used by the `tutorial-list`
+       shortcode so a category page cannot drift from its sidebar dropdown. */ -}}
+{{- $members := slice -}}
+{{- range .RegularPages.ByWeight -}}
+  {{- if eq .Params.type "reference" -}}
+    {{- with site.GetPage .Params.reference -}}{{- $members = $members | append . -}}{{- else -}}{{- errorf "Unknown reference %s in %s" .Params.reference .Path -}}{{- end -}}
+  {{- else if not .Params.hideInSidebar -}}
+    {{- $members = $members | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $members -}}

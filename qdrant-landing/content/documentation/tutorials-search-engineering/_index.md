@@ -1,18 +1,15 @@
 ---
 title: Search Engineering
-short_description: "Search engineering tutorials for Qdrant: hybrid search, reranking, multivectors, late interaction, and retrieval quality evaluation."
-description: "Master Qdrant search engineering: tutorials on hybrid search, reranking, multivectors, late interaction, and evaluating retrieval quality at scale."
-weight: 415
-is_empty: false
-aliases:
-  - how-to
-  - tutorials
-partition: develop
+# Holds tutorial files only. Use-case categories (tutorials-get-started and the
+# others with `learning_kind: examples`) list these pages with reference files.
+partition: learn
+sitemapExclude: true
+build:
+  render: never
+# The cascade targets pages only, so the folder itself is not a category.
 cascade:
-  learning_kind: examples
+  - params:
+      learning_kind: examples
+    target:
+      kind: page
 ---
-
-### Search Engineering Tutorials
-*Master vector search modalities, reranking, and retrieval quality.*
-
-{{% include "content/documentation/headless/content/tutorials/search-engineering.md" %}}

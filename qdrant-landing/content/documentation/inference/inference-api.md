@@ -1,5 +1,6 @@
 ---
 title: Inference API
+short_description: "Generate embeddings from text or images in upsert and query requests."
 weight: 10
 ---
 

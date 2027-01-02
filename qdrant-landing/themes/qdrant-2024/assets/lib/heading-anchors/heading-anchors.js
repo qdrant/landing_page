@@ -38,6 +38,7 @@ document.addEventListener('DOMContentLoaded', function (event) {
   if (/documentation|articles|course/.test(window.location?.pathname)) {
     anchors.add('.documentation-article > :is(h1, h2, h3, h4, h5, h6)');
   }
+  anchors.add('.docs-tutorial .im-body :is(h1, h2, h3, h4, h5, h6)');
   createToast();
 });
 

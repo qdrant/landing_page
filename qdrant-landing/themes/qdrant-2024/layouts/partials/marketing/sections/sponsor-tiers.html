@@ -1,0 +1,72 @@
+{{- /*
+  sponsor-tiers: an event's sponsors grouped by tier, each tier a mono label over a hairline cell grid, the cells
+  larger for higher tiers. Kit: web/sections/sponsor-tiers.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/sponsor-tiers.
+
+  Params:
+    page     Page    required
+    tiers    slice   required, highest tier first: maps of { name, sponsors [string or { name, logo? (its id in the
+                     kit's web/content/brand-logos.ts) }] }
+    header   map     optional { kicker?, title, description?, action? { label, href } }: the action is a secondary
+                     button on the heading's right
+    layout   string  optional: "tiers" (default and only)
+    surface  string  optional: "default" or "raised"
+    id       string  optional, the section's id
+
+  By rank: the first tier two columns from sm with 160px cells (192px from md), the second three from md with
+  128px cells, the rest four from md with 96px cells; one column on phones. Empty cells complete the last row from
+  the breakpoint, so the grid's lines stay whole, each holding an open slot: a dashed "Your logo", linked to the
+  header's action when there is one. A sponsor shows its logo (components/brand-logo.html) in one muted color that
+  follows the theme, larger for higher tiers; without one its name, set as text (the kit's 2.0, 2026-12-05).
+
+  Example:
+    {{ partial "marketing/sections/sponsor-tiers.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- if not .tiers }}{{ errorf "marketing/sponsor-tiers: tiers is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "tiers" -}}
+{{- if ne $layout "tiers" }}{{ errorf "marketing/sponsor-tiers: layout %q is not tiers (page %s)" $layout .page.File.Path }}{{ end -}}
+{{- $titleId := "" -}}
+{{- with .header }}{{ $titleId = printf "%s-title" ($.id | default (urlize .title)) }}{{ end -}}
+{{- $counts := slice 2 3 4 -}}
+{{- $logoSizes := slice (dict "area" 4800 "max" 56) (dict "area" 2400 "max" 40) (dict "area" 1600 "max" 32) -}}
+{{- $slotHref := "" -}}
+{{- with .header }}{{ with .action }}{{ $slotHref = .href }}{{ end }}{{ end -}}
+
+<section class="sponsor-tiers section" data-spacing="default"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}
+  {{- with $titleId }} aria-labelledby="{{ . }}"{{ else }} aria-label="Sponsors"{{ end }}>
+  <div class="section__inner sponsor-tiers__inner">
+    {{- with .header }}
+      {{- partial "marketing/components/section-header.html" (dict "id" $titleId
+          "layout" (cond (isset . "action") "action" "stacked")
+          "kicker" .kicker "title" .title "description" .description "action" .action) }}
+    {{- end }}
+    <div class="sponsor-tiers__tiers">
+      {{- range $t, $tier := .tiers }}
+        {{- $rank := math.Min $t 2 | int }}
+        {{- $count := index $counts $rank }}
+        {{- $fillers := mod (sub $count (mod (len $tier.sponsors) $count)) $count }}
+        {{- $tierId := printf "%s-%s" ($titleId | default "sponsors") (urlize $tier.name) }}
+      <section class="sponsor-tiers__tier" aria-labelledby="{{ $tierId }}">
+        <h3 class="sponsor-tiers__label" id="{{ $tierId }}">{{ $tier.name }}</h3>
+        <ul class="sponsor-tiers__grid web-grid" data-rank="{{ add $rank 1 }}">
+          {{- range $tier.sponsors }}
+            {{- $name := . }}{{ $logo := "" }}
+            {{- if reflect.IsMap . }}
+              {{- $name = .name }}
+              {{- with .logo }}{{ $logo = partial "marketing/components/brand-logo.html" (merge (index $logoSizes $rank) (dict "id" . "class" "sponsor-tiers__logo")) }}{{ end }}
+            {{- end }}
+          <li class="sponsor-tiers__cell">{{ with $logo }}{{ . }}{{ else }}<span class="sponsor-tiers__name">{{ $name }}</span>{{ end }}</li>
+          {{- end }}
+          {{- range $fillers }}
+          <li class="sponsor-tiers__cell sponsor-tiers__filler">
+            {{- if $slotHref }}<a class="sponsor-tiers__slot web-dashed" href="{{ $slotHref }}" tabindex="-1" aria-hidden="true">Your logo</a>{{ else }}<span class="sponsor-tiers__slot web-dashed" aria-hidden="true">Your logo</span>{{ end -}}
+          </li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,213 @@
+/* The home's Enterprise bento visuals (visuals/sso-providers.html, tenant-keys.html, compliance-seals.html,
+   monitoring-graph.html, zone-globe-polygon.html), from the kit's web/visuals/home-relaunch.tsx and
+   zone-globe-polygon.tsx. Each reaches out over its tile's padding (sections/bento.css, compact: 24px on the
+   Security tile, 20px on the others), so the tile's edges cut it. */
+
+/* Security: the providers' arc across the tile's whole width. */
+.sso-providers {
+  margin-inline: calc(-1 * var(--qd-spacing-24));
+}
+.sso-providers__drawing {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 388px;
+  margin-inline: auto;
+}
+.sso-providers__glass-a {
+  stop-color: color-mix(in oklab, var(--web-frame-tint) calc(var(--web-glass-a) * var(--web-glass-soft)), transparent);
+}
+.sso-providers__glass-b {
+  stop-color: color-mix(in oklab, var(--web-frame-tint) calc(var(--web-glass-b) * var(--web-glass-soft)), transparent);
+}
+.sso-providers__chord,
+.sso-providers__diagonal {
+  fill: none;
+  stroke: var(--web-scene-label);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.sso-providers__chord {
+  stroke-opacity: 0.18;
+}
+.sso-providers__diagonal {
+  stroke-opacity: 0.1;
+}
+.sso-providers__chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 40px;
+  padding-inline: 10px;
+  border-radius: var(--qd-radius-full);
+  color: var(--foreground);
+}
+.sso-providers__name {
+  font-family: var(--font-mono);
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+}
+
+/* Multitenancy: two rows of tags drifting, one each way. */
+.tenant-keys {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--qd-spacing-12);
+  inline-size: calc(100% + 40px);
+  block-size: 8rem;
+  margin-inline: -20px;
+  overflow: hidden;
+}
+.tenant-keys__row {
+  display: flex;
+  gap: var(--qd-spacing-12);
+  inline-size: max-content;
+  animation-duration: 72s;
+}
+.tenant-keys__tag {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  block-size: 2rem;
+  padding-inline: 10px;
+  border-radius: var(--radius-lg);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.tenant-keys__key {
+  color: var(--muted-foreground);
+}
+
+/* Compliance: the badges on one line with its pulse, under the corner glow. */
+.compliance-seals {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: calc(100% + 40px);
+  block-size: 8rem;
+  margin-inline: -20px;
+}
+.compliance-seals__glow {
+  position: absolute;
+  inset-block-start: -20px;
+  inset-inline-end: 0;
+  inline-size: 100%;
+  block-size: 240px;
+  overflow: hidden;
+  border-start-end-radius: var(--radius-xl);
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black 45%, transparent);
+
+  & > * {
+    position: absolute;
+    inset: 0;
+  }
+}
+.compliance-seals__line {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  block-size: 1px;
+  overflow: hidden;
+}
+.compliance-seals__rule {
+  position: absolute;
+  inset: 0;
+  background: var(--web-scene-label);
+  opacity: 0.28;
+}
+.compliance-seals__pulse {
+  position: absolute;
+  inset-block: 0;
+  inline-size: 4rem;
+}
+.compliance-seals__badges {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--qd-spacing-16);
+}
+.compliance-seals__badge {
+  display: grid;
+  place-items: center;
+  inline-size: 76px;
+  block-size: 76px;
+  border-radius: var(--qd-radius-full);
+  color: var(--foreground);
+}
+
+/* Observability: the graph, its points and the tools' tiles. */
+.monitoring-graph {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: calc(100% + 40px);
+  block-size: 8rem;
+  margin-inline: -20px;
+}
+.monitoring-graph__lines {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+.monitoring-graph__compare {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-opacity: 0.45;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0 5;
+}
+.monitoring-graph__value {
+  fill: none;
+  stroke: var(--web-indigo);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.monitoring-graph__point {
+  position: absolute;
+  inline-size: 6px;
+  block-size: 6px;
+  background: var(--web-indigo);
+  translate: -50% -50%;
+}
+.monitoring-graph__tool {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: var(--radius-xl);
+  color: var(--foreground);
+  translate: -50% -50%;
+}
+
+/* Resilience: the globe fills the slot and the tile's top padding, cut by the tile's top edge and sides. */
+.zone-globe-polygon {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: calc(100% + 40px);
+  block-size: 148px;
+  margin: -20px -20px 0;
+  overflow: hidden;
+  border-start-start-radius: var(--radius-xl);
+  border-start-end-radius: var(--radius-xl);
+
+  & qd-diagram {
+    --web-scene-bg: transparent;
+  }
+}
+.zone-globe-polygon__glass {
+  position: absolute;
+  inset: 0;
+  border: 0;
+}

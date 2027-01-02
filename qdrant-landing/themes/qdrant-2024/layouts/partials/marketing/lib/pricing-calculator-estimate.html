@@ -1,0 +1,37 @@
+{{- /*
+  pricing-calculator-estimate: the kit's estimate() (web/sections/pricing-calculator.tsx), for the estimate the server
+  renders before js/pricing-calculator.js runs. The capacity planning guide's formulas, one dense vector per point,
+  HNSW m = 16, no payloads:
+    base = vectors * replicas; dense = base * dimensions * bytes per dimension (float32 4, float16 2, uint8 1);
+    quantized = base * dimensions * quantized bytes (off 0, scalar 1, turbo4 0.5); hnsw = base * 16 * 2 * 4 * 1.2;
+    id tracker = base * 52. RAM is the dense vectors (or the quantized copy), the HNSW index, and the ID tracker;
+    disk is all of them; both with 20% headroom. Formatted as the kit's formatGb: two decimals under 10 GB, one from 10.
+
+  Params: a map { vectors, dimensions, replicas, datatype, quantization }
+  Returns: a map { ram, disk (strings, "7.33 GB"), parts (slice of { label, size }) }
+*/ -}}
+{{- $gb := math.Pow 1024 3 -}}
+{{- $base := mul (math.Max 0 (float .vectors)) (math.Max 1 (float .replicas)) -}}
+{{- $dims := math.Max 0 (float .dimensions) -}}
+{{- $bytes := index (dict "float32" 4.0 "float16" 2.0 "uint8" 1.0) .datatype -}}
+{{- $qbytes := index (dict "off" 0.0 "scalar" 1.0 "turbo4" 0.5) .quantization -}}
+{{- $dense := mul $base $dims $bytes -}}
+{{- $quantized := mul $base $dims $qbytes -}}
+{{- $hnsw := mul $base 16 2 4 1.2 -}}
+{{- $idTracker := mul $base 52 -}}
+{{- $first := cond (eq .quantization "off") (dict "label" "Dense vectors" "bytes" $dense) (dict "label" "Quantized vectors" "bytes" $quantized) -}}
+{{- $parts := slice $first (dict "label" "HNSW index" "bytes" $hnsw) (dict "label" "ID tracker" "bytes" $idTracker) -}}
+{{- $ram := 0.0 -}}
+{{- range $parts }}{{ $ram = add $ram .bytes }}{{ end -}}
+{{- $disk := add $dense $quantized $hnsw $idTracker -}}
+{{- $out := slice -}}
+{{- range $parts -}}
+  {{- $v := div .bytes $gb -}}
+  {{- $out = $out | append (dict "label" .label "size" (printf (cond (lt $v 10.0) "%.2f GB" "%.1f GB") $v)) -}}
+{{- end -}}
+{{- $ramGb := div (mul $ram 1.2) $gb -}}
+{{- $diskGb := div (mul $disk 1.2) $gb -}}
+{{- return dict
+    "ram" (printf (cond (lt $ramGb 10.0) "%.2f GB" "%.1f GB") $ramGb)
+    "disk" (printf (cond (lt $diskGb 10.0) "%.2f GB" "%.1f GB") $diskGb)
+    "parts" $out -}}

@@ -287,7 +287,7 @@ ToDo
 Vector similarity goes beyond looking up the nearest neighbors. It also gives you a tool for data exploration.
 Many algorithms can construct human-readable data representations, and Qdrant supplies the neighbor data they need.
 
-The Qdrant Web UI includes data exploration tools ([Visualization and Graph Exploration Tools](/articles/web-ui-gsoc/)), and for more advanced use cases, you can call the Distance Matrix API directly.
+The Qdrant Web UI includes data exploration tools ([Visualization and Graph Exploration Tools](/blog/web-ui-gsoc/)), and for more advanced use cases, you can call the Distance Matrix API directly.
 
 The same distances also help to find mislabeled and out-of-place items in a categorized dataset, as shown in [Detecting Dataset Errors with Similarity Search](/articles/dataset-quality/).
 

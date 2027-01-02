@@ -1,0 +1,24 @@
+/* Figure for the agentic product search guide. Colors follow the site theme. */
+.u-fig { display: block; width: 100%; color: var(--qi-fg);
+  --u-fg: var(--qi-fg); --u-muted: var(--qi-muted); --u-surface: var(--qi-surface); --u-border: var(--qi-border); --u-line: var(--qi-line); --u-hot: var(--qi-hot);
+  --u-bg: #f0f3fa; --u-acc: #6047ff; --u-acc-deep: #e6e3ff; --u-boost-deep: #fff4dc; --u-agent: #1e7fc8; --u-shop: #2e9e44; --u-tick: #00897b; --u-cross: #dc244c; --u-boost: #b77900; --u-words: #1e7fc8; --u-meaning: #9c27b0; --u-photo: #6047ff; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']) .u-fig { --u-bg: #090e1a; --u-acc: #7b88ff; --u-acc-deep: #1d1b4c; --u-boost-deep: #2b2210; --u-agent: #59a8e7; --u-shop: #63d874; --u-tick: #13d3bb; --u-cross: #f96d65; --u-boost: #f2b53a; --u-words: #59a8e7; --u-meaning: #b54bd0; --u-photo: #7b6bff; }
+}
+html[data-theme='dark'] .u-fig { --u-bg: #090e1a; --u-acc: #7b88ff; --u-acc-deep: #1d1b4c; --u-boost-deep: #2b2210; --u-agent: #59a8e7; --u-shop: #63d874; --u-tick: #13d3bb; --u-cross: #f96d65; --u-boost: #f2b53a; --u-words: #59a8e7; --u-meaning: #b54bd0; --u-photo: #7b6bff; }
+.u-fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.u-fig svg text { font-family: inherit; }
+.u-fig .u-t { font-size: 14px; fill: var(--u-fg); }
+.u-fig .u-tb { font-size: 14px; font-weight: 600; fill: var(--u-fg); }
+.u-fig .u-m { font-family: var(--qi-mono); font-size: 13px; fill: var(--u-fg); }
+.u-fig .u-s { font-size: 12px; fill: var(--u-muted); }
+.u-fig .u-sm { font-family: var(--qi-mono); font-size: 12px; fill: var(--u-muted); }
+.u-fig .ar { fill: none; stroke: var(--u-line); stroke-width: 1.6; }
+.u-fig .ico { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.u-fig .box { fill: var(--u-surface); stroke: var(--u-border); }
+.u-fig .qi-chip img { display: block; }
+.u-fig .u-range { display: inline-flex; align-items: center; gap: 10px; font-family: var(--qi-mono); font-size: 12px; color: var(--qi-muted); }
+.u-fig .u-range input { width: 220px; max-width: 50vw; accent-color: var(--u-acc); }
+.u-fig .u-range output { color: var(--qi-fg); min-width: 4.5em; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .u-fig * { transition: none !important; } }
+.u-fig .u-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

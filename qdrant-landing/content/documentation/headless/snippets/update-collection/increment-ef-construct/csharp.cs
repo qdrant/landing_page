@@ -9,7 +9,18 @@ public class Snippet
 
 		// @block-start get-current-value
 		var collectionInfo = await client.GetCollectionInfoAsync("{collection_name}");
-		var baseEf = collectionInfo.Config.HnswConfig.EfConstruct;
+		var hnswConfig = collectionInfo.Config.HnswConfig;
+
+		// If ef_construct isn't set, it's derived from indexing_effort, which defaults to medium
+		var baseEf = hnswConfig.HasEfConstruct
+			? hnswConfig.EfConstruct
+			: hnswConfig.IndexingEffort switch
+			{
+				IndexingEffort.Low => 64UL,
+				IndexingEffort.High => 200UL,
+				IndexingEffort.Xhigh => 400UL,
+				_ => 100UL,
+			};
 		// @block-end get-current-value
 
 		// @block-start update-collection

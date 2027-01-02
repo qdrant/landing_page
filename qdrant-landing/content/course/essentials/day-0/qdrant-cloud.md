@@ -158,7 +158,7 @@ curl -s "$QDRANT_URL/collections" -H "api-key: $QDRANT_API_KEY"
 
 ## Qdrant Cloud Inference
 
-Qdrant Cloud also offers **[Cloud Inference](/cloud-inference/)**—managed embedding generation for text and images. Skip running your own embedding models; create vectors in Qdrant Cloud and write them straight into your collections.
+Qdrant Cloud also offers **[Cloud Inference](/documentation/inference/cloud-inference/)**—managed embedding generation for text and images. Skip running your own embedding models; create vectors in Qdrant Cloud and write them straight into your collections.
 
 <div class="video">
 <iframe

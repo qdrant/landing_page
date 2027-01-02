@@ -1,0 +1,137 @@
+/* Qdrant Cloud Console screens for sections' visual slots, the frames around them: inert pictures of the product,
+   drawn with the Console port (lib/console-*.html, css/visuals/console-app.css) and set in a frame as the kit's
+   web/visuals/resilience.tsx frames them (ConsoleCreateCluster, ConsoleClusterOverview, ConsoleBackupSchedule,
+   ConsoleClusterSetup; partials/marketing/visuals/console-*.html). Each screen sits in data-context="product", so
+   its accent (--primary) is indigo (kit-bridge.css). Frame sizes in px are the kit's own arbitrary values. */
+
+/* ---- Frames ---------------------------------------------------------------------------------------------- */
+
+/* A console visual's own size (the kit's ProductInset), 516 by 460, narrower on a phone. The section's frame hugs it.
+   The app is laid out --console-app-width by --console-app-h and scaled by --console-zoom (a transform, as the kit's),
+   and the frame ends at its bottom, the app 460px at most (the kit's ProductInset since 2026-12-01). It's <qd-clean-cut>
+   (js/clean-cut.js) where the cut is cleaned. */
+.console-frame {
+  --console-inset-top: calc(var(--spacing) * 8);
+  --console-app-height: calc(var(--console-app-h, 460px) * var(--console-zoom, 1));
+  position: relative;
+  isolation: isolate;
+  display: block;
+  inline-size: 516px;
+  max-inline-size: 100%;
+  /* The inset's top margin is outside the kit's 460px cap (its margin collapses through the frame onto the plate), so a
+     screen 442px tall at its zoom shows whole, 48px under the frame's top. */
+  block-size: calc(var(--console-inset-top) + min(460px, var(--console-app-height, 460px)));
+  overflow: hidden;
+
+  @media (width >= 640px) {
+    --console-inset-top: calc(var(--spacing) * 12);
+  }
+
+  &[data-size="tall"] {
+    block-size: 500px;
+  }
+}
+
+/* The screen set in from the frame's top-left corner and cropped by its right and bottom edges (ConsoleFrame). */
+.console-window {
+  position: absolute;
+  inset: var(--console-inset-top) 0 0 calc(var(--spacing) * 6);
+  overflow: hidden;
+  border-block-start: 1px solid var(--border);
+  border-inline-start: 1px solid var(--border);
+  border-start-start-radius: var(--radius-xl);
+  background: var(--background);
+
+  @media (width >= 640px) {
+    inset-inline-start: calc(var(--spacing) * 14);
+  }
+}
+/* The app at its own size, scaled down from the top-left corner. */
+.console-inset__app {
+  inline-size: var(--console-app-width);
+  block-size: var(--console-app-h);
+  transform: scale(var(--console-zoom));
+  transform-origin: top left;
+}
+
+/* ---- ConsoleClusterSetup: the hero's 440x518 window onto Create a Cluster, at 60%, fading at the bottom ---- */
+
+.console-setup {
+  position: relative;
+  display: block;
+  inline-size: 440px;
+  max-inline-size: 100%;
+  block-size: 518px;
+}
+.console-setup__window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--background);
+  color: var(--foreground);
+}
+/* The Console port's create-cluster screen (css/visuals/console-app.css) laid out as the kit's: 1100 by 864 at 60%
+   (zoom, as the kit's), so the window shows its form and cuts it at its right edge, past the plan cards. */
+.console-setup__screen {
+  inline-size: 1100px;
+  block-size: 864px;
+  zoom: 0.6;
+}
+.console-setup__fade {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 301px;
+  background: linear-gradient(to bottom in oklab, transparent 15%, var(--background) 80%);
+  pointer-events: none;
+}
+
+/* ---- ConsoleBackupSchedule: the Set up Backup Schedule card at 75% (55% on phones), with the Honest Note
+   under it ------------------------------------------------------------------------------------------------ */
+
+/* The frame a column: the dialog's area takes what the note leaves, 24px from the top, and fades out over its last
+   56px; the note sits at the bottom in the flow (the kit, the review, 2026-12-10: "An inset cuts cleanly"). */
+.console-frame:has(> .console-backup) {
+  display: flex;
+  flex-direction: column;
+}
+.console-backup {
+  position: relative;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-block-size: 0;
+  padding-block-start: calc(var(--spacing) * 6);
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent);
+}
+/* The card's own 512px and the plate's padding (the kit's w-136). */
+.console-backup__screen {
+  inline-size: calc(var(--spacing) * 136);
+  padding: calc(var(--spacing) * 4);
+  border-start-start-radius: var(--radius-2xl);
+  border-start-end-radius: var(--radius-2xl);
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+  zoom: 0.55;
+
+  @media (width >= 640px) {
+    zoom: 0.75;
+  }
+}
+/* The Figma's Note-Card: its left edge is teal-600 in both themes. */
+.console-backup__note {
+  flex-shrink: 0;
+  padding: calc(var(--spacing) * 4) calc(var(--spacing) * 6);
+  border-block-start: 1px solid var(--border);
+  border-inline-start: 2px solid var(--qd-color-teal-600);
+  background: var(--card);
+}
+.console-backup__note-text {
+  color: var(--muted-foreground);
+  font-size: var(--qd-font-size-12);
+  line-height: var(--qd-line-height-150);
+}
+.console-backup__note-title {
+  color: var(--foreground);
+  font-weight: var(--qd-font-weight-semibold);
+}

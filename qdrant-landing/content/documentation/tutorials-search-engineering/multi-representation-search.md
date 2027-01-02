@@ -3,7 +3,6 @@ title: Multi-Representation Search
 weight: 11
 aliases:
   - /documentation/tutorials/multi-representation-search/
-goal: Search Quality
 stack:
   - Python
   - FastEmbed

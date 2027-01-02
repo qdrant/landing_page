@@ -19,7 +19,7 @@ You can install the [Qdrant integration](https://docs.datadoghq.com/integrations
 - With the [Datadog Agent installed](https://docs.datadoghq.com/agent/basic_agent_usage), run the following command to add the Qdrant integration:
 
 ```shell
-datadog-agent integration install -t qdrant==1.0.0
+datadog-agent integration install -t datadog-qdrant==1.0.0
 ```
 
 - Edit the `conf.d/qdrant.d/conf.yaml` file in your [Agent's configuration directory](https://docs.datadoghq.com/agent/guide/agent-configuration-files/#agent-configuration-directory) to start collecting your [Qdrant metrics](/documentation/ops-monitoring/monitoring/).
@@ -45,6 +45,28 @@ extra_headers:
 - Restart the Datadog agent.
 
 - You can now head over to the Datadog dashboard to view the [metrics](https://docs.datadoghq.com/integrations/qdrant/#data-collected) emitted by the Qdrant check.
+
+## Managed Cloud
+
+Qdrant Cloud clusters expose cluster-wide metrics, including infrastructure telemetry such as disk usage, at the `/sys_metrics` endpoint. See [Cluster Metrics Reference](/documentation/cloud/cluster-metrics-reference/) for the full list and [Cluster Monitoring with Prometheus](/documentation/cloud/cluster-monitoring-prometheus/) for more on the endpoint. To scrape it with the Datadog integration, point `openmetrics_endpoint` at `/sys_metrics` on your cluster endpoint and pass a read-only database API key in `extra_headers`.
+
+The endpoint uses the Prometheus federation format, in which every metric is `untyped`. Datadog's OpenMetrics check drops untyped metrics unless the configuration gives them a type, so with only the endpoint changed the check collects 0 metrics while its health check still reports OK. List each `/sys_metrics` metric you want under `extra_metrics` with an explicit `type`. The metric name is the key, and `name` sets the name it gets in Datadog. Use the type shown in the [Cluster Metrics Reference](/documentation/cloud/cluster-metrics-reference/).
+
+```yaml
+instances:
+  - openmetrics_endpoint: https://<cluster-endpoint>/sys_metrics
+    extra_headers:
+      api-key: <READ_ONLY_DB_API_KEY>
+    extra_metrics:
+      - kubelet_volume_stats_used_bytes:
+          name: disk.used_bytes
+          type: gauge
+      - kubelet_volume_stats_capacity_bytes:
+          name: disk.capacity_bytes
+          type: gauge
+```
+
+Restart the Datadog Agent after changing the configuration.
 
 ## Further Reading
 

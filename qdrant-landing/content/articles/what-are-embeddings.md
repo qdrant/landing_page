@@ -137,7 +137,7 @@ The right model depends on your data, latency budget, and cost. [How to Choose a
 
 ## Create a Neural Search Service
 
-Now that you’re familiar with the core concepts around vector embeddings, how about start building your own [Neural Search Service](/documentation/tutorials-develop/neural-search/)?
+Now that you’re familiar with the core concepts around vector embeddings, how about start building your own [Hybrid Search Service](/documentation/tutorials-develop/hybrid-search-fastembed/)?
 
 This tutorial guides you through a practical application of how to use Qdrant for document management based on descriptions of companies from [startups-list.com](https://www.startups-list.com/). From embedding data, integrating it with Qdrant, constructing a search API, and finally deploying your solution with FastAPI. The tutorial embeds the descriptions with Sentence Transformers. A [FastEmbed version](/documentation/tutorials-develop/hybrid-search-fastembed/) builds a hybrid search service over the same data.
 

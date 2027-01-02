@@ -62,7 +62,7 @@ To further refine access, **payload-based filters** allow you to restrict API ke
 
 **SSO setup is fully supported**—to enable it for your company, **contact Qdrant support**, and our team will guide you through the setup process. SSO also works with **multi-factor authentication (MFA)** for additional security.
 
-*SSO is only available for [Premium Tier](https://qdrant.tech/documentation/cloud/premium/) customers. [Learn more about SSO](https://qdrant.tech/documentation/cloud/qdrant-cloud-setup/#enterprise-single-sign-on-sso).*
+*SSO is only available for [Premium Tier](https://qdrant.tech/documentation/cloud-premium/) customers. [Learn more about SSO](https://qdrant.tech/documentation/cloud-account-setup/#enterprise-single-sign-on-sso).*
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/EtUcA-MCZJM?si=-u31oU5R0FkVrspN" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 

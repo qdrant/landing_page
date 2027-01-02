@@ -10,5 +10,5 @@ client, err := qdrant.NewClient(&qdrant.Config{
 	Port: 6334,
 })
 
-client.DeleteSnapshot(context.Background(), "{collection_name}", "{snapshot_name}")
+client.DeleteSnapshot(context.Background(), &qdrant.DeleteSnapshotRequest{CollectionName: "{collection_name}", SnapshotName: "{snapshot_name}"})
 ```

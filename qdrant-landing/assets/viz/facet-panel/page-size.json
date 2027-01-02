@@ -1,0 +1,23 @@
+{
+  "title": "Server time of a facet panel by page size",
+  "kind": "lines-facet",
+  "facet": "metric",
+  "facetLabel": "{}",
+  "x": "products on the page",
+  "xLabel": "products on the page",
+  "yLabel": "server time (ms, log scale)",
+  "yScale": "log",
+  "yDomain": [
+    0.1,
+    10000
+  ],
+  "series": [
+    "Tag list",
+    "Attribute fields",
+    "Shared fields"
+  ],
+  "unit": "ms",
+  "subtitle": "lower is better",
+  "height": 380,
+  "width": 760
+}

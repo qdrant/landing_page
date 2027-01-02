@@ -1,0 +1,59 @@
+{{- /*
+  carousel: a heading block, then items one at a time on plates, each with its cover beside its tag, title, line, and
+  links, and Previous and Next buttons under them at the end of the row, looping. Kit: the Edge page's demos
+  (web/pages/edge.tsx, a proposal, PMM 2026-12-09), on the design system's Carousel
+  (design-system/components/ui/carousel.tsx).
+
+  Params:
+    page    Page    required
+    header  map     required { kicker?, title, description? }
+    items   slice   required, maps of { title, text?, tag?, links? [{ label, href }], cover? { name, ... } }
+    itemLabel string optional, what the slides are, for the arrow buttons' names ("demo": "Previous demo"); "slide"
+                     by default
+    id      string  optional, the section's id
+
+  A plate holds the cover (3fr) beside the text (2fr) from lg, the cover on top below. The slides are a scroll-snap
+  row, so a reader can swipe them; <qd-carousel> (js/carousel.js) runs the arrow buttons, which sit in the heading on
+  its right (components/arrow-buttons.html; the kit, design lead, 2026-12-14: under the row before), looping from the
+  last slide to the first, and keeps the slides that aren't shown out of the tab order. Without JS the buttons stay
+  hidden and the row still scrolls. No autoplay.
+*/ -}}
+{{- if not .header.title }}{{ errorf "marketing/carousel: header.title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- if not .items }}{{ errorf "marketing/carousel: items is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $page := .page -}}
+{{- $titleId := printf "%s-title" (urlize .header.title) -}}
+{{- $n := len .items -}}
+{{- partial "marketing/require-js.html" (dict "page" $page "name" "carousel") -}}
+<section class="carousel section" data-spacing="default"{{ with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
+  <div class="section__inner carousel__inner">
+    <qd-carousel class="carousel__region" role="region" aria-roledescription="carousel" aria-labelledby="{{ $titleId }}">
+    {{- with .header }}
+    {{- partial "marketing/components/section-header.html" (dict "id" $titleId "layout" "action"
+        "kicker" .kicker "title" .title "description" .description
+        "actionsHTML" (partial "marketing/components/arrow-buttons.html" (dict "label" ($.itemLabel | default "slide")))) }}
+    {{- end }}
+      <ul class="carousel__track" tabindex="0" aria-label="{{ .header.title }}">
+        {{- range $i, $item := .items }}
+        <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ $n }}">
+          <div class="carousel__plate web-plate web-plate-simple">
+            {{- with partial "marketing/lib/visual.html" (dict "page" $page "visual" $item.cover) }}
+            <div class="carousel__cover">{{ . }}</div>
+            {{- end }}
+            <div class="carousel__text">
+              {{- with $item.tag }}{{ partial "marketing/components/badge.html" (dict "label" . "mono" true "upper" true) }}{{ end }}
+              <h3 class="heading-card">{{ $item.title }}</h3>
+              {{- with $item.text }}<p class="text-small">{{ partial "marketing/lib/inline.html" . }}</p>{{ end }}
+              {{- with $item.links }}
+              <div class="carousel__links">
+                {{- range . }}{{ partial "marketing/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}{{ end }}
+              </div>
+              {{- end }}
+            </div>
+          </div>
+        </li>
+        {{- end }}
+      </ul>
+    </qd-carousel>
+  </div>
+</section>
+{{- /* */ -}}

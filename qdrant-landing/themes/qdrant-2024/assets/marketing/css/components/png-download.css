@@ -1,0 +1,5 @@
+/* <qd-png-download> (components/png-download.html) only wraps its arrow link: no box of its own, so the link lines
+   up with the links beside it. */
+qd-png-download {
+  display: contents;
+}

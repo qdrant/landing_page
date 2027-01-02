@@ -102,7 +102,11 @@
         {{ continue }}
       {{ end }}
       {{ $filePath := printf "%s/%s" $dir .Name }}
-      {{ $content := readFile $filePath | markdownify }}
+      {{ $source := readFile $filePath }}
+      {{ with $.Get "highlightLines" }}
+        {{ $source = partial "common/code-blocks/highlight-lines.html" (dict "source" $source "lines" .) }}
+      {{ end }}
+      {{ $content := $source | markdownify }}
       {{ $files = merge $files (dict (strings.TrimSuffix ".md" .Name) $content) }}
     {{ end }}
   {{ end }}

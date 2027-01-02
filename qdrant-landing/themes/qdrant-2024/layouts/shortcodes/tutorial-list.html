@@ -1,0 +1,17 @@
+{{- /* Table of the tutorials in the category page that calls it, generated
+       from the category's pages and reference files. The Markdown output has
+       its own variant, tutorial-list.markdown.md. Keep the two in step. */ -}}
+<table>
+  <thead>
+    <tr><th>Tutorial</th><th>What You Build</th><th>Stack</th></tr>
+  </thead>
+  <tbody>
+    {{- range partial "documentation/learn/category-members.html" .Page }}
+    <tr>
+      <td><a href="{{ .RelPermalink }}">{{ .Params.nav_title | default .Title }}</a></td>
+      <td>{{ .Params.short_description | default .Description }}</td>
+      <td>{{ delimit (.Params.stack | default slice) ", " }}</td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>

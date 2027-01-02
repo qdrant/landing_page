@@ -5,8 +5,7 @@ short_description: "Migrate a Qdrant collection to a new embedding model with ze
 description: "Tutorial: switch embedding models in Qdrant with zero downtime by running a blue-green migration across two collections while serving live traffic."
 aliases:
   - /documentation/tutorials/embedding-model-migration/
-weight: 30
-goal: Operations
+weight: 15
 stack:
   - Python
   - TypeScript

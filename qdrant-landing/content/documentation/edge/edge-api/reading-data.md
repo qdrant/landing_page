@@ -35,9 +35,10 @@ pub fn query(&self, request: QueryRequest) -> OperationResult<Vec<ScoredPoint>>
 | `prefetches` | list of `Prefetch` | Nested queries whose results this query reranks or fuses. |
 | `filter` | `Filter` | Payload and ID conditions the points must satisfy. Refer to [Filtering](/documentation/search/filtering/). |
 | `score_threshold` | `float` | Drop results scoring worse than this value. |
-| `params` | `SearchParams` | Search-time tuning, such as `hnsw_ef` and `exact`. |
+| `params` | `SearchParams` | Search-time tuning, such as `hnsw_ef`, `exact`, and `max_sparse_dims`. |
 | `with_payload` | `bool`, list of `str`, or `PayloadSelector` | Which payload to include. |
 | `with_vector` | `bool` or list of `str` | Which vectors to include. |
+| `with_prefetch_scores` | `bool` | Return the score of each point in every prefetch, in `ScoredPoint.prefetch`. Defaults to `False`. |
 
 The `query` parameter accepts several kinds of scoring:
 

@@ -1,3 +1,4 @@
+import './nav-intent.js';
 import ThemeSwitch from './theme-switch.js';
 import TableOfContents from './table-of-content';
 

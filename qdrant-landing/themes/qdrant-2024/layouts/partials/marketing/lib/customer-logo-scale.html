@@ -1,0 +1,15 @@
+{{- /*
+  customer-logo-scale: the hand trims on customer logos' optical size (the kit's `scale` in
+  web/content/customer-logos.ts, design lead, 2026-12-16): a wordmark that still reads louder than the rest at its
+  measured size (all capitals, or tall, heavy letters that fill their box, which the ink measure can't see) is drawn at
+  this share of it. Read at build time, so a kit bump brings new trims; a logo without one is 1.
+  components/customer-logo.html's `optical` sizing reads it. Call with partialCached.
+
+  Returns: map of logo id to its scale (float)
+*/ -}}
+{{- $src := os.ReadFile "node_modules/qdrant-brand-kit/web/content/customer-logos.ts" -}}
+{{- $out := dict -}}
+{{- range findRESubmatch `\{ id: "([^"]+)"[^\n]*?scale: ([\d.]+)` $src -1 }}
+  {{- $out = merge $out (dict (index . 1) (float (index . 2))) -}}
+{{- end -}}
+{{- return $out -}}

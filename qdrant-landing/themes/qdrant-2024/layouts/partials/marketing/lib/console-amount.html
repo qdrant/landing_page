@@ -1,0 +1,9 @@
+{{- /*
+  console-amount: a resource amount as the kit's cluster list prints it (product/console/clusters.tsx, `amount`): a
+  whole number as it is, any other with one decimal. Returns a string.
+
+  Params: the number itself.
+*/ -}}
+{{- $n := float . -}}
+{{- $out := cond (eq $n (math.Floor $n)) (string (int $n)) (printf "%.1f" $n) -}}
+{{- return $out -}}

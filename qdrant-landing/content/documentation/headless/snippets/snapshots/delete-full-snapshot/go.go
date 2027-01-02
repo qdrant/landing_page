@@ -14,5 +14,5 @@ func Main() {
 
 	if err != nil { panic(err) } // @hide
 
-	client.DeleteFullSnapshot(context.Background(), "{snapshot_name}")
+	client.DeleteFullSnapshot(context.Background(), &qdrant.DeleteFullSnapshotRequest{SnapshotName: "{snapshot_name}"})
 }

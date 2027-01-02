@@ -1,11 +1,11 @@
 ---
-title: Hybrid Search
+title: "Hybrid Search with Dense Vectors and BM25"
+nav_title: "Hybrid Search"
 short_description: "Step-by-step tutorial: build hybrid search in Qdrant combining dense semantic retrieval and BM25 keyword retrieval with reciprocal rank fusion."
 description: "Build a hybrid search engine on Qdrant Cloud that fuses dense embeddings with BM25 full-text search using reciprocal rank fusion for higher-precision retrieval."
 weight: 40
 aliases:
   - /documentation/tutorials-and-examples/cloud-inference-hybrid-search/
-goal: Get Started
 stack:
   - Python
   - TypeScript
@@ -15,7 +15,7 @@ stack:
   - Go
   - Cloud Inference
 ---
-# Hybrid Search Using Qdrant Cloud Inference
+# Hybrid Search with Dense Vectors and BM25
 
 | Time: 15 min | Level: Beginner |
 | --- | ----------- |

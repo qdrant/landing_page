@@ -10,17 +10,13 @@ partition: develop
 
 # Qdrant Cloud MCP
 
-<aside role="alert">
-    OAuth login to the Qdrant Cloud MCP server is temporarily unavailable. In the meantime, <a href="#authentication">connect with a Cloud Management Key</a>, or manage Qdrant Cloud with the <a href="/documentation/cloud-automation/cloud-cli/#qdrant-cloud-cli">qcloud CLI</a>.
-</aside>
-
 The Qdrant Cloud MCP server lets your AI assistant manage your Qdrant Cloud account in plain language. It also searches the official Qdrant documentation, so your assistant can answer questions with current docs and code snippets.
 
-It is a remote server: there is nothing to install or run, and you can sign in with OAuth in your browser instead of pasting an API key into a config file.
+It is a remote server: there is nothing to install or run. [Supported clients](#authentication) sign in with OAuth in your browser, and other clients connect with a Cloud Management Key.
 
 - **Endpoint:** `https://api.cloud.qdrant.io/mcp`
 - **Transport:** HTTP (streamable)
-- **Auth:** OAuth or a Cloud Management Key. With OAuth, start with read-only access, and re-authorize with manage access when you want your assistant to make changes.
+- **Auth:** OAuth for [supported clients](#authentication), or a Cloud Management Key. With OAuth, start with read-only access, and re-authorize with manage access when you want your assistant to make changes.
 
 > This server manages infrastructure only. It cannot read or write collections or points. To store and retrieve data from your assistant, use the [open source Qdrant MCP server](/documentation/qdrant-mcp/oss/). To search the documentation without a Qdrant Cloud account, use the [Qdrant Docs MCP server](/documentation/qdrant-mcp/docs/).
 
@@ -41,13 +37,9 @@ It is a remote server: there is nothing to install or run, and you can sign in w
 
 ### Authentication
 
-<aside role="alert">
-    OAuth login is temporarily unavailable. Use a Cloud Management Key instead.
-</aside>
+Claude, Claude Code, ChatGPT, Codex, VS Code, GitHub Copilot CLI, Google Antigravity, and opencode can authenticate using OAuth. The first time they connect, they open a login page in your browser.
 
-By default, your client signs in with OAuth: the first time it connects, it opens a login page in your browser.
-
-Alternatively, you can authenticate using a [Cloud Management Key](/documentation/cloud/authentication/) by sending it in an `Authorization` header. The key's permissions decide what your assistant can do.
+Other clients connect with a [Cloud Management Key](/documentation/cloud/authentication/) sent in an `Authorization` header. The clients that support OAuth can use a key too. The key's permissions decide what your assistant can do.
 
 - **Claude Code and GitHub Copilot CLI:** add `--header "Authorization: apikey <YOUR_CLOUD_MANAGEMENT_KEY>"` to the `mcp add` command.
 - **Claude Desktop:** in the **Add custom connector** dialog, add an `Authorization` request header with the value `apikey <YOUR_CLOUD_MANAGEMENT_KEY>`.
@@ -84,14 +76,17 @@ copilot mcp add --transport http qdrant-cloud https://api.cloud.qdrant.io/mcp
 
 ### Other Clients
 
-Any MCP client that supports remote HTTP servers can connect. Add this entry to its configuration. Some clients call the transport `streamable-http` or use `serverUrl` instead of `url`, so check your client's documentation for the exact keys.
+Any MCP client that supports remote HTTP servers can connect with a Cloud Management Key. Add this entry to its configuration. Clients that support OAuth can leave out `headers` and sign in in the browser instead. Some clients call the transport `streamable-http` or use `serverUrl` instead of `url`, so check your client's documentation for the exact keys.
 
 ```json
 {
   "mcpServers": {
     "qdrant-cloud": {
       "type": "http",
-      "url": "https://api.cloud.qdrant.io/mcp"
+      "url": "https://api.cloud.qdrant.io/mcp",
+      "headers": {
+        "Authorization": "apikey <YOUR_CLOUD_MANAGEMENT_KEY>"
+      }
     }
   }
 }

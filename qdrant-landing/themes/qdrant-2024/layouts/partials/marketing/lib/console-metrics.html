@@ -1,0 +1,57 @@
+{{- /*
+  console-metrics: a cluster's Metrics tab in the Cloud Console as the kit's product library draws it
+  (product/console/cluster.tsx with metrics.tsx, in the shell with its side menu, product/console/shell.tsx), for
+  visuals/console-app.html: the cluster's name, health and labels, its tabs, the observability banner, Resources with
+  the node and the date range, and RAM and CPU over a week (lib/console-chart.html). Example data:
+  data/marketing/console.yaml. <qd-console-app> (js/console-app.js) closes the banner, opens the node select, and
+  draws the charts' hover and legend.
+
+  Still, as the kit's screen goes elsewhere on them and this port has no other screen: the side menu (the kit's
+  Clusters, Serverless Spaces and Hybrid Cloud open their lists; its other items are still there too), the account
+  switcher, Scale Cluster, Cluster UI, More actions, Learn More, and the tabs other than Metrics. They're drawn as the
+  kit draws them, with aria-disabled; the tabs are plain buttons, as in the Web UI port, with Metrics the current one.
+
+  Params:
+    id  string  required, a prefix for the ids in the screen
+*/ -}}
+{{- $d := index hugo.Data "marketing" "console" -}}
+{{- $id := .id -}}
+{{- $c := $d.cluster -}}
+{{- $inert := dict "aria-disabled" "true" "data-inert" "" -}}
+
+{{ partial "marketing/lib/console-sidebar.html" (dict "active" "Clusters") }}
+
+<div class="console-app__main">
+  <div class="console-app__cluster" data-screen="metrics">
+    {{ partial "marketing/lib/console-cluster-header.html" (dict "cluster" $c "tab" "metrics") }}
+
+    <div class="console-app__tab-content">
+      <section class="console-app__card" aria-labelledby="{{ $id }}-banner" data-cc-banner>
+        <div class="console-app__card-content console-app__banner">
+          <span class="console-app__tile console-app__tile--large">{{ partial "marketing/icon.html" (dict "name" "chart-line" "size" 20) }}</span>
+          <div class="console-app__banner-text">
+            <p class="console-app__banner-title" id="{{ $id }}-banner">{{ $d.metricsBanner.title }}</p>
+            <p class="console-app__muted">{{ $d.metricsBanner.text }}</p>
+            {{ partial "marketing/components/button.html" (dict "label" "Learn More" "size" "sm" "attrs" $inert) }}
+          </div>
+          {{ partial "marketing/components/button.html" (dict "label" "Close" "variant" "ghost" "size" "icon-sm" "icon" "x" "attrs" (dict "data-cc-close" "")) }}
+        </div>
+      </section>
+
+      <section class="console-app__card" aria-labelledby="{{ $id }}-resources" data-cc-resources>
+        <div class="console-app__card-content console-app__resources">
+          <div class="console-app__resources-title" id="{{ $id }}-resources">Resources</div>
+          <div class="console-app__resources-controls">
+            {{- $nodes := slice }}{{ range seq 0 (sub (int $c.nodes) 1) }}{{ $nodes = $nodes | append (dict "value" (string .) "label" (printf "Node #%d" .)) }}{{ end }}
+            {{ partial "marketing/lib/console-select.html" (dict "id" (printf "%s-node" $id) "label" "Node" "options" $nodes "value" "0" "class" "console-app__select--node") }}
+            <span class="console-app__range">{{ $d.metricsRange }}{{ partial "marketing/icon.html" (dict "name" "calendar" "size" 16 "class" "console-app__muted") }}</span>
+          </div>
+        </div>
+      </section>
+
+      {{- range $d.charts }}
+      {{ partial "marketing/lib/console-chart.html" (dict "chart" . "days" $d.metricsDays) }}
+      {{- end }}
+    </div>
+  </div>
+</div>

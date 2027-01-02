@@ -3,9 +3,7 @@ title: Databricks Ingestion
 short_description: "Generate dense and sparse embeddings in Databricks and load them into Qdrant with the Spark connector."
 description: "Use FastEmbed on Databricks to generate dense and sparse vectors, upload a 100-row dataset to Qdrant, and verify the ingestion."
 weight: 5
-hideInSidebar: true
 learning_kind: examples
-goal: "Data & Filtering"
 stack:
   - Python
   - Databricks
@@ -13,6 +11,7 @@ stack:
   - FastEmbed
 aliases:
   - /documentation/examples/databricks/
+partition: learn
 ---
 
 # Ingest Databricks Data into Qdrant

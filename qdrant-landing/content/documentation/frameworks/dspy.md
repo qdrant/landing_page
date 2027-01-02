@@ -75,6 +75,8 @@ With the generic RAG blueprint now in place, you can add the many interactions o
 
 ## Next steps
 
+- Build a [Chain-of-Thought Medical Chatbot with Qdrant and DSPy](/documentation/examples/qdrant-dspy-medicalbot/), a Qdrant tutorial.
+
 - Find DSPy usage docs and examples [here](https://github.com/stanfordnlp/dspy#4-documentation--tutorials).
 
 - [Source Code](https://github.com/stanfordnlp/dspy/blob/1c4f050b522576fd1a63db019e6c776267f9394f/dspy/retrieve/qdrant_rm.py)

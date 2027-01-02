@@ -18,7 +18,22 @@ func Main() {
 	// @block-start get-current-value
 	collectionInfo, err := client.GetCollectionInfo(context.Background(), "{collection_name}")
 	if err != nil { panic(err) }
-	baseEf := *collectionInfo.Config.HnswConfig.EfConstruct
+	hnswConfig := collectionInfo.GetConfig().GetHnswConfig()
+
+	// If ef_construct isn't set, it's derived from indexing_effort, which defaults to medium
+	baseEf := hnswConfig.GetEfConstruct()
+	if hnswConfig.EfConstruct == nil {
+		switch hnswConfig.GetIndexingEffort() {
+		case qdrant.IndexingEffort_IndexingEffortLow:
+			baseEf = 64
+		case qdrant.IndexingEffort_IndexingEffortHigh:
+			baseEf = 200
+		case qdrant.IndexingEffort_IndexingEffortXHigh:
+			baseEf = 400
+		default:
+			baseEf = 100
+		}
+	}
 	// @block-end get-current-value
 
 	// @block-start update-collection

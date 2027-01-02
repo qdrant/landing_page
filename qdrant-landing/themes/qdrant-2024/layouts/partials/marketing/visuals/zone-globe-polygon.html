@@ -1,0 +1,16 @@
+{{- /*
+  zone-globe-polygon: Multi-AZ in the polygon style, the home's Resilience tile (the kit's ZoneGlobePolygon,
+  web/visuals/zone-globe-polygon.tsx, imported unmodified by js/diagrams.js): three availability zones on a large
+  mesh globe cut by the tile's top and sides, one going down and the request rerouting. The mesh sits in the polygon
+  objects' glass, which the scene clips to the sphere; the kit's component looks for it beside its canvas, so the glass
+  goes inside <qd-diagram>. It fills a compact bento tile's 128px visual slot and reaches out over the tile's 20px
+  padding to its top edge and sides (sections/bento.html, compact). The script names it as an image, from the kit.
+
+  Params:
+    page  Page  required
+*/ -}}
+{{- partial "marketing/require-js.html" (dict "page" .page "name" "diagrams") -}}
+<div class="zone-globe-polygon">
+  <qd-diagram name="zone-globe-polygon"><div data-polygon-glass class="zone-globe-polygon__glass web-shape-glass web-glass-clear web-glass-soft"></div></qd-diagram>
+</div>
+{{- /* */ -}}

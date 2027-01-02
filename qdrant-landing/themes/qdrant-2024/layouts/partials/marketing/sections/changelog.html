@@ -1,0 +1,129 @@
+{{- /*
+  changelog: the site's changelog (qdrant.tech's /changelog/): several products' entries by month down a line, with a
+  product filter and a year filter, each tab with its count, in a 768px column at the center of the page. Kit:
+  web/sections/changelog.tsx (2.0, 2026-12-05: the feed is its one layout; the timeline and compact layouts, with the
+  layout, header, and items props, are gone), spec at https://qdrant-brand-studio.netlify.app/web/docs/changelog.
+
+  Params:
+    page       Page    required
+    entries    slice   required, newest first, maps of { id, product (an id from products), date (ISO, "2026-11-16"),
+                       title, kind? ("Release", "Patch"), highlights? (strings), text? (one line), links: [{ label,
+                       href }] }; highlights and text may mark `code`, **bold**, and [links](href) (lib/inline.html).
+                       The id is the entry's anchor
+    products   slice   required, maps of { id, label, title? (the tab's tooltip), tone (its color: amaranth for
+                       Qdrant, indigo, purple, or another tone) }; the first is chosen at first
+    emptyText  string  optional, what shows when a product has nothing in a year
+    surface    string  optional: "default" or "raised"
+    id         string  optional, the section's id
+
+  Each product's color shows as the website's hexagon on its filter tab and as its entries' nodes, the newest shown
+  full and the rest softer; an entry's product is a pill in its color (lib/product-tag.html, bare: its node carries the
+  color). The date sits right beside its node, 16px from it. A title that is a version (v1.20.3, 1.17.0) sits beside
+  the product's name in mono; any other title is the entry's heading. The newest year is chosen at first.
+  js/product-filter.js filters in the browser; without it the filters stay hidden and every entry shows. Only real
+  versions and dates.
+
+  From lg the months are listed on the feed's right, sticky, each a link to its month, like a blog post's contents
+  (js/contents.js marks the one in view); the two together at the center of the page, 96px apart. The list follows
+  the filters: the months of the chosen product and year, and none when only one is left. The year filter shows only
+  when there are two years or more (the kit's 2.1, design lead, 2026-12-09).
+*/ -}}
+{{- if not .entries }}{{ errorf "marketing/changelog: entries is required (page %s)" .page.File.Path }}{{ end -}}
+{{- if not .products }}{{ errorf "marketing/changelog: products is required (page %s)" .page.File.Path }}{{ end -}}
+{{- partial "marketing/require-js.html" (dict "page" .page "name" "product-filter") -}}
+{{- partial "marketing/require-js.html" (dict "page" .page "name" "tab-row") -}}
+{{- partial "marketing/require-js.html" (dict "page" .page "name" "contents") -}}
+{{- $byId := dict -}}
+{{- range .products }}{{ $byId = merge $byId (dict .id .) }}{{ end -}}
+{{- range .entries }}{{ if not (index $byId .product) }}{{ errorf "marketing/changelog: entry %q has product %q, which is not in products (page %s)" .id .product $.page.File.Path }}{{ end }}{{ end -}}
+{{- $years := slice -}}
+{{- range .entries }}{{ $y := substr .date 0 4 }}{{ if not (in $years $y) }}{{ $years = $years | append $y }}{{ end }}{{ end -}}
+{{- $years = sort $years "value" "desc" -}}
+{{- $year := index $years 0 -}}
+{{- $product := (index .products 0).id -}}
+{{- $inYear := slice -}}
+{{- range .entries }}{{ if hasPrefix .date $year }}{{ $inYear = $inYear | append . }}{{ end }}{{ end -}}
+{{- $productOptions := slice -}}
+{{- range .products }}{{ $productOptions = $productOptions | append (merge . (dict "count" (len (where $inYear "product" .id)))) }}{{ end -}}
+{{- $yearOptions := slice -}}
+{{- range $years }}{{ $y := . }}{{ $n := 0 }}{{ range $.entries }}{{ if hasPrefix .date $y }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ $yearOptions = $yearOptions | append (dict "id" $y "label" $y "count" $n) }}{{ end -}}
+{{- /* Months, newest first as the entries come. */ -}}
+{{- $months := slice -}}
+{{- range .entries }}{{ $m := (time.AsTime .date).Format "January 2006" }}{{ if not (in $months $m) }}{{ $months = $months | append $m }}{{ end }}{{ end -}}
+
+<section class="changelog section" data-spacing="default" aria-label="Changelog"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }}>
+  <div class="section__inner">
+    <qd-product-filter class="changelog__layout" data-lead-node>
+      {{- if gt (len $months) 1 }}
+      <aside class="changelog__aside" data-groups-nav>
+        <qd-contents class="contents">
+          <nav aria-label="Contents">
+            <ol class="contents__list">
+              {{- range $months }}
+              {{- $mid := printf "month-%s" (urlize (lower .)) }}
+              <li data-group-link="{{ $mid }}"><a class="contents__link" data-level="2" href="#{{ $mid }}">{{ . }}</a></li>
+              {{- end }}
+            </ol>
+          </nav>
+        </qd-contents>
+      </aside>
+      {{- end }}
+      <div class="changelog__feed">
+      <div class="changelog__filters">
+        {{- partial "marketing/lib/filter-tabs.html" (dict "label" "Filter by product" "name" "product" "options" $productOptions "value" $product "countsBy" (cond (gt (len $years) 1) "year" "")) }}
+        {{- /* The year filter only once there's a year to choose: a toggle with one option reads as broken (the kit's
+               2.1, design lead, 2026-12-09). */}}
+        {{- if gt (len $years) 1 }}
+        {{- partial "marketing/lib/filter-tabs.html" (dict "label" "Filter by year" "name" "year" "options" $yearOptions "value" $year) }}
+        {{- end }}
+      </div>
+      {{- with .emptyText }}<p class="text-body" data-empty hidden>{{ . }}</p>{{ end }}
+      {{- $first := true }}
+      {{- range $month := $months }}
+      {{- $mid := printf "month-%s" (urlize (lower $month)) }}
+      <section class="changelog__month" data-group="{{ $mid }}">
+        <h2 class="heading-card changelog__month-title" id="{{ $mid }}">{{ $month }}</h2>
+        <ol class="changelog__timeline">
+          {{- range $.entries }}
+          {{- if eq ((time.AsTime .date).Format "January 2006") $month }}
+          {{- $p := index $byId .product }}
+          {{- $version := findRE `^v?\d+(\.\d+)+$` .title 1 }}
+          <li class="changelog__entry" id="{{ .id }}" data-item data-product="{{ .product }}" data-year="{{ substr .date 0 4 }}">
+            <svg class="node web-hex web-hex-clear{{ if not $first }} web-hex-quiet{{ end }} changelog__node" viewBox="0 0 7 8" aria-hidden="true" style="--web-hex-fill: var(--web-tone-{{ $p.tone }}-fg)"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg>
+            {{- $first = false }}
+            <time class="changelog__day" datetime="{{ .date }}">{{ (time.AsTime .date).Format "Jan 2" }}</time>
+            <div class="changelog__body">
+              <div class="changelog__meta">
+                {{- partial "marketing/lib/product-tag.html" (dict "product" $p "bare" true) }}
+                {{- /* A version is a label beside its product, not a heading (the kit, design lead, 2026-12-05). */}}
+                {{- if $version }}<span class="changelog__version">{{ .title }}</span>{{ end }}
+                {{- with .kind }}<span class="text-xsmall changelog__kind">{{ . }}</span>{{ end }}
+              </div>
+              {{- if not $version }}<h3 class="heading-card">{{ .title }}</h3>{{ end }}
+              {{- with .highlights }}
+              <ul class="text-small changelog__changes">
+                {{- range . }}<li>{{ partial "marketing/lib/inline.html" . }}</li>{{ end }}
+              </ul>
+              {{- end }}
+              {{- with .text }}<p class="text-small">{{ partial "marketing/lib/inline.html" . }}</p>{{ end }}
+              {{- with .links }}
+              <div class="changelog__links">
+                {{- range . }}
+                {{ partial "marketing/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}
+                {{- end }}
+              </div>
+              {{- end }}
+            </div>
+          </li>
+          {{- end }}
+          {{- end }}
+        </ol>
+      </section>
+      {{- end }}
+      </div>
+    </qd-product-filter>
+  </div>
+</section>
+{{- /* */ -}}

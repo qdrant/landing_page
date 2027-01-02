@@ -31,7 +31,7 @@ As a precaution, we recommend that you:
 - Restrict access to your clusters to known IP ranges where possible
 - Treat unexpected messages about this incident with caution, especially requests for payments or changes to bank details, and verify them through a channel you already know
 
-> **We'll never ask you for passwords, API keys, or other credentials in connection with this incident.** Treat any such request as suspicious, even if it appears to come from Qdrant.
+**We'll never ask you for passwords, API keys, or other credentials in connection with this incident.** Treat any such request as suspicious, even if it appears to come from Qdrant.
 
 ## Who Is Affected
 

@@ -1,0 +1,108 @@
+{{- /*
+  event-agenda: an event's facts (venue, date, hours) in a cell row under the heading, then its tracks as numbered
+  tiles or its sessions as a schedule. Kit: web/sections/event-agenda.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/event-agenda.
+
+  Params:
+    page      Page    required
+    header    map     required { kicker?, title, description? }
+    facts     slice   optional, maps of { icon (Lucide name), text }: the event's hero facts
+    action    map     optional { label, href }: a secondary button on the heading's right
+    layout    string  optional: "tracks" (default) or "schedule"
+    tracks    slice   required for "tracks", maps of { title, text?, icon? (Lucide name) }
+    sessions  slice   required for "schedule", maps of { company, logo? (the company's id in the kit's
+                      web/content/brand-logos.ts), speakers [string, or { line, photo? }], byline?, title,
+                      time?, track? }: byline is the speaker line as the page writes it when it joins two people
+                      ("Name, Role & Name, Role"), shown in place of the speakers' lines while each still gets a face
+                      (the kit's 1.5, the review, 2026-12-09)
+    surface   string  optional: "default" or "raised"
+    id        string  optional, the section's id
+
+  Facts, tracks, times, talks, and speakers only as the event page gives them. The schedule gets a time column only
+  when a session has a time, and a session a track badge only when it has a track. Each talk leads with its speakers'
+  avatars (their photo when given, else their initials, overlapping when there are two) and ends with the company's
+  logo at the row's right end, its name in the display face without one (the kit's 1.4, design lead, 2026-12-05).
+
+  Example:
+    {{ partial "marketing/sections/event-agenda.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- if not .header }}{{ errorf "marketing/event-agenda: header is required (page %s)" .page.File.Path }}{{ end -}}
+{{- if not .header.title }}{{ errorf "marketing/event-agenda: header.title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $layout := .layout | default "tracks" -}}
+{{- if not (in (slice "tracks" "schedule") $layout) }}{{ errorf "marketing/event-agenda: layout %q is not tracks or schedule (page %s)" $layout .page.File.Path }}{{ end -}}
+{{- if and (eq $layout "tracks") (not .tracks) }}{{ errorf "marketing/event-agenda: tracks is required for the tracks layout (page %s)" .page.File.Path }}{{ end -}}
+{{- if and (eq $layout "schedule") (not .sessions) }}{{ errorf "marketing/event-agenda: sessions is required for the schedule layout (page %s)" .page.File.Path }}{{ end -}}
+{{- $timed := false -}}
+{{- range .sessions }}{{ if .time }}{{ $timed = true }}{{ end }}{{ end -}}
+{{- $titleId := printf "%s-title" (.id | default (urlize .header.title)) -}}
+
+<section class="event-agenda section" data-spacing="default" data-layout="{{ $layout }}"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
+  <div class="section__inner event-agenda__inner">
+    <div class="event-agenda__head">
+      {{- with .header }}
+        {{- partial "marketing/components/section-header.html" (dict "id" $titleId
+            "layout" (cond (isset $ "action") "action" "stacked")
+            "kicker" .kicker "title" .title "description" .description "action" $.action) }}
+      {{- end }}
+      {{- with .facts }}
+      <ul class="event-agenda__facts web-grid">
+        {{- range . }}
+        <li class="event-agenda__fact">
+          {{- partial "marketing/components/icon-tile.html" (dict "icon" .icon "size" "sm") }}
+          {{ .text }}
+        </li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </div>
+
+    {{- if eq $layout "schedule" }}
+    <ol class="event-agenda__sessions"{{ if $timed }} data-timed{{ end }}>
+      {{- range $session := .sessions }}
+      <li class="event-agenda__session">
+        {{- if $timed }}<span class="event-agenda__time">{{ .time }}</span>{{ end }}
+        <span class="event-agenda__faces" aria-hidden="true">
+          {{- range .speakers }}
+            {{- $line := . }}{{ $photo := "" }}
+            {{- if reflect.IsMap . }}{{ $line = .line }}{{ $photo = .photo | default "" }}{{ end }}
+            {{- partial "marketing/lib/team-grid-photo.html" (dict "name" (index (split $line ",") 0) "src" $photo) }}
+          {{- end -}}
+        </span>
+        <span class="event-agenda__company">
+          {{- $logo := "" }}
+          {{- with .logo }}{{ $logo = partial "marketing/components/brand-logo.html" (dict "id" . "area" 1600 "max" 32 "class" "event-agenda__logo") }}{{ end }}
+          {{- with $logo }}{{ . }}{{ else }}<span class="event-agenda__company-name">{{ $session.company }}</span>{{ end -}}
+        </span>
+        <div class="event-agenda__talk">
+          <h3 class="heading-card event-agenda__talk-title">{{ .title }}</h3>
+          <p class="text-small">
+            {{- $lines := slice }}
+            {{- with .byline }}{{ $lines = slice . }}{{ else }}{{ range $session.speakers }}{{ $l := . }}{{ if reflect.IsMap . }}{{ $l = .line }}{{ end }}{{ $lines = $lines | append $l }}{{ end }}{{ end }}
+            {{- $last := sub (len $lines) 1 }}
+            {{- range $i, $p := $lines }}<span class="event-agenda__speaker">{{ $p }}{{ if lt $i $last }}<span class="visually-hidden">; </span>{{ end }}</span>{{ end -}}
+          </p>
+          {{- with .track }}<span class="event-agenda__track">{{ partial "marketing/components/badge.html" (dict "label" .) }}</span>{{ end }}
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+    {{- else }}
+    <ol class="event-agenda__tracks" data-count="{{ len .tracks }}">
+      {{- range $i, $t := .tracks }}
+      <li class="event-agenda__track-tile web-plate">
+        <div class="event-agenda__track-top">
+          {{- with $t.icon }}{{ partial "marketing/components/icon-tile.html" (dict "icon" . "index" $i) }}{{ end }}
+          <span class="event-agenda__number">{{ printf "%02d" (add $i 1) }}</span>
+        </div>
+        <div class="event-agenda__track-text">
+          <h3 class="heading-card">{{ $t.title }}</h3>
+          {{- with $t.text }}<p class="text-small">{{ . }}</p>{{ end }}
+        </div>
+      </li>
+      {{- end }}
+    </ol>
+    {{- end }}
+  </div>
+</section>

@@ -382,7 +382,7 @@ The `SnapshotStorageReady` condition is `False` when the Qdrant version cannot u
 
 - Recover snapshots from an HTTP location, such as the download URL of a node. A `file://` location fails, because the snapshot is not on a local disk.
 - Qdrant writes snapshot temporary files to the database volume instead of the snapshot volume. Shard snapshots, snapshot uploads, and partial snapshot downloads need about one shard or one file of free space there.
-- A full snapshot leaves one collection snapshot per collection in the bucket.
+- Before Qdrant v1.21.0, a full snapshot leaves one collection snapshot per collection in the bucket. You can delete the ones that earlier versions left behind by hand.
 - Before Qdrant v1.20.0, the timeout fields are not available. On Qdrant v1.16.0 to v1.18.x, set `AWS_TIMEOUT` with `spec.extraEnv`. Qdrant v1.19.x ignores every `AWS_*` client setting and uses its default timeout.
 
 ## Automatic Shard Rebalancing

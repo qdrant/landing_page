@@ -1,11 +1,20 @@
 ---
+# The Bug Bounty page on the marketing design (the type and journey tracking come from content/security/_index.md).
+# It follows the brand kit's web/pages/bug-bounty.tsx: one long read, set as the legal section, with its contents
+# beside it. The kit's web/content/bug-bounty.ts is this page's text, word for word; the legal section renders this
+# file's own Markdown, so the text stays editable here. Its H1 is the legal section's title (the kit's
+# bugBountyTitle), the heading this text opened with.
 title: Bug Bounty Program
+description: "Qdrant rewards security researchers who responsibly report vulnerabilities in Qdrant Cloud and qdrant.tech. See the program's scope, rules, and how to report."
 build:
   render: always
   list: always
+outputs: [html, markdown]
+sections:
+  - section: legal
+    title: Bug Bounty Program Overview
 ---
 
-# Bug Bounty Program Overview
 We prioritize user trust and adhere to the highest privacy and security standards. This is why we actively invite security experts to identify vulnerabilities and commit to collaborating with them to resolve issues swiftly and effectively.
 Qdrant values the security research community and supports the responsible disclosure of vulnerabilities in our products and services. Through our bug bounty program, we reward researchers who help enhance the security of our platform.
 

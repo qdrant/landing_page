@@ -6,6 +6,7 @@ weight: 10
 cta: "Try filtered vector search on a free Cloud cluster."
 aliases:
   - ../filtering
+  - /documentation/concepts/filtering/
 ---
 
 # Filtering
@@ -19,6 +20,8 @@ Examples include a variety of business requirements: stock availability, user lo
 <aside role="status">
 For performant filtering, create <a href="/documentation/manage-data/indexing/#payload-index">payload indexes</a> for the fields you plan to filter on. For best results, create payload indexes before ingesting data. Refer to <a href="/documentation/manage-data/indexing/#create-a-payload-index">Create a Payload Index</a> for more information.
 </aside>
+
+For help choosing payload indexes and understanding how Qdrant plans a filtered search, see [Filtering in Vector Search: When to Use What](/documentation/search-design/vector-search-filtering/).
 
 ## Filtering Clauses
 
@@ -129,6 +132,8 @@ Filtered points would be:
 ]
 ```
 
+As of 1.21.0, the gRPC API rejects filters nested deeper than 50 levels with an `InvalidArgument` error.
+
 ## Filtering Conditions
 
 Different types of values in payload correspond to different kinds of queries that we can apply to them.
@@ -231,9 +236,9 @@ Without a full-text index, Qdrant applies the `word` tokenizer and lowercases th
 
 #### Full-Text Any {version="1.16.0"}
 
-The `text_any` full-text match condition is similar to the `text` condition, but with a key difference: while `text` only matches text fields that contain *all* the query terms, `text_any` matches fields that contain *any* of the query terms. In other words, even if a text field contains just one of the query terms, it is considered a match.
+The `text_any` condition matches fields that contain *any* of the query terms, while `text` requires *all* of them. Both filter results without changing scores. To rank matches by relevance in Qdrant v1.20+, use a [BM25 text query](/documentation/search/text-search/full-text-search/#query-a-text-field).
 
-For example, a query for `good cheap` matches `cheap hardware` as well as `good performance`.
+For example, a `text_any` filter for `good cheap` matches both `cheap hardware` and `good performance`.
 
 {{< code-snippet path="/documentation/headless/snippets/filter-condition/full-text-match-any/" >}}
 
@@ -537,4 +542,4 @@ Slicing is based on a hash of the point IDs. A point matches slice `index` of `t
 
 ## Read More
 
-Refer to [A Complete Guide to Filtering in Vector Search](/documentation/search-design/vector-search-filtering/) for developer advice on proper usage and advanced practices.
+Refer to [Filtering in Vector Search: When to Use What](/documentation/search-design/vector-search-filtering/) for developer advice on proper usage and advanced practices.

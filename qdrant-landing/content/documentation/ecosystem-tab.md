@@ -46,7 +46,7 @@ content:
       title: Pipelines
       description: Integrate Qdrant into your data infrastructure by connecting with popular data engineering tools.
       link:
-        url: /documentation/send-data/
+        url: /documentation/tutorials-data-ingestion/
         text: Read More
 partition: ecosystem
 hideInSidebar: true
@@ -70,9 +70,17 @@ build:
 - [Observability](/documentation/observability/index.md) — Connect Qdrant to Datadog, OpenLIT, and OpenLLMetry to monitor performance and traces.
 - [Platforms](/documentation/platforms/index.md) — No-code and low-code integrations with n8n, Make, MuleSoft, Pipedream, Power Apps, and more.
 
-## Ecosystem Guides
+## Industry Guides
 
-- [Essential Examples](/documentation/tutorials-build-essentials/index.md) — Hands-on tutorials for agentic RAG, multimodal search, data ingestion, and automation integrations.
-- [Build Prototypes](/documentation/examples/index.md) — End-to-end code samples for RAG pipelines, hybrid search, multitenancy, recommendations, and multimodal search.
-- [Search Evaluation](/documentation/search-evaluation/index.md) — Techniques for improving retrieval relevance and pipeline output quality.
+- [Guides](/documentation/guides/index.md): Every guide, by topic and project stage.
+- [E-commerce Search](/documentation/ecommerce-search/index.md): Best practices for e-commerce and marketplace search, from tuning retrieval to fitting reranking logic for business signals.
+
+## Integration Tutorials
+
+- [Tutorials & Examples](/learn/examples/index.md): Every tutorial and example, filterable by category and stack.
+- [RAG & Agents](/documentation/tutorials-rag-agents/index.md) — Tutorials for RAG and AI agents with common frameworks and models.
+- [Data Ingestion](/documentation/tutorials-data-ingestion/index.md) — Tutorials for loading data into Qdrant from files, datasets, and data platforms.
+
+## Resources
+
 - [Practice Datasets](/documentation/datasets/index.md) — Ready-made Qdrant snapshots of public datasets you can import and explore without the embedding step.

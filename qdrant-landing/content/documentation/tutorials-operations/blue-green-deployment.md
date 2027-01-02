@@ -5,8 +5,7 @@ short_description: "Deploy changes to Qdrant with zero production risk using a b
 description: "Tutorial: use a blue-green cluster deployment to perform version upgrades, dataset refreshes, or resharding on Qdrant without risking production downtime."
 aliases:
   - /documentation/tutorials/blue-green-deployment/
-weight: 35
-goal: Operations
+weight: 20
 stack:
   - Python
 ---
@@ -50,7 +49,7 @@ The process has five stages:
 
 Create a new cluster. This will be the green cluster. Configure it the way you want the end state to look:
 
-- If you are upgrading Qdrant, **pick the target version explicitly**. Do not accept the default version without checking. The version you choose here is what you are testing and what will serve production after the switch.  
+- If you are upgrading Qdrant, check the version of the green cluster. This version is what you test and what serves production after the switch. On Qdrant Cloud, a new managed cluster runs the latest Qdrant version. To test an older target version, contact [Qdrant Support](https://support.qdrant.io/). On Hybrid Cloud or self-hosted infrastructure, set the target version explicitly.  
 - If you need a specific cluster size or node count, set them now.
 
 The green cluster starts empty.

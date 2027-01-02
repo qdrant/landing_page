@@ -82,8 +82,8 @@ Learn about the different ways to connect to your cluster, use the Qdrant API, t
 If you are ready to build an app, but looking for ideas or the best place to start, we have our top three tutorials highlighted for you. 
 
 Learn how to:
-* [Build a hybrid search service](https://qdrant.tech/documentation/beginner-tutorials/hybrid-search-fastembed/) with [FastEmbed](https://github.com/qdrant/fastembed)   
-* [Build a RAG app with DeepSeek](https://qdrant.tech/documentation/rag-deepseek/) for semantic query enrichment  
+* [Build a hybrid search service](https://qdrant.tech/documentation/tutorials-develop/hybrid-search-fastembed/) with [FastEmbed](https://github.com/qdrant/fastembed)   
+* [Build a RAG app with DeepSeek](https://qdrant.tech/documentation/tutorials-build-essentials/rag-deepseek/) for semantic query enrichment  
 * [Connect Qdrant with your data stack](https://qdrant.tech/documentation/data-management/) for seamless workflows
 
 **Pick a Deployment Model**

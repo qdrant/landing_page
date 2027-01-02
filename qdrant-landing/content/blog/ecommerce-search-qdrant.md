@@ -5,7 +5,7 @@ slug: ecommerce-search-qdrant
 short_description: "We built e-commerce search over 5.8M real products on Qdrant. These are the ranking, personalization, and scaling decisions that generalize."
 description: "Build e-commerce search on Qdrant: lessons on hybrid ranking, in-query filtering, embedding recipes, personalization as re-rank, and merchandising formulas."
 preview_image: /blog/ecommerce-search-qdrant/hero.jpg
-social_preview_image: /blog/ecommerce-search-qdrant/hero.jpg
+social_preview_image: /blog/ecommerce-search-qdrant/preview/social_preview.jpg
 date: 2026-07-24
 author: Dylan Couzon
 featured: true

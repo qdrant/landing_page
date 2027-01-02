@@ -19,8 +19,8 @@ build:
   render: always
 retired_note: This 2021 walkthrough is preserved as a historical example.
 retired_resource:
-  title: Build a Semantic Search API
-  url: /documentation/tutorials-develop/neural-search/
+  title: Build a Hybrid Search API with FastAPI and FastEmbed
+  url: /documentation/tutorials-develop/hybrid-search-fastembed/
 # aliases: [ /articles/neural-search-tutorial/ ]
 ---
 # Neural Search 101: A Comprehensive Guide and Step-by-Step Tutorial

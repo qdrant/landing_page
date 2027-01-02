@@ -8,7 +8,6 @@ aliases:
   - /documentation/advanced-tutorials/code-search/
   - /documentation/tutorials-search-engineering/code-search/
 weight: 20
-goal: Search Quality
 stack:
   - Python
   - FastEmbed

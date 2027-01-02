@@ -1,14 +1,17 @@
 ---
-title: Build a Hybrid Search API
+title: Build a Hybrid Search API with FastAPI and FastEmbed
 nav_title: "Hybrid Search API"
-short_description: "Build a hybrid search service with Qdrant and FastEmbed by combining dense and sparse embeddings behind a FastAPI endpoint."
-description: "Tutorial: build a hybrid search API with Qdrant and FastEmbed that fuses dense and sparse embeddings, served through a FastAPI application."
+short_description: "Build a hybrid search service with Qdrant and FastEmbed: fuse dense and sparse embeddings, filter by payload, and serve it through a FastAPI endpoint."
+description: "Tutorial: build a hybrid search API with Qdrant and FastEmbed that fuses dense and sparse embeddings, filters startups by city, and serves results through FastAPI."
 aliases:
   - /documentation/tutorials/hybrid-search-fastembed/
   - /documentation/beginner-tutorials/hybrid-search-fastembed/
   - /documentation/tutorials-search-engineering/hybrid-search-fastembed/
+  - /documentation/tutorials-develop/neural-search/
+  - /documentation/tutorials/neural-search/
+  - /documentation/beginner-tutorials/neural-search/
+  - /documentation/tutorials-search-engineering/neural-search/
 weight: 50
-goal: Search Quality
 stack:
   - Python
   - FastEmbed
@@ -18,7 +21,7 @@ example_resources:
     url: https://github.com/qdrant/qdrant_demo/
 ---
 
-# Build a Search API with Qdrant's FastEmbed
+# Build a Hybrid Search API with FastAPI and FastEmbed
 
 | Time: 20 min | Level: Beginner | Output: [GitHub](https://github.com/qdrant/qdrant_demo/) |
 | --- | ----------- | ----------- |----------- |
@@ -176,8 +179,17 @@ if not client.collection_exists("startups"):
 Qdrant requires vectors to have their own names and configurations.
 Parameters `size` and `distance` are mandatory, however, you can additionally  specify extended configuration for your vectors, like `quantization_config` or `hnsw_config`.
 
+4. Create a payload index for the `city` field. You will filter search results by city later, and Qdrant needs a [payload index](/documentation/manage-data/indexing/#payload-index) (a lookup structure for one payload field) to filter on a field efficiently.
 
-4. Read data from the file.
+```python
+client.create_payload_index(
+    collection_name="startups",
+    field_name="city",
+    field_schema=models.PayloadSchemaType.KEYWORD,
+)
+```
+
+5. Read data from the file.
 
 ```python
 import json
@@ -205,7 +217,7 @@ In this block of code, we read data from `startups_sample.json` file and split i
 Documents are models with descriptions of startups and model names to embed data. Metadata is payload associated with each startup, such as the name, location, and picture.
 We will use `documents` to encode the data into vectors.
 
-5. Encode and upload data.
+6. Encode and upload data.
 
 ```python
 from tqdm import tqdm
@@ -229,7 +241,7 @@ The upload uses stable IDs, so rerunning it updates the same points. The progres
 
 ## Build the search API
 
-Now that all the preparations are complete, let's start building a neural search class.
+Now that all the preparations are complete, let's start building a hybrid search class.
 
 In order to process incoming requests, the hybrid search class will need 3 things: 1) models to convert the query into a vector, 2) the Qdrant client to perform search queries, 3) fusion function to re-rank dense and sparse search results.
 
@@ -280,39 +292,45 @@ class HybridSearcher:
 
 The prefetches retrieve up to 20 candidates each. Reciprocal rank fusion combines their rankings, and the final query returns five results.
 
-2. Add search filters.
+2. Add a city filter.
 
-
-With Qdrant it is also feasible to add some conditions to the search.
-For example, if you wanted to search for startups in a certain city, the search query could look like this:
+To search only startups in one city, add an optional `city` argument and pass a filter as `query_filter`. Qdrant applies a filter set on the main query to every prefetch, so both the dense and the sparse candidates come from that city. Replace the `search` method with this version:
 
 ```python
-    ...
-
-    city_of_interest = "Chicago"
-
-    # Define a filter for cities
-    city_filter = models.Filter(
-        must=[
-            models.FieldCondition(
-                key="city", 
-                match=models.MatchValue(value=city_of_interest)
+    def search(self, text: str, city: str | None = None):
+        city_filter = None
+        if city:
+            city_filter = models.Filter(
+                must=[
+                    models.FieldCondition(
+                        key="city",
+                        match=models.MatchValue(value=city),
+                    )
+                ]
             )
-        ]
-    )
 
-    # NOTE: it is not a hybrid search! It's just a dense query for simplicity
-    search_result = self.qdrant_client.query_points(
-        collection_name=self.collection_name,
-        query=models.Document(text=text, model=self.DENSE_MODEL),
-        using=self.DENSE_VECTOR_NAME,
-        query_filter=city_filter,
-        limit=5
-    ).points
-    ...
+        points = self.qdrant_client.query_points(
+            collection_name=self.collection_name,
+            prefetch=[
+                models.Prefetch(
+                    query=models.Document(text=text, model=self.DENSE_MODEL),
+                    using=self.DENSE_VECTOR_NAME,
+                    limit=20,
+                ),
+                models.Prefetch(
+                    query=models.Document(text=text, model=self.SPARSE_MODEL),
+                    using=self.SPARSE_VECTOR_NAME,
+                    limit=20,
+                ),
+            ],
+            query=models.FusionQuery(fusion=models.Fusion.RRF),
+            query_filter=city_filter,
+            limit=5,
+        ).points
+        return [point.payload for point in points]
 ```
 
-You have now created a class for neural search queries. Now wrap it up into a service.
+You have now created a class for hybrid search queries. Now wrap it up into a service.
 
 ## Deploy the search with FastAPI
 
@@ -340,13 +358,13 @@ from hybrid_searcher import HybridSearcher
 
 app = FastAPI()
 
-# Create a neural searcher instance
+# Create a hybrid searcher instance
 hybrid_searcher = HybridSearcher(collection_name="startups")
 
 
 @app.get("/api/search")
-def search_startup(q: str):
-    return {"result": hybrid_searcher.search(text=q)}
+def search_startup(q: str, city: str | None = None):
+    return {"result": hybrid_searcher.search(text=q, city=city)}
 
 
 if __name__ == "__main__":
@@ -373,8 +391,10 @@ Test the API with a query such as `delivery`. The response contains a `result` l
 curl 'http://localhost:8000/api/search?q=delivery'
 ```
 
+To restrict the results to one city, add the `city` parameter, for example `http://localhost:8000/api/search?q=delivery&city=Chicago`. Every record in the 100-record sample is from Chicago, so the filter only narrows the results after you import the full file. Then try `city=London`.
+
 The first upload and search download embedding models. This uses disk space and CPU time, but requires no paid API account. Stop the FastAPI process when finished. If you ran Qdrant locally, also stop the tutorial's Docker container, and remove the tutorial's `qdrant_storage` directory only if you no longer need its data. If you used a Qdrant Cloud cluster, you can [delete it](/documentation/cloud/create-cluster/#deleting-a-cluster) when you no longer need it.
 
-The 100-record workflow, repeat upload, hybrid API request, and city filter were tested against a local Qdrant instance on November 5, 2026 with Qdrant 1.20.0, qdrant-client 1.20.0, FastEmbed 0.9.1, FastAPI 0.162.0, and Python 3.12.
+The 100-record workflow, repeat upload, and hybrid API request were tested against a local Qdrant instance on November 5, 2026 with Qdrant 1.20.0, qdrant-client 1.20.0, FastEmbed 0.9.1, FastAPI 0.162.0, and Python 3.12. The city filter was tested on December 18, 2026 with the same Qdrant, qdrant-client, and FastEmbed versions, on the sample plus 20 London records.
 
 Join our [Discord community](https://qdrant.to/discord), where we talk about vector search and similarity learning, publish other examples of neural networks and neural search applications.

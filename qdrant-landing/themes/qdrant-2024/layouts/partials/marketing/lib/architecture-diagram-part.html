@@ -1,0 +1,13 @@
+{{- /*
+  architecture-diagram-part: a part of either plane in architecture-diagram (the kit's Part): a tile on the plane's
+  plate, its name and an optional detail. A link meets its edge with no node on it (the kit, design lead, 2026-12-03).
+
+  Params:
+    part  map  required { name, detail? }
+*/ -}}
+{{- if not .part.name }}{{ errorf "marketing/architecture-diagram: a part needs a name" }}{{ end -}}
+<div class="architecture-diagram__part web-plate">
+  <span class="architecture-diagram__part-name">{{ .part.name }}</span>
+  {{- with .part.detail }}<span class="architecture-diagram__part-detail">{{ . }}</span>{{ end }}
+</div>
+{{- /* */ -}}

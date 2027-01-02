@@ -16,7 +16,7 @@ let results = edge_shard.query(
                 })))
                 .build(),
         )
-        .query(ScoringQuery::Fusion(Fusion::Dbsf))
+        .query(ScoringQuery::Fusion(Fusion::Dbsf { weights: None }))
         .build(),
 )?;
 ```

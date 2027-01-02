@@ -3,7 +3,7 @@
 > Use this file for an index of the main pages: https://qdrant.tech/llms.txt
 
 {{ $products := slice -}}
-{{ range partial "marketing/product-updates/products" . }}{{ if where $.Params.entries "product" .key }}{{ $products = $products | append . }}{{ end }}{{ end -}}
+{{ range partial "common/product-updates-products.html" . }}{{ if where $.Params.entries "product" .key }}{{ $products = $products | append . }}{{ end }}{{ end -}}
 # {{ .Title }}
 
 {{ .Params.hero.description }}

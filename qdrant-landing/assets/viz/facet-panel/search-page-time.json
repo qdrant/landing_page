@@ -1,0 +1,18 @@
+{
+  "title": "Time to build the panel of a search page",
+  "subtitle": "client time including the search, lower is better",
+  "kind": "grouped-columns",
+  "group": "way",
+  "series": "statistic",
+  "y": "ms",
+  "yLabel": "milliseconds",
+  "yMax": 140,
+  "colors": [
+    0,
+    1
+  ],
+  "width": 900,
+  "height": 480,
+  "textScale": 1.5,
+  "legendLayout": "auto"
+}

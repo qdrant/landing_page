@@ -1,5 +1,6 @@
 ---
-title: Semantic Search 101
+title: "Semantic Search 101: Your First Search App on Qdrant Cloud"
+nav_title: "Semantic Search 101"
 short_description: "Run your first semantic search on Qdrant Cloud: create a cluster, upload a small dataset, and query by meaning instead of keywords."
 description: "Step-by-step tutorial: spin up a Qdrant Cloud cluster, create a collection, upload sample data, and run semantic vector search queries in five minutes."
 weight: 10
@@ -7,7 +8,6 @@ aliases:
   - /documentation/tutorials/mighty.md/
   - /documentation/tutorials/search-beginners/
   - /documentation/beginner-tutorials/search-beginners/
-goal: Get Started
 stack:
   - Python
   - Cloud Inference
@@ -16,7 +16,7 @@ example_resources:
     url: https://githubtocolab.com/qdrant/examples/blob/master/semantic-search-in-5-minutes/semantic_search_in_5_minutes.ipynb
 ---
 
-# Build a Semantic Search Engine in 5 Minutes
+# Semantic Search 101: Your First Search App on Qdrant Cloud
 
 | Time: 5 - 15 min | Level: Beginner |  | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://githubtocolab.com/qdrant/examples/blob/master/semantic-search-in-5-minutes/semantic_search_in_5_minutes.ipynb)   |
 | --- | ----------- | ----------- |----------- |

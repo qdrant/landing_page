@@ -1,5 +1,6 @@
 ---
 title: External Providers
+short_description: "Use an external provider's embedding models through the Qdrant Cloud API."
 weight: 40
 ---
 

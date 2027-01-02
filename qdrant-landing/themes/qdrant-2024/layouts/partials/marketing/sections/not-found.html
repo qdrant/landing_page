@@ -1,0 +1,68 @@
+{{- /*
+  not-found: the 404 page: the code drawn in dust with a ship that flies through it, how to fly it, the message as
+  the page's H1, where to look instead, and two ways out. It fills most of the screen, alone between the navbar and
+  the footer, with the page's stars behind the whole section. The same layout works for other error pages with their
+  own copy.
+  Kit: web/sections/not-found.tsx (1.3) and web/visuals/dust-404.tsx, spec at
+  https://qdrant-brand-studio.netlify.app/web/docs/not-found.
+
+  The drawing is js/dust-404.js (<qd-dust-404>, the kit's Dust404 unmodified): the ship follows the pointer, or a
+  finger dragged over the box, which doesn't scroll the page; with no pointer it flies a figure of eight through the
+  code. The box takes the pointer, so the page's cursor frame stays off it (data-dust-pointer="off"). Decorative and
+  hidden from screen readers, as the kit's, since the H1 says it.
+
+  Params:
+    page       Page    required
+    title      string  required, the message (the page's H1)
+    code       string  optional, "404" by default, the code the dust draws
+    hint       string  optional, how to fly the ship, under the drawing; hidden for reduced motion, where the ship
+                       stays parked
+    help       slice   optional, the help line: strings and { label, href } links, in order
+    primary    map     optional { label, href }: the primary button (home)
+    secondary  map     optional { label, href }: the secondary button (support)
+
+  Example (front matter):
+    - section: not-found
+      title: Oops! We can't find the page you were looking for.
+      hint: Move the pointer to fly.
+      help:
+        - "Looking for documentation? Start at the "
+        - { label: documentation index, href: /documentation/ }
+        - "."
+      primary: { label: Go to Home, href: / }
+*/ -}}
+{{- if not .title }}{{ errorf "marketing/not-found: title is required (page %s)" .page.RelPermalink }}{{ end -}}
+{{- partial "marketing/require-js.html" (dict "page" .page "name" "dust-404") -}}
+{{- $titleId := printf "%s-title" (urlize .title) -}}
+
+<section class="not-found section" data-web-stars data-spacing="default" aria-labelledby="{{ $titleId }}">
+  <div class="section__inner not-found__inner">
+    <figure class="not-found__code">
+      <div class="not-found__dust" aria-hidden="true" data-dust-pointer="off">
+        <qd-dust-404 code="{{ .code | default "404" }}"></qd-dust-404>
+      </div>
+      {{- with .hint }}
+      <figcaption class="not-found__hint">{{ . }}</figcaption>
+      {{- end }}
+    </figure>
+    <div class="not-found__message">
+      <h1 class="heading-section not-found__title" id="{{ $titleId }}">{{ .title }}</h1>
+      {{- with .help }}
+      <p class="text-body not-found__help">
+        {{- range . }}
+          {{- if reflect.IsMap . }}<a class="web-link" href="{{ .href }}"{{ (partial "marketing/lib/external-link.html" .href).attrs }}>{{ .label }}{{ (partial "marketing/lib/external-link.html" .href).note }}</a>{{ else }}{{ . }}{{ end }}
+        {{- end -}}
+      </p>
+      {{- end }}
+    </div>
+    {{- if or .primary .secondary }}
+    <div class="not-found__actions">
+      {{- $buttons := slice }}
+      {{- with .primary }}{{ $buttons = $buttons | append (dict "label" .label "href" .href "size" "lg") }}{{ end }}
+      {{- with .secondary }}{{ $buttons = $buttons | append (dict "label" .label "href" .href "variant" "secondary" "size" "lg") }}{{ end }}
+      {{- range partial "marketing/lib/action-group.html" $buttons }}{{ partial "marketing/components/button.html" . }}{{ end }}
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- /* */ -}}

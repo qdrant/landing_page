@@ -95,10 +95,11 @@ Values under the key `params` specify custom parameters for the search.
 Currently, it could be:
 
 * `hnsw_ef` - value that specifies `ef` parameter of the HNSW algorithm.
-* `exact` - option to not use the approximate search (ANN). If set to true, the search may run for a long as it performs a full scan to retrieve exact results.
+* `exact` - option to not use the approximate search (ANN). If set to true, the search may run for a long as it performs a full scan to retrieve exact results. Cannot be combined with `max_sparse_dims`.
 * `indexed_only` - With this option you can disable the search in those segments where vector index is not built yet. This may be useful if you want to minimize the impact to the search performance whilst the collection is also being updated. Using this option may lead to a partial result if the collection is not fully indexed yet, consider using it only if eventual consistency is acceptable for your use case.
 * `quantization` - parameters related to quantization. See [Searching with Quantization](/documentation/manage-data/quantization/#searching-with-quantization) guide.
 * `acorn` - parameters related to the [ACORN search algorithm](#acorn-search-algorithm).
+* `max_sparse_dims` - as of 1.21.0, keeps only the given number of the largest-weight non-zero dimensions of a sparse query, which makes the search approximate. Unset by default, so sparse search stays exact unless you set it. Refer to [Approximate Sparse Search](/documentation/search/text-search/sparse-vector-search/#approximate-sparse-search).
 * `idf` - which population the statistics for BM25 text queries and sparse vector IDF are computed over. See [Per-Tenant Scoring Statistics](/documentation/manage-data/multitenancy/#per-tenant-scoring-statistics).
 
 Since the `filter` parameter is specified, the search is performed only among those points that satisfy the filter condition.
@@ -185,6 +186,8 @@ It is possible to target nested fields using a dot notation:
 
 Accessing array elements by index is currently not supported.
 
+For [hybrid and multi-stage queries](/documentation/search/hybrid-queries/), `with_prefetch_scores` also returns the score of each point in every prefetch. Refer to [Return Prefetch Scores](/documentation/search/hybrid-queries/#return-prefetch-scores).
+
 ### ACORN Search Algorithm {version="1.16.0"}
 
 For filtered vector search, you are recommended to create a [payload index](/documentation/manage-data/indexing/#payload-index) for the fields you want to filter by.
@@ -255,6 +258,38 @@ The result of this API contains one array per search requests.
   "time": 0.001
 }
 ```
+
+### Handle Errors Per Query {version="1.21.0"}
+
+By default (`"on_error": "fail_batch"`), one failing query fails the whole batch. With `"on_error": "fail_query"`, only that query fails and the others still return results:
+
+{{< code-snippet path="/documentation/headless/snippets/query-points/batch-search-fail-query/" >}}
+
+A failed query returns an empty `points` array and an `error` with a `code` (`point_not_found`, `not_found`, `bad_request`, or `other`), a `message`, and, for `point_not_found`, the `point_id`:
+
+```json
+{
+  "result": [
+    { "points": [ { "id": 10, "score": 0.81 } ] },
+    {
+      "points": [],
+      "error": {
+        "code": "point_not_found",
+        "message": "No point with id 99999 found",
+        "point_id": 99999
+      }
+    }
+  ],
+  "status": "ok",
+  "time": 0.001
+}
+```
+
+Only query-specific errors fail individual queries: missing referenced points, invalid text queries, or failures to convert a query into a shard request.
+
+Authorization, strict mode, missing collections, inference, vector resolution, shard, and transport errors, as well as timeouts, still fail the entire batch.
+
+`on_error` is supported only by `query/batch`.
 
 ## Query by ID
 

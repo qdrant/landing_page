@@ -28,4 +28,4 @@ The inline third-party snippets live in two partials:
   `assets/marketing/js/cjp-tracking.js` imports `segment-helpers.js`). Nothing here imports
   from a part.
 - **Only analytics and consent code goes here.** UI helpers such as
-  `initGoToTopButton` stay in each part's `helpers.js`.
+  `initGoToTopButton` stay in the part that uses them (`docs/js/helpers.js`).

@@ -34,7 +34,7 @@ Our inaugural Qdrant Stars are a diverse and talented lineup who have shown exce
   <div style="display: flex; align-items: center; margin-bottom: 20px;">
     <img src="/blog/qdrant-stars-announcement/robert-caulk-profile.jpeg" alt="Robert Caulk" style="width: 200px; height: 200px; object-fit: cover; object-position: center; margin-right: 20px; margin-top: 20px;">
     <div>
-      <p>Robert is working with a team on <a href="https://asknews.app">AskNews</a> to adaptively enrich, index, and report on over 1 million news articles per day. His team maintains an open-source tool geared toward cluster orchestration <a href="https://flowdapt.ai">Flowdapt</a>, which moves data around highly parallelized production environments. This is why Robert and his team rely on Qdrant for low-latency, scalable, hybrid search across dense and sparse vectors in asynchronous environments.</p>
+      <p>Robert is working with a team on <a href="https://asknews.app" target="_blank" rel="noopener">AskNews</a> to adaptively enrich, index, and report on over 1 million news articles per day. His team maintains an open-source tool geared toward cluster orchestration <a href="https://flowdapt.ai" target="_blank" rel="noopener">Flowdapt</a>, which moves data around highly parallelized production environments. This is why Robert and his team rely on Qdrant for low-latency, scalable, hybrid search across dense and sparse vectors in asynchronous environments.</p>
     </div>
   </div>
   <blockquote>
@@ -48,7 +48,7 @@ Our inaugural Qdrant Stars are a diverse and talented lineup who have shown exce
   <div style="display: flex; align-items: center; margin-bottom: 20px;">
     <img src="/blog/qdrant-stars-announcement/Josh-Mo-profile.jpg" alt="Josh" style="width: 200px; height: 200px; object-fit: cover; object-position: center; margin-right: 20px; margin-top: 20px;">
     <div>
-      <p>Josh is a Rust developer and DevRel Engineer at <a href="https://shuttle.rs">Shuttle</a>, assisting with user engagement and being a point of contact for first-line information within the community. He's often writing educational content that combines Javascript with Rust and is a coach at Codebar, which is a charity that runs free programming workshops for minority groups within tech.</p>
+      <p>Josh is a Rust developer and DevRel Engineer at <a href="https://shuttle.rs" target="_blank" rel="noopener">Shuttle</a>, assisting with user engagement and being a point of contact for first-line information within the community. He's often writing educational content that combines Javascript with Rust and is a coach at Codebar, which is a charity that runs free programming workshops for minority groups within tech.</p>
     </div>
   </div>
   <blockquote> 
@@ -62,7 +62,7 @@ Our inaugural Qdrant Stars are a diverse and talented lineup who have shown exce
   <div style="display: flex; align-items: center; margin-bottom: 20px;">
     <img src="/blog/qdrant-stars-announcement/ai-headshot-Nick-K.jpg" alt="Nick" style="width: 200px; height: 200px; object-fit: cover; object-position: center; margin-right: 20px; margin-top: 20px;">
     <div>
-      <p>Nick is a founder and product engineer at <a href="https://github.com/devflowinc/trieve">Trieve</a>  and has been using Qdrant since late 2022. He has a low level understanding of the Qdrant API, especially the Rust client, and knows a lot about how to make the most of Qdrant on an application level.</p>
+      <p>Nick is a founder and product engineer at <a href="https://github.com/devflowinc/trieve" target="_blank" rel="noopener">Trieve</a>  and has been using Qdrant since late 2022. He has a low level understanding of the Qdrant API, especially the Rust client, and knows a lot about how to make the most of Qdrant on an application level.</p>
     </div>
   </div>
       <blockquote>
@@ -75,7 +75,7 @@ Our inaugural Qdrant Stars are a diverse and talented lineup who have shown exce
   <div style="display: flex; align-items: center; margin-bottom: 20px;">
     <img src="/blog/qdrant-stars-announcement/Prof-Owen-Colegrove.jpeg" alt="Owen Colegrove" style="width: 200px; height: 200px; object-fit: cover; object-position: center; margin-right: 20px; margin-top: 20px;">
     <div>
-      <p>Owen Colegrove is the Co-Founder of <a href="https://github.com/SciPhi-AI/R2R">SciPhi</a>, making it easy build, deploy, and scale RAG systems using Qdrant vector search technology. He has Ph.D. in Physics and was previously a Quantitative Strategist at Citadel and a Researcher at CERN.</p>
+      <p>Owen Colegrove is the Co-Founder of <a href="https://github.com/SciPhi-AI/R2R" target="_blank" rel="noopener">SciPhi</a>, making it easy build, deploy, and scale RAG systems using Qdrant vector search technology. He has Ph.D. in Physics and was previously a Quantitative Strategist at Citadel and a Researcher at CERN.</p>
     </div>
   </div>
   <blockquote>
@@ -104,7 +104,7 @@ Our inaugural Qdrant Stars are a diverse and talented lineup who have shown exce
   <div style="display: flex; align-items: center; margin-bottom: 20px;">
     <img src="/blog/qdrant-stars-announcement/nj-Niranjan-Akella.png" alt="Niranjan Akella" style="width: 200px; height: 200px; object-fit: cover; object-position: center; margin-right: 20px; margin-top: 20px;">
     <div>
-      <p>Niranjan is an AI/ML Engineer at <a href="https://www.genesys.com/">Genesys</a> who specializes in building and deploying AI models such as LLMs, Diffusion Models, and Vision Models at scale. He actively shares his projects through content creation and is passionate about applied research, developing custom real-time applications that that serve a greater purpose.
+      <p>Niranjan is an AI/ML Engineer at <a href="https://www.genesys.com/" target="_blank" rel="noopener">Genesys</a> who specializes in building and deploying AI models such as LLMs, Diffusion Models, and Vision Models at scale. He actively shares his projects through content creation and is passionate about applied research, developing custom real-time applications that that serve a greater purpose.
       </p>
     </div>
   </div>
@@ -119,7 +119,7 @@ Our inaugural Qdrant Stars are a diverse and talented lineup who have shown exce
   <div style="display: flex; align-items: center; margin-bottom: 20px;">
     <img src="/blog/qdrant-stars-announcement/Bojan-preview.jpeg" alt="Bojan Jakimovski" style="width: 200px; height: 200px; object-fit: cover; object-position: center; margin-right: 20px; margin-top: 20px;">
     <div>
-      <p>Bojan is an Advanced Machine Learning Engineer at <a href="https://www.loka.com/">Loka</a> currently pursuing a Master’s Degree focused on applying AI in Heathcare. He is specializing in Dedicated Computer Systems, with a passion for various technology fields.
+      <p>Bojan is an Advanced Machine Learning Engineer at <a href="https://www.loka.com/" target="_blank" rel="noopener">Loka</a> currently pursuing a Master’s Degree focused on applying AI in Heathcare. He is specializing in Dedicated Computer Systems, with a passion for various technology fields.
 </p>
     </div>
   </div>

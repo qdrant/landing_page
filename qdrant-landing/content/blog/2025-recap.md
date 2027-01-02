@@ -60,7 +60,7 @@ To support large, cost-sensitive workloads, we targeted the biggest performance 
 • [GPU-Accelerated HNSW Indexing](https://qdrant.tech/documentation/ops-configuration/running-with-gpu/) unlocks up to an order-of-magnitude faster ingestion  
 • [Inline Storage](https://qdrant.tech/documentation/ops-optimization/optimize/#inline-storage-in-hnsw-index) embedded quantized vectors directly into the graph to dramatically improve disk-based search performance  
 • [Custom storage engine](https://qdrant.tech/articles/gridstore-key-value-storage/) optimized for predictable low-latency access  
-• [Incremental HNSW indexing](https://qdrant.tech/documentation/database-tutorials/bulk-upload/?q=incremental+hnsw#choose-an-indexing-strategy) for upsert-heavy workloads  
+• [Incremental HNSW indexing](https://qdrant.tech/blog/qdrant-1.14.x/#incremental-hnsw-indexing) for upsert-heavy workloads  
 • HNSW graph compression to reduce memory footprint  
 • Expanded [Quantization](https://qdrant.tech/documentation/manage-data/quantization/#15-bit-and-2-bit-quantization]) options, including 1.5-bit, 2-bit, and asymmetric quantization
 

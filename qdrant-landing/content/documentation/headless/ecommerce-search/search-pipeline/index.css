@@ -1,0 +1,4 @@
+/* search-pipeline island: static drawing, scoped under .qi-pipe. */
+.qi-pipe { display: block; width: 100%; color: var(--qi-fg); }
+.qi-pipe svg { display: block; width: 100%; height: auto; }
+.qi-pipe svg text { font-family: inherit; }

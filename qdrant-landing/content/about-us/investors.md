@@ -1,24 +1,17 @@
 ---
-title: Our Investors
-links:
-  - title: We're Celebrating Series B
-    url: /blog/series-b-announcement/
-  - title: Read Our Series A Story
-    url: /blog/series-a-funding-round/
-  - title: Read About Our Seed Funding
-    url: /blog/seed-round/
+# Logos from the kit's brand logo library; IBB Ventures and 42CAP keep their names as text, as in the kit.
+section: backers
+weight: 60
+header: { title: Our Investors }
 investors:
-- id: 0
-  logo: '/img/investors/avp.svg'
-- id: 1
-  logo: '/img/investors/bosch-ventures.svg'
-- id: 2
-  logo: '/img/investors/spark-capital.svg'
-- id: 3
-  logo: '/img/investors/unusual-ventures.svg'
-- id: 4
-  logo: '/img/investors/ibb-ventures.svg'
-- id: 5
-  logo: '/img/investors/42cap.svg'
-sitemapExclude: true
+  - { name: AVP, brand: investors/avp }
+  - { name: Bosch Ventures, brand: investors/bosch-ventures }
+  - { name: Spark Capital, brand: investors/spark-capital }
+  - { name: Unusual Ventures, brand: investors/unusual-ventures }
+  - { name: IBB Ventures }
+  - { name: 42CAP }
+links:
+  - { label: "We're Celebrating Series B", href: /blog/series-b-announcement/ }
+  - { label: Read Our Series A Story, href: /blog/series-a-funding-round/ }
+  - { label: Read About Our Seed Funding, href: /blog/seed-round/ }
 ---

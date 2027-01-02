@@ -67,6 +67,7 @@ retriever.search(query_text="my user query", top_k=10)
 
 ## Further Reading
 
+- [GraphRAG with Qdrant and Neo4j](/documentation/examples/graphrag-qdrant-neo4j/), a Qdrant tutorial
 - [Neo4j GraphRAG Reference](https://neo4j.com/docs/neo4j-graphrag-python/current/index.html)
 - [Qdrant Retriever Reference](https://neo4j.com/docs/neo4j-graphrag-python/current/user_guide_rag.html#qdrant-neo4j-retriever-user-guide)
 - [Source](https://github.com/neo4j/neo4j-graphrag-python/tree/main/src/neo4j_graphrag/retrievers/external/qdrant)

@@ -36,9 +36,20 @@
     {{ range where (site.GetPage "/documentation").Sections "Params.learning_kind" "guides" }}
       {{ $sections = $sections | append (strings.TrimPrefix "/" (strings.TrimSuffix "/" .RelPermalink)) }}
     {{ end }}
-    {{ range partialCached "documentation/examples/pages.html" . }}
+    {{ range partialCached "documentation/learn/tutorial-sections.html" "tutorial-sections" }}
       {{ $sections = $sections | append (strings.TrimPrefix "/" (strings.TrimSuffix "/" .RelPermalink)) }}
     {{ end }}
+    {{/* Search matches a section by prefix, so add only the tutorials outside those sections. */}}
+    {{- range partialCached "documentation/examples/pages.html" . }}
+      {{- $path := strings.TrimPrefix "/" (strings.TrimSuffix "/" .RelPermalink) }}
+      {{- $covered := false }}
+      {{- range $sections }}
+        {{- if strings.HasPrefix $path (printf "%s/" .) }}{{ $covered = true }}{{ end }}
+      {{- end }}
+      {{- if not $covered }}
+        {{- $sections = $sections | append $path }}
+      {{- end }}
+    {{- end }}
     <meta name="learn-search-sections" content="{{ delimit $sections "," }}" />
   {{ end }}
 

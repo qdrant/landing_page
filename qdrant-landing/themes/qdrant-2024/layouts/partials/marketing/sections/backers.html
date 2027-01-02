@@ -1,0 +1,53 @@
+{{- /*
+  backers: a company's investors on cards (a hairline cell grid until 2026-12-14), and a funding line of links to the
+  rounds' stories. Kit: web/sections/backers.tsx, spec at https://qdrant-brand-studio.netlify.app/web/docs/backers.
+
+  Params:
+    page       Page    required
+    header     map     required { kicker?, title, description? }
+    investors  slice   required, maps of { name, brand? (its id in the kit's web/content/brand-logos.ts,
+                       "investors/avp") }: the logo in one muted color at an even optical size, or, without one,
+                       the name set as text
+    links      slice   optional, maps of { label, href }: the funding stories, after the grid
+    surface    string  optional: "default" or "raised"
+    id         string  optional, the section's id
+
+  Two columns on phones, three from md; empty cells fill the last row so the grid's line color never shows
+  through a gap. Left out from the kit: an investor's own logo file (`src`); its logos come through `brand`.
+
+  Example:
+    {{ partial "marketing/sections/backers.html" (merge . (dict "page" $.Page)) }}
+*/ -}}
+{{- range slice "header" "investors" }}
+  {{- if not (index $ .) }}{{ errorf "marketing/backers: %s is required (page %s)" . $.page.File.Path }}{{ end }}
+{{- end -}}
+{{- if not .header.title }}{{ errorf "marketing/backers: header.title is required (page %s)" .page.File.Path }}{{ end -}}
+{{- $n := len .investors -}}
+{{- $titleId := printf "%s-title" (.id | default (urlize .header.title)) -}}
+
+<section class="backers section" data-spacing="default"
+  {{- with .surface }} data-surface="{{ . }}"{{ end }}
+  {{- with .id }} id="{{ . }}"{{ end }} aria-labelledby="{{ $titleId }}">
+  <div class="section__inner backers__inner">
+    {{- with .header }}
+      {{- partial "marketing/components/section-header.html" (dict "id" $titleId
+          "kicker" .kicker "title" .title "description" .description) }}
+    {{- end }}
+    <div class="backers__body">
+      <ul class="backers__grid web-grid">
+        {{- range .investors }}
+        {{- $mark := "" }}
+        {{- with .brand }}{{ $mark = partial "marketing/components/brand-logo.html" (dict "id" . "area" 2400 "max" 40 "class" "backers__logo") }}{{ end }}
+        <li class="backers__cell">{{ if $mark }}{{ $mark }}{{ else }}<span class="backers__name">{{ .name }}</span>{{ end }}</li>
+        {{- end }}
+      </ul>
+      {{- with .links }}
+      <ul class="backers__links">
+        {{- range . }}
+        <li>{{ partial "marketing/components/arrow-link.html" (dict "label" .label "href" .href "size" "sm") }}</li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </div>
+  </div>
+</section>

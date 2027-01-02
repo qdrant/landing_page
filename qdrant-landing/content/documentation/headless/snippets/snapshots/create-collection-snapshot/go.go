@@ -14,5 +14,5 @@ func Main() {
 
 	if err != nil { panic(err) } // @hide
 
-	client.CreateSnapshot(context.Background(), "{collection_name}")
+	client.CreateSnapshot(context.Background(), &qdrant.CreateSnapshotRequest{CollectionName: "{collection_name}"})
 }

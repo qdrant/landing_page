@@ -1,0 +1,29 @@
+{{- /*
+  png-download: a link that downloads an SVG as a PNG drawn in the browser (the kit's PngDownload,
+  web/lib/png-download.tsx; Brand Resources' logos and brandmarks, design lead, 2026-12-15). The kit keeps its logos
+  as SVG only, so there's no PNG file: <qd-png-download> (js/png-download.js) draws the SVG on a transparent canvas
+  at `scale` times its own size and saves that. Without scripts the link downloads the SVG itself, as the kit's.
+  An arrow link (components/arrow-link.html).
+
+  Params:
+    page      Page    required (it requests js/png-download.js)
+    label     string  required ("Download PNG")
+    href      string  required, the SVG
+    filename  string  optional, the PNG's name (the SVG's file name with .png by default)
+    scale     int     optional, 8 by default (the kit's)
+    size      string  optional: "default" or "sm", as arrow-link
+
+  Example:
+    {{ partial "marketing/components/png-download.html" (dict "page" .page "label" "Download PNG" "href" "/brand-kit/brand-assets/logo/qdrant-logo-dark.svg" "size" "sm") }}
+
+  Never inside a partialCached partial: it calls require-js.
+*/ -}}
+{{- if not .page }}{{ errorf "marketing/png-download: page is required" }}{{ end -}}
+{{- if not .label }}{{ errorf "marketing/png-download: label is required (page %s)" .page.File.Path }}{{ end -}}
+{{- if not (strings.HasSuffix .href ".svg") }}{{ errorf "marketing/png-download: href %q is not an SVG (page %s)" .href .page.File.Path }}{{ end -}}
+{{- partial "marketing/require-js.html" (dict "page" .page "name" "png-download") -}}
+{{- $filename := .filename | default (replaceRE `\.svg$` ".png" (path.Base .href)) -}}
+<qd-png-download data-filename="{{ $filename }}" data-scale="{{ .scale | default 8 }}">
+  {{- partial "marketing/components/arrow-link.html" (dict "label" .label "href" .href "size" (.size | default "default") "download" true) -}}
+</qd-png-download>
+{{- /* */ -}}

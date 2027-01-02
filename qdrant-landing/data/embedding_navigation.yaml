@@ -5,7 +5,7 @@ featured:
     icon:
       src: /icons/outline/cloud-managed-violet.svg
       alt: ""
-    description: Embed text and images on Qdrant Cloud with hosted dense, sparse, and multivector models, including free models. Connect OpenAI, Cohere, Jina AI, and OpenRouter.
+    description: Embed text on Qdrant Cloud with free hosted dense, sparse, and multivector models. Connect OpenAI, Cohere, Jina AI, and OpenRouter.
     link:
       text: Use Cloud Inference
       url: /documentation/embeddings/qdrant-cloud-inference/

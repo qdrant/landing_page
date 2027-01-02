@@ -4,7 +4,6 @@ nav_title: "Relevance Feedback"
 short_description: "Add relevance feedback to a Qdrant retriever to nudge search toward more relevant results across the entire vector space."
 description: "Tutorial: integrate Qdrant's relevance feedback query into a search pipeline, customize feedback parameters, and evaluate retrieval quality gains."
 weight: 2
-goal: Search Quality
 stack:
   - Python
 example_resources:

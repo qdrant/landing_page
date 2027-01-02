@@ -3,7 +3,6 @@ title: Building a Chain-of-Thought Medical Chatbot with Qdrant and DSPy
 short_description: "Build a trustworthy medical chatbot with Qdrant and DSPy, combining RAG, dense vectors, and ColBERT multivector retrieval for grounded answers."
 description: "Build a chain-of-thought medical chatbot with Qdrant and DSPy using RAG, dense embeddings, and ColBERT multivectors for accurate, citation-backed answers."
 weight: 20
-goal: RAG & Agents
 stack:
   - Python
   - DSPy
@@ -72,7 +71,7 @@ if not client.collection_exists(collection_name):
     )
 
 ```  
-We disable indexing for the ColBERT multivector since it will only be used for reranking. To learn more about this, check out the [How to Effectively Use Multivector Representations in Qdrant for Reranking](https://qdrant.tech/documentation/advanced-tutorials/using-multivector-representations/) article. 
+We disable indexing for the ColBERT multivector since it will only be used for reranking. To learn more about this, check out the [How to Effectively Use Multivector Representations in Qdrant for Reranking](/documentation/tutorials-search-engineering/using-multivector-representations/) tutorial.
 
 ### Batch Uploading to Qdrant
 

@@ -5,7 +5,7 @@ slug: tuning-retrieval-which-knob-first
 short_description: "The reference tells you what each retrieval setting does. Five measurements tell you what your own data needs, and we ran all five."
 description: "Tune retrieval in Qdrant: the measurement behind fusion k, candidate depth, rerankers, rescoring, and labeled set size."
 preview_image: /blog/tuning-retrieval-which-knob-first/hero.jpg
-social_preview_image: /blog/tuning-retrieval-which-knob-first/hero.jpg
+social_preview_image: /blog/tuning-retrieval-which-knob-first/preview/social_preview.jpg
 date: 2026-08-24
 author: Dylan Couzon
 featured: true

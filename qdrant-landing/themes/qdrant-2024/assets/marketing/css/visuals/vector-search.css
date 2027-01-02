@@ -1,0 +1,238 @@
+/* The vector search page's hand-ported figures (the kit's web/visuals/home-relaunch.tsx): the workload radial
+   (visuals/shape-radial.html, ShapeHero) and the research figures (visuals/research-in-action.html). */
+
+/* shape-radial: 560px at most, the chart 486px, the presets and config under it. */
+.shape-radial {
+  display: block;
+  inline-size: 560px;
+  max-inline-size: 100%;
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+}
+.shape-radial__chart {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 486px;
+  margin-inline: auto;
+}
+.shape-radial__svg {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+}
+.shape-radial__line {
+  fill: none;
+  stroke: var(--web-scene-line);
+  stroke-width: 1;
+}
+/* The axis labels 10px on screen at any width: the kit sets them in the drawing's units, from its width
+   (js/shape-radial.js sets --shape-label-size); 9.05 units is 10px at the chart's full 486px. */
+.shape-radial__axis {
+  fill: var(--muted-foreground);
+  font-size: var(--shape-label-size, 9.05px);
+  text-transform: uppercase;
+}
+/* Pulled up into the drawing's empty space under its bottom label. */
+.shape-radial__controls {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block-start: -10px;
+}
+.shape-radial__presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--qd-spacing-4);
+  font-family: var(--qd-font-family-sans);
+}
+.shape-radial__preset.tab {
+  padding: var(--qd-spacing-4) var(--qd-spacing-8);
+  font-size: var(--qd-font-size-12);
+}
+/* A 16px line from the tabs to the config, ending in a small square on the box's top edge. */
+.shape-radial__joint {
+  position: relative;
+  inline-size: 1px;
+  block-size: 16px;
+  background: var(--web-shape-glass-edge);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-block-end: -1.5px;
+    inset-inline-start: 50%;
+    inline-size: 3px;
+    block-size: 3px;
+    background: var(--web-scene-label);
+    translate: -50% 0;
+  }
+}
+.shape-radial__config {
+  display: flex;
+  max-inline-size: 100%;
+  min-block-size: 4rem;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+  padding: 10px var(--qd-spacing-12);
+  border: 1px solid var(--web-shape-glass-edge);
+  border-radius: var(--radius-lg);
+  color: var(--foreground);
+  font-size: 10px;
+  line-height: 1rem;
+}
+.shape-radial__config-line {
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* research-in-action: a figure 552px wide on its plate. */
+.in-action {
+  display: flex;
+  inline-size: 552px;
+  max-inline-size: 100%;
+  block-size: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--qd-spacing-16);
+  padding: 20px;
+  font-size: var(--qd-font-size-14);
+  line-height: 1.25rem;
+}
+.in-action__label {
+  color: var(--web-scene-label);
+  font-family: var(--qd-font-family-mono);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+  text-transform: uppercase;
+}
+.in-action__row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.in-action__row-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--qd-spacing-8);
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+}
+.in-action__name {
+  color: var(--foreground);
+  font-family: var(--qd-font-family-mono);
+}
+.in-action__value,
+.in-action__note,
+.in-action__by {
+  color: var(--muted-foreground);
+}
+.in-action__note,
+.in-action__by,
+.in-action__column-name {
+  font-size: var(--qd-font-size-12);
+  line-height: 1rem;
+}
+.in-action__track {
+  block-size: 8px;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--web-indigo) 10%, transparent);
+}
+.in-action__bar {
+  block-size: 8px;
+  border-radius: 9999px;
+  background: var(--web-indigo);
+}
+.in-action__bar--quiet {
+  block-size: 4px;
+  background: var(--web-line);
+}
+.in-action__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--qd-spacing-4) 20px;
+}
+.in-action__svg {
+  display: block;
+  inline-size: 100%;
+}
+.in-action__cut {
+  fill: var(--web-scene-label);
+  font-family: var(--qd-font-family-mono);
+  font-size: 11px;
+}
+.in-action__stats,
+.in-action__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--qd-spacing-16);
+}
+.in-action__columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.in-action__stat,
+.in-action__column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qd-spacing-4);
+}
+.in-action__column {
+  gap: var(--qd-spacing-12);
+}
+.in-action__column-name {
+  color: var(--foreground);
+}
+.in-action__marks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.in-action__mark {
+  block-size: 12px;
+  border-radius: 2px;
+}
+.in-action__by {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.in-action__by-icon {
+  flex-shrink: 0;
+  color: var(--web-indigo);
+}
+/* Gridstore's blocks: used ones filled, free ones dashed. */
+.in-action__blocks {
+  display: flex;
+  gap: var(--qd-spacing-4);
+}
+.in-action__block {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--qd-spacing-4);
+}
+.in-action__cell {
+  inline-size: 100%;
+  block-size: 20px;
+  border: 1px solid var(--web-indigo);
+  border-radius: 2px;
+  background: var(--web-indigo);
+  transition: background-color 500ms;
+
+  &[data-free] {
+    border-style: dashed;
+    background: transparent;
+  }
+}
+.in-action__bit {
+  color: var(--muted-foreground);
+  font-family: var(--qd-font-family-mono);
+  font-size: 10px;
+  line-height: 1;
+}

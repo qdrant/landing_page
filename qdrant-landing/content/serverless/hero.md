@@ -1,10 +1,18 @@
 ---
-label: COMING SOON
-title: Qdrant Serverless
-description: "We're bringing serverless to Qdrant Cloud. No clusters, no capacity planning, no scaling to manage: create a collection, load vectors, and search. Same Qdrant API. Tell us about your workload and we'll reach out."
-button:
-  text: Join the Waitlist
-  url: "#form"
-sitemapExclude: true
+section: hero
+# The hero's dust shape, its own on the website (the kit, design lead, 2026-12-14). An arc around the centered heading.
+pattern: [flow-arc-centered-dust]
+weight: 10
+layout: centered
+title: Serverless Vector Search for Multitenant Apps
+description: Give every tenant its own collection, and Qdrant manages the capacity. Create collections, load vectors, and search with the same Query API you use on Qdrant Cloud. Tell us about your workload to join early access.
+primary:
+  label: Join the Waitlist
+  href: "#form"
+visual:
+  name: diagram
+  diagram: serverless-tenants
+  width: 1200
+  aspect: 4 / 1
+visualFrame: none
 ---
-

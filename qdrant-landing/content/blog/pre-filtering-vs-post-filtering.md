@@ -50,4 +50,4 @@ Inside Qdrant, the [query planner](/documentation/search/search/#query-planning)
 
 For a deeper pass on testing your own collection, see [the full article](/articles/filtered-vector-search-acorn/). It covers `exact: true` for brute-force ground truth and when [`acorn.enable`](/documentation/search/search/#acorn-search-algorithm) is worth turning on: a few times the latency when a query runs on the graph, almost nothing when the planner routes it to the payload index.
 
-Engines split on this choice: [some post-filter, others pre-filter](/benchmarks/filtered-search-benchmark/), and the choice becomes part of their architecture. Qdrant made it a planning decision instead, settled per query. Filtering belongs inside the search, where the engine has enough context to pick the path.
+Engines split on this choice: [some post-filter, others pre-filter](/benchmarks/ann-benchmarks/), and the choice becomes part of their architecture. Qdrant made it a planning decision instead, settled per query. Filtering belongs inside the search, where the engine has enough context to pick the path.

@@ -5,7 +5,6 @@ short_description: "Answer multi-hop questions by retrieving in steps: an LLM as
 description: "Answer multi-hop questions in Qdrant: decompose the query into retrieval steps, let an LLM ask each follow-up, and fuse results with RRF."
 weight: 16
 date: 2026-06-25T18:25:32Z
-goal: RAG & Agents
 stack:
   - Python
   - OpenAI

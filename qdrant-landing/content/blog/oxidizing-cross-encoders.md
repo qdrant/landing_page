@@ -96,7 +96,7 @@ if num_labels == 1 {
 ```
 
 <aside role="status">
-The original code can be found <a href="https://github.com/AstraBert/cross-encode-rs/blob/main/crates/cross-encode-rs/src/inference.rs">here</a>.
+The original code can be found <a href="https://github.com/AstraBert/cross-encode-rs/blob/main/crates/cross-encode-rs/src/inference.rs" target="_blank" rel="noopener">here</a>.
 </aside>
 
 That's all it takes to oxidize cross-encoder inference. The main optimization in our Rust library is batching, which happens on two levels:

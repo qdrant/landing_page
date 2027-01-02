@@ -241,7 +241,7 @@ SPLADE++, opposed to SPARTA model, expands not only documents but also queries a
 
 To try SPLADE++ yourself, follow the [How to Generate Sparse Vectors with SPLADE](/documentation/fastembed/fastembed-splade/) tutorial: it walks through generating SPLADE++ vectors with FastEmbed and inspecting which terms the model expanded the text with.
 
-SPLADE++ is also available as a paid model in [Qdrant Cloud Inference](/documentation/inference/cloud-inference/).
+SPLADE++ is also available as a model in [Qdrant Cloud Inference](/documentation/inference/cloud-inference/).
 
 ## Key Takeaways: When to Choose Sparse Neural Models for Retrieval
 Sparse Neural Retrieval makes sense:

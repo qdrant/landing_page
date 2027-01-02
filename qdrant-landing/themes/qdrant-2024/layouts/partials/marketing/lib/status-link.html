@@ -1,0 +1,23 @@
+{{- /*
+  status-link: the status page's link, after the footer's copyright (the kit's StatusLink, web/lib/status-link.tsx,
+  design lead, 2026-12-12): Qdrant's live status beside the website's hexagon in the state's color, the hexagon pulsing
+  very lightly every 6 seconds (web.css .web-status-pulse). The server renders the normal state, "All systems normal"
+  in teal; <qd-status-link> (js/status-link.js) reads the status page's public feed once and shows its state:
+  "Degraded" in orange, "Downtime" in the error red, "Under maintenance" in blue. Without the script, or when the feed
+  can't be read, the normal label stays, as the kit's does.
+
+  Params:
+    page  Page    required
+    href  string  required, the status page
+*/ -}}
+{{- partial "marketing/require-js.html" (dict "page" .page "name" "status-link") -}}
+<qd-status-link>
+  <a class="status-link" href="{{ .href }}"{{ (partial "marketing/lib/external-link.html" .href).attrs }} style="--web-status: var(--web-tone-teal-fg)">
+    <span class="status-link__mark web-status-pulse">
+      <svg class="web-hex" aria-hidden="true" viewBox="0 0 7 8" style="--web-hex-fill: var(--web-status)"><polygon points="3.5,0 7,2 7,6 3.5,8 0,6 0,2" /></svg>
+    </span>
+    <span class="status-link__label" aria-live="polite">All systems normal</span>
+    {{- (partial "marketing/lib/external-link.html" .href).note -}}
+  </a>
+</qd-status-link>
+{{- /* */ -}}

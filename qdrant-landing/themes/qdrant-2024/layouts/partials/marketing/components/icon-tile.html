@@ -1,0 +1,24 @@
+{{- /*
+  icon-tile: a Lucide icon on a small indigo tile (the kit's IconTile, web/lib/tone.tsx; web.css gives the tint, edge,
+  and icon color). Every icon on the website is indigo (the kit, design lead, 2026-12-15; until then a set of equal
+  features cycled through the color families); "error", red, is only for what's wrong or against (an X).
+
+  Params:
+    icon   string  required unless number, a Lucide name
+    number string  optional, a number in place of the icon ("01"), in mono at about the icon's size, in indigo's text
+                   step so it keeps AA
+    tone   string  optional: "error" for a red tile; anything else is indigo
+    size   string  optional: "xs" (24px, a mark beside a list item), "sm" (32px), "md" (40px, default), or "lg" (48px)
+
+  Example:
+    {{ partial "marketing/components/icon-tile.html" (dict "icon" "shield-check" "size" "lg") }}
+*/ -}}
+{{- if not (or .icon .number) }}{{ errorf "marketing/icon-tile: icon or number is required" }}{{ end -}}
+{{- $tone := cond (eq .tone "error") "error" "indigo" -}}
+{{- $size := .size | default "md" -}}
+{{- $iconSize := index (dict "xs" 14 "sm" 16 "md" 20 "lg" 24) $size -}}
+{{- if not $iconSize }}{{ errorf "marketing/icon-tile: size %q is not xs, sm, md, or lg" $size }}{{ end -}}
+<span class="icon-tile web-icon-tile web-tone-{{ $tone }}" data-size="{{ $size }}">
+  {{- with .number }}<span class="icon-tile__number">{{ . }}</span>{{ else }}{{ partial "marketing/icon.html" (dict "name" .icon "size" $iconSize) }}{{ end -}}
+</span>
+{{- /* */ -}}
